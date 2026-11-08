@@ -32,6 +32,10 @@
 
         <!--
         -->
+        <module>../working_thirdpartygo/embedded/j2me/microemulator/2_0_4/microemu-cldcGo</module>
+        <module>../working_thirdpartygo/embedded/j2me/microemulator/2_0_4/microemu-midpGo</module>
+        <module>../working_thirdpartygo/embedded/j2me/microemulator/2_0_4/microemu-extensions/microemu-jsr-135Go</module>
+        
         <module>./j2me/AllBinaryBaseLibraryPOGoM</module>
         <module>./j2me/AllBinaryJ2MELibraryP</module>
         <module>./AllBinaryPersistenceLibraryP</module>
@@ -45,9 +49,9 @@
         <module>./j2me/media/graphics/animation/image/AllBinaryHTMLImageAnimationRotationJavaLibraryGoM</module>
         <module>./j2me/media/graphics/animation/image/AllBinaryHTML2ImageAnimationRotationJavaLibraryGoM</module>
         -->
-        <module>./j2me/media/graphics/animation/image/AllBinaryJ2SEImageAnimationRotationJavaLibraryGoM</module>
-        <module>./j2me/games/Resources/sounds/release/GameSoundsJ2SEOggResourcesJavaLibraryGoM</module>
-        <module>./graphics/opengl/AllBinaryJOGLResourcesJavaLibraryGoM</module>
+        <!--<module>./j2me/media/graphics/animation/image/AllBinaryJ2SEImageAnimationRotationJavaLibraryGoM</module>-->
+        <!--<module>./j2me/games/Resources/sounds/release/GameSoundsJ2SEOggResourcesJavaLibraryGoM</module>-->
+        <!--<module>./graphics/opengl/AllBinaryJOGLResourcesJavaLibraryGoM</module>-->
 
     </modules>
 
@@ -59,6 +63,6 @@
             <scope>test</scope>
         </dependency>
 
+    </dependencies>
 
 </project>
-

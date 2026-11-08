@@ -61,7 +61,7 @@
         <!--
         <module>../../graphics/animation/image/ImageHTMLJavaLibraryGoM</module>
         -->
-        <module>../../graphics/animation/image/ImageJ2SEJavaLibraryGoM</module>
+        <!--<module>../../graphics/animation/image/ImageJ2SEJavaLibraryGoM</module>-->
         <!--
         <module>../../graphics/animation/image/ImageAndroidJavaLibraryGoM</module>
         -->

@@ -41,7 +41,7 @@
         <module>../../sound/NotDeviceSpecificMIDP2JavaLibraryGoM</module>
 <!--        <module>../../sound/J2SEMediaMIDPMinimalJavaLibraryGoM</module>-->
 <!--        <module>../../sound/MediaMIDP2ForHTMLJavaLibraryGoM</module>-->
-        <module>../../sound/AndroidMediaMIDPLibraryGoM</module>
+        <!--<module>../../sound/AndroidMediaMIDPLibraryGoM</module>-->
         
         <module>../../../games/Resources/sounds/release/GameSoundsWavResourcesJavaLibraryGoM</module>
         <module>../../../games/Resources/sounds/release/GameSoundsOggResourcesJavaLibraryGoM</module>

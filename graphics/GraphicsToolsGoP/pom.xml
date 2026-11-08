@@ -33,14 +33,14 @@
         -->
         
         
-        <module>../AllBinaryGraphicsUserInterfaceJavaLibraryGoM</module>
+        <!--<module>../AllBinaryGraphicsUserInterfaceJavaLibraryGoM</module>-->
         
         <module>../../allbinary_src/logging/LogConfigTypeThickClientJavaLibraryGoM</module>
-        <module>../../allbinary_src/logging/GUILoggingGoM</module>
+        <!--<module>../../allbinary_src/logging/GUILoggingGoM</module>-->
                 
-        <module>../AllBinaryGraphicsJavaApplicationGoM</module>
+        <!--<module>../AllBinaryGraphicsJavaApplicationGoM</module>-->
         
-        <module>../ImageToolJavaApplicationGoM</module>
+        <!--<module>../ImageToolJavaApplicationGoM</module>-->
     </modules>
 
 </project>

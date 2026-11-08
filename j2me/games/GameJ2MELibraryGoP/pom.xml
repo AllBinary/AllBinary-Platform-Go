@@ -31,7 +31,7 @@
         NoGyroSensorLibrary
 
         -->
-        <module>../../android/AndroidUtilJavaLibraryGoM</module>
+        <!--<module>../../android/AndroidUtilJavaLibraryGoM</module>-->
 
         <module>../../../allbinary_src/security/SimpleCryptLibraryGoM</module>
         <!--
@@ -40,7 +40,7 @@
         -->
         <module>../../../allbinary_src/TokenizerJavaLibraryGoM</module>
         <module>../../../allbinary_src/security/BasicSecurityJavaLibraryGoM</module>
-        <module>../../../replace_these_stub_projects/security/YourCryptFileJavaLibraryGoM</module>
+        <!--<module>../../../replace_these_stub_projects/security/YourCryptFileJavaLibraryGoM</module>-->
         <module>../../../replace_these_stub_projects/security/YourSecurityJavaLibraryGoM</module>
         <module>../../../replace_these_stub_projects/communication/YourXmlRpcJavaLibraryGoM</module>
         <module>../../../replace_these_stub_projects/allbinary_src/J2MEOnlyJavaLibraryGoM</module>
@@ -50,8 +50,8 @@
         <module>../../DebugJavaLibraryGoM</module>             
         <module>../../ResourceLibraryGoM</module>
         <module>../../ResourceJ2MEJavaLibraryGoM</module>
-        <module>../../AndroidResourceLibraryGoM</module>
-        <module>../../../allbinary_src/hardware/AndroidSystemJavaLibraryGoM</module>
+        <!--<module>../../AndroidResourceLibraryGoM</module>-->
+        <!--<module>../../../allbinary_src/hardware/AndroidSystemJavaLibraryGoM</module>-->
 
         <module>../../../game/behavior/ArtificialIntelligenceLibraryGoM</module>
 

@@ -37,18 +37,18 @@
         <module>../allbinary_src/logic/BasePreloaderFileJavaLibraryGoM</module>
         <module>../allbinary_src/logic/data/file/FileJavaLibraryGoM</module>
         <module>../allbinary_src/logic/data/file/FileJ2SEJavaLibraryGoM</module>
-        <module>../allbinary_src/data/DataJavaLibraryGoM</module>
-        <module>../allbinary_src/logic/data/file/FileUnamedJavaLibraryGoM</module>
-        <module>../allbinary_src/logic/data/file/FileAdvancedJavaLibraryGoM</module>
-        <module>../allbinary_src/PreLoaderJavaLibraryGoM</module>
-        <module>../allbinary_src/FileInitInfoJavaLibraryGoM</module>
-        <module>../allbinary_src/PreLoaderFileJavaLibraryGoM</module>
-        <module>../allbinary_src/PreLoaderLicenseJavaLibraryGoM</module>
+        <!--<module>../allbinary_src/data/DataJavaLibraryGoM</module>-->
+        <!--<module>../allbinary_src/logic/data/file/FileUnamedJavaLibraryGoM</module>-->
+        <!--<module>../allbinary_src/logic/data/file/FileAdvancedJavaLibraryGoM</module>-->
+        <!--<module>../allbinary_src/PreLoaderJavaLibraryGoM</module>-->
+        <!--<module>../allbinary_src/FileInitInfoJavaLibraryGoM</module>-->
+        <!--<module>../allbinary_src/PreLoaderFileJavaLibraryGoM</module>-->
+        <!--<module>../allbinary_src/PreLoaderLicenseJavaLibraryGoM</module>-->
         <module>../j2me/PCResourceLibraryGoM</module>
         <module>../j2me/ProgressJ2MEJavaLibraryGoM</module>
         <module>../allbinary_src/licensing/ClientInfoBaseJavaLibraryGoM</module>
-        <module>../allbinary_src/licensing/RemoteXmlRpcJavaLibraryGoM</module>
-        <module>../allbinary_src/licensing/LicenseClientJavaLibraryGoM</module>
+        <!--<module>../allbinary_src/licensing/RemoteXmlRpcJavaLibraryGoM</module>-->
+        <!--<module>../allbinary_src/licensing/LicenseClientJavaLibraryGoM</module>-->
 
         <!--
         <module>../allbinary_src/PreLoaderLicenseJavaLibraryGoM</module>

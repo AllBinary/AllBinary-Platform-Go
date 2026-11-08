@@ -42,18 +42,18 @@
         
         <!-- Several Move to PostPlatforms -->
         
-        <module>../../media/sound/MusicJ2MEJavaLibraryGoM</module>
-        <module>../../media/sound/NullMusicAndroidJavaLibraryGoM</module>
-        <module>../../media/sound/MusicAndroidJavaLibraryGoM</module>
+        <!--<module>../../media/sound/MusicJ2MEJavaLibraryGoM</module>-->
+        <!--<module>../../media/sound/NullMusicAndroidJavaLibraryGoM</module>-->
+        <!--<module>../../media/sound/MusicAndroidJavaLibraryGoM</module>-->
 
         <!--
         <module>../../media/graphics/ImageCacheAndroidJavaLibraryGoM</module>
         -->
                 
         <!-- ../../../../working/allbinary_src/logic/data/file/FileAndroidJavaLibraryM -->
-        <module>../../../allbinary_src/logic/data/file/FileAndroidJavaLibraryGoM</module>
+        <!--<module>../../../allbinary_src/logic/data/file/FileAndroidJavaLibraryGoM</module>-->
         
-        <module>../../input/platform/android/MotionInputAndroidResourcesJavaLibraryGoM</module>
+        <!--<module>../../input/platform/android/MotionInputAndroidResourcesJavaLibraryGoM</module>-->
                 
     </modules>
 
