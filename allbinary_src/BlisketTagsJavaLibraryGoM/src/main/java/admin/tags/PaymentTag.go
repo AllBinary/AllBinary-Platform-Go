@@ -85,7 +85,7 @@ func (this *PaymentTag) Select() string {
             var anyType any = NewPaymentHelperFactory().GetInstance(this.GetPropertiesHashMap(), this.PageContext); _ = anyType
             var addressHelperClass reflect.Type = reflect.TypeOf(anyType); _ = addressHelperClass
             var method *Method = addressHelperClass.GetMethod("select", nil); _ = method
-            var result string = any(method.Invoke(anyType, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(anyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -109,7 +109,7 @@ func (this *PaymentTag) DoStartTag() int {
             if this.IsEnabled() {
                 this.PropertiesHashMap = StdUtil_GetInstance().CreateHashMap()
                 this.PropertiesHashMap.Put(StoreFrontData_GetInstance().NAME, this.StoreName)
-                if this.GetCommand() != nil {
+                if this.GetCommand() != "" {
                     if strings.Compare(this.GetCommand(), PaymentData_SELECT) == 0 {
                         var output string = this.Select(); _ = output
                         if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAGEXTRAOUTPUT) {

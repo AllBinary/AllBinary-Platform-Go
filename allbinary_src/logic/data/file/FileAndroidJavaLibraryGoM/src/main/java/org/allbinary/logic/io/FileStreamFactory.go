@@ -57,7 +57,7 @@ func FileStreamFactory_GetInstance() *FileStreamFactory {
         if FileStreamFactory_SINGLETON == NullUtil_GetInstance().NULL_OBJECT {
             FileStreamFactory_SINGLETON = NewFileStreamFactory(ResourceUtil_GetInstance().GetContext())
         }
-        return any(FileStreamFactory_SINGLETON).(*FileStreamFactory)
+        return func() *FileStreamFactory { value := any(FileStreamFactory_SINGLETON); if value == nil { var zero *FileStreamFactory; return zero }; return value.(*FileStreamFactory) }()
 }
 
 
@@ -90,6 +90,6 @@ func (this *FileStreamFactory) Delete(path string, fileName string) {
 
 
 func (this *FileStreamFactory) GetContext() *Context {
-        return any(this.Context).(*Context)
+        return func() *Context { value := any(this.Context); if value == nil { var zero *Context; return zero }; return value.(*Context) }()
 }
 

@@ -57,7 +57,7 @@ func NewWeaponLayerCircularPool() *WeaponLayerCircularPool {
 
 // throws Exception
 func (this *WeaponLayerCircularPool) GetInstanceWeaponLayer(sourceLayerInterface IAllBinaryLayer, x int, y int, z int, angle int, otherAngle int, weaponProperties *WeaponProperties, scoreable ScoreableInterface) IWeaponLayer {
-        var weaponLayer IWeaponLayer = any(this.AllBinaryLayerCircularPool.GetNextInstance()).(IWeaponLayer); _ = weaponLayer
+        var weaponLayer IWeaponLayer = func() IWeaponLayer { value := any(this.AllBinaryLayerCircularPool.GetNextInstance()); if value == nil { var zero IWeaponLayer; return zero }; return value.(IWeaponLayer) }(); _ = weaponLayer
         weaponLayer.InitXYZ(x, y, z)
         weaponLayer.Init(sourceLayerInterface, angle, otherAngle, weaponProperties, scoreable)
         return weaponLayer

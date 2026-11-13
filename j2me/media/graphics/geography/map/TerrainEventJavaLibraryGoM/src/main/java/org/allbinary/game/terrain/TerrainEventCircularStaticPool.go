@@ -72,7 +72,7 @@ func (this *TerrainEventCircularStaticPool) Init() {
 // throws Exception
 // synchronized
 func (this *TerrainEventCircularStaticPool) GetNext(basicTerrainInfo *BasicTerrainInfo) *TerrainEvent {
-        var trackingEvent *TerrainEvent = any(this.EVENT_POOL.GetNextInstance()).(*TerrainEvent); _ = trackingEvent
+        var trackingEvent *TerrainEvent = func() *TerrainEvent { value := any(this.EVENT_POOL.GetNextInstance()); if value == nil { var zero *TerrainEvent; return zero }; return value.(*TerrainEvent) }(); _ = trackingEvent
         trackingEvent.SetBasicTerrainInfoForCircularStaticPool(basicTerrainInfo)
         return trackingEvent
 }

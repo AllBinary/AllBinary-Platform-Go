@@ -99,16 +99,16 @@ func (this *HealthBarAnimation) OnHealthChange(newX2 int) {
         var quarter int = (this.AllbinaryLayer.GetWidth() >> 2); _ = quarter
         if this.X2 > quarter * 3 {
             this.BasicColor = this.BasicColorFactory.GREEN
-            this.ColorP = int(this.BasicColor)
+            this.ColorP = this.BasicColor.IntValue()
         } else if this.X2 > quarter * 2 {
             this.BasicColor = this.BasicColorFactory.YELLOW
-            this.ColorP = int(this.BasicColor)
+            this.ColorP = this.BasicColor.IntValue()
         } else if this.X2 > quarter {
             this.BasicColor = this.BasicColorFactory.ORANGE
-            this.ColorP = int(this.BasicColor)
+            this.ColorP = this.BasicColor.IntValue()
         } else {
             this.BasicColor = this.BasicColorFactory.RED
-            this.ColorP = int(this.BasicColor)
+            this.ColorP = this.BasicColor.IntValue()
         }
 }
 

@@ -86,7 +86,7 @@ func (this *CurrentlyPressedTouchButtonSingleton) Size() int {
 
 
 func (this *CurrentlyPressedTouchButtonSingleton) RemoveAt(index int) *TouchButtonInput {
-        return any(this.List.RemoveAt(index)).(*TouchButtonInput)
+        return func() *TouchButtonInput { value := any(this.List.RemoveAt(index)); if value == nil { var zero *TouchButtonInput; return zero }; return value.(*TouchButtonInput) }()
 }
 
 
@@ -96,7 +96,7 @@ func (this *CurrentlyPressedTouchButtonSingleton) Remove(touchButtonInput *Touch
 
 
 func (this *CurrentlyPressedTouchButtonSingleton) Get(index int) *TouchButtonInput {
-        return any(this.List.BasicArrayList_().ObjectArray[index]).(*TouchButtonInput)
+        return func() *TouchButtonInput { value := any(this.List.BasicArrayList_().ObjectArray[index]); if value == nil { var zero *TouchButtonInput; return zero }; return value.(*TouchButtonInput) }()
 }
 
 

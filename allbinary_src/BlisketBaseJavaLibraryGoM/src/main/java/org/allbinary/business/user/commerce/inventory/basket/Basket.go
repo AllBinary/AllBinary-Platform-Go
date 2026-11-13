@@ -63,9 +63,9 @@ func NewBasket() *Basket {
 
 func (this *Basket) AddItem(id string, num string) {
         if this.Items.ContainsKey(id) {
-            var oldNumStr string = any(this.Items.Get(id)).(string); _ = oldNumStr
-            var oldNumInt int = fmt.Sprint(oldNumStr); _ = oldNumInt
-            var numInt int = fmt.Sprint(num); _ = numInt
+            var oldNumStr string = func() string { value := any(this.Items.Get(id)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = oldNumStr
+            var oldNumInt int = Java_ParseInt(oldNumStr); _ = oldNumInt
+            var numInt int = Java_ParseInt(num); _ = numInt
             var newNumInt int = int(int(oldNumInt) + int(numInt)); _ = newNumInt
             this.Items.Put(id, fmt.Sprint(newNumInt))
         } else {
@@ -80,7 +80,7 @@ func (this *Basket) RemoveItem(id string) {
 
 
 func (this *Basket) AdjustItem(id string, num string) {
-        if int(fmt.Sprint(num)) > 0 {
+        if int(Java_ParseInt(num)) > 0 {
             this.Items.Put(id, num)
         } else {
             this.Items.Remove(id)
@@ -98,8 +98,8 @@ func (this *Basket) GetTotalWeight() string {
             var itemArray []any = items.ToArray(); _ = itemArray
             var size int = len(itemArray); _ = size
             for index := int(0); index < size; index++ {
-                product = any(itemArray[index]).(string)
-                weightFloat = float32(NewInventoryEntity().GetWeight(product))
+                product = func() string { value := any(itemArray[index]); if value == nil { var zero string; return zero }; return value.(string) }()
+                weightFloat = Java_ParseFloat(NewInventoryEntity().GetWeight(product))
                 weightFloat = float32(float32(this.GetNumberOf(product)) * float32(weightFloat))
                 totalWeight.Add(fmt.Sprint(weightFloat))
             }
@@ -125,8 +125,8 @@ func (this *Basket) GetItems() *HashMap {
 
 
 func (this *Basket) GetNumberOf(product string) int {
-        var numStr string = any(this.Items.Get(product)).(string); _ = numStr
-        return fmt.Sprint(numStr)
+        var numStr string = func() string { value := any(this.Items.Get(product)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = numStr
+        return Java_ParseInt(numStr)
 }
 
 
@@ -137,11 +137,11 @@ func (this *Basket) GetSubTotal() *Money {
         if itemsAndNumberInBasket.Size() > 0 {
             var items Set = itemsAndNumberInBasket.KeySet(); _ = items
             var inventoryEntityFactory *InventoryEntityFactory = InventoryEntityFactory_GetInstance(); _ = inventoryEntityFactory
-            var inventoryEntity *InventoryEntity = any(inventoryEntityFactory.GetInventoryEntityInstance()).(*InventoryEntity); _ = inventoryEntity
+            var inventoryEntity *InventoryEntity = func() *InventoryEntity { value := any(inventoryEntityFactory.GetInventoryEntityInstance()); if value == nil { var zero *InventoryEntity; return zero }; return value.(*InventoryEntity) }(); _ = inventoryEntity
             var itemArray []any = items.ToArray(); _ = itemArray
             var size int = len(itemArray); _ = size
             for index := int(0); index < size; index++ {
-                var product string = any(itemArray[index]).(string); _ = product
+                var product string = func() string { value := any(itemArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = product
                 var itemInterface ItemInterface = inventoryEntity.GetItem(product); _ = itemInterface
                 var productTotal *Money = itemInterface.GetPrice(); _ = productTotal
                 productTotal.Multiply(int(this.GetNumberOf(product)))

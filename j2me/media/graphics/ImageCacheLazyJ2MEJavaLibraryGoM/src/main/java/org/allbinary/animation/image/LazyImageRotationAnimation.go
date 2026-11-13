@@ -76,7 +76,7 @@ func NewLazyImageRotationAnimation(layoutIndex int, instanceId int, scalePropert
         var imageCache IImageCache = ImageCacheFactory_GetInstance(); _ = imageCache
         imageCache.Add(this)
         this.ScaleProperties = scaleProperties
-        this.NULL_INDEX_ANIMATION = any(NullRotationAnimationFactory_GetFactoryInstance().GetInstance(0)).(IIndexedAnimation)
+        this.NULL_INDEX_ANIMATION = func() IIndexedAnimation { value := any(NullRotationAnimationFactory_GetFactoryInstance().GetInstance(0)); if value == nil { var zero IIndexedAnimation; return zero }; return value.(IIndexedAnimation) }()
         /* Java local class: move it out of the function
 type ActualRotationAnimation struct {
     RotationAnimation
@@ -91,8 +91,8 @@ func (this *ActualRotationAnimation) initFields() {
 }
         
 
-        func NewLazyImageRotationAnimation(lazyImageRotationAnimation *LazyImageRotationAnimation) *LazyImageRotationAnimation {
-            this := &LazyImageRotationAnimation{}
+        func NewActualRotationAnimation(lazyImageRotationAnimation *LazyImageRotationAnimation) *ActualRotationAnimation {
+            this := &ActualRotationAnimation{}
                 this.RotationAnimation = *NewRotationAnimation(AngleInfo_GetInstance(AngleFactory_GetInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil_CreateInstance(4), this.AnimationBehavior)
                 this.initFields()
                 this.LazyImageRotationAnimation = lazyImageRotationAnimation
@@ -100,17 +100,17 @@ func (this *ActualRotationAnimation) initFields() {
         }
         
 
-        func (this *LazyImageRotationAnimation) SetFrame(index int) {
+        func (this *ActualRotationAnimation) SetFrame(index int) {
                 this.Index = index
         }
         
 
-        func (this *LazyImageRotationAnimation) GetFrame() int {
+        func (this *ActualRotationAnimation) GetFrame() int {
                 return this.Index
         }
         
 
-        func (this *LazyImageRotationAnimation) PaintXY(graphics IGraphics, x int, y int) {
+        func (this *ActualRotationAnimation) PaintXY(graphics IGraphics, x int, y int) {
                 if tryControl1 := func() (tryControl1 int) {
                     defer func() {
                         if recovered := recover(); recovered != nil {
@@ -129,7 +129,7 @@ func (this *ActualRotationAnimation) initFields() {
         }
         
 
-        func (this *LazyImageRotationAnimation) PaintThreedXYZ(graphics IGraphics, x int, y int, z int) {
+        func (this *ActualRotationAnimation) PaintThreedXYZ(graphics IGraphics, x int, y int, z int) {
                 if tryControl1 := func() (tryControl1 int) {
                     defer func() {
                         if recovered := recover(); recovered != nil {
@@ -163,7 +163,7 @@ func (this *LazyImageRotationAnimation) SetRealAnimation() {
             }()
             var animation IIndexedAnimation = this.Animation; _ = animation
             this.AnimationInterfaceFactoryInterface.SetInitialScale(this.ScaleProperties)
-            this.Animation = any(this.AnimationInterfaceFactoryInterface.GetInstance(this.InstanceId)).(IIndexedAnimation)
+            this.Animation = func() IIndexedAnimation { value := any(this.AnimationInterfaceFactoryInterface.GetInstance(this.InstanceId)); if value == nil { var zero IIndexedAnimation; return zero }; return value.(IIndexedAnimation) }()
             this.Animation.SetState(animation)
             return
         }(); tryControl1 == 1 {
@@ -209,37 +209,37 @@ func (this *LazyImageRotationAnimation) SetMaxScale(maxScaleX float32, maxScaleY
 
 
 func (this *LazyImageRotationAnimation) NextRotation() {
-        var rotationAnimation IRotationAnimation = (any(this.Animation).(IRotationAnimation)); _ = rotationAnimation
+        var rotationAnimation IRotationAnimation = (func() IRotationAnimation { value := any(this.Animation); if value == nil { var zero IRotationAnimation; return zero }; return value.(IRotationAnimation) }()); _ = rotationAnimation
         rotationAnimation.NextRotation()
 }
 
 
 func (this *LazyImageRotationAnimation) PreviousRotation() {
-        var rotationAnimation IRotationAnimation = (any(this.Animation).(IRotationAnimation)); _ = rotationAnimation
+        var rotationAnimation IRotationAnimation = (func() IRotationAnimation { value := any(this.Animation); if value == nil { var zero IRotationAnimation; return zero }; return value.(IRotationAnimation) }()); _ = rotationAnimation
         rotationAnimation.PreviousRotation()
 }
 
 
 func (this *LazyImageRotationAnimation) NextRotationX() {
-        var rotationAnimation IRotationAnimation = (any(this.Animation).(IRotationAnimation)); _ = rotationAnimation
+        var rotationAnimation IRotationAnimation = (func() IRotationAnimation { value := any(this.Animation); if value == nil { var zero IRotationAnimation; return zero }; return value.(IRotationAnimation) }()); _ = rotationAnimation
         rotationAnimation.NextRotationX()
 }
 
 
 func (this *LazyImageRotationAnimation) PreviousRotationX() {
-        var rotationAnimation IRotationAnimation = (any(this.Animation).(IRotationAnimation)); _ = rotationAnimation
+        var rotationAnimation IRotationAnimation = (func() IRotationAnimation { value := any(this.Animation); if value == nil { var zero IRotationAnimation; return zero }; return value.(IRotationAnimation) }()); _ = rotationAnimation
         rotationAnimation.PreviousRotationX()
 }
 
 
 func (this *LazyImageRotationAnimation) NextRotationZ() {
-        var rotationAnimation IRotationAnimation = (any(this.Animation).(IRotationAnimation)); _ = rotationAnimation
+        var rotationAnimation IRotationAnimation = (func() IRotationAnimation { value := any(this.Animation); if value == nil { var zero IRotationAnimation; return zero }; return value.(IRotationAnimation) }()); _ = rotationAnimation
         rotationAnimation.NextRotationZ()
 }
 
 
 func (this *LazyImageRotationAnimation) PreviousRotationZ() {
-        var rotationAnimation IRotationAnimation = (any(this.Animation).(IRotationAnimation)); _ = rotationAnimation
+        var rotationAnimation IRotationAnimation = (func() IRotationAnimation { value := any(this.Animation); if value == nil { var zero IRotationAnimation; return zero }; return value.(IRotationAnimation) }()); _ = rotationAnimation
         rotationAnimation.PreviousRotationZ()
 }
 
@@ -378,7 +378,7 @@ func (this *LazyImageRotationAnimation) PaintThreedXYZ(graphics IGraphics, x int
 func (this *LazyImageRotationAnimation) ToString() string {
         var commonSeps *CommonSeps = CommonSeps_GetInstance(); _ = commonSeps
         var image IImage = this.AnimationInterfaceFactoryInterface.GetImage(); _ = image
-        return fmt.Sprint(NewStringMaker().Append(this.RotationAnimation.ToString()).Append(commonSeps.SPACE).Append(image.GetName()).Append(commonSeps.SPACE).Appendint(int(image.GetWidth())).Append(commonSeps.SPACE).Appendint(int(image.GetHeight())))
+        return fmt.Sprint(NewStringMaker().Append(this.RotationAnimation.ToString()).Append(commonSeps.SPACE).Append(image.GetName()).Append(commonSeps.SPACE).Appendint(image.GetWidth()).Append(commonSeps.SPACE).Appendint(image.GetHeight()))
 }
 
 func (this *LazyImageRotationAnimation) String() string {

@@ -71,7 +71,7 @@ func (this *DeleteCloud) Delete(prePath string, current int, total int) bool {
             }()
             if AbIOSystem_GetInstance().IsType("com.vobject.appengine.java.io") {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-                stringBuffer.Append(URLGLOBALS.GetWebappPath())
+                stringBuffer.Append(URLGLOBALS_GetWebappPath())
                 stringBuffer.Append(prePath)
                 var path IAbPath = NewAbPath(fmt.Sprint(stringBuffer), StringUtil_GetInstance().EMPTY_STRING); _ = path
                 var file *AbFile = AbFile_CreateAbFileFromAbPath(path); _ = file
@@ -95,7 +95,7 @@ func (this *DeleteCloud) Delete(prePath string, current int, total int) bool {
                 this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "initialize()")
                 var nextFile *AbFile; _ = nextFile
                 for index := int(start); index < end; index++ {
-                    nextFile = any(fileBasicArrayList.Get(index)).(*AbFile)
+                    nextFile = func() *AbFile { value := any(fileBasicArrayList.Get(index)); if value == nil { var zero *AbFile; return zero }; return value.(*AbFile) }()
                     if tryControl2, tryResult2 := func() (tryControl2 int, tryResult2 bool) {
                         defer func() {
                             if recovered := recover(); recovered != nil {

@@ -116,14 +116,15 @@ func FileLog_CreateLogFileBackup() bool {
             var line string = ""; _ = line
             var tmpOut *BufferedWriter = NewBufferedWriter(NewFileWriter(FileLog_LogFileBak)); _ = tmpOut
             var tmpIn *BufferedReader = NewBufferedReader(NewFileReader(FileLog_LogFile)); _ = tmpIn
-            for (func() any { line = tmpIn.ReadLine(); return line }()) != nil {
+            for tmpIn.Ready() {
+                line = tmpIn.ReadLine()
                 tmpOut.Write(line, 0, len(line))
                 tmpOut.NewLine()
             }
             tmpOut.Flush()
             tmpOut.Close()
             tmpIn.Close()
-            File_Delete()
+            FileLog_LogFile.Delete()
             tryControl1, tryResult1 = 1, true; return
             return
         }(); tryControl1 == 1 {

@@ -77,7 +77,7 @@ func (this *UpdateFileValidationView) IsValid_1() bool {
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
-            var command string = any(this.GetRequestHashMap().Get(DownloadableInventoryItemView_GLOBALS2.ADMINCOMMAND)).(string); _ = command
+            var command string = func() string { value := any(this.GetRequestHashMap().Get(GLOBALS2_ADMINCOMMAND)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = command
             if StringValidationUtil_GetInstance().IsEmpty(command) || strings.Compare(command, this.CommonStrings.UPDATE) != 0 {
                 if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
                     this.LogUtil.PutF("Invalid AdminCommand=" + command, this, this.CommonStrings.IS_VALID)
@@ -113,7 +113,7 @@ func (this *UpdateFileValidationView) IsValid_1() bool {
                 tryControl1, tryResult1 = 1, false; return
             }
             var storeFrontInterface StoreFrontInterface = StoreFrontFactory_GetInstance(this.GetWeblisketSession().GetStoreName()); _ = storeFrontInterface
-            var fullCategory string = fmt.Sprint(NewStringMaker().Append(DownloadableInventoryItemView_URLGLOBALS.GetWebappPath()).Append(storeFrontInterface.GetCurrentHostNamePath()).Append(this.ItemInterface.GetCategory())); _ = fullCategory
+            var fullCategory string = fmt.Sprint(NewStringMaker().Append(URLGLOBALS_GetWebappPath()).Append(storeFrontInterface.GetCurrentHostNamePath()).Append(this.ItemInterface.GetCategory())); _ = fullCategory
             var categoryFile *AbFile = AbFile_CreateAbFile(fullCategory); _ = categoryFile
             if !categoryFile.IsDirectory() {
                 if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
@@ -123,7 +123,7 @@ func (this *UpdateFileValidationView) IsValid_1() bool {
             }
             var downloadableFileObject any = this.GetRequestHashMap().Get(DownloadItemData_FILE); _ = downloadableFileObject
             if HttpFileUploadUtil_GetInstance().IsValid(downloadableFileObject) {
-                var fileItem *FileItem = any(downloadableFileObject).(*FileItem); _ = fileItem
+                var fileItem *FileItem = func() *FileItem { value := any(downloadableFileObject); if value == nil { var zero *FileItem; return zero }; return value.(*FileItem) }(); _ = fileItem
                 var fileName string = fileItem.GetName(); _ = fileName
                 var size int64 = fileItem.GetSize(); _ = size
                 HttpFileUploadUtil_Log(fileItem)
@@ -138,7 +138,7 @@ func (this *UpdateFileValidationView) IsValid_1() bool {
             }
             var licenseFileObject any = this.GetRequestHashMap().Get(DownloadItemData_LICENSE_FILE); _ = licenseFileObject
             if HttpFileUploadUtil_GetInstance().IsValid(licenseFileObject) {
-                var fileItem *FileItem = any(licenseFileObject).(*FileItem); _ = fileItem
+                var fileItem *FileItem = func() *FileItem { value := any(licenseFileObject); if value == nil { var zero *FileItem; return zero }; return value.(*FileItem) }(); _ = fileItem
                 var fileName string = fileItem.GetName(); _ = fileName
                 var size int64 = fileItem.GetSize(); _ = size
                 HttpFileUploadUtil_Log(fileItem)
@@ -151,7 +151,7 @@ func (this *UpdateFileValidationView) IsValid_1() bool {
             }
             var extraFilesObject any = this.GetRequestHashMap().Get(DownloadItemData_EXTRA_FILES); _ = extraFilesObject
             if HttpFileUploadUtil_GetInstance().IsValid(extraFilesObject) {
-                var fileItem *FileItem = any(extraFilesObject).(*FileItem); _ = fileItem
+                var fileItem *FileItem = func() *FileItem { value := any(extraFilesObject); if value == nil { var zero *FileItem; return zero }; return value.(*FileItem) }(); _ = fileItem
                 var fileName string = fileItem.GetName(); _ = fileName
                 var size int64 = fileItem.GetSize(); _ = size
                 HttpFileUploadUtil_Log(fileItem)
@@ -167,13 +167,13 @@ func (this *UpdateFileValidationView) IsValid_1() bool {
             hashMap.Put(this.BasicItemData.ID, this.ItemInterface.GetId())
             var licenseObject any = hashMap.Get(DownloadItemData_LICENSE_FILE); _ = licenseObject
             if licenseObject != nil {
-                hashMap.Put(DownloadItemData_LICENSE_FILE, (any(licenseObject).(*FileItem)).GetName())
+                hashMap.Put(DownloadItemData_LICENSE_FILE, (func() *FileItem { value := any(licenseObject); if value == nil { var zero *FileItem; return zero }; return value.(*FileItem) }()).GetName())
             } else {
                 hashMap.Put(DownloadItemData_LICENSE_FILE, StringUtil_GetInstance().EMPTY_STRING)
             }
             var fileObject any = hashMap.Get(DownloadItemData_FILE); _ = fileObject
             if fileObject != nil {
-                hashMap.Put(DownloadItemData_FILE, (any(fileObject).(*FileItem)).GetName())
+                hashMap.Put(DownloadItemData_FILE, (func() *FileItem { value := any(fileObject); if value == nil { var zero *FileItem; return zero }; return value.(*FileItem) }()).GetName())
             } else {
                 hashMap.Put(DownloadItemData_FILE, StringUtil_GetInstance().EMPTY_STRING)
             }
@@ -230,7 +230,7 @@ func (this *UpdateFileValidationView) ValidationInfo_1() string {
                 }
             }()
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-            var command string = any(this.GetRequestHashMap().Get(DownloadableInventoryItemView_GLOBALS2.ADMINCOMMAND)).(string); _ = command
+            var command string = func() string { value := any(this.GetRequestHashMap().Get(GLOBALS2_ADMINCOMMAND)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = command
             if StringValidationUtil_GetInstance().IsEmpty(command) || strings.Compare(command, this.CommonStrings.UPDATE) != 0 {
                 tryControl1, tryResult1 = 1, StringUtil_GetInstance().EMPTY_STRING; return
             }
@@ -247,7 +247,7 @@ func (this *UpdateFileValidationView) ValidationInfo_1() string {
                 stringBuffer.Append("<br/>")
             }
             var storeFrontInterface StoreFrontInterface = StoreFrontFactory_GetInstance(this.GetWeblisketSession().GetStoreName()); _ = storeFrontInterface
-            var fullCategory string = fmt.Sprint(NewStringMaker().Append(DownloadableInventoryItemView_URLGLOBALS.GetWebappPath()).Append(storeFrontInterface.GetCurrentHostNamePath()).Append(this.ItemInterface.GetCategory())); _ = fullCategory
+            var fullCategory string = fmt.Sprint(NewStringMaker().Append(URLGLOBALS_GetWebappPath()).Append(storeFrontInterface.GetCurrentHostNamePath()).Append(this.ItemInterface.GetCategory())); _ = fullCategory
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
                 this.LogUtil.PutF("Category: " + fullCategory, this, "validationInfo()")
             }
@@ -260,7 +260,7 @@ func (this *UpdateFileValidationView) ValidationInfo_1() string {
             }
             var downloadableFileObject any = this.GetRequestHashMap().Get(DownloadItemData_FILE); _ = downloadableFileObject
             if HttpFileUploadUtil_GetInstance().IsValid(downloadableFileObject) {
-                var fileItem *FileItem = any(downloadableFileObject).(*FileItem); _ = fileItem
+                var fileItem *FileItem = func() *FileItem { value := any(downloadableFileObject); if value == nil { var zero *FileItem; return zero }; return value.(*FileItem) }(); _ = fileItem
                 var fileName string = fileItem.GetName(); _ = fileName
                 var size int64 = fileItem.GetSize(); _ = size
                 this.ValidationInfo(stringBuffer, fileName, size)
@@ -270,7 +270,7 @@ func (this *UpdateFileValidationView) ValidationInfo_1() string {
             }
             var licenseFileObject any = this.GetRequestHashMap().Get(DownloadItemData_LICENSE_FILE); _ = licenseFileObject
             if HttpFileUploadUtil_GetInstance().IsValid(licenseFileObject) {
-                var fileItem *FileItem = any(licenseFileObject).(*FileItem); _ = fileItem
+                var fileItem *FileItem = func() *FileItem { value := any(licenseFileObject); if value == nil { var zero *FileItem; return zero }; return value.(*FileItem) }(); _ = fileItem
                 var fileName string = fileItem.GetName(); _ = fileName
                 var size int64 = fileItem.GetSize(); _ = size
                 this.ValidationInfo(stringBuffer, fileName, size)
@@ -278,7 +278,7 @@ func (this *UpdateFileValidationView) ValidationInfo_1() string {
             }
             var extraFilesObject any = this.GetRequestHashMap().Get(DownloadItemData_EXTRA_FILES); _ = extraFilesObject
             if HttpFileUploadUtil_GetInstance().IsValid(extraFilesObject) {
-                var fileItem *FileItem = any(extraFilesObject).(*FileItem); _ = fileItem
+                var fileItem *FileItem = func() *FileItem { value := any(extraFilesObject); if value == nil { var zero *FileItem; return zero }; return value.(*FileItem) }(); _ = fileItem
                 var fileName string = fileItem.GetName(); _ = fileName
                 var size int64 = fileItem.GetSize(); _ = size
                 this.ValidationInfo(stringBuffer, fileName, size)
@@ -310,7 +310,8 @@ func (this *UpdateFileValidationView) ValidationInfo(args ...any) any {
             return this.ValidationInfo_1()
         }
         if len(args) == 3 && Java_IsArg[*StringMaker](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[int64](args[2], pass) {
-            return this.ValidationInfo_2(Java_Arg[*StringMaker](args[0]), Java_Arg[string](args[1]), Java_Arg[int64](args[2]))
+            this.ValidationInfo_2(Java_Arg[*StringMaker](args[0]), Java_Arg[string](args[1]), Java_Arg[int64](args[2]))
+            return nil
         }
     }
     panic("No Java overload of UpdateFileValidationView.validationInfo for the arguments")
@@ -380,5 +381,11 @@ func (this *UpdateFileValidationView) ValidationInfo_2(stringBuffer *StringMaker
                 stringBuffer.Append("<br/>")
             }
         }
+}
+
+
+// throws Exception
+func (this *UpdateFileValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.DownloadableInventoryItemView.GetTransformInfoInterface()
 }
 

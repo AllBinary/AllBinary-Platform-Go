@@ -117,7 +117,7 @@ func (this *AbFileSystem) Close(closeable any) bool {
                 }
             }()
             if closeable != nil {
-                var inputStream IInputStream = (any(closeable).(IInputStream)); _ = inputStream
+                var inputStream IInputStream = (func() IInputStream { value := any(closeable); if value == nil { var zero IInputStream; return zero }; return value.(IInputStream) }()); _ = inputStream
                 inputStream.Close()
             }
             tryControl1, tryResult1 = 1, true; return

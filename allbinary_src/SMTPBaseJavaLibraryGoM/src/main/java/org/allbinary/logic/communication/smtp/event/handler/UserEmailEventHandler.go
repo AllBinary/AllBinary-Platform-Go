@@ -77,7 +77,7 @@ func (this *UserEmailEventHandler) ReceiveEmailInfo(userEmailEventNameData *User
 func (this *UserEmailEventHandler) AddListener_1(vector IBasicArrayList) {
         var size int = vector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var userEmailEventListenerInterface UserEmailEventListenerInterface = any(vector.Get(index)).(UserEmailEventListenerInterface); _ = userEmailEventListenerInterface
+            var userEmailEventListenerInterface UserEmailEventListenerInterface = func() UserEmailEventListenerInterface { value := any(vector.Get(index)); if value == nil { var zero UserEmailEventListenerInterface; return zero }; return value.(UserEmailEventListenerInterface) }(); _ = userEmailEventListenerInterface
             this.AddListener(userEmailEventListenerInterface)
         }
 }
@@ -116,7 +116,7 @@ func (this *UserEmailEventHandler) FireEmailEvent() {
         var emailEvent *EmailEvent = NewEmailEvent(this, this.UserEmailEventNameData, this.EmailInfo, 0); _ = emailEvent
         var size int = this.EmailVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var emailEventListenerInterface UserEmailEventListenerInterface = any(this.EmailVector.Get(index)).(UserEmailEventListenerInterface); _ = emailEventListenerInterface
+            var emailEventListenerInterface UserEmailEventListenerInterface = func() UserEmailEventListenerInterface { value := any(this.EmailVector.Get(index)); if value == nil { var zero UserEmailEventListenerInterface; return zero }; return value.(UserEmailEventListenerInterface) }(); _ = emailEventListenerInterface
             emailEventListenerInterface.OnEmailSendRequest(emailEvent)
         }
 }

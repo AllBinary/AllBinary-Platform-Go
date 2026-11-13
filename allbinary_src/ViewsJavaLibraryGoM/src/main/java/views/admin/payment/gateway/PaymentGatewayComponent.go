@@ -68,7 +68,7 @@ func NewPaymentGatewayComponent(transformInfoInterface TransformInfoInterface, p
 func (this *PaymentGatewayComponent) AddDomNodeInterfaces() {
         var paymentType *BasicPaymentType = BasicPaymentTypeUtil_GetInstance().Get(this.PaymentGatewayInterface.GetName()); _ = paymentType
         var paymentGatewayDomNodeFactoryInterface PaymentGatewayDomNodeFactoryInterface = paymentType.GetPaymentGatewayDomNodeFactoryInterface(); _ = paymentGatewayDomNodeFactoryInterface
-        var domNodeInterface DomNodeInterface = any(paymentGatewayDomNodeFactoryInterface.GetInstance(this.PaymentGatewayInterface)).(DomNodeInterface); _ = domNodeInterface
+        var domNodeInterface DomNodeInterface = func() DomNodeInterface { value := any(paymentGatewayDomNodeFactoryInterface.GetInstance(this.PaymentGatewayInterface)); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }(); _ = domNodeInterface
         this.AddDomNodeInterface(domNodeInterface)
 }
 

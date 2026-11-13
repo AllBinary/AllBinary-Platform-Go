@@ -77,8 +77,8 @@ func (this *LayerInterfaceFactory) Init() {
 func (this *LayerInterfaceFactory) GetNexInstance(hashtable *ABHashtable[any, any], x int, y int, z int) IAllBinaryLayer {
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
         this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.HASHTABLE_LABEL).Append(StringUtil_GetInstance().ToString(hashtable))), this, commonStrings.GET_INSTANCE)
-        var typeInteger int = any(hashtable.Get(any(Layer_ID).(any))).(int); _ = typeInteger
-        var layerInterfaceFactoryInterface LayerInterfaceFactoryInterface = any(this.List.BasicArrayList_().ObjectArray[int(typeInteger) - 1]).(LayerInterfaceFactoryInterface); _ = layerInterfaceFactoryInterface
+        var typeInteger int = func() int { value := any(hashtable.Get(func() any { value := any(Layer_ID); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero int; return zero }; return value.(int) }(); _ = typeInteger
+        var layerInterfaceFactoryInterface LayerInterfaceFactoryInterface = func() LayerInterfaceFactoryInterface { value := any(this.List.BasicArrayList_().ObjectArray[int(typeInteger) - 1]); if value == nil { var zero LayerInterfaceFactoryInterface; return zero }; return value.(LayerInterfaceFactoryInterface) }(); _ = layerInterfaceFactoryInterface
         return layerInterfaceFactoryInterface.GetNextInstance(hashtable, x, y, z)
 }
 

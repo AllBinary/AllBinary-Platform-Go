@@ -64,7 +64,7 @@ func NewFileDomDataModel(file *AbFile) *FileDomDataModel {
 
 // throws Exception
 func (this *FileDomDataModel) ToXmlNode(document *Document) *Node {
-        var tableMappingInterface TableMappingInterface = any(NewFileTableMapping(this.File)).(TableMappingInterface); _ = tableMappingInterface
+        var tableMappingInterface TableMappingInterface = func() TableMappingInterface { value := any(NewFileTableMapping(this.File)); if value == nil { var zero TableMappingInterface; return zero }; return value.(TableMappingInterface) }(); _ = tableMappingInterface
         var hashMap *HashMap = tableMappingInterface.ToHashMap(); _ = hashMap
         return ModDomHelper_CreateNodeWithValueNodes(document, "file", hashMap)
 }

@@ -69,7 +69,7 @@ func NewAllBinaryLayerCircularPool() *AllBinaryLayerCircularPool {
 // throws Exception
 func (this *AllBinaryLayerCircularPool) InitAllBinaryLayerCircularPool(allbinaryLayerFactoryInterface AllBinaryLayerFactoryInterface, total int) {
         this.CircularIndexUtil = CircularIndexUtil_CreateInstance(total)
-        this.OBJECT_ARRAY = make([]IAllBinaryLayer, total)
+        this.OBJECT_ARRAY = make([]any, total)
         for localIndex := int(0); localIndex < total; localIndex++ {
             this.OBJECT_ARRAY[localIndex] = allbinaryLayerFactoryInterface.GetInstance()
         }

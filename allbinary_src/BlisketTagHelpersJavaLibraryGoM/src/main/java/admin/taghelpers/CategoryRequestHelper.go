@@ -82,13 +82,13 @@ func NewCategoryRequestHelper(hashMap *HashMap, pageContext *PageContext) *Categ
             }
                 }
             }()
-            this.Request = any(pageContext.GetRequest()).(*HttpServletRequest)
+            this.Request = func() *HttpServletRequest { value := any(pageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()
             this.PageContext = pageContext
             this.HashMap = hashMap
             this.GetXmlData()
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }
@@ -105,16 +105,16 @@ func (this *CategoryRequestHelper) GetXmlData() {
             }
                 }
             }()
-            var map_ Map = this.Request.GetParameterMap(); _ = map_
+            var map_ interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] } = this.Request.GetParameterMap(); _ = map_
             var categoryData *CategoryData = CategoryData_GetInstance(); _ = categoryData
             var keys Set = map_.KeySet(); _ = keys
             var keyArray []any = keys.ToArray(); _ = keyArray
             var size int = len(keyArray); _ = size
             if size > 0 {
-                var xmlRequest string = any(keyArray[0]).(string); _ = xmlRequest
+                var xmlRequest string = func() string { value := any(keyArray[0]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = xmlRequest
                 var index int = 1; _ = index
                 for index < size && !strings.HasPrefix(xmlRequest, CategoryRequestHelper_CategoryRequest) {
-                    xmlRequest = any(keyArray[index]).(string)
+                    xmlRequest = func() string { value := any(keyArray[index]); if value == nil { var zero string; return zero }; return value.(string) }()
                     if strings.HasPrefix(xmlRequest, CategoryRequestHelper_CategoryRequest) {
                         break
                     }
@@ -130,7 +130,7 @@ func (this *CategoryRequestHelper) GetXmlData() {
                 this.SetCategoryLoader(requestNode)
                 var parentCategoryNode *Node = DomSearchHelper_GetNode(categoryData.PARENT, requestNode.GetChildNodes()); _ = parentCategoryNode
                 var categoryNode *Node = DomSearchHelper_GetNode(categoryData.NAME, parentCategoryNode.GetChildNodes()); _ = categoryNode
-                this.CategoryInterface = any(NewStoreCategoryFactory(this.TransformInfoInterface).GetRootInstanceFromNode(categoryNode)).(CategoryInterface)
+                this.CategoryInterface = func() CategoryInterface { value := any(NewStoreCategoryFactory(this.TransformInfoInterface).GetRootInstanceFromNode(categoryNode)); if value == nil { var zero CategoryInterface; return zero }; return value.(CategoryInterface) }()
                 this.CategoryInterface = this.CategoryLoaderInterface.Get(this.CategoryInterface)
                 if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPER) {
                     this.CategoryInterface.Log()
@@ -141,7 +141,7 @@ func (this *CategoryRequestHelper) GetXmlData() {
                     if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPER) {
                         this.LogUtil.PutF("Loading Child Category", this, "getXmlData()")
                     }
-                    this.ChildCategoryInterface = any(NewStoreCategoryFactory(this.TransformInfoInterface).GetInstance(childCategoryNode)).(CategoryInterface)
+                    this.ChildCategoryInterface = func() CategoryInterface { value := any(NewStoreCategoryFactory(this.TransformInfoInterface).GetInstance(childCategoryNode)); if value == nil { var zero CategoryInterface; return zero }; return value.(CategoryInterface) }()
                     if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPER) {
                         this.ChildCategoryInterface.Log()
                         this.LogUtil.PutF("Loaded Child Category", this, "getXmlData()")
@@ -164,7 +164,7 @@ func (this *CategoryRequestHelper) SetCategoryLoader(requestNode *Node) {
             var storeName string = DomNodeHelper_GetTextNodeValue(storeNameNode); _ = storeName
             if storeName != "" {
                 var storeFrontInterface StoreFrontInterface = StoreFrontFactory_GetInstance(storeName); _ = storeFrontInterface
-                this.TransformInfoInterface = any(NewTransformInfoBasic(storeFrontInterface, this.HashMap, this.PageContext)).(TransformInfoInterface)
+                this.TransformInfoInterface = func() TransformInfoInterface { value := any(NewTransformInfoBasic(storeFrontInterface, this.HashMap, this.PageContext)); if value == nil { var zero TransformInfoInterface; return zero }; return value.(TransformInfoInterface) }()
                 if this.TransformInfoInterface == nil {
                     panic(errors.New(fmt.Sprint("TransformInfo null")))
                 }

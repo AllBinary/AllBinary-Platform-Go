@@ -75,12 +75,12 @@ func NewShippingMethodsFactory(abeClientInformation AbeClientInformationInterfac
     this.initFields()
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         var sep string = AbPathData_GetInstance().SEPARATOR; _ = sep
-        stringBuffer.Append(URLGLOBALS.GetMainPath())
-        stringBuffer.Append(FREEBLISKET_PATH_GLOBALS.GetInstance().XSLPATH)
+        stringBuffer.Append(URLGLOBALS_GetMainPath())
+        stringBuffer.Append(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH)
         stringBuffer.Append(storeFrontInterface.GetName())
         stringBuffer.Append(sep)
         stringBuffer.Append(ShippingMethodsFactory_SHIPPINGMETHODSFILEPATHSTRING)
-        var abPath IAbPath = any(NewAbPath(fmt.Sprint(stringBuffer), ShippingMethodsFactory_SHIPPINGMETHODSFILENAME)).(IAbPath); _ = abPath
+        var abPath IAbPath = func() IAbPath { value := any(NewAbPath(fmt.Sprint(stringBuffer), ShippingMethodsFactory_SHIPPINGMETHODSFILENAME)); if value == nil { var zero IAbPath; return zero }; return value.(IAbPath) }(); _ = abPath
         var data string = NewCryptFileReader(TransformInfoObjectConfigData_GetInstance().UNCRYPTED_EXTENSION, TransformInfoObjectConfigData_GetInstance().ENCRYPTED_EXTENSION).Get(abPath); _ = data
         this.Document = DomDocumentHelper_Create(data)
         this.ShippingVector = NewBasicArrayListD()
@@ -91,7 +91,7 @@ func NewShippingMethodsFactory(abeClientInformation AbeClientInformationInterfac
             var shippingMethodNameNode *Node = DomSearchHelper_GetNode(ShippingMethodData_NAME, shippingMethodNodeChildren); _ = shippingMethodNameNode
             var classNameNode *Node = DomSearchHelper_GetNode(DynamicObjectData_NAME, shippingMethodNameNode.GetChildNodes()); _ = classNameNode
             var shippingMethodClassName string = DomNodeHelper_GetTextNodeValue(classNameNode); _ = shippingMethodClassName
-            var shippingMethodInterface ShippingInterface = any(AbeFactory_GetInstance().GetInstance(abeClientInformation, shippingMethodClassName)).(ShippingInterface); _ = shippingMethodInterface
+            var shippingMethodInterface ShippingInterface = func() ShippingInterface { value := any(AbeFactory_GetInstance().GetInstance(abeClientInformation, shippingMethodClassName)); if value == nil { var zero ShippingInterface; return zero }; return value.(ShippingInterface) }(); _ = shippingMethodInterface
             this.ShippingVector.Add(shippingMethodInterface)
             var defaultShippingMethodNameNode *Node = DomSearchHelper_GetNode(ShippingMethodData_DEFAULT, shippingMethodNameNode.GetChildNodes()); _ = defaultShippingMethodNameNode
             var defaultShippingMethodNameNodeValue string = DomNodeHelper_GetTextNodeValue(defaultShippingMethodNameNode); _ = defaultShippingMethodNameNodeValue

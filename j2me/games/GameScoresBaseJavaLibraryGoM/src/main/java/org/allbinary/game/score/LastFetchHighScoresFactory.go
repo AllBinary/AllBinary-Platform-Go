@@ -63,6 +63,6 @@ func LastFetchHighScoresFactory_GetInstance() *LastFetchHighScoresFactory {
         if LastFetchHighScoresFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
             LastFetchHighScoresFactory_Instance = NewLastFetchHighScoresFactory()
         }
-        return any(LastFetchHighScoresFactory_Instance).(*LastFetchHighScoresFactory)
+        return func() *LastFetchHighScoresFactory { value := any(LastFetchHighScoresFactory_Instance); if value == nil { var zero *LastFetchHighScoresFactory; return zero }; return value.(*LastFetchHighScoresFactory) }()
 }
 

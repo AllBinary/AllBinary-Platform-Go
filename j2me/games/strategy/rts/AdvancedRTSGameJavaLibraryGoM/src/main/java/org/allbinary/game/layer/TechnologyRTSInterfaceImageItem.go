@@ -94,7 +94,7 @@ func NewTechnologyRTSInterfaceImageItem(label string, img IImage, layout int, al
 
 
 func (this *TechnologyRTSInterfaceImageItem) UpdateMeasurement(graphics IGraphics) {
-        var font Font = graphics.GetFont(); _ = font
+        var font *Font = graphics.GetFont(); _ = font
         var fontHeight int = font.GetHeight(); _ = fontHeight
         var imageHeight int = 0; _ = imageHeight
         var image IImage = this.GetImage(); _ = image

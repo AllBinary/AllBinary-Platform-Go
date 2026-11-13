@@ -94,7 +94,7 @@ func (this *ImageScaleUtil) CreateImage3(imageCache IImageCache, originalImage I
 
 // throws Exception
 func (this *ImageScaleUtil) Scale2(originalImage IImage, originalImageArray []IImage, ximageToShowArray []IImage, unused int, scaleX float32, scaleY float32, maxScaleX float32, maxScaleY float32) {
-        if maxScaleX * originalImage.GetWidth() > originalImageArray[0].GetWidth() || maxScaleY * originalImage.GetHeight() > originalImageArray[0].GetHeight() {
+        if maxScaleX * float32(originalImage.GetWidth()) > float32(originalImageArray[0].GetWidth()) || maxScaleY * float32(originalImage.GetHeight()) > float32(originalImageArray[0].GetHeight()) {
             originalImageArray[0] = this.ImageCreationUtil.CreateImage(originalImage.GetWidth(), originalImage.GetHeight(), maxScaleX, maxScaleY)
         }
         this.Scale(originalImage, originalImageArray[0], scaleX, scaleY, false)

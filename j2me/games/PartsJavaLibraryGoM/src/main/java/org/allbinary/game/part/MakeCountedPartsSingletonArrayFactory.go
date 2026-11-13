@@ -76,7 +76,7 @@ func (this *MakeCountedPartsSingletonArrayFactory) GetUpdated(partInterfaceArray
         var layerInterfaceFactoryInterface ICountedPickedUpLayerInterfaceFactory; _ = layerInterfaceFactoryInterface
         var size int = countedBasicArrayList.Size(); _ = size
         for index := int(0); index < size; index++ {
-            layerInterfaceFactoryInterface = any(countedBasicArrayList.BasicArrayList_().ObjectArray[index]).(ICountedPickedUpLayerInterfaceFactory)
+            layerInterfaceFactoryInterface = func() ICountedPickedUpLayerInterfaceFactory { value := any(countedBasicArrayList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero ICountedPickedUpLayerInterfaceFactory; return zero }; return value.(ICountedPickedUpLayerInterfaceFactory) }()
             this.List.Add(NewCountedLayerInterfaceFactoryPart(0, layerInterfaceFactoryInterface))
         }
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
@@ -89,7 +89,7 @@ func (this *MakeCountedPartsSingletonArrayFactory) GetUpdated(partInterfaceArray
         var newPartInterfaceArray []PartInterface = make([]PartInterface, this.List.Size()); _ = newPartInterfaceArray
         var newSize int = len(newPartInterfaceArray); _ = newSize
         for index := int(0); index < newSize; index++ {
-            newPartInterfaceArray[index] = any(this.List.Get(index)).(PartInterface)
+            newPartInterfaceArray[index] = func() PartInterface { value := any(this.List.Get(index)); if value == nil { var zero PartInterface; return zero }; return value.(PartInterface) }()
         }
         return newPartInterfaceArray
 }

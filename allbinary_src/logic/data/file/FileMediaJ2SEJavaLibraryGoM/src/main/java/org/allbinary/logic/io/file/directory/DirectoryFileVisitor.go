@@ -45,7 +45,7 @@ var _ = unicode.IsDigit
 type DirectoryFileVisitor struct {
 }
 
-// Implements VisitorInterface, *FileFilter
+// Implements VisitorInterface, FileFilter
 
 
 
@@ -56,18 +56,18 @@ func NewDirectoryFileVisitor() *DirectoryFileVisitor {
 
 
 func (this *DirectoryFileVisitor) Accept(arg0 *File) bool {
-        return (any(this.Visit(any(arg0).(any))).(bool))
+        return (func() bool { value := any(this.Visit(func() any { value := any(arg0); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero bool; return zero }; return value.(bool) }())
 }
 
 
 func (this *DirectoryFileVisitor) Visit(anyType any) any {
-        var file *File = any(anyType).(*File); _ = file
+        var file *File = func() *File { value := any(anyType); if value == nil { var zero *File; return zero }; return value.(*File) }(); _ = file
         var index int = 1; _ = index
         var aFile *File = file.GetParentFile(); _ = aFile
         for (func() any { aFile = aFile.GetParentFile(); return aFile }()) != nil {
             index++
         }
-        if File_IsDirectory() && index < 5 {
+        if file.IsDirectory() && index < 5 {
             return true
         }
         return false

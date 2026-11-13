@@ -66,7 +66,7 @@ func NewOrderHistoryEntity() *OrderHistoryEntity {
 }
 
 
-func (this *OrderHistoryEntity) Insert_1(userName string, order IOrder) {
+func (this *OrderHistoryEntity) Insert_Java(userName string, order IOrder) {
         var vector IBasicArrayList = NewBasicArrayListD(); _ = vector
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -74,7 +74,7 @@ func (this *OrderHistoryEntity) Insert_1(userName string, order IOrder) {
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.Put("Command Failed: " + fmt.Sprint(vector), this, AbSqlBean_INSERT, e)
+                this.LogUtil.Put("Command Failed: " + fmt.Sprint(vector), this, this.INSERT, e)
             }
                 }
             }()
@@ -165,7 +165,7 @@ func (this *OrderHistoryEntity) Insert_1(userName string, order IOrder) {
             vector.Add(order.GetStoreCancelComments())
             this.Insert(vector)
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, AbSqlBean_INSERT)
+                this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, this.INSERT)
             }
             return
         }(); tryControl1 == 1 {
@@ -173,36 +173,21 @@ func (this *OrderHistoryEntity) Insert_1(userName string, order IOrder) {
         }
 }
 
-// Java overloads of OrderHistoryEntity.insert
-func (this *OrderHistoryEntity) Insert(args ...any) {
-    for pass := 0; pass < 2; pass++ {
-        if len(args) == 2 && Java_IsArg[string](args[0], pass) && Java_IsArg[IOrder](args[1], pass) {
-            this.Insert_1(Java_Arg[string](args[0]), Java_Arg[IOrder](args[1]))
-            return
-        }
-        if len(args) == 1 && Java_IsArg[IBasicArrayList](args[0], pass) {
-            this.Insert_2(Java_Arg[IBasicArrayList](args[0]))
-            return
-        }
-    }
-    panic("No Java overload of OrderHistoryEntity.insert for the arguments")
-}
 
-
-func (this *OrderHistoryEntity) Insert_2(values IBasicArrayList) {
+func (this *OrderHistoryEntity) Insert(values IBasicArrayList) {
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.Put(this.CommonStrings.FAILURE, this, AbSqlBean_INSERT, e)
+                this.LogUtil.Put(this.CommonStrings.FAILURE, this, this.INSERT, e)
             }
                 }
             }()
             this.AbSqlBean.Insert(values)
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, AbSqlBean_INSERT)
+                this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, this.INSERT)
             }
             return
         }(); tryControl1 == 1 {
@@ -271,7 +256,7 @@ func (this *OrderHistoryEntity) GetStoreOrders(storeFrontInterface StoreFrontInt
         var orderHashMapVector IBasicArrayList = this.AbSqlBean.GetRows(whereHashMap); _ = orderHashMapVector
         var size int = orderHashMapVector.Size(); _ = size
         for i := int(0); i < size; i++ {
-            var orderReviewHashMap *HashMap = any(orderHashMapVector.Get(i)).(*HashMap); _ = orderReviewHashMap
+            var orderReviewHashMap *HashMap = func() *HashMap { value := any(orderHashMapVector.Get(i)); if value == nil { var zero *HashMap; return zero }; return value.(*HashMap) }(); _ = orderReviewHashMap
             var orderReview *OrderHistory = NewOrderHistory(NewBasket(), orderReviewHashMap); _ = orderReview
             orderReviewVector.Add(orderReview)
         }
@@ -287,7 +272,7 @@ func (this *OrderHistoryEntity) GetOrders_1(userName string) IBasicArrayList {
         var orderHashMapVector IBasicArrayList = this.AbSqlBean.GetRows(whereHashMap); _ = orderHashMapVector
         var size int = orderHashMapVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var orderReviewHashMap *HashMap = any(orderHashMapVector.Get(index)).(*HashMap); _ = orderReviewHashMap
+            var orderReviewHashMap *HashMap = func() *HashMap { value := any(orderHashMapVector.Get(index)); if value == nil { var zero *HashMap; return zero }; return value.(*HashMap) }(); _ = orderReviewHashMap
             var orderReview *OrderHistory = NewOrderHistory(NewBasket(), orderReviewHashMap); _ = orderReview
             orderReviewVector.Add(orderReview)
         }
@@ -319,7 +304,7 @@ func (this *OrderHistoryEntity) GetOrders_2(status string, fromDate string, toDa
         var orderHashMapVector IBasicArrayList = this.AbSqlBean.GetRowsWhereBetween(whereHashMap, OrderHistoryData_ORDERDATE, fromDate, toDate); _ = orderHashMapVector
         var size int = orderHashMapVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var orderReviewHashMap *HashMap = any(orderHashMapVector.Get(index)).(*HashMap); _ = orderReviewHashMap
+            var orderReviewHashMap *HashMap = func() *HashMap { value := any(orderHashMapVector.Get(index)); if value == nil { var zero *HashMap; return zero }; return value.(*HashMap) }(); _ = orderReviewHashMap
             var orderReview *OrderHistory = NewOrderHistory(NewBasket(), orderReviewHashMap); _ = orderReview
             orderReviewVector.Add(orderReview)
         }
@@ -333,7 +318,7 @@ func (this *OrderHistoryEntity) GetOrders_3(fromDate string, toDate string) IBas
         var orderHashMapVector IBasicArrayList = this.AbSqlBean.GetRowsWhereBetween(OrderHistoryData_ORDERDATE, fromDate, toDate); _ = orderHashMapVector
         var size int = orderHashMapVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var orderReviewHashMap *HashMap = any(orderHashMapVector.Get(index)).(*HashMap); _ = orderReviewHashMap
+            var orderReviewHashMap *HashMap = func() *HashMap { value := any(orderHashMapVector.Get(index)); if value == nil { var zero *HashMap; return zero }; return value.(*HashMap) }(); _ = orderReviewHashMap
             var orderReview *OrderHistory = NewOrderHistory(NewBasket(), orderReviewHashMap); _ = orderReview
             orderReviewVector.Add(orderReview)
         }
@@ -442,7 +427,7 @@ func (this *OrderHistoryEntity) CreateTableStatement() string {
 }
 
 
-func (this *OrderHistoryEntity) CreateTable() string {
+func (this *OrderHistoryEntity) CreateTable_Java() string {
         return this.AbSqlBean.CreateTable(this.CreateTableStatement())
 }
 

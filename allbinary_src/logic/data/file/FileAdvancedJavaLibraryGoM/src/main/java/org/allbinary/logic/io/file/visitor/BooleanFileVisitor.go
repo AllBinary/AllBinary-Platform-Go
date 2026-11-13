@@ -78,7 +78,7 @@ func NewBooleanFileVisitor(filterStringBasicArrayList IBasicArrayList) *BooleanF
 
 
 func (this *BooleanFileVisitor) Visit_1(anyType any) any {
-        return any(this.Visit(any(anyType).(*AbFile)).(any)).(any)
+        return func() any { value := any(this.Visit(func() *AbFile { value := any(anyType); if value == nil { var zero *AbFile; return zero }; return value.(*AbFile) }()).(any)); if value == nil { var zero any; return zero }; return value.(any) }()
 }
 
 // Java overloads of BooleanFileVisitor.visit
@@ -103,7 +103,7 @@ func (this *BooleanFileVisitor) Visit_2(file *AbFile) bool {
         var size int = list.Size(); _ = size
         var nextFileFilterString string; _ = nextFileFilterString
         for index := int(0); index < size; index++ {
-            nextFileFilterString = any(list.Get(index)).(string)
+            nextFileFilterString = func() string { value := any(list.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }()
             if this.Visit(file, nextFileFilterString).(bool) {
                 return true
             }

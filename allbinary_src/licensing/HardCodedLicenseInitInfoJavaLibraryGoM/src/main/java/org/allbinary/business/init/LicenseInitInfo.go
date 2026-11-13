@@ -67,7 +67,7 @@ func (this *LicenseInitInfo) GetLicenseId() string {
 
 
 func (this *LicenseInitInfo) GetServer(index int) string {
-        return any(this.ServerList.Get(index)).(string)
+        return func() string { value := any(this.ServerList.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 

@@ -76,7 +76,7 @@ func (this *XmlValidationTransformTag) IsValid() bool {
             }()
             var helperClass reflect.Type = reflect.TypeOf(this.GetHelper()); _ = helperClass
             var method *Method = helperClass.GetMethod(this.CommonStrings.IS_VALID, nil); _ = method
-            var result bool = any(method.Invoke(this.GetHelper(), nil)).(bool); _ = result
+            var result bool = func() bool { value := any(method.Invoke(this.GetHelper(), nil)); if value == nil { var zero bool; return zero }; return value.(bool) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {

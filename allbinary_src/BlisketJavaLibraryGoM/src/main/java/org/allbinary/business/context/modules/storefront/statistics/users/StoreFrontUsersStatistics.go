@@ -65,7 +65,7 @@ func NewStoreFrontUsersStatistics(storeFrontInterface StoreFrontInterface) *Stor
         this.TotalNumberOfUsers = int64(userVector.Size())
         var size int = userVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var userInterface UserInterface = any(userVector.Get(index)).(UserInterface); _ = userInterface
+            var userInterface UserInterface = func() UserInterface { value := any(userVector.Get(index)); if value == nil { var zero UserInterface; return zero }; return value.(UserInterface) }(); _ = userInterface
             var nextUserRole IUserRole = userInterface.GetRole(); _ = nextUserRole
             var currentNumberOfUsersForRole int64 = this.GetNewTotal(nextUserRole); _ = currentNumberOfUsersForRole
             this.TotalUsersByRoleHashMap.Put(nextUserRole, currentNumberOfUsersForRole)
@@ -75,7 +75,7 @@ func NewStoreFrontUsersStatistics(storeFrontInterface StoreFrontInterface) *Stor
 
 
 func (this *StoreFrontUsersStatistics) GetNewTotal(userRole IUserRole) int64 {
-        var numberOfUsersForRoleLong int64 = any(this.TotalUsersByRoleHashMap.Get(userRole)).(int64); _ = numberOfUsersForRoleLong
+        var numberOfUsersForRoleLong int64 = func() int64 { value := any(this.TotalUsersByRoleHashMap.Get(userRole)); if value == nil { var zero int64; return zero }; return value.(int64) }(); _ = numberOfUsersForRoleLong
         if numberOfUsersForRoleLong == 0 {
             numberOfUsersForRoleLong = int64(0)
         }
@@ -89,7 +89,7 @@ func (this *StoreFrontUsersStatistics) GetNumberOfUsers() int64 {
 
 
 func (this *StoreFrontUsersStatistics) GetNumberOfUsersByRole(role string) int64 {
-        var totalForRole int64 = any(this.TotalUsersByRoleHashMap.Get(role)).(int64); _ = totalForRole
+        var totalForRole int64 = func() int64 { value := any(this.TotalUsersByRoleHashMap.Get(role)); if value == nil { var zero int64; return zero }; return value.(int64) }(); _ = totalForRole
         return totalForRole
 }
 
@@ -102,8 +102,8 @@ func (this *StoreFrontUsersStatistics) ToHashMap() *HashMap {
         var userRoleArray []any = setOfUserRoles.ToArray(); _ = userRoleArray
         var size int = len(userRoleArray); _ = size
         for index := int(0); index < size; index++ {
-            nextUserRole = any(userRoleArray[index]).(IUserRole)
-            var totalForRole int64 = any(this.TotalUsersByRoleHashMap.Get(nextUserRole)).(int64); _ = totalForRole
+            nextUserRole = func() IUserRole { value := any(userRoleArray[index]); if value == nil { var zero IUserRole; return zero }; return value.(IUserRole) }()
+            var totalForRole int64 = func() int64 { value := any(this.TotalUsersByRoleHashMap.Get(nextUserRole)); if value == nil { var zero int64; return zero }; return value.(int64) }(); _ = totalForRole
             hashMap.Put(fmt.Sprint(nextUserRole), fmt.Sprint(totalForRole))
         }
         return hashMap

@@ -68,9 +68,9 @@ func (this *DropLayerProcessor) Process(allBinaryLayerManager IAllBinaryLayerMan
         var layerInterface IAllBinaryLayer; _ = layerInterface
         var dropLayerInterface DropLayerInterface; _ = dropLayerInterface
         for index := int(0); index < size; index++ {
-            layerInterface = any(list.BasicArrayList_().ObjectArray[index]).(IAllBinaryLayer)
-            dropLayerInterface = any(layerInterface).(DropLayerInterface)
-            layerInterface = any(dropLayerInterface.GetDroppedLayer()).(IAllBinaryLayer)
+            layerInterface = func() IAllBinaryLayer { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }()
+            dropLayerInterface = func() DropLayerInterface { value := any(layerInterface); if value == nil { var zero DropLayerInterface; return zero }; return value.(DropLayerInterface) }()
+            layerInterface = func() IAllBinaryLayer { value := any(dropLayerInterface.GetDroppedLayer()); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }()
             allBinaryLayerManager.Append(layerInterface)
         }
         list.Clear()

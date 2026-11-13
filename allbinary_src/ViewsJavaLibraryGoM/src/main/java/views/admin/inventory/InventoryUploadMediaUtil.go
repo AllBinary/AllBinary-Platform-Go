@@ -95,7 +95,7 @@ func (this *InventoryUploadMediaUtil) SaveFiles(byteArray []int8, fileName strin
         }
         var fileUtil *FileUtil = FileUtil_GetInstance(); _ = fileUtil
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-        stringBuffer.Append(URLGLOBALS.GetWebappPath())
+        stringBuffer.Append(URLGLOBALS_GetWebappPath())
         stringBuffer.Append(this.StoreFrontInterface.GetCurrentHostNamePath())
         stringBuffer.Append(this.ItemInterface.GetCategory())
         var fullPath string = fmt.Sprint(stringBuffer); _ = fullPath
@@ -140,7 +140,7 @@ func (this *InventoryUploadMediaUtil) SaveFiles(byteArray []int8, fileName strin
             }
             if isMediaResizable {
                 if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
-                    this.LogUtil.PutF("Saving Small Image: " + fmt.Sprint(this.ItemInterface.GetSmallImage()), this, "saveFiles()")
+                    this.LogUtil.PutF("Saving Small Image: " + this.ItemInterface.GetSmallImage(), this, "saveFiles()")
                 }
                 this.MediaUtil.SaveImageFile(originalImageFile, this.ItemInterface.GetSmallImage(), fullPath, mediaData, this.SMALLWIDTH, this.SMALLHEIGHT)
                 this.MediaUtil.SaveImageFile(originalImageFile, this.ItemInterface.GetMediumImage(), fullPath, mediaData, this.MEDIUMWIDTH, this.MEDIUMHEIGHT)
@@ -159,7 +159,7 @@ func (this *InventoryUploadMediaUtil) SaveFiles(byteArray []int8, fileName strin
                 }
                 if isConvertable {
                     if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
-                        this.LogUtil.PutF("Saving Small Image: " + fmt.Sprint(this.ItemInterface.GetSmallImage()), this, "saveFiles()")
+                        this.LogUtil.PutF("Saving Small Image: " + this.ItemInterface.GetSmallImage(), this, "saveFiles()")
                     }
                     this.MediaUtil.SaveImageFile(originalImageFile, this.ItemInterface.GetSmallImage(), fullPath, defaultMediaData, this.SMALLWIDTH, this.SMALLHEIGHT)
                     this.MediaUtil.SaveImageFile(originalImageFile, this.ItemInterface.GetMediumImage(), fullPath, defaultMediaData, this.MEDIUMWIDTH, this.MEDIUMHEIGHT)

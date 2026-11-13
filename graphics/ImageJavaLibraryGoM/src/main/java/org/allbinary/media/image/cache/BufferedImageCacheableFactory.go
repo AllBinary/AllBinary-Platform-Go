@@ -56,6 +56,6 @@ func NewBufferedImageCacheableFactory() *BufferedImageCacheableFactory {
 
 
 func (this *BufferedImageCacheableFactory) GetInstance(key any) CacheableInterface {
-        return NewBufferedImageCacheable(any(key).(*BufferedImageInfo))
+        return NewBufferedImageCacheable(func() *BufferedImageInfo { value := any(key); if value == nil { var zero *BufferedImageInfo; return zero }; return value.(*BufferedImageInfo) }())
 }
 

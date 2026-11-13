@@ -57,7 +57,7 @@ func CancelTouchButtonInputFactory_GetInstance() *CancelTouchButtonInputFactory 
         if CancelTouchButtonInputFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
             CancelTouchButtonInputFactory_Instance = NewCancelTouchButtonInputFactory()
         }
-        return any(CancelTouchButtonInputFactory_Instance).(*CancelTouchButtonInputFactory)
+        return func() *CancelTouchButtonInputFactory { value := any(CancelTouchButtonInputFactory_Instance); if value == nil { var zero *CancelTouchButtonInputFactory; return zero }; return value.(*CancelTouchButtonInputFactory) }()
 }
 
 

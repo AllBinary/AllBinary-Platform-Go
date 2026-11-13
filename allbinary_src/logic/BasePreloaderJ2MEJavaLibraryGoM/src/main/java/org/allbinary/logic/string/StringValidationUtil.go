@@ -102,7 +102,7 @@ func (this *StringValidationUtil) IsNumberFromChar(digit rune) bool {
 
 
 func (this *StringValidationUtil) IsValidRequired(value string, min_ int, max_ int) bool {
-        if value == "" || len(value) < min_ || len(value) > max_ {
+        if len(value) < min_ || len(value) > max_ {
             return false
         }
         return true
@@ -121,7 +121,7 @@ func (this *StringValidationUtil) IsValidRequiredNumber(value string, min_ int, 
 
 
 func (this *StringValidationUtil) IsValidNotRequired(value string, min_ int, max_ int) bool {
-        if value != "" {
+        if len(value) > 0 {
             if len(value) < min_ || len(value) > max_ {
                 return false
             }
@@ -131,7 +131,7 @@ func (this *StringValidationUtil) IsValidNotRequired(value string, min_ int, max
 
 
 func (this *StringValidationUtil) IsValidNotRequiredNumber(value string, min_ int, max_ int) bool {
-        if value != "" {
+        if len(value) > 0 {
             if this.TsUtil.CompareTo(value, this.StringUtil.NULL_STRING) == 0 || len(value) < min_ || len(value) > max_ {
                 return false
             }
@@ -144,7 +144,7 @@ func (this *StringValidationUtil) IsValidNotRequiredNumber(value string, min_ in
 
 
 func (this *StringValidationUtil) IsEmpty(string_ string) bool {
-        if string_ != "" && this.TsUtil.CompareTo(string_, this.StringUtil.NULL_STRING) != 0 && this.TsUtil.CompareTo(string_, this.StringUtil.EMPTY_STRING) != 0 {
+        if this.TsUtil.CompareTo(string_, this.StringUtil.NULL_STRING) != 0 && this.TsUtil.CompareTo(string_, this.StringUtil.EMPTY_STRING) != 0 {
             return false
         } else {
             return true

@@ -79,8 +79,8 @@ func HelperFactory_GetInstance_1(abeClientInformation AbeClientInformationInterf
             var abeFactory *AbeFactory = AbeFactory_GetInstance(); _ = abeFactory
             classes[0] = reflect.TypeOf(hashMap)
             classes[1] = abeFactory.GetClass(abeClientInformation, "javax.servlet.http.HttpServletRequest")
-            params[0] = any(hashMap).(any)
-            params[1] = any(httpServletRequest).(any)
+            params[0] = func() any { value := any(hashMap); if value == nil { var zero any; return zero }; return value.(any) }()
+            params[1] = func() any { value := any(httpServletRequest); if value == nil { var zero any; return zero }; return value.(any) }()
             var anyType any = abeFactory.GetInstance(abeClientInformation, className, classes, params); _ = anyType
             tryControl1, tryResult1 = 1, anyType; return
             return
@@ -130,8 +130,8 @@ func HelperFactory_GetInstance_2(abeClientInformation AbeClientInformationInterf
             var abeFactory *AbeFactory = AbeFactory_GetInstance(); _ = abeFactory
             classes[0] = reflect.TypeOf(hashMap)
             classes[1] = abeFactory.GetClass(abeClientInformation, "javax.servlet.jsp.PageContext")
-            params[0] = any(hashMap).(any)
-            params[1] = any(pageContext).(any)
+            params[0] = func() any { value := any(hashMap); if value == nil { var zero any; return zero }; return value.(any) }()
+            params[1] = func() any { value := any(pageContext); if value == nil { var zero any; return zero }; return value.(any) }()
             var anyType any = abeFactory.GetInstance(abeClientInformation, className, classes, params); _ = anyType
             tryControl1, tryResult1 = 1, anyType; return
             return
@@ -163,9 +163,9 @@ func HelperFactory_GetInstance_3(abeClientInformation AbeClientInformationInterf
             classes[0] = reflect.TypeOf(hashMap)
             classes[1] = reflect.TypeOf(specialhashMap)
             classes[2] = abeFactory.GetClass(abeClientInformation, "javax.servlet.jsp.PageContext")
-            params[0] = any(hashMap).(any)
-            params[1] = any(specialhashMap).(any)
-            params[2] = any(pageContext).(any)
+            params[0] = func() any { value := any(hashMap); if value == nil { var zero any; return zero }; return value.(any) }()
+            params[1] = func() any { value := any(specialhashMap); if value == nil { var zero any; return zero }; return value.(any) }()
+            params[2] = func() any { value := any(pageContext); if value == nil { var zero any; return zero }; return value.(any) }()
             var anyType any = abeFactory.GetInstance(abeClientInformation, className, classes, params); _ = anyType
             tryControl1, tryResult1 = 1, anyType; return
             return

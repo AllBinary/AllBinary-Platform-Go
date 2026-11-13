@@ -44,7 +44,7 @@ var _ = unicode.IsDigit
 
 type Sound struct {
     Resource string
-    Player *Player
+    Player Player
 }
 
 // Implements SoundInterface, Runnable
@@ -53,8 +53,8 @@ type Sound struct {
 type ISound interface {
     Sound_() *Sound
     GetResource() string
-    GetPlayerP() *Player
-    SetPlayerP(player *Player)
+    GetPlayerP() Player
+    SetPlayerP(player Player)
     Init()
     GetDuration() int
     Run()
@@ -84,12 +84,12 @@ func (this *Sound) GetResource() string {
 }
 
 
-func (this *Sound) GetPlayerP() *Player {
+func (this *Sound) GetPlayerP() Player {
         return this.Player
 }
 
 
-func (this *Sound) SetPlayerP(player *Player) {
+func (this *Sound) SetPlayerP(player Player) {
         this.Player = player
 }
 

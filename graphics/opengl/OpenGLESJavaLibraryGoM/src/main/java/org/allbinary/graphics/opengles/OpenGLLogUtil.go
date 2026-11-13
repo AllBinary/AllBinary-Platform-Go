@@ -56,14 +56,14 @@ func OpenGLLogUtil_GetInstance() *OpenGLLogUtil {
 
 func (this *OpenGLLogUtil) LogError_1(gl GL10) {
         var error_ int = gl.GlGetError(); _ = error_
-        if error_ != GL10.GL_NO_ERROR {
+        if error_ != GL10_GL_NO_ERROR {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             stringBuffer.Append(OpenGLStrings_GetInstance().GL_ERROR_LABEL)
             stringBuffer.Appendint(error_)
             if error_ == 1281 {
                 stringBuffer.Append(this.MAX_TEXTURE)
                 var maxTextureSize []int = make([]int, 1); _ = maxTextureSize
-                gl.GlGetIntegerv(GL10.GL_MAX_TEXTURE_SIZE, maxTextureSize, 0)
+                gl.GlGetIntegerv(GL10_GL_MAX_TEXTURE_SIZE, maxTextureSize, 0)
                 stringBuffer.Appendint(maxTextureSize[0])
             }
             if error_ == 1280 {
@@ -92,14 +92,14 @@ func (this *OpenGLLogUtil) LogError(args ...any) {
 
 func (this *OpenGLLogUtil) LogError_2(gl GL10, image IImage) {
         var error_ int = gl.GlGetError(); _ = error_
-        if error_ != GL10.GL_NO_ERROR {
+        if error_ != GL10_GL_NO_ERROR {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             stringBuffer.Append(OpenGLStrings_GetInstance().GL_ERROR_LABEL)
             stringBuffer.Appendint(error_)
             if error_ == 1281 {
                 stringBuffer.Append(this.MAX_TEXTURE)
                 var maxTextureSize []int = make([]int, 1); _ = maxTextureSize
-                gl.GlGetIntegerv(GL10.GL_MAX_TEXTURE_SIZE, maxTextureSize, 0)
+                gl.GlGetIntegerv(GL10_GL_MAX_TEXTURE_SIZE, maxTextureSize, 0)
                 stringBuffer.Appendint(maxTextureSize[0])
             }
             stringBuffer.Append(this.IMAGE)

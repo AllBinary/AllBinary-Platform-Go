@@ -84,7 +84,7 @@ func NewUserName_1() *UserName {
 func NewUserName_2(hashMap *HashMap) *UserName {
     this := &UserName{}
     this.initFields()
-        this.UserName = any(hashMap.Get(UserData_USERNAME)).(string)
+        this.UserName = func() string { value := any(hashMap.Get(UserData_USERNAME)); if value == nil { var zero string; return zero }; return value.(string) }()
     return this
 }
 

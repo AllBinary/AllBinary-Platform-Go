@@ -51,7 +51,7 @@ func NewStupidTimer() *StupidTimer {
 
 
 func (this *StupidTimer) VisitBool(visitorInterface IVisitor) bool {
-        var result bool = any(visitorInterface.Visit(this.NullUtil.NULL_OBJECT)).(bool); _ = result
+        var result bool = func() bool { value := any(visitorInterface.Visit(this.NullUtil.NULL_OBJECT)); if value == nil { var zero bool; return zero }; return value.(bool) }(); _ = result
         var result2 bool = result; _ = result2
         return result2
 }

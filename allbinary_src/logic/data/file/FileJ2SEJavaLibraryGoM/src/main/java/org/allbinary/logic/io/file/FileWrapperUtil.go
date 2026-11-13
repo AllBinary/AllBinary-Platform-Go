@@ -64,7 +64,7 @@ func FileWrapperUtil_WrapFiles(files []any) []*AbFile {
             }()
             var abFileArray []*AbFile = make([]*AbFile, len(files)); _ = abFileArray
             for index := int(len(files) - 1); index >= 0; index-- {
-                abFileArray[index] = NewAbFile(any(files[index]).(*File))
+                abFileArray[index] = NewAbFile(func() *File { value := any(files[index]); if value == nil { var zero *File; return zero }; return value.(*File) }())
             }
             tryControl1, tryResult1 = 1, abFileArray; return
             return

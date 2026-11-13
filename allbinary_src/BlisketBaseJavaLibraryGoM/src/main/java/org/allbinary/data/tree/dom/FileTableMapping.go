@@ -64,7 +64,7 @@ func NewFileTableMapping(file *AbFile) *FileTableMapping {
 
 // throws Exception
 func (this *FileTableMapping) GetKey() any {
-        return any(this.File.GetPath()).(any)
+        return func() any { value := any(this.File.GetPath()); if value == nil { var zero any; return zero }; return value.(any) }()
 }
 
 

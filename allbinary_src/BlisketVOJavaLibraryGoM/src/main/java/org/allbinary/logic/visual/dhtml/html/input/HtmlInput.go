@@ -106,8 +106,8 @@ func (this *HtmlInput) ToString() string {
         result += this.Name
         result += "\" "
         for i := int(0); i < attributeSize; i++ {
-            var key string = any(attributeKeys[i]).(string); _ = key
-            var value string = any(this.OtherAttributes.Get(key)).(string); _ = value
+            var key string = func() string { value := any(attributeKeys[i]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = key
+            var value string = func() string { value := any(this.OtherAttributes.Get(key)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = value
             if value != "" && strings.Compare(value, stringUtil.EMPTY_STRING) != 0 {
                 result += key
                 result += "=\""

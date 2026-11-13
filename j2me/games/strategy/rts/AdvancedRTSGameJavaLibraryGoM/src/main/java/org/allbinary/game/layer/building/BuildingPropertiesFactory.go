@@ -99,7 +99,7 @@ func (this *BuildingPropertiesFactory) GetDamageFloaters(buildingLayer *Building
 func (this *BuildingPropertiesFactory) GetHealthBar(buildingLayer *BuildingLayer) IPaintable {
         var healthBar IPaintable = NullPaintable_GetInstance(); _ = healthBar
         if Features_GetInstance().IsFeature(GameFeatureFactory_GetInstance().HEALTH_BARS) {
-            healthBar = NewHealthBar(buildingLayer, buildingLayer.GetHealthInterface(), NewHealthBarTwodAnimation(any(buildingLayer).(IAllBinaryLayer), BasicHudFactory_GetInstance().BOTTOMLEFT), -1)
+            healthBar = NewHealthBar(buildingLayer, buildingLayer.GetHealthInterface(), NewHealthBarTwodAnimation(func() IAllBinaryLayer { value := any(buildingLayer); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }(), BasicHudFactory_GetInstance().BOTTOMLEFT), -1)
         }
         return healthBar
 }

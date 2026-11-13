@@ -87,3 +87,13 @@ func (this *RectangleAnimation) SetHeight(height int) {
         this.Height = height
 }
 
+
+func (this *RectangleAnimation) GetBasicColorP() *BasicColor {
+        return this.Animation.GetBasicColorP()
+}
+
+
+func (this *RectangleAnimation) SetBasicColorP(basicColor *BasicColor) {
+        this.Animation.SetBasicColorP(basicColor)
+}
+

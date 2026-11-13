@@ -63,7 +63,7 @@ func TrackballMotionGestureFactory_GetInstance() *TrackballMotionGestureFactory 
         if TrackballMotionGestureFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
             TrackballMotionGestureFactory_Instance = NewTrackballMotionGestureFactory()
         }
-        return any(TrackballMotionGestureFactory_Instance).(*TrackballMotionGestureFactory)
+        return func() *TrackballMotionGestureFactory { value := any(TrackballMotionGestureFactory_Instance); if value == nil { var zero *TrackballMotionGestureFactory; return zero }; return value.(*TrackballMotionGestureFactory) }()
 }
 
 

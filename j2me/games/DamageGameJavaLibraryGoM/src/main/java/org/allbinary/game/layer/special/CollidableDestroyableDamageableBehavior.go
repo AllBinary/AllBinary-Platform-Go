@@ -85,8 +85,8 @@ func (this *CollidableDestroyableDamageableBehavior) IsCollision(ownerLayer ICol
 
 // throws Exception
 func (this *CollidableDestroyableDamageableBehavior) Collide(ownerLayer ICollidableCompositeLayer, collidableInterfaceCompositeInterface ICollidableCompositeLayer) {
-        var ownerCollidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer = any(ownerLayer).(ICollidableDestroyableDamageableLayer); _ = ownerCollidableDestroyableDamageableLayer
-        var collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer = any(collidableInterfaceCompositeInterface).(ICollidableDestroyableDamageableLayer); _ = collidableDestroyableDamageableLayer
+        var ownerCollidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer = func() ICollidableDestroyableDamageableLayer { value := any(ownerLayer); if value == nil { var zero ICollidableDestroyableDamageableLayer; return zero }; return value.(ICollidableDestroyableDamageableLayer) }(); _ = ownerCollidableDestroyableDamageableLayer
+        var collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer = func() ICollidableDestroyableDamageableLayer { value := any(collidableInterfaceCompositeInterface); if value == nil { var zero ICollidableDestroyableDamageableLayer; return zero }; return value.(ICollidableDestroyableDamageableLayer) }(); _ = collidableDestroyableDamageableLayer
         ownerCollidableDestroyableDamageableLayer.Damage(collidableDestroyableDamageableLayer.GetDamage(0), 0)
 }
 

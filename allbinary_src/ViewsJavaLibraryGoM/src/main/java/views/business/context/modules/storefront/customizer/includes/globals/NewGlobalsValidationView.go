@@ -82,7 +82,7 @@ func (this *NewGlobalsValidationView) IsValid() bool {
                 }
             }()
             {
-                CustomizerUtil_GetInstance().Insert(this.GetTransformInfoInterface(), any(this).(DomNodeInterface))
+                CustomizerUtil_GetInstance().Insert(this.GetTransformInfoInterface(), func() DomNodeInterface { value := any(this); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
             }
             tryControl1, tryResult1 = 1, true; return
             return
@@ -128,5 +128,11 @@ func (this *NewGlobalsValidationView) ToValidationInfoNode(document *Document) *
 // throws Exception
 func (this *NewGlobalsValidationView) View() string {
         return this.Views.ValidationOnlyTempUtil.GetInstance().View(this)
+}
+
+
+// throws Exception
+func (this *NewGlobalsValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.GlobalsView.GetTransformInfoInterface()
 }
 

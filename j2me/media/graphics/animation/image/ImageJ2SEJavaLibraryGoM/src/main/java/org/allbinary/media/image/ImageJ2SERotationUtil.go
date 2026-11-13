@@ -69,18 +69,18 @@ func NewImageJ2SERotationUtil() *ImageJ2SERotationUtil {
 }
 
 
-func (this *ImageJ2SERotationUtil) GetRotatedImage(bufferedImage IImage, totalAngle int) *BufferedImage {
+func (this *ImageJ2SERotationUtil) GetRotatedImage(bufferedImage *Image, totalAngle int) *BufferedImage {
         return this.GetRotatedImageRadians(bufferedImage, this.TWO_PIE * float64(totalAngle) / 360.0)
 }
 
 
-func (this *ImageJ2SERotationUtil) GetRotatedImageRadians(bufferedImage IImage, radians float64) *BufferedImage {
+func (this *ImageJ2SERotationUtil) GetRotatedImageRadians(bufferedImage *Image, radians float64) *BufferedImage {
         var newBufferedImage *BufferedImage = this.ImageUtil.Create(bufferedImage.GetWidth(nil), bufferedImage.GetHeight(nil)); _ = newBufferedImage
         return this.DrawRotatedImageRadians(bufferedImage, newBufferedImage, newBufferedImage.CreateGraphics(), radians)
 }
 
 
-func (this *ImageJ2SERotationUtil) DrawRotatedImageRadians(bufferedImage IImage, newBufferedImage *BufferedImage, g *Graphics2D, radians float64) *BufferedImage {
+func (this *ImageJ2SERotationUtil) DrawRotatedImageRadians(bufferedImage *Image, newBufferedImage *BufferedImage, g *Graphics2D, radians float64) *BufferedImage {
         g.Rotate(radians, newBufferedImage.GetWidth(nil) / 2, newBufferedImage.GetHeight(nil) / 2)
         g.DrawImage(bufferedImage, 0, 0, bufferedImage.GetWidth(nil), bufferedImage.GetHeight(nil), nil)
         g.Dispose()
@@ -88,7 +88,7 @@ func (this *ImageJ2SERotationUtil) DrawRotatedImageRadians(bufferedImage IImage,
 }
 
 
-func (this *ImageJ2SERotationUtil) RotateImage(bufferedImage IImage, newBufferedImage *BufferedImage, totalAngle int) *BufferedImage {
+func (this *ImageJ2SERotationUtil) RotateImage(bufferedImage *Image, newBufferedImage *BufferedImage, totalAngle int) *BufferedImage {
         var g *Graphics2D = newBufferedImage.CreateGraphics(); _ = g
         g.SetBackground(this.ImageJ2SEUtil.TRANSPARENT_COLOR)
         g.ClearRect(0, 0, newBufferedImage.GetWidth(), newBufferedImage.GetHeight())
@@ -96,13 +96,13 @@ func (this *ImageJ2SERotationUtil) RotateImage(bufferedImage IImage, newBuffered
 }
 
 
-func (this *ImageJ2SERotationUtil) CreateRotatedImage(bufferedImage IImage, newBufferedImage *BufferedImage, totalAngle int) *BufferedImage {
+func (this *ImageJ2SERotationUtil) CreateRotatedImage(bufferedImage *Image, newBufferedImage *BufferedImage, totalAngle int) *BufferedImage {
         var g *Graphics2D = newBufferedImage.CreateGraphics(); _ = g
         return this.DrawRotatedImageRadians(bufferedImage, newBufferedImage, g, this.TWO_PIE * float64(totalAngle) / 360.0)
 }
 
 
-func (this *ImageJ2SERotationUtil) GetRotatedImages(bufferedImage IImage, numberOfFrames int, totalAngle int) []*BufferedImage {
+func (this *ImageJ2SERotationUtil) GetRotatedImages(bufferedImage *Image, numberOfFrames int, totalAngle int) []*BufferedImage {
         var bufferedImageArray []*BufferedImage = make([]*BufferedImage, numberOfFrames); _ = bufferedImageArray
         var arc float64 = (this.TWO_PIE) * float64(totalAngle) / 360.0; _ = arc
         var size int = len(bufferedImageArray); _ = size

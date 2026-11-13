@@ -93,3 +93,9 @@ func (this *SelectNewValidationView) View() string {
         return NewSelectNewView(this.GetTransformInfoInterface()).View()
 }
 
+
+// throws Exception
+func (this *SelectNewValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.HttpStoreComponentView.GetTransformInfoInterface()
+}
+

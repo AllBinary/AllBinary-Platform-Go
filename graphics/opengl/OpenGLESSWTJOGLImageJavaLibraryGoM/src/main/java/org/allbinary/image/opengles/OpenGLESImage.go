@@ -121,17 +121,17 @@ func (this *OpenGLESImage) InitTexture(gl GL10) bool {
         if !OpenGLESImage_Texture2dList.Contains(this) {
             OpenGLESImage_Texture2dList.Add(this)
             var textures []int = make([]int, 1); _ = textures
-            gl.GlEnable(Image_GL10.GL_TEXTURE_2D)
+            gl.GlEnable(GL10_GL_TEXTURE_2D)
             if this.OpenGLESImageProperties.TextureID != -1 {
                 textures[0] = this.OpenGLESImageProperties.TextureID
                 gl.GlDeleteTextures(1, textures, 0)
             }
             gl.GlGenTextures(1, textures, 0)
             this.OpenGLESImageProperties.TextureID = textures[0]
-            gl.GlBindTexture(Image_GL10.GL_TEXTURE_2D, this.OpenGLESImageProperties.TextureID)
-            gl.GlTexParameterf(Image_GL10.GL_TEXTURE_2D, Image_GL10.GL_TEXTURE_MIN_FILTER, Image_GL10.GL_NEAREST)
-            gl.GlTexParameterf(Image_GL10.GL_TEXTURE_2D, Image_GL10.GL_TEXTURE_WRAP_S, Image_GL10.GL_CLAMP_TO_EDGE)
-            gl.GlTexParameterf(Image_GL10.GL_TEXTURE_2D, Image_GL10.GL_TEXTURE_WRAP_T, Image_GL10.GL_CLAMP_TO_EDGE)
+            gl.GlBindTexture(GL10_GL_TEXTURE_2D, this.OpenGLESImageProperties.TextureID)
+            gl.GlTexParameterf(GL10_GL_TEXTURE_2D, GL10_GL_TEXTURE_MIN_FILTER, GL10_GL_NEAREST)
+            gl.GlTexParameterf(GL10_GL_TEXTURE_2D, GL10_GL_TEXTURE_WRAP_S, GL10_GL_CLAMP_TO_EDGE)
+            gl.GlTexParameterf(GL10_GL_TEXTURE_2D, GL10_GL_TEXTURE_WRAP_T, GL10_GL_CLAMP_TO_EDGE)
             return true
         }
         return false
@@ -153,7 +153,7 @@ func (this *OpenGLESImage) GetType() int {
 
 func (this *OpenGLESImage) ToString() string {
         var graphicsStrings *GraphicsStrings = GraphicsStrings_GetInstance(); _ = graphicsStrings
-        return fmt.Sprint(NewStringMaker().Append(this.GetName()).Append(this.Image.ToString()).Append(graphicsStrings.OPACITY).Appendfloat(this.OpenGLESImageProperties.Alphaf))
+        return fmt.Sprint(NewStringMaker().Append(this.GetName()).Append(Java_ObjectToString(this)).Append(graphicsStrings.OPACITY).Appendfloat(this.OpenGLESImageProperties.Alphaf))
 }
 
 func (this *OpenGLESImage) String() string {

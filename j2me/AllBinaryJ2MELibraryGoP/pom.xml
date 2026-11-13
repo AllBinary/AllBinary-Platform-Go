@@ -43,7 +43,7 @@
         <module>../AllBinaryJ2MELibraryGoM</module>
         <module>../NullJ2MELibraryGoM</module>
                 
-        <module>../AllBinaryOptionalLibraryPOGoM</module>
+        <module>../AllBinaryOptionalLibraryPOM</module>
     </modules>
 
 </project>

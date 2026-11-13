@@ -156,7 +156,7 @@ func (this *MetasValidation) ToValidationInfoNode(document *Document) *Node {
 // throws Exception
 func (this *MetasValidation) ToXmlNode(document *Document) *Node {
         var node *Node = document.CreateElement(HtmlMetasData_GetInstance().NAME); _ = node
-        var metaArray []*MetaValidation = any(this.MetaValidationVector.ToArrayType(make([]*MetaValidation, this.MetaValidationVector.Size()))).([]*MetaValidation); _ = metaArray
+        var metaArray []*MetaValidation = func() []*MetaValidation { value := any(this.MetaValidationVector.ToArrayType(make([]*MetaValidation, this.MetaValidationVector.Size()))); if value == nil { var zero []*MetaValidation; return zero }; return value.([]*MetaValidation) }(); _ = metaArray
         var size int = len(metaArray); _ = size
         for i := int(0); i < size; i++ {
             var metaValidation *MetaValidation = metaArray[i]; _ = metaValidation

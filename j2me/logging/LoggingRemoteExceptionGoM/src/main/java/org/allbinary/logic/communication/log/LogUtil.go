@@ -86,26 +86,11 @@ func (this *LogUtil) PutL(log *Log) {
 }
 
 
-func (this *LogUtil) PutF_1(specialMessage string, anyType any, functionName string) {
-}
-
-// Java overloads of LogUtil.putF
-func (this *LogUtil) PutF(args ...any) {
-    for pass := 0; pass < 2; pass++ {
-        if len(args) == 3 && Java_IsArg[string](args[0], pass) && Java_IsArg[any](args[1], pass) && Java_IsArg[string](args[2], pass) {
-            this.PutF_1(Java_Arg[string](args[0]), Java_Arg[any](args[1]), Java_Arg[string](args[2]))
-            return
-        }
-        if len(args) == 3 && Java_IsArg[string](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[string](args[2], pass) {
-            this.PutF_2(Java_Arg[string](args[0]), Java_Arg[string](args[1]), Java_Arg[string](args[2]))
-            return
-        }
-    }
-    panic("No Java overload of LogUtil.putF for the arguments")
+func (this *LogUtil) PutF(specialMessage string, anyType any, functionName string) {
 }
 
 
-func (this *LogUtil) PutF_2(specialMessage string, className string, functionName string) {
+func (this *LogUtil) PutFS(specialMessage string, className string, functionName string) {
 }
 
 

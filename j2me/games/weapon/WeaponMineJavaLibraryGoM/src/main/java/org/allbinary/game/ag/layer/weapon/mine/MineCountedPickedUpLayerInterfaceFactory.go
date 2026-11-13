@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type MineCountedPickedUpLayerInterfaceFactory struct {
     CountedPickedUpLayerInterfaceFactory
@@ -86,9 +86,9 @@ func (this *MineCountedPickedUpLayerInterfaceFactory) GetTotal() int {
 
 // throws Exception
 func (this *MineCountedPickedUpLayerInterfaceFactory) GetNextInstance(hashtable *ABHashtable[any, any], x int, y int, z int) IAllBinaryLayer {
-        var sourceLayerInterface IAllBinaryLayer = any(hashtable.Get(any(this.SmallIntegerSingletonFactory.GetAt(0)).(any))).(IAllBinaryLayer); _ = sourceLayerInterface
-        var angle int = any(hashtable.Get(any(this.SmallIntegerSingletonFactory.GetAt(1)).(any))).(int); _ = angle
-        var scoreableInterface ScoreableInterface = any(sourceLayerInterface).(ScoreableInterface); _ = scoreableInterface
+        var sourceLayerInterface IAllBinaryLayer = func() IAllBinaryLayer { value := any(hashtable.Get(func() any { value := any(this.SmallIntegerSingletonFactory.GetAt(0)); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }(); _ = sourceLayerInterface
+        var angle int = func() int { value := any(hashtable.Get(func() any { value := any(this.SmallIntegerSingletonFactory.GetAt(1)); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero int; return zero }; return value.(int) }(); _ = angle
+        var scoreableInterface ScoreableInterface = func() ScoreableInterface { value := any(sourceLayerInterface); if value == nil { var zero ScoreableInterface; return zero }; return value.(ScoreableInterface) }(); _ = scoreableInterface
         return this.WeaponLayerCircularStaticPool.GetInstanceWeaponLayer(sourceLayerInterface, x, y, z, int(angle), 0, this.WeaponProperties, scoreableInterface)
 }
 

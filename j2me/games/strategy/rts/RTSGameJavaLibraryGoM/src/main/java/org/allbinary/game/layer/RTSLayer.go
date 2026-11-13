@@ -232,13 +232,13 @@ func NewRTSLayer(remoteInfo *RemoteInfo, groupInterface []*Group, rootName strin
         this.HealthInterface = healthInterface
         this.RtsFormInput = rtsFormInput
         this.SetPosition(x, y, this.Z)
-        this.VerticleBuildAnimationInterface = any(verticleBuildAnimationInterfaceFactoryInterface.GetInstance(0)).(IIndexedAnimation)
+        this.VerticleBuildAnimationInterface = func() IIndexedAnimation { value := any(verticleBuildAnimationInterfaceFactoryInterface.GetInstance(0)); if value == nil { var zero IIndexedAnimation; return zero }; return value.(IIndexedAnimation) }()
         this.BuildAnimationInterface = buildAnimationInterfaceFactoryInterface.GetInstance(0)
         this.BaseAnimationInterface = baseAnimationInterfaceFactoryInterface.GetInstance(0)
-        this.EmptyAnimationInterface = any(emptyAnimationInterfaceFactoryInterface.GetInstance(0)).(IIndexedAnimation)
-        this.IndexedButShouldBeRotationAnimationInterface = any(animationInterfaceFactoryInterface.GetInstance(0)).(IIndexedAnimation)
+        this.EmptyAnimationInterface = func() IIndexedAnimation { value := any(emptyAnimationInterfaceFactoryInterface.GetInstance(0)); if value == nil { var zero IIndexedAnimation; return zero }; return value.(IIndexedAnimation) }()
+        this.IndexedButShouldBeRotationAnimationInterface = func() IIndexedAnimation { value := any(animationInterfaceFactoryInterface.GetInstance(0)); if value == nil { var zero IIndexedAnimation; return zero }; return value.(IIndexedAnimation) }()
         this.InitAnimationInterface = this.IndexedButShouldBeRotationAnimationInterface
-        this.DestroyAnimationInterface = any(proceduralAnimationInterfaceFactoryInterface.GetInstanceAnimation(this.IndexedButShouldBeRotationAnimationInterface)).(IIndexedAnimation)
+        this.DestroyAnimationInterface = func() IIndexedAnimation { value := any(proceduralAnimationInterfaceFactoryInterface.GetInstanceAnimation(this.IndexedButShouldBeRotationAnimationInterface)); if value == nil { var zero IIndexedAnimation; return zero }; return value.(IIndexedAnimation) }()
         var animation IAnimation = NullAnimationFactory_GetFactoryInstance().GetInstance(0); _ = animation
         this.RangeAnimation = animation
         this.InitRangeAnimation = animation
@@ -253,10 +253,10 @@ func NewRTSLayer(remoteInfo *RemoteInfo, groupInterface []*Group, rootName strin
 // throws Exception
 func (this *RTSLayer) SetAllBinaryGameLayerManager(allBinaryGameLayerManager IAllBinaryGameLayerManager) {
         this.MultiPlayerGameLayer.SetAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        var geographicMapCompositeInterface GeographicMapCompositeInterface = any(this.AllBinaryGameLayerManagerP).(GeographicMapCompositeInterface); _ = geographicMapCompositeInterface
+        var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(this.AllBinaryGameLayerManagerP); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
         var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
         var tiledLayer IAllBinaryTiledLayer = geographicMapInterface.GetAllBinaryTiledLayer(); _ = tiledLayer
-        var viewPosition2 *TileLayerPositionIntoViewPosition = any(this.GetViewPosition()).(*TileLayerPositionIntoViewPosition); _ = viewPosition2
+        var viewPosition2 *TileLayerPositionIntoViewPosition = func() *TileLayerPositionIntoViewPosition { value := any(this.GetViewPosition()); if value == nil { var zero *TileLayerPositionIntoViewPosition; return zero }; return value.(*TileLayerPositionIntoViewPosition) }(); _ = viewPosition2
         viewPosition2.SetTiledLayer(tiledLayer)
         this.UpdateWaypointBehavior(geographicMapInterface)
 }
@@ -270,7 +270,7 @@ func (this *RTSLayer) UpdateWaypointBehavior(geographicMapInterface IBasicGeogra
 
 // throws Exception
 func (this *RTSLayer) Construct(rtsPlayerLayerInterface RTSPlayerLayerInterface) {
-        ViewPositionEventHandler_GetInstance().AddListener(any(this).(IAllBinaryLayer))
+        ViewPositionEventHandler_GetInstance().AddListener(func() IAllBinaryLayer { value := any(this); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }())
         this.AnimationInterface = this.BuildAnimationInterface
         this.HackVerticleBuild = 0
 }
@@ -476,9 +476,9 @@ func (this *RTSLayer) SetAnimationInterface(animationInterface IAnimation) {
 
 // throws Exception
 func (this *RTSLayer) SetTarget(targetGameLayer PathFindingLayerInterface) {
-        var anotherTargetDistance int = this.LayerDistanceUtil.GetDistance(any(this).(IAllBinaryLayer), any(targetGameLayer).(IAllBinaryLayer)); _ = anotherTargetDistance
+        var anotherTargetDistance int = this.LayerDistanceUtil.GetDistance(func() IAllBinaryLayer { value := any(this); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }(), func() IAllBinaryLayer { value := any(targetGameLayer); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }()); _ = anotherTargetDistance
         var waypointBehaviorBase IWaypointBehaviorBase = this.GetWaypointBehavior(); _ = waypointBehaviorBase
-        waypointBehaviorBase.SetTargetWithDistance(any(targetGameLayer).(PathFindingLayerInterface), anotherTargetDistance)
+        waypointBehaviorBase.SetTargetWithDistance(func() PathFindingLayerInterface { value := any(targetGameLayer); if value == nil { var zero PathFindingLayerInterface; return zero }; return value.(PathFindingLayerInterface) }(), anotherTargetDistance)
 }
 
 
@@ -704,7 +704,7 @@ func (this *RTSLayer) GetRootName() string {
 
 
 func (this *RTSLayer) GetRotationAnimationInterface() IRotationAnimation {
-        return any(this.IndexedButShouldBeRotationAnimationInterface).(IRotationAnimation)
+        return func() IRotationAnimation { value := any(this.IndexedButShouldBeRotationAnimationInterface); if value == nil { var zero IRotationAnimation; return zero }; return value.(IRotationAnimation) }()
 }
 
 

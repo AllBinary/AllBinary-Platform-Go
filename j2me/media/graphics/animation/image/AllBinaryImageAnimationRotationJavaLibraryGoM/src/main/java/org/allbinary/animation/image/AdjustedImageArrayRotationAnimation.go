@@ -53,7 +53,7 @@ type AdjustedImageArrayRotationAnimation struct {
 type IAdjustedImageArrayRotationAnimation interface {
     IImageArrayRotationAnimation
     AdjustedImageArrayRotationAnimation_() *AdjustedImageArrayRotationAnimation
-    Init(dx int, dy int)
+    Init_Java(dx int, dy int)
     PaintXY(graphics IGraphics, x int, y int)
     SetDx(dx int)
     GetDx() int
@@ -74,7 +74,7 @@ func (this *AdjustedImageArrayRotationAnimation) initFields() {
 
 // throws Exception
 func AdjustedImageArrayRotationAnimation_CreateAdjustedImageArrayRotationAnimationInfo(anyType any, animationBehavior IAnimationBehavior) IAdjustedImageArrayRotationAnimation {
-        var imageRotationAnimationInfo *ImageArrayRotationAnimationInfo = any(anyType).(*ImageArrayRotationAnimationInfo); _ = imageRotationAnimationInfo
+        var imageRotationAnimationInfo *ImageArrayRotationAnimationInfo = func() *ImageArrayRotationAnimationInfo { value := any(anyType); if value == nil { var zero *ImageArrayRotationAnimationInfo; return zero }; return value.(*ImageArrayRotationAnimationInfo) }(); _ = imageRotationAnimationInfo
         return NewAdjustedImageArrayRotationAnimation(imageRotationAnimationInfo.GetImageArray(), imageRotationAnimationInfo.GetAngleInfoP(), imageRotationAnimationInfo.GetTotalAngle(), imageRotationAnimationInfo.GetDx(), imageRotationAnimationInfo.GetDy(), animationBehavior)
 }
 
@@ -89,13 +89,13 @@ func NewAdjustedImageArrayRotationAnimation(imageArray []IImage, angleInfo *Angl
     this := &AdjustedImageArrayRotationAnimation{}
         this.ImageArrayRotationAnimation = *NewImageArrayRotationAnimation(imageArray, angleInfo, totalAngle, animationBehavior)
         this.initFields()
-        this.Init(dx, dy)
+        this.Init_Java(dx, dy)
     return this
 }
 
 
 // throws Exception
-func (this *AdjustedImageArrayRotationAnimation) Init(dx int, dy int) {
+func (this *AdjustedImageArrayRotationAnimation) Init_Java(dx int, dy int) {
         this.SetDx(dx)
         this.SetDy(dy)
 }

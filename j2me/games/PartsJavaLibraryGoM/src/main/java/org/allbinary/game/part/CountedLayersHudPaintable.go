@@ -82,7 +82,7 @@ func NewCountedLayersHudPaintable(partInterfaceArray []PartInterface, dropSize i
 
 
 func (this *CountedLayersHudPaintable) UpdateMeasurement(graphics IGraphics) {
-        var font Font = graphics.GetFont(); _ = font
+        var font *Font = graphics.GetFont(); _ = font
         this.Height = font.GetHeight()
         if this.DropSize > font.GetHeight() {
             this.Height = this.DropSize
@@ -107,7 +107,7 @@ func (this *CountedLayersHudPaintable) Paint(graphics IGraphics) {
         var layerInterface IAllBinaryLayer; _ = layerInterface
         var charArray []rune; _ = charArray
         for index := int(this.StartIndex); index < size; index++ {
-            countedLayerInterfaceFactory = any(this.PartInterfaceArray[index]).(*CountedLayerInterfaceFactoryPart)
+            countedLayerInterfaceFactory = func() *CountedLayerInterfaceFactoryPart { value := any(this.PartInterfaceArray[index]); if value == nil { var zero *CountedLayerInterfaceFactoryPart; return zero }; return value.(*CountedLayerInterfaceFactoryPart) }()
             if countedLayerInterfaceFactory.GetTotal() > 0 {
                 pickedUpLayerInterfaceFactoryInterface = countedLayerInterfaceFactory.GetCountedPickedUpLayerInterfaceFactory()
                 layerInterface = pickedUpLayerInterfaceFactoryInterface.GetIconLayer()

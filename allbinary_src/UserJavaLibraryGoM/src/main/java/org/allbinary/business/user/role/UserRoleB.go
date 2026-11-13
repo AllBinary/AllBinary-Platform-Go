@@ -65,7 +65,7 @@ func UserRoleB_GetRole(role string) IUserRole {
             var roleVector IBasicArrayList = UserRoleB_GetAll(); _ = roleVector
             var size int = roleVector.Size(); _ = size
             for index := int(0); index < size; index++ {
-                var userRole IUserRole = any(roleVector.Get(index)).(IUserRole); _ = userRole
+                var userRole IUserRole = func() IUserRole { value := any(roleVector.Get(index)); if value == nil { var zero IUserRole; return zero }; return value.(IUserRole) }(); _ = userRole
                 if strings.Compare(role, fmt.Sprint(userRole)) == 0 {
                     return userRole
                 }

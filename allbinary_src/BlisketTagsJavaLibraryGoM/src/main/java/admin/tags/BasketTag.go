@@ -89,7 +89,7 @@ func (this *BasketTag) IsBasketEmpty() bool {
             }()
             var anyType any = NewBasketHelperFactory().GetInstance(this.PropertiesHashMap, this.PageContext); _ = anyType
             var method *Method = reflect.TypeOf(anyType).GetMethod("isBasketEmpty", nil); _ = method
-            var emptyBoolean bool = any(method.Invoke(anyType, nil)).(bool); _ = emptyBoolean
+            var emptyBoolean bool = func() bool { value := any(method.Invoke(anyType, nil)); if value == nil { var zero bool; return zero }; return value.(bool) }(); _ = emptyBoolean
             tryControl1, tryResult1 = 1, emptyBoolean; return
             return
         }(); tryControl1 == 1 {
@@ -111,7 +111,7 @@ func (this *BasketTag) AddItemToBasket() bool {
             }()
             var anyType any = NewBasketRequestHelperFactory().GetInstance(this.PropertiesHashMap, this.PageContext); _ = anyType
             var method *Method = reflect.TypeOf(anyType).GetMethod("addItemToBasket", nil); _ = method
-            var emptyBoolean bool = any(method.Invoke(anyType, nil)).(bool); _ = emptyBoolean
+            var emptyBoolean bool = func() bool { value := any(method.Invoke(anyType, nil)); if value == nil { var zero bool; return zero }; return value.(bool) }(); _ = emptyBoolean
             tryControl1, tryResult1 = 1, emptyBoolean; return
             return
         }(); tryControl1 == 1 {
@@ -133,7 +133,7 @@ func (this *BasketTag) RemoveItemFromBasket() bool {
             }()
             var anyType any = NewBasketRequestHelperFactory().GetInstance(this.PropertiesHashMap, this.PageContext); _ = anyType
             var method *Method = reflect.TypeOf(anyType).GetMethod("removeItemFromBasket", nil); _ = method
-            var emptyBoolean bool = any(method.Invoke(anyType, nil)).(bool); _ = emptyBoolean
+            var emptyBoolean bool = func() bool { value := any(method.Invoke(anyType, nil)); if value == nil { var zero bool; return zero }; return value.(bool) }(); _ = emptyBoolean
             tryControl1, tryResult1 = 1, emptyBoolean; return
             return
         }(); tryControl1 == 1 {
@@ -155,7 +155,7 @@ func (this *BasketTag) AdjustBasket() bool {
             }()
             var anyType any = NewBasketRequestHelperFactory().GetInstance(this.PropertiesHashMap, this.PageContext); _ = anyType
             var method *Method = reflect.TypeOf(anyType).GetMethod("adjustBasket", nil); _ = method
-            var emptyBoolean bool = any(method.Invoke(anyType, nil)).(bool); _ = emptyBoolean
+            var emptyBoolean bool = func() bool { value := any(method.Invoke(anyType, nil)); if value == nil { var zero bool; return zero }; return value.(bool) }(); _ = emptyBoolean
             tryControl1, tryResult1 = 1, emptyBoolean; return
             return
         }(); tryControl1 == 1 {

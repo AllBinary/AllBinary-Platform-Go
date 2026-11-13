@@ -65,15 +65,15 @@ func NewSubDirectory() *SubDirectory {
 }
 
 
-func (this *SubDirectory) Search_1(fileFilter *FileFilter, file *AbFile) IBasicArrayList {
+func (this *SubDirectory) Search_1(fileFilter FileFilter, file *AbFile) IBasicArrayList {
         return this.Directory.Search(fileFilter, file, true)
 }
 
 // Java overloads of SubDirectory.search
 func (this *SubDirectory) Search(args ...any) IBasicArrayList {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 2 && Java_IsArg[*FileFilter](args[0], pass) && Java_IsArg[*AbFile](args[1], pass) {
-            return this.Search_1(Java_Arg[*FileFilter](args[0]), Java_Arg[*AbFile](args[1]))
+        if len(args) == 2 && Java_IsArg[FileFilter](args[0], pass) && Java_IsArg[*AbFile](args[1], pass) {
+            return this.Search_1(Java_Arg[FileFilter](args[0]), Java_Arg[*AbFile](args[1]))
         }
         if len(args) == 1 && Java_IsArg[*AbFile](args[0], pass) {
             return this.Search_2(Java_Arg[*AbFile](args[0]))
@@ -109,7 +109,7 @@ func SubDirectory_ToString(files IBasicArrayList) string {
         var NEW_LINE string = CommonSeps_GetInstance().NEW_LINE; _ = NEW_LINE
         var size int = files.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var file *AbFile = any(files.Get(index)).(*AbFile); _ = file
+            var file *AbFile = func() *AbFile { value := any(files.Get(index)); if value == nil { var zero *AbFile; return zero }; return value.(*AbFile) }(); _ = file
             stringBuffer.Append(file.GetPath())
             stringBuffer.Append(NEW_LINE)
         }

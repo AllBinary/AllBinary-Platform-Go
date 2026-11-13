@@ -97,8 +97,8 @@ func (this *GeographicMapCellPositionEventHandler) FireEvent(eventObject IAllBin
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, EventStrings_GetInstance().FIRE_EVENT, e)
                     }
                 }()
-                var miniMapLayer IMiniMapLayer = any(this.List.Get(index)).(IMiniMapLayer); _ = miniMapLayer
-                miniMapLayer.OnGeographicMapCellPositionEvent(any(eventObject).(*GeographicMapCellPositionEvent))
+                var miniMapLayer IMiniMapLayer = func() IMiniMapLayer { value := any(this.List.Get(index)); if value == nil { var zero IMiniMapLayer; return zero }; return value.(IMiniMapLayer) }(); _ = miniMapLayer
+                miniMapLayer.OnGeographicMapCellPositionEvent(func() *GeographicMapCellPositionEvent { value := any(eventObject); if value == nil { var zero *GeographicMapCellPositionEvent; return zero }; return value.(*GeographicMapCellPositionEvent) }())
                 return
             }(); tryControl1 == 1 {
                 return
@@ -121,8 +121,8 @@ func (this *GeographicMapCellPositionEventHandler) FireRemoveEvent(eventObject I
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, EventStrings_GetInstance().FIRE_EVENT, e)
                     }
                 }()
-                var miniMapLayer IMiniMapLayer = any(this.List.Get(index)).(IMiniMapLayer); _ = miniMapLayer
-                miniMapLayer.OnRemoveGeographicMapCellPositionEvent(any(eventObject).(*GeographicMapCellPositionEvent))
+                var miniMapLayer IMiniMapLayer = func() IMiniMapLayer { value := any(this.List.Get(index)); if value == nil { var zero IMiniMapLayer; return zero }; return value.(IMiniMapLayer) }(); _ = miniMapLayer
+                miniMapLayer.OnRemoveGeographicMapCellPositionEvent(func() *GeographicMapCellPositionEvent { value := any(eventObject); if value == nil { var zero *GeographicMapCellPositionEvent; return zero }; return value.(*GeographicMapCellPositionEvent) }())
                 return
             }(); tryControl1 == 1 {
                 return
@@ -140,9 +140,9 @@ func (this *GeographicMapCellPositionEventHandler) FireRemoveEvent(eventObject I
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, EventStrings_GetInstance().FIRE_EVENT, e)
                     }
                 }()
-                eventListenerInterface = any(list.Get(index)).(EventListenerInterface)
-                geographicMapCellPositionEventListenerInterface = (any(eventListenerInterface).(GeographicMapCellPositionEventListenerInterface))
-                geographicMapCellPositionEventListenerInterface.OnRemoveGeographicMapCellPositionEvent(any(eventObject).(*GeographicMapCellPositionEvent))
+                eventListenerInterface = func() EventListenerInterface { value := any(list.Get(index)); if value == nil { var zero EventListenerInterface; return zero }; return value.(EventListenerInterface) }()
+                geographicMapCellPositionEventListenerInterface = (func() GeographicMapCellPositionEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero GeographicMapCellPositionEventListenerInterface; return zero }; return value.(GeographicMapCellPositionEventListenerInterface) }())
+                geographicMapCellPositionEventListenerInterface.OnRemoveGeographicMapCellPositionEvent(func() *GeographicMapCellPositionEvent { value := any(eventObject); if value == nil { var zero *GeographicMapCellPositionEvent; return zero }; return value.(*GeographicMapCellPositionEvent) }())
                 return
             }(); tryControl1 == 1 {
                 return
@@ -153,7 +153,7 @@ func (this *GeographicMapCellPositionEventHandler) FireRemoveEvent(eventObject I
 
 // throws Exception
 func (this *GeographicMapCellPositionEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
-        var geographicMapCellPositionEventListenerInterface GeographicMapCellPositionEventListenerInterface = (any(eventListenerInterface).(GeographicMapCellPositionEventListenerInterface)); _ = geographicMapCellPositionEventListenerInterface
-        geographicMapCellPositionEventListenerInterface.OnGeographicMapCellPositionEvent(any(eventObject).(*GeographicMapCellPositionEvent))
+        var geographicMapCellPositionEventListenerInterface GeographicMapCellPositionEventListenerInterface = (func() GeographicMapCellPositionEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero GeographicMapCellPositionEventListenerInterface; return zero }; return value.(GeographicMapCellPositionEventListenerInterface) }()); _ = geographicMapCellPositionEventListenerInterface
+        geographicMapCellPositionEventListenerInterface.OnGeographicMapCellPositionEvent(func() *GeographicMapCellPositionEvent { value := any(eventObject); if value == nil { var zero *GeographicMapCellPositionEvent; return zero }; return value.(*GeographicMapCellPositionEvent) }())
 }
 

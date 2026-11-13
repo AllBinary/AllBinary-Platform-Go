@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type PointsLayerCircularStaticPool struct {
     AllBinaryLayerCircularPool
@@ -60,8 +60,8 @@ func NewPointsLayerCircularStaticPool(allbinaryLayerFactoryInterface AllBinaryLa
 
 // throws Exception
 func (this *PointsLayerCircularStaticPool) Visit(sourceLayerInterface IAllBinaryLayer) {
-        var pointsLayer *PointsLayer = any(this.GetNextInstance()).(*PointsLayer); _ = pointsLayer
-        var scoreableInterface ScoreableInterface = any(sourceLayerInterface).(ScoreableInterface); _ = scoreableInterface
+        var pointsLayer *PointsLayer = func() *PointsLayer { value := any(this.GetNextInstance()); if value == nil { var zero *PointsLayer; return zero }; return value.(*PointsLayer) }(); _ = pointsLayer
+        var scoreableInterface ScoreableInterface = func() ScoreableInterface { value := any(sourceLayerInterface); if value == nil { var zero ScoreableInterface; return zero }; return value.(ScoreableInterface) }(); _ = scoreableInterface
         pointsLayer.Visit(scoreableInterface)
 }
 

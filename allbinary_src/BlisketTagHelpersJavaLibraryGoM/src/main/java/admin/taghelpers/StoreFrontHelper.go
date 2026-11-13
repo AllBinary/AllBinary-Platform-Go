@@ -61,7 +61,7 @@ func NewStoreFrontHelper(hashMap *HashMap, pageContext *PageContext) *StoreFront
     this := &StoreFrontHelper{}
     this.TagHelper = *NewTagHelper()
     this.initFields()
-        var storeName string = any(hashMap.Get(StoreFrontData_GetInstance().NAME)).(string); _ = storeName
+        var storeName string = func() string { value := any(hashMap.Get(StoreFrontData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = storeName
         if storeName != "" {
             this.StoreFrontInterface = StoreFrontFactory_GetInstance(storeName)
             this.CurrentLocation = NewReplace(CommonSeps_GetInstance().SPACE, "%20").All(this.StoreFrontInterface.GetCurrentHostName() + this.StoreFrontInterface.GetCurrentHostNamePath())

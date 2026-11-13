@@ -49,7 +49,7 @@ func AndroidAPI9KeyFactory_GetInstance() IAndroidAPI9KeyFactory {
         if AndroidAPI9KeyFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
             AndroidAPI9KeyFactory_Instance = NewAndroidAPI9KeyFactory()
         }
-        return any(AndroidAPI9KeyFactory_Instance).(IAndroidAPI9KeyFactory)
+        return func() IAndroidAPI9KeyFactory { value := any(AndroidAPI9KeyFactory_Instance); if value == nil { var zero IAndroidAPI9KeyFactory; return zero }; return value.(IAndroidAPI9KeyFactory) }()
 }
 
 

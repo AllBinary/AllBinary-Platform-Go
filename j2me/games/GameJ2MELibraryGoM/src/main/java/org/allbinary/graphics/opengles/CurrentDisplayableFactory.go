@@ -98,7 +98,7 @@ func NewCurrentDisplayableFactory() *CurrentDisplayableFactory {
 
 func (this *CurrentDisplayableFactory) SetMyCanvas(displayable IMyCanvas) {
         if func() bool { _, ok := any(this.Displayable).(IMyCanvas); return ok }() {
-            if displayable.HasChild(any(this.Displayable).(IMyCanvas)) {
+            if displayable.HasChild(func() IMyCanvas { value := any(this.Displayable); if value == nil { var zero IMyCanvas; return zero }; return value.(IMyCanvas) }()) {
                 PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append("Child Displayable is already set for: ").Append(this.StringUtil.ToString(displayable))), this, this.SET_DISPLAYABLE)
                 return
             }

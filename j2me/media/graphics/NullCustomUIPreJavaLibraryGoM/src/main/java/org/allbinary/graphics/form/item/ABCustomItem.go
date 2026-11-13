@@ -60,7 +60,7 @@ func ABCustomItem_GetNullInstance() IABCustomItem {
         if ABCustomItem_NULL_CUSTOM_ITEM == NullUtil_GetInstance().NULL_OBJECT {
             ABCustomItem_NULL_CUSTOM_ITEM = NewABCustomItem(StringUtil_GetInstance().EMPTY_STRING, BasicColorFactory_GetInstance().BLACK, BasicColorFactory_GetInstance().WHITE)
         }
-        return any(ABCustomItem_NULL_CUSTOM_ITEM).(IABCustomItem)
+        return func() IABCustomItem { value := any(ABCustomItem_NULL_CUSTOM_ITEM); if value == nil { var zero IABCustomItem; return zero }; return value.(IABCustomItem) }()
 }
 
 

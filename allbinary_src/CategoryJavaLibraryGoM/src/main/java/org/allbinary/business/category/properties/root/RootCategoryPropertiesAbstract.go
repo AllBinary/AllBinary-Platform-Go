@@ -64,7 +64,7 @@ func NewRootCategoryPropertiesAbstract() *RootCategoryPropertiesAbstract {
 
 
 func (this *RootCategoryPropertiesAbstract) GetKey() any {
-        return any(this.GetValue()).(any)
+        return func() any { value := any(this.GetValue()); if value == nil { var zero any; return zero }; return value.(any) }()
 }
 
 

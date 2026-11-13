@@ -193,7 +193,7 @@ func (this *ScrollMapPlayerGameInput) ProcessInput(layerManager IAllBinaryLayerM
             var size int = this.InputList.Size(); _ = size
             var key int = 0; _ = key
             for index := int(0); index < size; index++ {
-                var gameKeyEvent *GameKeyEvent = any(this.InputList.Get(index)).(*GameKeyEvent); _ = gameKeyEvent
+                var gameKeyEvent *GameKeyEvent = func() *GameKeyEvent { value := any(this.InputList.Get(index)); if value == nil { var zero *GameKeyEvent; return zero }; return value.(*GameKeyEvent) }(); _ = gameKeyEvent
                 key = gameKeyEvent.GetKey()
                 this.ProcessInputKey(key)
             }

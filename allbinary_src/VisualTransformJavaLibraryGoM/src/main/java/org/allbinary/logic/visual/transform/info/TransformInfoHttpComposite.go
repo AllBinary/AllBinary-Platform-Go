@@ -75,7 +75,7 @@ func NewTransformInfoHttpComposite(transformInfoInterface TransformInfoInterface
         if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
             this.LogUtil.PutF("View Name: " + transformInfoInterface.GetName(), this, this.CommonStrings.CONSTRUCTOR)
         }
-        this.TransformInfoInterface = any(transformInfoInterface).(TransformInfoHttpInterface)
+        this.TransformInfoInterface = func() TransformInfoHttpInterface { value := any(transformInfoInterface); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }()
     return this
 }
 

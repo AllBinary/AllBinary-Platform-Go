@@ -65,11 +65,11 @@ func Newdrawable() *drawable {
 type id struct {
 }
 
-    var R_Custom_web_view int = 0x7f050000
-    var R_Ad_area_bottom int = 0x7f060002
-    var R_Ad_area_left int = 0x7f060003
-    var R_Ad_area_right int = 0x7f060004
-    var R_Ad_area_top int = 0x7f060001
+    var id_Custom_web_view int = 0x7f050000
+    var id_Ad_area_bottom int = 0x7f060002
+    var id_Ad_area_left int = 0x7f060003
+    var id_Ad_area_right int = 0x7f060004
+    var id_Ad_area_top int = 0x7f060001
 
 func Newid() *id {
     this := &id{}
@@ -79,7 +79,7 @@ func Newid() *id {
 type layout struct {
 }
 
-    var R_Webview_layout int = 0x7f020000
+    var layout_Webview_layout int = 0x7f020000
 
 func Newlayout() *layout {
     this := &layout{}
@@ -89,38 +89,38 @@ func Newlayout() *layout {
 type raw struct {
 }
 
-    var R_About int = 0x7f030000
-    var R_Privacy_policy int = 0x7f030001
-    var R_Error int = 0x7f040000
-    var R_Licenseinitdata int = 0x7f040001
-    var R_Partner int = 0x7f040002
-    var R_Select int = 0x7f040003
-    var R_Test int = 0x7f040004
-    var R_Testgamedemo_wait_256_by_256 int = 0x7f040005
-    var R_Touch_button_128_by_128 int = 0x7f040026
-    var R_Touch_button_64_by_64 int = 0x7f040027
-    var R_Touch_button_down_arrow_128_by_128 int = 0x7f04002a
-    var R_Touch_button_down_arrow_64_by_64 int = 0x7f04002b
-    var R_Touch_button_generic_action_128_by_128 int = 0x7f04002c
-    var R_Touch_button_generic_action_64_by_64 int = 0x7f04002d
-    var R_Touch_button_start_128_by_128 int = 0x7f040038
-    var R_Touch_button_start_64_by_64 int = 0x7f040039
-    var R_Touch_button_strafe_left_arrow_128_by_128 int = 0x7f04003a
-    var R_Touch_button_strafe_left_arrow_64_by_64 int = 0x7f04003b
-    var R_Touch_button_strafe_right_arrow_128_by_128 int = 0x7f04003c
-    var R_Touch_button_strafe_right_arrow_64_by_64 int = 0x7f04003d
-    var R_Touch_button_turn_left_arrow_128_by_128 int = 0x7f04003e
-    var R_Touch_button_turn_left_arrow_64_by_64 int = 0x7f04003f
-    var R_Touch_button_turn_right_arrow_128_by_128 int = 0x7f040040
-    var R_Touch_button_turn_right_arrow_64_by_64 int = 0x7f040041
-    var R_Touch_button_up_arrow_128_by_128 int = 0x7f040042
-    var R_Touch_button_up_arrow_64_by_64 int = 0x7f040043
-    var R_Ouya_a int = 0x7f040012
-    var R_Ouya_o int = 0x7f040014
-    var R_Ouya_u int = 0x7f040015
-    var R_Ouya_y int = 0x7f040016
-    var R_Ouya_key int = 0x7f040013
-    var R_Google_key int = 0x7f040013
+    var raw_About int = 0x7f030000
+    var raw_Privacy_policy int = 0x7f030001
+    var raw_Error int = 0x7f040000
+    var raw_Licenseinitdata int = 0x7f040001
+    var raw_Partner int = 0x7f040002
+    var raw_Select int = 0x7f040003
+    var raw_Test int = 0x7f040004
+    var raw_Testgamedemo_wait_256_by_256 int = 0x7f040005
+    var raw_Touch_button_128_by_128 int = 0x7f040026
+    var raw_Touch_button_64_by_64 int = 0x7f040027
+    var raw_Touch_button_down_arrow_128_by_128 int = 0x7f04002a
+    var raw_Touch_button_down_arrow_64_by_64 int = 0x7f04002b
+    var raw_Touch_button_generic_action_128_by_128 int = 0x7f04002c
+    var raw_Touch_button_generic_action_64_by_64 int = 0x7f04002d
+    var raw_Touch_button_start_128_by_128 int = 0x7f040038
+    var raw_Touch_button_start_64_by_64 int = 0x7f040039
+    var raw_Touch_button_strafe_left_arrow_128_by_128 int = 0x7f04003a
+    var raw_Touch_button_strafe_left_arrow_64_by_64 int = 0x7f04003b
+    var raw_Touch_button_strafe_right_arrow_128_by_128 int = 0x7f04003c
+    var raw_Touch_button_strafe_right_arrow_64_by_64 int = 0x7f04003d
+    var raw_Touch_button_turn_left_arrow_128_by_128 int = 0x7f04003e
+    var raw_Touch_button_turn_left_arrow_64_by_64 int = 0x7f04003f
+    var raw_Touch_button_turn_right_arrow_128_by_128 int = 0x7f040040
+    var raw_Touch_button_turn_right_arrow_64_by_64 int = 0x7f040041
+    var raw_Touch_button_up_arrow_128_by_128 int = 0x7f040042
+    var raw_Touch_button_up_arrow_64_by_64 int = 0x7f040043
+    var raw_Ouya_a int = 0x7f040012
+    var raw_Ouya_o int = 0x7f040014
+    var raw_Ouya_u int = 0x7f040015
+    var raw_Ouya_y int = 0x7f040016
+    var raw_Ouya_key int = 0x7f040013
+    var raw_Google_key int = 0x7f040013
 
 func Newraw() *raw {
     this := &raw{}
@@ -130,7 +130,7 @@ func Newraw() *raw {
 type string struct {
 }
 
-    var R_Progressbar_in_title_string int = 0x7f050001
+    var string_Progressbar_in_title_string int = 0x7f050001
 
 func Newstring() *string {
     this := &string{}

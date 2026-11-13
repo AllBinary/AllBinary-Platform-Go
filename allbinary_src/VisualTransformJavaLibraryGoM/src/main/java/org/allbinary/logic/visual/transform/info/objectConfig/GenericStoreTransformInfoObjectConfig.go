@@ -126,7 +126,7 @@ func (this *GenericStoreTransformInfoObjectConfig) Generate_1(objectConfigDocume
             }
             this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "generate()")
         }
-        var transformInfoHttpStoreInterface ITransformInfoHttp = any(this.GetTransformInfoInterface()).(ITransformInfoHttp); _ = transformInfoHttpStoreInterface
+        var transformInfoHttpStoreInterface ITransformInfoHttp = func() ITransformInfoHttp { value := any(this.GetTransformInfoInterface()); if value == nil { var zero ITransformInfoHttp; return zero }; return value.(ITransformInfoHttp) }(); _ = transformInfoHttpStoreInterface
         var objectConfigDocumentString string = XmlDocumentHelper_ToString(objectConfigDocument); _ = objectConfigDocumentString
         var replaceHashMap *HashMap = this.CreateReplaceHashMap(transformInfoHttpStoreInterface, objectConfigDocumentString); _ = replaceHashMap
         return this.Generate(objectConfigDocumentString, replaceHashMap)
@@ -163,7 +163,7 @@ func (this *GenericStoreTransformInfoObjectConfig) CreateHashMap(transformInfoHt
         var hashMap *HashMap = StdUtil_GetInstance().CreateHashMap(); _ = hashMap
         var storeName string = transformInfoHttpStoreInterface.GetStoreName(); _ = storeName
         var propertiesHashMap *HashMap = transformInfoHttpStoreInterface.GetPropertiesHashMap(); _ = propertiesHashMap
-        var templateNameOverride string = StringUtil_GetInstance().GetNonNull(any(propertiesHashMap.Get(TransformInfoData_GetInstance().PARTIAL)).(string)); _ = templateNameOverride
+        var templateNameOverride string = StringUtil_GetInstance().GetNonNull(func() string { value := any(propertiesHashMap.Get(TransformInfoData_GetInstance().PARTIAL)); if value == nil { var zero string; return zero }; return value.(string) }()); _ = templateNameOverride
         if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
             this.LogUtil.PutF("TemplateNameOverride: " + templateNameOverride, this, "generate()")
         }

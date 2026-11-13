@@ -90,7 +90,7 @@ func (this *RaceTrackRandomDropCellPositionGenerator) Update(allBinaryGameLayerM
 
 // throws Exception
 func (this *RaceTrackRandomDropCellPositionGenerator) Drop(allBinaryLayerManager IAllBinaryLayerManager, index int) {
-        var geographicMapCellPosition IGeographicMapCellPosition = any(this.List.Get(index)).(IGeographicMapCellPosition); _ = geographicMapCellPosition
+        var geographicMapCellPosition IGeographicMapCellPosition = func() IGeographicMapCellPosition { value := any(this.List.Get(index)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }(); _ = geographicMapCellPosition
         var point IGPoint = geographicMapCellPosition.GetPoint(); _ = point
         var randomCell int = this.MyRandomFactory.GetAbsoluteNextInt(this.TotalCells); _ = randomCell
         var row int = this.RowArray[randomCell]; _ = row
@@ -99,7 +99,7 @@ func (this *RaceTrackRandomDropCellPositionGenerator) Drop(allBinaryLayerManager
         var y int = point.GetY() + (column * this.CellHeight); _ = y
         var pickedUpLayerInterfaceFactory PickedUpLayerInterfaceFactoryInterface = DropLayerFactory_GetInstance().GetRandomInstance(); _ = pickedUpLayerInterfaceFactory
         var tiledLayer IAllBinaryTiledLayer = this.RaceTrackGeographicMap.GetAllBinaryTiledLayer(); _ = tiledLayer
-        var pickupLayer *RaceTrackPickupLayer = any(PickupLayerCircularStaticPool_GetInstance().GetInstanceXYZ(pickedUpLayerInterfaceFactory, x, y, tiledLayer.GetZP() + 3)).(*RaceTrackPickupLayer); _ = pickupLayer
+        var pickupLayer *RaceTrackPickupLayer = func() *RaceTrackPickupLayer { value := any(PickupLayerCircularStaticPool_GetInstance().GetInstanceXYZ(pickedUpLayerInterfaceFactory, x, y, tiledLayer.GetZP() + 3)); if value == nil { var zero *RaceTrackPickupLayer; return zero }; return value.(*RaceTrackPickupLayer) }(); _ = pickupLayer
         pickupLayer.SetTiledLayer(tiledLayer)
         allBinaryLayerManager.Append(pickupLayer)
 }

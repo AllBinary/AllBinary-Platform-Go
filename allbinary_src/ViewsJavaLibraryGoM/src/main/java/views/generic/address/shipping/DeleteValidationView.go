@@ -59,18 +59,18 @@ func NewDeleteValidationView(transformInfoInterface TransformInfoInterface) *Del
     this := &DeleteValidationView{}
         this.ShippingAddressView = *NewShippingAddressView(transformInfoInterface)
         this.initFields()
-        var httpTransformInfoInterface TransformInfoHttpInterface = any(this.GetTransformInfoInterface()).(TransformInfoHttpInterface); _ = httpTransformInfoInterface
+        var httpTransformInfoInterface TransformInfoHttpInterface = func() TransformInfoHttpInterface { value := any(this.GetTransformInfoInterface()); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }(); _ = httpTransformInfoInterface
         this.Value = httpTransformInfoInterface.GetPageContext().GetRequest().GetParameter(StreetAddressData_ID)
     return this
 }
 
 
 func (this *DeleteValidationView) IsValid() bool {
-        if this.GetWeblisketSession().GetUserName() != nil {
+        if this.GetWeblisketSession().GetUserName() != "" {
             return false
         }
         var billingAddressesEntity *ShippingAddressesEntity = NewShippingAddressesEntity(this.GetWeblisketSession().GetUserName()); _ = billingAddressesEntity
-        this.StreetAddress = billingAddressesEntity.Get(int(this.Value)).(*StreetAddress)
+        this.StreetAddress = billingAddressesEntity.Get(Java_ParseInt(this.Value)).(*StreetAddress)
         if this.StreetAddress == nil {
             return false
         }
@@ -90,5 +90,11 @@ func (this *DeleteValidationView) ToValidationInfoDoc() *Document {
 
 func (this *DeleteValidationView) ToValidationInfoNode(document *Document) *Node {
         return nil
+}
+
+
+// throws Exception
+func (this *DeleteValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.ShippingAddressView.GetTransformInfoInterface()
 }
 

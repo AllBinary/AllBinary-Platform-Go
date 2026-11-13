@@ -63,7 +63,7 @@ func GameGraphicsResourceUtil_GetInstance() *GameGraphicsResourceUtil {
         if GameGraphicsResourceUtil_Instance == NullUtil_GetInstance().NULL_OBJECT {
             GameGraphicsResourceUtil_Instance = NewGameGraphicsResourceUtil()
         }
-        return any(GameGraphicsResourceUtil_Instance).(*GameGraphicsResourceUtil)
+        return func() *GameGraphicsResourceUtil { value := any(GameGraphicsResourceUtil_Instance); if value == nil { var zero *GameGraphicsResourceUtil; return zero }; return value.(*GameGraphicsResourceUtil) }()
 }
 
 
@@ -82,7 +82,7 @@ func NewGameGraphicsResourceUtil() *GameGraphicsResourceUtil {
             this.Name = this.GetString()
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }

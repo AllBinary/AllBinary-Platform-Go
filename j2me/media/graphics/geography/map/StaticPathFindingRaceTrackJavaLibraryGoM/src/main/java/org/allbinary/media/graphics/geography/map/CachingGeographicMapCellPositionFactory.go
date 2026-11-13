@@ -62,9 +62,9 @@ func (this *CachingGeographicMapCellPositionFactory) CreateInstance(i_column int
         var cellPositionCanBeNull any = hashtable.Get(cellPositionKey); _ = cellPositionCanBeNull
         if cellPositionCanBeNull == nil {
             cellPositionCanBeNull = this.GeographicMapCellPositionFactoryInterface.GetInstance(this.GeographicMapInterface, i_column, i_row, this.GetColumns(), this.GetRows(), width, height)
-            this.GeographicMapCellPositionArray[i_row][i_column] = any(cellPositionCanBeNull).(IGeographicMapCellPosition)
+            this.GeographicMapCellPositionArray[i_row][i_column] = func() IGeographicMapCellPosition { value := any(cellPositionCanBeNull); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }()
             hashtable.Put(cellPositionKey, cellPositionCanBeNull)
         }
-        return any(cellPositionCanBeNull).(IGeographicMapCellPosition)
+        return func() IGeographicMapCellPosition { value := any(cellPositionCanBeNull); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }()
 }
 

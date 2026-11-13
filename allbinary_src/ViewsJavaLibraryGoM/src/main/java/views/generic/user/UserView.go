@@ -76,7 +76,7 @@ func NewUserView(transformInfoInterface TransformInfoInterface) *UserView {
 
 
 func (this *UserView) AddDomNodeInterfaces() {
-        this.AddDomNodeInterface(any(NewUserDomNode(this.User)).(DomNodeInterface))
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(NewUserDomNode(this.User)); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
 }
 
 

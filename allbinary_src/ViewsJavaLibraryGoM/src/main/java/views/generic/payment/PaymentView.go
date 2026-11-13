@@ -94,7 +94,7 @@ func (this *PaymentView) ToXmlNode(document *Document) *Node {
             var paymentVector IBasicArrayList = PaymentEntityFactory_GetInstance().GetPaymentEntityInstance().Get(this.GetWeblisketSession().GetUserName()); _ = paymentVector
             var size int = paymentVector.Size(); _ = size
             for index := int(0); index < size; index++ {
-                var payment *Payment = any(paymentVector.Get(index)).(*Payment); _ = payment
+                var payment *Payment = func() *Payment { value := any(paymentVector.Get(index)); if value == nil { var zero *Payment; return zero }; return value.(*Payment) }(); _ = payment
                 paymentNode.AppendChild(payment.ToXmlNode(document))
             }
             tryControl1, tryResult1 = 1, paymentNode; return
@@ -107,7 +107,7 @@ func (this *PaymentView) ToXmlNode(document *Document) *Node {
 
 
 func (this *PaymentView) AddDomNodeInterfaces() {
-        this.AddDomNodeInterface(any(this).(DomNodeInterface))
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(this); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
 }
 
 

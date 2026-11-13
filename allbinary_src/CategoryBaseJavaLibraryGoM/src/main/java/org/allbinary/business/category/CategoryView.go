@@ -92,9 +92,9 @@ func (this *CategoryView) ToXmlNode(document *Document) *Node {
             var anyType any = childCategoryVector.Get(i); _ = anyType
             var categoryPropertiesInterface CategoryPropertiesInterface = nil; _ = categoryPropertiesInterface
             if InterfaceUtil_IsImplemented("CategoryPropertiesInterface", anyType) {
-                categoryPropertiesInterface = any(anyType).(CategoryPropertiesInterface)
+                categoryPropertiesInterface = func() CategoryPropertiesInterface { value := any(anyType); if value == nil { var zero CategoryPropertiesInterface; return zero }; return value.(CategoryPropertiesInterface) }()
             } else if InterfaceUtil_IsImplemented("CategoryInterface", anyType) {
-                var categoryInterface CategoryInterface = any(anyType).(CategoryInterface); _ = categoryInterface
+                var categoryInterface CategoryInterface = func() CategoryInterface { value := any(anyType); if value == nil { var zero CategoryInterface; return zero }; return value.(CategoryInterface) }(); _ = categoryInterface
                 categoryPropertiesInterface = categoryInterface.GetProperties()
             } else {
                 var isImpl string = InterfaceUtil_ViewAll(reflect.TypeOf(anyType), CommonSeps_GetInstance().NEW_LINE); _ = isImpl

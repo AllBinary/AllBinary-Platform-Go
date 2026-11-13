@@ -73,7 +73,7 @@ func NewOpenGLImageCache() *OpenGLImageCache {
 
 
 func (this *OpenGLImageCache) AddListener(renderer any) {
-        this.Renderer = any(renderer).(IAllBinaryRendererBase3)
+        this.Renderer = func() IAllBinaryRendererBase3 { value := any(renderer); if value == nil { var zero IAllBinaryRendererBase3; return zero }; return value.(IAllBinaryRendererBase3) }()
 }
 
 
@@ -82,7 +82,7 @@ func (this *OpenGLImageCache) Update(gl GL10) {
         this.Gl = gl
         { // synchronized (this.Lock)
             for index := int(this.List.Size() - 1); index >= 0; index-- {
-                var openGLESImage IOpenGLESImage = (any(this.List.BasicArrayList_().ObjectArray[index]).(IOpenGLESImage)); _ = openGLESImage
+                var openGLESImage IOpenGLESImage = (func() IOpenGLESImage { value := any(this.List.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IOpenGLESImage; return zero }; return value.(IOpenGLESImage) }()); _ = openGLESImage
                 if openGLESImage != OpenGLESImage_NULL_OPENGL_IMAGE {
                     openGLESImage.Set(gl)
                 }

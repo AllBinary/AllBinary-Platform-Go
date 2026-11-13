@@ -71,7 +71,7 @@ func NewInputAutomationGenericModuleServiceFactory() *InputAutomationGenericModu
             this.SetInputAutomationModuleInterfaceArray(inputAutomationModuleInterfaceArray)
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }

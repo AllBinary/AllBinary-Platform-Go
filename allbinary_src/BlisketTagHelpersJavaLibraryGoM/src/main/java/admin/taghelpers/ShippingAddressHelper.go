@@ -69,7 +69,7 @@ func NewShippingAddressHelper(hashMap *HashMap, pageContext *PageContext) *Shipp
     this := &ShippingAddressHelper{}
     this.BasicTable = *NewBasicTable()
     this.initFields()
-        this.Request = any(pageContext.GetRequest()).(*HttpServletRequest)
+        this.Request = func() *HttpServletRequest { value := any(pageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()
         this.WeblisketSession = NewWeblisketSession(hashMap, pageContext)
         this.Portion = NewPortion(hashMap)
         this.GetAddressForm()
@@ -288,7 +288,7 @@ func (this *ShippingAddressHelper) Delete() string {
                 }
             }()
             var success string = "Successfully Removed Shipping Address"; _ = success
-            ShippingAddressesEntityFactory_GetInstance().GetInstance(this.WeblisketSession.GetUserName()).Remove(int(this.StreetAddress.GetId()))
+            ShippingAddressesEntityFactory_GetInstance().GetInstance(this.WeblisketSession.GetUserName()).Remove(Java_ParseInt(this.StreetAddress.GetId()))
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "remove()")
             }

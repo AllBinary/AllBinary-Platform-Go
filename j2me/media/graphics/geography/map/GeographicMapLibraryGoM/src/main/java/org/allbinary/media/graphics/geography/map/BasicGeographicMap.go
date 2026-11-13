@@ -68,6 +68,14 @@ type IBasicGeographicMap interface {
     GetGeographicMapCellPositionFactory() IBasicGeographicMapCellPositionFactory
     GetGeographicMapCellPositionFactoryInterface() GeographicMapCellPositionFactoryInterface
     GetGeographicMapCellTypeFactory() IGeographicMapCellTypeFactory
+    GetId() int
+    GetName() string
+    Reset()
+    GetAllBinaryTiledLayer() IAllBinaryTiledLayer
+    GetCellTypeFromMapCellTypeInt(cellTypeId int) int
+    GetCellTypeAt(cellPosition IGeographicMapCellPosition) IGeographicMapCellType
+    GetForegroundBasicColor() *BasicColor
+    GetBackgroundBasicColor() *BasicColor
 }
 
 func (this *BasicGeographicMap) BasicGeographicMap_() *BasicGeographicMap {
@@ -265,5 +273,46 @@ func (this *BasicGeographicMap) GetGeographicMapCellPositionFactoryInterface() G
 
 func (this *BasicGeographicMap) GetGeographicMapCellTypeFactory() IGeographicMapCellTypeFactory {
         return this.GeographicMapCellTypeFactory
+}
+
+
+func (this *BasicGeographicMap) GetId() int {
+        return this.SimpleGeographicMap.GetId()
+}
+
+
+func (this *BasicGeographicMap) GetName() string {
+        return this.SimpleGeographicMap.GetName()
+}
+
+
+func (this *BasicGeographicMap) Reset() {
+        this.SimpleGeographicMap.Reset()
+}
+
+
+func (this *BasicGeographicMap) GetAllBinaryTiledLayer() IAllBinaryTiledLayer {
+        return this.SimpleGeographicMap.GetAllBinaryTiledLayer()
+}
+
+
+func (this *BasicGeographicMap) GetCellTypeFromMapCellTypeInt(cellTypeId int) int {
+        return this.SimpleGeographicMap.GetCellTypeFromMapCellTypeInt(cellTypeId)
+}
+
+
+// throws Exception
+func (this *BasicGeographicMap) GetCellTypeAt(cellPosition IGeographicMapCellPosition) IGeographicMapCellType {
+        return this.SimpleGeographicMap.GetCellTypeAt(cellPosition)
+}
+
+
+func (this *BasicGeographicMap) GetForegroundBasicColor() *BasicColor {
+        return this.SimpleGeographicMap.GetForegroundBasicColor()
+}
+
+
+func (this *BasicGeographicMap) GetBackgroundBasicColor() *BasicColor {
+        return this.SimpleGeographicMap.GetBackgroundBasicColor()
 }
 

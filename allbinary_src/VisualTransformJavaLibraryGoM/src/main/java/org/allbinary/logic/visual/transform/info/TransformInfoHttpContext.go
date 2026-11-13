@@ -99,9 +99,9 @@ func NewTransformInfoHttpContext_2(propertiesHashMap *HashMap, pageContext *Page
 // throws Exception
 func (this *TransformInfoHttpContext) GetPath() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-        stringBuffer.Append(TransformInfoHttp_URLGLOBALS.GetMainPath())
-        stringBuffer.Append(TransformInfoHttp_FREEBLISKET_PATH_GLOBALS.GetInstance().XSLPATH)
-        stringBuffer.Append(TransformInfoHttp_FREEBLISKET_PATH_GLOBALS.GetInstance().INSTALLPATH)
+        stringBuffer.Append(URLGLOBALS_GetMainPath())
+        stringBuffer.Append(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH)
+        stringBuffer.Append(FREEBLISKET_PATH_GLOBALS_GetInstance().INSTALLPATH)
         stringBuffer.Append(this.GetStoreName())
         stringBuffer.Append(AbPathData_GetInstance().SEPARATOR)
         return fmt.Sprint(stringBuffer)

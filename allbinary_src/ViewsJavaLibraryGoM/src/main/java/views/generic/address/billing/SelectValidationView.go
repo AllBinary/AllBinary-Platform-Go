@@ -63,7 +63,7 @@ func (this *SelectValidationView) IsValid() bool {
 
 
 func (this *SelectValidationView) ValidationInfo() string {
-        return BillingAddressView_MESSAGES.CONTACTADMIN
+        return MESSAGES_CONTACTADMIN
 }
 
 
@@ -74,5 +74,11 @@ func (this *SelectValidationView) ToValidationInfoDoc() *Document {
 
 func (this *SelectValidationView) ToValidationInfoNode(document *Document) *Node {
         return nil
+}
+
+
+// throws Exception
+func (this *SelectValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.BillingAddressView.GetTransformInfoInterface()
 }
 

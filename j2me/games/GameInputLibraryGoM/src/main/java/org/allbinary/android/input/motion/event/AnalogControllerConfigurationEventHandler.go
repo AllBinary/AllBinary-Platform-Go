@@ -97,8 +97,8 @@ func (this *AnalogControllerConfigurationEventHandler) FireEvent(eventObject IAl
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, EventStrings_GetInstance().FIRE_EVENT, e)
                     }
                 }()
-                var playerGameInput AnalogControllerConfigurationEventListenerInterface = any(this.List.BasicArrayList_().ObjectArray[index]).(AnalogControllerConfigurationEventListenerInterface); _ = playerGameInput
-                playerGameInput.OnAnalogControllerConfigurationEvent(any(eventObject).(*AnalogControllerConfigurationEvent))
+                var playerGameInput AnalogControllerConfigurationEventListenerInterface = func() AnalogControllerConfigurationEventListenerInterface { value := any(this.List.BasicArrayList_().ObjectArray[index]); if value == nil { var zero AnalogControllerConfigurationEventListenerInterface; return zero }; return value.(AnalogControllerConfigurationEventListenerInterface) }(); _ = playerGameInput
+                playerGameInput.OnAnalogControllerConfigurationEvent(func() *AnalogControllerConfigurationEvent { value := any(eventObject); if value == nil { var zero *AnalogControllerConfigurationEvent; return zero }; return value.(*AnalogControllerConfigurationEvent) }())
                 return
             }(); tryControl1 == 1 {
                 return
@@ -110,7 +110,7 @@ func (this *AnalogControllerConfigurationEventHandler) FireEvent(eventObject IAl
 
 // throws Exception
 func (this *AnalogControllerConfigurationEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
-        var analogControllerConfigurationEventListenerInterface AnalogControllerConfigurationEventListenerInterface = (any(eventListenerInterface).(AnalogControllerConfigurationEventListenerInterface)); _ = analogControllerConfigurationEventListenerInterface
-        analogControllerConfigurationEventListenerInterface.OnAnalogControllerConfigurationEvent(any(eventObject).(*AnalogControllerConfigurationEvent))
+        var analogControllerConfigurationEventListenerInterface AnalogControllerConfigurationEventListenerInterface = (func() AnalogControllerConfigurationEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero AnalogControllerConfigurationEventListenerInterface; return zero }; return value.(AnalogControllerConfigurationEventListenerInterface) }()); _ = analogControllerConfigurationEventListenerInterface
+        analogControllerConfigurationEventListenerInterface.OnAnalogControllerConfigurationEvent(func() *AnalogControllerConfigurationEvent { value := any(eventObject); if value == nil { var zero *AnalogControllerConfigurationEvent; return zero }; return value.(*AnalogControllerConfigurationEvent) }())
 }
 

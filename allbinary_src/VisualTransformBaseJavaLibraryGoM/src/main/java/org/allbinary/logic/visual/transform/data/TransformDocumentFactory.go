@@ -55,6 +55,6 @@ func NewTransformDocumentFactory() *TransformDocumentFactory {
 
 // throws Exception
 func TransformDocumentFactory_GetInstance() TransformDocumentInterface {
-        return any(NewTransformDocument()).(TransformDocumentInterface)
+        return func() TransformDocumentInterface { value := any(NewTransformDocument()); if value == nil { var zero TransformDocumentInterface; return zero }; return value.(TransformDocumentInterface) }()
 }
 

@@ -56,7 +56,7 @@ func NewDirectoryBooleanFileVisitor() *DirectoryBooleanFileVisitor {
 
 
 func (this *DirectoryBooleanFileVisitor) Visit_1(anyType any) any {
-        return any(this.Visit(any(anyType).(*AbFile)).(any)).(any)
+        return func() any { value := any(this.Visit(func() *AbFile { value := any(anyType); if value == nil { var zero *AbFile; return zero }; return value.(*AbFile) }()).(any)); if value == nil { var zero any; return zero }; return value.(any) }()
 }
 
 // Java overloads of DirectoryBooleanFileVisitor.visit

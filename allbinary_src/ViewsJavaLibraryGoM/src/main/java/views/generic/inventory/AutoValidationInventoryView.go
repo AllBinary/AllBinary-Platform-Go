@@ -76,3 +76,9 @@ func (this *AutoValidationInventoryView) ValidationInfo() string {
         return nil
 }
 
+
+// throws Exception
+func (this *AutoValidationInventoryView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.InventoryView.GetTransformInfoInterface()
+}
+

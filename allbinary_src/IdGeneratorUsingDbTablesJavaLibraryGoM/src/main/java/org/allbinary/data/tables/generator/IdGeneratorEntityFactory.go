@@ -65,7 +65,7 @@ func IdGeneratorEntityFactory_GetInstance() IdGeneratorEntityInterface {
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            tryControl1, tryResult1 = 1, any(NewIdGeneratorEntity()).(IdGeneratorEntityInterface); return
+            tryControl1, tryResult1 = 1, func() IdGeneratorEntityInterface { value := any(NewIdGeneratorEntity()); if value == nil { var zero IdGeneratorEntityInterface; return zero }; return value.(IdGeneratorEntityInterface) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1

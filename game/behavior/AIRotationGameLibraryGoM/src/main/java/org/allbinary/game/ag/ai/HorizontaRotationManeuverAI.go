@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type HorizontaRotationManeuverAI struct {
     BasicAI
@@ -69,12 +69,12 @@ func NewHorizontaRotationManeuverAI(ownerLayerInterface IAllBinaryLayer, gameInp
     this := &HorizontaRotationManeuverAI{}
         this.BasicAI = *NewBasicAI(ownerLayerInterface, gameInput)
         this.initFields()
-        var rotationAnimationInterfaceCompositeInterface RotationAnimationInterfaceCompositeInterface = any(this.GetOwnerLayerInterface()).(RotationAnimationInterfaceCompositeInterface); _ = rotationAnimationInterfaceCompositeInterface
+        var rotationAnimationInterfaceCompositeInterface RotationAnimationInterfaceCompositeInterface = func() RotationAnimationInterfaceCompositeInterface { value := any(this.GetOwnerLayerInterface()); if value == nil { var zero RotationAnimationInterfaceCompositeInterface; return zero }; return value.(RotationAnimationInterfaceCompositeInterface) }(); _ = rotationAnimationInterfaceCompositeInterface
         this.RotationAnimationInterface = rotationAnimationInterfaceCompositeInterface.GetRotationAnimationInterface()
-        var velocityInterfaceCompositeInterface VelocityInterfaceCompositeInterface = any(this.GetOwnerLayerInterface()).(VelocityInterfaceCompositeInterface); _ = velocityInterfaceCompositeInterface
+        var velocityInterfaceCompositeInterface VelocityInterfaceCompositeInterface = func() VelocityInterfaceCompositeInterface { value := any(this.GetOwnerLayerInterface()); if value == nil { var zero VelocityInterfaceCompositeInterface; return zero }; return value.(VelocityInterfaceCompositeInterface) }(); _ = velocityInterfaceCompositeInterface
         this.BaseVelocityInterface = velocityInterfaceCompositeInterface.GetVelocityProperties()
-        this.VelocityInterface = any(this.BaseVelocityInterface).(VelocityInterface)
-        var rotationAnimationInterface RotationAnimationInterface = any(this.RotationAnimationInterface).(RotationAnimationInterface); _ = rotationAnimationInterface
+        this.VelocityInterface = func() VelocityInterface { value := any(this.BaseVelocityInterface); if value == nil { var zero VelocityInterface; return zero }; return value.(VelocityInterface) }()
+        var rotationAnimationInterface RotationAnimationInterface = func() RotationAnimationInterface { value := any(this.RotationAnimationInterface); if value == nil { var zero RotationAnimationInterface; return zero }; return value.(RotationAnimationInterface) }(); _ = rotationAnimationInterface
         var angleIncrementInfo *AngleIncrementInfo = rotationAnimationInterface.GetAngleInfoP().GetAngleIncrementInfo(); _ = angleIncrementInfo
         rotationAnimationInterfaceCompositeInterface.SetFrame(int(angleIncrementInfo.RIGHT_FRAME))
     return this
@@ -82,9 +82,9 @@ func NewHorizontaRotationManeuverAI(ownerLayerInterface IAllBinaryLayer, gameInp
 
 
 func (this *HorizontaRotationManeuverAI) Transition() {
-        var rotationAnimationInterface RotationAnimationInterface = any(this.RotationAnimationInterface).(RotationAnimationInterface); _ = rotationAnimationInterface
+        var rotationAnimationInterface RotationAnimationInterface = func() RotationAnimationInterface { value := any(this.RotationAnimationInterface); if value == nil { var zero RotationAnimationInterface; return zero }; return value.(RotationAnimationInterface) }(); _ = rotationAnimationInterface
         var angleIncrementInfo *AngleIncrementInfo = rotationAnimationInterface.GetAngleInfoP().GetAngleIncrementInfo(); _ = angleIncrementInfo
-        var rotationAnimationInterfaceCompositeInterface RotationAnimationInterfaceCompositeInterface = any(this.GetOwnerLayerInterface()).(RotationAnimationInterfaceCompositeInterface); _ = rotationAnimationInterfaceCompositeInterface
+        var rotationAnimationInterfaceCompositeInterface RotationAnimationInterfaceCompositeInterface = func() RotationAnimationInterfaceCompositeInterface { value := any(this.GetOwnerLayerInterface()); if value == nil { var zero RotationAnimationInterfaceCompositeInterface; return zero }; return value.(RotationAnimationInterfaceCompositeInterface) }(); _ = rotationAnimationInterfaceCompositeInterface
         rotationAnimationInterfaceCompositeInterface.SetFrame(int(angleIncrementInfo.RIGHT_FRAME))
         var allbinaryLayer IAllBinaryLayer = this.GetOwnerLayerInterface(); _ = allbinaryLayer
         allbinaryLayer.SetPosition(allbinaryLayer.GetXP(), 1, allbinaryLayer.GetZP())
@@ -93,7 +93,7 @@ func (this *HorizontaRotationManeuverAI) Transition() {
 
 // throws Exception
 func (this *HorizontaRotationManeuverAI) ProcessAI(allBinaryLayerManager IAllBinaryLayerManager) {
-        var rotationAnimationInterface RotationAnimationInterface = (any(this.RotationAnimationInterface).(RotationAnimationInterface)); _ = rotationAnimationInterface
+        var rotationAnimationInterface RotationAnimationInterface = (func() RotationAnimationInterface { value := any(this.RotationAnimationInterface); if value == nil { var zero RotationAnimationInterface; return zero }; return value.(RotationAnimationInterface) }()); _ = rotationAnimationInterface
         var angleIncrementInfo *AngleIncrementInfo = rotationAnimationInterface.GetAngleInfoP().GetAngleIncrementInfo(); _ = angleIncrementInfo
         var frame int = this.RotationAnimationInterface.GetFrame(); _ = frame
         var ownerLayerInterface IAllBinaryLayer = this.GetOwnerLayerInterface(); _ = ownerLayerInterface
@@ -122,15 +122,15 @@ func (this *HorizontaRotationManeuverAI) ProcessAI(allBinaryLayerManager IAllBin
 
 
 func (this *HorizontaRotationManeuverAI) Reverse() {
-        var rotationAnimationInterface RotationAnimationInterface = any(this.RotationAnimationInterface).(RotationAnimationInterface); _ = rotationAnimationInterface
+        var rotationAnimationInterface RotationAnimationInterface = func() RotationAnimationInterface { value := any(this.RotationAnimationInterface); if value == nil { var zero RotationAnimationInterface; return zero }; return value.(RotationAnimationInterface) }(); _ = rotationAnimationInterface
         var angleIncrementInfo *AngleIncrementInfo = rotationAnimationInterface.GetAngleInfoP().GetAngleIncrementInfo(); _ = angleIncrementInfo
         var frame int = this.RotationAnimationInterface.GetFrame(); _ = frame
         if frame == int(angleIncrementInfo.LEFT_FRAME) {
-            var rotationAnimationInterfaceCompositeInterface RotationAnimationInterfaceCompositeInterface = any(this.GetOwnerLayerInterface()).(RotationAnimationInterfaceCompositeInterface); _ = rotationAnimationInterfaceCompositeInterface
+            var rotationAnimationInterfaceCompositeInterface RotationAnimationInterfaceCompositeInterface = func() RotationAnimationInterfaceCompositeInterface { value := any(this.GetOwnerLayerInterface()); if value == nil { var zero RotationAnimationInterfaceCompositeInterface; return zero }; return value.(RotationAnimationInterfaceCompositeInterface) }(); _ = rotationAnimationInterfaceCompositeInterface
             rotationAnimationInterfaceCompositeInterface.SetFrame(int(angleIncrementInfo.RIGHT_FRAME))
             this.BaseVelocityInterface.Zero()
         } else if frame == int(angleIncrementInfo.RIGHT_FRAME) {
-            var rotationAnimationInterfaceCompositeInterface RotationAnimationInterfaceCompositeInterface = any(this.GetOwnerLayerInterface()).(RotationAnimationInterfaceCompositeInterface); _ = rotationAnimationInterfaceCompositeInterface
+            var rotationAnimationInterfaceCompositeInterface RotationAnimationInterfaceCompositeInterface = func() RotationAnimationInterfaceCompositeInterface { value := any(this.GetOwnerLayerInterface()); if value == nil { var zero RotationAnimationInterfaceCompositeInterface; return zero }; return value.(RotationAnimationInterfaceCompositeInterface) }(); _ = rotationAnimationInterfaceCompositeInterface
             rotationAnimationInterfaceCompositeInterface.SetFrame(int(angleIncrementInfo.LEFT_FRAME))
             this.BaseVelocityInterface.Zero()
         }

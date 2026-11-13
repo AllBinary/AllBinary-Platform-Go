@@ -63,7 +63,7 @@ func (this *NewWorkAreaJDialog) initFields() {
 
 func NewNewWorkAreaJDialog(parent *MyFrame, modal bool, dimension *Dimension, newName string) *NewWorkAreaJDialog {
     this := &NewWorkAreaJDialog{}
-        this.JDialog = *NewJDialog(any(parent).(*Frame), modal)
+        this.JDialog = *NewJDialog(func() *Frame { value := any(parent); if value == nil { var zero *Frame; return zero }; return value.(*Frame) }(), modal)
         this.initFields()
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -112,7 +112,7 @@ func NewNewWorkAreaJDialog(parent *MyFrame, modal bool, dimension *Dimension, ne
             this.Show()
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }
@@ -136,7 +136,7 @@ func (this *NewWorkAreaJDialog) DisposeNewDialog() {
             }
             var workAreaJPanel *WorkAreaJPanel = NewWorkAreaJPanel(newName, this.Dimension, int(canvasWidth), int(canvasHeight)); _ = workAreaJPanel
             workAreaJPanel.SetLayout(NewGridLayout(1, 1))
-            this.Parent.Add(any(workAreaJPanel).(WorkAreaJPanelInterface))
+            this.Parent.Add(func() WorkAreaJPanelInterface { value := any(workAreaJPanel); if value == nil { var zero WorkAreaJPanelInterface; return zero }; return value.(WorkAreaJPanelInterface) }())
             this.Dispose()
             return
         }(); tryControl1 == 1 {

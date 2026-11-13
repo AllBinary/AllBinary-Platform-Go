@@ -114,8 +114,8 @@ func NewLogoValidation_3(hashMap *HashMap) *LogoValidation {
 
 // throws Exception
 func (this *LogoValidation) GetFormData(hashMap *HashMap) {
-        this.LogoFileItem = any(hashMap.Get(LogoData_GetInstance().IMAGE)).(*FileItem)
-        this.LogoAbPath = NewAbPath(any(hashMap.Get(LogoData_GetInstance().IMAGEPATH)).(string), StringUtil_GetInstance().EMPTY_STRING)
+        this.LogoFileItem = func() *FileItem { value := any(hashMap.Get(LogoData_GetInstance().IMAGE)); if value == nil { var zero *FileItem; return zero }; return value.(*FileItem) }()
+        this.LogoAbPath = NewAbPath(func() string { value := any(hashMap.Get(LogoData_GetInstance().IMAGEPATH)); if value == nil { var zero string; return zero }; return value.(string) }(), StringUtil_GetInstance().EMPTY_STRING)
         if this.LogoFileItem != nil {
             this.LogoFile = HttpRequestUtil_GetInstance().GenerateFileName(this.LogoFileItem.GetName())
         }

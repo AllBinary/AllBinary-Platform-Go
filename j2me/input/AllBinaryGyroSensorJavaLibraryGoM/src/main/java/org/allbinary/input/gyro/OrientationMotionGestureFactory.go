@@ -67,7 +67,7 @@ func OrientationMotionGestureFactory_GetInstance() *OrientationMotionGestureFact
         if OrientationMotionGestureFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
             OrientationMotionGestureFactory_Instance = NewOrientationMotionGestureFactory()
         }
-        return any(OrientationMotionGestureFactory_Instance).(*OrientationMotionGestureFactory)
+        return func() *OrientationMotionGestureFactory { value := any(OrientationMotionGestureFactory_Instance); if value == nil { var zero *OrientationMotionGestureFactory; return zero }; return value.(*OrientationMotionGestureFactory) }()
 }
 
 

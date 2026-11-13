@@ -95,7 +95,7 @@ func (this *AbEmail) ToXmlNode(document *Document) *Node {
 
 
 func (this *AbEmail) GetEmail() *Email {
-        return any(this.Email).(*Email)
+        return func() *Email { value := any(this.Email); if value == nil { var zero *Email; return zero }; return value.(*Email) }()
 }
 
 

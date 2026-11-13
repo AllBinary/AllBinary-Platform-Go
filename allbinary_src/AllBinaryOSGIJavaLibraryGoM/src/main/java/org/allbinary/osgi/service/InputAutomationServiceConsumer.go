@@ -97,7 +97,7 @@ func (this *InputAutomationServiceConsumer) Process() {
         var size int = vector.Size(); _ = size
         var osgiServiceInterface OSGIServiceInterface; _ = osgiServiceInterface
         for index := int(0); index < size; index++ {
-            osgiServiceInterface = any(vector.Get(index)).(OSGIServiceInterface)
+            osgiServiceInterface = func() OSGIServiceInterface { value := any(vector.Get(index)); if value == nil { var zero OSGIServiceInterface; return zero }; return value.(OSGIServiceInterface) }()
             if !this.GetOsgiServiceVisitorInterface().Visit(osgiServiceInterface) {
                 panic(errors.New(fmt.Sprint("Unable to process service: " + fmt.Sprint(osgiServiceInterface))))
             }

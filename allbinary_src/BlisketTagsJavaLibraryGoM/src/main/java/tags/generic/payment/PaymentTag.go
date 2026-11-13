@@ -68,7 +68,7 @@ func (this *PaymentTag) DoStartTag() int {
             }()
             this.SetName("Basic Payment View")
             this.SetObjectFile("views.generic.payment.ValidationView")
-            if this.GetCommand() != nil {
+            if this.GetCommand() != "" {
                 if strings.Compare(this.GetCommand(), PaymentData_VIEW) == 0 || strings.Compare(this.GetCommand(), PaymentData_CHANGE) == 0 || strings.Compare(this.GetCommand(), PaymentData_ADDNEW) == 0 {
                 } else if strings.Compare(this.GetCommand(), this.CommonStrings.INSERT) == 0 {
                 } else if strings.Compare(this.GetCommand(), this.CommonStrings.DELETE) == 0 {
@@ -76,7 +76,7 @@ func (this *PaymentTag) DoStartTag() int {
                 } else if strings.Compare(this.GetCommand(), PaymentData_SELECT) == 0 {
                     tryControl1, tryResult1 = 1, this.EVAL_BODY_INCLUDE; return
                 } else {
-                    panic(errors.New(fmt.Sprint("No Such View Command: " + fmt.Sprint(this.GetCommand()))))
+                    panic(errors.New(fmt.Sprint("No Such View Command: " + this.GetCommand())))
                 }
                 tryControl1, tryResult1 = 1, this.StoreValidationTransformTag.DoStartTag(); return
             }

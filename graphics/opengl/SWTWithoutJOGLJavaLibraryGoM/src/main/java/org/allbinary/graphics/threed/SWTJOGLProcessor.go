@@ -134,22 +134,22 @@ func (this *SWTJOGLProcessor) SetRatioProcessor(ratioProcessor IRatioProcessor) 
 }
 
 
-func (this *SWTJOGLProcessor) CharWidth(font Font, ch rune) int {
+func (this *SWTJOGLProcessor) CharWidth(font *Font, ch rune) int {
         panic(errors.New(fmt.Sprint()))
 }
 
 
-func (this *SWTJOGLProcessor) CharsWidth(font Font, ch []rune, offset int, length int) int {
+func (this *SWTJOGLProcessor) CharsWidth(font *Font, ch []rune, offset int, length int) int {
         panic(errors.New(fmt.Sprint()))
 }
 
 
-func (this *SWTJOGLProcessor) StringWidth(font Font, str string) int {
+func (this *SWTJOGLProcessor) StringWidth(font *Font, str string) int {
         panic(errors.New(fmt.Sprint()))
 }
 
 
-func (this *SWTJOGLProcessor) SubstringWidth(font Font, str string, offset int, len_ int) int {
+func (this *SWTJOGLProcessor) SubstringWidth(font *Font, str string, offset int, len_ int) int {
         panic(errors.New(fmt.Sprint()))
 }
 

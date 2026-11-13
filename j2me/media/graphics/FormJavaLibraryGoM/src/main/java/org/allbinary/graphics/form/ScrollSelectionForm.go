@@ -135,7 +135,7 @@ func ScrollSelectionForm_GetNullScrollSelectionForm() IScrollSelectionForm {
         if ScrollSelectionForm_NULL_SCROLL_SELECTION_FORM == NullUtil_GetInstance().NULL_OBJECT {
             ScrollSelectionForm_NULL_SCROLL_SELECTION_FORM = ScrollSelectionForm_CreateForm(StringUtil_GetInstance().EMPTY_STRING, make([]IABCustomItem, 0), ItemPaintableFactory_GetInstance(), 0, BasicColorFactory_GetInstance().BLACK, BasicColorFactory_GetInstance().WHITE)
         }
-        return any(ScrollSelectionForm_NULL_SCROLL_SELECTION_FORM).(IScrollSelectionForm)
+        return func() IScrollSelectionForm { value := any(ScrollSelectionForm_NULL_SCROLL_SELECTION_FORM); if value == nil { var zero IScrollSelectionForm; return zero }; return value.(IScrollSelectionForm) }()
 }
 
 
@@ -143,7 +143,7 @@ func ScrollSelectionForm_GetNullScrollSelectionFormHorizontal() IScrollSelection
         if ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORM == NullUtil_GetInstance().NULL_OBJECT {
             ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORM = ScrollSelectionForm_CreateForm(StringUtil_GetInstance().EMPTY_STRING, make([]IABCustomItem, 0), ItemPaintableFactory_GetInstance(), 0, BasicColorFactory_GetInstance().BLACK, BasicColorFactory_GetInstance().WHITE)
         }
-        return any(ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORM).(IScrollSelectionForm)
+        return func() IScrollSelectionForm { value := any(ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORM); if value == nil { var zero IScrollSelectionForm; return zero }; return value.(IScrollSelectionForm) }()
 }
 
 
@@ -165,14 +165,14 @@ func (this *ScrollSelectionForm) Init(rectangle *Rectangle, formType *FormType) 
         this.PaintableForm.Init(rectangle, formType)
         var formTypeFactory *FormTypeFactory = FormTypeFactory_GetInstance(); _ = formTypeFactory
         if formType == formTypeFactory.HORIZONTAL_FORM {
-            this.ScrollSelectionFormFormTypeItemIndexPaintable = NewScrollSelectionFormHorizontalPaintable(this)
-            this.FormTypeItemIndexDx = NewScrollSelectionFormHorizontalDx(this)
+            this.ScrollSelectionFormFormTypeItemIndexPaintable = NewScrollSelectionFormHorizontalPaintable(this, this)
+            this.FormTypeItemIndexDx = NewScrollSelectionFormHorizontalDx(this, this)
         } else if formType == formTypeFactory.VERTICAL_CENTER_FORM {
-            this.ScrollSelectionFormFormTypeItemIndexPaintable = NewScrollSelectionFormVerticalPaintable(this)
-            this.FormTypeItemIndexDx = NewScrollSelectionFormVericalDx(this)
+            this.ScrollSelectionFormFormTypeItemIndexPaintable = NewScrollSelectionFormVerticalPaintable(this, this)
+            this.FormTypeItemIndexDx = NewScrollSelectionFormVericalDx(this, this)
         } else if formType == formTypeFactory.TEMP_HORIZONTAL_FORM {
-            this.ScrollSelectionFormFormTypeItemIndexPaintable = NewScrollSelectionFormTempHorizontalPaintable(this)
-            this.FormTypeItemIndexDx = NewScrollSelectionFormTempHorizontalDx(this)
+            this.ScrollSelectionFormFormTypeItemIndexPaintable = NewScrollSelectionFormTempHorizontalPaintable(this, this)
+            this.FormTypeItemIndexDx = NewScrollSelectionFormTempHorizontalDx(this, this)
         } else if formType == formTypeFactory.NULL_FORM_TYPE {
         } else {
             panic(errors.New(fmt.Sprint(formTypeFactory.UNK)))
@@ -233,7 +233,7 @@ func (this *ScrollSelectionForm) GetItemIndex(item IABCustomItem) int {
         var nextItem IABCustomItem; _ = nextItem
         var size int = this.Size(); _ = size
         for index := int(0); index < size; index++ {
-            nextItem = any(this.Get(index)).(IABCustomItem)
+            nextItem = func() IABCustomItem { value := any(this.Get(index)); if value == nil { var zero IABCustomItem; return zero }; return value.(IABCustomItem) }()
             if nextItem == item {
                 return index
             }
@@ -389,6 +389,7 @@ func (this *ScrollSelectionForm) GetButtonBasicColor() *BasicColor {
 }
 
 type ScrollSelectionFormHorizontalPaintable struct {
+    Outer *ScrollSelectionForm
     ItemIndexPaintable
     ScrollSelectionForm IScrollSelectionForm
 }
@@ -399,8 +400,9 @@ func (this *ScrollSelectionFormHorizontalPaintable) initFields() {
 }
     
 
-    func NewScrollSelectionForm(scrollSelectionForm IScrollSelectionForm) *ScrollSelectionForm {
-        this := &ScrollSelectionForm{}
+    func NewScrollSelectionFormHorizontalPaintable(outer *ScrollSelectionForm, scrollSelectionForm IScrollSelectionForm) *ScrollSelectionFormHorizontalPaintable {
+        this := &ScrollSelectionFormHorizontalPaintable{}
+        this.Outer = outer
         this.ItemIndexPaintable = *NewItemIndexPaintable()
         this.initFields()
             this.ScrollSelectionForm = scrollSelectionForm
@@ -409,11 +411,12 @@ func (this *ScrollSelectionFormHorizontalPaintable) initFields() {
     
 
     // throws Exception
-    func (this *ScrollSelectionForm) Paint(graphics IGraphics, index int, item IABCustomItem, dx int, dy int) int {
+    func (this *ScrollSelectionFormHorizontalPaintable) Paint(graphics IGraphics, index int, item IABCustomItem, dx int, dy int) int {
             return this.ScrollSelectionForm.PaintItemHorizontal(graphics, index, item, dx, dy)
     }
 
 type ScrollSelectionFormVerticalPaintable struct {
+    Outer *ScrollSelectionForm
     ItemIndexPaintable
     ScrollSelectionForm IScrollSelectionForm
 }
@@ -424,8 +427,9 @@ func (this *ScrollSelectionFormVerticalPaintable) initFields() {
 }
     
 
-    func NewScrollSelectionForm(scrollSelectionForm IScrollSelectionForm) *ScrollSelectionForm {
-        this := &ScrollSelectionForm{}
+    func NewScrollSelectionFormVerticalPaintable(outer *ScrollSelectionForm, scrollSelectionForm IScrollSelectionForm) *ScrollSelectionFormVerticalPaintable {
+        this := &ScrollSelectionFormVerticalPaintable{}
+        this.Outer = outer
         this.ItemIndexPaintable = *NewItemIndexPaintable()
         this.initFields()
             this.ScrollSelectionForm = scrollSelectionForm
@@ -434,11 +438,12 @@ func (this *ScrollSelectionFormVerticalPaintable) initFields() {
     
 
     // throws Exception
-    func (this *ScrollSelectionForm) Paint(graphics IGraphics, index int, item IABCustomItem, dx int, dy int) int {
+    func (this *ScrollSelectionFormVerticalPaintable) Paint(graphics IGraphics, index int, item IABCustomItem, dx int, dy int) int {
             return this.ScrollSelectionForm.PaintItemVertical(graphics, index, item, dx, dy)
     }
 
 type ScrollSelectionFormTempHorizontalPaintable struct {
+    Outer *ScrollSelectionForm
     ItemIndexPaintable
     ScrollSelectionForm IScrollSelectionForm
 }
@@ -449,8 +454,9 @@ func (this *ScrollSelectionFormTempHorizontalPaintable) initFields() {
 }
     
 
-    func NewScrollSelectionForm(scrollSelectionForm IScrollSelectionForm) *ScrollSelectionForm {
-        this := &ScrollSelectionForm{}
+    func NewScrollSelectionFormTempHorizontalPaintable(outer *ScrollSelectionForm, scrollSelectionForm IScrollSelectionForm) *ScrollSelectionFormTempHorizontalPaintable {
+        this := &ScrollSelectionFormTempHorizontalPaintable{}
+        this.Outer = outer
         this.ItemIndexPaintable = *NewItemIndexPaintable()
         this.initFields()
             this.ScrollSelectionForm = scrollSelectionForm
@@ -459,11 +465,12 @@ func (this *ScrollSelectionFormTempHorizontalPaintable) initFields() {
     
 
     // throws Exception
-    func (this *ScrollSelectionForm) Paint(graphics IGraphics, index int, item IABCustomItem, dx int, dy int) int {
+    func (this *ScrollSelectionFormTempHorizontalPaintable) Paint(graphics IGraphics, index int, item IABCustomItem, dx int, dy int) int {
             return this.ScrollSelectionForm.PaintItemTempHorizontal(graphics, index, item, dx, dy)
     }
 
 type ScrollSelectionFormHorizontalDx struct {
+    Outer *ScrollSelectionForm
     ItemIndexDx
     ScrollSelectionForm IScrollSelectionForm
 }
@@ -474,8 +481,9 @@ func (this *ScrollSelectionFormHorizontalDx) initFields() {
 }
     
 
-    func NewScrollSelectionForm(multipleScrollSelectionForm IScrollSelectionForm) *ScrollSelectionForm {
-        this := &ScrollSelectionForm{}
+    func NewScrollSelectionFormHorizontalDx(outer *ScrollSelectionForm, multipleScrollSelectionForm IScrollSelectionForm) *ScrollSelectionFormHorizontalDx {
+        this := &ScrollSelectionFormHorizontalDx{}
+        this.Outer = outer
         this.ItemIndexDx = *NewItemIndexDx()
         this.initFields()
             this.ScrollSelectionForm = multipleScrollSelectionForm
@@ -484,11 +492,12 @@ func (this *ScrollSelectionFormHorizontalDx) initFields() {
     
 
     // throws Exception
-    func (this *ScrollSelectionForm) GetDx(index int, item IABCustomItem, dx int, dy int) int {
+    func (this *ScrollSelectionFormHorizontalDx) GetDx(index int, item IABCustomItem, dx int, dy int) int {
             return this.ScrollSelectionForm.GetSelectedIndexForPointHorizontalDx(index, item, dx, dy)
     }
 
 type ScrollSelectionFormVericalDx struct {
+    Outer *ScrollSelectionForm
     ItemIndexDx
     ScrollSelectionForm IScrollSelectionForm
 }
@@ -499,8 +508,9 @@ func (this *ScrollSelectionFormVericalDx) initFields() {
 }
     
 
-    func NewScrollSelectionForm(multipleScrollSelectionForm IScrollSelectionForm) *ScrollSelectionForm {
-        this := &ScrollSelectionForm{}
+    func NewScrollSelectionFormVericalDx(outer *ScrollSelectionForm, multipleScrollSelectionForm IScrollSelectionForm) *ScrollSelectionFormVericalDx {
+        this := &ScrollSelectionFormVericalDx{}
+        this.Outer = outer
         this.ItemIndexDx = *NewItemIndexDx()
         this.initFields()
             this.ScrollSelectionForm = multipleScrollSelectionForm
@@ -509,11 +519,12 @@ func (this *ScrollSelectionFormVericalDx) initFields() {
     
 
     // throws Exception
-    func (this *ScrollSelectionForm) GetDx(index int, item IABCustomItem, dx int, dy int) int {
+    func (this *ScrollSelectionFormVericalDx) GetDx(index int, item IABCustomItem, dx int, dy int) int {
             return this.ScrollSelectionForm.GetSelectedIndexForPointVerticalDx(index, item, dx, dy)
     }
 
 type ScrollSelectionFormTempHorizontalDx struct {
+    Outer *ScrollSelectionForm
     ItemIndexDx
     ScrollSelectionForm IScrollSelectionForm
 }
@@ -524,8 +535,9 @@ func (this *ScrollSelectionFormTempHorizontalDx) initFields() {
 }
     
 
-    func NewScrollSelectionForm(multipleScrollSelectionForm IScrollSelectionForm) *ScrollSelectionForm {
-        this := &ScrollSelectionForm{}
+    func NewScrollSelectionFormTempHorizontalDx(outer *ScrollSelectionForm, multipleScrollSelectionForm IScrollSelectionForm) *ScrollSelectionFormTempHorizontalDx {
+        this := &ScrollSelectionFormTempHorizontalDx{}
+        this.Outer = outer
         this.ItemIndexDx = *NewItemIndexDx()
         this.initFields()
             this.ScrollSelectionForm = multipleScrollSelectionForm
@@ -534,7 +546,7 @@ func (this *ScrollSelectionFormTempHorizontalDx) initFields() {
     
 
     // throws Exception
-    func (this *ScrollSelectionForm) GetDx(index int, item IABCustomItem, dx int, dy int) int {
+    func (this *ScrollSelectionFormTempHorizontalDx) GetDx(index int, item IABCustomItem, dx int, dy int) int {
             return this.ScrollSelectionForm.GetSelectedIndexForPointTempHorizontalDx(index, item, dx, dy)
     }
 

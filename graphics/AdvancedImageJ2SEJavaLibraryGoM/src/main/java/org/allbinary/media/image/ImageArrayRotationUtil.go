@@ -72,11 +72,11 @@ func ImageArrayRotationUtil_GetInstance() *ImageArrayRotationUtil {
 func (this *ImageArrayRotationUtil) Process(imageProcessorInput *ImageProcessorInput, input string, visitor ImageProcessedVisitor) {
         var totalAngle int; _ = totalAngle
         if input == this.CommonStrings.UP {
-            totalAngle = fmt.Sprint(-90)
+            totalAngle = int(-90)
         } else if input == this.CommonStrings.DOWN {
-            totalAngle = fmt.Sprint(90)
+            totalAngle = int(90)
         } else {
-            totalAngle = fmt.Sprint(input)
+            totalAngle = Java_ParseInt(input)
         }
         var generatedBufferedImage *BufferedImage; _ = generatedBufferedImage
         var bufferedImageArray []*BufferedImage = imageProcessorInput.GetBufferedImageArray(); _ = bufferedImageArray

@@ -78,7 +78,7 @@ func (this *ResourceUtil) SetLoadingPaths(path string, ext string) {
 
 
 func (this *ResourceUtil) GetContext() *Context {
-        return any(this.Context).(*Context)
+        return func() *Context { value := any(this.Context); if value == nil { var zero *Context; return zero }; return value.(*Context) }()
 }
 
 
@@ -93,7 +93,7 @@ func (this *ResourceUtil) SetContext(aContext *Context) {
 
 
 func (this *ResourceUtil) GetResourceId(resource string) int {
-        var value int = any(this.HashMap.Get(resource)).(int); _ = value
+        var value int = func() int { value := any(this.HashMap.Get(resource)); if value == nil { var zero int; return zero }; return value.(int) }(); _ = value
         if DebugFactory_GetInstance() != NoDebug_GetInstance() {
             PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append(resource).Append(CommonSeps_GetInstance().COLON).Append(fmt.Sprint(value))), this, "getResourceId")
         }
@@ -115,7 +115,7 @@ func (this *ResourceUtil) AddResource(resource string, value int) {
 func (this *ResourceUtil) ContainsDuplicate(resource string, value int) bool {
         var objectArray []any = HashtableUtil_GetInstance().GetKeysAsArray(this.HashMap); _ = objectArray
         for index := int(len(objectArray)); Java_PreDecrement(&index) >= 0;  {
-            var integer int = any(this.HashMap.Get(any(objectArray[index]).(any))).(int); _ = integer
+            var integer int = func() int { value := any(this.HashMap.Get(func() any { value := any(objectArray[index]); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero int; return zero }; return value.(int) }(); _ = integer
             if resource != objectArray[index] {
                 if value != integer {
                     if int(value) == int(integer) {
@@ -136,9 +136,9 @@ func (this *ResourceUtil) SetResources(resources *Resources) {
 
 // throws Exception
 func (this *ResourceUtil) GetResourceAsStream(resource string) IInputStream {
-        var integer int = any(this.HashMap.Get(resource)).(int); _ = integer
+        var integer int = func() int { value := any(this.HashMap.Get(resource)); if value == nil { var zero int; return zero }; return value.(int) }(); _ = integer
         var id int = int(integer); _ = id
-        var resources *Resources = (any(this.Resources).(*Resources)); _ = resources
+        var resources *Resources = (func() *Resources { value := any(this.Resources); if value == nil { var zero *Resources; return zero }; return value.(*Resources) }()); _ = resources
         var inputStream IInputStream = resources.OpenRawResource(id); _ = inputStream
         if inputStream != nil {
             return inputStream

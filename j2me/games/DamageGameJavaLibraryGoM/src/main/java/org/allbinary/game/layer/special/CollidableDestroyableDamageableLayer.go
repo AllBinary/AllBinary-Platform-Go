@@ -136,7 +136,7 @@ func CollidableDestroyableDamageableLayer_GetNullInstance() ICollidableDestroyab
         if CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER == NullUtil_GetInstance().NULL_OBJECT {
             CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = NewCollidableDestroyableDamageableLayer(BasicGroupFactory_GetInstance().NONE_ARRAY, StringUtil_GetInstance().EMPTY_STRING, RectangleFactory_SINGLETON, ViewPositionBase_NULL_VIEW_POSITION)
         }
-        return any(CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER).(ICollidableDestroyableDamageableLayer)
+        return func() ICollidableDestroyableDamageableLayer { value := any(CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER); if value == nil { var zero ICollidableDestroyableDamageableLayer; return zero }; return value.(ICollidableDestroyableDamageableLayer) }()
 }
 
 

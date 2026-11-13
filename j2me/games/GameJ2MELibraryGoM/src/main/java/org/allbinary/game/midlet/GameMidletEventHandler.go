@@ -63,7 +63,7 @@ func GameMidletEventHandler_GetInstance() *GameMidletEventHandler {
 
 // throws Exception
 func (this *GameMidletEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
-        var gameMidletEventListener GameMidletEventListener = any(eventListenerInterface).(GameMidletEventListener); _ = gameMidletEventListener
+        var gameMidletEventListener GameMidletEventListener = func() GameMidletEventListener { value := any(eventListenerInterface); if value == nil { var zero GameMidletEventListener; return zero }; return value.(GameMidletEventListener) }(); _ = gameMidletEventListener
         gameMidletEventListener.OnGameEnd(eventObject)
 }
 

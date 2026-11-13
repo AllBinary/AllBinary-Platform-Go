@@ -84,10 +84,10 @@ func NewFtpConfiguration_1() *FtpConfiguration {
 func NewFtpConfiguration_2(hashMap *HashMap) *FtpConfiguration {
     this := &FtpConfiguration{}
     this.initFields()
-        this.FtpServer = any(hashMap.Get(FtpConfigurationData_SERVER)).(string)
-        this.FtpPath = any(hashMap.Get(FtpConfigurationData_PATH)).(string)
-        this.FtpUserName = any(hashMap.Get(FtpConfigurationData_USERNAME)).(string)
-        this.FtpPassword = any(hashMap.Get(FtpConfigurationData_PASSWORD)).(string)
+        this.FtpServer = func() string { value := any(hashMap.Get(FtpConfigurationData_SERVER)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.FtpPath = func() string { value := any(hashMap.Get(FtpConfigurationData_PATH)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.FtpUserName = func() string { value := any(hashMap.Get(FtpConfigurationData_USERNAME)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.FtpPassword = func() string { value := any(hashMap.Get(FtpConfigurationData_PASSWORD)); if value == nil { var zero string; return zero }; return value.(string) }()
     return this
 }
 

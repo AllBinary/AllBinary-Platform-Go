@@ -88,11 +88,11 @@ func NewQuoteRequest_1(userName string, request *HttpServletRequest) *QuoteReque
         var quoteRequestData *QuoteRequestData = QuoteRequestData_GetInstance(); _ = quoteRequestData
         this.Id = NewQuoteRequestIdGenerator().GetNext()
         this.SetUserName(userName)
-        this.SetProjectInfo(any(request.GetParameter(quoteRequestData.PROJECT_INFO)).(string))
-        this.SetUserComments(any(request.GetParameter(quoteRequestData.CUSTOMER_COMMENTS)).(string))
-        this.SetBudget(any(request.GetParameter(quoteRequestData.BUDGET)).(string))
-        this.SetTimeFrame(any(request.GetParameter(quoteRequestData.TIMEFRAME)).(string))
-        this.SetComments(any(request.GetParameter(quoteRequestData.COMMENTS)).(string))
+        this.SetProjectInfo(func() string { value := any(request.GetParameter(quoteRequestData.PROJECT_INFO)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.SetUserComments(func() string { value := any(request.GetParameter(quoteRequestData.CUSTOMER_COMMENTS)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.SetBudget(func() string { value := any(request.GetParameter(quoteRequestData.BUDGET)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.SetTimeFrame(func() string { value := any(request.GetParameter(quoteRequestData.TIMEFRAME)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.SetComments(func() string { value := any(request.GetParameter(quoteRequestData.COMMENTS)); if value == nil { var zero string; return zero }; return value.(string) }())
         if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPER) {
             this.LogUtil.PutF("Created with: " + fmt.Sprint(this.ToHashMap()), this, this.CommonStrings.CONSTRUCTOR)
         }
@@ -104,13 +104,13 @@ func NewQuoteRequest_2(hashMap *HashMap) *QuoteRequest {
     this := &QuoteRequest{}
     this.initFields()
         var quoteRequestData *QuoteRequestData = QuoteRequestData_GetInstance(); _ = quoteRequestData
-        this.Id = any(hashMap.Get(quoteRequestData.ID)).(string)
-        this.SetUserName(any(hashMap.Get(UserData_USERNAME)).(string))
-        this.SetProjectInfo(any(hashMap.Get(quoteRequestData.PROJECT_INFO)).(string))
-        this.SetUserComments(any(hashMap.Get(quoteRequestData.CUSTOMER_COMMENTS)).(string))
-        this.SetBudget(any(hashMap.Get(quoteRequestData.BUDGET)).(string))
-        this.SetTimeFrame(any(hashMap.Get(quoteRequestData.TIMEFRAME)).(string))
-        this.SetComments(any(hashMap.Get(quoteRequestData.COMMENTS)).(string))
+        this.Id = func() string { value := any(hashMap.Get(quoteRequestData.ID)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.SetUserName(func() string { value := any(hashMap.Get(UserData_USERNAME)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.SetProjectInfo(func() string { value := any(hashMap.Get(quoteRequestData.PROJECT_INFO)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.SetUserComments(func() string { value := any(hashMap.Get(quoteRequestData.CUSTOMER_COMMENTS)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.SetBudget(func() string { value := any(hashMap.Get(quoteRequestData.BUDGET)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.SetTimeFrame(func() string { value := any(hashMap.Get(quoteRequestData.TIMEFRAME)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.SetComments(func() string { value := any(hashMap.Get(quoteRequestData.COMMENTS)); if value == nil { var zero string; return zero }; return value.(string) }())
         if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPER) {
             this.LogUtil.PutF("Created with: " + fmt.Sprint(this.ToHashMap()), this, this.CommonStrings.CONSTRUCTOR)
         }

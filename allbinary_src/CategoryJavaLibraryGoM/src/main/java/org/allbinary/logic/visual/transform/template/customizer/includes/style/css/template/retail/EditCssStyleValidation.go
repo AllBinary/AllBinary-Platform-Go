@@ -116,7 +116,7 @@ func (this *EditCssStyleValidation) ToXmlNode(document *Document) *Node {
         styleNode.AppendChild(NewColorsView().ToXmlNode(document))
         var size int = this.CssStyleElementVector.Size(); _ = size
         for i := int(0); i < size; i++ {
-            var styleDomNodeInterface DomNodeInterface = any(this.CssStyleElementVector.Get(i)).(DomNodeInterface); _ = styleDomNodeInterface
+            var styleDomNodeInterface DomNodeInterface = func() DomNodeInterface { value := any(this.CssStyleElementVector.Get(i)); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }(); _ = styleDomNodeInterface
             styleNode.AppendChild(styleDomNodeInterface.ToXmlNode(document))
         }
         return node

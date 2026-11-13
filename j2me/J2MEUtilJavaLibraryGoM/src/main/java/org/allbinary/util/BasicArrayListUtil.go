@@ -100,7 +100,7 @@ func (this *BasicArrayListUtil) Log(list IBasicArrayList) string {
         stringBuffer.Append(CommonLabels_GetInstance().TOTAL_LABEL)
         stringBuffer.Appendint(size)
         for index := int(size - 1); index >= 0; index-- {
-            var usedList IBasicArrayList = any(list.BasicArrayList_().ObjectArray[index]).(IBasicArrayList); _ = usedList
+            var usedList IBasicArrayList = func() IBasicArrayList { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(); _ = usedList
             stringBuffer.Append(S_LABEL)
             stringBuffer.Appendint(usedList.Size())
         }

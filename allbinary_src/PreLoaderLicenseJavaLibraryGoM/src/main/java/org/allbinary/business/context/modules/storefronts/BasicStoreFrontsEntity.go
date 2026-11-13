@@ -75,6 +75,6 @@ func (this *BasicStoreFrontsEntity) GetStoreFrontInterface(name string) BasicSto
         if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().FACTORYERROR) {
             this.LogUtil.PutF("StoreFront: " + fmt.Sprint(storeHashMap), this, "getStore()")
         }
-        return any(NewBasicStoreFront(storeHashMap)).(BasicStoreFrontInterface)
+        return func() BasicStoreFrontInterface { value := any(NewBasicStoreFront(storeHashMap)); if value == nil { var zero BasicStoreFrontInterface; return zero }; return value.(BasicStoreFrontInterface) }()
 }
 

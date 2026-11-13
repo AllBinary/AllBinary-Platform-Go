@@ -68,7 +68,7 @@ func (this *WorkWaypoint) Visit(unitLayer *UnitLayer) {
             var geologicalGeographicMapCellPosition *GeologicalGeographicMapCellPosition; _ = geologicalGeographicMapCellPosition
             var geologicalResource *GeologicalResource; _ = geologicalResource
             for index := int(occupyList.Size()); Java_PreDecrement(&index) >= 0;  {
-                geologicalGeographicMapCellPosition = any(occupyList.Get(index)).(*GeologicalGeographicMapCellPosition)
+                geologicalGeographicMapCellPosition = func() *GeologicalGeographicMapCellPosition { value := any(occupyList.Get(index)); if value == nil { var zero *GeologicalGeographicMapCellPosition; return zero }; return value.(*GeologicalGeographicMapCellPosition) }()
                 geologicalResource = geologicalGeographicMapCellPosition.GetGeologicalResource()
                 if geologicalResource.GetTotal() >= 1 {
                     outOfResources = false
@@ -77,15 +77,15 @@ func (this *WorkWaypoint) Visit(unitLayer *UnitLayer) {
                     unitLayer.SetLoad(maxResourceLoad)
                 }
             }
-            var waypointInfoHudPaintable IWaypointInfoHudPaintable = any(this.OwnerLayer.GetHudPaintable()).(IWaypointInfoHudPaintable); _ = waypointInfoHudPaintable
+            var waypointInfoHudPaintable IWaypointInfoHudPaintable = func() IWaypointInfoHudPaintable { value := any(this.OwnerLayer.GetHudPaintable()); if value == nil { var zero IWaypointInfoHudPaintable; return zero }; return value.(IWaypointInfoHudPaintable) }(); _ = waypointInfoHudPaintable
             if this.OwnerLayer == waypointInfoHudPaintable.GetRtsLayer() {
                 waypointInfoHudPaintable.UpdateSelectionInfo()
             }
             if !outOfResources {
-                var unitWaypointBehavior IUnitWaypointBehavior = any(unitLayer.GetWaypointBehavior()).(IUnitWaypointBehavior); _ = unitWaypointBehavior
+                var unitWaypointBehavior IUnitWaypointBehavior = func() IUnitWaypointBehavior { value := any(unitLayer.GetWaypointBehavior()); if value == nil { var zero IUnitWaypointBehavior; return zero }; return value.(IUnitWaypointBehavior) }(); _ = unitWaypointBehavior
                 var rtsLayer IRTSLayer; _ = rtsLayer
                 for this.GetConnectedWaypointList().Size() > 0 {
-                    rtsLayer = any(this.GetConnectedWaypointList().Get(0)).(IRTSLayer)
+                    rtsLayer = func() IRTSLayer { value := any(this.GetConnectedWaypointList().Get(0)); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }()
                     if rtsLayer.IsDestroyed() {
                         this.GetConnectedWaypointList().Remove(rtsLayer)
                     } else {

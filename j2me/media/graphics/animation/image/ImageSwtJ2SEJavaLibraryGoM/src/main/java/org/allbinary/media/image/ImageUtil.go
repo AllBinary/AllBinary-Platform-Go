@@ -80,14 +80,14 @@ func NewImageUtil() *ImageUtil {
             this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }
 
 
 func (this *ImageUtil) Create(width int, height int) IImage {
-        var display *Display = BareMain_Shell.GetDisplay(); _ = display
+        var display *EclipseDisplay = BareMain_Shell.GetDisplay(); _ = display
         return NewImage(display, width, height)
 }
 
@@ -97,7 +97,7 @@ func (this *ImageUtil) CreateBufferedImage(bufferedImageArray []IImage, percent 
         var size int = len(bufferedImageArray); _ = size
         var scaledBufferedImageArray []IImage = make([]IImage, size); _ = scaledBufferedImageArray
         var bufferedImage IImage; _ = bufferedImage
-        var imageData *ImageData; _ = imageData
+        var imageData *EclipseImageData; _ = imageData
         for index := int(0); index < size; index++ {
             bufferedImage = bufferedImageArray[index]
             imageData = bufferedImage.GetImageData()
@@ -114,7 +114,7 @@ func (this *ImageUtil) CreateBufferedImage2(bufferedImageArray []IImage, percent
         var size int = len(bufferedImageArray); _ = size
         var scaledBufferedImageArray []IImage = make([]IImage, size); _ = scaledBufferedImageArray
         var bufferedImage IImage; _ = bufferedImage
-        var imageData *ImageData; _ = imageData
+        var imageData *EclipseImageData; _ = imageData
         for index := int(0); index < size; index++ {
             bufferedImage = bufferedImageArray[index]
             imageData = bufferedImage.GetImageData()
@@ -151,7 +151,7 @@ func (this *ImageUtil) CreateBufferedImage5(bufferedImage IImage, newWidth int, 
 
 // throws Exception
 func (this *ImageUtil) CreateBufferedImage6(bufferedImage IImage, newWidth int, newHeight int, scale bool, allowTranslate bool) IImage {
-        var imageData *ImageData = bufferedImage.GetImageData(); _ = imageData
+        var imageData *EclipseImageData = bufferedImage.GetImageData(); _ = imageData
         var width float32 = float32(imageData.Width); _ = width
         var height float32 = float32(imageData.Height); _ = height
         var d_newWidth float32 = float32(newWidth); _ = d_newWidth
@@ -173,33 +173,33 @@ func (this *ImageUtil) CreateBufferedImage6(bufferedImage IImage, newWidth int, 
             this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Translate dx: ").Appendfloat(dx).Append(" dy: ").Appendfloat(dy)), this, this.CREATE_BUFFERED_IMAGE)
         }
         var newBufferedImage IImage = NewImage(BareMain_Shell.GetDisplay(), newWidth, newHeight); _ = newBufferedImage
-        var gc *GC = NewGC(newBufferedImage); _ = gc
-        var affineTransform *Transform = NewTransform(gc.GetDevice()); _ = affineTransform
+        var gc *EclipseGC = NewEclipseGC(newBufferedImage); _ = gc
+        var affineTransform *EclipseTransform = NewEclipseTransform(gc.GetDevice()); _ = affineTransform
         affineTransform.Scale(ratioX, ratioY)
         affineTransform.Translate(dx, dy)
         gc.SetTransform(affineTransform)
-        gc.SetAntialias(SWT_ON)
-        gc.SetInterpolation(SWT_HIGH)
+        gc.SetAntialias(EclipseSWT_ON)
+        gc.SetInterpolation(EclipseSWT_HIGH)
         gc.DrawImage(bufferedImage, 0, 0, bufferedImage.GetBounds().Width, bufferedImage.GetBounds().Height, 0, 0, newWidth, newHeight)
         gc.Dispose()
         return newBufferedImage
 }
 
 
-func (this *ImageUtil) DrawTransformedImage(image IImage, parent IComposite, dx int, dy int, width int, height int) ICanvas {
-        var imageCanvas ICanvas = NewCanvas(parent, SWT_NONE); _ = imageCanvas
+func (this *ImageUtil) DrawTransformedImage(image IImage, parent *EclipseComposite, dx int, dy int, width int, height int) *EclipseCanvas {
+        var imageCanvas *EclipseCanvas = NewEclipseCanvas(parent, EclipseSWT_NONE); _ = imageCanvas
         imageCanvas.AddPaintListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *ImageUtil) PaintControl(event *PaintEvent) {
-                var gc *GC = event.Gc; _ = gc
-                var affineTransform *Transform = NewTransform(gc.GetDevice()); _ = affineTransform
+        func (this *ImageUtil) PaintControl(event *EclipsePaintEvent) {
+                var gc *EclipseGC = event.Gc; _ = gc
+                var affineTransform *EclipseTransform = NewEclipseTransform(gc.GetDevice()); _ = affineTransform
                 affineTransform.Translate(dx, dy)
-                gc.SetAntialias(SWT_ON)
-                gc.SetInterpolation(SWT_HIGH)
+                gc.SetAntialias(EclipseSWT_ON)
+                gc.SetInterpolation(EclipseSWT_HIGH)
                 gc.DrawImage(image, 0, 0, image.GetBounds().Width, image.GetBounds().Height, 0, 0, width, height)
         }
-*/ NewPaintListener())
+*/ NewEclipsePaintListener())
         return imageCanvas
 }
 
@@ -207,14 +207,14 @@ func (this *ImageUtil) DrawTransformedImage(image IImage, parent IComposite, dx 
 func (this *ImageUtil) ToString(bufferedImage IImage) string {
         var commonLabels *CommonLabels = CommonLabels_GetInstance(); _ = commonLabels
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-        var imageData *ImageData = bufferedImage.GetImageData(); _ = imageData
+        var imageData *EclipseImageData = bufferedImage.GetImageData(); _ = imageData
         stringBuffer.Append(" org.eclipse.swt.graphics.Image: ")
         stringBuffer.Append(commonLabels.WIDTH_LABEL)
         stringBuffer.Appendint(imageData.Width)
         stringBuffer.Append(commonLabels.HEIGHT_LABEL)
         stringBuffer.Appendint(imageData.Height)
         stringBuffer.Append(" Type: ")
-        stringBuffer.Appendint(int(imageData.Type))
+        stringBuffer.Appendint(imageData.Type)
         return fmt.Sprint(stringBuffer)
 }
 

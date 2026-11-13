@@ -90,11 +90,11 @@ func (this *MultipassNoCacheWaypoint) GetPathFindingInfo(geographicMapCellPositi
                 panic(errors.New(fmt.Sprint("Start should not be End: " + fmt.Sprint(endGeographicMapCellPosition))))
             }
         }
-        var geographicMapCompositeInterface GeographicMapCompositeInterface = any(this.AllBinaryGameLayerManagerP).(GeographicMapCompositeInterface); _ = geographicMapCompositeInterface
+        var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(this.AllBinaryGameLayerManagerP); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
         var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
-        var raceTrackGeographicMap *RaceTrackGeographicMap = any(geographicMapInterface).(*RaceTrackGeographicMap); _ = raceTrackGeographicMap
+        var raceTrackGeographicMap *RaceTrackGeographicMap = func() *RaceTrackGeographicMap { value := any(geographicMapInterface); if value == nil { var zero *RaceTrackGeographicMap; return zero }; return value.(*RaceTrackGeographicMap) }(); _ = raceTrackGeographicMap
         var raceTrackGeographicMapCellTypeFactory IGeographicMapCellTypeFactory = raceTrackGeographicMap.GetGeographicMapCellTypeFactory(); _ = raceTrackGeographicMapCellTypeFactory
-        var customMapGenerator *CustomMapGenerator = any(raceTrackGeographicMap.GetCustomMapGenerator()).(*CustomMapGenerator); _ = customMapGenerator
+        var customMapGenerator *CustomMapGenerator = func() *CustomMapGenerator { value := any(raceTrackGeographicMap.GetCustomMapGenerator()); if value == nil { var zero *CustomMapGenerator; return zero }; return value.(*CustomMapGenerator) }(); _ = customMapGenerator
         customMapGenerator.CopyMapIntoCustomMap()
         var customMapArray [][]int = customMapGenerator.GetCustomMapArray(); _ = customMapArray
         customMapArray[startGeographicMapCellPosition.GetRow()][startGeographicMapCellPosition.GetColumn()] = raceTrackGeographicMapCellTypeFactory.GetStartType()
@@ -120,7 +120,7 @@ func (this *MultipassNoCacheWaypoint) GetPathsList(geographicMapCellPosition IGe
                 this.LogUtil.PutF("pathFindingInfo: " + fmt.Sprint(pathFindingInfo), this, "getPathsList")
                 tryControl1, tryResult1 = 1, BasicArrayListUtil_GetInstance().GetImmutableInstance(); return
             }
-            var geographicMapCompositeInterface GeographicMapCompositeInterface = any(this.AllBinaryGameLayerManagerP).(GeographicMapCompositeInterface); _ = geographicMapCompositeInterface
+            var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(this.AllBinaryGameLayerManagerP); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
             var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
             var list IBasicArrayList = PathGenerator_GetInstance().CreateN(geographicMapInterface, pathFindingInfo, 2, multipassState); _ = list
             if list != nil && list != BasicArrayListUtil_GetInstance().GetImmutableInstance() {
@@ -141,10 +141,10 @@ func (this *MultipassNoCacheWaypoint) GetPathsList(geographicMapCellPosition IGe
 // throws Exception
 func (this *MultipassNoCacheWaypoint) GetEndGeographicMapCellPosition(startGeographicMapCellPosition IGeographicMapCellPosition) IGeographicMapCellPosition {
         var endList IBasicArrayList = this.OwnerLayer.GetEndGeographicMapCellPositionList(); _ = endList
-        var endGeographicMapCellPosition IGeographicMapCellPosition = any(BasicArrayListUtil_GetInstance().GetRandom(endList)).(IGeographicMapCellPosition); _ = endGeographicMapCellPosition
+        var endGeographicMapCellPosition IGeographicMapCellPosition = func() IGeographicMapCellPosition { value := any(BasicArrayListUtil_GetInstance().GetRandom(endList)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }(); _ = endGeographicMapCellPosition
         if startGeographicMapCellPosition == endGeographicMapCellPosition {
             for index := int(endList.Size() - 1); index >= 0; index-- {
-                endGeographicMapCellPosition = any(endList.Get(index)).(IGeographicMapCellPosition)
+                endGeographicMapCellPosition = func() IGeographicMapCellPosition { value := any(endList.Get(index)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }()
                 if startGeographicMapCellPosition != endGeographicMapCellPosition {
                     break
                 }
@@ -176,9 +176,9 @@ func (this *MultipassNoCacheWaypoint) Visit(unitLayer PathFindingLayerInterface)
         }
         var size int = this.GetConnectedWaypointList().Size(); _ = size
         if size > 0 {
-            var unitWaypointBehavior IUnitWaypointBehavior = any(unitLayer.GetWaypointBehavior()).(IUnitWaypointBehavior); _ = unitWaypointBehavior
+            var unitWaypointBehavior IUnitWaypointBehavior = func() IUnitWaypointBehavior { value := any(unitLayer.GetWaypointBehavior()); if value == nil { var zero IUnitWaypointBehavior; return zero }; return value.(IUnitWaypointBehavior) }(); _ = unitWaypointBehavior
             for this.GetConnectedWaypointList().Size() > 0 {
-                var rtsLayer ICollidableDestroyableDamageableLayer = any(this.GetConnectedWaypointList().Get(0)).(ICollidableDestroyableDamageableLayer); _ = rtsLayer
+                var rtsLayer ICollidableDestroyableDamageableLayer = func() ICollidableDestroyableDamageableLayer { value := any(this.GetConnectedWaypointList().Get(0)); if value == nil { var zero ICollidableDestroyableDamageableLayer; return zero }; return value.(ICollidableDestroyableDamageableLayer) }(); _ = rtsLayer
                 if rtsLayer.IsDestroyed() {
                     this.GetConnectedWaypointList().Remove(rtsLayer)
                 } else {

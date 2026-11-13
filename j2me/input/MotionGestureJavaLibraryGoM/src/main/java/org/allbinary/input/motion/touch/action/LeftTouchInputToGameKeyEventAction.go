@@ -53,7 +53,7 @@ func LeftTouchInputToGameKeyEventAction_GetInstance() IGameKeyCompleteMotionGest
         if LeftTouchInputToGameKeyEventAction_Instance == NullUtil_GetInstance().NULL_OBJECT {
             LeftTouchInputToGameKeyEventAction_Instance = NewLeftTouchInputToGameKeyEventAction()
         }
-        return any(LeftTouchInputToGameKeyEventAction_Instance).(IGameKeyCompleteMotionGestureInputEvent)
+        return func() IGameKeyCompleteMotionGestureInputEvent { value := any(LeftTouchInputToGameKeyEventAction_Instance); if value == nil { var zero IGameKeyCompleteMotionGestureInputEvent; return zero }; return value.(IGameKeyCompleteMotionGestureInputEvent) }()
 }
 
 

@@ -85,7 +85,7 @@ func (this *GenericProfileActionJPanel) UpdateProfileActionUI() {
         this.SetGenericProfileActionScriptJPanel(genericProfileActionScriptJPanel)
         this.GetGenericProfileActionScriptJPanel().SetGenericProfileActionScript(this.GetGenericProfileAction().GetGenericProfileActionScript())
         this.GetGenericProfileActionScriptJPanel().UpdateJTree()
-        var layout *GroupLayout = any(this.BlankProfileActionScriptJPanel.GetLayout()).(*GroupLayout); _ = layout
+        var layout *GroupLayout = func() *GroupLayout { value := any(this.BlankProfileActionScriptJPanel.GetLayout()); if value == nil { var zero *GroupLayout; return zero }; return value.(*GroupLayout) }(); _ = layout
         layout.SetHorizontalGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGap(0, 395, Short_MAX_VALUE).AddComponent(this.GetGenericProfileActionScriptJPanel(), javax_Swing.GroupLayout.PREFERRED_SIZE, javax_Swing.GroupLayout.DEFAULT_SIZE, javax_Swing.GroupLayout.PREFERRED_SIZE))
         layout.SetVerticalGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGap(0, 256, Short_MAX_VALUE).AddComponent(this.GetGenericProfileActionScriptJPanel(), javax_Swing.GroupLayout.PREFERRED_SIZE, javax_Swing.GroupLayout.DEFAULT_SIZE, javax_Swing.GroupLayout.PREFERRED_SIZE))
         this.LogUtil.PutF("Updated UI", this, "updateUI")
@@ -162,21 +162,21 @@ func (this *GenericProfileActionJPanel) InitComponents() {
 
 func (this *GenericProfileActionJPanel) NewTimeIntervalJButtonActionPerformed(evt *ActionEvent) {
         this.LogUtil.PutF("New Time Interval Action Condition", this, "newTimeIntervalJButtonActionPerformed")
-        this.GetGenericProfileAction().GetGenericProfileActionScript().AddCondition(any(NewTimeIntervalActionScriptCondition()).(ProfileActionScriptConditionInterface))
+        this.GetGenericProfileAction().GetGenericProfileActionScript().AddCondition(func() ProfileActionScriptConditionInterface { value := any(NewTimeIntervalActionScriptCondition()); if value == nil { var zero ProfileActionScriptConditionInterface; return zero }; return value.(ProfileActionScriptConditionInterface) }())
         this.UpdateProfileActionUI()
 }
 
 
 func (this *GenericProfileActionJPanel) NewAlwaysJButtonActionPerformed(evt *ActionEvent) {
         this.LogUtil.PutF("New EveryTime Action Condition", this, "newEveryTimeJButtonActionPerformed")
-        this.GetGenericProfileAction().GetGenericProfileActionScript().AddCondition(any(NewAlwaysActionScriptCondition()).(ProfileActionScriptConditionInterface))
+        this.GetGenericProfileAction().GetGenericProfileActionScript().AddCondition(func() ProfileActionScriptConditionInterface { value := any(NewAlwaysActionScriptCondition()); if value == nil { var zero ProfileActionScriptConditionInterface; return zero }; return value.(ProfileActionScriptConditionInterface) }())
         this.UpdateProfileActionUI()
 }
 
 
 func (this *GenericProfileActionJPanel) NewColorAtJButtonActionPerformed(evt *ActionEvent) {
         this.LogUtil.PutF("New Color At Action Condition", this, "newColorAtJButtonActionPerformed")
-        this.GetGenericProfileAction().GetGenericProfileActionScript().AddCondition(any(NewColorAtActionScriptCondition()).(ProfileActionScriptConditionInterface))
+        this.GetGenericProfileAction().GetGenericProfileActionScript().AddCondition(func() ProfileActionScriptConditionInterface { value := any(NewColorAtActionScriptCondition()); if value == nil { var zero ProfileActionScriptConditionInterface; return zero }; return value.(ProfileActionScriptConditionInterface) }())
         this.UpdateProfileActionUI()
 }
 

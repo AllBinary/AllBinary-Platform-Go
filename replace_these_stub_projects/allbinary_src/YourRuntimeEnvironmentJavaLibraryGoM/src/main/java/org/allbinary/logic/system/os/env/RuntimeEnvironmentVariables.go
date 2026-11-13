@@ -53,13 +53,13 @@ func (this *RuntimeEnvironmentVariables) GetTest1() string {
 
 
 func (this *RuntimeEnvironmentVariables) GetVariable(var_ string) string {
-        var environmentVariables IProperties = this.Get(); _ = environmentVariables
+        var environmentVariables *Properties = this.Get(); _ = environmentVariables
         return environmentVariables.GetProperty(var_)
 }
 
 
-func (this *RuntimeEnvironmentVariables) Get() IProperties {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 IProperties) {
+func (this *RuntimeEnvironmentVariables) Get() *Properties {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Properties) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
@@ -71,7 +71,7 @@ func (this *RuntimeEnvironmentVariables) Get() IProperties {
                 }
             }()
             var process *Process; _ = process
-            var environmentVariables IProperties = NewProperties(); _ = environmentVariables
+            var environmentVariables *Properties = NewProperties(); _ = environmentVariables
             var operatingSystemInterface IGenericOperatingSystem = OperatingSystemFactory_GetInstance().GetOperatingSystemInstance(); _ = operatingSystemInterface
             var osName string = operatingSystemInterface.GetName(); _ = osName
             var linuxCommand string = "env"; _ = linuxCommand

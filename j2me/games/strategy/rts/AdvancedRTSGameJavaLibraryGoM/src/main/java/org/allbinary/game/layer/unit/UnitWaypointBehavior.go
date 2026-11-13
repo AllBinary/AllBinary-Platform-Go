@@ -45,6 +45,7 @@ var _ = unicode.IsDigit
 type UnitWaypointBehavior struct {
     WaypointBehaviorBase
     CommonSeps *CommonSeps
+    UnitWaypointStrings *UnitWaypointStrings
     LongWeaponRange int
     SensorAction *SensorAction
     CompleteTimeDelayHelper ITimeDelayHelper
@@ -112,10 +113,10 @@ func (this *UnitWaypointBehavior) UnitWaypointBehavior_() *UnitWaypointBehavior 
     return this
 }
 
-var UnitWaypointBehavior_PATHING string = "Pathing"
 
 func (this *UnitWaypointBehavior) initFields() {
     this.CommonSeps = CommonSeps_GetInstance()
+    this.UnitWaypointStrings = UnitWaypointStrings_GetInstance()
     this.LongWeaponRange = 0
     this.SensorAction = SensorActionFactory_GetInstance().ATTACK
     
@@ -163,7 +164,7 @@ func (this *UnitWaypointBehavior) OnEvent(eventObject IAllBinaryEventObject) {
 
 // throws Exception
 func (this *UnitWaypointBehavior) OnWaypointEvent(event *RTSLayerEvent) {
-        var advancedRTSGameLayer IAdvancedRTSGameLayer = any(event.GetRtsLayer()).(IAdvancedRTSGameLayer); _ = advancedRTSGameLayer
+        var advancedRTSGameLayer IAdvancedRTSGameLayer = func() IAdvancedRTSGameLayer { value := any(event.GetRtsLayer()); if value == nil { var zero IAdvancedRTSGameLayer; return zero }; return value.(IAdvancedRTSGameLayer) }(); _ = advancedRTSGameLayer
         this.AssociatedAdvancedRTSGameLayer.WaypointLogHelperP.OnWaypointEvent(this.AssociatedAdvancedRTSGameLayer, advancedRTSGameLayer)
         if this.AssociatedAdvancedRTSGameLayer.IsSelected() {
             this.AddWaypointFromUser(advancedRTSGameLayer)
@@ -228,7 +229,7 @@ func (this *UnitWaypointBehavior) SetRandomGeographicMapCellHistory(pathsList IB
         var size int = pathsList.Size(); _ = size
         this.AssociatedAdvancedRTSGameLayer.WaypointLogHelperP.SetRandomGeographicMapCellHistoryList(this.AssociatedAdvancedRTSGameLayer, pathsList)
         if size > 0 {
-            var geographicMapCellPositionBasicArrayList IBasicArrayList = any(BasicArrayListUtil_GetInstance().GetRandom(pathsList)).(IBasicArrayList); _ = geographicMapCellPositionBasicArrayList
+            var geographicMapCellPositionBasicArrayList IBasicArrayList = func() IBasicArrayList { value := any(BasicArrayListUtil_GetInstance().GetRandom(pathsList)); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(); _ = geographicMapCellPositionBasicArrayList
             this.SetGeographicMapCellHistoryPath(geographicMapCellPositionBasicArrayList)
         }
 }
@@ -238,7 +239,7 @@ func (this *UnitWaypointBehavior) SetRandomGeographicMapCellHistory(pathsList IB
 func (this *UnitWaypointBehavior) SetGeographicMapCellHistoryPath(geographicMapCellPositionBasicArrayList IBasicArrayList) {
         this.LastPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION
         if this.AssociatedAdvancedRTSGameLayer.ShowMoreCaptionStates {
-            this.AssociatedAdvancedRTSGameLayer.GetCaptionAnimationHelper().Update(UnitWaypointBehavior_PATHING, BasicColorFactory_GetInstance().GREEN)
+            this.AssociatedAdvancedRTSGameLayer.GetCaptionAnimationHelper().Update(this.UnitWaypointStrings.PATHING, BasicColorFactory_GetInstance().GREEN)
         }
         this.CurrentGeographicMapCellHistoryP.Init()
         this.AssociatedAdvancedRTSGameLayer.Init(this.CurrentGeographicMapCellHistoryP, geographicMapCellPositionBasicArrayList)
@@ -269,7 +270,7 @@ func (this *UnitWaypointBehavior) MoveAwayFromBuilding(buildingLayer *BuildingLa
         if list.Contains(geographicMapCellPosition) {
             if this.InsertWaypoint(0, this.FAKE_WAYPOINT_LAYER) {
                 this.AssociatedAdvancedRTSGameLayer.WaypointLogHelperP.MoveAwayFromBuilding(this.AssociatedAdvancedRTSGameLayer)
-                this.SetCurrentTargetLayerInterface(any(this.FAKE_WAYPOINT_LAYER).(ICollidableDestroyableDamageableLayer))
+                this.SetCurrentTargetLayerInterface(func() ICollidableDestroyableDamageableLayer { value := any(this.FAKE_WAYPOINT_LAYER); if value == nil { var zero ICollidableDestroyableDamageableLayer; return zero }; return value.(ICollidableDestroyableDamageableLayer) }())
                 var pathsList IBasicArrayList = buildingLayer.GetMoveOutOfBuildAreaPath(geographicMapCellPosition); _ = pathsList
                 this.AssociatedAdvancedRTSGameLayer.SetClosestGeographicMapCellHistory(pathsList)
             }
@@ -284,7 +285,7 @@ func (this *UnitWaypointBehavior) NeedToMove() bool {
             return true
         }
         if this.RepeatedToLong.IsTimeTNT() {
-            var message string = "Repeating too long: " + fmt.Sprint(this.GetMovementLogicAsString()); _ = message
+            var message string = "Repeating too long: " + this.GetMovementLogicAsString(); _ = message
             ForcedLogUtil_Log(message, this.AssociatedAdvancedRTSGameLayer)
         }
         return false

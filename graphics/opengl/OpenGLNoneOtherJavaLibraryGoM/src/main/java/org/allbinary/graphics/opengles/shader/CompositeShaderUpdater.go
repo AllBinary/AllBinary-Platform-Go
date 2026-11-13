@@ -51,7 +51,7 @@ type CompositeShaderUpdater struct {
 type ICompositeShaderUpdater interface {
     IShaderUpdater
     CompositeShaderUpdater_() *CompositeShaderUpdater
-    OnSurfaceCreated(gl GL10, eglConfig *EGLConfig, programHandle int)
+    OnSurfaceCreated_Java(gl GL10, eglConfig *EGLConfig, programHandle int)
     OnSurfaceDestroyed(gl GL10)
 }
 
@@ -79,7 +79,7 @@ func NewCompositeShaderUpdater(uniformBlockArray []string, uniformArray []string
 }
 
 
-func (this *CompositeShaderUpdater) OnSurfaceCreated(gl GL10, eglConfig *EGLConfig, programHandle int) {
+func (this *CompositeShaderUpdater) OnSurfaceCreated_Java(gl GL10, eglConfig *EGLConfig, programHandle int) {
 }
 
 

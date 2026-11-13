@@ -77,7 +77,7 @@ func NewCssCustomizerView(transformInfoInterface TransformInfoInterface) *CssCus
 
 // throws Exception
 func (this *CssCustomizerView) AddDomNodeInterfaces() {
-        this.AddDomNodeInterface(any(this.StyleValidationInterface).(DomNodeInterface))
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(this.StyleValidationInterface); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
 }
 
 

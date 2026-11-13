@@ -125,7 +125,7 @@ func (this *PaymentGatewayInterfaceFactory) GetInstance_3(hashMap *HashMap) Paym
             panic(e)
                 }
             }()
-            var gatewayName string = any(hashMap.Get(fmt.Sprint(PaymentGatewayData_NAME))).(string); _ = gatewayName
+            var gatewayName string = func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_NAME))); if value == nil { var zero string; return zero }; return value.(string) }(); _ = gatewayName
             var paymentType *BasicPaymentType = BasicPaymentTypeUtil_GetInstance().Get(gatewayName); _ = paymentType
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PAYMENT) {
                 this.LogUtil.PutF("Getting PaymentGatewayInterface for PaymentType: " + paymentType.GetName() + " with: " + fmt.Sprint(hashMap), this, commonStrings.GET_INSTANCE)

@@ -65,7 +65,7 @@ func NewPaymentHelper(hashMap *HashMap, pageContext *PageContext) *PaymentHelper
     this := &PaymentHelper{}
     this.Table = *NewTable()
     this.initFields()
-        this.Request = any(pageContext.GetRequest()).(*HttpServletRequest)
+        this.Request = func() *HttpServletRequest { value := any(pageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()
         this.WeblisketSession = NewWeblisketSession(hashMap, pageContext)
         this.Portion = NewPortion(hashMap)
         this.GetFormData()
@@ -95,7 +95,7 @@ func (this *PaymentHelper) Insert() string {
             var paymentEntity *PaymentEntity = PaymentEntityFactory_GetInstance().GetPaymentEntityInstance(); _ = paymentEntity
             var paymentInterface PaymentInterface = PaymentFactory_GetInstance(this.Request); _ = paymentInterface
             paymentEntity.Add(this.WeblisketSession.GetUserName(), paymentInterface)
-            paymentEntity.SetDefault(this.WeblisketSession.GetUserName(), int(paymentEntity.GetLastId(this.WeblisketSession.GetUserName())))
+            paymentEntity.SetDefault(this.WeblisketSession.GetUserName(), Java_ParseInt(paymentEntity.GetLastId(this.WeblisketSession.GetUserName())))
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "addPayment()")
             }
@@ -123,7 +123,7 @@ func (this *PaymentHelper) Select() string {
             }()
             var success string = "Successfully Selected Payment"; _ = success
             var paymentEntity *PaymentEntity = PaymentEntityFactory_GetInstance().GetPaymentEntityInstance(); _ = paymentEntity
-            paymentEntity.SetDefault(this.WeblisketSession.GetUserName(), int(this.Value))
+            paymentEntity.SetDefault(this.WeblisketSession.GetUserName(), Java_ParseInt(this.Value))
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "selectPayment()")
             }
@@ -151,10 +151,10 @@ func (this *PaymentHelper) Delete() string {
             }()
             var success string = "Successfully Removed Payment"; _ = success
             var paymentEntity *PaymentEntity = PaymentEntityFactory_GetInstance().GetPaymentEntityInstance(); _ = paymentEntity
-            paymentEntity.Remove(this.WeblisketSession.GetUserName(), int(this.Value))
+            paymentEntity.Remove(this.WeblisketSession.GetUserName(), Java_ParseInt(this.Value))
             var paymentInterface PaymentInterface = paymentEntity.GetDefault(this.WeblisketSession.GetUserName()); _ = paymentInterface
             if paymentInterface == nil {
-                paymentEntity.SetDefault(this.WeblisketSession.GetUserName(), int(paymentEntity.GetLastId(this.WeblisketSession.GetUserName())))
+                paymentEntity.SetDefault(this.WeblisketSession.GetUserName(), Java_ParseInt(paymentEntity.GetLastId(this.WeblisketSession.GetUserName())))
             }
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "removePayment()")
@@ -209,7 +209,7 @@ func (this *PaymentHelper) Create() string {
                 }
             }()
             var paymentEntity *PaymentEntity = PaymentEntityFactory_GetInstance().GetPaymentEntityInstance(); _ = paymentEntity
-            var success string = paymentEntity.CreateTable(); _ = success
+            var success string = paymentEntity.CreateTable_Java(); _ = success
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "create()")
             }

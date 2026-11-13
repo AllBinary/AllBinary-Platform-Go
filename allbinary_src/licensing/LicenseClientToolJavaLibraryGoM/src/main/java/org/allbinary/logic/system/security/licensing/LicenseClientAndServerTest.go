@@ -57,7 +57,7 @@ func (this *LicenseClientAndServerTest) initFields() {
 func NewLicenseClientAndServerTest(options []string) *LicenseClientAndServerTest {
     this := &LicenseClientAndServerTest{}
     this.initFields()
-        LicenseInitInfoUtil_GetInstance().SetFilePath(PrintLicenseInitInfo_PATH + PATH_GLOBALS.GetInstance().INIT_PATH)
+        LicenseInitInfoUtil_GetInstance().SetFilePath(PrintLicenseInitInfo_PATH + PATH_GLOBALS_GetInstance().INIT_PATH)
         for index := int(1); index < len(options); index++ {
             this.Vector.Add(options[index])
         }
@@ -65,13 +65,8 @@ func NewLicenseClientAndServerTest(options []string) *LicenseClientAndServerTest
             var file *File = NewFile(fmt.Sprint(PrintLicenseInitInfo_PATH) + "testlicenseservers.txt"); _ = file
             var reader *FileReader = NewFileReader(file); _ = reader
             var lineNumberReader *LineNumberReader = NewLineNumberReader(reader); _ = lineNumberReader
-            for true {
-                var line string = lineNumberReader.ReadLine(); _ = line
-                if line != "" {
-                    this.Vector.Add(line)
-                } else {
-                    break
-                }
+            for lineNumberReader.Ready() {
+                this.Vector.Add(lineNumberReader.ReadLine())
             }
         }
     return this
@@ -97,7 +92,7 @@ func (this *LicenseClientAndServerTest) Test() {
             var size int = this.Vector.Size(); _ = size
             for index := int(0); index < size; index++ {
                 stringBuffer.Append(TESTING)
-                var serverName string = any(this.Vector.Get(index)).(string); _ = serverName
+                var serverName string = func() string { value := any(this.Vector.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = serverName
                 if tryControl2 := func() (tryControl2 int) {
                     defer func() {
                         if recovered := recover(); recovered != nil {
@@ -112,7 +107,7 @@ func (this *LicenseClientAndServerTest) Test() {
                     LicenseInitInfoUtil_GetInstance().Write(licenseInitInfo)
                     var abeClientInformation AbeClientInformationInterface = AbeClientInformationInterfaceFactory_GetInstance(); _ = abeClientInformation
                     var xmlRpcAbeLicenseClient *XmlRpcAbeLicenseRetrievalClient = NewXmlRpcAbeLicenseRetrievalClient(abeClientInformation); _ = xmlRpcAbeLicenseClient
-                    var abeLicenseInterface AbeLicenseInterface = any(xmlRpcAbeLicenseClient.Get(nil)).(AbeLicenseInterface); _ = abeLicenseInterface
+                    var abeLicenseInterface AbeLicenseInterface = func() AbeLicenseInterface { value := any(xmlRpcAbeLicenseClient.Get(nil)); if value == nil { var zero AbeLicenseInterface; return zero }; return value.(AbeLicenseInterface) }(); _ = abeLicenseInterface
                     if abeLicenseInterface != nil {
                         stringBuffer.Append(PROCESSING)
                         stringBuffer.Append(fmt.Sprint(abeLicenseInterface))
@@ -140,7 +135,7 @@ func LicenseClientAndServerTest_Main(args []string) {
                     e := Java_ToError(recovered)
                     _ = e
             var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
-            this.LogUtil.Put(this.CommonStrings.EXCEPTION, "main()", "main()", e)
+            logUtil.Put(CommonStrings_GetInstance().EXCEPTION, "main()", "main()", e)
                 }
             }()
             var licensingTest *LicenseClientAndServerTest = NewLicenseClientAndServerTest(args); _ = licensingTest

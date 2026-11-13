@@ -74,7 +74,7 @@ func (this *PreviewGeneratorStoreFrontContextView) View() string {
             panic(e)
                 }
             }()
-            var httpTransformInfoInterface TransformInfoHttpInterface = any(this.GetTransformInfoInterface()).(TransformInfoHttpInterface); _ = httpTransformInfoInterface
+            var httpTransformInfoInterface TransformInfoHttpInterface = func() TransformInfoHttpInterface { value := any(this.GetTransformInfoInterface()); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }(); _ = httpTransformInfoInterface
             httpTransformInfoInterface.GetPropertiesHashMap().Put(TransformInfoData_GetInstance().PARTIAL, CommonSeps_GetInstance().SPACE + TransformInfosData_GetInstance().PREVIEW)
             tryControl1, tryResult1 = 1, this.View(TransformInfosData_GetInstance().PREVIEW); return
             return

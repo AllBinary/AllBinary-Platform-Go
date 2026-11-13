@@ -169,14 +169,14 @@ func NewStreetAddress_5(name string, street string, city string, state string, c
 func NewStreetAddress_6(address *HashMap) *StreetAddress {
     this := &StreetAddress{}
     this.initFields()
-        this.Id = any(address.Get(StreetAddressData_ID)).(string)
-        this.Name = any(address.Get(StreetAddressData_NAME)).(string)
-        this.Street = any(address.Get(StreetAddressData_STREET)).(string)
-        this.City = any(address.Get(StreetAddressData_CITY)).(string)
-        this.State = any(address.Get(StreetAddressData_STATE)).(string)
-        this.Code = any(address.Get(StreetAddressData_CODE)).(string)
-        this.Country = any(address.Get(StreetAddressData_COUNTRY)).(string)
-        var def string = any(address.Get(StreetAddressData_DEFAULT)).(string); _ = def
+        this.Id = func() string { value := any(address.Get(StreetAddressData_ID)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Name = func() string { value := any(address.Get(StreetAddressData_NAME)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Street = func() string { value := any(address.Get(StreetAddressData_STREET)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.City = func() string { value := any(address.Get(StreetAddressData_CITY)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.State = func() string { value := any(address.Get(StreetAddressData_STATE)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Code = func() string { value := any(address.Get(StreetAddressData_CODE)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Country = func() string { value := any(address.Get(StreetAddressData_COUNTRY)); if value == nil { var zero string; return zero }; return value.(string) }()
+        var def string = func() string { value := any(address.Get(StreetAddressData_DEFAULT)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = def
         if def != "" && strings.Compare(def, StreetAddressData_DEFAULT) == 0 {
             this.IsDefault = true
         } else {
@@ -271,7 +271,7 @@ func (this *StreetAddress) IsDefault() bool {
 
 func (this *StreetAddress) IsEmpty() bool {
         var EMPTY_STRING string = StringUtil_GetInstance().EMPTY_STRING; _ = EMPTY_STRING
-        if this.GetName() == "" && strings.Compare(this.GetName(), EMPTY_STRING) == 0 && this.GetStreet() == nil && strings.Compare(this.GetStreet(), EMPTY_STRING) == 0 && this.GetCity() == nil && strings.Compare(this.GetCity(), EMPTY_STRING) == 0 && this.GetState() == nil && strings.Compare(this.GetState(), EMPTY_STRING) == 0 && this.GetCode() == nil && strings.Compare(this.GetCode(), EMPTY_STRING) == 0 && this.GetCountry() == nil && strings.Compare(this.GetCountry(), EMPTY_STRING) == 0 {
+        if this.GetName() == "" && strings.Compare(this.GetName(), EMPTY_STRING) == 0 && this.GetStreet() == "" && strings.Compare(this.GetStreet(), EMPTY_STRING) == 0 && this.GetCity() == "" && strings.Compare(this.GetCity(), EMPTY_STRING) == 0 && this.GetState() == "" && strings.Compare(this.GetState(), EMPTY_STRING) == 0 && this.GetCode() == "" && strings.Compare(this.GetCode(), EMPTY_STRING) == 0 && this.GetCountry() == "" && strings.Compare(this.GetCountry(), EMPTY_STRING) == 0 {
             return true
         }
         return false
@@ -280,7 +280,7 @@ func (this *StreetAddress) IsEmpty() bool {
 
 func (this *StreetAddress) IsValid() bool {
         var EMPTY_STRING string = StringUtil_GetInstance().EMPTY_STRING; _ = EMPTY_STRING
-        if this.GetName() == "" || strings.Compare(this.GetName(), EMPTY_STRING) == 0 || this.GetStreet() == nil || strings.Compare(this.GetStreet(), EMPTY_STRING) == 0 || this.GetCity() == nil || strings.Compare(this.GetCity(), EMPTY_STRING) == 0 || this.GetState() == nil || strings.Compare(this.GetState(), EMPTY_STRING) == 0 || this.GetCode() == nil || strings.Compare(this.GetCode(), EMPTY_STRING) == 0 || this.GetCountry() == nil || strings.Compare(this.GetCountry(), EMPTY_STRING) == 0 {
+        if this.GetName() == "" || strings.Compare(this.GetName(), EMPTY_STRING) == 0 || this.GetStreet() == "" || strings.Compare(this.GetStreet(), EMPTY_STRING) == 0 || this.GetCity() == "" || strings.Compare(this.GetCity(), EMPTY_STRING) == 0 || this.GetState() == "" || strings.Compare(this.GetState(), EMPTY_STRING) == 0 || this.GetCode() == "" || strings.Compare(this.GetCode(), EMPTY_STRING) == 0 || this.GetCountry() == "" || strings.Compare(this.GetCountry(), EMPTY_STRING) == 0 {
             return false
         }
         return true
@@ -370,8 +370,8 @@ func (this *StreetAddress) ToXmlNode(document *Document) *Node {
         var size int = len(keyArray); _ = size
         var node *Node = document.CreateElement(StreetAddressData_ADDRESS); _ = node
         for i := int(0); i < size; i++ {
-            var name string = any(keyArray[i]).(string); _ = name
-            var value string = stringUtil.GetNonNull(any(hashMap.Get(name)).(string)); _ = value
+            var name string = func() string { value := any(keyArray[i]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = name
+            var value string = stringUtil.GetNonNull(func() string { value := any(hashMap.Get(name)); if value == nil { var zero string; return zero }; return value.(string) }()); _ = value
             node.AppendChild(ModDomHelper_CreateNameValueNodes(document, name, value))
         }
         return node

@@ -52,7 +52,6 @@ type BasicUserRole struct {
 
 // Implements *Serializable
 
-var BasicUserRole_RoleVector IBasicArrayList = NewBasicArrayListD()
 
 func (this *BasicUserRole) initFields() {
     
@@ -92,7 +91,7 @@ func NewBasicUserRole_2(aRole string, aDisplayValue string, a_int_RoleId int, aS
         this.DisplayValue = aDisplayValue
         this.SessionTimeout = aSessionTimeout
         this.SessionInactivityTimeout = aSessionInactivityTimeout
-        BasicUserRole_RoleVector.Add(this)
+        BasicUserRoles_GetInstance().RoleVector.Add(this)
     return this
 }
 
@@ -131,25 +130,5 @@ func (this *BasicUserRole) ToString() string {
 
 func (this *BasicUserRole) String() string {
     return this.ToString()
-}
-
-
-// throws Exception
-// synchronized
-func BasicUserRole_GetRole(role string) *BasicUserRole {
-        var roleVector IBasicArrayList = BasicUserRole_GetAll(); _ = roleVector
-        var size int = roleVector.Size(); _ = size
-        for index := int(0); index < size; index++ {
-            var userRole *BasicUserRole = any(roleVector.Get(index)).(*BasicUserRole); _ = userRole
-            if strings.Compare(role, fmt.Sprint(userRole)) == 0 {
-                return userRole
-            }
-        }
-        panic(errors.New(fmt.Sprint("Unable to get role - Unknown Role")))
-}
-
-
-func BasicUserRole_GetAll() IBasicArrayList {
-        return BasicUserRole_RoleVector
 }
 

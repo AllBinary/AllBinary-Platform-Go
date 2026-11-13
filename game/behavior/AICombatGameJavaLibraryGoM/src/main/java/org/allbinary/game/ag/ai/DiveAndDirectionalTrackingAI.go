@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type DiveAndDirectionalTrackingAI struct {
     BasicAI
@@ -93,9 +93,9 @@ func NewDiveAndDirectionalTrackingAI(ownerLayerInterface IAllBinaryLayer, artifi
         this.initFields()
         this.AiVistor = visitor
         this.ArtificialIntelligenceInterface = artificialIntelligenceInterface
-        var directionalCompositeInterface DirectionalCompositeInterface = any(this.GetOwnerLayerInterface()).(DirectionalCompositeInterface); _ = directionalCompositeInterface
+        var directionalCompositeInterface DirectionalCompositeInterface = func() DirectionalCompositeInterface { value := any(this.GetOwnerLayerInterface()); if value == nil { var zero DirectionalCompositeInterface; return zero }; return value.(DirectionalCompositeInterface) }(); _ = directionalCompositeInterface
         this.DirectionalInterface = directionalCompositeInterface.GetDirectionalInterface()
-        var velocityInterfaceCompositeInterface VelocityInterfaceCompositeInterface = any(this.GetOwnerLayerInterface()).(VelocityInterfaceCompositeInterface); _ = velocityInterfaceCompositeInterface
+        var velocityInterfaceCompositeInterface VelocityInterfaceCompositeInterface = func() VelocityInterfaceCompositeInterface { value := any(this.GetOwnerLayerInterface()); if value == nil { var zero VelocityInterfaceCompositeInterface; return zero }; return value.(VelocityInterfaceCompositeInterface) }(); _ = velocityInterfaceCompositeInterface
         this.VelocityInterface = velocityInterfaceCompositeInterface.GetVelocityProperties()
         DestroyedEventHandler_GetInstance().AddListenerInterface(this)
         this.Init()
@@ -131,11 +131,13 @@ func (this *DiveAndDirectionalTrackingAI) Target(allBinaryLayerManager IAllBinar
         if this.List.Size() == 0 {
             return
         }
-        var lastTrackingEvent *TrackingEvent = any(this.List.RemoveAt(0)).(*TrackingEvent); _ = lastTrackingEvent
+        var lastTrackingEvent *TrackingEvent = func() *TrackingEvent { value := any(this.List.RemoveAt(0)); if value == nil { var zero *TrackingEvent; return zero }; return value.(*TrackingEvent) }(); _ = lastTrackingEvent
         this.LastTrackingLayerInterface = lastTrackingEvent.GetLayerInterface()
         var layerInterface IAllBinaryLayer = this.LastTrackingLayerInterface; _ = layerInterface
         var ownerLayerInterface IAllBinaryLayer = this.GetOwnerLayerInterface(); _ = ownerLayerInterface
-        if layerInterface.GetGroupInterface() == ownerLayerInterface.GetGroupInterface() {
+        var groupArray []*Group = layerInterface.GetGroupInterface(); _ = groupArray
+        var ownerGroupArray []*Group = ownerLayerInterface.GetGroupInterface(); _ = ownerGroupArray
+        if Java_SameArray(groupArray, ownerGroupArray) {
             return
         }
         var x int = this.LastTrackingLayerInterface.GetXP(); _ = x

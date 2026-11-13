@@ -96,7 +96,7 @@ func (this *GeographicMapEventHandler) FireEvent() {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, EventStrings_GetInstance().FIRE_EVENT, e)
                     }
                 }()
-                var gameLayer IAllBinaryGameLayer = any(this.List.Get(index)).(IAllBinaryGameLayer); _ = gameLayer
+                var gameLayer IAllBinaryGameLayer = func() IAllBinaryGameLayer { value := any(this.List.Get(index)); if value == nil { var zero IAllBinaryGameLayer; return zero }; return value.(IAllBinaryGameLayer) }(); _ = gameLayer
                 gameLayer.Move()
                 return
             }(); tryControl1 == 1 {

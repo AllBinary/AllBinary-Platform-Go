@@ -75,7 +75,7 @@ func NewContextConfigurationView_1(node *Node) *ContextConfigurationView {
         this.ContextConfigurationInterface = NewContextConfiguration()
         var emailConfigurationNode *Node = DomSearchHelper_GetNode(EmailServerConfigurationData_NAME, childNodeList); _ = emailConfigurationNode
         var emailServerConfigurationView *EmailServerConfigurationView = NewEmailServerConfigurationView(emailConfigurationNode); _ = emailServerConfigurationView
-        this.ContextConfigurationInterface.SetEmailServerConfigurationInterface(any(emailServerConfigurationView.GetEmailConfigurationInterface()).(EmailServerConfigurationInterface))
+        this.ContextConfigurationInterface.SetEmailServerConfigurationInterface(func() EmailServerConfigurationInterface { value := any(emailServerConfigurationView.GetEmailConfigurationInterface()); if value == nil { var zero EmailServerConfigurationInterface; return zero }; return value.(EmailServerConfigurationInterface) }())
     return this
 }
 

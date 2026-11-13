@@ -64,10 +64,10 @@ func NewQuoteRequestHelper(hashMap *HashMap, pageContext *PageContext) *QuoteReq
     this := &QuoteRequestHelper{}
     this.ModifyTable = *NewModifyTable()
     this.initFields()
-        var request *HttpServletRequest = any(pageContext.GetRequest()).(*HttpServletRequest); _ = request
+        var request *HttpServletRequest = func() *HttpServletRequest { value := any(pageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }(); _ = request
         this.WeblisketSession = NewWeblisketSession(hashMap, pageContext)
         this.QuoteRequest = NewQuoteRequest(this.WeblisketSession.GetUserName(), request)
-        var storeName string = any(hashMap.Get(StoreFrontData_GetInstance().NAME)).(string); _ = storeName
+        var storeName string = func() string { value := any(hashMap.Get(StoreFrontData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = storeName
         if storeName != "" {
             this.StoreFrontInterface = StoreFrontFactory_GetInstance(storeName)
         }

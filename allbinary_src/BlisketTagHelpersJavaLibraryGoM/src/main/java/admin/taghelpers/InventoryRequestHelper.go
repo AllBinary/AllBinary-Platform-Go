@@ -61,7 +61,7 @@ func NewInventoryRequestHelper(propertiesHashMap *HashMap, pageContext *PageCont
     this := &InventoryRequestHelper{}
     this.ModifyTable = *NewModifyTable()
     this.initFields()
-        var inventoryTag IHelperTag = any(propertiesHashMap.Get(AbTagData_PARENT)).(IHelperTag); _ = inventoryTag
+        var inventoryTag IHelperTag = func() IHelperTag { value := any(propertiesHashMap.Get(AbTagData_PARENT)); if value == nil { var zero IHelperTag; return zero }; return value.(IHelperTag) }(); _ = inventoryTag
         var itemView IInventoryItemView = InventoryItemViewParentTagHelper_GetInstance().GetInventoryItemView(inventoryTag); _ = itemView
         this.ItemInterface = itemView.GetItemInterface()
     return this
@@ -82,7 +82,7 @@ func (this *InventoryRequestHelper) Insert() string {
             tryControl1, tryResult1 = 1, error_; return
                 }
             }()
-            var dataMappingInterface TableMappingInterface = any(this.GetItemInterface()).(TableMappingInterface); _ = dataMappingInterface
+            var dataMappingInterface TableMappingInterface = func() TableMappingInterface { value := any(this.GetItemInterface()); if value == nil { var zero TableMappingInterface; return zero }; return value.(TableMappingInterface) }(); _ = dataMappingInterface
             var values IBasicArrayList = dataMappingInterface.ToVector(); _ = values
             InventoryEntityFactory_GetInstance().GetInventoryEntityInstance().Insert(values)
             var success string = "Successfully Added Product"; _ = success
@@ -111,8 +111,8 @@ func (this *InventoryRequestHelper) Delete() string {
             tryControl1, tryResult1 = 1, error_; return
                 }
             }()
-            var dataMappingInterface TableMappingInterface = any(this.GetItemInterface()).(TableMappingInterface); _ = dataMappingInterface
-            var id string = any(dataMappingInterface.GetKey()).(string); _ = id
+            var dataMappingInterface TableMappingInterface = func() TableMappingInterface { value := any(this.GetItemInterface()); if value == nil { var zero TableMappingInterface; return zero }; return value.(TableMappingInterface) }(); _ = dataMappingInterface
+            var id string = func() string { value := any(dataMappingInterface.GetKey()); if value == nil { var zero string; return zero }; return value.(string) }(); _ = id
             InventoryEntityFactory_GetInstance().GetInventoryEntityInstance().DeleteWhere(this.BasicItemData.ID, id)
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             stringBuffer.Append("Successfully Removed the item with ")

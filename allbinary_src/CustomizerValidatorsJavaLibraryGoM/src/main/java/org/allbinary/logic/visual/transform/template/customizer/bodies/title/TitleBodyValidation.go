@@ -128,7 +128,7 @@ func NewTitleBodyValidation_3(hashMap *HashMap) *TitleBodyValidation {
 
 // throws Exception
 func (this *TitleBodyValidation) GetFormData(hashMap *HashMap) {
-        this.Body = any(hashMap.Get(BodyData_GetInstance().NAME)).(string)
+        this.Body = func() string { value := any(hashMap.Get(BodyData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }()
         this.TitleValidation = NewTitleNotRequiredValidation(hashMap)
 }
 

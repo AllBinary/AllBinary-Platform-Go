@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type TimedFireAI struct {
     BasicAI
@@ -69,7 +69,7 @@ func NewTimedFireAI(delay int, ownerLayerInterface IAllBinaryLayer, gameInput IG
 
 // throws Exception
 func (this *TimedFireAI) ProcessAI(allBinaryLayerManager IAllBinaryLayerManager) {
-        var timeFiredInterface TimeFiredInterface = any(this.GetOwnerLayerInterface()).(TimeFiredInterface); _ = timeFiredInterface
+        var timeFiredInterface TimeFiredInterface = func() TimeFiredInterface { value := any(this.GetOwnerLayerInterface()); if value == nil { var zero TimeFiredInterface; return zero }; return value.(TimeFiredInterface) }(); _ = timeFiredInterface
         if this.MaxFireDelayTimeHelper.IsTime(GameTickTimeDelayHelperFactory_GetInstance().StartTime) && timeFiredInterface.GetLastFireTime() + int64(this.MaxFireDelayTimeHelper.TimeDelayHelper_().Delay) < this.MaxFireDelayTimeHelper.GetStartTime() {
             this.BasicAI.ProcessKeyAI(Canvas_KEY_NUM1)
             this.MaxFireDelayTimeHelper.TimeDelayHelper_().Delay = this.Delay

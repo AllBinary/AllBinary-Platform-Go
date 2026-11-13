@@ -75,11 +75,11 @@ func NewPaymentGatewayHelper(hashMap *HashMap, pageContext *PageContext) *Paymen
                 }
             }()
             this.WeblisketSession = NewWeblisketSession(hashMap, pageContext)
-            this.HttpServletRequest = any(pageContext.GetRequest()).(*HttpServletRequest)
+            this.HttpServletRequest = func() *HttpServletRequest { value := any(pageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()
             this.Portion = NewPortion(hashMap)
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }
@@ -226,7 +226,7 @@ func (this *PaymentGatewayHelper) Create() string {
             tryControl1, tryResult1 = 1, error_; return
                 }
             }()
-            var success string = PaymentGatewayEntityFactory_GetInstance().CreateTable(); _ = success
+            var success string = PaymentGatewayEntityFactory_GetInstance().CreateTable_Java(); _ = success
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "create()")
             }

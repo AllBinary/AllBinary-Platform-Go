@@ -75,7 +75,7 @@ func NewCategoryPropertiesView(categoryPropertiesInterface CategoryPropertiesInt
 // throws Exception
 func (this *CategoryPropertiesView) ToXmlNode(document *Document) *Node {
         var categoryNode *Node = document.CreateElement(CategoryData_GetInstance().NAME); _ = categoryNode
-        var newCategoryNode *Element = any(categoryNode).(*Element); _ = newCategoryNode
+        var newCategoryNode *Element = func() *Element { value := any(categoryNode); if value == nil { var zero *Element; return zero }; return value.(*Element) }(); _ = newCategoryNode
         newCategoryNode.SetAttribute(CategoryData_GetInstance().LABEL, this.CategoryPropertiesInterface.GetValue())
         return categoryNode
 }

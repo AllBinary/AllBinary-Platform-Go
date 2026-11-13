@@ -58,3 +58,13 @@ func NewVirtualKeyboardAPI1(activity *Activity) *VirtualKeyboardAPI1 {
     return this
 }
 
+
+func (this *VirtualKeyboardAPI1) OnVirtualKeyboardEvent(virtualKeyboardEvent *VirtualKeyboardEvent) {
+        this.VirtualKeyboard.OnVirtualKeyboardEvent(virtualKeyboardEvent)
+}
+
+
+func (this *VirtualKeyboardAPI1) OnEvent(eventObject IAllBinaryEventObject) {
+        this.VirtualKeyboard.OnEvent(eventObject)
+}
+

@@ -155,7 +155,7 @@ func (this *DbConnectionInfo) UpdateHost() {
         stringBuffer.Append(this.GetSchema())
         stringBuffer.Append(this.SCHEMA_SEP)
         stringBuffer.Append(this.GetServer())
-        if this.GetPort() != nil && len(this.GetPort()) > 1 {
+        if this.GetPort() != "" && len(this.GetPort()) > 1 {
             stringBuffer.Append(CommonSeps_GetInstance().COLON)
             stringBuffer.Append(this.GetPort())
         }

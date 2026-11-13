@@ -118,8 +118,8 @@ func (this *Replace) UpTo(replace string, total int) string {
         var keyArray []any = this.J2seUtil.GetHashMapAsArray(this.HashMap); _ = keyArray
         var size int = len(keyArray); _ = size
         for index2 := int(0); index2 < size; index2++ {
-            keys = any(keyArray[index2]).([]string)
-            values = any(this.HashMap.Get(keys)).([]string)
+            keys = func() []string { value := any(keyArray[index2]); if value == nil { var zero []string; return zero }; return value.([]string) }()
+            values = func() []string { value := any(this.HashMap.Get(keys)); if value == nil { var zero []string; return zero }; return value.([]string) }()
             var foundTotal int64 = 0; _ = foundTotal
             var index int = 0; _ = index
             var nextKey string; _ = nextKey
@@ -127,7 +127,7 @@ func (this *Replace) UpTo(replace string, total int) string {
             var nextSecondKey string; _ = nextSecondKey
             var begin2 int; _ = begin2
             for index < len(replace) {
-                var begin int = replace.IndexOf(keys[0], index); _ = begin
+                var begin int = Java_StringIndexOf(replace, string(keys[0]), index); _ = begin
                 if begin != -1 {
                     foundTotal++
                     if foundTotal % 100 == 0 {
@@ -143,7 +143,7 @@ func (this *Replace) UpTo(replace string, total int) string {
                     replace = fmt.Sprint(newStringBuffer)
                     if len(keys) > 1 {
                         nextSecondKey = keys[1]
-                        begin2 = replace.IndexOf(nextSecondKey, index)
+                        begin2 = Java_StringIndexOf(replace, string(nextSecondKey), index)
                         if begin2 != -1 {
                             var end2 int = begin2 + len(nextSecondKey); _ = end2
                             newStringBuffer.Delete(0, newStringBuffer.Length())
@@ -180,15 +180,15 @@ func (this *Replace) Line(replace string) string {
         var keyArray []any = this.J2seUtil.GetHashMapAsArray(this.HashMap); _ = keyArray
         var size int = len(keyArray); _ = size
         for index2 := int(0); index2 < size; index2++ {
-            key = any(keyArray[index2]).(string)
-            value = any(this.HashMap.Get(key)).(string)
+            key = func() string { value := any(keyArray[index2]); if value == nil { var zero string; return zero }; return value.(string) }()
+            value = func() string { value := any(this.HashMap.Get(key)); if value == nil { var zero string; return zero }; return value.(string) }()
             var index int = 0; _ = index
             for index < len(replace) {
                 newStringBuffer.Delete(0, newStringBuffer.Length())
-                var begin int = replace.IndexOf(key, index); _ = begin
+                var begin int = Java_StringIndexOf(replace, string(key), index); _ = begin
                 if begin != -1 {
                     fmt.Println(this.FOUND_KEY)
-                    var end int = replace.IndexOf('\n', begin + len(key)) + 1; _ = end
+                    var end int = Java_StringIndexOf(replace, string('\n'), begin + len(key)) + 1; _ = end
                     if end >= 0 {
                         newStringBuffer.Append(replace[0:begin])
                         index = newStringBuffer.Length()
@@ -219,7 +219,7 @@ func Replace_Main(args []string) {
             var stringUtil *StringUtil = StringUtil_GetInstance(); _ = stringUtil
             var appUrlGlobals *AppUrlGlobals = NewAppUrlGlobals(); _ = appUrlGlobals
             appUrlGlobals.SetWebappPath("G:/mnt/bc/mydev/work/allbinary_src/ToolsJavaLibrary/tools")
-            URLGLOBALS.Init(appUrlGlobals)
+            URLGLOBALS_Init(appUrlGlobals)
             var testString string = "\"super gun\" big tank \"goodgunriflegun"; _ = testString
             var replace *Replace = NewReplace("gun", "abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz"); _ = replace
             fmt.Println("Old String: " + testString)

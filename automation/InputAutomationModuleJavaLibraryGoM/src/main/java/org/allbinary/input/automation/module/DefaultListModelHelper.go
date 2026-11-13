@@ -67,14 +67,14 @@ func (this *DefaultListModelHelper) InitDefaultModelList() {
         this.DefaultListModel = NewDefaultListModel()
         var size int = this.Vector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var moduleName string = any(this.Vector.Get(index)).(string); _ = moduleName
+            var moduleName string = func() string { value := any(this.Vector.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = moduleName
             this.DefaultListModel.AddElement(moduleName)
         }
 }
 
 
 func (this *DefaultListModelHelper) GetListModel() *ListModel {
-        return any(this.DefaultListModel).(*ListModel)
+        return func() *ListModel { value := any(this.DefaultListModel); if value == nil { var zero *ListModel; return zero }; return value.(*ListModel) }()
 }
 
 

@@ -61,7 +61,7 @@ func (this *DemoCanvasBasicStartInputProcessor) ProcessInputList() int {
         var size int = list.Size(); _ = size
         var gameKeyEvent *GameKeyEvent; _ = gameKeyEvent
         for index := int(0); index < size; index++ {
-            gameKeyEvent = any(list.BasicArrayList_().ObjectArray[index]).(*GameKeyEvent)
+            gameKeyEvent = func() *GameKeyEvent { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero *GameKeyEvent; return zero }; return value.(*GameKeyEvent) }()
             this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Start GameKey: ").Append(StringUtil_GetInstance().ToString(gameKeyEvent))), this, GameInputStrings_GetInstance().PROCESS_INPUT)
         }
         this.GetCanvas().GetCustomCommandListener().CommandAction(GameCommandsFactory_GetInstance().START_COMMAND, NullCanvas_NULL_CANVAS)

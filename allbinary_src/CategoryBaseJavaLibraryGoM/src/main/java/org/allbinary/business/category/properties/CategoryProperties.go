@@ -93,7 +93,7 @@ func NewCategoryProperties_2(node *Node) *CategoryProperties {
 func NewCategoryProperties_3(categoryPropertiesHashMap *HashMap) *CategoryProperties {
     this := &CategoryProperties{}
     this.initFields()
-        this.Category = any(categoryPropertiesHashMap.Get(CategoryData_GetInstance().NAME)).(string)
+        this.Category = func() string { value := any(categoryPropertiesHashMap.Get(CategoryData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }()
     return this
 }
 
@@ -109,7 +109,7 @@ func (this *CategoryProperties) IsRoot() bool {
 
 
 func (this *CategoryProperties) GetKey() any {
-        return any(this.GetValue()).(any)
+        return func() any { value := any(this.GetValue()); if value == nil { var zero any; return zero }; return value.(any) }()
 }
 
 
@@ -150,7 +150,7 @@ func (this *CategoryProperties) GetPath(categoryHierarchyInterface CategoryHiera
         pathStringBuffer.Append(abPathData.SEPARATOR).Append(this.GetValue())
         var size int = list.Size(); _ = size
         for index := int(0); index < size; index++ {
-            pathStringBuffer.Append(any(list.Get(index)).(string))
+            pathStringBuffer.Append(func() string { value := any(list.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }())
         }
         pathStringBuffer.Append(abPathData.SEPARATOR)
         if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
@@ -161,7 +161,7 @@ func (this *CategoryProperties) GetPath(categoryHierarchyInterface CategoryHiera
 
 
 func (this *CategoryProperties) GetFileName() string {
-        return this.GetValue() + AbPathData_GetInstance().EXTENSION_SEP + CategoryData_GetInstance().UNCRYPTED_EXTENSION
+        return this.GetValue() + fmt.Sprint(AbPathData_GetInstance().EXTENSION_SEP) + fmt.Sprint(CategoryData_GetInstance().UNCRYPTED_EXTENSION)
 }
 
 

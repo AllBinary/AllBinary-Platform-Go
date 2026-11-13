@@ -75,7 +75,7 @@ func NewTestInputAutomationCaptureWorker(inputAutomationActionInterface InputAut
 
 // throws Exception
 func (this *TestInputAutomationCaptureWorker) ProcessDataWorkerResults() {
-        var cacheInterface J2SECacheInterface = any(CapturedBufferedImagesCacheSingleton_GetInstance()).(J2SECacheInterface); _ = cacheInterface
+        var cacheInterface J2SECacheInterface = func() J2SECacheInterface { value := any(CapturedBufferedImagesCacheSingleton_GetInstance()); if value == nil { var zero J2SECacheInterface; return zero }; return value.(J2SECacheInterface) }(); _ = cacheInterface
         if cacheInterface.KeySet().Size() > 0 {
             this.LogUtil.PutF(this.IMAGE_AVAILABLE_SO_PROCESSING, this, this.PROCESS_DATA_WORKER_RESULTS)
             var anyType any = cacheInterface.KeySet().ToArray()[0]; _ = anyType
@@ -84,8 +84,8 @@ func (this *TestInputAutomationCaptureWorker) ProcessDataWorkerResults() {
             var actionNameArray []any = set.ToArray(); _ = actionNameArray
             var size int = len(actionNameArray); _ = size
             for index := int(0); index < size; index++ {
-                var actionNameString string = any(actionNameArray[index]).(string); _ = actionNameString
-                var genericProfileAction *GenericProfileAction = any(hashMap.Get(actionNameString)).(*GenericProfileAction); _ = genericProfileAction
+                var actionNameString string = func() string { value := any(actionNameArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = actionNameString
+                var genericProfileAction *GenericProfileAction = func() *GenericProfileAction { value := any(hashMap.Get(actionNameString)); if value == nil { var zero *GenericProfileAction; return zero }; return value.(*GenericProfileAction) }(); _ = genericProfileAction
                 var genericProfileActionScript *GenericProfileActionScript = genericProfileAction.GetGenericProfileActionScript(); _ = genericProfileActionScript
                 var vector IBasicArrayList = genericProfileActionScript.GetProfileActionConditionInterfaceVector(); _ = vector
             }

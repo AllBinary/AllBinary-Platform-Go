@@ -68,7 +68,7 @@ func AdvertisementsEntityFactory_GetInstance() AdvertisementsEntityInterface {
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            tryControl1, tryResult1 = 1, any(NewAdvertisementsEntity()).(AdvertisementsEntityInterface); return
+            tryControl1, tryResult1 = 1, func() AdvertisementsEntityInterface { value := any(NewAdvertisementsEntity()); if value == nil { var zero AdvertisementsEntityInterface; return zero }; return value.(AdvertisementsEntityInterface) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1

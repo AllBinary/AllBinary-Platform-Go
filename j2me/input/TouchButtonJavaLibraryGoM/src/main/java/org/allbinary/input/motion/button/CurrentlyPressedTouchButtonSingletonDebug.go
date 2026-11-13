@@ -44,9 +44,9 @@ var _ = unicode.IsDigit
 
 type CurrentlyPressedTouchButtonSingletonDebug struct {
     CurrentlyPressedTouchButtonSingleton
-    String string
+    String_ string
     ListString string
-    Append string
+    AppendText string
     PRESSED_AND_FIRED string
     PRESSED_AND_NOT_FIRED string
     ASSOCIATED_RELEASED_AND_FIRED string
@@ -58,9 +58,9 @@ type CurrentlyPressedTouchButtonSingletonDebug struct {
 var CurrentlyPressedTouchButtonSingletonDebug_InstanceC *CurrentlyPressedTouchButtonSingletonDebug = NewCurrentlyPressedTouchButtonSingletonDebug()
 
 func (this *CurrentlyPressedTouchButtonSingletonDebug) initFields() {
-    this.String = StringUtil_GetInstance().EMPTY_STRING
+    this.String_ = StringUtil_GetInstance().EMPTY_STRING
     this.ListString = StringUtil_GetInstance().EMPTY_STRING
-    this.Append = StringUtil_GetInstance().EMPTY_STRING
+    this.AppendText = StringUtil_GetInstance().EMPTY_STRING
     this.PRESSED_AND_FIRED = "pressed & fired"
     this.PRESSED_AND_NOT_FIRED = "pressed in button but not fired"
     this.ASSOCIATED_RELEASED_AND_FIRED = "assoc. rel & fired"
@@ -87,20 +87,20 @@ func (this *CurrentlyPressedTouchButtonSingletonDebug) AppendTouchButtonInput(ap
         stringBuffer.Append(fmt.Sprint(touchButtonInput))
         stringBuffer.Append(CommonSeps_GetInstance().SPACE)
         stringBuffer.Append(append_)
-        this.Append = fmt.Sprint(stringBuffer)
-        this.String = fmt.Sprint(NewStringMaker().Append(this.ListString).Append(this.Append))
+        this.AppendText = fmt.Sprint(stringBuffer)
+        this.String_ = fmt.Sprint(NewStringMaker().Append(this.ListString).Append(this.AppendText))
 }
 
 
 func (this *CurrentlyPressedTouchButtonSingletonDebug) Append(append_ string) {
-        this.Append = fmt.Sprint(NewStringMaker().Append(this.Append).Append(append_))
-        this.String = fmt.Sprint(NewStringMaker().Append(this.ListString).Append(this.Append))
+        this.AppendText = fmt.Sprint(NewStringMaker().Append(this.AppendText).Append(append_))
+        this.String_ = fmt.Sprint(NewStringMaker().Append(this.ListString).Append(this.AppendText))
 }
 
 
 func (this *CurrentlyPressedTouchButtonSingletonDebug) ClearLog(x int, y int) {
-        this.Append = fmt.Sprint(NewStringMaker().Append(GPoint_ToStringStatic(x, y, 0)).Append(CommonSeps_GetInstance().SPACE))
-        this.String = fmt.Sprint(NewStringMaker().Append(this.ListString).Append(this.Append))
+        this.AppendText = fmt.Sprint(NewStringMaker().Append(GPoint_ToStringStatic(x, y, 0)).Append(CommonSeps_GetInstance().SPACE))
+        this.String_ = fmt.Sprint(NewStringMaker().Append(this.ListString).Append(this.AppendText))
 }
 
 
@@ -137,7 +137,7 @@ func (this *CurrentlyPressedTouchButtonSingletonDebug) PressedAndNotFired(touchB
 func (this *CurrentlyPressedTouchButtonSingletonDebug) RemoveAt(index int) *TouchButtonInput {
         var touchButtonInput *TouchButtonInput = this.CurrentlyPressedTouchButtonSingleton.RemoveAt(index); _ = touchButtonInput
         this.ListString = fmt.Sprint(this.List)
-        this.String = fmt.Sprint(NewStringMaker().Append(this.ListString).Append(this.Append))
+        this.String_ = fmt.Sprint(NewStringMaker().Append(this.ListString).Append(this.AppendText))
         return touchButtonInput
 }
 
@@ -145,7 +145,7 @@ func (this *CurrentlyPressedTouchButtonSingletonDebug) RemoveAt(index int) *Touc
 func (this *CurrentlyPressedTouchButtonSingletonDebug) Remove(touchButtonInput *TouchButtonInput) bool {
         var isRemoved bool = this.CurrentlyPressedTouchButtonSingleton.Remove(touchButtonInput); _ = isRemoved
         this.ListString = fmt.Sprint(this.List)
-        this.String = fmt.Sprint(NewStringMaker().Append(this.ListString).Append(this.Append))
+        this.String_ = fmt.Sprint(NewStringMaker().Append(this.ListString).Append(this.AppendText))
         return isRemoved
 }
 
@@ -153,12 +153,12 @@ func (this *CurrentlyPressedTouchButtonSingletonDebug) Remove(touchButtonInput *
 func (this *CurrentlyPressedTouchButtonSingletonDebug) Add(touchButtonInput *TouchButtonInput) {
         this.CurrentlyPressedTouchButtonSingleton.Add(touchButtonInput)
         this.ListString = fmt.Sprint(this.List)
-        this.String = fmt.Sprint(NewStringMaker().Append(this.ListString).Append(this.Append))
+        this.String_ = fmt.Sprint(NewStringMaker().Append(this.ListString).Append(this.AppendText))
 }
 
 
 func (this *CurrentlyPressedTouchButtonSingletonDebug) ToString() string {
-        return this.String
+        return this.String_
 }
 
 func (this *CurrentlyPressedTouchButtonSingletonDebug) String() string {

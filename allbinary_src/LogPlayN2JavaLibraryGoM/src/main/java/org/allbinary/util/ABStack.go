@@ -54,7 +54,7 @@ func NewABStack[E any]() *ABStack[E] {
 }
 
 
-func (this *ABStack[E]) Push(item IE) IE {
+func (this *ABStack[E]) Push_Java(item IE) IE {
         return this.Stack.Push(item)
 }
 

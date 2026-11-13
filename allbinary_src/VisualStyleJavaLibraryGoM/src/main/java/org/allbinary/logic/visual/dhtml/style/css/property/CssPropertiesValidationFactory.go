@@ -59,7 +59,7 @@ func CssPropertiesValidationFactory_GetInstance_1(nodeList *NodeList) IBasicArra
         for index := int(0); index < nodeList.GetLength(); index++ {
             var node *Node = nodeList.Item(index); _ = node
             if node.GetNodeName().CompareTo(CssPropertyData_GetInstance().NAME) == 0 {
-                var cssPropertyValidationInterface ValidationInterface = any(CssPropertyValidationFactory_GetInstance(node)).(ValidationInterface); _ = cssPropertyValidationInterface
+                var cssPropertyValidationInterface ValidationInterface = func() ValidationInterface { value := any(CssPropertyValidationFactory_GetInstance(node)); if value == nil { var zero ValidationInterface; return zero }; return value.(ValidationInterface) }(); _ = cssPropertyValidationInterface
                 propertiesVector.Add(cssPropertyValidationInterface)
             }
         }

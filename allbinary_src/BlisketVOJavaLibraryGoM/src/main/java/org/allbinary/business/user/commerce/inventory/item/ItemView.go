@@ -74,8 +74,8 @@ func (this *ItemView) ToXmlNode(document *Document) *Node {
         var nameArray []any = keySet.ToArray(); _ = nameArray
         var size int = len(nameArray); _ = size
         for index := int(0); index < size; index++ {
-            var name string = any(nameArray[index]).(string); _ = name
-            var value string = any(hashMap.Get(name)).(string); _ = value
+            var name string = func() string { value := any(nameArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = name
+            var value string = func() string { value := any(hashMap.Get(name)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = value
             value = stringUtil.GetNonNull(value)
             node.AppendChild(ModDomHelper_CreateNameValueNodes(document, name, value))
         }

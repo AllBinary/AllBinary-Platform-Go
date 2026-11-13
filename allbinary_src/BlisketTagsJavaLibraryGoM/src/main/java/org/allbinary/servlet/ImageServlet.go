@@ -81,9 +81,9 @@ func (this *ImageServlet) ProcessRequest(request *HttpServletRequest, response *
             }()
             BlisketServletUtil_GetInstance().Init(request)
             var requestURI string = request.GetRequestURI(); _ = requestURI
-            var file *AbFile = AbFile_CreateAbFile(fmt.Sprint(HttpServlet_URLGLOBALS.GetWebappPath()) + requestURI); _ = file
+            var file *AbFile = AbFile_CreateAbFile(URLGLOBALS_GetWebappPath() + requestURI); _ = file
             inputStream = CloudStreamUtil_GetInstance().GetFileLocal(file)
-            var outputStream *strings.Builder = &strings.Builder{}; _ = outputStream
+            var outputStream *ByteArrayOutputStream = NewByteArrayOutputStream(8000); _ = outputStream
             var byteArray []int8 = StreamUtil_GetInstance().GetByteArray(inputStream, outputStream, make([]int8, 16384)); _ = byteArray
             response.SetContentType("image/jpeg;charset=utf-8")
             response.GetOutputStream().Write(byteArray)

@@ -116,3 +116,9 @@ func (this *EditMetaValidationView) ToValidationInfoNode(document *Document) *No
         return nil
 }
 
+
+// throws Exception
+func (this *EditMetaValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.MetaView.GetTransformInfoInterface()
+}
+

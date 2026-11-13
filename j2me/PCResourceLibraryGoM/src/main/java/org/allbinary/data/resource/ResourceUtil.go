@@ -98,7 +98,7 @@ func (this *ResourceUtil) GetResourceAsStreamAtStart(resource string, startIndex
         var inputStream IInputStream = NewFileInputStream(fmt.Sprint(NewStringMaker().Append(this.Path).Append(resource).Append(this.Ext))); _ = inputStream
         if inputStream != nil {
             var byteArray []int8 = make([]int8, inputStream.Available()); _ = byteArray
-            StreamUtil_GetInstance().GetByteArray(inputStream, &strings.Builder{}, byteArray)
+            StreamUtil_GetInstance().GetByteArray(inputStream, NewByteArrayOutputStream(), byteArray)
             return NewByteArrayInputStream(byteArray)
         }
         return inputStream

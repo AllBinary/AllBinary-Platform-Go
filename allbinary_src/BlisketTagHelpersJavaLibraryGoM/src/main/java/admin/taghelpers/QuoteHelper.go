@@ -65,7 +65,7 @@ func NewQuoteHelper(hashMap *HashMap, pageContext *PageContext) *QuoteHelper {
     this := &QuoteHelper{}
     this.BasicTable = *NewBasicTable()
     this.initFields()
-        var storeName string = any(hashMap.Get(StoreFrontData_GetInstance().NAME)).(string); _ = storeName
+        var storeName string = func() string { value := any(hashMap.Get(StoreFrontData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = storeName
         if storeName != "" {
             this.StoreFrontInterface = StoreFrontFactory_GetInstance(storeName)
         } else {
@@ -86,7 +86,7 @@ func (this *QuoteHelper) EmailUser(quoteRequest *QuoteRequest) {
         stringBuffer.Append("We usually respond to quote request within 24 hours.")
         stringBuffer.Append("\n\nThank You For Your Business.")
         var userEmailTextBody string = fmt.Sprint(stringBuffer); _ = userEmailTextBody
-        var basicEmailInfo IBasicEmailInfo = any(NewStoreEmailInfo(this.StoreFrontInterface, userEmailSubject, userEmailTextBody)).(IBasicEmailInfo); _ = basicEmailInfo
+        var basicEmailInfo IBasicEmailInfo = func() IBasicEmailInfo { value := any(NewStoreEmailInfo(this.StoreFrontInterface, userEmailSubject, userEmailTextBody)); if value == nil { var zero IBasicEmailInfo; return zero }; return value.(IBasicEmailInfo) }(); _ = basicEmailInfo
         var emailInfo *EmailInfo = NewEmailInfo(basicEmailInfo); _ = emailInfo
         var userEmailEventHandler *UserEmailEventHandler = UserEmailEventHandlerSingletons_GetInstance().GetInstance(this.AbeClientInformation, UserEmailEventNameData_QUOTEREQUEST, user); _ = userEmailEventHandler
         userEmailEventHandler.ReceiveEmailInfo(UserEmailEventNameData_QUOTEREQUEST, emailInfo)
@@ -110,7 +110,7 @@ func (this *QuoteHelper) EmailAdmins(quoteRequest *QuoteRequest) {
         stringBuffer.Append("\nComments: \n")
         stringBuffer.Append(quoteRequest.GetComments())
         var adminEmailTextBody string = fmt.Sprint(stringBuffer); _ = adminEmailTextBody
-        var basicEmailInfo IBasicEmailInfo = any(NewStoreEmailInfo(this.StoreFrontInterface, adminEmailSubject, adminEmailTextBody)).(IBasicEmailInfo); _ = basicEmailInfo
+        var basicEmailInfo IBasicEmailInfo = func() IBasicEmailInfo { value := any(NewStoreEmailInfo(this.StoreFrontInterface, adminEmailSubject, adminEmailTextBody)); if value == nil { var zero IBasicEmailInfo; return zero }; return value.(IBasicEmailInfo) }(); _ = basicEmailInfo
         var emailInfo *EmailInfo = NewEmailInfo(basicEmailInfo); _ = emailInfo
         var storeAdminUserEmailEventHandler *UserEmailEventHandler = AdminUserEmailEventHandlerSingletons_GetInstance().GetInstance(this.AbeClientInformation, UserEmailEventNameData_QUOTEREQUEST); _ = storeAdminUserEmailEventHandler
         var adminUserEmailEventHandler *UserEmailEventHandler = StoreAdminUserEmailEventHandlerSingletons_GetInstance().GetInstance(UserEmailEventNameData_QUOTEREQUEST, this.AbeClientInformation, this.StoreFrontInterface); _ = adminUserEmailEventHandler
@@ -138,7 +138,7 @@ func (this *QuoteHelper) Email() string {
             var id int = 0; _ = id
             var size int = vector.Size(); _ = size
             for index := int(0); index < size; index++ {
-                var nextId int = int((any(vector.Get(index)).(int))); _ = nextId
+                var nextId int = int((func() int { value := any(vector.Get(index)); if value == nil { var zero int; return zero }; return value.(int) }())); _ = nextId
                 if id < nextId {
                     id = nextId
                 }
@@ -198,7 +198,7 @@ func (this *QuoteHelper) Create() string {
             tryControl1, tryResult1 = 1, error_; return
                 }
             }()
-            var success string = QuoteRequestEntityFactory_GetInstance().GetQuoteRequestEntityInstance().CreateTable(); _ = success
+            var success string = QuoteRequestEntityFactory_GetInstance().GetQuoteRequestEntityInstance().CreateTable_Java(); _ = success
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "create()")
             }

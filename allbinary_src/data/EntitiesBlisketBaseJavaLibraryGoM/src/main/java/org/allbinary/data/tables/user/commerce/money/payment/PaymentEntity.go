@@ -122,7 +122,7 @@ func (this *PaymentEntity) Get(userName string) IBasicArrayList {
             var paymentList IBasicArrayList = this.AbSqlBean.GetRows(keyAndValue); _ = paymentList
             var size int = paymentList.Size(); _ = size
             for index := int(0); index < size; index++ {
-                var paymentHashMap *HashMap = any(paymentList.Get(index)).(*HashMap); _ = paymentHashMap
+                var paymentHashMap *HashMap = func() *HashMap { value := any(paymentList.Get(index)); if value == nil { var zero *HashMap; return zero }; return value.(*HashMap) }(); _ = paymentHashMap
                 var payment *Payment = NewPayment(paymentHashMap); _ = payment
                 if payment != nil {
                     paymentVector.Add(payment)
@@ -159,7 +159,7 @@ func (this *PaymentEntity) GetDefault(userName string) PaymentInterface {
                 if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
                     this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, "getDefault")
                 }
-                tryControl1, tryResult1 = 1, any(payment).(PaymentInterface); return
+                tryControl1, tryResult1 = 1, func() PaymentInterface { value := any(payment); if value == nil { var zero PaymentInterface; return zero }; return value.(PaymentInterface) }(); return
             } else {
                 tryControl1, tryResult1 = 1, nil; return
             }
@@ -184,7 +184,7 @@ func (this *PaymentEntity) Remove(userName string, index int) {
             }()
             var whereHashMap *HashMap = StdUtil_GetInstance().CreateHashMap(); _ = whereHashMap
             whereHashMap.Put(UserData_USERNAME, userName)
-            whereHashMap.Put(PaymentData_ID, any(fmt.Sprint(index)).(string))
+            whereHashMap.Put(PaymentData_ID, func() string { value := any(fmt.Sprint(index)); if value == nil { var zero string; return zero }; return value.(string) }())
             this.AbSqlBean.DeleteWhere(whereHashMap)
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
                 this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, "remove")
@@ -239,12 +239,22 @@ func (this *PaymentEntity) CreateTableStatement() string {
 }
 
 
-func (this *PaymentEntity) CreateTable() string {
+func (this *PaymentEntity) CreateTable_Java() string {
         return this.AbSqlBean.CreateTable(this.CreateTableStatement())
 }
 
 
 func (this *PaymentEntity) Drop() string {
+        return this.AbSqlBean.DropTable()
+}
+
+
+func (this *PaymentEntity) Insert(values IBasicArrayList) {
+        this.AbSqlBean.Insert(values)
+}
+
+
+func (this *PaymentEntity) DropTable() string {
         return this.AbSqlBean.DropTable()
 }
 

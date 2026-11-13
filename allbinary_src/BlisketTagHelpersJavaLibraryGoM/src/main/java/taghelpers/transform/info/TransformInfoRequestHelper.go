@@ -134,7 +134,7 @@ func (this *TransformInfoRequestHelper) Delete() string {
                 }
             }()
             var success string = "Delete Successfully"; _ = success
-            TransformInfoEntityBuilder_GetInstance().Delete(any(this.TransformInfoInterface.GetKey()).(string))
+            TransformInfoEntityBuilder_GetInstance().Delete(func() string { value := any(this.TransformInfoInterface.GetKey()); if value == nil { var zero string; return zero }; return value.(string) }())
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "delete()")
             }

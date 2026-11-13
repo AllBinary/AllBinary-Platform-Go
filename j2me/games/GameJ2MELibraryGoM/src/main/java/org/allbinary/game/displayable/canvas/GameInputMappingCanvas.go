@@ -83,7 +83,7 @@ func NewGameInputMappingCanvas(abeClientInformation AbeClientInformationInterfac
             panic(errors.New(fmt.Sprint("Help Paintable Exception")))
         }
         this.AbeClientInformation = abeClientInformation
-        this.HelpPaintable = any(helpPaintable).(*InputMappingHelpPaintable)
+        this.HelpPaintable = func() *InputMappingHelpPaintable { value := any(helpPaintable); if value == nil { var zero *InputMappingHelpPaintable; return zero }; return value.(*InputMappingHelpPaintable) }()
         this.InputMapping = PlatformInputMappingFactory_GetInstance().GetPersistentInputMappingInstance()
         this.Paintable = NewProcessPaintable()
         this.ColorFillPaintable = ColorFillPaintableFactory_GetInstance().GetInstance(allBinaryGameLayerManager.GetBackgroundBasicColor(), false)

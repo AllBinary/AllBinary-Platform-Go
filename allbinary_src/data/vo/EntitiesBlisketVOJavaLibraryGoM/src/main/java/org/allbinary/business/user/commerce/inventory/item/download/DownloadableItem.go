@@ -114,36 +114,36 @@ func NewDownloadableItem_1(id string) *DownloadableItem {
 func NewDownloadableItem_2(hashMap *HashMap) *DownloadableItem {
     this := &DownloadableItem{}
     this.initFields()
-        this.Id = any(hashMap.Get(DownloadItemData_ID)).(string)
-        this.BasicItemId = any(hashMap.Get(BasicItemData_GetInstance().ID)).(string)
-        this.Enabled = any(hashMap.Get(EntryData_GetInstance().ENABLE)).(string)
-        this.System = any(hashMap.Get(DownloadItemData_SYSTEM)).(string)
-        this.Platform = any(hashMap.Get(DownloadItemData_PLATFORM)).(string)
-        this.SpecialName = any(hashMap.Get(DownloadItemData_SPECIAL_NAME)).(string)
-        this.Version = any(hashMap.Get(DownloadItemData_VERSION)).(string)
-        this.Changes = any(hashMap.Get(DownloadItemData_CHANGES)).(string)
-        this.LicenseFile = any(hashMap.Get(DownloadItemData_LICENSE_FILE)).(string)
-        this.File = any(hashMap.Get(DownloadItemData_FILE)).(string)
-        var value string = any(hashMap.Get(DownloadItemData_SIZE)).(string); _ = value
+        this.Id = func() string { value := any(hashMap.Get(DownloadItemData_ID)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.BasicItemId = func() string { value := any(hashMap.Get(BasicItemData_GetInstance().ID)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Enabled = func() string { value := any(hashMap.Get(EntryData_GetInstance().ENABLE)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.System = func() string { value := any(hashMap.Get(DownloadItemData_SYSTEM)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Platform = func() string { value := any(hashMap.Get(DownloadItemData_PLATFORM)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.SpecialName = func() string { value := any(hashMap.Get(DownloadItemData_SPECIAL_NAME)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Version = func() string { value := any(hashMap.Get(DownloadItemData_VERSION)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Changes = func() string { value := any(hashMap.Get(DownloadItemData_CHANGES)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.LicenseFile = func() string { value := any(hashMap.Get(DownloadItemData_LICENSE_FILE)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.File = func() string { value := any(hashMap.Get(DownloadItemData_FILE)); if value == nil { var zero string; return zero }; return value.(string) }()
+        var value string = func() string { value := any(hashMap.Get(DownloadItemData_SIZE)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = value
         if !StringValidationUtil_GetInstance().IsEmpty(value) {
             this.Size = fmt.Sprint(value)
         } else {
             this.Size = int64(0)
         }
-        var validTime string = any(hashMap.Get(DownloadItemData_VALID_TIME)).(string); _ = validTime
+        var validTime string = func() string { value := any(hashMap.Get(DownloadItemData_VALID_TIME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = validTime
         if !StringValidationUtil_GetInstance().IsEmpty(validTime) {
             this.ValidTime = fmt.Sprint(validTime)
         } else {
-            var totalYears string = any(hashMap.Get(DownloadItemData_VALID_TIME_YEARS)).(string); _ = totalYears
-            var totalMonths string = any(hashMap.Get(DownloadItemData_VALID_TIME_MONTHS)).(string); _ = totalMonths
-            var totalDays string = any(hashMap.Get(DownloadItemData_VALID_TIME_DAYS)).(string); _ = totalDays
-            var totalHours string = any(hashMap.Get(DownloadItemData_VALID_TIME_HOURS)).(string); _ = totalHours
-            var totalMinutes string = any(hashMap.Get(DownloadItemData_VALID_TIME_MINUTES)).(string); _ = totalMinutes
-            var totalSeconds string = any(hashMap.Get(DownloadItemData_VALID_TIME_SECONDS)).(string); _ = totalSeconds
+            var totalYears string = func() string { value := any(hashMap.Get(DownloadItemData_VALID_TIME_YEARS)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = totalYears
+            var totalMonths string = func() string { value := any(hashMap.Get(DownloadItemData_VALID_TIME_MONTHS)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = totalMonths
+            var totalDays string = func() string { value := any(hashMap.Get(DownloadItemData_VALID_TIME_DAYS)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = totalDays
+            var totalHours string = func() string { value := any(hashMap.Get(DownloadItemData_VALID_TIME_HOURS)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = totalHours
+            var totalMinutes string = func() string { value := any(hashMap.Get(DownloadItemData_VALID_TIME_MINUTES)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = totalMinutes
+            var totalSeconds string = func() string { value := any(hashMap.Get(DownloadItemData_VALID_TIME_SECONDS)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = totalSeconds
             var totalTime int64 = TimeUtil_GetInstance().GetTotalTime(totalYears, totalMonths, totalDays, totalHours, totalMinutes, totalSeconds); _ = totalTime
             this.ValidTime = int64(totalTime)
         }
-        this.Retries = any(hashMap.Get(DownloadItemData_RETRIES)).(string)
+        this.Retries = func() string { value := any(hashMap.Get(DownloadItemData_RETRIES)); if value == nil { var zero string; return zero }; return value.(string) }()
     return this
 }
 

@@ -57,11 +57,8 @@ func BufferedIOUtil_Copy(backupFile *AbFile, backupFileBak *AbFile) {
         var line string = StringUtil_GetInstance().EMPTY_STRING; _ = line
         var tmpOut *BufferedWriter = NewBufferedWriter(NewFileWriter(AbFileNativeUtil_Get(backupFileBak))); _ = tmpOut
         var tmpIn *BufferedReader = NewBufferedReader(NewFileReader(AbFileNativeUtil_Get(backupFile))); _ = tmpIn
-        for true {
+        for tmpIn.Ready() {
             line = tmpIn.ReadLine()
-            if line == "" {
-                break
-            }
             tmpOut.Write(line, 0, len(line))
             tmpOut.NewLine()
         }

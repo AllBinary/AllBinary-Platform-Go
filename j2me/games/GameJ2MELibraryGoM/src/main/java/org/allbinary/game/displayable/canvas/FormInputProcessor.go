@@ -109,7 +109,7 @@ func (this *FormInputProcessor) KeyReleasedByDevice(canvas ICanvas, keyCode int,
             if this.PlatformKeyFactory.IsEnter(input) {
                 PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append(this.InputFactory.KEY_CODE_LABEL).Appendint(keyCode).Append(CommonSeps_GetInstance().SPACE).Append(this.InputFactory.DEVICE_ID_LABEL).Appendint(deviceId)), this, this.GameInputStrings.KEY_RELEASED)
                 var gameKey *GameKey = GameKeyFactory_GetInstance().KEY_NUM0; _ = gameKey
-                var gameKeyEventSourceInterface GameKeyEventSourceInterface = any(canvas).(GameKeyEventSourceInterface); _ = gameKeyEventSourceInterface
+                var gameKeyEventSourceInterface GameKeyEventSourceInterface = func() GameKeyEventSourceInterface { value := any(canvas); if value == nil { var zero GameKeyEventSourceInterface; return zero }; return value.(GameKeyEventSourceInterface) }(); _ = gameKeyEventSourceInterface
                 var gameKeyEvent *GameKeyEvent = this.GameKeyEventFactory.GetInstanceForInput(gameKeyEventSourceInterface, gameKey); _ = gameKeyEvent
                 this.UpGameKeyEventHandler.FireEvent(gameKeyEvent)
                 this.UpGameKeyEventHandler.GetInstanceForDevice(deviceId).FireEvent(gameKeyEvent)

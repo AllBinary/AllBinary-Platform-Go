@@ -78,7 +78,7 @@ func NewUserEmailConfigurationView_1(node *Node) *UserEmailConfigurationView {
         if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
             this.LogUtil.PutF(this.CommonStrings.CONSTRUCTOR, this, this.CommonStrings.CONSTRUCTOR)
         }
-        this.UserEmailConfigurationInterface = any(NewUserEmailConfiguration()).(UserEmailConfigurationInterface)
+        this.UserEmailConfigurationInterface = func() UserEmailConfigurationInterface { value := any(NewUserEmailConfiguration()); if value == nil { var zero UserEmailConfigurationInterface; return zero }; return value.(UserEmailConfigurationInterface) }()
         var childNodeList *NodeList = node.GetChildNodes(); _ = childNodeList
         var userEmailEventsConfigurationNode *Node = DomSearchHelper_GetNodeNoThrow(UserEmailEventsConfigurationData_NAME, childNodeList); _ = userEmailEventsConfigurationNode
         var userEmailEventsConfigurationView *UserEmailEventsConfigurationView = NewUserEmailEventsConfigurationView(userEmailEventsConfigurationNode); _ = userEmailEventsConfigurationView

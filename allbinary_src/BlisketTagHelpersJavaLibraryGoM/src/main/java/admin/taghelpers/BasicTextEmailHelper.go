@@ -69,9 +69,9 @@ func NewBasicTextEmailHelper(hashMap *HashMap, pageContext *PageContext) *BasicT
 
 // throws Exception
 func (this *BasicTextEmailHelper) Send() {
-        var adminEmailSubject string = any(this.HashMap.Get("Subject")).(string); _ = adminEmailSubject
-        var adminEmailTextBody string = any(this.HashMap.Get("Body")).(string); _ = adminEmailTextBody
-        var adminBasicEmailInfo IBasicEmailInfo = any(NewAdminEmailInfo(adminEmailSubject, adminEmailTextBody)).(IBasicEmailInfo); _ = adminBasicEmailInfo
+        var adminEmailSubject string = func() string { value := any(this.HashMap.Get("Subject")); if value == nil { var zero string; return zero }; return value.(string) }(); _ = adminEmailSubject
+        var adminEmailTextBody string = func() string { value := any(this.HashMap.Get("Body")); if value == nil { var zero string; return zero }; return value.(string) }(); _ = adminEmailTextBody
+        var adminBasicEmailInfo IBasicEmailInfo = func() IBasicEmailInfo { value := any(NewAdminEmailInfo(adminEmailSubject, adminEmailTextBody)); if value == nil { var zero IBasicEmailInfo; return zero }; return value.(IBasicEmailInfo) }(); _ = adminBasicEmailInfo
         var adminEmailInfo *EmailInfo = NewEmailInfo(adminBasicEmailInfo); _ = adminEmailInfo
         var adminUserEmailEventHandler *UserEmailEventHandler = AdminUserEmailEventHandlerSingletons_GetInstance().GetInstance(this.AbeClientInformation, UserEmailEventNameData_INSTALLER); _ = adminUserEmailEventHandler
         adminUserEmailEventHandler.ReceiveEmailInfo(UserEmailEventNameData_INSTALLER, adminEmailInfo)

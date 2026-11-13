@@ -99,7 +99,7 @@ func (this *TransformInfoHelper) Create() string {
             tryControl1, tryResult1 = 1, error_; return
                 }
             }()
-            tryControl1, tryResult1 = 1, TransformInfoEntityBuilder_GetInstance().CreateTable(); return
+            tryControl1, tryResult1 = 1, TransformInfoEntityBuilder_GetInstance().CreateTable_Java(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1

@@ -106,10 +106,10 @@ func (this *InputPersistance) LoadAll(abeClientInformation AbeClientInformationI
                     var value int; _ = value
                     for inputStream.Available() > 0 {
                         var gameActionInputIdAsString string = inputStream.ReadUTF(); _ = gameActionInputIdAsString
-                        value = func() int { value, _ := strconv.Atoi(gameActionInputIdAsString); return value }()
+                        value = Java_ParseInt(gameActionInputIdAsString)
                         gameActionInputId = int64(value)
                         inputStream.ReadUTF()
-                        value = func() int { value, _ := strconv.Atoi(inputStream.ReadUTF()); return value }()
+                        value = Java_ParseInt(inputStream.ReadUTF())
                         inputId = int64(value)
                         gameActionInput = gameKeyFactory.GetGameKey(int(gameActionInputId))
                         input = inputFactory.GetInstanceById(int(inputId))
@@ -164,7 +164,7 @@ func (this *InputPersistance) Save(abeClientInformation AbeClientInformationInte
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             PreLogUtil_Put(fmt.Sprint(stringBuffer.Append(this.PersistanceStrings.SAVING).Append(StringUtil_GetInstance().ToString(hashtable))), this, this.CommonStrings.SAVE)
             recordStore = RecordStore_OpenRecordStore(this.GetRecordId(abeClientInformation), true)
-            var byteArrayOutputStream *strings.Builder = &strings.Builder{}; _ = byteArrayOutputStream
+            var byteArrayOutputStream *ByteArrayOutputStream = NewByteArrayOutputStream(); _ = byteArrayOutputStream
             var outputStream IDataOutputStream = NewDataOutputStream(byteArrayOutputStream); _ = outputStream
             var gameActionInput IInput; _ = gameActionInput
             var list IBasicArrayList; _ = list
@@ -175,13 +175,13 @@ func (this *InputPersistance) Save(abeClientInformation AbeClientInformationInte
             var inputObjectArray []any = this.HashtableUtil.GetKeysAsArray(hashtable); _ = inputObjectArray
             var size int = len(inputObjectArray); _ = size
             for index := int(0); index < size; index++ {
-                gameActionInput = any(inputObjectArray[index]).(IInput)
-                list = any(hashtable.Get(any(inputObjectArray[index]).(any))).(IBasicArrayList)
+                gameActionInput = func() IInput { value := any(inputObjectArray[index]); if value == nil { var zero IInput; return zero }; return value.(IInput) }()
+                list = func() IBasicArrayList { value := any(hashtable.Get(func() any { value := any(inputObjectArray[index]); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }()
                 for index2 := int(0); index2 < list.Size(); index2++ {
                     var gameActionInputIdAsString string = fmt.Sprint(smallIntegerSingletonFactory.GetAt(gameActionInput.GetId())); _ = gameActionInputIdAsString
                     outputStream.WriteUTF(gameActionInputIdAsString)
                     outputStream.WriteUTF(commonSeps.EQUALS)
-                    input = any(list.BasicArrayList_().ObjectArray[index2]).(IInput)
+                    input = func() IInput { value := any(list.BasicArrayList_().ObjectArray[index2]); if value == nil { var zero IInput; return zero }; return value.(IInput) }()
                     var inputIdAsString string = fmt.Sprint(smallIntegerSingletonFactory.GetAt(input.GetId())); _ = inputIdAsString
                     outputStream.WriteUTF(inputIdAsString)
                 }

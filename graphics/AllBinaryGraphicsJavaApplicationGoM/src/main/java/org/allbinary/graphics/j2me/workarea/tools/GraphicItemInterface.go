@@ -63,16 +63,16 @@ type GraphicItemInterface interface {
     ToDom(canvasDom *CanvasDom) *Node
     RemovePoint() IGPoint
     AddPoint(point IGPoint)
-    MouseClicked(mouseEvent IMouseEvent, xPixelsPerCell int, yPixelsPerCell int)
-    MouseEntered(mouseEvent IMouseEvent)
-    MouseExited(mouseEvent IMouseEvent)
-    MousePressed(mouseEvent IMouseEvent, xPixelsPerCell int, yPixelsPerCell int)
-    MouseReleased(mouseEvent IMouseEvent, xPixelsPerCell int, yPixelsPerCell int)
-    MouseDragged(mouseEvent IMouseEvent, xPixelsPerCell int, yPixelsPerCell int)
-    MouseMoved(mouseEvent IMouseEvent, xPixelsPerCell int, yPixelsPerCell int)
-    KeyPressed(keyEvent IKeyEvent)
-    KeyReleased(keyEvent IKeyEvent)
-    KeyTyped(keyEvent IKeyEvent)
+    MouseClicked(mouseEvent *MouseEvent, xPixelsPerCell int, yPixelsPerCell int)
+    MouseEntered(mouseEvent *MouseEvent)
+    MouseExited(mouseEvent *MouseEvent)
+    MousePressed(mouseEvent *MouseEvent, xPixelsPerCell int, yPixelsPerCell int)
+    MouseReleased(mouseEvent *MouseEvent, xPixelsPerCell int, yPixelsPerCell int)
+    MouseDragged(mouseEvent *MouseEvent, xPixelsPerCell int, yPixelsPerCell int)
+    MouseMoved(mouseEvent *MouseEvent, xPixelsPerCell int, yPixelsPerCell int)
+    KeyPressed(keyEvent *KeyEvent)
+    KeyReleased(keyEvent *KeyEvent)
+    KeyTyped(keyEvent *KeyEvent)
     Duplicate() GraphicItemInterface
 }
 

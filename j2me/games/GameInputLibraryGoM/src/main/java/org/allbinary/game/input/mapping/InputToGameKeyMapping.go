@@ -64,7 +64,7 @@ func InputToGameKeyMapping_GetNullInstance() *InputToGameKeyMapping {
         if InputToGameKeyMapping_Instance == NullUtil_GetInstance().NULL_OBJECT {
             InputToGameKeyMapping_Instance = NewInputToGameKeyMapping()
         }
-        return any(InputToGameKeyMapping_Instance).(*InputToGameKeyMapping)
+        return func() *InputToGameKeyMapping { value := any(InputToGameKeyMapping_Instance); if value == nil { var zero *InputToGameKeyMapping; return zero }; return value.(*InputToGameKeyMapping) }()
 }
 
 
@@ -103,7 +103,7 @@ func (this *InputToGameKeyMapping) AddMapping(inputToGameKeyMapping *InputToGame
 
 func (this *InputToGameKeyMapping) AddAll(input IInput, list IBasicArrayList) {
         for index := int(list.Size() - 1); index >= 0; index-- {
-            var mappedToInput IInput = any(list.BasicArrayList_().ObjectArray[index]).(IInput); _ = mappedToInput
+            var mappedToInput IInput = func() IInput { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IInput; return zero }; return value.(IInput) }(); _ = mappedToInput
             this.Add(input, mappedToInput)
         }
 }
@@ -125,7 +125,7 @@ func (this *InputToGameKeyMapping) Remove(input IInput, mappedToInput IInput) {
 func (this *InputToGameKeyMapping) Set(input IInput, mappedToInput IInput) {
         var id int = mappedToInput.GetId(); _ = id
         if id >= 0 && id < len(this.PlatformToGameKeyMapping) {
-            this.PlatformToGameKeyMapping[id] = any(input).(*GameKey)
+            this.PlatformToGameKeyMapping[id] = func() *GameKey { value := any(input); if value == nil { var zero *GameKey; return zero }; return value.(*GameKey) }()
         }
 }
 

@@ -64,7 +64,7 @@ func NewLimitCommandsVisitor() *LimitCommandsVisitor {
 
 
 func (this *LimitCommandsVisitor) Visit(anyType any) any {
-        var command ICommand = any(anyType).(ICommand); _ = command
+        var command ICommand = func() ICommand { value := any(anyType); if value == nil { var zero ICommand; return zero }; return value.(ICommand) }(); _ = command
         var booleanFactory *BooleanFactory = BooleanFactory_GetInstance(); _ = booleanFactory
         if this.IsNotSmallDisplay || command.GetPriority() == 1 || command == GameCommandsFactory_GetInstance().EXIT_COMMAND || command == GameCommandsFactory_GetInstance().EXIT_WITHOUT_PROGRESS_COMMAND {
             return booleanFactory.TRUE

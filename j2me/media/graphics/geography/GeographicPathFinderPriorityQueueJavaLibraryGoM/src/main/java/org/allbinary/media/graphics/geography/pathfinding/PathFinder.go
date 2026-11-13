@@ -47,8 +47,8 @@ type PathFinder struct {
     LogUtil *LogUtil
     BasicArrayListUtil *BasicArrayListUtil
     MathUtil *MathUtil
-    OpenPriorityQueue *PriorityQueue[*PathFindingNodeCost]
-    ClosedSet *HashSet[*PathFindingNodeCost]
+    OpenPriorityQueue *ABPriorityQueue[*PathFindingNodeCost]
+    ClosedSet *ABHashSet[*PathFindingNodeCost]
     GeographicMapInterface any
     CostArray [][]*PathFindingNodeCost
 }
@@ -58,8 +58,8 @@ func (this *PathFinder) initFields() {
     this.LogUtil = LogUtil_GetInstance()
     this.BasicArrayListUtil = BasicArrayListUtil_GetInstance()
     this.MathUtil = MathUtil_GetInstance()
-    this.OpenPriorityQueue = NewPriorityQueue[*PathFindingNodeCost]()
-    this.ClosedSet = NewHashSet[*PathFindingNodeCost]()
+    this.OpenPriorityQueue = NewABPriorityQueue[*PathFindingNodeCost]()
+    this.ClosedSet = NewABHashSet[*PathFindingNodeCost]()
     this.GeographicMapInterface = NullUtil_GetInstance().NULL_OBJECT
     this.CostArray = PathFindingNodeCost_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY
 }
@@ -84,7 +84,7 @@ func (this *PathFinder) Init(geographicMapInterface IBasicGeographicMap) {
         for column := int(0); column < sizeX; column++ {
             for row := int(0); row < sizeY; row++ {
                 var geographicMapCellType IGeographicMapCellType = geographicMapInterface.GetCellTypeAt(basicGeographicMapCellPositionFactory.GetAt(column, row)); _ = geographicMapCellType
-                var raceTrackGeographicMapCellType *RaceTrackGeographicMapCellType = any(geographicMapCellType).(*RaceTrackGeographicMapCellType); _ = raceTrackGeographicMapCellType
+                var raceTrackGeographicMapCellType *RaceTrackGeographicMapCellType = func() *RaceTrackGeographicMapCellType { value := any(geographicMapCellType); if value == nil { var zero *RaceTrackGeographicMapCellType; return zero }; return value.(*RaceTrackGeographicMapCellType) }(); _ = raceTrackGeographicMapCellType
                 node = NewPathFindingNodeCost(NullUtil_GetInstance().NULL_OBJECT, basicGeographicMapCellPositionFactory.GetAt(column, row), NewPathFindingNodeCostInfo(int64(raceTrackGeographicMapCellType.GetTravelCost()), int64(-1)))
                 this.CostArray[column][row] = node
             }
@@ -103,7 +103,7 @@ func (this *PathFinder) SearchTotalPath(startPathFindingNodeList IBasicArrayList
             tryControl1, tryResult1 = 1, this.BasicArrayListUtil.GetImmutableInstance(); return
                 }
             }()
-            tryControl1, tryResult1 = 1, this.Search(any(startPathFindingNodeList.Get(0)).(IPathFindingNode), any(endPathFindingNodeList.Get(0)).(IPathFindingNode)); return
+            tryControl1, tryResult1 = 1, this.Search(func() IPathFindingNode { value := any(startPathFindingNodeList.Get(0)); if value == nil { var zero IPathFindingNode; return zero }; return value.(IPathFindingNode) }(), func() IPathFindingNode { value := any(endPathFindingNodeList.Get(0)); if value == nil { var zero IPathFindingNode; return zero }; return value.(IPathFindingNode) }()); return
             return
         }(); tryControl1 == 1 {
             return tryResult1
@@ -117,9 +117,9 @@ func (this *PathFinder) SearchTotalPathN(startPathFindingNodeList IBasicArrayLis
         if multipassState.Step == 0 {
             multipassState.Step++
         } else if multipassState.Step == 1 {
-            this.SearchStart(any(startPathFindingNodeList.Get(0)).(IPathFindingNode), any(endPathFindingNodeList.Get(0)).(IPathFindingNode), multipassState)
+            this.SearchStart(func() IPathFindingNode { value := any(startPathFindingNodeList.Get(0)); if value == nil { var zero IPathFindingNode; return zero }; return value.(IPathFindingNode) }(), func() IPathFindingNode { value := any(endPathFindingNodeList.Get(0)); if value == nil { var zero IPathFindingNode; return zero }; return value.(IPathFindingNode) }(), multipassState)
         } else if multipassState.Step == 2 {
-            return this.SearchN(any(startPathFindingNodeList.Get(0)).(IPathFindingNode), any(endPathFindingNodeList.Get(0)).(IPathFindingNode), multipassState)
+            return this.SearchN(func() IPathFindingNode { value := any(startPathFindingNodeList.Get(0)); if value == nil { var zero IPathFindingNode; return zero }; return value.(IPathFindingNode) }(), func() IPathFindingNode { value := any(endPathFindingNodeList.Get(0)); if value == nil { var zero IPathFindingNode; return zero }; return value.(IPathFindingNode) }(), multipassState)
         }
         return this.BasicArrayListUtil.GetImmutableInstance()
 }
@@ -174,7 +174,7 @@ func (this *PathFinder) FindPath(start IGeographicMapCellPosition, target IGeogr
         }
         var startNode *PathFindingNodeCost = this.CostArray[start.GetColumn()][start.GetRow()]; _ = startNode
         this.OpenPriorityQueue.Add(startNode)
-        var geographicMapInterface IBasicGeographicMap = any(this.GeographicMapInterface).(IBasicGeographicMap); _ = geographicMapInterface
+        var geographicMapInterface IBasicGeographicMap = func() IBasicGeographicMap { value := any(this.GeographicMapInterface); if value == nil { var zero IBasicGeographicMap; return zero }; return value.(IBasicGeographicMap) }(); _ = geographicMapInterface
         var basicGeographicMapCellPositionFactory IBasicGeographicMapCellPositionFactory = geographicMapInterface.GetGeographicMapCellPositionFactory(); _ = basicGeographicMapCellPositionFactory
         var allBinaryTiledLayer IAllBinaryTiledLayer = geographicMapInterface.GetAllBinaryTiledLayer(); _ = allBinaryTiledLayer
         var targetNode *PathFindingNodeCost = this.CostArray[target.GetColumn()][target.GetRow()]; _ = targetNode
@@ -243,7 +243,7 @@ func (this *PathFinder) FindPathStart(start IGeographicMapCellPosition, target I
 
 // throws Exception
 func (this *PathFinder) FindPathEnd(start IGeographicMapCellPosition, target IGeographicMapCellPosition, multipassState *MultipassState) IBasicArrayList {
-        var geographicMapInterface IBasicGeographicMap = any(this.GeographicMapInterface).(IBasicGeographicMap); _ = geographicMapInterface
+        var geographicMapInterface IBasicGeographicMap = func() IBasicGeographicMap { value := any(this.GeographicMapInterface); if value == nil { var zero IBasicGeographicMap; return zero }; return value.(IBasicGeographicMap) }(); _ = geographicMapInterface
         var basicGeographicMapCellPositionFactory IBasicGeographicMapCellPositionFactory = geographicMapInterface.GetGeographicMapCellPositionFactory(); _ = basicGeographicMapCellPositionFactory
         var allBinaryTiledLayer IAllBinaryTiledLayer = geographicMapInterface.GetAllBinaryTiledLayer(); _ = allBinaryTiledLayer
         var targetNode *PathFindingNodeCost = this.CostArray[target.GetColumn()][target.GetRow()]; _ = targetNode
@@ -295,7 +295,7 @@ func (this *PathFinder) ExtractPath(start IGeographicMapCellPosition, current *P
         var path IBasicArrayList = NewBasicArrayListD(); _ = path
         for current.Parent != NullUtil_GetInstance().NULL_OBJECT {
             path.Add(current.GeographicMapCellPosition)
-            current = any(current.Parent).(*PathFindingNodeCost)
+            current = func() *PathFindingNodeCost { value := any(current.Parent); if value == nil { var zero *PathFindingNodeCost; return zero }; return value.(*PathFindingNodeCost) }()
         }
         path.Add(start)
         this.BasicArrayListUtil.Reverse(path)

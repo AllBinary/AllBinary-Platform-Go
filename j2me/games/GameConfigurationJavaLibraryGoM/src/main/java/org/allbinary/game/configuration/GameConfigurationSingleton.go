@@ -70,7 +70,7 @@ func NewGameConfigurationSingleton() *GameConfigurationSingleton {
 
 
 func (this *GameConfigurationSingleton) GetInstanceByName(name string) IGameConfiguration {
-        return any(this.Hashtable.Get(name)).(IGameConfiguration)
+        return func() IGameConfiguration { value := any(this.Hashtable.Get(name)); if value == nil { var zero IGameConfiguration; return zero }; return value.(IGameConfiguration) }()
 }
 
 

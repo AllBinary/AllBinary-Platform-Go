@@ -134,7 +134,7 @@ func (this *OpenGLUtil) OnSurfaceChanged(gl GL10, graphics IOpenGLESGraphics) {
         graphics.Update()
         var progressCanvas IProgressCanvas = ProgressCanvasFactory_GetInstance(); _ = progressCanvas
         progressCanvas.Update(graphics)
-        (any(OpenGLImageCacheFactory_GetInstance()).(*OpenGLImageCache)).Update(gl)
+        (func() *OpenGLImageCache { value := any(OpenGLImageCacheFactory_GetInstance()); if value == nil { var zero *OpenGLImageCache; return zero }; return value.(*OpenGLImageCache) }()).Update(gl)
         this.ProcessRunnables()
         this.Set(gl)
 }
@@ -174,7 +174,7 @@ func (this *OpenGLUtil) ProcessRunnables() {
             var runnable Runnable; _ = runnable
             var size int = this.RunnableList.Size(); _ = size
             for index := int(0); index < size; index++ {
-                runnable = any(this.RunnableList.Get(index)).(Runnable)
+                runnable = func() Runnable { value := any(this.RunnableList.Get(index)); if value == nil { var zero Runnable; return zero }; return value.(Runnable) }()
                 runnable.Run()
             }
             this.RunnableList.Clear()
@@ -187,7 +187,7 @@ func (this *OpenGLUtil) Set(gl GL10) {
         var size int = this.List.Size(); _ = size
         var image IOpenGLESImage; _ = image
         for index2 := int(0); index2 < size; index2++ {
-            image = any(this.List.Get(index2)).(IOpenGLESImage)
+            image = func() IOpenGLESImage { value := any(this.List.Get(index2)); if value == nil { var zero IOpenGLESImage; return zero }; return value.(IOpenGLESImage) }()
             image.Set(gl)
         }
 }

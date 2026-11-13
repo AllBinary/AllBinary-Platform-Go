@@ -94,20 +94,12 @@ func DatabaseEncoder_Decode(value string) []int8 {
             }()
             var tokenizer *Tokenizer = NewTokenizer(CommonSeps_GetInstance().SPACE); _ = tokenizer
             var vector IBasicArrayList = tokenizer.GetTokensFromString(value, NewBasicArrayListD()); _ = vector
-            var byteVector IBasicArrayList = NewBasicArrayListD(); _ = byteVector
             var size int = vector.Size(); _ = size
+            var decode []int8 = make([]int8, size); _ = decode
             var byteOfData string; _ = byteOfData
             for index := int(0); index < size; index++ {
-                byteOfData = any(vector.BasicArrayList_().ObjectArray[index]).(string)
-                byteVector.Add(int8(byteOfData))
-            }
-            var decode []int8 = make([]int8, byteVector.Size()); _ = decode
-            var decodeIndex int = 0; _ = decodeIndex
-            var aByte int8; _ = aByte
-            for index := int(0); index < size; index++ {
-                aByte = any(byteVector.BasicArrayList_().ObjectArray[index]).(int8)
-                decode[decodeIndex] = int8(aByte)
-                decodeIndex++
+                byteOfData = func() string { value := any(vector.BasicArrayList_().ObjectArray[index]); if value == nil { var zero string; return zero }; return value.(string) }()
+                decode[index] = Java_ParseByte(byteOfData)
             }
             tryControl1, tryResult1 = 1, decode; return
             return

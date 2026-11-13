@@ -60,7 +60,7 @@ type AbFileInterface interface {
     LastModified() int64
     Length() int64
     List() []string
-    ListWithFilter(filter *FilenameFilter) []string
+    ListWithFilter(filter FilenameFilter) []string
     Mkdir() bool
     Mkdirs() bool
     SetLastModified(time int64) bool

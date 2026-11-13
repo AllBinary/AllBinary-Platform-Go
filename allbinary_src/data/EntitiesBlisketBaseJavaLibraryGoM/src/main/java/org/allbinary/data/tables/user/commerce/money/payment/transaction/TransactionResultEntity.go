@@ -78,7 +78,7 @@ func (this *TransactionResultEntity) Remove(userName string, orderNumber string)
                 }
             }()
             var whereHashMap *HashMap = StdUtil_GetInstance().CreateHashMap(); _ = whereHashMap
-            whereHashMap.Put(OrderData_ID, any(orderNumber).(string))
+            whereHashMap.Put(OrderData_ID, func() string { value := any(orderNumber); if value == nil { var zero string; return zero }; return value.(string) }())
             whereHashMap.Put(UserData_USERNAME, userName)
             this.AbSqlBean.DeleteWhere(whereHashMap)
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
@@ -142,7 +142,7 @@ func (this *TransactionResultEntity) GetTransactionResultInterface(orderNumber s
                 if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
                     this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, "getTransactionResultInterface")
                 }
-                tryControl1, tryResult1 = 1, any(transactionResult).(TransactionResultInterface); return
+                tryControl1, tryResult1 = 1, func() TransactionResultInterface { value := any(transactionResult); if value == nil { var zero TransactionResultInterface; return zero }; return value.(TransactionResultInterface) }(); return
             } else {
                 tryControl1, tryResult1 = 1, nil; return
             }
@@ -171,7 +171,7 @@ func (this *TransactionResultEntity) CreateTableStatement() string {
 }
 
 
-func (this *TransactionResultEntity) CreateTable() string {
+func (this *TransactionResultEntity) CreateTable_Java() string {
         return this.AbSqlBean.CreateTable(this.CreateTableStatement())
 }
 

@@ -94,8 +94,8 @@ func (this *BasicProfileActionScriptProcessor) ActionPerformed(actionEvent *Acti
         this.ProfileActionScriptItem.ActionPerformed(actionEvent)
         if actionEvent.GetActionCommand().CompareTo(ProfileActionScriptItem_DELETE) == 0 {
             if func() bool { _, ok := any(this.GetParent()).(ProfileActionScriptConditionInterface); return ok }() {
-                var profileActionScriptConditionInterface ProfileActionScriptConditionInterface = any(this.GetParent()).(ProfileActionScriptConditionInterface); _ = profileActionScriptConditionInterface
-                profileActionScriptConditionInterface.RemoveProcessor(any(this).(ProfileActionScriptProcessorInterface))
+                var profileActionScriptConditionInterface ProfileActionScriptConditionInterface = func() ProfileActionScriptConditionInterface { value := any(this.GetParent()); if value == nil { var zero ProfileActionScriptConditionInterface; return zero }; return value.(ProfileActionScriptConditionInterface) }(); _ = profileActionScriptConditionInterface
+                profileActionScriptConditionInterface.RemoveProcessor(func() ProfileActionScriptProcessorInterface { value := any(this); if value == nil { var zero ProfileActionScriptProcessorInterface; return zero }; return value.(ProfileActionScriptProcessorInterface) }())
                 JTreeInterfaceFactory_GetInstance().GetJTreeInterface().UpdateJTree()
             }
         }

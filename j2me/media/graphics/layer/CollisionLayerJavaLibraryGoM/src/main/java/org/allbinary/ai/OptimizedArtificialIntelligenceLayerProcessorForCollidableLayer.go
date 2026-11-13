@@ -57,7 +57,7 @@ func NewOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer() *Optim
 
 // throws Exception
 func (this *OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer) ProcessAt(allBinaryLayerManager IAllBinaryLayerManager, layerInterface IAllBinaryLayer, index int) {
-        var artificialIntelligenceCompositeInterface ICollidableCompositeLayer = any(layerInterface).(ICollidableCompositeLayer); _ = artificialIntelligenceCompositeInterface
+        var artificialIntelligenceCompositeInterface ICollidableCompositeLayer = func() ICollidableCompositeLayer { value := any(layerInterface); if value == nil { var zero ICollidableCompositeLayer; return zero }; return value.(ICollidableCompositeLayer) }(); _ = artificialIntelligenceCompositeInterface
         artificialIntelligenceCompositeInterface.GetArtificialIntelligenceInterface().ProcessAI(allBinaryLayerManager)
 }
 

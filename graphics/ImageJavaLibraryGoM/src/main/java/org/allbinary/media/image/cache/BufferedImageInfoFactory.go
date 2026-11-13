@@ -60,7 +60,7 @@ func BufferedImageInfoFactory_GetInstance(width int, height int, type_ int) *Buf
         stringbuffer.Appendint(height)
         stringbuffer.Appendint(type_)
         var key string = fmt.Sprint(stringbuffer); _ = key
-        var bufferedImageInfo *BufferedImageInfo = any(BufferedImageInfoFactory_HashMap.Get(key)).(*BufferedImageInfo); _ = bufferedImageInfo
+        var bufferedImageInfo *BufferedImageInfo = func() *BufferedImageInfo { value := any(BufferedImageInfoFactory_HashMap.Get(key)); if value == nil { var zero *BufferedImageInfo; return zero }; return value.(*BufferedImageInfo) }(); _ = bufferedImageInfo
         if bufferedImageInfo == nil {
             bufferedImageInfo = NewBufferedImageInfo(width, height, type_)
             BufferedImageInfoFactory_HashMap.Put(key, bufferedImageInfo)

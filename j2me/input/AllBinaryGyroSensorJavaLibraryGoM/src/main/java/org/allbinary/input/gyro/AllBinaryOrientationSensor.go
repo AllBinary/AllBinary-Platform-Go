@@ -60,6 +60,7 @@ func (this *AllBinaryOrientationSensor) AllBinaryOrientationSensor_() *AllBinary
     return this
 }
 
+var AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSOR IAllBinaryOrientationSensor = NewAllBinaryOrientationSensor()
 
 func (this *AllBinaryOrientationSensor) initFields() {
     this.SensorDataFloatArray = PrimitiveFloatUtil_GetArrayInstance()

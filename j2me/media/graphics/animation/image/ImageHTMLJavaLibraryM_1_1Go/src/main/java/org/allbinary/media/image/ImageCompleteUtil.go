@@ -86,8 +86,8 @@ func (this *ImageCompleteUtil) WaitForImage(image IImage, name string) {
 
 // throws Exception
 func (this *ImageCompleteUtil) IsReady(image IImage, name string, timeDelayHelper ITimeDelayHelper) bool {
-        var playnImage *PlaynImage = any(image).(*PlaynImage); _ = playnImage
-        var playnCoreImage IImage = any(playnImage.GetImage()).(IImage); _ = playnCoreImage
+        var playnImage *PlaynImage = func() *PlaynImage { value := any(image); if value == nil { var zero *PlaynImage; return zero }; return value.(*PlaynImage) }(); _ = playnImage
+        var playnCoreImage IImage = func() IImage { value := any(playnImage.GetImage()); if value == nil { var zero IImage; return zero }; return value.(IImage) }(); _ = playnCoreImage
         if !playnCoreImage.IsReady() || playnCoreImage.Width() + playnCoreImage.Height() <= 0 {
             this.HandleTimeout(name)
             return false

@@ -72,12 +72,12 @@ func init() {
 
 
 func (this *AcceptableResponseUtil) Get(index int) string {
-        return any(this.CandidateVector.Get(index)).(string)
+        return func() string { value := any(this.CandidateVector.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *AcceptableResponseUtil) GetTagName(index int) string {
-        return any(this.TagNameVector.Get(index)).(string)
+        return func() string { value := any(this.TagNameVector.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 

@@ -140,7 +140,7 @@ func (this *InputAutomationJFrame) HelpSetRemoved(helpSetEvent *HelpSetEvent) {
 func (this *InputAutomationJFrame) Init() {
         var inputAutomationConfigurationFactory *InputAutomationConfigurationFactory = InputAutomationConfigurationFactory_GetInstance(); _ = inputAutomationConfigurationFactory
         inputAutomationConfigurationFactory.Init(InputAutomationClientInformationFactory_GetInstance())
-        var inputAutomationModuleConfigurationList IList[*InputAutomationModuleConfiguration] = inputAutomationConfigurationFactory.InputAutomationConfiguration.GetInputAutomationModuleConfigurationList(); _ = inputAutomationModuleConfigurationList
+        var inputAutomationModuleConfigurationList List[*InputAutomationModuleConfiguration] = inputAutomationConfigurationFactory.InputAutomationConfiguration.GetInputAutomationModuleConfigurationList(); _ = inputAutomationModuleConfigurationList
         if inputAutomationModuleConfigurationList == nil {
         } else {
             this.InputAutomationModuleConfigurations = NewInputAutomationModuleConfigurations(inputAutomationModuleConfigurationList)
@@ -425,11 +425,11 @@ func (this *InputAutomationJFrame) InputAutomationModuleJListValueChanged(evt *L
             this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "gameAutomationRobotModuleJListValueChanged", e)
                 }
             }()
-            var gameAutomationRobotModuleNameString string = any(this.InputAutomationModuleJList.GetSelectedValue()).(string); _ = gameAutomationRobotModuleNameString
+            var gameAutomationRobotModuleNameString string = func() string { value := any(this.InputAutomationModuleJList.GetSelectedValue()); if value == nil { var zero string; return zero }; return value.(string) }(); _ = gameAutomationRobotModuleNameString
             if gameAutomationRobotModuleNameString != "" {
                 this.InputAutomationModuleInterface = this.InputAutomationModuleFactory.GetInstance(gameAutomationRobotModuleNameString)
                 this.GetAutomationModuleConfigurationJPanel().RemoveAll()
-                var layout *GroupLayout = any(this.GetAutomationModuleConfigurationJPanel().GetLayout()).(*GroupLayout); _ = layout
+                var layout *GroupLayout = func() *GroupLayout { value := any(this.GetAutomationModuleConfigurationJPanel().GetLayout()); if value == nil { var zero *GroupLayout; return zero }; return value.(*GroupLayout) }(); _ = layout
                 layout.SetHorizontalGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGap(0, 395, Short_MAX_VALUE).AddComponent(this.InputAutomationModuleInterface.GetConfigurationJPanel(), javax_Swing.GroupLayout.PREFERRED_SIZE, javax_Swing.GroupLayout.DEFAULT_SIZE, javax_Swing.GroupLayout.PREFERRED_SIZE))
                 layout.SetVerticalGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGap(0, 256, Short_MAX_VALUE).AddComponent(this.InputAutomationModuleInterface.GetConfigurationJPanel(), javax_Swing.GroupLayout.PREFERRED_SIZE, javax_Swing.GroupLayout.DEFAULT_SIZE, javax_Swing.GroupLayout.PREFERRED_SIZE))
                 this.GameRobotJTabbedPane.SetEnabledAt(1, true)
@@ -502,8 +502,8 @@ func InputAutomationJFrame_Create(inputAutomationBundleActivatorListenerInterfac
         LogConfigTypeFactory_GetInstance()
         var appUrlGlobals *AppUrlGlobals = NewAppUrlGlobals(); _ = appUrlGlobals
         appUrlGlobals.SetWebappPath("G:/mnt/bc/mydev/work_automation/automation/run/")
-        JFrame_URLGLOBALS.Init(appUrlGlobals)
-        WebappClassLoaderInfo_SetLoader(reflect.TypeOf(appUrlGlobals).GetClassLoader())
+        URLGLOBALS_Init(appUrlGlobals)
+        WebappClassLoaderInfo_SetLoader(Java_GetClassLoader(reflect.TypeOf(appUrlGlobals)))
         java_Awt.EventQueue.InvokeLater(/* Java anonymous class body: implement it as a named type
             
 
@@ -647,7 +647,7 @@ func (this *InputAutomationJFrame) OnRemove_2(inputAutomationConfigurationChange
             }()
             this.LogUtil.PutF(this.CommonStrings.START, this, "onRemove")
             var inputAutomationConfiguration *InputAutomationConfiguration = InputAutomationConfigurationFactory_GetInstance().InputAutomationConfiguration; _ = inputAutomationConfiguration
-            var inputAutomationModuleConfigurationList IList[*InputAutomationModuleConfiguration] = inputAutomationConfiguration.GetInputAutomationModuleConfigurationList(); _ = inputAutomationModuleConfigurationList
+            var inputAutomationModuleConfigurationList List[*InputAutomationModuleConfiguration] = inputAutomationConfiguration.GetInputAutomationModuleConfigurationList(); _ = inputAutomationModuleConfigurationList
             if inputAutomationModuleConfigurationList == nil {
                 var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
                 var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings

@@ -90,7 +90,7 @@ func (this *OrderTag) Process() string {
             var anyType any = NewOrderHelperFactory().GetInstance(this.PropertiesHashMap, this.PageContext); _ = anyType
             var helperClass reflect.Type = reflect.TypeOf(anyType); _ = helperClass
             var method *Method = helperClass.GetMethod(this.CommonStrings.PROCESS, nil); _ = method
-            var result string = any(method.Invoke(anyType, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(anyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -113,7 +113,7 @@ func (this *OrderTag) SetPaymentGateway() bool {
             var anyType any = NewOrderHelperFactory().GetInstance(this.PropertiesHashMap, this.PageContext); _ = anyType
             var addressHelperClass reflect.Type = reflect.TypeOf(anyType); _ = addressHelperClass
             var method *Method = addressHelperClass.GetMethod("setPaymentGateway", nil); _ = method
-            var result bool = any(method.Invoke(anyType, nil)).(bool); _ = result
+            var result bool = func() bool { value := any(method.Invoke(anyType, nil)); if value == nil { var zero bool; return zero }; return value.(bool) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {

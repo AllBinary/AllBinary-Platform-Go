@@ -66,17 +66,17 @@ func NewXmlRpcRemoteHighScoresClient(clientInfo AbeClientInformationInterface, p
 
 
 // throws Exception
-func (this *XmlRpcRemoteHighScoresClient) Get(anyType any, cryptInterface CryptInterface) any {
+func (this *XmlRpcRemoteHighScoresClient) Get_Java(anyType any, cryptInterface CryptInterface) any {
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 any) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            this.LogUtil.Put(XmlRpcAbeClient_TRYING_OTHER_SERVERS + ExceptionUtil_GetInstance().GetStackTrace(e), this, this.CommonStrings.GET, e)
-            if !strings.HasPrefix(e.Error(), XmlRpcAbeClient_HOST_NOT_RESOLVED) {
+            this.LogUtil.Put(this.TRYING_OTHER_SERVERS + ExceptionUtil_GetInstance().GetStackTrace(e), this, this.CommonStrings.GET, e)
+            if !strings.HasPrefix(e.Error(), this.HOST_NOT_RESOLVED) {
                 tryControl1, tryResult1 = 1, this.TryAnother(anyType); return
             } else {
-                panic(errors.New(fmt.Sprint(XmlRpcAbeClient_HOST_NOT_RESOLVED_MSG)))
+                panic(errors.New(fmt.Sprint(this.HOST_NOT_RESOLVED_MSG)))
             }
                 }
             }()
@@ -85,20 +85,20 @@ func (this *XmlRpcRemoteHighScoresClient) Get(anyType any, cryptInterface CryptI
             var index int = strings.LastIndex(serverUrl, string('/')); _ = index
             serverUrl = serverUrl[0:index + 1] + this.Page
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-            stringBuffer.Append(XmlRpcAbeClient_TRYING)
+            stringBuffer.Append(this.TRYING)
             stringBuffer.Appendint(this.GetServer())
-            stringBuffer.Append(SEP)
+            stringBuffer.Append(this.SEP)
             stringBuffer.Append(serverUrl)
             this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, this.CommonStrings.GET)
             var xmlRpcClient IXmlRpcClient = NewXmlRpcClient(serverUrl); _ = xmlRpcClient
             this.SetClient(xmlRpcClient)
-            xmlRpcClient.SetBasicAuthentication(nil, nil)
-            var hashtable *ABHashtable[any, any] = any(anyType).(*ABHashtable[any, any]); _ = hashtable
-            this.LogUtil.PutF(fmt.Sprint(XmlRpcAbeClient_CLIENT_INFO) + fmt.Sprint(hashtable), this, this.CommonStrings.GET)
+            xmlRpcClient.SetBasicAuthentication(StringUtil_GetInstance().EMPTY_STRING, StringUtil_GetInstance().EMPTY_STRING)
+            var hashtable *ABHashtable[any, any] = func() *ABHashtable[any, any] { value := any(anyType); if value == nil { var zero *ABHashtable[any, any]; return zero }; return value.(*ABHashtable[any, any]) }(); _ = hashtable
+            this.LogUtil.PutF(this.CLIENT_INFO + fmt.Sprint(hashtable), this, this.CommonStrings.GET)
             param.Add(hashtable)
-            var result any = xmlRpcClient.Execute(this.GetRemoteMethod(), param, cryptInterface); _ = result
-            this.LogUtil.PutF(fmt.Sprint(XmlRpcAbeClient_RESULT) + fmt.Sprint(result), this, this.CommonStrings.GET)
-            this.IsOnline = true
+            var result any = xmlRpcClient.ExecuteWithCrypt(this.GetRemoteMethod(), param, cryptInterface); _ = result
+            this.LogUtil.PutF(this.RESULT + fmt.Sprint(result), this, this.CommonStrings.GET)
+            XmlRpcAbeClient_IsOnline = true
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {

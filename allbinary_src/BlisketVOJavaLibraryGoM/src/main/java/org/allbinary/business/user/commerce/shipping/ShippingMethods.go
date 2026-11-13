@@ -79,7 +79,7 @@ func (this *ShippingMethods) GetShippingInterface(name string) ShippingInterface
         var shipping ShippingInterface; _ = shipping
         var size int = this.ShippingVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            shipping = any(this.ShippingVector.Get(index)).(ShippingInterface)
+            shipping = func() ShippingInterface { value := any(this.ShippingVector.Get(index)); if value == nil { var zero ShippingInterface; return zero }; return value.(ShippingInterface) }()
             if strings.Compare(name, shipping.GetName()) == 0 {
                 return shipping
             }

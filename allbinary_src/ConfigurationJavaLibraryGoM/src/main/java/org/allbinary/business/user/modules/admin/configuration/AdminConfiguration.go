@@ -105,7 +105,7 @@ func NewAdminConfiguration_3(storeHashMap *HashMap) *AdminConfiguration {
 // throws Exception
 func (this *AdminConfiguration) GetFormData(storeHashMap *HashMap) {
         this.LogUtil.PutF(this.CommonStrings.START, this, "getFormData")
-        this.SetContextConfigurationInterface(any(NewContextConfiguration(storeHashMap)).(ContextConfigurationInterface))
+        this.SetContextConfigurationInterface(func() ContextConfigurationInterface { value := any(NewContextConfiguration(storeHashMap)); if value == nil { var zero ContextConfigurationInterface; return zero }; return value.(ContextConfigurationInterface) }())
 }
 
 

@@ -74,7 +74,7 @@ func (this *UniqueIdGenerator) initFields() {
 func NewUniqueIdGenerator() *UniqueIdGenerator {
     this := &UniqueIdGenerator{}
     this.initFields()
-        this.IdGeneratorEntity = any(IdGeneratorEntityFactory_GetInstance()).(*IdGeneratorEntity)
+        this.IdGeneratorEntity = func() *IdGeneratorEntity { value := any(IdGeneratorEntityFactory_GetInstance()); if value == nil { var zero *IdGeneratorEntity; return zero }; return value.(*IdGeneratorEntity) }()
     return this
 }
 

@@ -74,7 +74,7 @@ func (this *OSGIServiceUtil) GetServicesObjectVector(bundleContext BundleContext
             for index := int(0); index < size; index++ {
                 var serviceReference ServiceReference = serviceReferences[index]; _ = serviceReference
                 if serviceReference != nil {
-                    var osgiServiceInterface OSGIServiceInterface = any(bundleContext.GetService(serviceReference)).(OSGIServiceInterface); _ = osgiServiceInterface
+                    var osgiServiceInterface OSGIServiceInterface = func() OSGIServiceInterface { value := any(bundleContext.GetService(serviceReference)); if value == nil { var zero OSGIServiceInterface; return zero }; return value.(OSGIServiceInterface) }(); _ = osgiServiceInterface
                     if osgiServiceInterface == nil {
                         panic(errors.New(fmt.Sprint("No Service For Reference")))
                     }

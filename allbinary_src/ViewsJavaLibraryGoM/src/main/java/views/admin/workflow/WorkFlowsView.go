@@ -80,7 +80,7 @@ func NewWorkFlowsView(transformInfoInterface TransformInfoInterface) *WorkFlowsV
 
 
 func (this *WorkFlowsView) AddDomNodeInterfaces() {
-        this.AddDomNodeInterface(any(this).(DomNodeInterface))
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(this); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
 }
 
 
@@ -122,7 +122,7 @@ func (this *WorkFlowsView) ToXmlNode(document *Document) *Node {
             var node *Node = document.CreateElement(WorkFlowData_GetInstance().WORKFLOWS); _ = node
             var size int = this.WorkFlowsVector.Size(); _ = size
             for index := int(0); index < size; index++ {
-                var workFlowInterface WorkFlowInterface = any(this.WorkFlowsVector.Get(index)).(WorkFlowInterface); _ = workFlowInterface
+                var workFlowInterface WorkFlowInterface = func() WorkFlowInterface { value := any(this.WorkFlowsVector.Get(index)); if value == nil { var zero WorkFlowInterface; return zero }; return value.(WorkFlowInterface) }(); _ = workFlowInterface
             }
             tryControl1, tryResult1 = 1, node; return
             return

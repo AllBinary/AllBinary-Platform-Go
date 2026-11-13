@@ -69,8 +69,8 @@ func NewKeySpecFactory() *KeySpecFactory {
 }
 
 
-func (this *KeySpecFactory) GetInstance(algorithm string, keyData []int8) *KeySpec {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *KeySpec) {
+func (this *KeySpecFactory) GetInstance(algorithm string, keyData []int8) KeySpec {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 KeySpec) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)

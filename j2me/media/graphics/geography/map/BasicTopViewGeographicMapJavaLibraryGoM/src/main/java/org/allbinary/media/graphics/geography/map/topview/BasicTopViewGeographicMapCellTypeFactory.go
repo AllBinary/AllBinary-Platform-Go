@@ -95,8 +95,8 @@ func NewBasicTopViewGeographicMapCellTypeFactory(tileTypeToTileIdsMap *ABHashtab
         var key string; _ = key
         var basicPlatormGeographicMapCellType *BasicTopViewGeographicMapCellType; _ = basicPlatormGeographicMapCellType
         for index := int(0); index < size; index++ {
-            key = any(keyArray[index]).(string)
-            idsWithTypeList = any(tileTypeToTileIdsMap.Get(key)).(IBasicArrayList)
+            key = func() string { value := any(keyArray[index]); if value == nil { var zero string; return zero }; return value.(string) }()
+            idsWithTypeList = func() IBasicArrayList { value := any(tileTypeToTileIdsMap.Get(key)); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }()
             if (key == basicTopViewGeographicMapStrings.WALL) {
                 basicPlatormGeographicMapCellType = NewBasicTopViewGeographicMapCellType(basicTopViewGeographicMapStrings.WALL, idsWithTypeList, 1000)
                 BLOCK_CELL_TYPE = basicPlatormGeographicMapCellType

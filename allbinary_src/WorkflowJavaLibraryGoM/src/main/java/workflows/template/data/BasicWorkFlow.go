@@ -85,14 +85,14 @@ func NewBasicWorkFlow(propertiesHashMap *HashMap, pageContext *PageContext) *Bas
         }
         this.PropertiesHashMap = propertiesHashMap
         this.PageContext = pageContext
-        this.ValidationDomNodeInterface = any(TransformFactory_GetInstance().GetInstance(this.AbeClientInformation, propertiesHashMap, pageContext)).(ValidationComponentInterface)
+        this.ValidationDomNodeInterface = func() ValidationComponentInterface { value := any(TransformFactory_GetInstance().GetInstance(this.AbeClientInformation, propertiesHashMap, pageContext)); if value == nil { var zero ValidationComponentInterface; return zero }; return value.(ValidationComponentInterface) }()
     return this
 }
 
 
 // throws Exception
 func (this *BasicWorkFlow) GetName() string {
-        return any(this.GetPropertiesHashMap().Get(WorkFlowData_GetInstance().NAME)).(string)
+        return func() string { value := any(this.GetPropertiesHashMap().Get(WorkFlowData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
@@ -113,10 +113,10 @@ func (this *BasicWorkFlow) Process() int {
         }
         if this.ValidationDomNodeInterface.IsValid() {
             this.PageContext.GetOut().Print(this.ValidationDomNodeInterface.View())
-            return fmt.Sprint(TagSupport_EVAL_BODY_INCLUDE)
+            return Java_ParseInt(TagSupport_EVAL_BODY_INCLUDE)
         } else {
             this.PageContext.GetOut().Print(this.ValidationDomNodeInterface.ValidationInfo())
-            return fmt.Sprint(TagSupport_SKIP_BODY)
+            return Java_ParseInt(TagSupport_SKIP_BODY)
         }
 }
 

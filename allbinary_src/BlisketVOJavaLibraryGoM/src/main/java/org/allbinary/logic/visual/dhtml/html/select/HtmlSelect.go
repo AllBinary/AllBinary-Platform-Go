@@ -143,8 +143,8 @@ func (this *HtmlSelect) GetOptions() string {
         var optionsArray []any = this.Options.ToArray(); _ = optionsArray
         var optionsSize int = len(optionsArray); _ = optionsSize
         for i := int(0); i < optionsSize; i++ {
-            var value string = any(optionsArray[i]).(string); _ = value
-            if value != nil && value.CompareTo(stringUtil.EMPTY_STRING) != 0 {
+            var value string = func() string { value := any(optionsArray[i]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = value
+            if value != "" && strings.Compare(value, stringUtil.EMPTY_STRING) != 0 {
                 result += this.STARTOPTION
                 result += this.END
                 result += value
@@ -169,9 +169,9 @@ func (this *HtmlSelect) ToString() string {
         result += this.Size
         result += "\" "
         for i := int(0); i < attributeSize; i++ {
-            var key string = any(attributeKeys[i]).(string); _ = key
-            var value string = any(this.OtherAttributes.Get(key)).(string); _ = value
-            if value != nil && value.CompareTo(stringUtil.EMPTY_STRING) != 0 {
+            var key string = func() string { value := any(attributeKeys[i]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = key
+            var value string = func() string { value := any(this.OtherAttributes.Get(key)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = value
+            if value != "" && strings.Compare(value, stringUtil.EMPTY_STRING) != 0 {
                 result += key
                 result += "=\""
                 result += value

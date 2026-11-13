@@ -80,7 +80,7 @@ func (this *SaveMotionRectanglesResultsWorker) OnMotionRectanglesImageComparison
 
 
 func (this *SaveMotionRectanglesResultsWorker) OnEvent(allBinaryEventObject IAllBinaryEventObject) {
-        this.OnMotionRectanglesImageComparisonResultsEvent(any(allBinaryEventObject).(*MotionRectanglesResultsEvent))
+        this.OnMotionRectanglesImageComparisonResultsEvent(func() *MotionRectanglesResultsEvent { value := any(allBinaryEventObject); if value == nil { var zero *MotionRectanglesResultsEvent; return zero }; return value.(*MotionRectanglesResultsEvent) }())
 }
 
 
@@ -109,7 +109,7 @@ func (this *SaveMotionRectanglesResultsWorker) Run() {
             this.SetRunning(true)
             var timeHelper ITimeDelayHelper = NewTimeDelayHelper(1000); _ = timeHelper
             timeHelper.SetStartTimeTNT()
-            var motionRectanglesResultsEvent *MotionRectanglesResultsEvent = any(this.GetMotionRectanglesVector().Get(0)).(*MotionRectanglesResultsEvent); _ = motionRectanglesResultsEvent
+            var motionRectanglesResultsEvent *MotionRectanglesResultsEvent = func() *MotionRectanglesResultsEvent { value := any(this.GetMotionRectanglesVector().Get(0)); if value == nil { var zero *MotionRectanglesResultsEvent; return zero }; return value.(*MotionRectanglesResultsEvent) }(); _ = motionRectanglesResultsEvent
             var motionRectangles IMotionRectangles = motionRectanglesResultsEvent.GetMotionRectangles(); _ = motionRectangles
             NewMotionRectanglesImageInputOutput().Save(motionRectangles, motionRectanglesResultsEvent.GetFrame())
             this.GetMotionRectanglesVector().Remove(motionRectangles)

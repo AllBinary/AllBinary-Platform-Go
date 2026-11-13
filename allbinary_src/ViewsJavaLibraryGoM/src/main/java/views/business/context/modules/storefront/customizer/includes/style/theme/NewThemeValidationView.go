@@ -82,7 +82,7 @@ func (this *NewThemeValidationView) IsValid() bool {
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
-            CustomizerUtil_GetInstance().Insert(this.GetTransformInfoInterface(), any(this.StyleValidationInterface).(DomNodeInterface))
+            CustomizerUtil_GetInstance().Insert(this.GetTransformInfoInterface(), func() DomNodeInterface { value := any(this.StyleValidationInterface); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
             tryControl1, tryResult1 = 1, true; return
             return
         }(); tryControl1 == 1 {
@@ -128,5 +128,11 @@ func (this *NewThemeValidationView) ToValidationInfoNode(document *Document) *No
 // throws Exception
 func (this *NewThemeValidationView) View() string {
         return this.Views.ValidationOnlyTempUtil.GetInstance().View(this)
+}
+
+
+// throws Exception
+func (this *NewThemeValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.CssCustomizerView.GetTransformInfoInterface()
 }
 

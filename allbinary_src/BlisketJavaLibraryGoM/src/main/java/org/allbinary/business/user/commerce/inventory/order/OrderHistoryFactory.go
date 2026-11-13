@@ -75,7 +75,7 @@ func OrderHistoryFactory_GetInstance(id string) *OrderHistory {
                 }
             }()
             var orderHistoryEntityInterface *OrderHistoryEntity = NewOrderHistoryEntity(); _ = orderHistoryEntityInterface
-            tryControl1, tryResult1 = 1, any(orderHistoryEntityInterface.GetOrder(id)).(*OrderHistory); return
+            tryControl1, tryResult1 = 1, func() *OrderHistory { value := any(orderHistoryEntityInterface.GetOrder(id)); if value == nil { var zero *OrderHistory; return zero }; return value.(*OrderHistory) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1

@@ -106,28 +106,28 @@ func NewPayment(args ...any) *Payment {
 func NewPayment_1(payment *HashMap) *Payment {
     this := &Payment{}
     this.initFields()
-        this.Name = any(payment.Get(PaymentData_NAME)).(string)
-        this.Type = any(payment.Get(PaymentData_TYPE)).(string)
-        this.Expiration = any(payment.Get(PaymentData_EXPIRATION)).(string)
-        this.Encryption = any(payment.Get(EntryData_GetInstance().ENCRYPTION)).(string)
-        this.Number = any(NewSuperCrypt(int(int(this.Encryption))).Decrypt(any(payment.Get(PaymentData_NUMBER)).(string))).(string)
-        this.Id = any(payment.Get(PaymentData_ID)).(string)
-        var def string = any(payment.Get(EntryData_GetInstance().DEFAULT)).(string); _ = def
+        this.Name = func() string { value := any(payment.Get(PaymentData_NAME)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Type = func() string { value := any(payment.Get(PaymentData_TYPE)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Expiration = func() string { value := any(payment.Get(PaymentData_EXPIRATION)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Encryption = func() string { value := any(payment.Get(EntryData_GetInstance().ENCRYPTION)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Number = func() string { value := any(NewSuperCrypt(int(Java_ParseInt(this.Encryption))).Decrypt(func() string { value := any(payment.Get(PaymentData_NUMBER)); if value == nil { var zero string; return zero }; return value.(string) }())); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Id = func() string { value := any(payment.Get(PaymentData_ID)); if value == nil { var zero string; return zero }; return value.(string) }()
+        var def string = func() string { value := any(payment.Get(EntryData_GetInstance().DEFAULT)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = def
         if def != "" && strings.Compare(def, EntryData_GetInstance().DEFAULT) == 0 {
             this.IsDefault = true
         } else {
             this.IsDefault = false
         }
-        this.TenderType = any(payment.Get(PaymentData_TENDERTYPE)).(string)
-        this.TransactionType = any(payment.Get(PaymentData_TRANSACTIONTYPE)).(string)
-        this.Aba = any(payment.Get(PaymentData_ABA)).(string)
-        this.Account = any(payment.Get(PaymentData_ACCOUNT)).(string)
-        this.AccountType = any(payment.Get(PaymentData_ACCOUNTTYPE)).(string)
-        this.AuthorizationCode = any(payment.Get(PaymentData_AUTHORIZATIONCODE)).(string)
-        this.CheckNumber = any(payment.Get(PaymentData_CHECKNUMBER)).(string)
-        this.CheckType = any(payment.Get(PaymentData_CHECKTYPE)).(string)
-        this.DriversLicense = any(payment.Get(PaymentData_DRIVERSLICENSE)).(string)
-        this.MagneticInkCheckReader = any(payment.Get(PaymentData_MAGNETICINKCHECKREADER)).(string)
+        this.TenderType = func() string { value := any(payment.Get(PaymentData_TENDERTYPE)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.TransactionType = func() string { value := any(payment.Get(PaymentData_TRANSACTIONTYPE)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Aba = func() string { value := any(payment.Get(PaymentData_ABA)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Account = func() string { value := any(payment.Get(PaymentData_ACCOUNT)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.AccountType = func() string { value := any(payment.Get(PaymentData_ACCOUNTTYPE)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.AuthorizationCode = func() string { value := any(payment.Get(PaymentData_AUTHORIZATIONCODE)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.CheckNumber = func() string { value := any(payment.Get(PaymentData_CHECKNUMBER)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.CheckType = func() string { value := any(payment.Get(PaymentData_CHECKTYPE)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.DriversLicense = func() string { value := any(payment.Get(PaymentData_DRIVERSLICENSE)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.MagneticInkCheckReader = func() string { value := any(payment.Get(PaymentData_MAGNETICINKCHECKREADER)); if value == nil { var zero string; return zero }; return value.(string) }()
     return this
 }
 

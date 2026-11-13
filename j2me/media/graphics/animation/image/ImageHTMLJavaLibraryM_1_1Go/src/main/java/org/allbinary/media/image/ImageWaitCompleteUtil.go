@@ -82,8 +82,8 @@ func (this *ImageWaitCompleteUtil) HandleTimeout(name string) {
 
 // throws Exception
 func (this *ImageWaitCompleteUtil) WaitForATime(image IImage, name string, timeDelayHelper ITimeDelayHelper) {
-        var playnImage *PlaynImage = any(image).(*PlaynImage); _ = playnImage
-        var playnCoreImage IImage = any(playnImage.GetImage()).(IImage); _ = playnCoreImage
+        var playnImage *PlaynImage = func() *PlaynImage { value := any(image); if value == nil { var zero *PlaynImage; return zero }; return value.(*PlaynImage) }(); _ = playnImage
+        var playnCoreImage IImage = func() IImage { value := any(playnImage.GetImage()); if value == nil { var zero IImage; return zero }; return value.(IImage) }(); _ = playnCoreImage
         for !playnCoreImage.IsReady() || playnCoreImage.Width() + playnCoreImage.Height() <= 0 {
             if timeDelayHelper.IsTimeTNT() {
                 panic(errors.New(fmt.Sprint("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + name)))
@@ -103,7 +103,7 @@ func (this *ImageWaitCompleteUtil) WaitForAll() {
         var size int = len(objectArray); _ = size
         PreLogUtil_Put("Image Total: " + fmt.Sprint(size), this, "waitForAll")
         for index := int(0); index < size; index++ {
-            this.WaitForATime(any(hashtable.Get(objectArray[index])).(IImage), any(objectArray[index]).(string), this.AllTimeDelayHelper)
+            this.WaitForATime(func() IImage { value := any(hashtable.Get(objectArray[index])); if value == nil { var zero IImage; return zero }; return value.(IImage) }(), func() string { value := any(objectArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(), this.AllTimeDelayHelper)
         }
 }
 

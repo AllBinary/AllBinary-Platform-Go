@@ -118,9 +118,9 @@ func (this *RotateJDialog) JButton1ActionPerformed(evt *ActionEvent) {
             this.LogUtil.PutF(commonStrings.EXCEPTION, this, "jButton1ActionPerformed")
                 }
             }()
-            this.HashMap.Put(fmt.Sprint(0), fmt.Sprint(this.AngleIncrementJTextField.GetText()))
-            this.HashMap.Put(fmt.Sprint(1), fmt.Sprint(this.TotalRotationJTextField.GetText()))
-            (any(this.GetParent()).(HashMapJDialogListenerInterface)).OnHashMap(this.HashMap)
+            this.HashMap.Put(int(0), Java_ParseInt(this.AngleIncrementJTextField.GetText()))
+            this.HashMap.Put(int(1), Java_ParseInt(this.TotalRotationJTextField.GetText()))
+            (func() HashMapJDialogListenerInterface { value := any(this.GetParent()); if value == nil { var zero HashMapJDialogListenerInterface; return zero }; return value.(HashMapJDialogListenerInterface) }()).OnHashMap(this.HashMap)
             this.SetVisible(false)
             return
         }(); tryControl1 == 1 {

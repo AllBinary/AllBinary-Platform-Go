@@ -72,8 +72,8 @@ func (this *InventoryColumnUtil) GetColumnWhereLike(inventoryEntity *InventoryEn
         var vectorOfHashMaps IBasicArrayList = inventoryEntity.GetAllRows(); _ = vectorOfHashMaps
         var size int = vectorOfHashMaps.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var hashMap *HashMap = any(vectorOfHashMaps.Get(index)).(*HashMap); _ = hashMap
-            var categoryName string = any(hashMap.Get(this.BasicItemData.CATEGORY)).(string); _ = categoryName
+            var hashMap *HashMap = func() *HashMap { value := any(vectorOfHashMaps.Get(index)); if value == nil { var zero *HashMap; return zero }; return value.(*HashMap) }(); _ = hashMap
+            var categoryName string = func() string { value := any(hashMap.Get(this.BasicItemData.CATEGORY)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = categoryName
             if !StringValidationUtil_GetInstance().IsEmpty(categoryName) && strings.HasPrefix(categoryName, category) {
                 keywords.Add(hashMap.Get(column))
             }

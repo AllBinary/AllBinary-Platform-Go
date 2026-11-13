@@ -50,7 +50,7 @@ type BasicPlayer struct {
     LoopCountP int
 }
 
-// Implements *Player, TimeBaseInterface, Controllable2
+// Implements Player, TimeBaseInterface, Controllable2
 
 // The Java class BasicPlayer has subclasses so its variables are this interface
 type IBasicPlayer interface {

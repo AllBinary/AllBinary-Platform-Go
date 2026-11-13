@@ -62,7 +62,7 @@ func TechEventHandler_GetInstance() *TechEventHandler {
 
 // throws Exception
 func (this *TechEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
-        var techEventListenerInterface TechEventListenerInterface = (any(eventListenerInterface).(TechEventListenerInterface)); _ = techEventListenerInterface
+        var techEventListenerInterface TechEventListenerInterface = (func() TechEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero TechEventListenerInterface; return zero }; return value.(TechEventListenerInterface) }()); _ = techEventListenerInterface
         techEventListenerInterface.OnTechEvent(eventObject)
 }
 

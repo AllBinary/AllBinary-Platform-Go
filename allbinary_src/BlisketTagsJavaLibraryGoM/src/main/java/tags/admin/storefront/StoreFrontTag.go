@@ -66,31 +66,31 @@ func (this *StoreFrontTag) DoStartTag() int {
             tryControl1, tryResult1 = 1, StoreValidationTransformTag_SKIP_BODY; return
                 }
             }()
-            if this.GetCommand() != nil {
-                if this.GetCommand().CompareTo(this.CommonStrings.INSERT) == 0 {
+            if this.GetCommand() != "" {
+                if strings.Compare(this.GetCommand(), this.CommonStrings.INSERT) == 0 {
                     this.SetName("Add Validation StoreFront View")
                     this.SetObjectFile("views.admin.storefront.AddValidationStoreFrontView")
-                } else if this.GetCommand().CompareTo(org_Allbinary.Globals.GLOBALS2.VIEW) == 0 {
+                } else if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.VIEW) == 0 {
                     panic(errors.New(fmt.Sprint("View not implemented")))
-                } else if this.GetCommand().CompareTo(org_Allbinary.Globals.GLOBALS2.EDIT) == 0 {
+                } else if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.EDIT) == 0 {
                     this.SetName("Edit Validation StoreFront View")
                     this.SetObjectFile("views.admin.storefront.EditValidationStoreFrontView")
-                } else if this.GetCommand().CompareTo(this.CommonStrings.UPDATE) == 0 {
+                } else if strings.Compare(this.GetCommand(), this.CommonStrings.UPDATE) == 0 {
                     this.SetName("Update Validation StoreFront View")
                     this.SetObjectFile("views.admin.storefront.UpdateValidationStoreFrontView")
-                } else if this.GetCommand().CompareTo(this.CommonStrings.DELETE) == 0 {
+                } else if strings.Compare(this.GetCommand(), this.CommonStrings.DELETE) == 0 {
                     this.SetName("Delete Validation StoreFront View")
                     this.SetObjectFile("views.admin.storefront.DeleteValidationStoreFrontView")
-                } else if this.GetCommand().CompareTo(org_Allbinary.Globals.GLOBALS2.BACKUP) == 0 {
+                } else if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.BACKUP) == 0 {
                     panic(errors.New(fmt.Sprint("View not implemented")))
-                } else if this.GetCommand().CompareTo(org_Allbinary.Globals.GLOBALS2.RESTORE) == 0 {
+                } else if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.RESTORE) == 0 {
                     panic(errors.New(fmt.Sprint("View not implemented")))
-                } else if this.GetCommand().CompareTo(this.CommonStrings.DROP) == 0 {
+                } else if strings.Compare(this.GetCommand(), this.CommonStrings.DROP) == 0 {
                     panic(errors.New(fmt.Sprint("View not implemented")))
-                } else if this.GetCommand().CompareTo(this.CommonStrings.CREATE) == 0 {
+                } else if strings.Compare(this.GetCommand(), this.CommonStrings.CREATE) == 0 {
                     panic(errors.New(fmt.Sprint("View not implemented")))
                 } else {
-                    panic(errors.New(fmt.Sprint("No Such View Command: " + fmt.Sprint(this.GetCommand()))))
+                    panic(errors.New(fmt.Sprint("No Such View Command: " + this.GetCommand())))
                 }
                 tryControl1, tryResult1 = 1, this.StoreValidationTransformTag.DoStartTag(); return
             }

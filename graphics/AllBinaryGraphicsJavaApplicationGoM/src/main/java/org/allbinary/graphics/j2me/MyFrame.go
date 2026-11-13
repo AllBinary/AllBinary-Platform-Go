@@ -101,7 +101,7 @@ type MyFrame struct {
     ZoomOutJMenuItem *JMenuItem
 }
 
-// Implements FileJDialogListenerInterface, HashMapJDialogListenerInterface, KeyListener
+// Implements FileJDialogListenerInterface, HashMapJDialogListenerInterface, *KeyListener
 
 var MyFrame_MAXWORKAREAS int = 10
 var MyFrame_NumberOfWorkAreas int = 0
@@ -289,7 +289,7 @@ func (this *MyFrame) InitComponents() {
         this.PlayJButton.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *MyFrame) MousePressed(evt IMouseEvent) {
+        func (this *MyFrame) MousePressed(evt *MouseEvent) {
                 this.PlayJButtonMousePressed(evt)
         }
 */ NewMouseAdapter())
@@ -298,7 +298,7 @@ func (this *MyFrame) InitComponents() {
         this.StopJjButton.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *MyFrame) MousePressed(evt IMouseEvent) {
+        func (this *MyFrame) MousePressed(evt *MouseEvent) {
                 this.StopJjButtonMousePressed(evt)
         }
 */ NewMouseAdapter())
@@ -351,7 +351,7 @@ func (this *MyFrame) InitComponents() {
         this.SaveJMenuItem.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *MyFrame) MousePressed(evt IMouseEvent) {
+        func (this *MyFrame) MousePressed(evt *MouseEvent) {
                 this.SaveJMenuItemMousePressed(evt)
         }
 */ NewMouseAdapter())
@@ -382,7 +382,7 @@ func (this *MyFrame) InitComponents() {
         this.ZoomInJMenuItem.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *MyFrame) MousePressed(evt IMouseEvent) {
+        func (this *MyFrame) MousePressed(evt *MouseEvent) {
                 this.ZoomInJMenuItemMousePressed(evt)
         }
 */ NewMouseAdapter())
@@ -391,7 +391,7 @@ func (this *MyFrame) InitComponents() {
         this.ZoomOutJMenuItem.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *MyFrame) MousePressed(evt IMouseEvent) {
+        func (this *MyFrame) MousePressed(evt *MouseEvent) {
                 this.ZoomOutJMenuItemMousePressed(evt)
         }
 */ NewMouseAdapter())
@@ -402,7 +402,7 @@ func (this *MyFrame) InitComponents() {
         this.ExplodeAllJMenuItem.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *MyFrame) MousePressed(evt IMouseEvent) {
+        func (this *MyFrame) MousePressed(evt *MouseEvent) {
                 this.ExplodeAllJMenuItemMousePressed(evt)
         }
 */ NewMouseAdapter())
@@ -445,7 +445,7 @@ func (this *MyFrame) InitComponents() {
         this.AutoExplodeJMenuItem.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *MyFrame) MousePressed(evt IMouseEvent) {
+        func (this *MyFrame) MousePressed(evt *MouseEvent) {
                 this.AutoExplodeJMenuItemMousePressed(evt)
         }
 */ NewMouseAdapter())
@@ -465,7 +465,7 @@ func (this *MyFrame) InitComponents() {
         this.AutoRotateGenerationJMenuItem.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *MyFrame) MousePressed(evt IMouseEvent) {
+        func (this *MyFrame) MousePressed(evt *MouseEvent) {
                 this.AutoRotateGenerationJMenuItemMousePressed(evt)
         }
 */ NewMouseAdapter())
@@ -482,7 +482,7 @@ func (this *MyFrame) InitComponents() {
 }
 
 
-func (this *MyFrame) ExplodeAllJMenuItemMousePressed(evt IMouseEvent) {
+func (this *MyFrame) ExplodeAllJMenuItemMousePressed(evt *MouseEvent) {
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -491,7 +491,7 @@ func (this *MyFrame) ExplodeAllJMenuItemMousePressed(evt IMouseEvent) {
             this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "explodeAllJMenuItemMousePressed", e)
                 }
             }()
-            MyCanvasEventService_Fire(NewMyCanvasEvent(any(NewMyCanvasEventSource(MyCanvasEventService_EXPLODE, nil)).(any)))
+            MyCanvasEventService_Fire(NewMyCanvasEvent(func() any { value := any(NewMyCanvasEventSource(MyCanvasEventService_EXPLODE, nil)); if value == nil { var zero any; return zero }; return value.(any) }()))
             return
         }(); tryControl1 == 1 {
             return
@@ -499,7 +499,7 @@ func (this *MyFrame) ExplodeAllJMenuItemMousePressed(evt IMouseEvent) {
 }
 
 
-func (this *MyFrame) AutoExplodeJMenuItemMousePressed(evt IMouseEvent) {
+func (this *MyFrame) AutoExplodeJMenuItemMousePressed(evt *MouseEvent) {
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -508,7 +508,7 @@ func (this *MyFrame) AutoExplodeJMenuItemMousePressed(evt IMouseEvent) {
             this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "autoExplodeJMenuItemMousePressed", e)
                 }
             }()
-            MyCanvasEventService_Fire(NewMyCanvasEvent(any(NewMyCanvasEventSource(MyCanvasEventService_AUTOEXPLODE, nil)).(any)))
+            MyCanvasEventService_Fire(NewMyCanvasEvent(func() any { value := any(NewMyCanvasEventSource(MyCanvasEventService_AUTOEXPLODE, nil)); if value == nil { var zero any; return zero }; return value.(any) }()))
             return
         }(); tryControl1 == 1 {
             return
@@ -516,27 +516,27 @@ func (this *MyFrame) AutoExplodeJMenuItemMousePressed(evt IMouseEvent) {
 }
 
 
-func (this *MyFrame) StopJjButtonMousePressed(evt IMouseEvent) {
+func (this *MyFrame) StopJjButtonMousePressed(evt *MouseEvent) {
         this.GetSelectedWorkArea().Stop()
 }
 
 
-func (this *MyFrame) PlayJButtonMousePressed(evt IMouseEvent) {
+func (this *MyFrame) PlayJButtonMousePressed(evt *MouseEvent) {
         this.GetSelectedWorkArea().Play()
 }
 
 
-func (this *MyFrame) AutoRotateGenerationJMenuItemMousePressed(evt IMouseEvent) {
+func (this *MyFrame) AutoRotateGenerationJMenuItemMousePressed(evt *MouseEvent) {
         this.RotateJDialog.SetVisible(true)
 }
 
 
-func (this *MyFrame) ZoomOutJMenuItemMousePressed(evt IMouseEvent) {
+func (this *MyFrame) ZoomOutJMenuItemMousePressed(evt *MouseEvent) {
         this.GetSelectedWorkArea().ChangeZoom(-1)
 }
 
 
-func (this *MyFrame) ZoomInJMenuItemMousePressed(evt IMouseEvent) {
+func (this *MyFrame) ZoomInJMenuItemMousePressed(evt *MouseEvent) {
         this.GetSelectedWorkArea().ChangeZoom(1)
 }
 
@@ -551,7 +551,7 @@ func (this *MyFrame) ExportJMenuItem1ActionPerformed(evt *ActionEvent) {
 }
 
 
-func (this *MyFrame) SaveJMenuItemMousePressed(evt IMouseEvent) {
+func (this *MyFrame) SaveJMenuItemMousePressed(evt *MouseEvent) {
         this.Save()
 }
 
@@ -603,7 +603,7 @@ func (this *MyFrame) CenterJMenuItemActionPerformed(evt *ActionEvent) {
             this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "centerJMenuItemActionPerformed", e)
                 }
             }()
-            MyCanvasEventService_Fire(NewMyCanvasEvent(any(NewMyCanvasEventSource(MyCanvasEventService_CENTER, nil)).(any)))
+            MyCanvasEventService_Fire(NewMyCanvasEvent(func() any { value := any(NewMyCanvasEventSource(MyCanvasEventService_CENTER, nil)); if value == nil { var zero any; return zero }; return value.(any) }()))
             return
         }(); tryControl1 == 1 {
             return
@@ -652,7 +652,7 @@ func (this *MyFrame) OnFiles(files []*File) {
                 var document *Document = DomHelper_GetInstance().CreateDocument(files[index]); _ = document
                 var workAreaJPanel *WorkAreaJPanel = NewWorkAreaJPanel(NewWorkAreaDom(document), this.GetSize()); _ = workAreaJPanel
                 workAreaJPanel.SetLayout(NewGridLayout(1, 1))
-                this.Add(any(workAreaJPanel).(WorkAreaJPanelInterface))
+                this.Add(func() WorkAreaJPanelInterface { value := any(workAreaJPanel); if value == nil { var zero WorkAreaJPanelInterface; return zero }; return value.(WorkAreaJPanelInterface) }())
             }
             this.FileJDialog.SetVisible(false)
             return
@@ -668,7 +668,7 @@ func (this *MyFrame) NewGraphics() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if JFrame_LOGGING.Contains(JFrame_LOGGING.MENUEVENT) {
+            if LOGGING_Contains(LOGGING_MENUEVENT) {
                 this.GuiLog.Put(this.CommonStrings.EXCEPTION, this, "newJMenuItemActionPerformed", e)
             }
                 }
@@ -689,7 +689,7 @@ func (this *MyFrame) OpenGraphics() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if JFrame_LOGGING.Contains(JFrame_LOGGING.MENUEVENT) {
+            if LOGGING_Contains(LOGGING_MENUEVENT) {
                 this.GuiLog.Put(this.CommonStrings.EXCEPTION, this, "open", e)
             }
                 }
@@ -709,12 +709,12 @@ func (this *MyFrame) Export() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if JFrame_LOGGING.Contains(JFrame_LOGGING.MENUEVENT) {
+            if LOGGING_Contains(LOGGING_MENUEVENT) {
                 this.GuiLog.Put(this.CommonStrings.EXCEPTION, this, "export", e)
             }
                 }
             }()
-            var workAreaJPanel WorkAreaJPanelInterface = any(this.JTabbedPane.GetSelectedComponent()).(WorkAreaJPanelInterface); _ = workAreaJPanel
+            var workAreaJPanel WorkAreaJPanelInterface = func() WorkAreaJPanelInterface { value := any(this.JTabbedPane.GetSelectedComponent()); if value == nil { var zero WorkAreaJPanelInterface; return zero }; return value.(WorkAreaJPanelInterface) }(); _ = workAreaJPanel
             var file *File = NewFile(MyFrame_SAVE_PATH + "/" + workAreaJPanel.GetName() + this.JAVAEXTENSION); _ = file
             var document *Document = workAreaJPanel.ToDocument(); _ = document
             this.LogUtil.PutF("Export: " + DomHelper_GetInstance().ToString(document), this, "exportJMenuItem1ActionPerformed")
@@ -732,12 +732,12 @@ func (this *MyFrame) Save() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if JFrame_LOGGING.Contains(JFrame_LOGGING.MENUEVENT) {
+            if LOGGING_Contains(LOGGING_MENUEVENT) {
                 this.GuiLog.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.SAVE, e)
             }
                 }
             }()
-            var workAreaJPanel WorkAreaJPanelInterface = any(this.JTabbedPane.GetSelectedComponent()).(WorkAreaJPanelInterface); _ = workAreaJPanel
+            var workAreaJPanel WorkAreaJPanelInterface = func() WorkAreaJPanelInterface { value := any(this.JTabbedPane.GetSelectedComponent()); if value == nil { var zero WorkAreaJPanelInterface; return zero }; return value.(WorkAreaJPanelInterface) }(); _ = workAreaJPanel
             DomHelper_GetInstance().Save(NewFile(MyFrame_SAVE_PATH + "/" + workAreaJPanel.GetName() + this.SAVEEXTENSION), workAreaJPanel.ToDocument())
             return
         }(); tryControl1 == 1 {
@@ -748,24 +748,24 @@ func (this *MyFrame) Save() {
 
 // throws Exception
 func (this *MyFrame) OnHashMap(hashMap *HashMap) {
-        var angleIncrementInteger int = any(hashMap.Get(fmt.Sprint(0))).(int); _ = angleIncrementInteger
-        var totalRotationInteger int = any(hashMap.Get(fmt.Sprint(1))).(int); _ = totalRotationInteger
+        var angleIncrementInteger int = func() int { value := any(hashMap.Get(int(0))); if value == nil { var zero int; return zero }; return value.(int) }(); _ = angleIncrementInteger
+        var totalRotationInteger int = func() int { value := any(hashMap.Get(int(1))); if value == nil { var zero int; return zero }; return value.(int) }(); _ = totalRotationInteger
         this.GetSelectedWorkArea().AutoRotate(int(angleIncrementInteger), int(totalRotationInteger))
 }
 
 
 func (this *MyFrame) GetSelectedWorkArea() WorkAreaJPanelInterface {
-        return any(this.JTabbedPane.GetSelectedComponent()).(WorkAreaJPanelInterface)
+        return func() WorkAreaJPanelInterface { value := any(this.JTabbedPane.GetSelectedComponent()); if value == nil { var zero WorkAreaJPanelInterface; return zero }; return value.(WorkAreaJPanelInterface) }()
 }
 
 
 func (this *MyFrame) UpdateSelectedWorkArea() {
         var numberOfTabs int = this.JTabbedPane.GetTabCount(); _ = numberOfTabs
         for index := int(0); index < numberOfTabs; index++ {
-            var workAreaJPanel WorkAreaJPanelInterface = any(this.JTabbedPane.GetComponentAt(index)).(WorkAreaJPanelInterface); _ = workAreaJPanel
+            var workAreaJPanel WorkAreaJPanelInterface = func() WorkAreaJPanelInterface { value := any(this.JTabbedPane.GetComponentAt(index)); if value == nil { var zero WorkAreaJPanelInterface; return zero }; return value.(WorkAreaJPanelInterface) }(); _ = workAreaJPanel
             workAreaJPanel.Deselect()
         }
-        var workAreaJPanel WorkAreaJPanelInterface = any(this.JTabbedPane.GetSelectedComponent()).(WorkAreaJPanelInterface); _ = workAreaJPanel
+        var workAreaJPanel WorkAreaJPanelInterface = func() WorkAreaJPanelInterface { value := any(this.JTabbedPane.GetSelectedComponent()); if value == nil { var zero WorkAreaJPanelInterface; return zero }; return value.(WorkAreaJPanelInterface) }(); _ = workAreaJPanel
         if workAreaJPanel != nil {
             workAreaJPanel.Select()
         }
@@ -779,7 +779,7 @@ func (this *MyFrame) Add(newCanvasInterface WorkAreaJPanelInterface) {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if JFrame_LOGGING.Contains(JFrame_LOGGING.GRAPHICSCREATION) {
+            if LOGGING_Contains(LOGGING_GRAPHICSCREATION) {
                 this.GuiLog.Put(this.CommonStrings.EXCEPTION, this, "addNewCanvas", e)
             }
                 }
@@ -788,9 +788,9 @@ func (this *MyFrame) Add(newCanvasInterface WorkAreaJPanelInterface) {
             if MyFrame_NumberOfWorkAreas == MyFrame_MAXWORKAREAS {
                 panic(errors.New(fmt.Sprint()))
             }
-            this.JTabbedPane.AddTab(newCanvasInterface.GetName(), any(newCanvasInterface).(*JPanel))
-            this.JTabbedPane.SetSelectedComponent(any(newCanvasInterface).(*JPanel))
-            var animationThread IThread = NewThread(any(newCanvasInterface).(Runnable)); _ = animationThread
+            this.JTabbedPane.AddTab(newCanvasInterface.GetName(), func() *JPanel { value := any(newCanvasInterface); if value == nil { var zero *JPanel; return zero }; return value.(*JPanel) }())
+            this.JTabbedPane.SetSelectedComponent(func() *JPanel { value := any(newCanvasInterface); if value == nil { var zero *JPanel; return zero }; return value.(*JPanel) }())
+            var animationThread IThread = NewThread(func() Runnable { value := any(newCanvasInterface); if value == nil { var zero Runnable; return zero }; return value.(Runnable) }()); _ = animationThread
             animationThread.Start()
             this.UpdateSelectedWorkArea()
             return
@@ -800,16 +800,16 @@ func (this *MyFrame) Add(newCanvasInterface WorkAreaJPanelInterface) {
 }
 
 
-func (this *MyFrame) KeyPressed(keyEvent IKeyEvent) {
+func (this *MyFrame) KeyPressed(keyEvent *KeyEvent) {
         this.GetSelectedWorkArea().KeyPressed(keyEvent)
 }
 
 
-func (this *MyFrame) KeyReleased(keyEvent IKeyEvent) {
+func (this *MyFrame) KeyReleased(keyEvent *KeyEvent) {
 }
 
 
-func (this *MyFrame) KeyTyped(keyEvent IKeyEvent) {
+func (this *MyFrame) KeyTyped(keyEvent *KeyEvent) {
 }
 
 

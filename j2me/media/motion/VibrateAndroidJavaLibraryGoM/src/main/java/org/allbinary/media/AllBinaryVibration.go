@@ -50,7 +50,7 @@ type AllBinaryVibration struct {
 var AllBinaryVibration_VIBRATION IAllBinaryVibrationME = AllBinaryNoVibration_NO_VIBRATION
 
 func (this *AllBinaryVibration) initFields() {
-    this.Vibrator = any(ResourceUtil_GetInstance().GetContext().GetSystemService(Context_VIBRATOR_SERVICE)).(*Vibrator)
+    this.Vibrator = func() *Vibrator { value := any(ResourceUtil_GetInstance().GetContext().GetSystemService(Context_VIBRATOR_SERVICE)); if value == nil { var zero *Vibrator; return zero }; return value.(*Vibrator) }()
 }
 
 

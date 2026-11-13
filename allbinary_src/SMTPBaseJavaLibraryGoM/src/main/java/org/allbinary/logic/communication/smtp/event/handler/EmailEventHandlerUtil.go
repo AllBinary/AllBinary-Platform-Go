@@ -78,7 +78,7 @@ func (this *EmailEventHandlerUtil) GetEventHandler(abeClientInformation AbeClien
         userEmailEventHandler.AddListener(NewLogUserEmailEventListenerModule())
         var size int = userVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var userInterface UserInterface = any(userVector.Get(index)).(UserInterface); _ = userInterface
+            var userInterface UserInterface = func() UserInterface { value := any(userVector.Get(index)); if value == nil { var zero UserInterface; return zero }; return value.(UserInterface) }(); _ = userInterface
             var vector IBasicArrayList = EmailEventHandlerUtil_GetUserEmailEventListenerVector(abeClientInformation, userEmailEventNameData, userInterface); _ = vector
             userEmailEventHandler.AddListener(vector)
         }

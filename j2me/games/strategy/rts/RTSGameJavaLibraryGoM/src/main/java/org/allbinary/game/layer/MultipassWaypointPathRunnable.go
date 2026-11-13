@@ -65,9 +65,9 @@ func (this *MultipassWaypointPathRunnable) initFields() {
     this.Done = false
     this.List = this.BasicArrayListUtil.GetImmutableInstance()
     this.PathFindingInfo = NullUtil_GetInstance().NULL_OBJECT
-    this.FIRST_RUNNABLE = NewFirstRunnable(this)
-    this.SECOND_RUNNABLE = NewSecondRunnable(this)
-    this.END_RUNNABLE = NewEndRunnable(this)
+    this.FIRST_RUNNABLE = NewFirstRunnable(this, this)
+    this.SECOND_RUNNABLE = NewSecondRunnable(this, this)
+    this.END_RUNNABLE = NewEndRunnable(this, this)
     this.ALREADY_ENDED_RUNNABLE = /* Java anonymous class body: implement it as a named type
         
 
@@ -162,7 +162,7 @@ func (this *MultipassWaypointPathRunnable) ProcessFirstRunnable() {
                 panic(errors.New(fmt.Sprint("Should never be running here")))
             }
             this.PathFindingInfo = this.TargetPathFindingLayer.GetWaypointBehavior().GetWaypoint().GetPathFindingInfo(geographicMapCellPosition)
-            var localPathFindingInfo *PathFindingInfo = any(this.PathFindingInfo).(*PathFindingInfo); _ = localPathFindingInfo
+            var localPathFindingInfo *PathFindingInfo = func() *PathFindingInfo { value := any(this.PathFindingInfo); if value == nil { var zero *PathFindingInfo; return zero }; return value.(*PathFindingInfo) }(); _ = localPathFindingInfo
             this.List = this.TargetPathFindingLayer.GetWaypointBehavior().GetWaypoint().GetPathsList(geographicMapCellPosition, localPathFindingInfo, this.MultipassState)
             if this.List != this.BasicArrayListUtil.GetImmutableInstance() {
                 this.END_RUNNABLE.Run()
@@ -189,7 +189,7 @@ func (this *MultipassWaypointPathRunnable) ProcessSecondRunnable() {
                 }
             }()
             var geographicMapCellPosition IGeographicMapCellPosition = this.PathFindingLayer.GetCurrentGeographicMapCellPosition(); _ = geographicMapCellPosition
-            var localPathFindingInfo *PathFindingInfo = any(this.PathFindingInfo).(*PathFindingInfo); _ = localPathFindingInfo
+            var localPathFindingInfo *PathFindingInfo = func() *PathFindingInfo { value := any(this.PathFindingInfo); if value == nil { var zero *PathFindingInfo; return zero }; return value.(*PathFindingInfo) }(); _ = localPathFindingInfo
             this.List = this.TargetPathFindingLayer.GetWaypointBehavior().GetWaypoint().GetPathsList(geographicMapCellPosition, localPathFindingInfo, this.MultipassState)
             if this.List != this.BasicArrayListUtil.GetImmutableInstance() {
                 this.END_RUNNABLE.Run()
@@ -223,6 +223,7 @@ func (this *MultipassWaypointPathRunnable) ProcessEndRunnable() {
 }
 
 type FirstRunnable struct {
+    Outer *MultipassWaypointPathRunnable
     ARunnable
     MultipassWaypointPathRunnable *MultipassWaypointPathRunnable
 }
@@ -233,8 +234,9 @@ func (this *FirstRunnable) initFields() {
 }
     
 
-    func NewMultipassWaypointPathRunnable(multipassWaypointPathRunnable *MultipassWaypointPathRunnable) *MultipassWaypointPathRunnable {
-        this := &MultipassWaypointPathRunnable{}
+    func NewFirstRunnable(outer *MultipassWaypointPathRunnable, multipassWaypointPathRunnable *MultipassWaypointPathRunnable) *FirstRunnable {
+        this := &FirstRunnable{}
+        this.Outer = outer
         this.ARunnable = *NewARunnable()
         this.initFields()
             this.MultipassWaypointPathRunnable = multipassWaypointPathRunnable
@@ -242,12 +244,13 @@ func (this *FirstRunnable) initFields() {
     }
     
 
-    func (this *MultipassWaypointPathRunnable) Run() {
+    func (this *FirstRunnable) Run() {
             this.MultipassWaypointPathRunnable.ProcessFirstRunnable()
     }
 
 //    private boolean first = true;
 type SecondRunnable struct {
+    Outer *MultipassWaypointPathRunnable
     ARunnable
     MultipassWaypointPathRunnable *MultipassWaypointPathRunnable
 }
@@ -258,8 +261,9 @@ func (this *SecondRunnable) initFields() {
 }
     
 
-    func NewMultipassWaypointPathRunnable(multipassWaypointPathRunnable *MultipassWaypointPathRunnable) *MultipassWaypointPathRunnable {
-        this := &MultipassWaypointPathRunnable{}
+    func NewSecondRunnable(outer *MultipassWaypointPathRunnable, multipassWaypointPathRunnable *MultipassWaypointPathRunnable) *SecondRunnable {
+        this := &SecondRunnable{}
+        this.Outer = outer
         this.ARunnable = *NewARunnable()
         this.initFields()
             this.MultipassWaypointPathRunnable = multipassWaypointPathRunnable
@@ -267,11 +271,12 @@ func (this *SecondRunnable) initFields() {
     }
     
 
-    func (this *MultipassWaypointPathRunnable) Run() {
+    func (this *SecondRunnable) Run() {
             this.MultipassWaypointPathRunnable.ProcessSecondRunnable()
     }
 
 type EndRunnable struct {
+    Outer *MultipassWaypointPathRunnable
     ARunnable
     MultipassWaypointPathRunnable *MultipassWaypointPathRunnable
 }
@@ -282,8 +287,9 @@ func (this *EndRunnable) initFields() {
 }
     
 
-    func NewMultipassWaypointPathRunnable(multipassWaypointPathRunnable *MultipassWaypointPathRunnable) *MultipassWaypointPathRunnable {
-        this := &MultipassWaypointPathRunnable{}
+    func NewEndRunnable(outer *MultipassWaypointPathRunnable, multipassWaypointPathRunnable *MultipassWaypointPathRunnable) *EndRunnable {
+        this := &EndRunnable{}
+        this.Outer = outer
         this.ARunnable = *NewARunnable()
         this.initFields()
             this.MultipassWaypointPathRunnable = multipassWaypointPathRunnable
@@ -291,7 +297,7 @@ func (this *EndRunnable) initFields() {
     }
     
 
-    func (this *MultipassWaypointPathRunnable) Run() {
+    func (this *EndRunnable) Run() {
             this.MultipassWaypointPathRunnable.ProcessEndRunnable()
     }
 

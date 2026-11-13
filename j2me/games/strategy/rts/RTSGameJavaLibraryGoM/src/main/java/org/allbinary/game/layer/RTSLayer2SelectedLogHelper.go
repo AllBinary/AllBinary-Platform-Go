@@ -110,12 +110,12 @@ func (this *RTSLayer2SelectedLogHelper) BuildingChaseUp(pathFindingLayerInterfac
 }
 
 
-func (this *RTSLayer2SelectedLogHelper) BuildingLeft(pathFindingLayerInterface PathFindingLayerInterface) {
+func (this *RTSLayer2SelectedLogHelper) BuildingLeft_Java(pathFindingLayerInterface PathFindingLayerInterface) {
         this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(pathFindingLayerInterface.GetName()).Append(" Building Left")), this, this.BUILDING_CHASE)
 }
 
 
-func (this *RTSLayer2SelectedLogHelper) BuildingRight(pathFindingLayerInterface PathFindingLayerInterface) {
+func (this *RTSLayer2SelectedLogHelper) BuildingRight_Java(pathFindingLayerInterface PathFindingLayerInterface) {
         this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(pathFindingLayerInterface.GetName()).Append(" Building Right")), this, this.BUILDING_CHASE)
 }
 

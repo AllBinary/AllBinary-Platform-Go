@@ -129,3 +129,9 @@ func (this *DeleteValidationStoreFrontView) ToValidationInfoNode(document *Docum
         return nil
 }
 
+
+// throws Exception
+func (this *DeleteValidationStoreFrontView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.StoreFrontComponent.GetTransformInfoInterface()
+}
+

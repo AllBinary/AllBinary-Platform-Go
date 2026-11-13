@@ -69,7 +69,7 @@ func (this *ScreenScavangerRobot) GetScreenAsBufferedImages() []*BufferedImage {
         var robotHashtable *ABHashtable[any, any] = InputRobotFactory_GetInstance().Get().(*ABHashtable); _ = robotHashtable
         var bufferedImageArray []*BufferedImage = make([]*BufferedImage, 1); _ = bufferedImageArray
         var index int = 0; _ = index
-        var inputRobotInterface InputRobotInterface = any(robotHashtable.Get("Java Robot")).(InputRobotInterface); _ = inputRobotInterface
+        var inputRobotInterface InputRobotInterface = func() InputRobotInterface { value := any(robotHashtable.Get("Java Robot")); if value == nil { var zero InputRobotInterface; return zero }; return value.(InputRobotInterface) }(); _ = inputRobotInterface
         bufferedImageArray[index] = inputRobotInterface.CreateScreenCapture(rectScreenSize)
         this.LogUtil.PutF("Finish", this, "getScreenAsBufferedImages")
         return bufferedImageArray

@@ -94,8 +94,8 @@ func (this *RaceTrackDropCellPositionGenerator) Init() {
 
 // throws Exception
 func (this *RaceTrackDropCellPositionGenerator) IsDropAllowedAt(geographicMapCellPosition IGeographicMapCellPosition) bool {
-        var raceTrackGeographicMapCellType *RaceTrackGeographicMapCellType = any(this.RaceTrackGeographicMap.GetCellTypeAt(geographicMapCellPosition)).(*RaceTrackGeographicMapCellType); _ = raceTrackGeographicMapCellType
-        var raceTrackGeographicMapCellTypeFactory IRaceTrackGeographicMapCellTypeFactory = any(this.RaceTrackGeographicMapCellTypeFactory).(IRaceTrackGeographicMapCellTypeFactory); _ = raceTrackGeographicMapCellTypeFactory
+        var raceTrackGeographicMapCellType *RaceTrackGeographicMapCellType = func() *RaceTrackGeographicMapCellType { value := any(this.RaceTrackGeographicMap.GetCellTypeAt(geographicMapCellPosition)); if value == nil { var zero *RaceTrackGeographicMapCellType; return zero }; return value.(*RaceTrackGeographicMapCellType) }(); _ = raceTrackGeographicMapCellType
+        var raceTrackGeographicMapCellTypeFactory IRaceTrackGeographicMapCellTypeFactory = func() IRaceTrackGeographicMapCellTypeFactory { value := any(this.RaceTrackGeographicMapCellTypeFactory); if value == nil { var zero IRaceTrackGeographicMapCellTypeFactory; return zero }; return value.(IRaceTrackGeographicMapCellTypeFactory) }(); _ = raceTrackGeographicMapCellTypeFactory
         if raceTrackGeographicMapCellType == raceTrackGeographicMapCellTypeFactory.GeographicMapCellTypeFactory_().HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE || raceTrackGeographicMapCellType == raceTrackGeographicMapCellTypeFactory.GeographicMapCellTypeFactory_().VERTICAL_STRAIGHT_ROAD_CELL_TYPE {
             return true
         }
@@ -106,9 +106,9 @@ func (this *RaceTrackDropCellPositionGenerator) IsDropAllowedAt(geographicMapCel
 // throws Exception
 func (this *RaceTrackDropCellPositionGenerator) Update(allBinaryGameLayerManager IAllBinaryGameLayerManager, geographicMapInterface IBasicGeographicMap) {
         this.Init()
-        var baseRaceTrackGeographicMap IBaseRaceTrackGeographicMap = any(geographicMapInterface).(IBaseRaceTrackGeographicMap); _ = baseRaceTrackGeographicMap
+        var baseRaceTrackGeographicMap IBaseRaceTrackGeographicMap = func() IBaseRaceTrackGeographicMap { value := any(geographicMapInterface); if value == nil { var zero IBaseRaceTrackGeographicMap; return zero }; return value.(IBaseRaceTrackGeographicMap) }(); _ = baseRaceTrackGeographicMap
         this.RaceTrackGeographicMap = baseRaceTrackGeographicMap
-        this.RaceTrackGeographicMapCellTypeFactory = any(baseRaceTrackGeographicMap.GetGeographicMapCellTypeFactory()).(IRaceTrackGeographicMapCellTypeFactory)
+        this.RaceTrackGeographicMapCellTypeFactory = func() IRaceTrackGeographicMapCellTypeFactory { value := any(baseRaceTrackGeographicMap.GetGeographicMapCellTypeFactory()); if value == nil { var zero IRaceTrackGeographicMapCellTypeFactory; return zero }; return value.(IRaceTrackGeographicMapCellTypeFactory) }()
         var roadGeographicMapCellHistory *GeographicMapCellHistory = RaceTrackRoadsGeographicMapCellHistoryFactory_GetInstance(); _ = roadGeographicMapCellHistory
         var trackedList IBasicArrayList = roadGeographicMapCellHistory.GetTracked(); _ = trackedList
         var geographicMapCellPosition IGeographicMapCellPosition; _ = geographicMapCellPosition
@@ -116,10 +116,10 @@ func (this *RaceTrackDropCellPositionGenerator) Update(allBinaryGameLayerManager
         var total int; _ = total
         var ahead int; _ = ahead
         for index := int(lastIndex); index > 0; index-- {
-            geographicMapCellPosition = any(trackedList.Get(index)).(IGeographicMapCellPosition)
+            geographicMapCellPosition = func() IGeographicMapCellPosition { value := any(trackedList.Get(index)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }()
             total = 0
             ahead = index
-            for this.IsDropAllowedAt(any(trackedList.Get(ahead)).(IGeographicMapCellPosition)) {
+            for this.IsDropAllowedAt(func() IGeographicMapCellPosition { value := any(trackedList.Get(ahead)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }()) {
                 total++
                 if total > this.STRAIGHTAWAY {
                     this.List.Add(geographicMapCellPosition)

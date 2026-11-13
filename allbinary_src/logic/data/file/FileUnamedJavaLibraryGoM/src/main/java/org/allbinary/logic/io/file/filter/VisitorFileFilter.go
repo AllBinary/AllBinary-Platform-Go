@@ -46,7 +46,7 @@ type VisitorFileFilter struct {
     BooleanVisitorInterface VisitorInterface
 }
 
-// Implements *FileFilter
+// Implements FileFilter
 
 
 func (this *VisitorFileFilter) initFields() {
@@ -64,8 +64,8 @@ func NewVisitorFileFilter(booleanVisitorInterface VisitorInterface) *VisitorFile
 
 func (this *VisitorFileFilter) Accept_1(file *File) bool {
         var abFile *AbFile = FileWrapperUtil_WrapFile(file); _ = abFile
-        var isFileAcceptable bool = (any(this.BooleanVisitorInterface.Visit(abFile)).(bool)); _ = isFileAcceptable
-        return isFileAcceptable || File_IsDirectory()
+        var isFileAcceptable bool = (func() bool { value := any(this.BooleanVisitorInterface.Visit(abFile)); if value == nil { var zero bool; return zero }; return value.(bool) }()); _ = isFileAcceptable
+        return isFileAcceptable || file.IsDirectory()
 }
 
 // Java overloads of VisitorFileFilter.accept
@@ -83,7 +83,7 @@ func (this *VisitorFileFilter) Accept(args ...any) bool {
 
 
 func (this *VisitorFileFilter) Accept_2(file *AbFile) bool {
-        var isFileAcceptable bool = (any(this.BooleanVisitorInterface.Visit(file)).(bool)); _ = isFileAcceptable
+        var isFileAcceptable bool = (func() bool { value := any(this.BooleanVisitorInterface.Visit(file)); if value == nil { var zero bool; return zero }; return value.(bool) }()); _ = isFileAcceptable
         return isFileAcceptable || file.IsDirectory()
 }
 

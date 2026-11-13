@@ -131,7 +131,7 @@ func (this *InitDb) GetHostName() string {
             }()
             var dynamicClass reflect.Type = reflect.TypeOf(this.AnyType); _ = dynamicClass
             var method *Method = dynamicClass.GetMethod(this.METHOD_CALL_GET_HOST_NAME, nil); _ = method
-            var result string = any(method.Invoke(this.AnyType, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(this.AnyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -152,8 +152,8 @@ func (this *InitDb) AddUsers() bool {
             }()
             var dynamicClass reflect.Type = reflect.TypeOf(this.AnyType); _ = dynamicClass
             var method *Method = dynamicClass.GetMethod(this.METHOD_CALL_ADD_USERS, nil); _ = method
-            var result bool = any(method.Invoke(this.AnyType, nil)).(bool); _ = result
-            tryControl1, tryResult1 = 1, result.BooleanValue(); return
+            var result bool = func() bool { value := any(method.Invoke(this.AnyType, nil)); if value == nil { var zero bool; return zero }; return value.(bool) }(); _ = result
+            tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
             return tryResult1
@@ -173,8 +173,8 @@ func (this *InitDb) AddDatabases() bool {
             }()
             var dynamicClass reflect.Type = reflect.TypeOf(this.AnyType); _ = dynamicClass
             var method *Method = dynamicClass.GetMethod(this.METHOD_CALL_ADD_DATABASES, nil); _ = method
-            var result bool = any(method.Invoke(this.AnyType, nil)).(bool); _ = result
-            tryControl1, tryResult1 = 1, result.BooleanValue(); return
+            var result bool = func() bool { value := any(method.Invoke(this.AnyType, nil)); if value == nil { var zero bool; return zero }; return value.(bool) }(); _ = result
+            tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
             return tryResult1
@@ -194,8 +194,8 @@ func (this *InitDb) AddTables() bool {
             }()
             var dynamicClass reflect.Type = reflect.TypeOf(this.AnyType); _ = dynamicClass
             var method *Method = dynamicClass.GetMethod(this.METHOD_CALL_ADD_TABLES, nil); _ = method
-            var result bool = any(method.Invoke(this.AnyType, nil)).(bool); _ = result
-            tryControl1, tryResult1 = 1, result.BooleanValue(); return
+            var result bool = func() bool { value := any(method.Invoke(this.AnyType, nil)); if value == nil { var zero bool; return zero }; return value.(bool) }(); _ = result
+            tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
             return tryResult1
@@ -215,8 +215,8 @@ func (this *InitDb) UseTemporaryMainPath() bool {
             }()
             var dynamicClass reflect.Type = reflect.TypeOf(this.AnyType); _ = dynamicClass
             var method *Method = dynamicClass.GetMethod(this.METHOD_CALL_TEMP_MAIN_PATH, nil); _ = method
-            var result bool = any(method.Invoke(this.AnyType, nil)).(bool); _ = result
-            tryControl1, tryResult1 = 1, result.BooleanValue(); return
+            var result bool = func() bool { value := any(method.Invoke(this.AnyType, nil)); if value == nil { var zero bool; return zero }; return value.(bool) }(); _ = result
+            tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
             return tryResult1
@@ -236,8 +236,8 @@ func (this *InitDb) UseNormalMainPath() bool {
             }()
             var dynamicClass reflect.Type = reflect.TypeOf(this.AnyType); _ = dynamicClass
             var method *Method = dynamicClass.GetMethod(this.METHOD_CALL_MAIN_PATH, nil); _ = method
-            var result bool = any(method.Invoke(this.AnyType, nil)).(bool); _ = result
-            tryControl1, tryResult1 = 1, result.BooleanValue(); return
+            var result bool = func() bool { value := any(method.Invoke(this.AnyType, nil)); if value == nil { var zero bool; return zero }; return value.(bool) }(); _ = result
+            tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
             return tryResult1

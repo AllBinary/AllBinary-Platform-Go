@@ -73,12 +73,12 @@ func (this *InitializeCloud) Initialize(cloud string, overwriteNewer bool, overw
             }()
             if AbIOSystem_GetInstance().IsType("com.vobject.appengine.java.io") {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-                stringBuffer.Append(URLGLOBALS.GetWebappPath())
+                stringBuffer.Append(URLGLOBALS_GetWebappPath())
                 stringBuffer.Append(cloud)
-                stringBuffer.Append(PATH_GLOBALS.GetInstance().DATA_PATH)
+                stringBuffer.Append(PATH_GLOBALS_GetInstance().DATA_PATH)
                 var path IAbPath = NewAbPath(fmt.Sprint(stringBuffer), StringUtil_GetInstance().EMPTY_STRING); _ = path
                 stringBuffer.Delete(0, stringBuffer.Length())
-                stringBuffer.Append(URLGLOBALS.GetWebappPath())
+                stringBuffer.Append(URLGLOBALS_GetWebappPath())
                 var realPath IAbPath = NewAbPath(fmt.Sprint(stringBuffer), StringUtil_GetInstance().EMPTY_STRING); _ = realPath
                 var file *AbFile = AbFile_CreateAbFileFromAbPath(path); _ = file
                 var fileBasicArrayList IBasicArrayList = Directory_GetInstance().Search(file, true); _ = fileBasicArrayList
@@ -101,7 +101,7 @@ func (this *InitializeCloud) Initialize(cloud string, overwriteNewer bool, overw
                 this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "initialize()")
                 var nextFile *AbFile; _ = nextFile
                 for index := int(start); index < end; index++ {
-                    nextFile = any(fileBasicArrayList.Get(index)).(*AbFile)
+                    nextFile = func() *AbFile { value := any(fileBasicArrayList.Get(index)); if value == nil { var zero *AbFile; return zero }; return value.(*AbFile) }()
                     if nextFile.IsDirectory() {
                     } else {
                         FileUtil_GetInstance().CopyToCloud(nextFile, path, realPath, cloud, overwriteNewer, overwriteAll)

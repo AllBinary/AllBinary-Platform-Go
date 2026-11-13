@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type FlockingAI struct {
     BasicAI
@@ -59,8 +59,8 @@ func NewFlockingAI(hashtable *ABHashtable[any, any], ownerLayerInterface IAllBin
     this := &FlockingAI{}
         this.BasicAI = *NewBasicAI(ownerLayerInterface, gameInput)
         this.initFields()
-        var allowedDistance int = any(hashtable.Get(BasePatrolAI_MAX_DISTANCE)).(int); _ = allowedDistance
-        this.AllowedDistance = allowedDistance.IntValue()
+        var allowedDistance int = func() int { value := any(hashtable.Get(BasePatrolAI_MAX_DISTANCE)); if value == nil { var zero int; return zero }; return value.(int) }(); _ = allowedDistance
+        this.AllowedDistance = int(allowedDistance)
     return this
 }
 
@@ -75,7 +75,7 @@ func (this *FlockingAI) ProcessAI(allBinaryLayerManager IAllBinaryLayerManager) 
         var allBinaryLayer IAllBinaryLayer; _ = allBinaryLayer
         var ownerLayerInterface IAllBinaryLayer; _ = ownerLayerInterface
         for index := int(0); index < size; index++ {
-            allBinaryLayer = any(list.Get(index)).(IAllBinaryLayer)
+            allBinaryLayer = func() IAllBinaryLayer { value := any(list.Get(index)); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }()
             if allBinaryLayer.GetType() != WeaponLayer_GetStaticType() {
                 var distance int = this.GetXYDistance(allBinaryLayer); _ = distance
                 if distance > maxDistance {

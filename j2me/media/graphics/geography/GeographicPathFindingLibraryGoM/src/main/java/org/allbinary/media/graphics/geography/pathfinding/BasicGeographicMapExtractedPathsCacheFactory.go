@@ -68,7 +68,7 @@ func (this *BasicGeographicMapExtractedPathsCacheFactory) Init(maxConcurrentPath
 
 func (this *BasicGeographicMapExtractedPathsCacheFactory) GetPaths() IBasicArrayList {
         if this.List.Size() > 0 {
-            return any(this.List.RemoveAt(0)).(IBasicArrayList)
+            return func() IBasicArrayList { value := any(this.List.RemoveAt(0)); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }()
         } else {
             return NewBasicArrayListS(this.MaxPaths)
         }
@@ -77,7 +77,7 @@ func (this *BasicGeographicMapExtractedPathsCacheFactory) GetPaths() IBasicArray
 
 func (this *BasicGeographicMapExtractedPathsCacheFactory) Release(list IBasicArrayList) {
         for index := int(list.Size() - 1); index >= 0; index-- {
-            BasicGeographicMapExtractedPathCacheFactory_GetInstance().Release(any(list.Get(index)).(IBasicArrayList))
+            BasicGeographicMapExtractedPathCacheFactory_GetInstance().Release(func() IBasicArrayList { value := any(list.Get(index)); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }())
         }
         list.Clear()
         this.List.Add(list)

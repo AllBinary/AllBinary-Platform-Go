@@ -81,7 +81,7 @@ func NewOrderView(transformInfoInterface TransformInfoInterface) *OrderView {
     this := &OrderView{}
         this.HttpStoreComponentView = *NewHttpStoreComponentView(transformInfoInterface)
         this.initFields()
-        this.Request = any(this.GetPageContext().GetRequest()).(*HttpServletRequest)
+        this.Request = func() *HttpServletRequest { value := any(this.GetPageContext().GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()
         this.GetFormData()
     return this
 }
@@ -124,7 +124,7 @@ func (this *OrderView) ToXmlNode(document *Document) *Node {
 
 
 func (this *OrderView) AddDomNodeInterfaces() {
-        this.AddDomNodeInterface(any(this).(DomNodeInterface))
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(this); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
 }
 
 

@@ -79,11 +79,11 @@ func (this *UsersTag) DoStartTag() int {
             }()
             this.SetName("Admin Users View")
             this.SetObjectFile("views.admin.user.UsersValidationView")
-            if this.GetCommand() != nil {
+            if this.GetCommand() != "" {
                 this.GetPropertiesHashMap().Put(UserRoleData_NAME, this.Role)
                 if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.VIEW) == 0 {
                 } else {
-                    panic(errors.New(fmt.Sprint("No Such View Command: " + fmt.Sprint(this.GetCommand()))))
+                    panic(errors.New(fmt.Sprint("No Such View Command: " + this.GetCommand())))
                 }
                 tryControl1, tryResult1 = 1, this.StoreValidationTransformTag.DoStartTag(); return
             }

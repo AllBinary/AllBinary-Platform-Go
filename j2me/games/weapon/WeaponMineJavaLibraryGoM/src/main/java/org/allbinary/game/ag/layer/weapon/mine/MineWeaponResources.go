@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type MineWeaponResources struct {
     BasicGameResources
@@ -64,7 +64,7 @@ func MineWeaponResources_GetInstance() *MineWeaponResources {
         if MineWeaponResources_Instance == NullUtil_GetInstance().NULL_OBJECT {
             MineWeaponResources_Instance = NewMineWeaponResources()
         }
-        return any(MineWeaponResources_Instance).(*MineWeaponResources)
+        return func() *MineWeaponResources { value := any(MineWeaponResources_Instance); if value == nil { var zero *MineWeaponResources; return zero }; return value.(*MineWeaponResources) }()
 }
 
 

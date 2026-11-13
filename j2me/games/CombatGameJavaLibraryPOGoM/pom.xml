@@ -49,7 +49,7 @@
 
         <module>../../games/licensing/PartnerJ2MEJavaLibraryGoM</module>
         <module>../../games/licensing/PartnerHTMLJavaLibraryGoM</module>
-        <module>../../games/licensing/PartnerAndroidJavaLibraryGoM</module>
+        <!--<module>../../games/licensing/PartnerAndroidJavaLibraryGoM</module>-->
         <module>../../games/licensing/NoGameLicensingJavaLibraryGoM</module>
         <module>../../games/licensing/GameLicensingOnlyDemoJavaLibraryGoM</module>
         <module>../../games/licensing/GameLicensingOnlyNormalJavaLibraryGoM</module>
@@ -111,20 +111,20 @@
         <module>../../../../work/j2me/games/strategy/rts/RTSGameJavaLibraryP</module>
         -->
 
-        <module>../../media/graphics/OtherGraphicsMediaLibraryP</module>
+        <module>../../media/graphics/OtherGraphicsMediaLibraryGoP</module>
 
         <module>../../input/NoTouchButtonResourceAnimationJavaLibraryGoM</module>
         <module>../../input/TouchButtonResourceAnimationJavaLibraryGoM</module>
         <module>../../input/TouchButtonResourceOpenGLESAnimationJavaLibraryGoM</module>
 
         <module>../../input/TrackingEventJavaLibraryGoM</module>
-        <module>../../../game/behavior/BehaviorLibraryP</module>
+        <module>../../../game/behavior/BehaviorLibraryGoP</module>
 
-        <module>../../media/sound/OtherSoundMediaLibraryP</module>
+        <module>../../media/sound/OtherSoundMediaLibraryGoP</module>
 
         <module>../../../allbinary_src/licensing/ApplicationConfigurationJavaLibraryGoM</module>
         <module>../../../allbinary_src/licensing/ApplicationConfigurationNoFSJavaLibraryGoM</module>
-        <module>../../input/AllBinaryMagneticFieldSensorJavaLibraryGoM</module>
+<!--        <module>../../input/AllBinaryMagneticFieldSensorJavaLibraryGoM</module>-->
         <module>../../android/VirtualKeyboardJavaLibraryGoM</module>
 
     </modules>

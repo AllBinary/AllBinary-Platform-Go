@@ -87,19 +87,19 @@ func AllBinaryMediaManager_Shutdown(soundsFactoryInterface SoundsFactoryInterfac
 }
 
 
-func AllBinaryMediaManager_CreatePlayerFromInputStream(stream IInputStream, type_ string) *Player {
+func AllBinaryMediaManager_CreatePlayerFromInputStream(stream IInputStream, type_ string) Player {
         var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
         var commonString *CommonStrings = CommonStrings_GetInstance(); _ = commonString
         logUtil.PutF(commonString.START, AllBinaryMediaManager_THIS, "creatPlayer(InputStream)")
-        return any(NoPlayer_NO_PLAYER).(*Player)
+        return func() Player { value := any(NoPlayer_NO_PLAYER); if value == nil { var zero Player; return zero }; return value.(Player) }()
 }
 
 
-func AllBinaryMediaManager_CreatePlayer(locator string) *Player {
+func AllBinaryMediaManager_CreatePlayer(locator string) Player {
         var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
         var commonString *CommonStrings = CommonStrings_GetInstance(); _ = commonString
         logUtil.PutF(commonString.START, AllBinaryMediaManager_THIS, "creatPlayer(locator)")
-        return any(NoPlayer_NO_PLAYER).(*Player)
+        return func() Player { value := any(NoPlayer_NO_PLAYER); if value == nil { var zero Player; return zero }; return value.(Player) }()
 }
 
 

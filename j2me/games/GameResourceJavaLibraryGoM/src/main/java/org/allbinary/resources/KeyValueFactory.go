@@ -65,10 +65,9 @@ func KeyValueFactory_GetInstance() *KeyValueFactory {
 
 
 func (this *KeyValueFactory) Get(key string) string {
-        var value string = any(this.MAP.Get(any(key).(any))).(string); _ = value
-        if value == "" {
+        if !this.MAP.ContainsKey(func() any { value := any(key); if value == nil { var zero any; return zero }; return value.(any) }()) {
             return key
         }
-        return value
+        return func() string { value := any(this.MAP.Get(func() any { value := any(key); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 

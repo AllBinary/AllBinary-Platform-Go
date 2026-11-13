@@ -64,8 +64,8 @@ func (this *PathFindingNodeCostInfoFactory) Create(geographicMapInterface IBasic
 func (this *PathFindingNodeCostInfoFactory) GetTotalCost(geographicMapInterface IBasicGeographicMap, comingFromGeographicMapCellPosition IGeographicMapCellPosition, geographicMapCellPosition IGeographicMapCellPosition) int64 {
         var geographicMapCellType IGeographicMapCellType = geographicMapInterface.GetCellTypeAt(comingFromGeographicMapCellPosition); _ = geographicMapCellType
         var geographicMapCellType2 IGeographicMapCellType = geographicMapInterface.GetCellTypeAt(geographicMapCellPosition); _ = geographicMapCellType2
-        var raceTrackGeographicMapCellType *RaceTrackGeographicMapCellType = any(geographicMapCellType).(*RaceTrackGeographicMapCellType); _ = raceTrackGeographicMapCellType
-        var raceTrackGeographicMapCellType2 *RaceTrackGeographicMapCellType = any(geographicMapCellType2).(*RaceTrackGeographicMapCellType); _ = raceTrackGeographicMapCellType2
+        var raceTrackGeographicMapCellType *RaceTrackGeographicMapCellType = func() *RaceTrackGeographicMapCellType { value := any(geographicMapCellType); if value == nil { var zero *RaceTrackGeographicMapCellType; return zero }; return value.(*RaceTrackGeographicMapCellType) }(); _ = raceTrackGeographicMapCellType
+        var raceTrackGeographicMapCellType2 *RaceTrackGeographicMapCellType = func() *RaceTrackGeographicMapCellType { value := any(geographicMapCellType2); if value == nil { var zero *RaceTrackGeographicMapCellType; return zero }; return value.(*RaceTrackGeographicMapCellType) }(); _ = raceTrackGeographicMapCellType2
         return int64(raceTrackGeographicMapCellType.GetTravelCost()) + int64(raceTrackGeographicMapCellType2.GetTravelCost())
 }
 

@@ -68,7 +68,7 @@ func (this *InitDbCrypted) initFields() {
 
 func NewInitDbCrypted(databaseConnectionInfoInterface DatabaseConnectionInfoInterface) *InitDbCrypted {
     this := &InitDbCrypted{}
-        this.AbDatabaseManagement = *NewAbDatabaseManagement(any(databaseConnectionInfoInterface).(IDbConnectionInfo))
+        this.AbDatabaseManagement = *NewAbDatabaseManagement(func() IDbConnectionInfo { value := any(databaseConnectionInfoInterface); if value == nil { var zero IDbConnectionInfo; return zero }; return value.(IDbConnectionInfo) }())
         this.initFields()
     return this
 }
@@ -94,35 +94,35 @@ func (this *InitDbCrypted) AddUsers() bool {
             var CUSTOMERDBUSER string = this.UserDbInitInfo.GetUserName(); _ = CUSTOMERDBUSER
             var CUSTOMERDBPASSWORD string = this.UserDbInitInfo.GetPassword(); _ = CUSTOMERDBPASSWORD
             if !this.AddDbUser(CUSTOMERDB, CUSTOMERDBUSER, CUSTOMERDBPASSWORD) {
-                this.LogUtil.PutF(fmt.Sprint(this.UNABLE_TO_CREATE_USER) + CUSTOMERDBUSER, this, this.METHOD_ADD_USERS)
+                this.LogUtil.PutF(this.UNABLE_TO_CREATE_USER + CUSTOMERDBUSER, this, this.METHOD_ADD_USERS)
                 tryControl1, tryResult1 = 1, false; return
             }
             var INVENTORYDB string = this.InventoryDbInitInfo.GetName(); _ = INVENTORYDB
             var INVENTORYDBUSER string = this.InventoryDbInitInfo.GetUserName(); _ = INVENTORYDBUSER
             var INVENTORYDBPASSWORD string = this.InventoryDbInitInfo.GetPassword(); _ = INVENTORYDBPASSWORD
             if !this.AddDbUser(INVENTORYDB, INVENTORYDBUSER, INVENTORYDBPASSWORD) {
-                this.LogUtil.PutF(fmt.Sprint(this.UNABLE_TO_CREATE_USER) + INVENTORYDBUSER, this, this.METHOD_ADD_USERS)
+                this.LogUtil.PutF(this.UNABLE_TO_CREATE_USER + INVENTORYDBUSER, this, this.METHOD_ADD_USERS)
                 tryControl1, tryResult1 = 1, false; return
             }
             var HISTORYDB string = this.HistoryDbInitInfo.GetName(); _ = HISTORYDB
             var HISTORYDBUSER string = this.HistoryDbInitInfo.GetUserName(); _ = HISTORYDBUSER
             var HISTORYDBPASSWORD string = this.HistoryDbInitInfo.GetPassword(); _ = HISTORYDBPASSWORD
             if !this.AddDbUser(HISTORYDB, HISTORYDBUSER, HISTORYDBPASSWORD) {
-                this.LogUtil.PutF(fmt.Sprint(this.UNABLE_TO_CREATE_USER) + HISTORYDBUSER, this, this.METHOD_ADD_USERS)
+                this.LogUtil.PutF(this.UNABLE_TO_CREATE_USER + HISTORYDBUSER, this, this.METHOD_ADD_USERS)
                 tryControl1, tryResult1 = 1, false; return
             }
             var STATICPAGESDB string = this.StaticpagesDbInitInfo.GetName(); _ = STATICPAGESDB
             var STATICPAGESDBUSER string = this.StaticpagesDbInitInfo.GetUserName(); _ = STATICPAGESDBUSER
             var STATICPAGESDBPASSWORD string = this.StaticpagesDbInitInfo.GetPassword(); _ = STATICPAGESDBPASSWORD
             if !this.AddDbUser(STATICPAGESDB, STATICPAGESDBUSER, STATICPAGESDBPASSWORD) {
-                this.LogUtil.PutF(fmt.Sprint(this.UNABLE_TO_CREATE_USER) + STATICPAGESDBUSER, this, this.METHOD_ADD_USERS)
+                this.LogUtil.PutF(this.UNABLE_TO_CREATE_USER + STATICPAGESDBUSER, this, this.METHOD_ADD_USERS)
                 tryControl1, tryResult1 = 1, false; return
             }
             var LOGDB string = this.LogDbInitInfo.GetName(); _ = LOGDB
             var LOGDBUSER string = this.LogDbInitInfo.GetUserName(); _ = LOGDBUSER
             var LOGDBPASSWORD string = this.LogDbInitInfo.GetPassword(); _ = LOGDBPASSWORD
             if !this.AddDbUser(LOGDB, LOGDBUSER, LOGDBPASSWORD) {
-                this.LogUtil.PutF(fmt.Sprint(this.UNABLE_TO_CREATE_USER) + LOGDBUSER, this, this.METHOD_ADD_USERS)
+                this.LogUtil.PutF(this.UNABLE_TO_CREATE_USER + LOGDBUSER, this, this.METHOD_ADD_USERS)
                 tryControl1, tryResult1 = 1, false; return
             }
             this.LogUtil.PutF(this.CommonStrings.END, this, this.METHOD_ADD_USERS)
@@ -153,27 +153,27 @@ func (this *InitDbCrypted) AddDatabases() bool {
             this.LogDbInitInfo = NewLogDbInitInfo()
             var CUSTOMERDB string = this.UserDbInitInfo.GetName(); _ = CUSTOMERDB
             if !this.AddDb(CUSTOMERDB) {
-                this.LogUtil.PutF(fmt.Sprint(this.UNABLE_TO_CREATE_DATABASE) + CUSTOMERDB, this, this.METHOD_ADD_DATABASES)
+                this.LogUtil.PutF(this.UNABLE_TO_CREATE_DATABASE + CUSTOMERDB, this, this.METHOD_ADD_DATABASES)
                 tryControl1, tryResult1 = 1, false; return
             }
             var INVENTORYDB string = this.InventoryDbInitInfo.GetName(); _ = INVENTORYDB
             if !this.AddDb(INVENTORYDB) {
-                this.LogUtil.PutF(fmt.Sprint(this.UNABLE_TO_CREATE_DATABASE) + INVENTORYDB, this, this.METHOD_ADD_DATABASES)
+                this.LogUtil.PutF(this.UNABLE_TO_CREATE_DATABASE + INVENTORYDB, this, this.METHOD_ADD_DATABASES)
                 tryControl1, tryResult1 = 1, false; return
             }
             var HISTORYDB string = this.HistoryDbInitInfo.GetName(); _ = HISTORYDB
             if !this.AddDb(HISTORYDB) {
-                this.LogUtil.PutF(fmt.Sprint(this.UNABLE_TO_CREATE_DATABASE) + HISTORYDB, this, this.METHOD_ADD_DATABASES)
+                this.LogUtil.PutF(this.UNABLE_TO_CREATE_DATABASE + HISTORYDB, this, this.METHOD_ADD_DATABASES)
                 tryControl1, tryResult1 = 1, false; return
             }
             var STATICPAGESDB string = this.StaticpagesDbInitInfo.GetName(); _ = STATICPAGESDB
             if !this.AddDb(STATICPAGESDB) {
-                this.LogUtil.PutF(fmt.Sprint(this.UNABLE_TO_CREATE_DATABASE) + STATICPAGESDB, this, this.METHOD_ADD_DATABASES)
+                this.LogUtil.PutF(this.UNABLE_TO_CREATE_DATABASE + STATICPAGESDB, this, this.METHOD_ADD_DATABASES)
                 tryControl1, tryResult1 = 1, false; return
             }
             var LOGDB string = this.LogDbInitInfo.GetName(); _ = LOGDB
             if !this.AddDb(LOGDB) {
-                this.LogUtil.PutF(fmt.Sprint(this.UNABLE_TO_CREATE_DATABASE) + LOGDB, this, this.METHOD_ADD_DATABASES)
+                this.LogUtil.PutF(this.UNABLE_TO_CREATE_DATABASE + LOGDB, this, this.METHOD_ADD_DATABASES)
                 tryControl1, tryResult1 = 1, false; return
             }
             var file *AbFile = FileFactory_GetInstance().GetInstance(this.SQL_FILE); _ = file
@@ -201,23 +201,23 @@ func (this *InitDbCrypted) AddTables() bool {
             }()
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             this.LogUtil.PutF(this.CommonStrings.START, this, this.METHOD_ADD_TABLES)
-            stringBuffer.Append(UserEntityFactory_GetInstance().CreateTable())
-            stringBuffer.Append(StoreFrontsEntityFactory_GetInstance().GetStoreFrontsEntityInstance().CreateTable())
-            stringBuffer.Append(BillingAddressesEntityFactory_GetInstance().GetInstance(this.StringUtil.EMPTY_STRING).CreateTable())
-            stringBuffer.Append(ShippingAddressesEntityFactory_GetInstance().GetInstance(this.StringUtil.EMPTY_STRING).CreateTable())
-            stringBuffer.Append(PaymentEntityFactory_GetInstance().GetPaymentEntityInstance().CreateTable())
-            stringBuffer.Append(QuoteRequestEntityFactory_GetInstance().GetQuoteRequestEntityInstance().CreateTable())
-            stringBuffer.Append(OrderHistoryEntityFactory_GetInstance().CreateTable())
-            stringBuffer.Append(OrderItemsEntityFactory_GetInstance().CreateTable())
-            stringBuffer.Append(TransactionEntityFactory_GetInstance().GetTransactionEntityInstance().CreateTable())
-            stringBuffer.Append(TransactionResultEntityFactory_GetInstance().GetTransactionResultEntityInstance().CreateTable())
-            stringBuffer.Append(PaymentGatewayEntityFactory_GetInstance().CreateTable())
-            stringBuffer.Append(InventoryEntityFactory_GetInstance().GetInventoryEntityInstance().CreateTable())
-            stringBuffer.Append(NewInitInfoEntity().CreateTable())
-            stringBuffer.Append(LogTableEntityFactory_GetInstance().GetLogTableEntityInstance().CreateTable())
-            stringBuffer.Append(StaticPagesEntityFactory_GetInstance().GetStaticPagesEntityInstance().CreateTable())
-            stringBuffer.Append(TransformInfoEntityBuilder_GetInstance().CreateTable())
-            this.LogUtil.PutF(fmt.Sprint(AbDatabaseManagement_ADD_TABLES_RESULTS_LABEL) + fmt.Sprint(stringBuffer), this, this.METHOD_ADD_TABLES)
+            stringBuffer.Append(UserEntityFactory_GetInstance().CreateTable_Java())
+            stringBuffer.Append(StoreFrontsEntityFactory_GetInstance().GetStoreFrontsEntityInstance().CreateTable_Java())
+            stringBuffer.Append(BillingAddressesEntityFactory_GetInstance().GetInstance(this.StringUtil.EMPTY_STRING).CreateTable_Java())
+            stringBuffer.Append(ShippingAddressesEntityFactory_GetInstance().GetInstance(this.StringUtil.EMPTY_STRING).CreateTable_Java())
+            stringBuffer.Append(PaymentEntityFactory_GetInstance().GetPaymentEntityInstance().CreateTable_Java())
+            stringBuffer.Append(QuoteRequestEntityFactory_GetInstance().GetQuoteRequestEntityInstance().CreateTable_Java())
+            stringBuffer.Append(OrderHistoryEntityFactory_GetInstance().CreateTable_Java())
+            stringBuffer.Append(OrderItemsEntityFactory_GetInstance().CreateTable_Java())
+            stringBuffer.Append(TransactionEntityFactory_GetInstance().GetTransactionEntityInstance().CreateTable_Java())
+            stringBuffer.Append(TransactionResultEntityFactory_GetInstance().GetTransactionResultEntityInstance().CreateTable_Java())
+            stringBuffer.Append(PaymentGatewayEntityFactory_GetInstance().CreateTable_Java())
+            stringBuffer.Append(InventoryEntityFactory_GetInstance().GetInventoryEntityInstance().CreateTable_Java())
+            stringBuffer.Append(NewInitInfoEntity().CreateTable_Java())
+            stringBuffer.Append(LogTableEntityFactory_GetInstance().GetLogTableEntityInstance().CreateTable_Java())
+            stringBuffer.Append(StaticPagesEntityFactory_GetInstance().GetStaticPagesEntityInstance().CreateTable_Java())
+            stringBuffer.Append(TransformInfoEntityBuilder_GetInstance().CreateTable_Java())
+            this.LogUtil.PutF(this.ADD_TABLES_RESULTS_LABEL + fmt.Sprint(stringBuffer), this, this.METHOD_ADD_TABLES)
             tryControl1, tryResult1 = 1, true; return
             return
         }(); tryControl1 == 1 {

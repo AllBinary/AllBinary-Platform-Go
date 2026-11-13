@@ -80,71 +80,71 @@ func (this *BasicItemValidation) IsValid() bool {
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
-            if this.ItemInterface.GetId() == nil || len(this.ItemInterface.GetId()) < 1 || len(this.ItemInterface.GetId()) > AbSqlData_MAXNUM {
+            if this.ItemInterface.GetId() == "" || len(this.ItemInterface.GetId()) < 1 || len(this.ItemInterface.GetId()) > AbSqlData_MAXNUM {
                 tryControl1, tryResult1 = 1, false; return
             }
             var stringValidationUtil *StringValidationUtil = StringValidationUtil_GetInstance(); _ = stringValidationUtil
-            if this.ItemInterface.GetId() != nil && !stringValidationUtil.IsNumber(this.ItemInterface.GetId()) {
+            if this.ItemInterface.GetId() != "" && !stringValidationUtil.IsNumber(this.ItemInterface.GetId()) {
                 tryControl1, tryResult1 = 1, false; return
             }
-            if this.ItemInterface.GetNumber() == nil || len(this.ItemInterface.GetNumber()) < 1 || len(this.ItemInterface.GetNumber()) > AbSqlData_MAXNUM {
+            if this.ItemInterface.GetNumber() == "" || len(this.ItemInterface.GetNumber()) < 1 || len(this.ItemInterface.GetNumber()) > AbSqlData_MAXNUM {
                 tryControl1, tryResult1 = 1, false; return
             }
-            if this.ItemInterface.GetNumber() != nil && !stringValidationUtil.IsNumber(this.ItemInterface.GetNumber()) {
+            if this.ItemInterface.GetNumber() != "" && !stringValidationUtil.IsNumber(this.ItemInterface.GetNumber()) {
                 tryControl1, tryResult1 = 1, false; return
             }
-            if this.ItemInterface.GetInBaskets() == nil || len(this.ItemInterface.GetInBaskets()) < 1 || len(this.ItemInterface.GetInBaskets()) > AbSqlData_MAXNUM {
+            if this.ItemInterface.GetInBaskets() == "" || len(this.ItemInterface.GetInBaskets()) < 1 || len(this.ItemInterface.GetInBaskets()) > AbSqlData_MAXNUM {
                 tryControl1, tryResult1 = 1, false; return
             }
-            if this.ItemInterface.GetInBaskets() != nil && !stringValidationUtil.IsNumber(this.ItemInterface.GetInBaskets()) {
+            if this.ItemInterface.GetInBaskets() != "" && !stringValidationUtil.IsNumber(this.ItemInterface.GetInBaskets()) {
                 tryControl1, tryResult1 = 1, false; return
             }
-            if this.ItemInterface.GetWeight() == nil || len(this.ItemInterface.GetWeight()) < 1 || len(this.ItemInterface.GetWeight()) > this.MAXWEIGHT {
+            if this.ItemInterface.GetWeight() == "" || len(this.ItemInterface.GetWeight()) < 1 || len(this.ItemInterface.GetWeight()) > this.MAXWEIGHT {
                 tryControl1, tryResult1 = 1, false; return
             }
-            if this.ItemInterface.GetWeight() != nil && !stringValidationUtil.IsNumber(this.ItemInterface.GetWeight()) {
+            if this.ItemInterface.GetWeight() != "" && !stringValidationUtil.IsNumber(this.ItemInterface.GetWeight()) {
                 tryControl1, tryResult1 = 1, false; return
             }
-            if this.ItemInterface.GetEnabled() == nil || len(this.ItemInterface.GetEnabled()) < 1 || len(this.ItemInterface.GetEnabled()) > AbSqlData_MAXSTRING {
+            if this.ItemInterface.GetEnabled() == "" || len(this.ItemInterface.GetEnabled()) < 1 || len(this.ItemInterface.GetEnabled()) > AbSqlData_MAXSTRING {
                 tryControl1, tryResult1 = 1, false; return
             }
-            if this.ItemInterface.GetNewOrUsed() == nil || len(this.ItemInterface.GetNewOrUsed()) < 1 || len(this.ItemInterface.GetNewOrUsed()) > AbSqlData_MAXSTRING {
+            if this.ItemInterface.GetNewOrUsed() == "" || len(this.ItemInterface.GetNewOrUsed()) < 1 || len(this.ItemInterface.GetNewOrUsed()) > AbSqlData_MAXSTRING {
                 tryControl1, tryResult1 = 1, false; return
             }
-            if this.ItemInterface.GetSummary() == nil || len(this.ItemInterface.GetSummary()) < 1 || len(this.ItemInterface.GetSummary()) > AbSqlData_MAXSTRING {
+            if this.ItemInterface.GetSummary() == "" || len(this.ItemInterface.GetSummary()) < 1 || len(this.ItemInterface.GetSummary()) > AbSqlData_MAXSTRING {
                 tryControl1, tryResult1 = 1, false; return
             }
-            if this.ItemInterface.GetDescription() == nil || len(this.ItemInterface.GetDescription()) < 1 || len(this.ItemInterface.GetDescription()) > AbSqlData_MAXBLOB {
+            if this.ItemInterface.GetDescription() == "" || len(this.ItemInterface.GetDescription()) < 1 || len(this.ItemInterface.GetDescription()) > AbSqlData_MAXBLOB {
                 tryControl1, tryResult1 = 1, false; return
             }
-            if this.ItemInterface.GetKeywords() == nil || len(this.ItemInterface.GetKeywords()) < 1 || len(this.ItemInterface.GetKeywords()) > AbSqlData_MAXSTRING {
+            if this.ItemInterface.GetKeywords() == "" || len(this.ItemInterface.GetKeywords()) < 1 || len(this.ItemInterface.GetKeywords()) > AbSqlData_MAXSTRING {
                 tryControl1, tryResult1 = 1, false; return
             }
-            if this.ItemInterface.GetCategory() == nil || len(this.ItemInterface.GetCategory()) < 1 || len(this.ItemInterface.GetCategory()) > AbSqlData_MAXSTRING {
+            if this.ItemInterface.GetCategory() == "" || len(this.ItemInterface.GetCategory()) < 1 || len(this.ItemInterface.GetCategory()) > AbSqlData_MAXSTRING {
                 tryControl1, tryResult1 = 1, false; return
             }
-            if this.ItemInterface.GetType() == nil || len(this.ItemInterface.GetType()) < 1 || len(this.ItemInterface.GetType()) > AbSqlData_MAXSTRING {
+            if this.ItemInterface.GetType() == "" || len(this.ItemInterface.GetType()) < 1 || len(this.ItemInterface.GetType()) > AbSqlData_MAXSTRING {
                 tryControl1, tryResult1 = 1, false; return
             }
             if this.ItemInterface.GetPrice() == nil || !this.ItemInterface.GetPrice().IsValid() {
                 tryControl1, tryResult1 = 1, false; return
             }
-            if this.ItemInterface.GetCustoms() == nil || len(this.ItemInterface.GetCustoms()) < 1 || len(this.ItemInterface.GetCustoms()) > AbSqlData_MAXNUM {
+            if this.ItemInterface.GetCustoms() == "" || len(this.ItemInterface.GetCustoms()) < 1 || len(this.ItemInterface.GetCustoms()) > AbSqlData_MAXNUM {
                 tryControl1, tryResult1 = 1, false; return
             }
-            if this.ItemInterface.GetDownloads() == nil || len(this.ItemInterface.GetDownloads()) < 1 || len(this.ItemInterface.GetDownloads()) > AbSqlData_MAXNUM {
+            if this.ItemInterface.GetDownloads() == "" || len(this.ItemInterface.GetDownloads()) < 1 || len(this.ItemInterface.GetDownloads()) > AbSqlData_MAXNUM {
                 tryControl1, tryResult1 = 1, false; return
             }
-            if this.ItemInterface.GetGroups() == nil || len(this.ItemInterface.GetGroups()) < 1 || len(this.ItemInterface.GetGroups()) > AbSqlData_MAXNUM {
+            if this.ItemInterface.GetGroups() == "" || len(this.ItemInterface.GetGroups()) < 1 || len(this.ItemInterface.GetGroups()) > AbSqlData_MAXNUM {
                 tryControl1, tryResult1 = 1, false; return
             }
-            if this.ItemInterface.GetOptions() == nil || len(this.ItemInterface.GetOptions()) < 1 || len(this.ItemInterface.GetOptions()) > AbSqlData_MAXNUM {
+            if this.ItemInterface.GetOptions() == "" || len(this.ItemInterface.GetOptions()) < 1 || len(this.ItemInterface.GetOptions()) > AbSqlData_MAXNUM {
                 tryControl1, tryResult1 = 1, false; return
             }
-            if this.ItemInterface.GetPermissions() == nil || len(this.ItemInterface.GetPermissions()) < 1 || len(this.ItemInterface.GetPermissions()) > AbSqlData_MAXNUM {
+            if this.ItemInterface.GetPermissions() == "" || len(this.ItemInterface.GetPermissions()) < 1 || len(this.ItemInterface.GetPermissions()) > AbSqlData_MAXNUM {
                 tryControl1, tryResult1 = 1, false; return
             }
-            if this.ItemInterface.GetSpecials() == nil || len(this.ItemInterface.GetSpecials()) < 1 || len(this.ItemInterface.GetSpecials()) > AbSqlData_MAXNUM {
+            if this.ItemInterface.GetSpecials() == "" || len(this.ItemInterface.GetSpecials()) < 1 || len(this.ItemInterface.GetSpecials()) > AbSqlData_MAXNUM {
                 tryControl1, tryResult1 = 1, false; return
             }
             tryControl1, tryResult1 = 1, true; return
@@ -169,71 +169,71 @@ func (this *BasicItemValidation) ValidationInfo() string {
                 }
             }()
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-            if this.ItemInterface.GetId() == nil || len(this.ItemInterface.GetId()) < 1 || len(this.ItemInterface.GetId()) > AbSqlData_MAXNUM {
+            if this.ItemInterface.GetId() == "" || len(this.ItemInterface.GetId()) < 1 || len(this.ItemInterface.GetId()) > AbSqlData_MAXNUM {
                 stringBuffer.Append("Id is invalid. Must be number < " + fmt.Sprint(AbSqlData_MAXNUM) + " and > 0 digits.<br />")
             }
             var stringValidationUtil *StringValidationUtil = StringValidationUtil_GetInstance(); _ = stringValidationUtil
-            if this.ItemInterface.GetId() != nil && !stringValidationUtil.IsNumber(this.ItemInterface.GetId()) {
+            if this.ItemInterface.GetId() != "" && !stringValidationUtil.IsNumber(this.ItemInterface.GetId()) {
                 stringBuffer.Append("Id is invalid. Must be > 0.<br />")
             }
-            if this.ItemInterface.GetNumber() == nil || len(this.ItemInterface.GetNumber()) < 1 || len(this.ItemInterface.GetNumber()) > AbSqlData_MAXNUM {
+            if this.ItemInterface.GetNumber() == "" || len(this.ItemInterface.GetNumber()) < 1 || len(this.ItemInterface.GetNumber()) > AbSqlData_MAXNUM {
                 stringBuffer.Append("Number of items is invalid. Must be number < " + fmt.Sprint(AbSqlData_MAXNUM) + " and > 0 digits.<br />")
             }
-            if this.ItemInterface.GetNumber() != nil && !stringValidationUtil.IsNumber(this.ItemInterface.GetNumber()) {
+            if this.ItemInterface.GetNumber() != "" && !stringValidationUtil.IsNumber(this.ItemInterface.GetNumber()) {
                 stringBuffer.Append("Number of items value is not a valid number.<br />")
             }
-            if this.ItemInterface.GetInBaskets() == nil || len(this.ItemInterface.GetInBaskets()) < 1 || len(this.ItemInterface.GetInBaskets()) > AbSqlData_MAXNUM {
+            if this.ItemInterface.GetInBaskets() == "" || len(this.ItemInterface.GetInBaskets()) < 1 || len(this.ItemInterface.GetInBaskets()) > AbSqlData_MAXNUM {
                 stringBuffer.Append("Number in baskets is invalid. Must be < " + fmt.Sprint(AbSqlData_MAXNUM) + " and > 0 digits.<br />")
             }
-            if this.ItemInterface.GetInBaskets() != nil && !stringValidationUtil.IsNumber(this.ItemInterface.GetInBaskets()) {
+            if this.ItemInterface.GetInBaskets() != "" && !stringValidationUtil.IsNumber(this.ItemInterface.GetInBaskets()) {
                 stringBuffer.Append("In Baskets value is not a valid number.<br />")
             }
-            if this.ItemInterface.GetWeight() == nil || len(this.ItemInterface.GetWeight()) < 1 || len(this.ItemInterface.GetWeight()) > this.MAXWEIGHT {
+            if this.ItemInterface.GetWeight() == "" || len(this.ItemInterface.GetWeight()) < 1 || len(this.ItemInterface.GetWeight()) > this.MAXWEIGHT {
                 stringBuffer.Append("Weight value is invalid. Must be < " + fmt.Sprint(this.MAXWEIGHT) + " and > 0 digits.<br />")
             }
-            if this.ItemInterface.GetWeight() != nil && !stringValidationUtil.IsNumber(this.ItemInterface.GetWeight()) {
+            if this.ItemInterface.GetWeight() != "" && !stringValidationUtil.IsNumber(this.ItemInterface.GetWeight()) {
                 stringBuffer.Append("Weight value is not a valid number.<br />")
             }
-            if this.ItemInterface.GetEnabled() == nil || len(this.ItemInterface.GetEnabled()) < 1 || len(this.ItemInterface.GetEnabled()) > AbSqlData_MAXSTRING {
+            if this.ItemInterface.GetEnabled() == "" || len(this.ItemInterface.GetEnabled()) < 1 || len(this.ItemInterface.GetEnabled()) > AbSqlData_MAXSTRING {
                 stringBuffer.Append("For Sale value is invalid. Must be < " + fmt.Sprint(AbSqlData_MAXSTRING) + " and > 0 characters long.<br />")
             }
-            if this.ItemInterface.GetNewOrUsed() == nil || len(this.ItemInterface.GetNewOrUsed()) < 1 || len(this.ItemInterface.GetNewOrUsed()) > AbSqlData_MAXSTRING {
+            if this.ItemInterface.GetNewOrUsed() == "" || len(this.ItemInterface.GetNewOrUsed()) < 1 || len(this.ItemInterface.GetNewOrUsed()) > AbSqlData_MAXSTRING {
                 stringBuffer.Append("New Or Used value is invalid. Must be < " + fmt.Sprint(AbSqlData_MAXSTRING) + " and > 0 characters long.<br />")
             }
-            if this.ItemInterface.GetSummary() == nil || len(this.ItemInterface.GetSummary()) < 1 || len(this.ItemInterface.GetSummary()) > AbSqlData_MAXSTRING {
+            if this.ItemInterface.GetSummary() == "" || len(this.ItemInterface.GetSummary()) < 1 || len(this.ItemInterface.GetSummary()) > AbSqlData_MAXSTRING {
                 stringBuffer.Append("Summary value is invalid. Must be < " + fmt.Sprint(AbSqlData_MAXSTRING) + " and > 0 characters long.<br />")
             }
-            if this.ItemInterface.GetDescription() == nil || len(this.ItemInterface.GetDescription()) < 1 || len(this.ItemInterface.GetDescription()) > AbSqlData_MAXBLOB {
+            if this.ItemInterface.GetDescription() == "" || len(this.ItemInterface.GetDescription()) < 1 || len(this.ItemInterface.GetDescription()) > AbSqlData_MAXBLOB {
                 stringBuffer.Append("Description value is invalid. Must be < " + fmt.Sprint(AbSqlData_MAXBLOB) + " and > 0 characters long.<br />")
             }
-            if this.ItemInterface.GetKeywords() == nil || len(this.ItemInterface.GetKeywords()) < 1 || len(this.ItemInterface.GetKeywords()) > AbSqlData_MAXSTRING {
+            if this.ItemInterface.GetKeywords() == "" || len(this.ItemInterface.GetKeywords()) < 1 || len(this.ItemInterface.GetKeywords()) > AbSqlData_MAXSTRING {
                 stringBuffer.Append("Keywords value is invalid. Must be < " + fmt.Sprint(AbSqlData_MAXSTRING) + " and > 0 characters long.<br />")
             }
-            if this.ItemInterface.GetCategory() == nil || len(this.ItemInterface.GetCategory()) < 1 || len(this.ItemInterface.GetCategory()) > AbSqlData_MAXSTRING {
+            if this.ItemInterface.GetCategory() == "" || len(this.ItemInterface.GetCategory()) < 1 || len(this.ItemInterface.GetCategory()) > AbSqlData_MAXSTRING {
                 stringBuffer.Append("Category value is invalid. Must be < " + fmt.Sprint(AbSqlData_MAXSTRING) + " and > 0 characters long.<br />")
             }
-            if this.ItemInterface.GetType() == nil || len(this.ItemInterface.GetType()) < 1 || len(this.ItemInterface.GetType()) > AbSqlData_MAXSTRING {
+            if this.ItemInterface.GetType() == "" || len(this.ItemInterface.GetType()) < 1 || len(this.ItemInterface.GetType()) > AbSqlData_MAXSTRING {
                 stringBuffer.Append("Type value is invalid. Must be < " + fmt.Sprint(AbSqlData_MAXSTRING) + " and > 0 characters long.<br />")
             }
             if this.ItemInterface.GetPrice() == nil || !this.ItemInterface.GetPrice().IsValid() {
                 stringBuffer.Append("Price value is invalid. Must be < " + fmt.Sprint(this.MAXPRICE) + " and > 0 in length.<br />")
             }
-            if this.ItemInterface.GetCustoms() == nil || len(this.ItemInterface.GetCustoms()) < 1 || len(this.ItemInterface.GetCustoms()) > AbSqlData_MAXNUM {
+            if this.ItemInterface.GetCustoms() == "" || len(this.ItemInterface.GetCustoms()) < 1 || len(this.ItemInterface.GetCustoms()) > AbSqlData_MAXNUM {
                 stringBuffer.Append("Custom items value is invalid. Must be number < " + fmt.Sprint(AbSqlData_MAXNUM) + " and > 0 digits.<br />")
             }
-            if this.ItemInterface.GetDownloads() == nil || len(this.ItemInterface.GetDownloads()) < 1 || len(this.ItemInterface.GetDownloads()) > AbSqlData_MAXNUM {
+            if this.ItemInterface.GetDownloads() == "" || len(this.ItemInterface.GetDownloads()) < 1 || len(this.ItemInterface.GetDownloads()) > AbSqlData_MAXNUM {
                 stringBuffer.Append("Downloadable item value is invalid. Must be number < " + fmt.Sprint(AbSqlData_MAXNUM) + " and > 0 digits.<br />")
             }
-            if this.ItemInterface.GetGroups() == nil || len(this.ItemInterface.GetGroups()) < 1 || len(this.ItemInterface.GetGroups()) > AbSqlData_MAXNUM {
+            if this.ItemInterface.GetGroups() == "" || len(this.ItemInterface.GetGroups()) < 1 || len(this.ItemInterface.GetGroups()) > AbSqlData_MAXNUM {
                 stringBuffer.Append("Group item value is invalid. Must be number < " + fmt.Sprint(AbSqlData_MAXNUM) + " and > 0 digits.<br />")
             }
-            if this.ItemInterface.GetOptions() == nil || len(this.ItemInterface.GetOptions()) < 1 || len(this.ItemInterface.GetOptions()) > AbSqlData_MAXNUM {
+            if this.ItemInterface.GetOptions() == "" || len(this.ItemInterface.GetOptions()) < 1 || len(this.ItemInterface.GetOptions()) > AbSqlData_MAXNUM {
                 stringBuffer.Append("Option item value is invalid. Must be number < " + fmt.Sprint(AbSqlData_MAXNUM) + " and > 0 digits.<br />")
             }
-            if this.ItemInterface.GetPermissions() == nil || len(this.ItemInterface.GetPermissions()) < 1 || len(this.ItemInterface.GetPermissions()) > AbSqlData_MAXNUM {
+            if this.ItemInterface.GetPermissions() == "" || len(this.ItemInterface.GetPermissions()) < 1 || len(this.ItemInterface.GetPermissions()) > AbSqlData_MAXNUM {
                 stringBuffer.Append("Permission item value is invalid. Must be number < " + fmt.Sprint(AbSqlData_MAXNUM) + " and > 0 digits.<br />")
             }
-            if this.ItemInterface.GetSpecials() == nil || len(this.ItemInterface.GetSpecials()) < 1 || len(this.ItemInterface.GetSpecials()) > AbSqlData_MAXNUM {
+            if this.ItemInterface.GetSpecials() == "" || len(this.ItemInterface.GetSpecials()) < 1 || len(this.ItemInterface.GetSpecials()) > AbSqlData_MAXNUM {
                 stringBuffer.Append("Special item value is invalid. Must be number < " + fmt.Sprint(AbSqlData_MAXNUM) + " and > 0 digits.<br />")
             }
             tryControl1, tryResult1 = 1, fmt.Sprint(stringBuffer); return

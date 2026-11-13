@@ -84,13 +84,13 @@ func NewRecordStoreHighScores(abeClientInformation AbeClientInformationInterface
 
 // synchronized
 func RecordStoreHighScores_GetInstance(abeClientInformation AbeClientInformationInterface, gameInfo *GameInfo, highScoreName string, heading string, columnTwoHeading string, recordComparatorInterface RecordComparator) IHighScores {
-        var highScoresCanBeNull any = RecordStoreHighScores_HashTable.Get(any(highScoreName).(any)); _ = highScoresCanBeNull
+        var highScoresCanBeNull any = RecordStoreHighScores_HashTable.Get(func() any { value := any(highScoreName); if value == nil { var zero any; return zero }; return value.(any) }()); _ = highScoresCanBeNull
         if highScoresCanBeNull == nil {
             var highScores IHighScores = NewRecordStoreHighScores(abeClientInformation, gameInfo, highScoreName, heading, columnTwoHeading, recordComparatorInterface); _ = highScores
             RecordStoreHighScores_HashTable.Put(highScores.GetName(), highScores)
             return highScores
         }
-        return any(highScoresCanBeNull).(IHighScores)
+        return func() IHighScores { value := any(highScoresCanBeNull); if value == nil { var zero IHighScores; return zero }; return value.(IHighScores) }()
 }
 
 
@@ -170,7 +170,7 @@ func (this *RecordStoreHighScores) RemoveLowestHighScore() {
             }()
             recordStore = RecordStore_OpenRecordStore(this.GetRecordId(this.AbeClientInformation), true)
             var recordEnum RecordEnumeration = recordStore.EnumerateRecords(NullRecordFilter_NULL_RECORD_FILTER, NullRecordComparator_NULL_RECORD_COMPARATOR, true); _ = recordEnum
-            var scoreComparator *ScoreComparator = (any(this.RecordComparatorInterface).(*ScoreComparator)); _ = scoreComparator
+            var scoreComparator *ScoreComparator = (func() *ScoreComparator { value := any(this.RecordComparatorInterface); if value == nil { var zero *ScoreComparator; return zero }; return value.(*ScoreComparator) }()); _ = scoreComparator
             var bestHighScore *HighScore = NewHighScore(-1, "none", GameInfo_NONE, scoreComparator.GetBestScore()); _ = bestHighScore
             var recordAsBytes []int8; _ = recordAsBytes
             var byteArrayInputStream *ByteArrayInputStream; _ = byteArrayInputStream
@@ -254,7 +254,7 @@ func (this *RecordStoreHighScores) Load() {
                         var size int = list.Size(); _ = size
                         var lastIndex int = size; _ = lastIndex
                         for index := int(0); index < size; index++ {
-                            var highScore *HighScore = any(list.BasicArrayList_().ObjectArray[index]).(*HighScore); _ = highScore
+                            var highScore *HighScore = func() *HighScore { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero *HighScore; return zero }; return value.(*HighScore) }(); _ = highScore
                             if this.RecordComparatorInterface.Compare(newHighScore.GetAsBytes(), highScore.GetAsBytes()) == RecordComparator_PRECEDES {
                                 lastIndex = index
                                 break
@@ -303,7 +303,7 @@ func (this *RecordStoreHighScores) IsBestScore(newHighScore *HighScore) bool {
                 var list IBasicArrayList = this.GetList(); _ = list
                 var size int = list.Size(); _ = size
                 for index := int(0); index < size; index++ {
-                    var highScore *HighScore = any(list.BasicArrayList_().ObjectArray[index]).(*HighScore); _ = highScore
+                    var highScore *HighScore = func() *HighScore { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero *HighScore; return zero }; return value.(*HighScore) }(); _ = highScore
                     if this.RecordComparatorInterface.Compare(newHighScore.GetAsBytes(), highScore.GetAsBytes()) == RecordComparator_FOLLOWS {
                         this.LogUtil.PutF("Obtained a High Score", this, "isBestScore")
                         tryControl1, tryResult1 = 1, true; return
@@ -326,7 +326,7 @@ func (this *RecordStoreHighScores) ToString() string {
         var list IBasicArrayList = this.GetList(); _ = list
         var size int = list.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var highScore *HighScore = any(list.BasicArrayList_().ObjectArray[index]).(*HighScore); _ = highScore
+            var highScore *HighScore = func() *HighScore { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero *HighScore; return zero }; return value.(*HighScore) }(); _ = highScore
             stringBuffer.Append(highScore.GetScoreString())
             stringBuffer.Append(CommonSeps_GetInstance().COMMA_SEP)
         }

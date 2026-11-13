@@ -51,7 +51,7 @@ type ContextTransformer struct {
 func NewContextTransformer(abeClientInformation AbeClientInformationInterface, transformInfoInterface TransformInfoInterface) *ContextTransformer {
     this := &ContextTransformer{}
         this.BasicTransformer = *NewBasicTransformer(abeClientInformation, transformInfoInterface)
-        this.SetURIResolver(any(NewContextUriResolver(any(this.GetURIResolver()).(*BasicUriResolver))).(*URIResolver))
+        this.SetURIResolver(func() *URIResolver { value := any(NewContextUriResolver(func() *BasicUriResolver { value := any(this.GetURIResolver()); if value == nil { var zero *BasicUriResolver; return zero }; return value.(*BasicUriResolver) }())); if value == nil { var zero *URIResolver; return zero }; return value.(*URIResolver) }())
     return this
 }
 

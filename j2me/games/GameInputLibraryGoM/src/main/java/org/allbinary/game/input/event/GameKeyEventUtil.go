@@ -54,7 +54,7 @@ func NewGameKeyEventUtil() *GameKeyEventUtil {
 
 
 func GameKeyEventUtil_GetKey(anyType any) int {
-        var gameKeyEvent *GameKeyEvent = any(anyType).(*GameKeyEvent); _ = gameKeyEvent
+        var gameKeyEvent *GameKeyEvent = func() *GameKeyEvent { value := any(anyType); if value == nil { var zero *GameKeyEvent; return zero }; return value.(*GameKeyEvent) }(); _ = gameKeyEvent
         return gameKeyEvent.GetKey()
 }
 

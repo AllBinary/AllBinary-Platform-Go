@@ -123,8 +123,8 @@ func (this *TestableTimeTypeUtil) initFields() {
 }
     
 
-    func NewTimeTypeTest(hour int) *TimeTypeTest {
-        this := &TimeTypeTest{}
+    func NewTestableTimeTypeUtil(hour int) *TestableTimeTypeUtil {
+        this := &TestableTimeTypeUtil{}
         this.TimeTypeUtil = *NewTimeTypeUtil()
         this.initFields()
             this.Hour = hour
@@ -132,7 +132,7 @@ func (this *TestableTimeTypeUtil) initFields() {
     }
     
 
-    func (this *TimeTypeTest) GetHourOfDay() int {
+    func (this *TestableTimeTypeUtil) GetHourOfDay() int {
             return this.Hour
     }
 

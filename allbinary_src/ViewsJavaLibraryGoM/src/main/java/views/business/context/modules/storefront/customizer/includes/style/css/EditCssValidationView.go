@@ -119,3 +119,9 @@ func (this *EditCssValidationView) ToValidationInfoNode(document *Document) *Nod
         return nil
 }
 
+
+// throws Exception
+func (this *EditCssValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.CssCustomizerView.GetTransformInfoInterface()
+}
+

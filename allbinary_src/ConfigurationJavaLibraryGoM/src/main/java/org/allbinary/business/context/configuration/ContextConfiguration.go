@@ -76,7 +76,7 @@ func NewContextConfiguration_1() *ContextConfiguration {
     this := &ContextConfiguration{}
     this.initFields()
         this.LogUtil.PutF(this.CommonStrings.START, this, "ContextConfiguration")
-        this.SetEmailServerConfigurationInterface(any(NewEmailServerConfiguration()).(EmailServerConfigurationInterface))
+        this.SetEmailServerConfigurationInterface(func() EmailServerConfigurationInterface { value := any(NewEmailServerConfiguration()); if value == nil { var zero EmailServerConfigurationInterface; return zero }; return value.(EmailServerConfigurationInterface) }())
     return this
 }
 
@@ -85,7 +85,7 @@ func NewContextConfiguration_2(hashMap *HashMap) *ContextConfiguration {
     this := &ContextConfiguration{}
     this.initFields()
         this.LogUtil.PutF(this.CommonStrings.START, this, "ContextConfiguration(HashMap)")
-        this.SetEmailServerConfigurationInterface(any(NewEmailServerConfiguration(hashMap)).(EmailServerConfigurationInterface))
+        this.SetEmailServerConfigurationInterface(func() EmailServerConfigurationInterface { value := any(NewEmailServerConfiguration(hashMap)); if value == nil { var zero EmailServerConfigurationInterface; return zero }; return value.(EmailServerConfigurationInterface) }())
     return this
 }
 

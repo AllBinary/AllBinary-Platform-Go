@@ -101,8 +101,8 @@ func NewAllBinaryHTMLImageRotationAnimation(originalImage IImage, image IImage, 
 
 
 func (this *AllBinaryHTMLImageRotationAnimation) GetCanvasSurface(image IImage) *CanvasSurface {
-        var htmlImage *PlaynMutableImage = any(image).(*PlaynMutableImage); _ = htmlImage
-        var canvasImage *CanvasImage = any(htmlImage.GetImage()).(*CanvasImage); _ = canvasImage
+        var htmlImage *PlaynMutableImage = func() *PlaynMutableImage { value := any(image); if value == nil { var zero *PlaynMutableImage; return zero }; return value.(*PlaynMutableImage) }(); _ = htmlImage
+        var canvasImage *CanvasImage = func() *CanvasImage { value := any(htmlImage.GetImage()); if value == nil { var zero *CanvasImage; return zero }; return value.(*CanvasImage) }(); _ = canvasImage
         var canvasSurface *CanvasSurface = htmlImage.GetCanvasSurface(canvasImage); _ = canvasSurface
         canvasSurface.Translate(this.OriginalImage.GetWidth() / 2, this.OriginalImage.GetHeight() / 2)
         return canvasSurface

@@ -67,7 +67,7 @@ func (this *GameNotificationEventHandler) RemoveAllListeners() {
         var eventListenerInterface EventListenerInterface = NullEventListener_NULL_EVENT_LISTENER; _ = eventListenerInterface
         var list IBasicArrayList = this.EventListenerInterfaceList; _ = list
         if list.Size() > 0 {
-            eventListenerInterface = any(list.BasicArrayList_().ObjectArray[0]).(EventListenerInterface)
+            eventListenerInterface = func() EventListenerInterface { value := any(list.BasicArrayList_().ObjectArray[0]); if value == nil { var zero EventListenerInterface; return zero }; return value.(EventListenerInterface) }()
         }
         this.BasicEventHandler.RemoveAllListeners()
         if eventListenerInterface != NullEventListener_NULL_EVENT_LISTENER {
@@ -86,7 +86,7 @@ func (this *GameNotificationEventHandler) Process(eventObject IAllBinaryEventObj
         if !this.Enabled {
             return
         }
-        var gameNotificationListenerInterface GameNotificationListenerInterface = any(eventListenerInterface).(GameNotificationListenerInterface); _ = gameNotificationListenerInterface
-        gameNotificationListenerInterface.OnGameNotificationEvent(any(eventObject).(*GameNotificationEvent))
+        var gameNotificationListenerInterface GameNotificationListenerInterface = func() GameNotificationListenerInterface { value := any(eventListenerInterface); if value == nil { var zero GameNotificationListenerInterface; return zero }; return value.(GameNotificationListenerInterface) }(); _ = gameNotificationListenerInterface
+        gameNotificationListenerInterface.OnGameNotificationEvent(func() *GameNotificationEvent { value := any(eventObject); if value == nil { var zero *GameNotificationEvent; return zero }; return value.(*GameNotificationEvent) }())
 }
 

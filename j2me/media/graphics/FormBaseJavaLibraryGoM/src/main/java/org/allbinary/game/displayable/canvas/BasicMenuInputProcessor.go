@@ -96,7 +96,7 @@ func (this *BasicMenuInputProcessor) SetCanvas(canvas IMyCanvas) {
 
 
 func (this *BasicMenuInputProcessor) GetCanvas() IMyCanvas {
-        return any(this.Canvas).(IMyCanvas)
+        return func() IMyCanvas { value := any(this.Canvas); if value == nil { var zero IMyCanvas; return zero }; return value.(IMyCanvas) }()
 }
 
 

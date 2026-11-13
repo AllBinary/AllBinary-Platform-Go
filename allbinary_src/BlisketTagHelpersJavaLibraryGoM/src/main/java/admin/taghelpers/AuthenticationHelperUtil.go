@@ -70,7 +70,7 @@ func (this *AuthenticationHelperUtil) IsAuthorized(authenticationHelper *Authent
             this.LogUtil.PutF(fmt.Sprint(CommonLabels_GetInstance().START) + filePath, this, "isAuthorized()")
         }
         var endIndex int = HttpRequestUtil_GetInstance().GetLastSeparatorIndex(filePath); _ = endIndex
-        var fullPath IAbPath = NewAbPath(fmt.Sprint(URLGLOBALS.GetWebappPath()) + filePath[0:endIndex], StringUtil_GetInstance().EMPTY_STRING); _ = fullPath
+        var fullPath IAbPath = NewAbPath(URLGLOBALS_GetWebappPath() + filePath[0:endIndex], StringUtil_GetInstance().EMPTY_STRING); _ = fullPath
         var downloadFilePermissions *HttpFilePermissions = NewHttpFilePermissions(fullPath); _ = downloadFilePermissions
         var userRoles IBasicArrayList = downloadFilePermissions.GetUserRoles(); _ = userRoles
         var userRole IUserRole = authenticationHelper.GetRole(); _ = userRole

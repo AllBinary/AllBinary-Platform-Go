@@ -90,7 +90,7 @@ func NewCompleteMotionGestureInputEvent(name string, motionGestureInput *MotionG
             this.SetMotionGestureInput(motionGestureInput)
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }

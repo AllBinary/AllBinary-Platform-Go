@@ -111,7 +111,7 @@ func (this *TransformsGeneratorUtil) GenerateComponentsFromObjectConfig_2(abeCli
         }
         var size int = transformInfoObjectConfigComponentVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var transformInfoObjectConfigComponent ITransformInfoDomNode = any(transformInfoObjectConfigComponentVector.Get(index)).(ITransformInfoDomNode); _ = transformInfoObjectConfigComponent
+            var transformInfoObjectConfigComponent ITransformInfoDomNode = func() ITransformInfoDomNode { value := any(transformInfoObjectConfigComponentVector.Get(index)); if value == nil { var zero ITransformInfoDomNode; return zero }; return value.(ITransformInfoDomNode) }(); _ = transformInfoObjectConfigComponent
             TransformGeneratorUtil_GetInstance().Generate(abeClientInformation, transformInfoObjectConfigComponent, transformInfoInterface)
         }
         if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {

@@ -146,7 +146,7 @@ func NewOrder_2(storeName string, basket BasketInterface, id string, shippingTyp
 
 
 func (this *Order) IsIdValid() bool {
-        if this.GetId() == nil || strings.Compare(this.GetId(), StringUtil_GetInstance().EMPTY_STRING) == 0 || len(this.GetId()) > OrderHistoryData_MAXIDLEN || !StringValidationUtil_GetInstance().IsNumber(this.GetId()) {
+        if this.GetId() == "" || strings.Compare(this.GetId(), StringUtil_GetInstance().EMPTY_STRING) == 0 || len(this.GetId()) > OrderHistoryData_MAXIDLEN || !StringValidationUtil_GetInstance().IsNumber(this.GetId()) {
             return false
         }
         return true
@@ -160,7 +160,7 @@ func (this *Order) IsValid() bool {
 
 func (this *Order) GetIdValidationInfo() string {
         var EMPTY_STRING string = StringUtil_GetInstance().EMPTY_STRING; _ = EMPTY_STRING
-        if this.GetId() == nil || strings.Compare(this.GetId(), EMPTY_STRING) == 0 || len(this.GetId()) > OrderHistoryData_MAXIDLEN || !StringValidationUtil_GetInstance().IsNumber(this.GetId()) {
+        if this.GetId() == "" || strings.Compare(this.GetId(), EMPTY_STRING) == 0 || len(this.GetId()) > OrderHistoryData_MAXIDLEN || !StringValidationUtil_GetInstance().IsNumber(this.GetId()) {
             return "Please enter a valid order Id < " + fmt.Sprint(OrderHistoryData_MAXIDLEN) + " digits in length.<br>"
         }
         return EMPTY_STRING
@@ -300,8 +300,8 @@ func (this *Order) ToXmlNode(document *Document) *Node {
         var size int = len(keyArray); _ = size
         var node *Node = document.CreateElement(OrderData_ORDER); _ = node
         for i := int(0); i < size; i++ {
-            var name string = any(keyArray[i]).(string); _ = name
-            var value string = any(hashMap.Get(name)).(string); _ = value
+            var name string = func() string { value := any(keyArray[i]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = name
+            var value string = func() string { value := any(hashMap.Get(name)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = value
             value = StringUtil_GetInstance().GetNonNull(value)
             node.AppendChild(ModDomHelper_CreateNameValueNodes(document, name, value))
         }

@@ -64,7 +64,7 @@ func (this *BasicArrayListPool) Clear() {
 func (this *BasicArrayListPool) Remove(key any) CacheableInterface {
         var size int = this.Buffers.Size(); _ = size
         if size > 0 {
-            return any(this.Buffers.RemoveAt(size - 1)).(CacheableInterface)
+            return func() CacheableInterface { value := any(this.Buffers.RemoveAt(size - 1)); if value == nil { var zero CacheableInterface; return zero }; return value.(CacheableInterface) }()
         } else {
             return this.CacheableInterfaceFactoryInterface.GetInstance(key)
         }
@@ -74,7 +74,7 @@ func (this *BasicArrayListPool) Remove(key any) CacheableInterface {
 // throws Exception
 func (this *BasicArrayListPool) AddAll(usedList IBasicArrayList) {
         for index := int(usedList.Size()); Java_PreDecrement(&index) >= 0;  {
-            var anyType CacheableInterface = any(usedList.BasicArrayList_().ObjectArray[index]).(CacheableInterface); _ = anyType
+            var anyType CacheableInterface = func() CacheableInterface { value := any(usedList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero CacheableInterface; return zero }; return value.(CacheableInterface) }(); _ = anyType
             this.Add(anyType)
         }
         usedList.Clear()
@@ -84,7 +84,7 @@ func (this *BasicArrayListPool) AddAll(usedList IBasicArrayList) {
 // throws Exception
 func (this *BasicArrayListPool) ReleaseUsedBackToPool(usedList IBasicArrayList) {
         for index := int(usedList.Size()); Java_PreDecrement(&index) >= 0;  {
-            var list *BasicArrayListCacheable = any(usedList.BasicArrayList_().ObjectArray[index]).(*BasicArrayListCacheable); _ = list
+            var list *BasicArrayListCacheable = func() *BasicArrayListCacheable { value := any(usedList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero *BasicArrayListCacheable; return zero }; return value.(*BasicArrayListCacheable) }(); _ = list
             if list.Size() == 0 {
                 usedList.RemoveAt(index)
                 this.Add(list)

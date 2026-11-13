@@ -60,7 +60,7 @@ func (this *GraphicsPipeline) RotateTheta(aTheta float64) {
         var newVector IBasicArrayList = NewBasicArrayListD(); _ = newVector
         var size int = this.PointBasicArrayList.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var secondPoint IGPoint = any(this.PointBasicArrayList.Get(index)).(IGPoint); _ = secondPoint
+            var secondPoint IGPoint = func() IGPoint { value := any(this.PointBasicArrayList.Get(index)); if value == nil { var zero IGPoint; return zero }; return value.(IGPoint) }(); _ = secondPoint
             var secondX float64 = (secondPoint.GetX() * math.Cos(aTheta)) - (secondPoint.GetY() * math.Sin(aTheta)); _ = secondX
             var secondY float64 = (secondPoint.GetX() * math.Sin(aTheta)) + (secondPoint.GetY() * math.Cos(aTheta)); _ = secondY
             var point IGPoint = PointFactory_GetInstance().CreateXY((int(secondX)), (int(secondY))); _ = point

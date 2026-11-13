@@ -114,7 +114,7 @@ func (this *RootContextView) GetName() string {
             if componentsVector.Size() > 1 {
                 panic(errors.New(fmt.Sprint("To Many Root Template Views: " + fmt.Sprint(componentsVector.Size()))))
             }
-            var transformInfoInterface ITransformInfo = any(componentsVector.Get(0)).(ITransformInfo); _ = transformInfoInterface
+            var transformInfoInterface ITransformInfo = func() ITransformInfo { value := any(componentsVector.Get(0)); if value == nil { var zero ITransformInfo; return zero }; return value.(ITransformInfo) }(); _ = transformInfoInterface
             var viewName string = transformInfoInterface.GetName(); _ = viewName
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
                 this.LogUtil.PutF("Root Template With View Name: " + viewName, this, "getName()")

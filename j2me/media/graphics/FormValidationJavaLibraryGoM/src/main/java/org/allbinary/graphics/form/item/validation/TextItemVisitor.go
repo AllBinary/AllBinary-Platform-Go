@@ -56,7 +56,7 @@ func NewTextItemVisitor() *TextItemVisitor {
 
 
 func (this *TextItemVisitor) Visit(anyType any) any {
-        var value string = any(anyType).(string); _ = value
+        var value string = func() string { value := any(anyType); if value == nil { var zero string; return zero }; return value.(string) }(); _ = value
         if len(value) < 2 {
             return BooleanFactory_GetInstance().TRUE
         } else {

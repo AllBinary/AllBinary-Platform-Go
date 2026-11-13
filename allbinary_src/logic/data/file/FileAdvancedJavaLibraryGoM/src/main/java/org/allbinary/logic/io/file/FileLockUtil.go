@@ -70,10 +70,10 @@ func (this *FileLockUtil) GetAll(vector IBasicArrayList, isReturnOnFailure bool)
         var fileLockVector IBasicArrayList = NewBasicArrayListD(); _ = fileLockVector
         var size int = vector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var file *AbFile = any(vector.Get(index)).(*AbFile); _ = file
+            var file *AbFile = func() *AbFile { value := any(vector.Get(index)); if value == nil { var zero *AbFile; return zero }; return value.(*AbFile) }(); _ = file
             var fileLock *FileLock = this.GetLock(file); _ = fileLock
             if fileLock != nil {
-                this.LogUtil.PutF("File Lock Obtained: " + fmt.Sprint(file.GetAbsolutePath()), this, "getAll")
+                this.LogUtil.PutF("File Lock Obtained: " + file.GetAbsolutePath(), this, "getAll")
                 fileLockVector.Add(fileLock)
             } else if isReturnOnFailure {
                 this.LogUtil.PutF("Total Locks Obtained: " + fmt.Sprint(fileLockVector.Size()), this, "getAll")

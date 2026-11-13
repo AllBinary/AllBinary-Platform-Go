@@ -54,9 +54,10 @@ func NewDomDocumentHelper() *DomDocumentHelper {
 
 
 func DomDocumentHelper_Init() {
-        System_SetProperty("jdk.xml.maxElementDepth", "0")
-        System_SetProperty("jdk.xml.xpathExprOpLimit", "0")
-        System_SetProperty("jdk.xml.xpathTotalOpLimit", "0")
+        var commonPhoneStrings *CommonPhoneStrings = CommonPhoneStrings_GetInstance(); _ = commonPhoneStrings
+        System_SetProperty("jdk.xml.maxElementDepth", commonPhoneStrings.ZERO)
+        System_SetProperty("jdk.xml.xpathExprOpLimit", commonPhoneStrings.ZERO)
+        System_SetProperty("jdk.xml.xpathTotalOpLimit", commonPhoneStrings.ZERO)
         var LIMIT string = "500000"; _ = LIMIT
         System_SetProperty("jdk.xml.maxGeneralEntitySizeLimit", LIMIT)
         System_SetProperty("jdk.xml.totalEntitySizeLimit", LIMIT)

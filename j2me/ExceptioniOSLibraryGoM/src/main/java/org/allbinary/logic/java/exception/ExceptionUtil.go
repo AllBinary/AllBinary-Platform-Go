@@ -69,9 +69,9 @@ func NewExceptionUtil() *ExceptionUtil {
 
 
 func (this *ExceptionUtil) GetStackTrace(e error) string {
-        var bs *strings.Builder = &strings.Builder{}; _ = bs
+        var bs *ByteArrayOutputStream = NewByteArrayOutputStream(); _ = bs
         fmt.Println(e)
-        var output string = bs.String(); _ = output
+        var output string = fmt.Sprint(bs); _ = output
         if output != "" {
             return output
         }

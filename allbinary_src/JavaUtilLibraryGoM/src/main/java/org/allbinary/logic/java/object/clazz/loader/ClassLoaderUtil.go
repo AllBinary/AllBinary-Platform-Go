@@ -55,7 +55,7 @@ func NewClassLoaderUtil() *ClassLoaderUtil {
 
 // throws Exception
 func ClassLoaderUtil_GetName(anyType any) string {
-        var classLoader *ClassLoader = reflect.TypeOf(anyType).GetClassLoader(); _ = classLoader
+        var classLoader *ClassLoader = Java_GetClassLoader(reflect.TypeOf(anyType)); _ = classLoader
         if classLoader != nil {
             return "ClassLoader: " + reflect.TypeOf(classLoader).String()
         }

@@ -79,7 +79,7 @@ func NewTopBarView(transformInfoInterface TransformInfoInterface) *TopBarView {
 
 
 func (this *TopBarView) AddDomNodeInterfaces() {
-        this.AddDomNodeInterface(any(this).(DomNodeInterface))
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(this); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
 }
 
 

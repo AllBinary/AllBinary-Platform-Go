@@ -93,7 +93,7 @@ func (this *UsersView) ToXmlNode(document *Document) *Node {
             var usersNode *Node = document.CreateElement(UsersData_NAME); _ = usersNode
             var size int = this.UserVector.Size(); _ = size
             for index := int(0); index < size; index++ {
-                var userInterface IUser = any(this.UserVector.Get(index)).(IUser); _ = userInterface
+                var userInterface IUser = func() IUser { value := any(this.UserVector.Get(index)); if value == nil { var zero IUser; return zero }; return value.(IUser) }(); _ = userInterface
                 if userInterface != nil {
                     var node *Node = NewUserDomNode(userInterface).ToXmlNode(document); _ = node
                     usersNode.AppendChild(node)
@@ -111,7 +111,7 @@ func (this *UsersView) ToXmlNode(document *Document) *Node {
 
 
 func (this *UsersView) AddDomNodeInterfaces() {
-        this.AddDomNodeInterface(any(this).(DomNodeInterface))
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(this); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
 }
 
 

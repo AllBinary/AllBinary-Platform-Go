@@ -83,7 +83,7 @@ func (this *NewGenericBodyValidationView) IsValid() bool {
                 }
             }()
             {
-                CustomizerUtil_GetInstance().Insert(this.GetTransformInfoInterface(), any(this.Body).(DomNodeInterface))
+                CustomizerUtil_GetInstance().Insert(this.GetTransformInfoInterface(), func() DomNodeInterface { value := any(this.Body); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
             }
             tryControl1, tryResult1 = 1, true; return
             return
@@ -130,5 +130,11 @@ func (this *NewGenericBodyValidationView) ToValidationInfoNode(document *Documen
 // throws Exception
 func (this *NewGenericBodyValidationView) View() string {
         return this.Views.ValidationOnlyTempUtil.GetInstance().View(this)
+}
+
+
+// throws Exception
+func (this *NewGenericBodyValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.GenericBodyCustomizerView.GetTransformInfoInterface()
 }
 

@@ -93,3 +93,9 @@ func (this *GatewayValidationView) View() string {
         return NewGatewayView(this.GetTransformInfoInterface()).View()
 }
 
+
+// throws Exception
+func (this *GatewayValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.HttpStoreComponentView.GetTransformInfoInterface()
+}
+

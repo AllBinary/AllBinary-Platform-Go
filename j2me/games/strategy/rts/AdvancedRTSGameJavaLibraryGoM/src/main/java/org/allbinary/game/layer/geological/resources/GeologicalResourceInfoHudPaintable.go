@@ -67,18 +67,18 @@ func NewGeologicalResourceInfoHudPaintable() *GeologicalResourceInfoHudPaintable
 
 func (this *GeologicalResourceInfoHudPaintable) UpdateMeasurement(graphics IGraphics) {
         this.WaypointInfoHudPaintable.UpdateMeasurement(graphics)
-        var font Font = graphics.GetFont(); _ = font
+        var font *Font = graphics.GetFont(); _ = font
         this.FontHeight = (2 * font.GetHeight())
 }
 
 
 func (this *GeologicalResourceInfoHudPaintable) UpdateSelectionInfo() {
         this.WaypointInfoHudPaintable.UpdateSelectionInfo()
-        var rtsLayer IRTSLayer = any(this.RtsLayerP).(IRTSLayer); _ = rtsLayer
+        var rtsLayer IRTSLayer = func() IRTSLayer { value := any(this.RtsLayerP); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = rtsLayer
         var list IBasicArrayList = rtsLayer.RTSLayer_().GeographicMapCellPositionAreaBase.GetOccupyingGeographicMapCellPositionList(); _ = list
         var total int = 0; _ = total
         for index := int(list.Size()); Java_PreDecrement(&index) >= 0;  {
-            var geographicMapCellPosition *GeologicalGeographicMapCellPosition = any(list.Get(index)).(*GeologicalGeographicMapCellPosition); _ = geographicMapCellPosition
+            var geographicMapCellPosition *GeologicalGeographicMapCellPosition = func() *GeologicalGeographicMapCellPosition { value := any(list.Get(index)); if value == nil { var zero *GeologicalGeographicMapCellPosition; return zero }; return value.(*GeologicalGeographicMapCellPosition) }(); _ = geographicMapCellPosition
             total += geographicMapCellPosition.GetGeologicalResource().GetTotal()
         }
         this.KeyvalueDrawString.Update(this.GetPrimitiveLongUtil().GetCharArray(total), this.GetPrimitiveLongUtil().GetCurrentTotalDigits())

@@ -35,9 +35,9 @@ type GL11 interface {
     GlBufferSubData(target int, offset int, size int, data *Buffer)
     GlClipPlanef(args ...any)
     GlColor4ub(red int8, green int8, blue int8, alpha int8)
-    GlColorPointer(size int, type_ int, stride int, offset int)
+    GlColorPointer_Java(size int, type_ int, stride int, offset int)
     GlDeleteBuffers(args ...any)
-    GlDrawElements(mode int, count int, type_ int, offset int)
+    GlDrawElements_Java(mode int, count int, type_ int, offset int)
     GlGenBuffers(args ...any)
     GlGetBufferParameteriv(args ...any)
     GlGetClipPlanef(args ...any)
@@ -50,16 +50,16 @@ type GL11 interface {
     GlIsBuffer(buffer int) bool
     GlIsEnabled(cap_ int) bool
     GlIsTexture(texture int) bool
-    GlNormalPointer(type_ int, stride int, offset int)
+    GlNormalPointer_Java(type_ int, stride int, offset int)
     GlPointParameterf(pname int, param float32)
     GlPointParameterfv(args ...any)
-    GlTexCoordPointer(size int, type_ int, stride int, offset int)
+    GlTexCoordPointer_Java(size int, type_ int, stride int, offset int)
     GlTexEnvi(target int, pname int, param int)
     GlTexEnviv(args ...any)
     GlTexParameterfv(args ...any)
     GlTexParameteri(target int, pname int, param int)
     GlTexParameteriv(args ...any)
-    GlVertexPointer(size int, type_ int, stride int, offset int)
+    GlVertexPointer_Java(size int, type_ int, stride int, offset int)
 }
 
 var GL11_GL_ACTIVE_TEXTURE int = 34016

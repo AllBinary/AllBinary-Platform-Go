@@ -63,9 +63,9 @@ func NewRaceTrackPickupLayer() *RaceTrackPickupLayer {
 
 
 func (this *RaceTrackPickupLayer) SetTiledLayer(tiledLayer IAllBinaryTiledLayer) {
-        var viewPosition *TileLayerPositionIntoViewPosition = any(this.GetViewPosition()).(*TileLayerPositionIntoViewPosition); _ = viewPosition
+        var viewPosition *TileLayerPositionIntoViewPosition = func() *TileLayerPositionIntoViewPosition { value := any(this.GetViewPosition()); if value == nil { var zero *TileLayerPositionIntoViewPosition; return zero }; return value.(*TileLayerPositionIntoViewPosition) }(); _ = viewPosition
         viewPosition.SetTiledLayer(tiledLayer)
-        this.ViewPositionEventHandler.AddListener(any(this).(IAllBinaryLayer))
+        this.ViewPositionEventHandler.AddListener(func() IAllBinaryLayer { value := any(this); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }())
 }
 
 

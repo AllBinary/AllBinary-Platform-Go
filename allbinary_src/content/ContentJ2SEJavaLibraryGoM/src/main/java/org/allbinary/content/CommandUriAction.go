@@ -90,7 +90,7 @@ func (this *CommandUriAction) Process(command ICommand) {
 
 
 func (this *CommandUriAction) GetIntent(command ICommand) *Intent {
-        var url string = any(this.Hashtable.Get(command)).(string); _ = url
+        var url string = func() string { value := any(this.Hashtable.Get(command)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = url
         return this.Intent
 }
 

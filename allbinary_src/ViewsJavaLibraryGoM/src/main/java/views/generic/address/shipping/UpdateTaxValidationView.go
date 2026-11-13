@@ -72,7 +72,7 @@ func (this *UpdateTaxValidationView) IsValid() bool {
         var count int = 0; _ = count
         var size int = streetAddressList.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var aStreetAddress *StreetAddress = any(streetAddressList.Get(index)).(*StreetAddress); _ = aStreetAddress
+            var aStreetAddress *StreetAddress = func() *StreetAddress { value := any(streetAddressList.Get(index)); if value == nil { var zero *StreetAddress; return zero }; return value.(*StreetAddress) }(); _ = aStreetAddress
             if strings.Compare(aStreetAddress.GetName(), ShippingAddressData_TAX) == 0 {
                 count++
             }
@@ -96,5 +96,11 @@ func (this *UpdateTaxValidationView) ToValidationInfoDoc() *Document {
 
 func (this *UpdateTaxValidationView) ToValidationInfoNode(document *Document) *Node {
         return nil
+}
+
+
+// throws Exception
+func (this *UpdateTaxValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.ShippingAddressView.GetTransformInfoInterface()
 }
 

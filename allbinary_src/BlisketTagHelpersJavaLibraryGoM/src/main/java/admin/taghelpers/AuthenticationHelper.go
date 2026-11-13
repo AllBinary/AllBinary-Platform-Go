@@ -81,7 +81,7 @@ func NewAuthenticationHelper(args ...any) *AuthenticationHelper {
 }
 func NewAuthenticationHelper_1(hashMap *HashMap, pageContext *PageContext) *AuthenticationHelper {
     this := &AuthenticationHelper{}
-        *this = *NewAuthenticationHelper(hashMap, any(pageContext.GetRequest()).(*HttpServletRequest))
+        *this = *NewAuthenticationHelper(hashMap, func() *HttpServletRequest { value := any(pageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }())
     return this
 }
 
@@ -265,7 +265,7 @@ func (this *AuthenticationHelper) IsAuthenticationSessionValid(roles IBasicArray
                         var basicUserRoleArray []any = roles.ToArray(); _ = basicUserRoleArray
                         var size int = len(basicUserRoleArray); _ = size
                         for index := int(0); index < size; index++ {
-                            var mustBeOfRole *BasicUserRole = any(basicUserRoleArray[index]).(*BasicUserRole); _ = mustBeOfRole
+                            var mustBeOfRole *BasicUserRole = func() *BasicUserRole { value := any(basicUserRoleArray[index]); if value == nil { var zero *BasicUserRole; return zero }; return value.(*BasicUserRole) }(); _ = mustBeOfRole
                             if Java_Equals(basicUserRole, mustBeOfRole) {
                                 if Java_Equals(basicUserRole, UserRoleFactory_GetInstance().CUSTOMER) {
                                     var userEntityInterface UserEntityInterface = UserEntityFactory_GetInstance(); _ = userEntityInterface
@@ -322,7 +322,7 @@ func (this *AuthenticationHelper) ProcessIfNewLogin(userName string, password st
                 var login string; _ = login
                 var userEntityInterface UserEntityInterface = UserEntityFactory_GetInstance(); _ = userEntityInterface
                 login = userEntityInterface.Login(userName, password)
-                if strings.Compare(login, TagHelper_GLOBALS2.LOGINSUCCESS) == 0 {
+                if strings.Compare(login, GLOBALS2_LOGINSUCCESS) == 0 {
                     var userInterface UserInterface = userEntityInterface.GetUser(userName); _ = userInterface
                     if userInterface.IsSessionValid() {
                         this.WeblisketSession.SetAttempts(int(0))

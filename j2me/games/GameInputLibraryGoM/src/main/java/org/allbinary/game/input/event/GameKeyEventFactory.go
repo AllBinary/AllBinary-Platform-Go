@@ -65,7 +65,7 @@ func GameKeyEventFactory_GetInstance() *GameKeyEventFactory {
         if GameKeyEventFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
             GameKeyEventFactory_Instance = NewGameKeyEventFactory()
         }
-        return any(GameKeyEventFactory_Instance).(*GameKeyEventFactory)
+        return func() *GameKeyEventFactory { value := any(GameKeyEventFactory_Instance); if value == nil { var zero *GameKeyEventFactory; return zero }; return value.(*GameKeyEventFactory) }()
 }
 
 

@@ -114,6 +114,6 @@ func (this *ViewPosition) GetZ2() int {
 
 
 func (this *ViewPosition) SetAllbinaryLayer(allbinaryLayer any) {
-        this.AllbinaryLayer = any(allbinaryLayer).(IAllBinaryLayer)
+        this.AllbinaryLayer = func() IAllBinaryLayer { value := any(allbinaryLayer); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }()
 }
 

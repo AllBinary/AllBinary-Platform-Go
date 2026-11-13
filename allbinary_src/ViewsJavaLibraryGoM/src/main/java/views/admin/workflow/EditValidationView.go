@@ -61,7 +61,7 @@ func NewEditValidationView(transformInfoInterface TransformInfoInterface) *EditV
     this := &EditValidationView{}
         this.WorkFlowView = *NewWorkFlowView(transformInfoInterface)
         this.initFields()
-        var httpTransformInfoInterface TransformInfoHttpInterface = any(this.GetTransformInfoInterface()).(TransformInfoHttpInterface); _ = httpTransformInfoInterface
+        var httpTransformInfoInterface TransformInfoHttpInterface = func() TransformInfoHttpInterface { value := any(this.GetTransformInfoInterface()); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }(); _ = httpTransformInfoInterface
         this.WorkFlowName = httpTransformInfoInterface.GetPageContext().GetRequest().GetParameter(WorkFlowData_GetInstance().NAME)
     return this
 }
@@ -135,5 +135,11 @@ func (this *EditValidationView) ToValidationInfoDoc() *Document {
 
 func (this *EditValidationView) ToValidationInfoNode(document *Document) *Node {
         return nil
+}
+
+
+// throws Exception
+func (this *EditValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.WorkFlowView.GetTransformInfoInterface()
 }
 

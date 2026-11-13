@@ -129,19 +129,19 @@ func (this *ColorAtActionScriptConditionJPanel) Set() {
 
 func (this *ColorAtActionScriptConditionJPanel) Update() {
         var colorRangeInterface ColorRangeInterface = this.ColorAtActionScriptConditionInterface.GetColorRangeInterface(); _ = colorRangeInterface
-        colorRangeInterface.SetMinRed(int(fmt.Sprint(this.GetMinRedJTextField().GetText())))
-        colorRangeInterface.SetMaxRed(int(fmt.Sprint(this.GetMaxRedJTextField().GetText())))
-        colorRangeInterface.SetMinGreen(int(fmt.Sprint(this.GetMinGreenJTextField().GetText())))
-        colorRangeInterface.SetMaxGreen(int(fmt.Sprint(this.GetMaxGreenJTextField().GetText())))
-        colorRangeInterface.SetMinBlue(int(fmt.Sprint(this.GetMinBlueJTextField().GetText())))
-        colorRangeInterface.SetMaxBlue(int(fmt.Sprint(this.GetMaxBlueJTextField().GetText())))
+        colorRangeInterface.SetMinRed(int(Java_ParseInt(this.GetMinRedJTextField().GetText())))
+        colorRangeInterface.SetMaxRed(int(Java_ParseInt(this.GetMaxRedJTextField().GetText())))
+        colorRangeInterface.SetMinGreen(int(Java_ParseInt(this.GetMinGreenJTextField().GetText())))
+        colorRangeInterface.SetMaxGreen(int(Java_ParseInt(this.GetMaxGreenJTextField().GetText())))
+        colorRangeInterface.SetMinBlue(int(Java_ParseInt(this.GetMinBlueJTextField().GetText())))
+        colorRangeInterface.SetMaxBlue(int(Java_ParseInt(this.GetMaxBlueJTextField().GetText())))
         var xString string = this.GetColorAtXJTextField().GetText(); _ = xString
         if !StringValidationUtil_GetInstance().IsEmpty(xString) && StringValidationUtil_GetInstance().IsNumber(xString) {
-            this.ColorAtActionScriptConditionInterface.GetPoint().X = func() int { value, _ := strconv.Atoi(xString); return value }()
+            this.ColorAtActionScriptConditionInterface.GetPoint().X = Java_ParseInt(xString)
         }
         var yString string = this.GetColorAtYJTextField().GetText(); _ = yString
         if !StringValidationUtil_GetInstance().IsEmpty(yString) && StringValidationUtil_GetInstance().IsNumber(yString) {
-            this.ColorAtActionScriptConditionInterface.GetPoint().Y = func() int { value, _ := strconv.Atoi(xString); return value }()
+            this.ColorAtActionScriptConditionInterface.GetPoint().Y = Java_ParseInt(xString)
         }
         this.ColorAtActionScriptConditionInterface.Log()
 }

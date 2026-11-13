@@ -95,7 +95,7 @@ func NewTextAnimation(text string, animationBehavior IAnimationBehavior) *TextAn
 
 
 func (this *TextAnimation) UpdateMeasurement(graphics IGraphics) {
-        var font Font = graphics.GetFont(); _ = font
+        var font *Font = graphics.GetFont(); _ = font
         this.FontHeight = font.GetHeight()
         var adjustedFontHeight int = int(-(float64(this.FontHeight) * 2.00)); _ = adjustedFontHeight
         this.OffsetY = func() int { if SWTJOGLProcessor_GetInstance().IsJOGL() { return adjustedFontHeight }; return 0 }()
@@ -133,13 +133,13 @@ func (this *TextAnimation) SetTextWithOnMeasure(text string, textChangeListener 
 
 func (this *TextAnimation) SetText(text string) {
         var list IBasicArrayList = NewBasicArrayListD(); _ = list
-        if text != "" && len(text) > 0 {
+        if len(text) > 0 {
             var index int = 0; _ = index
             var startIndex int = 0; _ = startIndex
             var endIndex int = 0; _ = endIndex
             for index >= 0 {
                 startIndex = index
-                index = text.IndexOf('\n', startIndex)
+                index = Java_StringIndexOf(text, string('\n'), startIndex)
                 endIndex = index
                 if index < 0 {
                     endIndex = len(text)
@@ -155,7 +155,7 @@ func (this *TextAnimation) SetText(text string) {
             var textArray []string = make([]string, list.Size()); _ = textArray
             var size int = list.Size(); _ = size
             for index := int(0); index < size; index++ {
-                textArray[index] = any(list.Get(index)).(string)
+                textArray[index] = func() string { value := any(list.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }()
             }
             this.TextArrayP = textArray
         } else {

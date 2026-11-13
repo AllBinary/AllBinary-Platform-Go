@@ -80,18 +80,18 @@ func NewProductListing(searchRequest *SearchRequest) *ProductListing {
 
 
 // throws Exception
-func (this *ProductListing) GetHashSet(storeFront StoreFrontInterface) *HashSet {
+func (this *ProductListing) GetHashSet(storeFront StoreFrontInterface) IHashSet {
         var inventoryColumnUtil *InventoryColumnUtil = InventoryColumnUtil_GetInstance(); _ = inventoryColumnUtil
         var keywords IBasicArrayList = inventoryColumnUtil.GetColumnWhereLike(this.Inventory, storeFront.GetCategoryPath(), this.BasicItemData.KEYWORDS); _ = keywords
         var subStoreVector IBasicArrayList = storeFront.GetSubStores(); _ = subStoreVector
         var size int = subStoreVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var subStore string = any(subStoreVector.Get(index)).(string); _ = subStore
+            var subStore string = func() string { value := any(subStoreVector.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = subStore
             var substoreKeywords IBasicArrayList = inventoryColumnUtil.GetColumnWhereLike(this.Inventory, fmt.Sprint(AbPathData_GetInstance().SEPARATOR) + subStore, this.BasicItemData.CATEGORY); _ = substoreKeywords
             keywords.AddAllList(substoreKeywords)
         }
         var uniqueTokens *UniqueTokens = NewUniqueTokens(); _ = uniqueTokens
-        var keywordHashSet *HashSet = uniqueTokens.GetWhithoutDashesAndSkipNumberOnlyTokens(keywords); _ = keywordHashSet
+        var keywordHashSet IHashSet = uniqueTokens.GetWhithoutDashesAndSkipNumberOnlyTokens(keywords); _ = keywordHashSet
         return keywordHashSet
 }
 
@@ -167,8 +167,8 @@ func (this *ProductListing) AddStaticPageInfoToDatabase(storeFront StoreFrontInt
         var size int = len(keywordArray); _ = size
         for index := int(0); index < size; index++ {
             var insertVector IBasicArrayList = NewBasicArrayListD(); _ = insertVector
-            var keywordData string = any(keywordArray[index]).(string); _ = keywordData
-            var fileName string = any(keywordFilenameHashMap.Get(keywordData)).(string); _ = fileName
+            var keywordData string = func() string { value := any(keywordArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = keywordData
+            var fileName string = func() string { value := any(keywordFilenameHashMap.Get(keywordData)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = fileName
             insertVector.Add(storeFront.GetName())
             insertVector.Add(keywordData)
             insertVector.Add(fileName)
@@ -189,7 +189,7 @@ func (this *ProductListing) GenerateAll_1() string {
             }()
             var storeFront StoreFrontInterface = this.SearchRequest.GetStoreFront(); _ = storeFront
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-            stringBuffer.Append(URLGLOBALS.GetWebappPath())
+            stringBuffer.Append(URLGLOBALS_GetWebappPath())
             stringBuffer.Append(storeFront.GetName())
             stringBuffer.Append(AbPathData_GetInstance().SEPARATOR)
             stringBuffer.Append(storeFront.GetStaticPath())
@@ -197,7 +197,7 @@ func (this *ProductListing) GenerateAll_1() string {
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().STATICPAGEGENERATIONLOGGING) {
                 this.LogUtil.PutF("Store Static Pages Path: " + fmt.Sprint(staticPath), this, "generateAll()")
             }
-            var keywordHashSet *HashSet = this.GetHashSet(storeFront); _ = keywordHashSet
+            var keywordHashSet IHashSet = this.GetHashSet(storeFront); _ = keywordHashSet
             var keywordArray []any = keywordHashSet.ToArray(); _ = keywordArray
             var size int = len(keywordArray); _ = size
             var keywordFilenameHashMap *HashMap = StdUtil_GetInstance().CreateHashMap(); _ = keywordFilenameHashMap
@@ -211,7 +211,7 @@ func (this *ProductListing) GenerateAll_1() string {
             var inventorySearchUtil *InventorySearchUtil = InventorySearchUtil_GetInstance(); _ = inventorySearchUtil
             var vector IBasicArrayList = inventorySearchUtil.GetBasicItemIdColumn(this.SearchRequest); _ = vector
             for index := int(0); index < size; index++ {
-                var keywordData string = any(keywordArray[index]).(string); _ = keywordData
+                var keywordData string = func() string { value := any(keywordArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = keywordData
                 if len(keywordData) > 1 {
                     this.Create(keywordData, keywordFilenameHashMap, vector, staticPath)
                 }
@@ -257,7 +257,7 @@ func (this *ProductListing) GenerateAll_2(storeName string) string {
             }()
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             if storeName != "" {
-                if strings.Compare(storeName, GLOBALS2.GENERATEALLSTORES) != 0 {
+                if strings.Compare(storeName, GLOBALS2_GENERATEALLSTORES) != 0 {
                     this.SearchRequest.SetStoreFront(this.StoreFronts.GetStoreFrontInterface(storeName))
                     stringBuffer.Append(this.GenerateAll())
                     stringBuffer.Append("<br />")
@@ -265,7 +265,7 @@ func (this *ProductListing) GenerateAll_2(storeName string) string {
                     var storeFrontVector IBasicArrayList = this.StoreFronts.GetStoreFrontNames(); _ = storeFrontVector
                     var size int = storeFrontVector.Size(); _ = size
                     for index := int(0); index < size; index++ {
-                        storeName = any(storeFrontVector.Get(index)).(string)
+                        storeName = func() string { value := any(storeFrontVector.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }()
                         this.SearchRequest.SetStoreFront(this.StoreFronts.GetStoreFrontInterface(storeName))
                         stringBuffer.Append(this.GenerateAll())
                         stringBuffer.Append("<br />")

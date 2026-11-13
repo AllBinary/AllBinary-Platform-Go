@@ -77,3 +77,13 @@ func (this *CircleFilledAnimation) PaintXY(graphics IGraphics, x int, y int) {
         graphics.FillRect(x, y, this.Width, this.Height)
 }
 
+
+func (this *CircleFilledAnimation) GetBasicColorP() *BasicColor {
+        return this.Animation.GetBasicColorP()
+}
+
+
+func (this *CircleFilledAnimation) SetBasicColorP(basicColor *BasicColor) {
+        this.Animation.SetBasicColorP(basicColor)
+}
+

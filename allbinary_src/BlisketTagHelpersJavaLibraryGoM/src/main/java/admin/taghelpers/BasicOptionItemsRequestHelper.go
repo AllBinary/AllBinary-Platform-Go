@@ -77,7 +77,7 @@ func NewBasicOptionItemsRequestHelper(hashMap *HashMap, pageContext *PageContext
     this := &BasicOptionItemsRequestHelper{}
     this.ModifyTable = *NewModifyTable()
     this.initFields()
-        this.Request = any(pageContext.GetRequest()).(*HttpServletRequest)
+        this.Request = func() *HttpServletRequest { value := any(pageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()
         this.GetFormData()
     return this
 }

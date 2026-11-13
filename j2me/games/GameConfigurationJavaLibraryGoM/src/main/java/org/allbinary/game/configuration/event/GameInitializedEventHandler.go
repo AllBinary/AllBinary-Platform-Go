@@ -63,7 +63,7 @@ func GameInitializedEventHandler_GetInstance() *GameInitializedEventHandler {
 
 // throws Exception
 func (this *GameInitializedEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
-        var gameInitializedListenerInterface GameInitializedListenerInterface = (any(eventListenerInterface).(GameInitializedListenerInterface)); _ = gameInitializedListenerInterface
-        gameInitializedListenerInterface.OnGameInitialized(any(eventObject).(*GameInitializedEvent))
+        var gameInitializedListenerInterface GameInitializedListenerInterface = (func() GameInitializedListenerInterface { value := any(eventListenerInterface); if value == nil { var zero GameInitializedListenerInterface; return zero }; return value.(GameInitializedListenerInterface) }()); _ = gameInitializedListenerInterface
+        gameInitializedListenerInterface.OnGameInitialized(func() *GameInitializedEvent { value := any(eventObject); if value == nil { var zero *GameInitializedEvent; return zero }; return value.(*GameInitializedEvent) }())
 }
 

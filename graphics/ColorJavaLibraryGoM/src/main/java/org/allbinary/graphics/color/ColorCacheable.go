@@ -60,7 +60,7 @@ func NewColorCacheable(key any) *ColorCacheable {
     this := &ColorCacheable{}
     this.initFields()
         this.Key = key
-        this.Color = NewColor(int((any(key).(int))))
+        this.Color = NewColor(int((func() int { value := any(key); if value == nil { var zero int; return zero }; return value.(int) }())))
     return this
 }
 

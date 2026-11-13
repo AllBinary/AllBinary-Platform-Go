@@ -57,7 +57,7 @@ func NewGameInputLayerProcessor() *GameInputLayerProcessor {
 
 // throws Exception
 func (this *GameInputLayerProcessor) ProcessAt(allBinaryLayerManager IAllBinaryLayerManager, layerInterface IAllBinaryLayer, index int) {
-        var gameInputInterface GameInputInterface = any(layerInterface).(GameInputInterface); _ = gameInputInterface
+        var gameInputInterface GameInputInterface = func() GameInputInterface { value := any(layerInterface); if value == nil { var zero GameInputInterface; return zero }; return value.(GameInputInterface) }(); _ = gameInputInterface
         gameInputInterface.ProcessInput(allBinaryLayerManager)
 }
 

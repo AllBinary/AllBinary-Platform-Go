@@ -63,7 +63,7 @@ func NewContextConfigurationInterfaceFactory() *ContextConfigurationInterfaceFac
 func (this *ContextConfigurationInterfaceFactory) GetInstance_1(document *Document) ContextConfigurationInterface {
         var contextConfigurationData *ContextConfigurationData = ContextConfigurationData_GetInstance(); _ = contextConfigurationData
         var contextConfigurationNode *Node = DomSearchHelper_GetNode(contextConfigurationData.NAME, document.GetChildNodes()); _ = contextConfigurationNode
-        return any(NewContextConfigurationView(contextConfigurationNode).GetContextConfigurationInterface()).(ContextConfigurationInterface)
+        return func() ContextConfigurationInterface { value := any(NewContextConfigurationView(contextConfigurationNode).GetContextConfigurationInterface()); if value == nil { var zero ContextConfigurationInterface; return zero }; return value.(ContextConfigurationInterface) }()
 }
 
 // Java overloads of ContextConfigurationInterfaceFactory.getInstance

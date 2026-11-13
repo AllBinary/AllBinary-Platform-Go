@@ -74,7 +74,7 @@ func (this *InventoryTag) Search() {
             var anyType any = NewInventoryHelperFactory().GetInstance(this.GetPropertiesHashMap(), this.PageContext); _ = anyType
             var addressHelperClass reflect.Type = reflect.TypeOf(anyType); _ = addressHelperClass
             var method *Method = addressHelperClass.GetMethod("search", nil); _ = method
-            var result string = any(method.Invoke(anyType, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(anyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             this.PageContext.GetOut().Print(result)
             return
         }(); tryControl1 == 1 {
@@ -96,7 +96,7 @@ func (this *InventoryTag) ViewSummary() {
             var anyType any = NewInventoryHelperFactory().GetInstance(this.GetPropertiesHashMap(), this.PageContext); _ = anyType
             var helperClass reflect.Type = reflect.TypeOf(anyType); _ = helperClass
             var method *Method = helperClass.GetMethod("viewSummary", nil); _ = method
-            var result string = any(method.Invoke(anyType, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(anyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             this.PageContext.GetOut().Print(result)
             return
         }(); tryControl1 == 1 {
@@ -116,7 +116,7 @@ func (this *InventoryTag) DoStartTag() int {
             tryControl1, tryResult1 = 1, StoreValidationTransformTag_SKIP_BODY; return
                 }
             }()
-            if this.GetCommand() != nil {
+            if this.GetCommand() != "" {
                 if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.SEARCH) == 0 {
                     this.SetName("Basic Search Inventory View")
                     this.SetObjectFile("views.generic.inventory.AutoSearchValidationInventoryView")
@@ -132,7 +132,7 @@ func (this *InventoryTag) DoStartTag() int {
                     this.SetObjectFile("views.generic.inventory.AutoValidationInventoryView")
                     tryControl1, tryResult1 = 1, this.StoreValidationTransformTag.DoStartTag(); return
                 } else {
-                    panic(errors.New(fmt.Sprint("No Such View Command: " + fmt.Sprint(this.GetCommand()))))
+                    panic(errors.New(fmt.Sprint("No Such View Command: " + this.GetCommand())))
                 }
             }
             panic(errors.New(fmt.Sprint("Command Null")))

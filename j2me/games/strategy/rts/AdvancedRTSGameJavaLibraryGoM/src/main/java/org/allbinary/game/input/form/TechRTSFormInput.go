@@ -68,7 +68,7 @@ func NewTechRTSFormInput(groupInterface []*Group) *TechRTSFormInput {
 // throws Exception
 func (this *TechRTSFormInput) SetAllBinaryGameLayerManager(allBinaryGameLayerManager IAllBinaryGameLayerManager) {
         this.RTSFormInput.SetAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        var geographicMapCompositeInterface GeographicMapCompositeInterface = any(allBinaryGameLayerManager).(GeographicMapCompositeInterface); _ = geographicMapCompositeInterface
+        var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(allBinaryGameLayerManager); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
         var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
         this.NoMoneyGameNotificationEvent.SetBasicColorP(geographicMapInterface.GetForegroundBasicColor())
 }
@@ -79,7 +79,7 @@ func (this *TechRTSFormInput) ProcessGameSpecific(associatedRtsLayer ICollidable
         this.RTSFormInput.Process(layerManager)
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
         var stringMaker *StringMaker = NewStringMaker(); _ = stringMaker
-        var technologyRTSInterfaceImageItem *TechnologyRTSInterfaceImageItem = any(item).(*TechnologyRTSInterfaceImageItem); _ = technologyRTSInterfaceImageItem
+        var technologyRTSInterfaceImageItem *TechnologyRTSInterfaceImageItem = func() *TechnologyRTSInterfaceImageItem { value := any(item); if value == nil { var zero *TechnologyRTSInterfaceImageItem; return zero }; return value.(*TechnologyRTSInterfaceImageItem) }(); _ = technologyRTSInterfaceImageItem
         var rtsInterface RTSInterface = technologyRTSInterfaceImageItem.GetRtsInterface(); _ = rtsInterface
         this.LogUtil.PutF(fmt.Sprint(stringMaker.Append("isUpgradeable: ").Appendboolean(rtsInterface.IsUpgradeable())), this, commonStrings.PROCESS)
         if rtsInterface.IsUpgradeable() {

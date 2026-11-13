@@ -94,7 +94,7 @@ func (this *ImageActionScriptOutputJPanel) Set() {
         var selectedArray []int = make([]int, vector.Size()); _ = selectedArray
         var size int = vector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var imageType *InputImageType = any(vector.Get(index)).(*InputImageType); _ = imageType
+            var imageType *InputImageType = func() *InputImageType { value := any(vector.Get(index)); if value == nil { var zero *InputImageType; return zero }; return value.(*InputImageType) }(); _ = imageType
             selectedArray[Java_PostIncrement(&index)] = imageType.GetIndex()
         }
         this.ItemTypesJList.SetSelectedIndices(selectedArray)
@@ -131,7 +131,7 @@ func (this *ImageActionScriptOutputJPanel) SetImageTypeJlistModel() {
         var vector IBasicArrayList = InputImageType_GetAllAsVector(); _ = vector
         var size int = vector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var imageType *InputImageType = any(vector.Get(index)).(*InputImageType); _ = imageType
+            var imageType *InputImageType = func() *InputImageType { value := any(vector.Get(index)); if value == nil { var zero *InputImageType; return zero }; return value.(*InputImageType) }(); _ = imageType
             defaultListModel.AddElement(imageType.GetName())
         }
         this.ItemTypesJList.SetModel(defaultListModel)

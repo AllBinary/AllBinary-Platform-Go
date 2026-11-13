@@ -75,13 +75,13 @@ func (this *InventoryEntity) Insert(values IBasicArrayList) {
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.Put(this.CommonStrings.FAILURE, this, AbSqlBean_INSERT, e)
+                this.LogUtil.Put(this.CommonStrings.FAILURE, this, this.INSERT, e)
             }
                 }
             }()
             this.AbSqlBean.Insert(values)
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, AbSqlBean_INSERT)
+                this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, this.INSERT)
             }
             return
         }(); tryControl1 == 1 {
@@ -122,9 +122,9 @@ func (this *InventoryEntity) GetItems(storeFrontInterface StoreFrontInterface) I
         var itemHashMapVector IBasicArrayList = this.AbSqlBean.GetRows(keysAndValues); _ = itemHashMapVector
         var size int = itemHashMapVector.Size(); _ = size
         for i := int(0); i < size; i++ {
-            var itemHashMap *HashMap = any(itemHashMapVector.Get(i)).(*HashMap); _ = itemHashMap
+            var itemHashMap *HashMap = func() *HashMap { value := any(itemHashMapVector.Get(i)); if value == nil { var zero *HashMap; return zero }; return value.(*HashMap) }(); _ = itemHashMap
             if itemHashMap != nil {
-                var category string = any(itemHashMap.Get(this.BasicItemData.CATEGORY)).(string); _ = category
+                var category string = func() string { value := any(itemHashMap.Get(this.BasicItemData.CATEGORY)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = category
                 if !StringValidationUtil_GetInstance().IsEmpty(category) && strings.HasPrefix(category, storeFrontInterface.GetCategoryPath()) {
                     itemVector.Add(NewBasicItem(itemHashMap))
                 }
@@ -222,17 +222,33 @@ func (this *InventoryEntity) CreateTableStatement() string {
 }
 
 
-func (this *InventoryEntity) CreateTable() string {
+func (this *InventoryEntity) CreateTable_Java() string {
         return this.AbSqlBean.CreateTable(this.CreateTableStatement())
 }
 
 
 func (this *InventoryEntity) Update(updatedValues *HashMap) {
-        this.AbSqlBean.UpdateWhere(this.BasicItemData.ID, any(updatedValues.Get(this.BasicItemData.ID)).(string), updatedValues)
+        this.AbSqlBean.UpdateWhere(this.BasicItemData.ID, func() string { value := any(updatedValues.Get(this.BasicItemData.ID)); if value == nil { var zero string; return zero }; return value.(string) }(), updatedValues)
 }
 
 
 func (this *InventoryEntity) DropTable() string {
         return this.AbSqlBean.DropTable()
+}
+
+
+func (this *InventoryEntity) DeleteWhere_1(key string, value string) {
+        this.AbSqlBean.DeleteWhere(key, value)
+}
+
+// Java overloads of InventoryEntity.deleteWhere
+func (this *InventoryEntity) DeleteWhere(args ...any) {
+    for pass := 0; pass < 2; pass++ {
+        if len(args) == 2 && Java_IsArg[string](args[0], pass) && Java_IsArg[string](args[1], pass) {
+            this.DeleteWhere_1(Java_Arg[string](args[0]), Java_Arg[string](args[1]))
+            return
+        }
+    }
+    this.AbSqlBean.DeleteWhere(args...)
 }
 

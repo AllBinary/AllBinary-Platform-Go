@@ -65,7 +65,7 @@ func NewOrderItemsRequestHelper(hashMap *HashMap, pageContext *PageContext) *Ord
     this := &OrderItemsRequestHelper{}
     this.TagHelper = *NewTagHelper()
     this.initFields()
-        this.Request = any(pageContext.GetRequest()).(*HttpServletRequest)
+        this.Request = func() *HttpServletRequest { value := any(pageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()
         this.GetFormData()
     return this
 }

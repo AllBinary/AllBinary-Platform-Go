@@ -96,9 +96,9 @@ func NewEmailServerConfiguration_2(hashMap *HashMap) *EmailServerConfiguration {
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
             this.LogUtil.PutF(commonStrings.START, this, "EmailServerConfiguration(HashMap)")
         }
-        this.SetAccountName(any(hashMap.Get(EmailServerConfigurationData_ACCOUNT)).(string))
-        this.SetPassword(any(hashMap.Get(EmailServerConfigurationData_PASSWORD)).(string))
-        this.SetSmtpServer(any(hashMap.Get(EmailServerConfigurationData_SERVER)).(string))
+        this.SetAccountName(func() string { value := any(hashMap.Get(EmailServerConfigurationData_ACCOUNT)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.SetPassword(func() string { value := any(hashMap.Get(EmailServerConfigurationData_PASSWORD)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.SetSmtpServer(func() string { value := any(hashMap.Get(EmailServerConfigurationData_SERVER)); if value == nil { var zero string; return zero }; return value.(string) }())
         this.Log()
     return this
 }
@@ -157,7 +157,7 @@ func (this *EmailServerConfiguration) Log() {
 
 
 func (this *EmailServerConfiguration) ToString() string {
-        return "Email Server Configuration:\n" + "Smtp Server: \n" + fmt.Sprint(this.GetSmtpServer()) + "\nAccount Name: " + fmt.Sprint(this.GetAccountName()) + "\nPassword: " + fmt.Sprint(this.GetPassword())
+        return "Email Server Configuration:\n" + "Smtp Server: \n" + this.GetSmtpServer() + "\nAccount Name: " + this.GetAccountName() + "\nPassword: " + this.GetPassword()
 }
 
 func (this *EmailServerConfiguration) String() string {

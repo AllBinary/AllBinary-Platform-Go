@@ -100,7 +100,7 @@ func (this *InitHelper) Create() string {
             tryControl1, tryResult1 = 1, error_; return
                 }
             }()
-            tryControl1, tryResult1 = 1, NewInitInfoEntity().CreateTable(); return
+            tryControl1, tryResult1 = 1, NewInitInfoEntity().CreateTable_Java(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1

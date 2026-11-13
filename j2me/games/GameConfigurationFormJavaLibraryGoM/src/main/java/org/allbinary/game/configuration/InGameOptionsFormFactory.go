@@ -65,7 +65,7 @@ func InGameOptionsFormFactory_GetInstance() *InGameOptionsFormFactory {
         if InGameOptionsFormFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
             InGameOptionsFormFactory_Instance = NewInGameOptionsFormFactory()
         }
-        return any(InGameOptionsFormFactory_Instance).(*InGameOptionsFormFactory)
+        return func() *InGameOptionsFormFactory { value := any(InGameOptionsFormFactory_Instance); if value == nil { var zero *InGameOptionsFormFactory; return zero }; return value.(*InGameOptionsFormFactory) }()
 }
 
 

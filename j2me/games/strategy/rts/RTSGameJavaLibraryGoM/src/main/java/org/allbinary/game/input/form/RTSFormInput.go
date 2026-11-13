@@ -133,7 +133,7 @@ func (this *RTSFormInput) ProcessAtPoint(associatedRtsLayer ICollidableDestroyab
 
 // throws Exception
 func (this *RTSFormInput) Process(layerManager IAllBinaryLayerManager) {
-        this.SetAllBinaryGameLayerManager(any(layerManager).(IAllBinaryGameLayerManager))
+        this.SetAllBinaryGameLayerManager(func() IAllBinaryGameLayerManager { value := any(layerManager); if value == nil { var zero IAllBinaryGameLayerManager; return zero }; return value.(IAllBinaryGameLayerManager) }())
 }
 
 
@@ -181,12 +181,12 @@ func (this *RTSFormInput) GetIndexAt(rtsPlayerLayerInterface RTSPlayerLayerInter
 
 // throws Exception
 func (this *RTSFormInput) GetInstance(layerManager IAllBinaryLayerManager, aItem IABCustomItem, geographicMapCellPosition IGeographicMapCellPosition) ICollidableDestroyableDamageableLayer {
-        var item *LayerInterfaceFactoryImageItem = any(aItem).(*LayerInterfaceFactoryImageItem); _ = item
+        var item *LayerInterfaceFactoryImageItem = func() *LayerInterfaceFactoryImageItem { value := any(aItem); if value == nil { var zero *LayerInterfaceFactoryImageItem; return zero }; return value.(*LayerInterfaceFactoryImageItem) }(); _ = item
         var layerInterfaceFactoryInterface LayerInterfaceFactoryInterface = item.GetLayerInterfaceFactoryInterface(); _ = layerInterfaceFactoryInterface
         var cellPoint IGPoint = geographicMapCellPosition.GetPoint(); _ = cellPoint
         if layerInterfaceFactoryInterface != nil {
             this.Hashtable.Put(AllBinaryGameLayerManager_ID, layerManager)
-            return any(layerInterfaceFactoryInterface.GetNextInstance(this.GetHashtable(), cellPoint.GetX(), cellPoint.GetY(), cellPoint.GetZ())).(IRTSLayer)
+            return func() IRTSLayer { value := any(layerInterfaceFactoryInterface.GetNextInstance(this.GetHashtable(), cellPoint.GetX(), cellPoint.GetY(), cellPoint.GetZ())); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }()
         }
         return CollidableDestroyableDamageableLayer_GetNullInstance()
 }

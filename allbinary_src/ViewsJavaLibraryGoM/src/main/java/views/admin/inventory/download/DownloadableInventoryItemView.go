@@ -106,7 +106,7 @@ func NewDownloadableInventoryItemView_1(transformInfoInterface TransformInfoInte
     this := &DownloadableInventoryItemView{}
         this.HttpStoreComponentView = *NewHttpStoreComponentView(transformInfoInterface)
         this.initFields()
-        this.Request = any(this.GetPageContext().GetRequest()).(*HttpServletRequest)
+        this.Request = func() *HttpServletRequest { value := any(this.GetPageContext().GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()
         this.GetFormData()
     return this
 }
@@ -116,7 +116,7 @@ func NewDownloadableInventoryItemView_2(transformInfoInterface TransformInfoInte
     this := &DownloadableInventoryItemView{}
         this.HttpStoreComponentView = *NewHttpStoreComponentView(transformInfoInterface)
         this.initFields()
-        this.Request = any(this.GetPageContext().GetRequest()).(*HttpServletRequest)
+        this.Request = func() *HttpServletRequest { value := any(this.GetPageContext().GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()
     return this
 }
 
@@ -129,7 +129,7 @@ func (this *DownloadableInventoryItemView) GetTypeId() int {
 // throws Exception
 func (this *DownloadableInventoryItemView) GetFormData() {
         this.SetRequestHashMap(NewMultipartRequestParams(this.Request).ToHashMap())
-        this.Id = any(this.GetRequestHashMap().Get(this.BasicItemData.ID)).(string)
+        this.Id = func() string { value := any(this.GetRequestHashMap().Get(this.BasicItemData.ID)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
@@ -201,7 +201,7 @@ func (this *DownloadableInventoryItemView) GetItemFilePath() string {
         var storeFrontInterface StoreFrontInterface = StoreFrontFactory_GetInstance(this.GetWeblisketSession().GetStoreName()); _ = storeFrontInterface
         var filePathData *FilePathData = FilePathData_GetInstance(); _ = filePathData
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-        stringBuffer.Append(HttpStoreComponentView_URLGLOBALS.GetWebappPath())
+        stringBuffer.Append(URLGLOBALS_GetWebappPath())
         stringBuffer.Append(storeFrontInterface.GetCurrentHostNamePath())
         stringBuffer.Append(this.ItemInterface.GetCategory())
         stringBuffer.Appendchar(filePathData.SEPARATORCHAR)

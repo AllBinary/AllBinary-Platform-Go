@@ -86,12 +86,12 @@ func NewAbeHttpRequestInfo_1(hashMap *HashMap) *AbeHttpRequestInfo {
     this := &AbeHttpRequestInfo{}
     this.initFields()
         var stringUtil *StringUtil = StringUtil_GetInstance(); _ = stringUtil
-        this.HttpUserAgent = stringUtil.GetNonNull(any(hashMap.Get(this.AbeHttpRequestInfoData.HTTP_USER_AGENT)).(string))
-        this.RemoteAddress = stringUtil.GetNonNull(any(hashMap.Get(this.AbeHttpRequestInfoData.REMOTE_ADDRESS)).(string))
-        this.RemoteHost = stringUtil.GetNonNull(any(hashMap.Get(this.AbeHttpRequestInfoData.REMOTE_HOST)).(string))
-        this.RemoteHostByAddr = stringUtil.GetNonNull(any(hashMap.Get(this.AbeHttpRequestInfoData.REMOTE_HOST_BY_ADDRESS)).(string))
-        this.RemotePort = stringUtil.GetNonNull(any(hashMap.Get(this.AbeHttpRequestInfoData.REMOTE_PORT)).(string))
-        this.RequestedFilePath = stringUtil.GetNonNull(any(hashMap.Get(this.AbeHttpRequestInfoData.REQUEST_FILE_PATH)).(string))
+        this.HttpUserAgent = stringUtil.GetNonNull(func() string { value := any(hashMap.Get(this.AbeHttpRequestInfoData.HTTP_USER_AGENT)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.RemoteAddress = stringUtil.GetNonNull(func() string { value := any(hashMap.Get(this.AbeHttpRequestInfoData.REMOTE_ADDRESS)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.RemoteHost = stringUtil.GetNonNull(func() string { value := any(hashMap.Get(this.AbeHttpRequestInfoData.REMOTE_HOST)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.RemoteHostByAddr = stringUtil.GetNonNull(func() string { value := any(hashMap.Get(this.AbeHttpRequestInfoData.REMOTE_HOST_BY_ADDRESS)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.RemotePort = stringUtil.GetNonNull(func() string { value := any(hashMap.Get(this.AbeHttpRequestInfoData.REMOTE_PORT)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.RequestedFilePath = stringUtil.GetNonNull(func() string { value := any(hashMap.Get(this.AbeHttpRequestInfoData.REQUEST_FILE_PATH)); if value == nil { var zero string; return zero }; return value.(string) }())
     return this
 }
 
@@ -103,7 +103,7 @@ func NewAbeHttpRequestInfo_2(httpServletRequest *HttpServletRequest) *AbeHttpReq
         this.HttpUserAgent = stringUtil.EMPTY_STRING
         var enumuration Enumeration = httpServletRequest.GetHeaderNames(); _ = enumuration
         for enumuration.HasMoreElements() {
-            var key string = any(enumuration.NextElement()).(string); _ = key
+            var key string = func() string { value := any(enumuration.NextElement()); if value == nil { var zero string; return zero }; return value.(string) }(); _ = key
             var value string = httpServletRequest.GetHeader(key); _ = value
             if strings.Index(key, string("user")) >= 0 {
                 this.HttpUserAgent = "key: " + key + " value: " + value

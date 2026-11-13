@@ -55,6 +55,6 @@ func NewCssPropertyValidationFactory() *CssPropertyValidationFactory {
 
 // throws Exception
 func CssPropertyValidationFactory_GetInstance(node *Node) ValidationInterface {
-        return any(NewFontFamilyValidation(node)).(ValidationInterface)
+        return func() ValidationInterface { value := any(NewFontFamilyValidation(node)); if value == nil { var zero ValidationInterface; return zero }; return value.(ValidationInterface) }()
 }
 

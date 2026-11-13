@@ -99,8 +99,8 @@ func NewCompoundContextTransformInfoObjectConfig_3(abeClientInformation AbeClien
 // throws Exception
 func (this *CompoundContextTransformInfoObjectConfig) Get() string {
         var storeName string = this.GetTransformInfoInterface().GetStoreName(); _ = storeName
-        var httpTransformInfoInterface TransformInfoHttpInterface = any(this.GetTransformInfoInterface()).(TransformInfoHttpInterface); _ = httpTransformInfoInterface
-        var templateNameOverride string = StringUtil_GetInstance().GetNonNull(any(httpTransformInfoInterface.GetPropertiesHashMap().Get(TransformInfoData_GetInstance().PARTIAL)).(string)); _ = templateNameOverride
+        var httpTransformInfoInterface TransformInfoHttpInterface = func() TransformInfoHttpInterface { value := any(this.GetTransformInfoInterface()); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }(); _ = httpTransformInfoInterface
+        var templateNameOverride string = StringUtil_GetInstance().GetNonNull(func() string { value := any(httpTransformInfoInterface.GetPropertiesHashMap().Get(TransformInfoData_GetInstance().PARTIAL)); if value == nil { var zero string; return zero }; return value.(string) }()); _ = templateNameOverride
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         stringBuffer.Append(storeName)
         stringBuffer.Append(templateNameOverride)
@@ -116,7 +116,7 @@ func (this *CompoundContextTransformInfoObjectConfig) Get() string {
         var endXMLHeader string = "]]></xsl:text>"; _ = endXMLHeader
         var size int = viewVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var objectConfigTransformInfoDomNode ITransformInfoDomNode = any(viewVector.Get(index)).(ITransformInfoDomNode); _ = objectConfigTransformInfoDomNode
+            var objectConfigTransformInfoDomNode ITransformInfoDomNode = func() ITransformInfoDomNode { value := any(viewVector.Get(index)); if value == nil { var zero ITransformInfoDomNode; return zero }; return value.(ITransformInfoDomNode) }(); _ = objectConfigTransformInfoDomNode
             var templateKey string = objectConfigTransformInfoDomNode.GetReplaceKey(); _ = templateKey
             var componentInterface TransformInterface = TransformFactory_GetInstance().GetInstance(this.AbeClientInformation, objectConfigTransformInfoDomNode.GetTransformInfoInterface().GetName(), this.GetTransformInfoInterface()); _ = componentInterface
             var replacementViewString string = componentInterface.View(); _ = replacementViewString
@@ -149,7 +149,7 @@ func (this *CompoundContextTransformInfoObjectConfig) CreateInputStream() IInput
         var completeTemplateViewBytes []int8 = Java_GetBytes(this.Get()); _ = completeTemplateViewBytes
         var bais *ByteArrayInputStream = NewByteArrayInputStream(completeTemplateViewBytes); _ = bais
         if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
-            this.LogUtil.PutF("Template: " + string(completeTemplateViewBytes), this, "createInputStream()")
+            this.LogUtil.PutF("Template: " + Java_StringFromBytes(completeTemplateViewBytes), this, "createInputStream()")
         }
         return bais
 }

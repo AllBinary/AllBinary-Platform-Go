@@ -72,7 +72,7 @@ func (this *PaintableLayerComposite) Paint(graphics IGraphics) {
 func (this *PaintableLayerComposite) PaintThreed(graphics IGraphics) {
         var paintableInterface PaintableInterface; _ = paintableInterface
         for index := int(len(this.PaintableArray)); Java_PreDecrement(&index) >= 0;  {
-            paintableInterface = any(this.PaintableArray[index]).(PaintableInterface)
+            paintableInterface = func() PaintableInterface { value := any(this.PaintableArray[index]); if value == nil { var zero PaintableInterface; return zero }; return value.(PaintableInterface) }()
             paintableInterface.PaintThreed(graphics)
         }
 }

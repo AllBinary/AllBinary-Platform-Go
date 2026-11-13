@@ -62,7 +62,7 @@ func NewHealthBarThreedAnimation(layerInterface IAllBinaryLayer, location int) *
         this.HealthBarAnimation = *NewHealthBarAnimation(layerInterface, location)
         this.initFields()
         this.BasicColor = this.BasicColorFactory.GREEN
-        this.ColorP = int(this.BasicColor)
+        this.ColorP = this.BasicColor.IntValue()
         this.Rectangle = NewRectangle(0, 0, 1, 1, this.BasicColor)
         this.Rectangle.SetDoubleSidedEnabled(true)
         this.Rectangle.SetNormalsEnabled(false)
@@ -109,7 +109,7 @@ func (this *HealthBarThreedAnimation) OnHealthChange(newX2 int) {
 
 
 func (this *HealthBarThreedAnimation) PaintThreedXYZ(graphics IGraphics, x int, y int, z int) {
-        var openGLESGraphics IOpenGLESGraphics = any(graphics).(IOpenGLESGraphics); _ = openGLESGraphics
+        var openGLESGraphics IOpenGLESGraphics = func() IOpenGLESGraphics { value := any(graphics); if value == nil { var zero IOpenGLESGraphics; return zero }; return value.(IOpenGLESGraphics) }(); _ = openGLESGraphics
         var gl GL10 = openGLESGraphics.GetGl10(); _ = gl
         var viewPosition IViewPositionBase = this.AllbinaryLayer.GetViewPosition(); _ = viewPosition
         var positionNumber3d *Number3d = this.Rectangle.GetPosition(); _ = positionNumber3d

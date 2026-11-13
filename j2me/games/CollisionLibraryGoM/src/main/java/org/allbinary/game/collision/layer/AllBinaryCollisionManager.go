@@ -63,7 +63,7 @@ func AllBinaryCollisionManager_GetInstance() *AllBinaryCollisionManager {
 func (this *AllBinaryCollisionManager) Process(layerManager ILayerManager, collidableInterfaceCompositeInterface CollidableInterfaceCompositeInterface, startIndex int) {
         var size int = layerManager.GetSize(); _ = size
         for index := int(startIndex + 1); index < size; index++ {
-            var collidableInterfaceCompositeInterface2 CollidableInterfaceCompositeInterface = any(layerManager.GetLayerAt(index)).(CollidableInterfaceCompositeInterface); _ = collidableInterfaceCompositeInterface2
+            var collidableInterfaceCompositeInterface2 CollidableInterfaceCompositeInterface = func() CollidableInterfaceCompositeInterface { value := any(layerManager.GetLayerAt(index)); if value == nil { var zero CollidableInterfaceCompositeInterface; return zero }; return value.(CollidableInterfaceCompositeInterface) }(); _ = collidableInterfaceCompositeInterface2
             this.Collide(layerManager, collidableInterfaceCompositeInterface, collidableInterfaceCompositeInterface2)
         }
 }
@@ -73,10 +73,10 @@ func (this *AllBinaryCollisionManager) Process(layerManager ILayerManager, colli
 func (this *AllBinaryCollisionManager) Collide(layerManager ILayerManager, collidableInterfaceCompositeInterface CollidableInterfaceCompositeInterface, collidableInterfaceCompositeInterface2 CollidableInterfaceCompositeInterface) {
         var collidableBase2 ICollidableBaseBehavior = collidableInterfaceCompositeInterface2.GetCollidableInferface(); _ = collidableBase2
         var collidableBase ICollidableBaseBehavior = collidableInterfaceCompositeInterface.GetCollidableInferface(); _ = collidableBase
-        if collidableBase2.IsCollidable(any(collidableInterfaceCompositeInterface).(ICollidableCompositeLayer)) {
-            if collidableBase.IsCollisionInterface(any(collidableInterfaceCompositeInterface).(ICollidableCompositeLayer), collidableInterfaceCompositeInterface2) {
-                collidableBase.CollideInterface(any(collidableInterfaceCompositeInterface).(ICollidableCompositeLayer), collidableInterfaceCompositeInterface2)
-                collidableBase2.CollideInterface(any(collidableInterfaceCompositeInterface).(ICollidableCompositeLayer), collidableInterfaceCompositeInterface)
+        if collidableBase2.IsCollidable(func() ICollidableCompositeLayer { value := any(collidableInterfaceCompositeInterface); if value == nil { var zero ICollidableCompositeLayer; return zero }; return value.(ICollidableCompositeLayer) }()) {
+            if collidableBase.IsCollisionInterface(func() ICollidableCompositeLayer { value := any(collidableInterfaceCompositeInterface); if value == nil { var zero ICollidableCompositeLayer; return zero }; return value.(ICollidableCompositeLayer) }(), collidableInterfaceCompositeInterface2) {
+                collidableBase.CollideInterface(func() ICollidableCompositeLayer { value := any(collidableInterfaceCompositeInterface); if value == nil { var zero ICollidableCompositeLayer; return zero }; return value.(ICollidableCompositeLayer) }(), collidableInterfaceCompositeInterface2)
+                collidableBase2.CollideInterface(func() ICollidableCompositeLayer { value := any(collidableInterfaceCompositeInterface); if value == nil { var zero ICollidableCompositeLayer; return zero }; return value.(ICollidableCompositeLayer) }(), collidableInterfaceCompositeInterface)
             }
         }
 }

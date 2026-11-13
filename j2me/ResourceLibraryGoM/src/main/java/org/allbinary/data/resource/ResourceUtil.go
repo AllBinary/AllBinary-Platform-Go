@@ -96,11 +96,11 @@ func (this *ResourceUtil) GetResourceAsStreamAtStart(resource string, startIndex
         var commonSeps *CommonSeps = CommonSeps_GetInstance(); _ = commonSeps
         var index int = strings.Index(resource, string(commonSeps.COLON)); _ = index
         var resourcePath string = resource[index + startIndex:]; _ = resourcePath
-        var inputStream IInputStream = reflect.TypeOf(resource).GetResourceAsStream(resourcePath); _ = inputStream
+        var inputStream IInputStream = Java_GetClassLoader(reflect.TypeOf(resource)).GetResourceAsStream(resourcePath); _ = inputStream
         if inputStream != nil {
             return inputStream
         }
-        var classLoader *ClassLoader = any(ResourceUtil_ClassLoader).(*ClassLoader); _ = classLoader
+        var classLoader *ClassLoader = func() *ClassLoader { value := any(ResourceUtil_ClassLoader); if value == nil { var zero *ClassLoader; return zero }; return value.(*ClassLoader) }(); _ = classLoader
         inputStream = classLoader.GetResourceAsStream(resourcePath)
         if inputStream != nil {
             return inputStream

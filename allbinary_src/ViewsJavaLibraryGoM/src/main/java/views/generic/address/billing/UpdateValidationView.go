@@ -81,3 +81,9 @@ func (this *UpdateValidationView) ToValidationInfoNode(document *Document) *Node
         return nil
 }
 
+
+// throws Exception
+func (this *UpdateValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.BillingAddressView.GetTransformInfoInterface()
+}
+

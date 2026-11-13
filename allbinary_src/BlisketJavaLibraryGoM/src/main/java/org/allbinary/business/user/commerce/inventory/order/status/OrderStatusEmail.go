@@ -96,10 +96,10 @@ func (this *OrderStatusEmail) NotifyStoreAdmin() {
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
                 this.LogUtil.PutF("Order Email", this, "emailStoreAdmin")
             }
-            var adminEmailSubject string = "Order " + fmt.Sprint(this.OrderHistory.GetStatus()) + " Attempt"; _ = adminEmailSubject
-            var adminEmailTextBody string = "Order attempt: " + fmt.Sprint(this.OrderHistory.GetId()) + " Preprocessing by: " + fmt.Sprint(this.User.GetUserName()); _ = adminEmailTextBody
-            var adminBasicEmailInfo IBasicEmailInfo = any(NewAdminEmailInfo(adminEmailSubject, adminEmailTextBody)).(IBasicEmailInfo); _ = adminBasicEmailInfo
-            var storeAdminBasicEmailInfo IBasicEmailInfo = any(NewStoreEmailInfo(this.StoreFrontInterface, adminEmailSubject, adminEmailTextBody)).(IBasicEmailInfo); _ = storeAdminBasicEmailInfo
+            var adminEmailSubject string = "Order " + this.OrderHistory.GetStatus() + " Attempt"; _ = adminEmailSubject
+            var adminEmailTextBody string = "Order attempt: " + this.OrderHistory.GetId() + " Preprocessing by: " + this.User.GetUserName(); _ = adminEmailTextBody
+            var adminBasicEmailInfo IBasicEmailInfo = func() IBasicEmailInfo { value := any(NewAdminEmailInfo(adminEmailSubject, adminEmailTextBody)); if value == nil { var zero IBasicEmailInfo; return zero }; return value.(IBasicEmailInfo) }(); _ = adminBasicEmailInfo
+            var storeAdminBasicEmailInfo IBasicEmailInfo = func() IBasicEmailInfo { value := any(NewStoreEmailInfo(this.StoreFrontInterface, adminEmailSubject, adminEmailTextBody)); if value == nil { var zero IBasicEmailInfo; return zero }; return value.(IBasicEmailInfo) }(); _ = storeAdminBasicEmailInfo
             var storeAdminEmailInfo *EmailInfo = NewEmailInfo(storeAdminBasicEmailInfo); _ = storeAdminEmailInfo
             var adminEmailInfo *EmailInfo = NewEmailInfo(adminBasicEmailInfo); _ = adminEmailInfo
             var userEmailEventNameData *UserEmailEventNameData = UserEmailEventNameData_GetInstance(this.OrderHistory.GetStatus()); _ = userEmailEventNameData
@@ -130,9 +130,9 @@ func (this *OrderStatusEmail) NotifyUser() {
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
                 this.LogUtil.PutF("Email User", this, "notifyUser()")
             }
-            var subject string = "Order " + fmt.Sprint(this.OrderHistory.GetStatus()) + " Attempt"; _ = subject
-            var textBody string = "Order attempt: " + fmt.Sprint(this.OrderHistory.GetId()) + " Preprocessing by: " + fmt.Sprint(this.User.GetUserName()); _ = textBody
-            var basicEmailInfo IBasicEmailInfo = any(NewStoreEmailInfo(this.StoreFrontInterface, subject, textBody)).(IBasicEmailInfo); _ = basicEmailInfo
+            var subject string = "Order " + this.OrderHistory.GetStatus() + " Attempt"; _ = subject
+            var textBody string = "Order attempt: " + this.OrderHistory.GetId() + " Preprocessing by: " + this.User.GetUserName(); _ = textBody
+            var basicEmailInfo IBasicEmailInfo = func() IBasicEmailInfo { value := any(NewStoreEmailInfo(this.StoreFrontInterface, subject, textBody)); if value == nil { var zero IBasicEmailInfo; return zero }; return value.(IBasicEmailInfo) }(); _ = basicEmailInfo
             var emailInfo *EmailInfo = NewEmailInfo(basicEmailInfo); _ = emailInfo
             var userEmailEventNameData *UserEmailEventNameData = UserEmailEventNameData_GetInstance(this.OrderHistory.GetStatus()); _ = userEmailEventNameData
             var userEmailEventHandler *UserEmailEventHandler = UserEmailEventHandlerSingletons_GetInstance().GetInstance(this.AbeClientInformation, userEmailEventNameData, this.User); _ = userEmailEventHandler

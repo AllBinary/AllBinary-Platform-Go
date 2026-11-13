@@ -71,7 +71,7 @@ func NewFtpConfigurationView(args ...any) *FtpConfigurationView {
 func NewFtpConfigurationView_1(node *Node) *FtpConfigurationView {
     this := &FtpConfigurationView{}
     this.initFields()
-        this.SetFtpConfigurationInterface(any(NewFtpConfiguration()).(FtpConfigurationInterface))
+        this.SetFtpConfigurationInterface(func() FtpConfigurationInterface { value := any(NewFtpConfiguration()); if value == nil { var zero FtpConfigurationInterface; return zero }; return value.(FtpConfigurationInterface) }())
         var chileNodeList *NodeList = node.GetChildNodes(); _ = chileNodeList
         var server string = DomNodeHelper_GetTextNodeValue(FtpConfigurationData_SERVER, chileNodeList); _ = server
         this.GetFtpConfigurationInterface().SetServer(server)

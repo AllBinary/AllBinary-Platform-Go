@@ -97,7 +97,7 @@ func LogConfigTypes_GetInstance(node *Node) *LogConfigType {
         var size int = availableLogConfigTypes.Size(); _ = size
         var logConfigType *LogConfigType; _ = logConfigType
         for index := int(0); index < size; index++ {
-            logConfigType = any(availableLogConfigTypes.Get(index)).(*LogConfigType)
+            logConfigType = func() *LogConfigType { value := any(availableLogConfigTypes.Get(index)); if value == nil { var zero *LogConfigType; return zero }; return value.(*LogConfigType) }()
             if strings.Compare(logConfigType.GetName(), name) == 0 {
                 return logConfigType
             }

@@ -89,7 +89,7 @@ func NewCssPropertyValues_2(node *Node) *CssPropertyValues {
         }
         var size int = cssPropertyNodeVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var cssPropertyValueNode *Node = any(cssPropertyNodeVector.Get(index)).(*Node); _ = cssPropertyValueNode
+            var cssPropertyValueNode *Node = func() *Node { value := any(cssPropertyNodeVector.Get(index)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = cssPropertyValueNode
             var valueNode *Node = DomSearchHelper_GetNode(DomData_VALUE, cssPropertyValueNode.GetChildNodes()); _ = valueNode
             var propertyValue string = DomNodeHelper_GetTextNodeValue(valueNode); _ = propertyValue
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().STYLE) {
@@ -102,7 +102,7 @@ func NewCssPropertyValues_2(node *Node) *CssPropertyValues {
         var size2 int = indexPropertyValueHashMap.KeySet().Size(); _ = size2
         for index := int(0); index < size2; index++ {
             var indexInt int = int(index); _ = indexInt
-            var propertyValue string = any(indexPropertyValueHashMap.Get(fmt.Sprint(indexInt))).(string); _ = propertyValue
+            var propertyValue string = func() string { value := any(indexPropertyValueHashMap.Get(fmt.Sprint(indexInt))); if value == nil { var zero string; return zero }; return value.(string) }(); _ = propertyValue
             this.PropertyValueVector.Add(propertyValue)
         }
     return this
@@ -116,7 +116,7 @@ func (this *CssPropertyValues) ToHashMap() *HashMap {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         var size int = this.PropertyValueVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var value string = any(this.PropertyValueVector.Get(index)).(string); _ = value
+            var value string = func() string { value := any(this.PropertyValueVector.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = value
             stringBuffer.Delete(0, stringBuffer.Length())
             stringBuffer.Append(cssPropertyValueData.NAME)
             stringBuffer.Append(commonSeps.BRACKET_OPEN)

@@ -51,7 +51,7 @@ type CollidableUnitBehavior struct {
 
 func (this *CollidableUnitBehavior) initFields() {
     this.LayerPartialCellPositionsUtil = LayerPartialCellPositionsUtil_GetInstance()
-    this.SimpleSteeringVisitor = NewSimpleSteeringVisitor()
+    this.SimpleSteeringVisitor = NewSimpleSteeringVisitor(this)
 }
 
 
@@ -66,17 +66,17 @@ func NewCollidableUnitBehavior(collidable bool) *CollidableUnitBehavior {
 // throws Exception
 func (this *CollidableUnitBehavior) CollideNone(ownerLayer ICollidableCompositeLayer, collidableInterfaceCompositeInterface ICollidableCompositeLayer) {
         this.Chase(ownerLayer, collidableInterfaceCompositeInterface)
-        var rtsLayer IAdvancedRTSGameLayer = any(collidableInterfaceCompositeInterface).(IAdvancedRTSGameLayer); _ = rtsLayer
+        var rtsLayer IAdvancedRTSGameLayer = func() IAdvancedRTSGameLayer { value := any(collidableInterfaceCompositeInterface); if value == nil { var zero IAdvancedRTSGameLayer; return zero }; return value.(IAdvancedRTSGameLayer) }(); _ = rtsLayer
         if rtsLayer.GetType() == UnitLayer_GetStaticType() {
-            this.CollideUnit(ownerLayer, any(rtsLayer).(*UnitLayer))
+            this.CollideUnit(ownerLayer, func() *UnitLayer { value := any(rtsLayer); if value == nil { var zero *UnitLayer; return zero }; return value.(*UnitLayer) }())
         }
 }
 
 
 // throws Exception
 func (this *CollidableUnitBehavior) Steer(ownerLayer ICollidableCompositeLayer, collidableInterfaceCompositeInterface ICollidableCompositeLayer) bool {
-        var ownerUnitLayer *UnitLayer = any(ownerLayer).(*UnitLayer); _ = ownerUnitLayer
-        var unitLayer *UnitLayer = any(collidableInterfaceCompositeInterface).(*UnitLayer); _ = unitLayer
+        var ownerUnitLayer *UnitLayer = func() *UnitLayer { value := any(ownerLayer); if value == nil { var zero *UnitLayer; return zero }; return value.(*UnitLayer) }(); _ = ownerUnitLayer
+        var unitLayer *UnitLayer = func() *UnitLayer { value := any(collidableInterfaceCompositeInterface); if value == nil { var zero *UnitLayer; return zero }; return value.(*UnitLayer) }(); _ = unitLayer
         var angleInfo2 *AngleInfo = unitLayer.GetRotationAnimationInterface().GetAngleInfoP(); _ = angleInfo2
         var angleInfo *AngleInfo = ownerUnitLayer.GetRotationAnimationInterface().GetAngleInfoP(); _ = angleInfo
         var angle int = int(angleInfo.GetAngle()) - int(angleInfo2.GetAngle()); _ = angle
@@ -92,12 +92,12 @@ func (this *CollidableUnitBehavior) Steer(ownerLayer ICollidableCompositeLayer, 
 
 // throws Exception
 func (this *CollidableUnitBehavior) Chase(ownerLayer ICollidableCompositeLayer, collidableInterfaceCompositeInterface ICollidableCompositeLayer) {
-        var rtsLayer IAdvancedRTSGameLayer = any(collidableInterfaceCompositeInterface).(IAdvancedRTSGameLayer); _ = rtsLayer
+        var rtsLayer IAdvancedRTSGameLayer = func() IAdvancedRTSGameLayer { value := any(collidableInterfaceCompositeInterface); if value == nil { var zero IAdvancedRTSGameLayer; return zero }; return value.(IAdvancedRTSGameLayer) }(); _ = rtsLayer
         if rtsLayer.GetType() == UnitLayer_GetStaticType() {
             if !this.SimpleSteeringVisitor.GetList().Contains(collidableInterfaceCompositeInterface) {
                 this.SimpleSteeringVisitor.GetList().Add(collidableInterfaceCompositeInterface)
             }
-            var ownerUnitLayer *UnitLayer = any(ownerLayer).(*UnitLayer); _ = ownerUnitLayer
+            var ownerUnitLayer *UnitLayer = func() *UnitLayer { value := any(ownerLayer); if value == nil { var zero *UnitLayer; return zero }; return value.(*UnitLayer) }(); _ = ownerUnitLayer
             var list IBasicArrayList = ownerUnitLayer.GetUnitWaypointBehavior().GetSteeringVisitorList(); _ = list
             if !list.Contains(this.SimpleSteeringVisitor) {
                 list.Add(this.SimpleSteeringVisitor)
@@ -108,9 +108,9 @@ func (this *CollidableUnitBehavior) Chase(ownerLayer ICollidableCompositeLayer, 
 
 // throws Exception
 func (this *CollidableUnitBehavior) CollideUnit(ownerLayer ICollidableCompositeLayer, unitLayer *UnitLayer) {
-        var ownerUnitLayer *UnitLayer = any(ownerLayer).(*UnitLayer); _ = ownerUnitLayer
+        var ownerUnitLayer *UnitLayer = func() *UnitLayer { value := any(ownerLayer); if value == nil { var zero *UnitLayer; return zero }; return value.(*UnitLayer) }(); _ = ownerUnitLayer
         var partialPositionList IBasicArrayList = UnitLayer_GetPartialpositionlist(); _ = partialPositionList
-        var geographicMapCompositeInterface GeographicMapCompositeInterface = any(ownerUnitLayer.AllBinaryGameLayerManagerP).(GeographicMapCompositeInterface); _ = geographicMapCompositeInterface
+        var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(ownerUnitLayer.AllBinaryGameLayerManagerP); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
         var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
         var basicGeographicMap IBasicGeographicMap = geographicMapInterface; _ = basicGeographicMap
         var dropCellPositionHistory *DropCellPositionHistory = DropCellPositionHistory_GetInstance(); _ = dropCellPositionHistory
@@ -157,18 +157,20 @@ func (this *CollidableUnitBehavior) CollideUnit(ownerLayer ICollidableCompositeL
 }
 
 type SimpleSteeringVisitor struct {
+    Outer *CollidableUnitBehavior
     SteeringVisitor
 }
 
 
-func NewSimpleSteeringVisitor() *SimpleSteeringVisitor {
+func NewSimpleSteeringVisitor(outer *CollidableUnitBehavior) *SimpleSteeringVisitor {
     this := &SimpleSteeringVisitor{}
+    this.Outer = outer
     this.SteeringVisitor = *NewSteeringVisitor()
     return this
 }
     
 
-    func (this *CollidableUnitBehavior) Visit(anyType any) any {
+    func (this *SimpleSteeringVisitor) Visit(anyType any) any {
             var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 any) {
                 defer func() {
@@ -180,10 +182,10 @@ func NewSimpleSteeringVisitor() *SimpleSteeringVisitor {
                 tryControl1, tryResult1 = 1, NullUtil_GetInstance().NULL_OBJECT; return
                     }
                 }()
-                var ownerLayer ICollidableCompositeLayer = any(anyType).(ICollidableCompositeLayer); _ = ownerLayer
+                var ownerLayer ICollidableCompositeLayer = func() ICollidableCompositeLayer { value := any(anyType); if value == nil { var zero ICollidableCompositeLayer; return zero }; return value.(ICollidableCompositeLayer) }(); _ = ownerLayer
                 if this.GetList().Size() > 0 {
-                    var allbinaryLayer ICollidableCompositeLayer = any(this.GetList().Get(0)).(ICollidableCompositeLayer); _ = allbinaryLayer
-                    var clear_ bool = this.Steer(ownerLayer, allbinaryLayer); _ = clear_
+                    var allbinaryLayer ICollidableCompositeLayer = func() ICollidableCompositeLayer { value := any(this.GetList().Get(0)); if value == nil { var zero ICollidableCompositeLayer; return zero }; return value.(ICollidableCompositeLayer) }(); _ = allbinaryLayer
+                    var clear_ bool = this.Outer.Steer(ownerLayer, allbinaryLayer); _ = clear_
                     if clear_ {
                         this.GetList().Clear()
                         tryControl1, tryResult1 = 1, NullUtil_GetInstance().NULL_OBJECT; return

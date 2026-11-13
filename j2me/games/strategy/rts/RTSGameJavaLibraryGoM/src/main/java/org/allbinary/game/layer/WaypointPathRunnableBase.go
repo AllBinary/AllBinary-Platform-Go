@@ -110,8 +110,8 @@ func (this *WaypointPathRunnableBase) SetTargetLayer(waypointLayer PathFindingLa
 
 
 func (this *WaypointPathRunnableBase) SetPriority() {
-        var pathFindingLayer IAllBinaryLayer = any(this.PathFindingLayer).(IAllBinaryLayer); _ = pathFindingLayer
-        var targetLayer IAllBinaryLayer = any(this.TargetPathFindingLayer).(IAllBinaryLayer); _ = targetLayer
+        var pathFindingLayer IAllBinaryLayer = func() IAllBinaryLayer { value := any(this.PathFindingLayer); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }(); _ = pathFindingLayer
+        var targetLayer IAllBinaryLayer = func() IAllBinaryLayer { value := any(this.TargetPathFindingLayer); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }(); _ = targetLayer
         if targetLayer != nil {
             var distance int = this.LayerDistanceUtil.GetDistance(targetLayer, pathFindingLayer); _ = distance
             var distanceCategory int = distance / 70; _ = distanceCategory

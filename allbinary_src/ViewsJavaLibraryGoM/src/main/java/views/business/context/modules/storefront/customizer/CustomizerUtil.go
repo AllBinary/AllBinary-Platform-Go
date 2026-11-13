@@ -72,7 +72,7 @@ func (this *CustomizerUtil) GetTransformInfoInterfaceToCustomize(customizerTrans
         }
         var transformInfoEntityInterface *TransformInfoEntity = TransformInfoEntityBuilder_GetInstance(); _ = transformInfoEntityInterface
         var viewName string = transformInfoInterface.GetName(); _ = viewName
-        var httpTransformInfoInterface TransformInfoHttpInterface = any(customizerTransformInfoInterface).(TransformInfoHttpInterface); _ = httpTransformInfoInterface
+        var httpTransformInfoInterface TransformInfoHttpInterface = func() TransformInfoHttpInterface { value := any(customizerTransformInfoInterface); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }(); _ = httpTransformInfoInterface
         var customizedTransformInfoInterface TransformInfoInterface = transformInfoEntityInterface.Get(viewName, httpTransformInfoInterface.GetPropertiesHashMap(), httpTransformInfoInterface.GetPageContext()); _ = customizedTransformInfoInterface
         return customizedTransformInfoInterface
 }
@@ -85,7 +85,7 @@ func (this *CustomizerUtil) GetTransformInfoObjectConfigComponentNodesToCustomiz
         }
         var transformInfoEntityInterface *TransformInfoEntity = TransformInfoEntityBuilder_GetInstance(); _ = transformInfoEntityInterface
         var viewName string = transformInfoInterface.GetName(); _ = viewName
-        var httpTransformInfoInterface TransformInfoHttpInterface = any(customizerTransformInfoInterface).(TransformInfoHttpInterface); _ = httpTransformInfoInterface
+        var httpTransformInfoInterface TransformInfoHttpInterface = func() TransformInfoHttpInterface { value := any(customizerTransformInfoInterface); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }(); _ = httpTransformInfoInterface
         var customizedTransformInfoInterface TransformInfoInterface = transformInfoEntityInterface.Get(viewName, httpTransformInfoInterface.GetPropertiesHashMap(), httpTransformInfoInterface.GetPageContext()); _ = customizedTransformInfoInterface
         return this.GetTransformInfoObjectConfigComponentNodes(customizedTransformInfoInterface)
 }
@@ -132,7 +132,7 @@ func (this *CustomizerUtil) Insert(transformInfoInterface TransformInfoInterface
         transformInfoInterface.SetData(documentString)
         var size int = allViewsToBeModified.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var transformInfo ITransformInfo = any(allViewsToBeModified.Get(index)).(ITransformInfo); _ = transformInfo
+            var transformInfo ITransformInfo = func() ITransformInfo { value := any(allViewsToBeModified.Get(index)); if value == nil { var zero ITransformInfo; return zero }; return value.(ITransformInfo) }(); _ = transformInfo
             var viewNameOfViewToBeModified string = transformInfo.GetName(); _ = viewNameOfViewToBeModified
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
                 stringBuffer.Delete(0, stringBuffer.Length())
@@ -141,7 +141,7 @@ func (this *CustomizerUtil) Insert(transformInfoInterface TransformInfoInterface
                 stringBuffer.Append(viewNameOfViewToBeModified)
                 this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "insert()")
             }
-            var httpTransformInfoInterface TransformInfoHttpInterface = any(transformInfoInterface).(TransformInfoHttpInterface); _ = httpTransformInfoInterface
+            var httpTransformInfoInterface TransformInfoHttpInterface = func() TransformInfoHttpInterface { value := any(transformInfoInterface); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }(); _ = httpTransformInfoInterface
             var specifiedTransformInfoInterface TransformInfoInterface = transformInfoEntityInterface.Get(viewNameOfViewToBeModified, httpTransformInfoInterface.GetPropertiesHashMap(), httpTransformInfoInterface.GetPageContext()); _ = specifiedTransformInfoInterface
             if specifiedTransformInfoInterface == nil {
                 if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
@@ -192,9 +192,9 @@ func (this *CustomizerUtil) GetViewDataForComponentsInObjectConfig(transformInfo
         var transformInfoEntityInterface *TransformInfoEntity = TransformInfoEntityBuilder_GetInstance(); _ = transformInfoEntityInterface
         var size int = allViewsToBeModified.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var nextTransformInfoInterface ITransformInfo = any(allViewsToBeModified.Get(index)).(ITransformInfo); _ = nextTransformInfoInterface
+            var nextTransformInfoInterface ITransformInfo = func() ITransformInfo { value := any(allViewsToBeModified.Get(index)); if value == nil { var zero ITransformInfo; return zero }; return value.(ITransformInfo) }(); _ = nextTransformInfoInterface
             var viewNameOfViewToBeModified string = nextTransformInfoInterface.GetName(); _ = viewNameOfViewToBeModified
-            var httpTransformInfoInterface TransformInfoHttpInterface = any(transformInfoInterface).(TransformInfoHttpInterface); _ = httpTransformInfoInterface
+            var httpTransformInfoInterface TransformInfoHttpInterface = func() TransformInfoHttpInterface { value := any(transformInfoInterface); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }(); _ = httpTransformInfoInterface
             var specifiedTransformInfoInterface TransformInfoInterface = transformInfoEntityInterface.Get(viewNameOfViewToBeModified, httpTransformInfoInterface.GetPropertiesHashMap(), httpTransformInfoInterface.GetPageContext()); _ = specifiedTransformInfoInterface
             return specifiedTransformInfoInterface.GetDataDocument()
         }

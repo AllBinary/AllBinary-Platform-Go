@@ -72,7 +72,7 @@ func NewAllBinaryRendererBase3() *AllBinaryRendererBase3 {
 // throws Exception
 func (this *AllBinaryRendererBase3) Update(gl GL10) {
         for this.List.Size() > 0 {
-            var openGLESImage IOpenGLESImage = any(this.List.RemoveAt(0)).(IOpenGLESImage); _ = openGLESImage
+            var openGLESImage IOpenGLESImage = func() IOpenGLESImage { value := any(this.List.RemoveAt(0)); if value == nil { var zero IOpenGLESImage; return zero }; return value.(IOpenGLESImage) }(); _ = openGLESImage
             if openGLESImage != nil {
                 openGLESImage.Set(gl)
             }

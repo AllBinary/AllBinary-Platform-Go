@@ -63,7 +63,7 @@ func (this *StoreThemeCategoryPathView) StoreThemeCategoryPathView_() *StoreThem
 
 func NewStoreThemeCategoryPathView(categoryInterface StoreThemeCategoryInterface) *StoreThemeCategoryPathView {
     this := &StoreThemeCategoryPathView{}
-        this.CategoryView = *NewCategoryView(any(categoryInterface).(StoreThemeCategoryInterface))
+        this.CategoryView = *NewCategoryView(func() StoreThemeCategoryInterface { value := any(categoryInterface); if value == nil { var zero StoreThemeCategoryInterface; return zero }; return value.(StoreThemeCategoryInterface) }())
     return this
 }
 
@@ -71,12 +71,12 @@ func NewStoreThemeCategoryPathView(categoryInterface StoreThemeCategoryInterface
 // throws Exception
 func (this *StoreThemeCategoryPathView) ToXmlNode(document *Document) *Node {
         var node *Node = this.CategoryView.ToXmlNode(document); _ = node
-        var storeThemeCategoryInterface StoreThemeCategoryInterface = any(this.GetCategoryInterface()).(StoreThemeCategoryInterface); _ = storeThemeCategoryInterface
+        var storeThemeCategoryInterface StoreThemeCategoryInterface = func() StoreThemeCategoryInterface { value := any(this.GetCategoryInterface()); if value == nil { var zero StoreThemeCategoryInterface; return zero }; return value.(StoreThemeCategoryInterface) }(); _ = storeThemeCategoryInterface
         var themeArray []any = storeThemeCategoryInterface.GetThemes().ToArray(); _ = themeArray
         var size int = len(themeArray); _ = size
         for i := int(0); i < size; i++ {
-            var themeValidation *ThemeValidation = any(themeArray[i]).(*ThemeValidation); _ = themeValidation
-            var domNodeInterface DomNodeInterface = any(NewThemePropertiesView(any(themeValidation).(ThemeInterface))).(DomNodeInterface); _ = domNodeInterface
+            var themeValidation *ThemeValidation = func() *ThemeValidation { value := any(themeArray[i]); if value == nil { var zero *ThemeValidation; return zero }; return value.(*ThemeValidation) }(); _ = themeValidation
+            var domNodeInterface DomNodeInterface = func() DomNodeInterface { value := any(NewThemePropertiesView(func() ThemeInterface { value := any(themeValidation); if value == nil { var zero ThemeInterface; return zero }; return value.(ThemeInterface) }())); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }(); _ = domNodeInterface
             node.AppendChild(domNodeInterface.ToXmlNode(document))
         }
         return node

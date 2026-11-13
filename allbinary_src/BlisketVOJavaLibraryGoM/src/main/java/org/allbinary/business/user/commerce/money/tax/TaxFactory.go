@@ -72,8 +72,8 @@ func NewTaxFactory() *TaxFactory {
 // throws Exception
 func (this *TaxFactory) GetInstance(abeClientInformation AbeClientInformationInterface, storeFrontInterface StoreFrontInterface) TaxModuleInterface {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-        stringBuffer.Append(URLGLOBALS.GetMainPath())
-        stringBuffer.Append(FREEBLISKET_PATH_GLOBALS.GetInstance().XSLPATH)
+        stringBuffer.Append(URLGLOBALS_GetMainPath())
+        stringBuffer.Append(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH)
         stringBuffer.Append(storeFrontInterface.GetName())
         stringBuffer.Append(AbPathData_GetInstance().SEPARATOR)
         stringBuffer.Append("generic")
@@ -92,7 +92,7 @@ func (this *TaxFactory) GetInstance(abeClientInformation AbeClientInformationInt
                 var classNameNode *Node = DomSearchHelper_GetNode(DynamicObjectData_NAME, nodeList); _ = classNameNode
                 if classNameNode != nil {
                     var className string = DomNodeHelper_GetTextNodeValue(classNameNode); _ = className
-                    return any(AbeFactory_GetInstance().GetInstance(abeClientInformation, className)).(TaxModuleInterface)
+                    return func() TaxModuleInterface { value := any(AbeFactory_GetInstance().GetInstance(abeClientInformation, className)); if value == nil { var zero TaxModuleInterface; return zero }; return value.(TaxModuleInterface) }()
                 } else {
                     if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAX) {
                         this.LogUtil.PutF("Class Node Null", this, this.CommonStrings.GET_INSTANCE)
@@ -104,6 +104,6 @@ func (this *TaxFactory) GetInstance(abeClientInformation AbeClientInformationInt
                 }
             }
         }
-        return any(NewSimpleStateTaxModule()).(TaxModuleInterface)
+        return func() TaxModuleInterface { value := any(NewSimpleStateTaxModule()); if value == nil { var zero TaxModuleInterface; return zero }; return value.(TaxModuleInterface) }()
 }
 

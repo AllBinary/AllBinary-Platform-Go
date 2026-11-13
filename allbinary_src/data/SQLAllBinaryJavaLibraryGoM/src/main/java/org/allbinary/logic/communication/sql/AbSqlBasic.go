@@ -47,7 +47,7 @@ type AbSqlBasic struct {
     SqlConnectionPool *SqlConnectionPool
     DatabaseConnectionInfoInterface IDbConnectionInfo
     ConnectAttemptCounter int
-    Conn IConnection
+    Conn *Connection
     StringUtil *StringUtil
     CommonStrings *CommonStrings
     CommonSeps *CommonSeps
@@ -145,7 +145,7 @@ func (this *AbSqlBasic) ExecuteSQLStatement(statement string) *ResultSet {
             stmt.Execute(statement)
             var rset *ResultSet = stmt.GetResultSet(); _ = rset
             stmt.Close()
-            var tempConnection IConnection = this.Conn; _ = tempConnection
+            var tempConnection *Connection = this.Conn; _ = tempConnection
             this.Conn = nil
             this.SqlConnectionPool.Add(this.GetDatabaseConnectionInfoInterface().GetUrl(), tempConnection)
             tryControl1, tryResult1 = 1, rset; return
@@ -201,7 +201,7 @@ func (this *AbSqlBasic) CreateConnection() {
                 }
                     }
                 }()
-                Thread_CurrentThread().Sleep(2000)
+                Thread_Sleep(2000)
                 if this.ConnectAttemptCounter < 10 {
                     this.ConnectAttemptCounter++
                     this.Initialize()
@@ -238,7 +238,7 @@ func (this *AbSqlBasic) Initialize() {
                             e := Java_ToError(recovered)
                             _ = e
                     if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
-                        this.LogUtil.Put(this.LOAD_JDBC_DRIVER_FAILED_LABEL + fmt.Sprint(this.GetDatabaseConnectionInfoInterface().GetJdbcDriver()), this, this.METHOD_INITIALIZE, e)
+                        this.LogUtil.Put(this.LOAD_JDBC_DRIVER_FAILED_LABEL + this.GetDatabaseConnectionInfoInterface().GetJdbcDriver(), this, this.METHOD_INITIALIZE, e)
                     }
                         }
                     }()

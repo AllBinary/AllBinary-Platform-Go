@@ -98,7 +98,7 @@ func NewFeaturedResourceFactory() *FeaturedResourceFactory {
 func (this *FeaturedResourceFactory) Init(level int) {
         var size int = this.List.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var featureInterface GameFeatureControlledInterface = any(this.List.BasicArrayList_().ObjectArray[index]).(GameFeatureControlledInterface); _ = featureInterface
+            var featureInterface GameFeatureControlledInterface = func() GameFeatureControlledInterface { value := any(this.List.BasicArrayList_().ObjectArray[index]); if value == nil { var zero GameFeatureControlledInterface; return zero }; return value.(GameFeatureControlledInterface) }(); _ = featureInterface
             var isLoadingLevel bool = featureInterface.IsLoadingLevel(level); _ = isLoadingLevel
             var isFeature bool = featureInterface.IsFeature(); _ = isFeature
             this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.GAME_FEATURE_CONTROLLED).Append(fmt.Sprint(featureInterface)).Append(this.IS_LOADING_LEVEL_LABEL).Append(ResourceLoadingLevelFactory_GetInstance().GetLevelString(level)).Append(CommonSeps_GetInstance().COLON_SEP).Appendboolean(isLoadingLevel).Append(this.IS_FEATURE).Appendboolean(isFeature)), this, this.CommonStrings.INIT)

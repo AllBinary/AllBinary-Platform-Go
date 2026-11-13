@@ -55,7 +55,7 @@ func NewRaceTrackStartPointUtil() *RaceTrackStartPointUtil {
 // throws Exception
 func RaceTrackStartPointUtil_Get(geographicMapInterface IBasicGeographicMap, pathFindingInfo *PathFindingInfo, index int) IGPoint {
         var list IBasicArrayList = pathFindingInfo.GetStartPathFindingNodeList(); _ = list
-        var startPathFindingNode IPathFindingNode = any(list.Get(index)).(IPathFindingNode); _ = startPathFindingNode
+        var startPathFindingNode IPathFindingNode = func() IPathFindingNode { value := any(list.Get(index)); if value == nil { var zero IPathFindingNode; return zero }; return value.(IPathFindingNode) }(); _ = startPathFindingNode
         var geographicMapCellPosition IGeographicMapCellPosition = startPathFindingNode.PathFindingNode_().GeographicMapCellPosition; _ = geographicMapCellPosition
         var point IGPoint = geographicMapCellPosition.GetPoint(); _ = point
         return PointFactory_GetInstance().CreateXY(point.GetX(), point.GetY() + geographicMapInterface.GetAllBinaryTiledLayer().GetHalfCellHeight())

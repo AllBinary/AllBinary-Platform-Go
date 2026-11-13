@@ -80,7 +80,7 @@ func NewPathFindingInfoFactory(pathFinderGraphVisitorFactoryInterface IPathFinde
         PreLogUtil_Put("Using Dynamic Path Finding", this, commonStrings.GET_INSTANCE)
         this.BasicGeographicMapPathFinder = NewBasicGeographicMapPathFinder(max_)
         this.PathFindingInfo = NewPathFindingInfo(NewPathFindingNodeCostInfoFactory(max_), NewBasicArrayListS(1), NewBasicArrayListS(1))
-        this.BasicGeographicMapGraph = NewBasicGeographicMapGraph(any(this.PathFindingInfo.GetPathFindingNodeCostInfoFactoryInterface()).(*PathFindingNodeCostInfoFactory))
+        this.BasicGeographicMapGraph = NewBasicGeographicMapGraph(func() *PathFindingNodeCostInfoFactory { value := any(this.PathFindingInfo.GetPathFindingNodeCostInfoFactoryInterface()); if value == nil { var zero *PathFindingNodeCostInfoFactory; return zero }; return value.(*PathFindingNodeCostInfoFactory) }())
         this.PathFinderGraphVisitorFactoryInterface = pathFinderGraphVisitorFactoryInterface
     return this
 }
@@ -109,7 +109,7 @@ func (this *PathFindingInfoFactory) BuildPathFindingNodesForCellPosition(geograp
         var geographicMapCellPositionFactory IBasicGeographicMapCellPositionFactory = geographicMapInterface.GetGeographicMapCellPositionFactory(); _ = geographicMapCellPositionFactory
         var cellTypeId int = mapArray[cellPosition.GetRow()][cellPosition.GetColumn()]; _ = cellTypeId
         var geographicMapCellType IGeographicMapCellType = GeographicMapCellTypeFactory_GetInstance().Get(geographicMapInterface.GetCellTypeFromMapCellTypeInt(cellTypeId)); _ = geographicMapCellType
-        var raceTrackGeographicMapCellType *RaceTrackGeographicMapCellType = any(geographicMapCellType).(*RaceTrackGeographicMapCellType); _ = raceTrackGeographicMapCellType
+        var raceTrackGeographicMapCellType *RaceTrackGeographicMapCellType = func() *RaceTrackGeographicMapCellType { value := any(geographicMapCellType); if value == nil { var zero *RaceTrackGeographicMapCellType; return zero }; return value.(*RaceTrackGeographicMapCellType) }(); _ = raceTrackGeographicMapCellType
         var allBinaryTiledLayer IAllBinaryTiledLayer = geographicMapInterface.GetAllBinaryTiledLayer(); _ = allBinaryTiledLayer
         var pathFindingNodeCostInfoFactoryInterface IPathFindingNodeCostInfoFactoryBase = pathFindingInfo.GetPathFindingNodeCostInfoFactoryInterface(); _ = pathFindingNodeCostInfoFactoryInterface
         var basicGeographicMapUtil *BasicGeographicMapUtil = BasicGeographicMapUtil_GetInstance(); _ = basicGeographicMapUtil

@@ -83,7 +83,7 @@ func (this *TransformGeneratorUtil) Generate_1(abeClientInformation AbeClientInf
             }
             var componentInterface TransformInterface = TransformFactory_GetInstance().GetInstance(abeClientInformation, transformInfoInterface.GetName(), ownerTransformInfoInterface); _ = componentInterface
             var result string = componentInterface.View(); _ = result
-            var httpTransformInfoInterface TransformInfoHttpInterface = any(componentInterface.GetTransformInfoInterface()).(TransformInfoHttpInterface); _ = httpTransformInfoInterface
+            var httpTransformInfoInterface TransformInfoHttpInterface = func() TransformInfoHttpInterface { value := any(componentInterface.GetTransformInfoInterface()); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }(); _ = httpTransformInfoInterface
             var inputOutputTypeData *InputOutputTypeData = InputOutputTypeData_GetInstance(); _ = inputOutputTypeData
             if strings.Index(result, string("<HTML>")) >= 0 {
                 httpTransformInfoInterface.GetPropertiesHashMap().Put(inputOutputTypeData.NAME, inputOutputTypeData.DEFAULT)

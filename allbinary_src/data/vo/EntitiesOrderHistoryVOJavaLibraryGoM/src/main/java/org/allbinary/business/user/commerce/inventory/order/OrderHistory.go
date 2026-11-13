@@ -121,35 +121,35 @@ func NewOrderHistory_2(basketInterface BasketInterface, orderHistory *OrderHisto
         this.ShippingCost = orderHistory.GetShippingCost()
         this.Taxes = orderHistory.GetTaxes()
         this.Total = orderHistory.GetTotal()
-        this.Order.SetUserComments(any(orderHistory.GetUserComments()).(string))
-        this.Order.SetUserCancelComments(any(orderHistory.GetUserCancelComments()).(string))
-        this.Order.SetStoreComments(any(orderHistory.GetStoreComments()).(string))
-        this.Order.SetStoreCancelComments(any(orderHistory.GetStoreCancelComments()).(string))
+        this.Order.SetUserComments(func() string { value := any(orderHistory.GetUserComments()); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.Order.SetUserCancelComments(func() string { value := any(orderHistory.GetUserCancelComments()); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.Order.SetStoreComments(func() string { value := any(orderHistory.GetStoreComments()); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.Order.SetStoreCancelComments(func() string { value := any(orderHistory.GetStoreCancelComments()); if value == nil { var zero string; return zero }; return value.(string) }())
     return this
 }
 
 
 func NewOrderHistory_3(basketInterface BasketInterface, orderHistoryHashMap *HashMap) *OrderHistory {
     this := &OrderHistory{}
-        this.Order = *NewOrder(any(orderHistoryHashMap.Get(StoreFrontData_GetInstance().NAME)).(string), basketInterface, any(orderHistoryHashMap.Get(OrderData_ID)).(string), any(orderHistoryHashMap.Get(ShippingMethodData_NAME)).(string), any(orderHistoryHashMap.Get(EntryData_GetInstance().SPECIAL)).(string), any(orderHistoryHashMap.Get(PaymentData_METHOD)).(string))
+        this.Order = *NewOrder(func() string { value := any(orderHistoryHashMap.Get(StoreFrontData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }(), basketInterface, func() string { value := any(orderHistoryHashMap.Get(OrderData_ID)); if value == nil { var zero string; return zero }; return value.(string) }(), func() string { value := any(orderHistoryHashMap.Get(ShippingMethodData_NAME)); if value == nil { var zero string; return zero }; return value.(string) }(), func() string { value := any(orderHistoryHashMap.Get(EntryData_GetInstance().SPECIAL)); if value == nil { var zero string; return zero }; return value.(string) }(), func() string { value := any(orderHistoryHashMap.Get(PaymentData_METHOD)); if value == nil { var zero string; return zero }; return value.(string) }())
         this.initFields()
-        this.ShippingAddress = NewStreetAddress(any(orderHistoryHashMap.Get(ShippingAddressData_NAME)).(string), any(orderHistoryHashMap.Get(ShippingAddressData_STREET)).(string), any(orderHistoryHashMap.Get(ShippingAddressData_CITY)).(string), any(orderHistoryHashMap.Get(ShippingAddressData_STATE)).(string), any(orderHistoryHashMap.Get(ShippingAddressData_CODE)).(string), any(orderHistoryHashMap.Get(ShippingAddressData_COUNTRY)).(string))
-        this.BillingAddress = NewStreetAddress(any(orderHistoryHashMap.Get(BillingAddressData_NAME)).(string), any(orderHistoryHashMap.Get(BillingAddressData_STREET)).(string), any(orderHistoryHashMap.Get(BillingAddressData_CITY)).(string), any(orderHistoryHashMap.Get(BillingAddressData_STATE)).(string), any(orderHistoryHashMap.Get(BillingAddressData_CODE)).(string), any(orderHistoryHashMap.Get(BillingAddressData_COUNTRY)).(string))
+        this.ShippingAddress = NewStreetAddress(func() string { value := any(orderHistoryHashMap.Get(ShippingAddressData_NAME)); if value == nil { var zero string; return zero }; return value.(string) }(), func() string { value := any(orderHistoryHashMap.Get(ShippingAddressData_STREET)); if value == nil { var zero string; return zero }; return value.(string) }(), func() string { value := any(orderHistoryHashMap.Get(ShippingAddressData_CITY)); if value == nil { var zero string; return zero }; return value.(string) }(), func() string { value := any(orderHistoryHashMap.Get(ShippingAddressData_STATE)); if value == nil { var zero string; return zero }; return value.(string) }(), func() string { value := any(orderHistoryHashMap.Get(ShippingAddressData_CODE)); if value == nil { var zero string; return zero }; return value.(string) }(), func() string { value := any(orderHistoryHashMap.Get(ShippingAddressData_COUNTRY)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.BillingAddress = NewStreetAddress(func() string { value := any(orderHistoryHashMap.Get(BillingAddressData_NAME)); if value == nil { var zero string; return zero }; return value.(string) }(), func() string { value := any(orderHistoryHashMap.Get(BillingAddressData_STREET)); if value == nil { var zero string; return zero }; return value.(string) }(), func() string { value := any(orderHistoryHashMap.Get(BillingAddressData_CITY)); if value == nil { var zero string; return zero }; return value.(string) }(), func() string { value := any(orderHistoryHashMap.Get(BillingAddressData_STATE)); if value == nil { var zero string; return zero }; return value.(string) }(), func() string { value := any(orderHistoryHashMap.Get(BillingAddressData_CODE)); if value == nil { var zero string; return zero }; return value.(string) }(), func() string { value := any(orderHistoryHashMap.Get(BillingAddressData_COUNTRY)); if value == nil { var zero string; return zero }; return value.(string) }())
         this.Payment = NewPayment(orderHistoryHashMap)
-        this.UserName = any(orderHistoryHashMap.Get(UserData_USERNAME)).(string)
-        this.OrderDate = any(orderHistoryHashMap.Get(OrderHistoryData_ORDERDATE)).(string)
-        this.ShipDate = any(orderHistoryHashMap.Get(OrderHistoryData_SHIPPEDDATE)).(string)
-        this.TransDate = any(orderHistoryHashMap.Get(OrderHistoryData_TRANSDATE)).(string)
-        this.CancelDate = any(orderHistoryHashMap.Get(OrderHistoryData_CANCELDATE)).(string)
-        this.Status = any(orderHistoryHashMap.Get(OrderHistoryData_STATUS)).(string)
-        this.SubTotal = NewMoney(any(orderHistoryHashMap.Get(OrderHistoryData_SUBTOTAL)).(string))
-        this.Total = NewMoney(any(orderHistoryHashMap.Get(OrderHistoryData_TOTAL)).(string))
-        this.ShippingCost = NewMoney(any(orderHistoryHashMap.Get(OrderHistoryData_SHIPPINGCOST)).(string))
-        this.Taxes = NewMoney(any(orderHistoryHashMap.Get(OrderHistoryData_TAX)).(string))
-        this.Order.SetUserComments(any(orderHistoryHashMap.Get(OrderData_CUSTOMERCOMMENT)).(string))
-        this.Order.SetUserCancelComments(any(orderHistoryHashMap.Get(OrderData_CUSTOMERCANCELCOMMENT)).(string))
-        this.Order.SetStoreComments(any(orderHistoryHashMap.Get(OrderData_STORECOMMENT)).(string))
-        this.Order.SetStoreCancelComments(any(orderHistoryHashMap.Get(OrderData_STORECANCELCOMMENT)).(string))
+        this.UserName = func() string { value := any(orderHistoryHashMap.Get(UserData_USERNAME)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.OrderDate = func() string { value := any(orderHistoryHashMap.Get(OrderHistoryData_ORDERDATE)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.ShipDate = func() string { value := any(orderHistoryHashMap.Get(OrderHistoryData_SHIPPEDDATE)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.TransDate = func() string { value := any(orderHistoryHashMap.Get(OrderHistoryData_TRANSDATE)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.CancelDate = func() string { value := any(orderHistoryHashMap.Get(OrderHistoryData_CANCELDATE)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Status = func() string { value := any(orderHistoryHashMap.Get(OrderHistoryData_STATUS)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.SubTotal = NewMoney(func() string { value := any(orderHistoryHashMap.Get(OrderHistoryData_SUBTOTAL)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.Total = NewMoney(func() string { value := any(orderHistoryHashMap.Get(OrderHistoryData_TOTAL)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.ShippingCost = NewMoney(func() string { value := any(orderHistoryHashMap.Get(OrderHistoryData_SHIPPINGCOST)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.Taxes = NewMoney(func() string { value := any(orderHistoryHashMap.Get(OrderHistoryData_TAX)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.Order.SetUserComments(func() string { value := any(orderHistoryHashMap.Get(OrderData_CUSTOMERCOMMENT)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.Order.SetUserCancelComments(func() string { value := any(orderHistoryHashMap.Get(OrderData_CUSTOMERCANCELCOMMENT)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.Order.SetStoreComments(func() string { value := any(orderHistoryHashMap.Get(OrderData_STORECOMMENT)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.Order.SetStoreCancelComments(func() string { value := any(orderHistoryHashMap.Get(OrderData_STORECANCELCOMMENT)); if value == nil { var zero string; return zero }; return value.(string) }())
     return this
 }
 
@@ -291,10 +291,10 @@ func (this *OrderHistory) ToHashMap() *HashMap {
         hashMap.Put(OrderHistoryData_SHIPPEDDATE, this.ShipDate)
         hashMap.Put(OrderHistoryData_TRANSDATE, this.TransDate)
         hashMap.Put(OrderHistoryData_CANCELDATE, this.CancelDate)
-        hashMap.Put(OrderHistoryData_ORDERDATEFORMATTED, fmt.Sprint(NewDate(int64(int64(this.OrderDate)))))
-        hashMap.Put(OrderHistoryData_SHIPPEDDATEFORMATTED, fmt.Sprint(NewDate(int64(int64(this.ShipDate)))))
-        hashMap.Put(OrderHistoryData_TRANSDATEFORMATTED, fmt.Sprint(NewDate(int64(int64(this.TransDate)))))
-        hashMap.Put(OrderHistoryData_CANCELDATEFORMATTED, fmt.Sprint(NewDate(int64(int64(this.CancelDate)))))
+        hashMap.Put(OrderHistoryData_ORDERDATEFORMATTED, fmt.Sprint(NewDate(int64(Java_ParseLong(this.OrderDate)))))
+        hashMap.Put(OrderHistoryData_SHIPPEDDATEFORMATTED, fmt.Sprint(NewDate(int64(Java_ParseLong(this.ShipDate)))))
+        hashMap.Put(OrderHistoryData_TRANSDATEFORMATTED, fmt.Sprint(NewDate(int64(Java_ParseLong(this.TransDate)))))
+        hashMap.Put(OrderHistoryData_CANCELDATEFORMATTED, fmt.Sprint(NewDate(int64(Java_ParseLong(this.CancelDate)))))
         hashMap.Put(OrderHistoryData_STATUS, this.Status)
         hashMap.Put(OrderHistoryData_SUBTOTAL, fmt.Sprint(this.SubTotal))
         hashMap.Put(OrderHistoryData_TOTAL, fmt.Sprint(this.Total))
@@ -320,11 +320,16 @@ func (this *OrderHistory) ToXmlNode(document *Document) *Node {
         node.AppendChild(shippingAddressNode)
         node.AppendChild(this.Payment.ToXmlNode(document))
         for i := int(0); i < size; i++ {
-            var name string = any(keyArray[i]).(string); _ = name
-            var value string = any(hashMap.Get(name)).(string); _ = value
+            var name string = func() string { value := any(keyArray[i]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = name
+            var value string = func() string { value := any(hashMap.Get(name)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = value
             value = StringUtil_GetInstance().GetNonNull(value)
             node.AppendChild(ModDomHelper_CreateNameValueNodes(document, name, value))
         }
         return node
+}
+
+
+func (this *OrderHistory) GetPaymentMethod() string {
+        return this.Order.GetPaymentMethod()
 }
 

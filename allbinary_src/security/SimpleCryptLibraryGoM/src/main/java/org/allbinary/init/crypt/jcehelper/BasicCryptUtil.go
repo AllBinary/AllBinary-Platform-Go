@@ -70,7 +70,7 @@ func BasicCryptUtil_GetInstance() *BasicCryptUtil {
 
 // throws Exception
 func (this *BasicCryptUtil) GetDecryptedInputStream(inputStream IInputStream, cryptInterface CryptInterface) IInputStream {
-        var buffer *strings.Builder = &strings.Builder{}; _ = buffer
+        var buffer *ByteArrayOutputStream = NewByteArrayOutputStream(); _ = buffer
         var ch int; _ = ch
         for true {
             ch = inputStream.Read()
@@ -80,7 +80,7 @@ func (this *BasicCryptUtil) GetDecryptedInputStream(inputStream IInputStream, cr
             buffer.Write(ch)
         }
         var decrypted []int8 = cryptInterface.Decrypt(buffer.ToByteArray()); _ = decrypted
-        var decryptedString string = string(decrypted); _ = decryptedString
+        var decryptedString string = Java_StringFromBytes(decrypted); _ = decryptedString
         var index int = strings.Index(decryptedString, string(this.XML_START)); _ = index
         if index > 0 {
             decryptedString = decryptedString[index:]

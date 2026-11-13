@@ -100,10 +100,10 @@ func (this *UnitLayer) initFields() {
     
     
     
-    this.ResourceAnimation = any(NullIndexedAnimationFactory_GetFactoryInstance().GetInstance(0)).(IIndexedAnimation)
+    this.ResourceAnimation = func() IIndexedAnimation { value := any(NullIndexedAnimationFactory_GetFactoryInstance().GetInstance(0)); if value == nil { var zero IIndexedAnimation; return zero }; return value.(IIndexedAnimation) }()
     
     this.PathAnimation = NullAnimationFactory_GetFactoryInstance().GetInstance(0)
-    this.CaptionAnimationHelper = NewCaptionAnimationHelper(FeaturedAnimationInterfaceFactoryInterfaceFactory_GetInstance().Get(CaptionResources_GetInstance().RESOURCE).GetInstance(0), -23, -25, 6, 0)
+    this.CaptionAnimationHelper = NewCaptionAnimationHelper(FeaturedAnimationInterfaceFactoryInterfaceFactory_GetInstance().Get(LayerCaptionResources_GetInstance().RESOURCE).GetInstance(0), -23, -25, 6, 0)
     
     
     this.ResourceLoad = 0
@@ -123,7 +123,7 @@ func NewUnitLayer(remoteInfo *RemoteInfo, parentLayer PathFindingLayerInterface,
         this.initFields()
         this.SetCollidableInferface(NewCollidableUnitBehavior(true))
         this.WaypointLayerInterfaceFactoryInterface = waypointLayerInterfaceFactoryInterface
-        this.MaxResourceLoad = maxResourceLoad.ShortValue()
+        this.MaxResourceLoad = int16(maxResourceLoad)
         this.MoveSoundInterface = moveSoundInterface
         if Features_GetInstance().IsFeature(GameFeatureFactory_GetInstance().DAMAGE_FLOATERS) {
             this.DamageFloaters = NewPtsDamageFloaters(this)
@@ -133,15 +133,15 @@ func NewUnitLayer(remoteInfo *RemoteInfo, parentLayer PathFindingLayerInterface,
             this.DamageFloaters = NewDamageFloaters()
         }
         if Features_GetInstance().IsFeature(GameFeatureFactory_GetInstance().HEALTH_BARS) {
-            this.HealthBar = NewHealthBar(this, this.GetHealthInterface(), NewHealthBarTwodAnimation(any(this).(IAllBinaryLayer), BasicHudFactory_GetInstance().BOTTOMLEFT), -1)
+            this.HealthBar = NewHealthBar(this, this.GetHealthInterface(), NewHealthBarTwodAnimation(func() IAllBinaryLayer { value := any(this); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }(), BasicHudFactory_GetInstance().BOTTOMLEFT), -1)
         } else {
             this.HealthBar = NullPaintable_GetInstance()
         }
-        this.DecalAnimation = any(decalAnimationInterfaceFactoryInterface.GetInstance(0)).(IRotationAnimation)
-        this.InitResourceAnimation = any(resourceAnimationInterfaceFactoryInterface.GetInstance(0)).(IRotationAnimation)
+        this.DecalAnimation = func() IRotationAnimation { value := any(decalAnimationInterfaceFactoryInterface.GetInstance(0)); if value == nil { var zero IRotationAnimation; return zero }; return value.(IRotationAnimation) }()
+        this.InitResourceAnimation = func() IRotationAnimation { value := any(resourceAnimationInterfaceFactoryInterface.GetInstance(0)); if value == nil { var zero IRotationAnimation; return zero }; return value.(IRotationAnimation) }()
         this.InitResourceAnimation.SetFrameByDirection(direction)
         this.DecalAnimation.SetFrameByDirection(direction)
-        this.RotationAnimationInterfaceP = any(this.IndexedButShouldBeRotationAnimationInterface).(IRotationAnimation)
+        this.RotationAnimationInterfaceP = func() IRotationAnimation { value := any(this.IndexedButShouldBeRotationAnimationInterface); if value == nil { var zero IRotationAnimation; return zero }; return value.(IRotationAnimation) }()
         this.RotationAnimationInterfaceP.SetFrameByDirection(direction)
         this.SetMaxLevel(12)
         this.VehicleProperties = vehicleProperties
@@ -164,7 +164,7 @@ func (this *UnitLayer) UpdateWaypointBehavior(geographicMapInterface IBasicGeogr
         hashtable.Put(this.GroupCommonFactory.ID, this.GetGroupInterface())
         hashtable.Put(Layer_ID, this)
         hashtable.Put(AllBinaryGameLayerManager_ID, this.AllBinaryGameLayerManagerP)
-        this.SetWaypointBehavior(NewUnitWaypointBehavior2(this, any(this.WaypointLayerInterfaceFactoryInterface.GetNextInstance(hashtable, this.X, this.Y, this.Z)).(IAdvancedRTSGameLayer)))
+        this.SetWaypointBehavior(NewUnitWaypointBehavior2(this, func() IAdvancedRTSGameLayer { value := any(this.WaypointLayerInterfaceFactoryInterface.GetNextInstance(hashtable, this.X, this.Y, this.Z)); if value == nil { var zero IAdvancedRTSGameLayer; return zero }; return value.(IAdvancedRTSGameLayer) }()))
         var features *Features = Features_GetInstance(); _ = features
         var waypoint IWaypointBase = func() any { if J2MEUtil_IsHTML() { return NewMultipassNoCacheWaypoint(this, AttackSound_GetInstance()) }; return NewNoCacheWaypoint(this, AttackSound_GetInstance()) }(); _ = waypoint
         this.GetWaypointBehavior().SetWaypoint(waypoint)
@@ -192,7 +192,7 @@ func (this *UnitLayer) UpdateSensorGeographicMapCellPositionList() {
             this.SensorGeographicMapCellPositionList.Clear()
             this.SensorGeographicMapCellPositionList.Add(currentGeographicMapCellPosition)
             var sensorRange int = this.WeaponRange * UnitLayer_SENSOR_RANGE_MULTIPLIER; _ = sensorRange
-            var geographicMapCompositeInterface GeographicMapCompositeInterface = any(this.AllBinaryGameLayerManagerP).(GeographicMapCompositeInterface); _ = geographicMapCompositeInterface
+            var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(this.AllBinaryGameLayerManagerP); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
             var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
             var tiledLayer IAllBinaryTiledLayer = geographicMapInterface.GetAllBinaryTiledLayer(); _ = tiledLayer
             var totalCells int = (sensorRange / tiledLayer.GetCellHeight()) / 2; _ = totalCells
@@ -267,8 +267,8 @@ func (this *UnitLayer) SetClosestGeographicMapCellHistory(pathsList IBasicArrayL
         var shortestDistance int = Integer_MAX_VALUE; _ = shortestDistance
         var currentDistance int = Integer_MAX_VALUE; _ = currentDistance
         for index := int(pathsList.Size() - 1); index >= 0; index-- {
-            var geographicMapCellPositionBasicArrayList IBasicArrayList = any(pathsList.Get(index)).(IBasicArrayList); _ = geographicMapCellPositionBasicArrayList
-            var geographicMapCellPosition IGeographicMapCellPosition = any(geographicMapCellPositionBasicArrayList.Get(geographicMapCellPositionBasicArrayList.Size() - 1)).(IGeographicMapCellPosition); _ = geographicMapCellPosition
+            var geographicMapCellPositionBasicArrayList IBasicArrayList = func() IBasicArrayList { value := any(pathsList.Get(index)); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(); _ = geographicMapCellPositionBasicArrayList
+            var geographicMapCellPosition IGeographicMapCellPosition = func() IGeographicMapCellPosition { value := any(geographicMapCellPositionBasicArrayList.Get(geographicMapCellPositionBasicArrayList.Size() - 1)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }(); _ = geographicMapCellPosition
             currentDistance = this.LayerDistanceUtil.GetDistanceAt(this, geographicMapCellPosition.GetMidPoint())
             if currentDistance < shortestDistance {
                 shortestDistance = currentDistance
@@ -276,8 +276,8 @@ func (this *UnitLayer) SetClosestGeographicMapCellHistory(pathsList IBasicArrayL
             }
         }
         if closestIndex >= 0 {
-            var geographicMapCellPositionBasicArrayList IBasicArrayList = any(pathsList.Get(closestIndex)).(IBasicArrayList); _ = geographicMapCellPositionBasicArrayList
-            var geographicMapCellPosition IGeographicMapCellPosition = any(geographicMapCellPositionBasicArrayList.Get(0)).(IGeographicMapCellPosition); _ = geographicMapCellPosition
+            var geographicMapCellPositionBasicArrayList IBasicArrayList = func() IBasicArrayList { value := any(pathsList.Get(closestIndex)); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(); _ = geographicMapCellPositionBasicArrayList
+            var geographicMapCellPosition IGeographicMapCellPosition = func() IGeographicMapCellPosition { value := any(geographicMapCellPositionBasicArrayList.Get(0)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }(); _ = geographicMapCellPosition
             this.TeleportTo(geographicMapCellPosition)
         }
 }
@@ -298,7 +298,7 @@ func (this *UnitLayer) OnMovement(trackingEvent *TrackingEvent) {
             this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "onMovement", e)
                 }
             }()
-            var layerInterface IAdvancedRTSGameLayer = any(trackingEvent.GetLayerInterface()).(IAdvancedRTSGameLayer); _ = layerInterface
+            var layerInterface IAdvancedRTSGameLayer = func() IAdvancedRTSGameLayer { value := any(trackingEvent.GetLayerInterface()); if value == nil { var zero IAdvancedRTSGameLayer; return zero }; return value.(IAdvancedRTSGameLayer) }(); _ = layerInterface
             if layerInterface.GetGroupInterface()[0] != this.GetGroupInterface()[0] {
                 this.GetUnitWaypointBehavior().GetPossibleTargetList().Add(layerInterface)
                 layerInterface.OnMovementFound(this.GetTrackingEvent())
@@ -312,7 +312,7 @@ func (this *UnitLayer) OnMovement(trackingEvent *TrackingEvent) {
 
 // throws Exception
 func (this *UnitLayer) OnMovementFound(trackingEvent *TrackingEvent) {
-        var layerInterface IAdvancedRTSGameLayer = any(trackingEvent.GetLayerInterface()).(IAdvancedRTSGameLayer); _ = layerInterface
+        var layerInterface IAdvancedRTSGameLayer = func() IAdvancedRTSGameLayer { value := any(trackingEvent.GetLayerInterface()); if value == nil { var zero IAdvancedRTSGameLayer; return zero }; return value.(IAdvancedRTSGameLayer) }(); _ = layerInterface
         if layerInterface.GetGroupInterface()[0] != this.GetGroupInterface()[0] {
             this.GetUnitWaypointBehavior().GetPossibleTargetList().Add(layerInterface)
         }
@@ -320,7 +320,7 @@ func (this *UnitLayer) OnMovementFound(trackingEvent *TrackingEvent) {
 
 
 func (this *UnitLayer) InitRangeHack() {
-        var basicWeaponPart IBasicWeaponPart = any(this.GetPartInterfaceArray()[0]).(IBasicWeaponPart); _ = basicWeaponPart
+        var basicWeaponPart IBasicWeaponPart = func() IBasicWeaponPart { value := any(this.GetPartInterfaceArray()[0]); if value == nil { var zero IBasicWeaponPart; return zero }; return value.(IBasicWeaponPart) }(); _ = basicWeaponPart
         var weaponProperties *WeaponProperties = basicWeaponPart.GetWeaponProperties(); _ = weaponProperties
         this.WeaponRange = weaponProperties.GetRange()
         this.InitRangeAnimation = AdjustedCircleAnimation_CreateW(this.WeaponRange, this.WeaponRange, this.GetWidth(), this.BasicColorFactory.GREEN)
@@ -367,10 +367,10 @@ func (this *UnitLayer) TeleportTo(geographicMapCellPosition IGeographicMapCellPo
 
 // throws Exception
 func (this *UnitLayer) GetCurrentGeographicMapCellPosition() IGeographicMapCellPosition {
-        var geographicMapCompositeInterface GeographicMapCompositeInterface = any(this.AllBinaryGameLayerManagerP).(GeographicMapCompositeInterface); _ = geographicMapCompositeInterface
+        var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(this.AllBinaryGameLayerManagerP); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
         var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
         var geographicMapCellPosition IGeographicMapCellPosition = geographicMapInterface.GetCellPositionAtXY(this.X + this.GetHalfWidth(), this.Y + this.GetHalfHeight()); _ = geographicMapCellPosition
-        var raceTrackGeographicMap *RaceTrackGeographicMap = any(geographicMapInterface).(*RaceTrackGeographicMap); _ = raceTrackGeographicMap
+        var raceTrackGeographicMap *RaceTrackGeographicMap = func() *RaceTrackGeographicMap { value := any(geographicMapInterface); if value == nil { var zero *RaceTrackGeographicMap; return zero }; return value.(*RaceTrackGeographicMap) }(); _ = raceTrackGeographicMap
         if !raceTrackGeographicMap.IsValid(geographicMapCellPosition) {
             panic(errors.New(fmt.Sprint("Position is not really on the map: " + fmt.Sprint(geographicMapCellPosition))))
         }
@@ -456,7 +456,7 @@ func (this *UnitLayer) FireAll(layerManager IAllBinaryLayerManager) {
         var angleInfo *AngleInfo = this.RotationAnimationInterfaceP.GetAngleInfoP(); _ = angleInfo
         var angle int = (int(angleInfo.GetAngle()) + this.SlightAngle); _ = angle
         this.Hashtable.Put(SmallIntegerSingletonFactory_GetInstance().GetAt(1), SmallIntegerSingletonFactory_GetInstance().GetAt(int(AngleFactory_GetInstance().GetAt(angle).GetValue())))
-        var salvoInterface SalvoInterface = any(this.GetPartInterfaceArray()[0]).(SalvoInterface); _ = salvoInterface
+        var salvoInterface SalvoInterface = func() SalvoInterface { value := any(this.GetPartInterfaceArray()[0]); if value == nil { var zero SalvoInterface; return zero }; return value.(SalvoInterface) }(); _ = salvoInterface
         salvoInterface.Process(layerManager, int16(angle), int16(90))
 }
 
@@ -482,7 +482,7 @@ func (this *UnitLayer) GroundFriction() {
 
 // throws Exception
 func (this *UnitLayer) TrackTo(reason string) {
-        var waypointBehaviorBase IWaypointBehaviorBase = any(this.WaypointBehaviorBase).(IWaypointBehaviorBase); _ = waypointBehaviorBase
+        var waypointBehaviorBase IWaypointBehaviorBase = func() IWaypointBehaviorBase { value := any(this.WaypointBehaviorBase); if value == nil { var zero IWaypointBehaviorBase; return zero }; return value.(IWaypointBehaviorBase) }(); _ = waypointBehaviorBase
         var nextUnvisitedPathGeographicMapCellPosition IGeographicMapCellPosition = waypointBehaviorBase.GetNextUnvisitedPathGeographicMapCellPosition(); _ = nextUnvisitedPathGeographicMapCellPosition
         var point IGPoint = nextUnvisitedPathGeographicMapCellPosition.GetMidPoint(); _ = point
         var dx int = (this.GetXP() + this.GetHalfWidth()) - point.GetX(); _ = dx
@@ -501,7 +501,7 @@ func (this *UnitLayer) TrackToDXY(dx int, dy int) {
 
 // throws Exception
 func (this *UnitLayer) TurnTo(dx int, dy int, targetAngle int) bool {
-        var waypointBehaviorBase IWaypointBehaviorBase = any(this.WaypointBehaviorBase).(IWaypointBehaviorBase); _ = waypointBehaviorBase
+        var waypointBehaviorBase IWaypointBehaviorBase = func() IWaypointBehaviorBase { value := any(this.WaypointBehaviorBase); if value == nil { var zero IWaypointBehaviorBase; return zero }; return value.(IWaypointBehaviorBase) }(); _ = waypointBehaviorBase
         var nextUnvisitedPathGeographicMapCellPosition IGeographicMapCellPosition = waypointBehaviorBase.GetNextUnvisitedPathGeographicMapCellPosition(); _ = nextUnvisitedPathGeographicMapCellPosition
         var evading bool = false; _ = evading
         if this.GetUnitWaypointBehavior().GetSensorAction() == SensorActionFactory_GetInstance().EVADE {
@@ -569,7 +569,7 @@ func (this *UnitLayer) TurnTo(dx int, dy int, targetAngle int) bool {
 
 
 func (this *UnitLayer) HandleDeltalX(dx int, dy int) {
-        var waypointBehaviorBase IWaypointBehaviorBase = any(this.WaypointBehaviorBase).(IWaypointBehaviorBase); _ = waypointBehaviorBase
+        var waypointBehaviorBase IWaypointBehaviorBase = func() IWaypointBehaviorBase { value := any(this.WaypointBehaviorBase); if value == nil { var zero IWaypointBehaviorBase; return zero }; return value.(IWaypointBehaviorBase) }(); _ = waypointBehaviorBase
         var nextUnvisitedPathGeographicMapCellPosition IGeographicMapCellPosition = waypointBehaviorBase.GetNextUnvisitedPathGeographicMapCellPosition(); _ = nextUnvisitedPathGeographicMapCellPosition
         if dx > 0 {
             this.MovementAngle = this.AngleFactory.LEFT
@@ -583,7 +583,7 @@ func (this *UnitLayer) HandleDeltalX(dx int, dy int) {
 
 
 func (this *UnitLayer) HandleDeltalY(dx int, dy int) {
-        var waypointBehaviorBase IWaypointBehaviorBase = any(this.WaypointBehaviorBase).(IWaypointBehaviorBase); _ = waypointBehaviorBase
+        var waypointBehaviorBase IWaypointBehaviorBase = func() IWaypointBehaviorBase { value := any(this.WaypointBehaviorBase); if value == nil { var zero IWaypointBehaviorBase; return zero }; return value.(IWaypointBehaviorBase) }(); _ = waypointBehaviorBase
         var nextUnvisitedPathGeographicMapCellPosition IGeographicMapCellPosition = waypointBehaviorBase.GetNextUnvisitedPathGeographicMapCellPosition(); _ = nextUnvisitedPathGeographicMapCellPosition
         if dy > 0 {
             this.MovementAngle = this.AngleFactory.UP
@@ -601,7 +601,7 @@ func (this *UnitLayer) TrackToDXYTargetAngle(dx int, dy int, targetAngle int) {
         var list IBasicArrayList = this.GetUnitWaypointBehavior().GetSteeringVisitorList(); _ = list
         if list.Size() > 0 {
             for index := int(list.Size() - 1); index >= 0; index-- {
-                var steeringVisitor ISteeringVisitor = any(list.Get(index)).(ISteeringVisitor); _ = steeringVisitor
+                var steeringVisitor ISteeringVisitor = func() ISteeringVisitor { value := any(list.Get(index)); if value == nil { var zero ISteeringVisitor; return zero }; return value.(ISteeringVisitor) }(); _ = steeringVisitor
                 var anyType any = steeringVisitor.Visit(this); _ = anyType
                 if anyType == nil {
                     list.RemoveAt(index)
@@ -648,10 +648,10 @@ func (this *UnitLayer) Move() {
             this.GetUnitWaypointBehavior().Move()
             if velocityXScaled != 0 || velocityYScaled != 0 {
                 this.GetUnitWaypointBehavior().SetMoving(true)
-                var geographicMapCompositeInterface GeographicMapCompositeInterface = any(this.AllBinaryGameLayerManagerP).(GeographicMapCompositeInterface); _ = geographicMapCompositeInterface
+                var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(this.AllBinaryGameLayerManagerP); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
                 var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
                 this.LayerPartialCellPositionsUtil.GetAllDXY(geographicMapInterface, this, int(velocityXScaled), int(velocityYScaled), UnitLayer_GetPartialpositionlist())
-                var cellPosition IGeographicMapCellPosition = any(DropCellPositionHistory_GetInstance().GetCellPositionWithDrop(UnitLayer_GetPartialpositionlist())).(IGeographicMapCellPosition); _ = cellPosition
+                var cellPosition IGeographicMapCellPosition = func() IGeographicMapCellPosition { value := any(DropCellPositionHistory_GetInstance().GetCellPositionWithDrop(UnitLayer_GetPartialpositionlist())); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }(); _ = cellPosition
                 if cellPosition == this.CellPositionFactory.NONE {
                     var tiledLayer IAllBinaryTiledLayer = geographicMapInterface.GetAllBinaryTiledLayer(); _ = tiledLayer
                     var tiledLayerUtil *TiledLayerUtil = TiledLayerUtil_GetInstance(); _ = tiledLayerUtil
@@ -708,7 +708,7 @@ func (this *UnitLayer) Paint(graphics IGraphics) {
 
 // throws Exception
 func (this *UnitLayer) OnBuildingEvent(event *RTSLayerEvent) {
-        var buildingLayer *BuildingLayer = any(event.GetRtsLayer()).(*BuildingLayer); _ = buildingLayer
+        var buildingLayer *BuildingLayer = func() *BuildingLayer { value := any(event.GetRtsLayer()); if value == nil { var zero *BuildingLayer; return zero }; return value.(*BuildingLayer) }(); _ = buildingLayer
         this.GetUnitWaypointBehavior().MoveAwayFromBuilding(buildingLayer)
 }
 
@@ -769,7 +769,7 @@ func (this *UnitLayer) GetLoad() int {
 
 // throws Exception
 func (this *UnitLayer) ClearResourceAnimation() {
-        this.ResourceAnimation = any(NullIndexedAnimationFactory_GetFactoryInstance().GetInstance(0)).(IIndexedAnimation)
+        this.ResourceAnimation = func() IIndexedAnimation { value := any(NullIndexedAnimationFactory_GetFactoryInstance().GetInstance(0)); if value == nil { var zero IIndexedAnimation; return zero }; return value.(IIndexedAnimation) }()
 }
 
 
@@ -814,7 +814,7 @@ func (this *UnitLayer) GetHudPaintable() ISelectionHudPaintable {
 
 
 func (this *UnitLayer) GetType() int {
-        return UnitLayer_GetStaticType()
+        return 1
 }
 
 
@@ -824,7 +824,7 @@ func UnitLayer_GetStaticType() int {
 
 
 func (this *UnitLayer) GetUnitWaypointBehavior() IUnitWaypointBehavior {
-        return any(this.GetWaypointBehavior()).(IUnitWaypointBehavior)
+        return func() IUnitWaypointBehavior { value := any(this.GetWaypointBehavior()); if value == nil { var zero IUnitWaypointBehavior; return zero }; return value.(IUnitWaypointBehavior) }()
 }
 
 

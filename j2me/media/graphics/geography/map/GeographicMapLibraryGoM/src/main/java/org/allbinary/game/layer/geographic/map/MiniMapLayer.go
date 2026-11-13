@@ -111,7 +111,7 @@ func (this *MiniMapLayer) OnEvent(eventObject IAllBinaryEventObject) {
 // throws Exception
 // synchronized
 func (this *MiniMapLayer) OnRemoveGeographicMapCellPositionEvent(geographicMapCellPositionEvent *GeographicMapCellPositionEvent) {
-        var colorCompositeInterface ColorCompositeInterface = any(geographicMapCellPositionEvent.GetSource()).(ColorCompositeInterface); _ = colorCompositeInterface
+        var colorCompositeInterface ColorCompositeInterface = func() ColorCompositeInterface { value := any(geographicMapCellPositionEvent.GetSource()); if value == nil { var zero ColorCompositeInterface; return zero }; return value.(ColorCompositeInterface) }(); _ = colorCompositeInterface
         var index int = this.List.IndexOf(colorCompositeInterface); _ = index
         if index >= 0 {
             this.List.RemoveAt(index)
@@ -124,12 +124,12 @@ func (this *MiniMapLayer) OnRemoveGeographicMapCellPositionEvent(geographicMapCe
 // throws Exception
 // synchronized
 func (this *MiniMapLayer) OnGeographicMapCellPositionEvent(geographicMapCellPositionEvent *GeographicMapCellPositionEvent) {
-        var colorCompositeInterface ColorCompositeInterface = any(geographicMapCellPositionEvent.GetSource()).(ColorCompositeInterface); _ = colorCompositeInterface
+        var colorCompositeInterface ColorCompositeInterface = func() ColorCompositeInterface { value := any(geographicMapCellPositionEvent.GetSource()); if value == nil { var zero ColorCompositeInterface; return zero }; return value.(ColorCompositeInterface) }(); _ = colorCompositeInterface
         var layerIndex int = -1; _ = layerIndex
         var size int = this.List.Size(); _ = size
         var nextColorCompositeInterface ColorCompositeInterface; _ = nextColorCompositeInterface
         for index := int(0); index < size; index++ {
-            nextColorCompositeInterface = any(this.List.Get(index)).(ColorCompositeInterface)
+            nextColorCompositeInterface = func() ColorCompositeInterface { value := any(this.List.Get(index)); if value == nil { var zero ColorCompositeInterface; return zero }; return value.(ColorCompositeInterface) }()
             if nextColorCompositeInterface == colorCompositeInterface {
                 layerIndex = index
                 break
@@ -156,8 +156,8 @@ func (this *MiniMapLayer) PaintDots(graphics IGraphics) {
         var point IGPoint; _ = point
         var basicColor *BasicColor; _ = basicColor
         for index := int(length); Java_PreDecrement(&index) >= 0;  {
-            point = any(localPositionList.Get(index)).(IGPoint)
-            basicColor = any(localBasicColorList.Get(index)).(*BasicColor)
+            point = func() IGPoint { value := any(localPositionList.Get(index)); if value == nil { var zero IGPoint; return zero }; return value.(IGPoint) }()
+            basicColor = func() *BasicColor { value := any(localBasicColorList.Get(index)); if value == nil { var zero *BasicColor; return zero }; return value.(*BasicColor) }()
             graphics.SetColor(basicColor.IntValue())
             this.AnimationInterface.SetBasicColorP(basicColor)
             this.AnimationInterface.PaintXY(graphics, point.GetX() + this.X, point.GetY() + this.Y)

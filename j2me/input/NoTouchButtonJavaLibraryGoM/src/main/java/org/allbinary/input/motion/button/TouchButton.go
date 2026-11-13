@@ -94,7 +94,7 @@ func NewTouchButton(touchButtonInput *TouchButtonInput, animationInterface Anima
     this.Paintable = *NewPaintable()
     this.initFields()
         this.TouchButtonInput = touchButtonInput
-        this.AnimationInterface = any(animationInterface).(IAnimation)
+        this.AnimationInterface = func() IAnimation { value := any(animationInterface); if value == nil { var zero IAnimation; return zero }; return value.(IAnimation) }()
         this.RawRectangle = rawRectangle
         this.CellPosition = cellPosition
         this.XBorder = xBorder

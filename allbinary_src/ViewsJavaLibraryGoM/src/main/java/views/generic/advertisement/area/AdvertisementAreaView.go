@@ -61,7 +61,7 @@ func NewAdvertisementAreaView(transformInfoInterface TransformInfoInterface) *Ad
     this := &AdvertisementAreaView{}
         this.HttpStoreComponentView = *NewHttpStoreComponentView(transformInfoInterface)
         this.initFields()
-        this.AdvertisementAreaName = any(this.GetPropertiesHashMap().Get(AdvertisementAreaData_GetInstance().NAME)).(string)
+        this.AdvertisementAreaName = func() string { value := any(this.GetPropertiesHashMap().Get(AdvertisementAreaData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }()
     return this
 }
 
@@ -91,7 +91,7 @@ func (this *AdvertisementAreaView) ToXmlNode(document *Document) *Node {
 
 
 func (this *AdvertisementAreaView) AddDomNodeInterfaces() {
-        this.AddDomNodeInterface(any(this).(DomNodeInterface))
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(this); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
 }
 
 

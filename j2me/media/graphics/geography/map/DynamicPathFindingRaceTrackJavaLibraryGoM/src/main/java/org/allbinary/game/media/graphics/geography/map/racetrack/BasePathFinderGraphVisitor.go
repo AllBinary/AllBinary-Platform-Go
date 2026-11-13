@@ -93,7 +93,7 @@ func (this *BasePathFinderGraphVisitor[V, E]) Visit(graph *SimpleWeightedGraph, 
 // throws Exception
 func (this *BasePathFinderGraphVisitor[V, E]) FixPath(startPathFindingNodeList IBasicArrayList, endPathFindingNodeList IBasicArrayList, pathList IBasicArrayList) {
         for index := int(startPathFindingNodeList.Size() - 1); index >= 0; index-- {
-            var startPathFindingNode IPathFindingNode = any(startPathFindingNodeList.Get(index)).(IPathFindingNode); _ = startPathFindingNode
+            var startPathFindingNode IPathFindingNode = func() IPathFindingNode { value := any(startPathFindingNodeList.Get(index)); if value == nil { var zero IPathFindingNode; return zero }; return value.(IPathFindingNode) }(); _ = startPathFindingNode
             pathList.Remove(startPathFindingNode.PathFindingNode_().GeographicMapCellPosition)
             pathList.AddAt(0, startPathFindingNode.PathFindingNode_().GeographicMapCellPosition)
         }

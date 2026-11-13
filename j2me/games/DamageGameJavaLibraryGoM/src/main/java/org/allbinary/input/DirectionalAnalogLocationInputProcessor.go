@@ -93,7 +93,7 @@ func NewDirectionalAnalogLocationInputProcessor(inputProcessorArray []IGameInput
             this.RightTriggerGameKeyEvent = GameKeyEventFactory_GetInstance().GetInstanceForInput(this, this.GameKeyFactory.KEY_NUM5)
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }

@@ -83,7 +83,7 @@ func NewTransformDocument() *TransformDocument {
             }
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }

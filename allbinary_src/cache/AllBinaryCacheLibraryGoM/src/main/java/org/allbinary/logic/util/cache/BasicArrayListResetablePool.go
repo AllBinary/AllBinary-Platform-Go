@@ -75,7 +75,7 @@ func (this *BasicArrayListResetablePool) Clear() {
 func (this *BasicArrayListResetablePool) Remove(key any) CacheableInterface {
         var size int = this.Buffers.Size(); _ = size
         if size > 0 {
-            return any(this.Buffers.RemoveAt(size - 1)).(CacheableInterface)
+            return func() CacheableInterface { value := any(this.Buffers.RemoveAt(size - 1)); if value == nil { var zero CacheableInterface; return zero }; return value.(CacheableInterface) }()
         } else {
             return this.CacheableInterfaceFactoryInterface.GetInstance(key)
         }

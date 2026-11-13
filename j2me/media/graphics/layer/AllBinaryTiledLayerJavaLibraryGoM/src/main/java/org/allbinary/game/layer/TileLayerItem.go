@@ -107,3 +107,8 @@ func (this *TileLayerItem) PaintXY(graphics IGraphics, x int, y int) {
 func (this *TileLayerItem) PaintUnselected(graphics IGraphics, x int, y int) {
 }
 
+
+func (this *TileLayerItem) GetLabel() string {
+        return this.ABCustomItem.GetLabel()
+}
+

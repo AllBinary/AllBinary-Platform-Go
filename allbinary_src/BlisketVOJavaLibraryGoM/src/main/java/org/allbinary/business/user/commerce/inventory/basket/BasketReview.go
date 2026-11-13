@@ -78,7 +78,7 @@ func (this *BasketReview) RemoveItem(id string) {
         var itemArray []any = this.Items.ToArray(); _ = itemArray
         var size int = len(itemArray); _ = size
         for index := int(0); index < size; index++ {
-            var item IItem = any(itemArray[index]).(IItem); _ = item
+            var item IItem = func() IItem { value := any(itemArray[index]); if value == nil { var zero IItem; return zero }; return value.(IItem) }(); _ = item
             if strings.Compare(item.GetId(), id) == 0 {
                 this.Items.Remove(item)
             }
@@ -90,7 +90,7 @@ func (this *BasketReview) AdjustItem(id string, num string) {
         var itemArray []any = this.Items.ToArray(); _ = itemArray
         var size int = len(itemArray); _ = size
         for index := int(0); index < size; index++ {
-            var item IItem = any(itemArray[index]).(IItem); _ = item
+            var item IItem = func() IItem { value := any(itemArray[index]); if value == nil { var zero IItem; return zero }; return value.(IItem) }(); _ = item
             if strings.Compare(item.GetId(), id) == 0 {
                 item.SetNumber(num)
             }
@@ -103,8 +103,8 @@ func (this *BasketReview) GetTotalWeight() string {
         var itemArray []any = this.Items.ToArray(); _ = itemArray
         var size int = len(itemArray); _ = size
         for index := int(0); index < size; index++ {
-            var item IItem = any(itemArray[index]).(IItem); _ = item
-            weightFloat += float32(float32(item.GetWeight()))
+            var item IItem = func() IItem { value := any(itemArray[index]); if value == nil { var zero IItem; return zero }; return value.(IItem) }(); _ = item
+            weightFloat += float32(Java_ParseFloat(item.GetWeight()))
         }
         return fmt.Sprint(float32(weightFloat))
 }
@@ -116,14 +116,14 @@ func (this *BasketReview) GetNumberOfItems() int {
 
 
 func (this *BasketReview) GetIds() Set {
-        var idSet *HashSet = NewHashSet(); _ = idSet
+        var idSet IHashSet = NewHashSet(); _ = idSet
         var itemArray []any = this.Items.ToArray(); _ = itemArray
         var size int = len(itemArray); _ = size
         for index := int(0); index < size; index++ {
-            var item IItem = any(itemArray[index]).(IItem); _ = item
+            var item IItem = func() IItem { value := any(itemArray[index]); if value == nil { var zero IItem; return zero }; return value.(IItem) }(); _ = item
             idSet.Add(item.GetId())
         }
-        return any(idSet).(Set)
+        return func() Set { value := any(idSet); if value == nil { var zero Set; return zero }; return value.(Set) }()
 }
 
 
@@ -131,9 +131,9 @@ func (this *BasketReview) GetNumberOf(id string) int {
         var itemArray []any = this.Items.ToArray(); _ = itemArray
         var size int = len(itemArray); _ = size
         for index := int(0); index < size; index++ {
-            var item IItem = any(itemArray[index]).(IItem); _ = item
+            var item IItem = func() IItem { value := any(itemArray[index]); if value == nil { var zero IItem; return zero }; return value.(IItem) }(); _ = item
             if strings.Compare(item.GetId(), id) == 0 {
-                return int(item.GetNumber())
+                return Java_ParseInt(item.GetNumber())
             }
         }
         return int(0)
@@ -146,7 +146,7 @@ func (this *BasketReview) ToXmlNode(document *Document) *Node {
         var itemArray []any = this.Items.ToArray(); _ = itemArray
         var size int = len(itemArray); _ = size
         for index := int(0); index < size; index++ {
-            var item IItem = any(itemArray[index]).(IItem); _ = item
+            var item IItem = func() IItem { value := any(itemArray[index]); if value == nil { var zero IItem; return zero }; return value.(IItem) }(); _ = item
             node.AppendChild(NewItemView(item, NewBasicArrayListD()).ToXmlNode(document))
         }
         return node

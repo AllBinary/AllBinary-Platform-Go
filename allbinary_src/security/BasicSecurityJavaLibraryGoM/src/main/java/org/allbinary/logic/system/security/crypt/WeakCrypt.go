@@ -71,7 +71,7 @@ func NewWeakCrypt(key int) *WeakCrypt {
             this.AbCrypt.Init(WeakCrypt_Keys[key])
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }
@@ -108,7 +108,7 @@ func (this *WeakCrypt) Decrypt(value string) string {
                 }
             }()
             var decrypted []int8 = this.AbCrypt.Decrypt(DatabaseEncoder_Decode(value)); _ = decrypted
-            tryControl1, tryResult1 = 1, string(decrypted); return
+            tryControl1, tryResult1 = 1, Java_StringFromBytes(decrypted); return
             return
         }(); tryControl1 == 1 {
             return tryResult1

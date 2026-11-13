@@ -79,7 +79,7 @@ type IImageCache interface {
     LoadImageForLazyAnimation(lazyImageRotationAnimation *LazyImageRotationAnimation) bool
     LoadNextImage()
     LoadImage(image IImage) bool
-    Init(image IImage, image2 IImage)
+    Init_Java(image IImage, image2 IImage)
     CreatImage(key string) IImage
     Get(caller string, width int, height int) IImage
     GetWithKey(key any) IImage
@@ -118,7 +118,7 @@ func (this *ImageCache) initFields() {
     this.TotalLoaded = 0
     this.ProgressEnded = false
     this.HasAnyLazyAnimationFactories = false
-    this.Processor = NewFirstProcessor()
+    this.Processor = NewFirstProcessor(this)
     this.EndProcessor = Processor_GetInstance()
     this.LOAD_IMAGE_FOR_ANIMATION = "Load Image Animation"
 }
@@ -137,10 +137,10 @@ func (this *ImageCache) FirstProcess() {
         var isHTML bool = J2MEUtil_IsHTML(); _ = isHTML
         if isHTML {
             this.Processor = Processor_GetInstance()
-            this.EndProcessor = NewHTMLEndProcessor()
+            this.EndProcessor = NewHTMLEndProcessor(this)
         } else {
-            this.Processor = NewNotHTMLProcessor()
-            this.EndProcessor = NewNotHTMLEndProcessor()
+            this.Processor = NewNotHTMLProcessor(this)
+            this.EndProcessor = NewNotHTMLEndProcessor(this)
             if tryControl1 := func() (tryControl1 int) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
@@ -166,7 +166,7 @@ func (this *ImageCache) AddListener(renderer any) {
 func (this *ImageCache) WaitForLoadNow() {
         if this.FirstTime {
             var abToGBUtil *ABToGBUtil = ABToGBUtil_GetInstance(); _ = abToGBUtil
-            var abCanvas IAllBinaryGameCanvas = any(abToGBUtil.AbCanvas).(IAllBinaryGameCanvas); _ = abCanvas
+            var abCanvas IAllBinaryGameCanvas = func() IAllBinaryGameCanvas { value := any(abToGBUtil.AbCanvas); if value == nil { var zero IAllBinaryGameCanvas; return zero }; return value.(IAllBinaryGameCanvas) }(); _ = abCanvas
             for this.LoadNowList.IsEmpty() && (!abCanvas.IsInitialized() || (abCanvas.IsInitialized() && this.HasAnyLazyAnimationFactories)) && !this.ProgressEnded {
                 time.Sleep(time.Duration(120) * time.Millisecond)
             }
@@ -190,20 +190,20 @@ func (this *ImageCache) LoadImageForAnimation() {
                         }
                         return
                     } else {
-                        lazyImageRotationAnimation = any(this.LoadAfterList.Get(0)).(*LazyImageRotationAnimation)
+                        lazyImageRotationAnimation = func() *LazyImageRotationAnimation { value := any(this.LoadAfterList.Get(0)); if value == nil { var zero *LazyImageRotationAnimation; return zero }; return value.(*LazyImageRotationAnimation) }()
                         if this.LoadImageForLazyAnimation(lazyImageRotationAnimation) {
                             this.LoadAfterList.Remove(lazyImageRotationAnimation)
                         }
                     }
                 } else {
-                    lazyImageRotationAnimation = any(this.LoadSoonList.Get(0)).(*LazyImageRotationAnimation)
+                    lazyImageRotationAnimation = func() *LazyImageRotationAnimation { value := any(this.LoadSoonList.Get(0)); if value == nil { var zero *LazyImageRotationAnimation; return zero }; return value.(*LazyImageRotationAnimation) }()
                     if this.LoadImageForLazyAnimation(lazyImageRotationAnimation) {
                         this.LoadSoonList.Remove(lazyImageRotationAnimation)
                     }
                 }
                 return
             }
-            lazyImageRotationAnimation = any(this.LoadNowList.Get(0)).(*LazyImageRotationAnimation)
+            lazyImageRotationAnimation = func() *LazyImageRotationAnimation { value := any(this.LoadNowList.Get(0)); if value == nil { var zero *LazyImageRotationAnimation; return zero }; return value.(*LazyImageRotationAnimation) }()
         }
         if this.LoadImageForLazyAnimation(lazyImageRotationAnimation) {
             { // synchronized (this.Lock)
@@ -257,7 +257,7 @@ func (this *ImageCache) LoadRemainingAnimations() {
             var lazyImageRotationAnimation *LazyImageRotationAnimation = nil; _ = lazyImageRotationAnimation
             { // synchronized (this.Lock)
                 if !this.LoadAfterList.IsEmpty() {
-                    lazyImageRotationAnimation = any(this.LoadAfterList.RemoveAt(0)).(*LazyImageRotationAnimation)
+                    lazyImageRotationAnimation = func() *LazyImageRotationAnimation { value := any(this.LoadAfterList.RemoveAt(0)); if value == nil { var zero *LazyImageRotationAnimation; return zero }; return value.(*LazyImageRotationAnimation) }()
                 }
             }
             if lazyImageRotationAnimation != nil {
@@ -285,7 +285,7 @@ func (this *ImageCache) LoadNextImage() {
             if this.LoadList.Size() == 0 {
                 return
             }
-            image = any(this.LoadList.RemoveAt(0)).(IImage)
+            image = func() IImage { value := any(this.LoadList.RemoveAt(0)); if value == nil { var zero IImage; return zero }; return value.(IImage) }()
         }
         this.LoadImage(image)
 }
@@ -307,7 +307,7 @@ func (this *ImageCache) LoadImage(image IImage) bool {
                 var key string = image.GetName(); _ = key
                 var image2 IImage = this.CreatImage(key); _ = image2
                 if image2.IsReady() {
-                    this.Init(image, image2)
+                    this.Init_Java(image, image2)
                     return true
                 } else {
                     image.SetImage(image2.GetImage())
@@ -319,7 +319,7 @@ func (this *ImageCache) LoadImage(image IImage) bool {
 
 
 // throws Exception
-func (this *ImageCache) Init(image IImage, image2 IImage) {
+func (this *ImageCache) Init_Java(image IImage, image2 IImage) {
         image.Init(image2.GetImage())
 }
 
@@ -409,14 +409,14 @@ func (this *ImageCache) CreateImageFromInputStream(key any, inputStream IInputSt
         var size int = len(resourceStringArray); _ = size
         for index := int(0); index < size; index++ {
             if key == resourceStringArray[index] {
-                return this.CreatImage(any(key).(string))
+                return this.CreatImage(func() string { value := any(key); if value == nil { var zero string; return zero }; return value.(string) }())
             }
         }
         this.RunTask()
         var index int = this.GetIndex(key); _ = index
         var width int = gdLazyResources.ImageResourceWidthArray[index]; _ = width
         var height int = gdLazyResources.ImageResourceHeightArray[index]; _ = height
-        var image IImage = this.CreateImageLater(any(key).(string), width, height); _ = image
+        var image IImage = this.CreateImageLater(func() string { value := any(key); if value == nil { var zero string; return zero }; return value.(string) }(), width, height); _ = image
         { // synchronized (this.Lock)
             this.LoadList.Add(image)
         }
@@ -436,7 +436,7 @@ func (this *ImageCache) GetAssociated(lazyImageRotationAnimation *LazyImageRotat
             var lazyImageRotationAnimation2 *LazyImageRotationAnimation = nil; _ = lazyImageRotationAnimation2
             var size int = this.LoadAfterList.Size(); _ = size
             for index := int(0); index < size; index++ {
-                lazyImageRotationAnimation2 = any(this.LoadAfterList.Get(index)).(*LazyImageRotationAnimation)
+                lazyImageRotationAnimation2 = func() *LazyImageRotationAnimation { value := any(this.LoadAfterList.Get(index)); if value == nil { var zero *LazyImageRotationAnimation; return zero }; return value.(*LazyImageRotationAnimation) }()
                 if lazyImageRotationAnimation2.InstanceId == lazyImageRotationAnimation.InstanceId {
                     list.Add(lazyImageRotationAnimation2)
                 }
@@ -493,75 +493,83 @@ func (this *ImageCache) IsLazy() bool {
 }
 
 type NotHTMLProcessor struct {
+    Outer *ImageCache
     Processor
 }
 
 
-func NewNotHTMLProcessor() *NotHTMLProcessor {
+func NewNotHTMLProcessor(outer *ImageCache) *NotHTMLProcessor {
     this := &NotHTMLProcessor{}
+    this.Outer = outer
     this.Processor = *NewProcessor()
     return this
 }
     
 
-    func (this *ImageCache) Process() {
-            this.ConcurrentImageLoadingProcessor.RunTask()
+    func (this *NotHTMLProcessor) Process() {
+            this.Outer.ConcurrentImageLoadingProcessor.RunTask()
     }
 
 type NotHTMLEndProcessor struct {
+    Outer *ImageCache
     Processor
 }
 
 
-func NewNotHTMLEndProcessor() *NotHTMLEndProcessor {
+func NewNotHTMLEndProcessor(outer *ImageCache) *NotHTMLEndProcessor {
     this := &NotHTMLEndProcessor{}
+    this.Outer = outer
     this.Processor = *NewProcessor()
     return this
 }
     
 
-    func (this *ImageCache) Process() {
+    func (this *NotHTMLEndProcessor) Process() {
             var progressCanvas IProgressCanvas = ProgressCanvasFactory_GetInstance(); _ = progressCanvas
             progressCanvas.EndIfPaintedSinceStart()
     }
 
 type HTMLEndProcessor struct {
+    Outer *ImageCache
     Processor
 }
 
 
-func NewHTMLEndProcessor() *HTMLEndProcessor {
+func NewHTMLEndProcessor(outer *ImageCache) *HTMLEndProcessor {
     this := &HTMLEndProcessor{}
+    this.Outer = outer
     this.Processor = *NewProcessor()
     return this
 }
     
 
-    func (this *ImageCache) Process() {
-            var size int = this.GdResources.CurrentLayoutRequiredTotal; _ = size
+    func (this *HTMLEndProcessor) Process() {
+            var size int = this.Outer.GdResources.CurrentLayoutRequiredTotal; _ = size
             if size == 0 {
                 var progressCanvas IProgressCanvas = ProgressCanvasFactory_GetInstance(); _ = progressCanvas
                 progressCanvas.EndIfPaintedSinceStart()
-            } else if this.TotalLoaded > size / 12 {
+            } else if this.Outer.TotalLoaded > size / 12 {
                 var progressCanvas IProgressCanvas = ProgressCanvasFactory_GetInstance(); _ = progressCanvas
                 progressCanvas.EndIfPaintedSinceStart()
-                this.EndProcessor = NewNotHTMLEndProcessor()
+                this.Outer.EndProcessor = NewNotHTMLEndProcessor(this.Outer)
             }
     }
 
 type FirstProcessor struct {
+    Outer *ImageCache
     Processor
 }
 
 
-func NewFirstProcessor() *FirstProcessor {
+func NewFirstProcessor(outer *ImageCache) *FirstProcessor {
     this := &FirstProcessor{}
+    this.Outer = outer
     this.Processor = *NewProcessor()
     return this
 }
     
 
-    func (this *ImageCache) Process() {
-            this.FirstProcess()
+    func (this *FirstProcessor) Process() {
+            this.Outer.FirstProcess()
     }
 

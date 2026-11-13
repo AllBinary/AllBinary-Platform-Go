@@ -80,6 +80,6 @@ func (this *LogUtil) PutFS(specialMessage string, className string, functionName
 
 
 func (this *LogUtil) Put(specialMessage string, anyType any, functionName string, exception any) {
-        FileLog_Put(specialMessage, anyType, functionName, any(exception).(error))
+        FileLog_Put(specialMessage, anyType, functionName, func() error { value := any(exception); if value == nil { var zero error; return zero }; return value.(error) }())
 }
 

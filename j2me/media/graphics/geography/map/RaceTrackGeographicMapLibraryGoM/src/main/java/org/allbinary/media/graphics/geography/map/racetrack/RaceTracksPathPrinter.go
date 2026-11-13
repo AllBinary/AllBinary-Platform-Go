@@ -76,7 +76,7 @@ func (this *RaceTracksPathPrinter) PrintPaths(list IBasicArrayList) {
         var size int = list.Size(); _ = size
         for index := int(0); index < size; index++ {
             fmt.Println(fmt.Sprint(NewStringMaker().Append(" Path ").Appendint(index).Append(CommonLabels_GetInstance().COLON_SEP)))
-            this.PrintPath(any(list.Get(index)).(IBasicArrayList))
+            this.PrintPath(func() IBasicArrayList { value := any(list.Get(index)); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }())
         }
 }
 

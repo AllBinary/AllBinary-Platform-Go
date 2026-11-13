@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type NumberOnOwnGroupSequenceAIFactory struct {
     LogUtil *LogUtil
@@ -65,7 +65,7 @@ func (this *NumberOnOwnGroupSequenceAIFactory) GetInstance(hashtable *ABHashtabl
         var integerArray []int = NumberInSameGroupSequence_GetInstance().NUMBER_ON_SAME_TEAM_SEQUENCE; _ = integerArray
         var list IBasicArrayList = NewBasicArrayListD(); _ = list
         for index := int(0); index < len(integerArray); index++ {
-            var integerCanBeNull any = hashtable.Get(any(integerArray[index]).(any)); _ = integerCanBeNull
+            var integerCanBeNull any = hashtable.Get(func() any { value := any(integerArray[index]); if value == nil { var zero any; return zero }; return value.(any) }()); _ = integerCanBeNull
             if integerCanBeNull == nil {
                 break
             }
@@ -87,7 +87,7 @@ func (this *NumberOnOwnGroupSequenceAIFactory) GetInstance(hashtable *ABHashtabl
         }
         var numberOnSameTeam []int = make([]int, list.Size()); _ = numberOnSameTeam
         for index := int(0); index < len(numberOnSameTeam); index++ {
-            numberOnSameTeam[index] = any(list.BasicArrayList_().ObjectArray[index]).(int)
+            numberOnSameTeam[index] = func() int { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero int; return zero }; return value.(int) }()
         }
         return NewNumberOnOwnGroupSequenceAI(numberOnSameTeam, artificialIntelligenceInterface, ownerLayerInterface, gameInput)
 }

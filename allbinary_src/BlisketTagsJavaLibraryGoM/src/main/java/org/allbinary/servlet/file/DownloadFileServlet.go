@@ -96,13 +96,13 @@ func (this *DownloadFileServlet) ProcessRequest(request *HttpServletRequest, res
             } else {
                 response.SendError(HttpServletResponse_SC_NOT_FOUND)
             }
-            var file *AbFile = AbFile_CreateAbFile(fmt.Sprint(HttpServlet_URLGLOBALS.GetWebappPath()) + filePath); _ = file
+            var file *AbFile = AbFile_CreateAbFile(URLGLOBALS_GetWebappPath() + filePath); _ = file
             if !file.Exists() {
                 response.SendError(HttpServletResponse_SC_NOT_FOUND)
                 tryControl1 = 1; return
             }
             var hashMap *HashMap = StdUtil_GetInstance().CreateHashMap(); _ = hashMap
-            var authenticationHelper *AuthenticationHelper = any(NewAuthenticationHelperFactory().GetInstance(hashMap, request)).(*AuthenticationHelper); _ = authenticationHelper
+            var authenticationHelper *AuthenticationHelper = func() *AuthenticationHelper { value := any(NewAuthenticationHelperFactory().GetInstance(hashMap, request)); if value == nil { var zero *AuthenticationHelper; return zero }; return value.(*AuthenticationHelper) }(); _ = authenticationHelper
             if authenticationHelper.IsAuthenticated() {
                 if AuthenticationHelperUtil_GetInstance().IsAuthorized(authenticationHelper, filePath) {
                     inputStream = CloudStreamUtil_GetInstance().GetFile(file)

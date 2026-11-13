@@ -81,8 +81,8 @@ func (this *StoreCategoryFactory) GetRootInstance_1() CategoryInterface {
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            var categoryPropertiesFactoryInterface CategoryPropertiesFactoryInterface = any(NewRootStoreCategoryPropertiesFactory(this.TransformInfoInterface)).(CategoryPropertiesFactoryInterface); _ = categoryPropertiesFactoryInterface
-            tryControl1, tryResult1 = 1, any(NewCategory(categoryPropertiesFactoryInterface)).(CategoryInterface); return
+            var categoryPropertiesFactoryInterface CategoryPropertiesFactoryInterface = func() CategoryPropertiesFactoryInterface { value := any(NewRootStoreCategoryPropertiesFactory(this.TransformInfoInterface)); if value == nil { var zero CategoryPropertiesFactoryInterface; return zero }; return value.(CategoryPropertiesFactoryInterface) }(); _ = categoryPropertiesFactoryInterface
+            tryControl1, tryResult1 = 1, func() CategoryInterface { value := any(NewCategory(categoryPropertiesFactoryInterface)); if value == nil { var zero CategoryInterface; return zero }; return value.(CategoryInterface) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1
@@ -117,8 +117,8 @@ func (this *StoreCategoryFactory) GetRootInstance_2(categoryPath IAbPath) Catego
                 }
             }()
             var level int = CategoryUtil_GetPathLevel(categoryPath); _ = level
-            var categoryPropertiesFactoryInterface CategoryPropertiesFactoryInterface = any(NewRootStoreCategoryPropertiesFactory(this.TransformInfoInterface, categoryPath)).(CategoryPropertiesFactoryInterface); _ = categoryPropertiesFactoryInterface
-            tryControl1, tryResult1 = 1, any(NewCategory(categoryPropertiesFactoryInterface, level)).(CategoryInterface); return
+            var categoryPropertiesFactoryInterface CategoryPropertiesFactoryInterface = func() CategoryPropertiesFactoryInterface { value := any(NewRootStoreCategoryPropertiesFactory(this.TransformInfoInterface, categoryPath)); if value == nil { var zero CategoryPropertiesFactoryInterface; return zero }; return value.(CategoryPropertiesFactoryInterface) }(); _ = categoryPropertiesFactoryInterface
+            tryControl1, tryResult1 = 1, func() CategoryInterface { value := any(NewCategory(categoryPropertiesFactoryInterface, level)); if value == nil { var zero CategoryInterface; return zero }; return value.(CategoryInterface) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1
@@ -139,10 +139,10 @@ func (this *StoreCategoryFactory) GetRootInstanceFromNode(node *Node) CategoryIn
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            var categoryPropertiesFactoryInterface CategoryPropertiesFactoryInterface = any(NewRootStoreCategoryPropertiesFactory(this.TransformInfoInterface, node)).(CategoryPropertiesFactoryInterface); _ = categoryPropertiesFactoryInterface
+            var categoryPropertiesFactoryInterface CategoryPropertiesFactoryInterface = func() CategoryPropertiesFactoryInterface { value := any(NewRootStoreCategoryPropertiesFactory(this.TransformInfoInterface, node)); if value == nil { var zero CategoryPropertiesFactoryInterface; return zero }; return value.(CategoryPropertiesFactoryInterface) }(); _ = categoryPropertiesFactoryInterface
             var categoryPath IAbPath = NewAbPath(CategoryUtil_GetNameFromNode(node), StringUtil_GetInstance().EMPTY_STRING); _ = categoryPath
             var level int = CategoryUtil_GetPathLevel(categoryPath); _ = level
-            tryControl1, tryResult1 = 1, any(NewCategory(categoryPropertiesFactoryInterface, level)).(CategoryInterface); return
+            tryControl1, tryResult1 = 1, func() CategoryInterface { value := any(NewCategory(categoryPropertiesFactoryInterface, level)); if value == nil { var zero CategoryInterface; return zero }; return value.(CategoryInterface) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1

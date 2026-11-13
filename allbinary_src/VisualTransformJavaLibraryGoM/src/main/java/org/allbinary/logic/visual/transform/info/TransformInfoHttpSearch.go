@@ -65,8 +65,8 @@ func NewTransformInfoHttpSearch(searchRequest *SearchRequest) *TransformInfoHttp
 // throws Exception
 func (this *TransformInfoHttpSearch) GetPath() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-        stringBuffer.Append(TransformInfoHttp_URLGLOBALS.GetMainPath())
-        stringBuffer.Append(TransformInfoHttp_FREEBLISKET_PATH_GLOBALS.GetInstance().XSLPATH)
+        stringBuffer.Append(URLGLOBALS_GetMainPath())
+        stringBuffer.Append(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH)
         stringBuffer.Append(this.GetStoreName())
         stringBuffer.Append(AbPathData_GetInstance().SEPARATOR)
         return fmt.Sprint(stringBuffer)

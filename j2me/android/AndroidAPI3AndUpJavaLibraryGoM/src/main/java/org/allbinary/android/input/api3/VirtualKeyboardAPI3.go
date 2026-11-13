@@ -83,7 +83,7 @@ func (this *VirtualKeyboardAPI3) OnEvent(eventObject IAllBinaryEventObject) {
 
 
 func (this *VirtualKeyboardAPI3) OnVirtualKeyboardEvent(virtualKeyboardEvent *VirtualKeyboardEvent) {
-        var isShow bool = any(virtualKeyboardEvent.GetSource()).(bool); _ = isShow
+        var isShow bool = func() bool { value := any(virtualKeyboardEvent.GetSource()); if value == nil { var zero bool; return zero }; return value.(bool) }(); _ = isShow
         if isShow {
             this.ShowVirtualKeyboard()
         } else {

@@ -79,7 +79,7 @@ func (this *WebCommandProcessor) Process(midletCommandListener CommandListener, 
                 }
             }()
             if Desktop_IsDesktopSupported() && Desktop_GetDesktop().IsSupported(Desktop_Action.BROWSE) {
-                Desktop_GetDesktop().Browse(NewURI(any(this.List.RemoveAt(0)).(string)))
+                Desktop_GetDesktop().Browse(NewURI(func() string { value := any(this.List.RemoveAt(0)); if value == nil { var zero string; return zero }; return value.(string) }()))
             }
             return
         }(); tryControl1 == 1 {

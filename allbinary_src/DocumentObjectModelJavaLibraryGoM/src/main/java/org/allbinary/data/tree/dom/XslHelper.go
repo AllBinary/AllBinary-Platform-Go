@@ -128,6 +128,28 @@ func (this *XslHelper) Translate_2(resolver *URIResolver, xsltStreamSource *Stre
 
 
 // throws Exception
+func (this *XslHelper) TranslateTemplate(templates *Templates, xmlStreamSource *StreamSource) string {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 string) {
+            defer func() {
+                if recovered := recover(); recovered != nil {
+                    e := Java_ToError(recovered)
+                    _ = e
+            panic(e)
+                }
+            }()
+            var outputStream *ByteArrayOutputStream = NewByteArrayOutputStream(); _ = outputStream
+            var streamResult *StreamResult = NewStreamResult(outputStream); _ = streamResult
+            templates.NewTransformer().Transform(xmlStreamSource, streamResult)
+            tryControl1, tryResult1 = 1, fmt.Sprint(streamResult.GetOutputStream()); return
+            return
+        }(); tryControl1 == 1 {
+            return tryResult1
+        }
+        panic("unreachable")
+}
+
+
+// throws Exception
 func (this *XslHelper) Translate_3(xsltStreamSource *StreamSource, xmlDocument *Document) string {
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 string) {
             defer func() {
@@ -137,7 +159,7 @@ func (this *XslHelper) Translate_3(xsltStreamSource *StreamSource, xmlDocument *
             panic(e)
                 }
             }()
-            var outputStream *strings.Builder = &strings.Builder{}; _ = outputStream
+            var outputStream *ByteArrayOutputStream = NewByteArrayOutputStream(); _ = outputStream
             tryControl1, tryResult1 = 1, fmt.Sprint(this.Translate(xsltStreamSource, NewStreamSource(NewStringBufferInputStream(XmlDocumentHelper_ToString(xmlDocument))), NewStreamResult(outputStream)).(IOutputStream)); return
             return
         }(); tryControl1 == 1 {
@@ -157,7 +179,7 @@ func (this *XslHelper) Translate_4(xsltStreamSource *StreamSource, xmlStreamSour
             panic(e)
                 }
             }()
-            var outputStream *strings.Builder = &strings.Builder{}; _ = outputStream
+            var outputStream *ByteArrayOutputStream = NewByteArrayOutputStream(); _ = outputStream
             tryControl1, tryResult1 = 1, fmt.Sprint(this.Translate(xsltStreamSource, xmlStreamSource, NewStreamResult(outputStream)).(IOutputStream)); return
             return
         }(); tryControl1 == 1 {
@@ -177,7 +199,7 @@ func (this *XslHelper) Translate_5(resolver *URIResolver, xsltStreamSource *Stre
             panic(e)
                 }
             }()
-            var outputStream *strings.Builder = &strings.Builder{}; _ = outputStream
+            var outputStream *ByteArrayOutputStream = NewByteArrayOutputStream(); _ = outputStream
             tryControl1, tryResult1 = 1, fmt.Sprint(this.Translate(resolver, xsltStreamSource, xmlStreamSource, NewStreamResult(outputStream)).(IOutputStream)); return
             return
         }(); tryControl1 == 1 {
@@ -198,7 +220,7 @@ func (this *XslHelper) Export(outputFile *File, xsltFilePath string, xmlDocument
                 }
             }()
             outputFile.CreateNewFile()
-            this.Translate(NewStreamSource(xsltFilePath), NewStreamSource(NewStringBufferInputStream(XmlDocumentHelper_ToString(xmlDocument))), NewStreamResult(outputFile)).(IOutputStream)
+            this.Translate(NewStreamSource(xsltFilePath), NewStreamSource(NewStringBufferInputStream(XmlDocumentHelper_ToString(xmlDocument))), NewStreamResult(outputFile))
             return
         }(); tryControl1 == 1 {
             return

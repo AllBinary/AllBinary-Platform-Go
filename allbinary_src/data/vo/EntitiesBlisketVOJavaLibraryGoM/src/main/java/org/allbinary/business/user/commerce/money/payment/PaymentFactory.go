@@ -67,7 +67,7 @@ func PaymentFactory_GetInstance(request *ServletRequest) PaymentInterface {
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            tryControl1, tryResult1 = 1, any(NewPayment(request)).(PaymentInterface); return
+            tryControl1, tryResult1 = 1, func() PaymentInterface { value := any(NewPayment(request)); if value == nil { var zero PaymentInterface; return zero }; return value.(PaymentInterface) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1

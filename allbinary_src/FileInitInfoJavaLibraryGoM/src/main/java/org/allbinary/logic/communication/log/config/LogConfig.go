@@ -156,8 +156,8 @@ func (this *LogConfig) SetFileName(value string) {
 // throws Exception
 func (this *LogConfig) GetDoc() *Document {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-        stringBuffer.Append(URLGLOBALS.GetWebappPath())
-        stringBuffer.Append(PATH_GLOBALS.GetInstance().INIT_PATH)
+        stringBuffer.Append(URLGLOBALS_GetWebappPath())
+        stringBuffer.Append(PATH_GLOBALS_GetInstance().INIT_PATH)
         stringBuffer.Append(this.GetFileName())
         var file *AbFile = AbFile_CreateAbFile(fmt.Sprint(stringBuffer)); _ = file
         var document *Document = DomDocumentHelper_Create(NewAbFileLocalInputStream(file)); _ = document
@@ -174,7 +174,7 @@ func (this *LogConfig) GetTypeVector() IBasicArrayList {
         var logConfigTypeNodeVector IBasicArrayList = DomSearchHelper_GetAllNodes(LogConfigTypeData_GetInstance().NAME, logConfigTypesNode.GetChildNodes()); _ = logConfigTypeNodeVector
         var size int = logConfigTypeNodeVector.Size(); _ = size
         for i := int(0); i < size; i++ {
-            var node *Node = any(logConfigTypeNodeVector.Get(i)).(*Node); _ = node
+            var node *Node = func() *Node { value := any(logConfigTypeNodeVector.Get(i)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = node
             var logType *LogConfigType = LogConfigTypes_GetInstance(node); _ = logType
             logKeyVector.Add(logType)
         }

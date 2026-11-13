@@ -152,3 +152,9 @@ func (this *EditValidationView) ToValidationInfoNode(document *Document) *Node {
         return nil
 }
 
+
+// throws Exception
+func (this *EditValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.UserView.GetTransformInfoInterface()
+}
+

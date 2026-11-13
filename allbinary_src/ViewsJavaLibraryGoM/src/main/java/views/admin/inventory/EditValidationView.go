@@ -70,7 +70,7 @@ func (this *EditValidationView) GetFormData() {
         if hashMap == nil {
             panic(errors.New(fmt.Sprint("No Request Params Found")))
         }
-        this.Id = any(hashMap.Get(this.BasicItemData.ID)).(string)
+        this.Id = func() string { value := any(hashMap.Get(this.BasicItemData.ID)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
@@ -83,7 +83,7 @@ func (this *EditValidationView) IsValid() bool {
         if this.ItemInterface == nil {
             return false
         }
-        var downloadable int = func() int { value, _ := strconv.Atoi(this.ItemInterface.GetDownloads()); return value }(); _ = downloadable
+        var downloadable int = Java_ParseInt(this.ItemInterface.GetDownloads()); _ = downloadable
         if downloadable != 0 {
             var downloadItemsEntity *DownloadItemsEntity = DownloadItemsEntityFactory_GetInstance().GetDownloadItemsEntityInstance(); _ = downloadItemsEntity
             this.DownloadableItemVector = downloadItemsEntity.GetForItem(this.ItemInterface.GetId())
@@ -112,5 +112,11 @@ func (this *EditValidationView) ValidationInfo() string {
             stringBuffer.Append("Item does not exist.<br />")
         }
         return fmt.Sprint(stringBuffer)
+}
+
+
+// throws Exception
+func (this *EditValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.InventoryItemView.GetTransformInfoInterface()
 }
 

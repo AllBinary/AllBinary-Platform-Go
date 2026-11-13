@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type SequenceAI struct {
     ArrayAI
@@ -91,7 +91,7 @@ func (this *SequenceAI) Next() {
         this.Index++
         var artificialIntelligenceInterface ArtificialIntelligenceInterface = this.GetSelectedArtificialIntelligenceInterface(); _ = artificialIntelligenceInterface
         if artificialIntelligenceInterface.GetId() == ArtificialIntelligence_AI_ID {
-            var artificialIntelligenceTransitionInterface ArtificialIntelligenceTransitionInterface = any(artificialIntelligenceInterface).(ArtificialIntelligenceTransitionInterface); _ = artificialIntelligenceTransitionInterface
+            var artificialIntelligenceTransitionInterface ArtificialIntelligenceTransitionInterface = func() ArtificialIntelligenceTransitionInterface { value := any(artificialIntelligenceInterface); if value == nil { var zero ArtificialIntelligenceTransitionInterface; return zero }; return value.(ArtificialIntelligenceTransitionInterface) }(); _ = artificialIntelligenceTransitionInterface
             artificialIntelligenceTransitionInterface.Transition()
         }
 }

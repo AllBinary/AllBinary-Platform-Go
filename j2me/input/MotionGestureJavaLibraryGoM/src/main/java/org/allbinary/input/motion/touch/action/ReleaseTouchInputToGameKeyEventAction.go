@@ -58,7 +58,7 @@ func ReleaseTouchInputToGameKeyEventAction_GetInstance() IGameKeyCompleteMotionG
         if ReleaseTouchInputToGameKeyEventAction_Instance == NullUtil_GetInstance().NULL_OBJECT {
             ReleaseTouchInputToGameKeyEventAction_Instance = NewReleaseTouchInputToGameKeyEventAction()
         }
-        return any(ReleaseTouchInputToGameKeyEventAction_Instance).(IGameKeyCompleteMotionGestureInputEvent)
+        return func() IGameKeyCompleteMotionGestureInputEvent { value := any(ReleaseTouchInputToGameKeyEventAction_Instance); if value == nil { var zero IGameKeyCompleteMotionGestureInputEvent; return zero }; return value.(IGameKeyCompleteMotionGestureInputEvent) }()
 }
 
 
@@ -79,7 +79,7 @@ func NewReleaseTouchInputToGameKeyEventAction() *ReleaseTouchInputToGameKeyEvent
             this.SetGameKeyEvent(GameKeyEventFactory_GetInstance().GetInstanceForInput(this, this.NONE))
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }

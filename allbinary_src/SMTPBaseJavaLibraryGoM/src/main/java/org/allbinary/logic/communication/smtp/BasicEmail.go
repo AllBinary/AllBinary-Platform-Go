@@ -64,7 +64,7 @@ func NewBasicEmail(emailInfo *EmailInfo, to string) *BasicEmail {
 
 
 func (this *BasicEmail) GetEmail() *Email {
-        return any(this.Email.GetEmail()).(*Email)
+        return func() *Email { value := any(this.Email.GetEmail()); if value == nil { var zero *Email; return zero }; return value.(*Email) }()
 }
 
 

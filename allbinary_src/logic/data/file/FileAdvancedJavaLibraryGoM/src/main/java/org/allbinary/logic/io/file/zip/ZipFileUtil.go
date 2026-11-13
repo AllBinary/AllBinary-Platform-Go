@@ -88,7 +88,7 @@ func (this *ZipFileUtil) Create(outFilename string, fileBasicArrayList IBasicArr
             var size int = fileBasicArrayList.Size(); _ = size
             var current int = 0; _ = current
             for i := int(0); i < size; i++ {
-                var file *AbFile = any(fileBasicArrayList.Get(i)).(*AbFile); _ = file
+                var file *AbFile = func() *AbFile { value := any(fileBasicArrayList.Get(i)); if value == nil { var zero *AbFile; return zero }; return value.(*AbFile) }(); _ = file
                 if file.IsDirectory() {
                 } else if file.IsFile() {
                     stringBuffer.Delete(0, stringBuffer.Length())
@@ -101,10 +101,10 @@ func (this *ZipFileUtil) Create(outFilename string, fileBasicArrayList IBasicArr
                             if recovered := recover(); recovered != nil {
                                 e := Java_ToError(recovered)
                                 _ = e
-                        this.LogUtil.PutF("Skipping File (Probably Local): " + fmt.Sprint(file.GetPath()), this, "create()")
+                        this.LogUtil.PutF("Skipping File (Probably Local): " + file.GetPath(), this, "create()")
                             }
                         }()
-                        fileInputStream = NewAbFileInputStream(file)
+                        fileInputStream = AbFileInputStream_CreateFromAbFile(file)
                         outputStream.PutNextEntry(NewZipEntry(file.GetPath()))
                         streamUtil.Get(fileInputStream, outputStream, byteArray)
                         outputStream.CloseEntry()
@@ -132,7 +132,7 @@ func (this *ZipFileUtil) Unzip(path string, zipFile *AbFile, fileName string) {
             defer func() {
             StreamUtil_GetInstance().Close(inputStream)
             }()
-            inputStream = NewZipInputStream(NewAbFileInputStream(zipFile))
+            inputStream = NewZipInputStream(AbFileInputStream_CreateFromAbFile(zipFile))
             var zipEntry *ZipEntry; _ = zipEntry
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             var fileUtil *FileUtil = FileUtil_GetInstance(); _ = fileUtil

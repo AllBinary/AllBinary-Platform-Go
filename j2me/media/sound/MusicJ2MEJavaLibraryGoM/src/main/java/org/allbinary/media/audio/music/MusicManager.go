@@ -60,7 +60,7 @@ func (this *MusicManager) initFields() {
     this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
     this.PlayerStateUtil = PlayerStateUtil_GetInstance()
     this.TimeDelayHelper = NewTimeDelayHelper(0)
-    this.PlayerListener = NewMusicManagerPlayerListener()
+    this.PlayerListener = NewMusicManagerPlayerListener(this, this)
     this.PLAY = "Play "
     this.SONG = " for: "
     this.NEXT_SONG = fmt.Sprint(CommonLabels_GetInstance().NEXT) + " Song: "
@@ -88,7 +88,7 @@ func NewMusicManager(musicServiceClass reflect.Type, songList IBasicArrayList) *
 
 func (this *MusicManager) StartNewSong() {
         if this.NextSongSound == NoSound_GetInstance() {
-            var randomSongSound ISound = any(this.BasicArrayListUtil.GetRandom(this.SongList)).(ISound); _ = randomSongSound
+            var randomSongSound ISound = func() ISound { value := any(this.BasicArrayListUtil.GetRandom(this.SongList)); if value == nil { var zero ISound; return zero }; return value.(ISound) }(); _ = randomSongSound
             this.NextSong(randomSongSound, 0, 0)
         }
         this.Process()
@@ -134,7 +134,7 @@ func (this *MusicManager) Process() {
                 var nextSongSound ISound = this.NextSongSound; _ = nextSongSound
                 this.NextSongSound = NoSound_GetInstance()
                 if nextSongSound == NoSound_GetInstance() {
-                    this.CurrentSongSound = any(BasicArrayListUtil_GetInstance().GetRandom(this.SongList)).(ISound)
+                    this.CurrentSongSound = func() ISound { value := any(BasicArrayListUtil_GetInstance().GetRandom(this.SongList)); if value == nil { var zero ISound; return zero }; return value.(ISound) }()
                 } else {
                     this.CurrentSongSound = nextSongSound
                 }
@@ -220,21 +220,31 @@ func (this *MusicManager) Stop() {
 
 //Handle Media ending for Avian
 type MusicManagerPlayerListener struct {
+    Outer *MusicManager
+    MusicManager *MusicManager
 }
 
 // Implements PlayerListener
 
 
-func NewMusicManagerPlayerListener() *MusicManagerPlayerListener {
-    this := &MusicManagerPlayerListener{}
-    return this
+func (this *MusicManagerPlayerListener) initFields() {
+        
 }
     
 
-    func (this *MusicManager) PlayerUpdate(player *Player, event string, eventData any) {
-            PreLogUtil_Put(event, this, this.CommonStrings.PROCESS)
+    func NewMusicManagerPlayerListener(outer *MusicManager, musicManager *MusicManager) *MusicManagerPlayerListener {
+        this := &MusicManagerPlayerListener{}
+        this.Outer = outer
+        this.initFields()
+            this.MusicManager = musicManager
+        return this
+    }
+    
+
+    func (this *MusicManagerPlayerListener) PlayerUpdate(player Player, event string, eventData any) {
+            PreLogUtil_Put(event, this, this.MusicManager.CommonStrings.PROCESS)
             if event == PlayerListener_END_OF_MEDIA || event == PlayerListener_STOPPED || event == PlayerListener_CLOSED {
-                this.Reset()
+                this.MusicManager.Reset()
             }
     }
 

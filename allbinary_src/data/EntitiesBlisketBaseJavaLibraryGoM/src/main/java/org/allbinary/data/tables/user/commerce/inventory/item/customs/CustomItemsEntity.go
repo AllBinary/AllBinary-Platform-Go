@@ -75,13 +75,13 @@ func (this *CustomItemsEntity) Insert(values IBasicArrayList) {
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.Put(this.CommonStrings.FAILURE, this, AbSqlBean_INSERT, e)
+                this.LogUtil.Put(this.CommonStrings.FAILURE, this, this.INSERT, e)
             }
                 }
             }()
             this.AbSqlBean.Insert(values)
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, AbSqlBean_INSERT)
+                this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, this.INSERT)
             }
             return
         }(); tryControl1 == 1 {
@@ -119,13 +119,13 @@ func (this *CustomItemsEntity) CreateTableStatement() string {
 }
 
 
-func (this *CustomItemsEntity) CreateTable() string {
+func (this *CustomItemsEntity) CreateTable_Java() string {
         return this.AbSqlBean.CreateTable(this.CreateTableStatement())
 }
 
 
 func (this *CustomItemsEntity) Update(updatedValues *HashMap) {
-        this.AbSqlBean.UpdateWhere(this.BasicItemData.ID, any(updatedValues.Get(this.BasicItemData.ID)).(string), updatedValues)
+        this.AbSqlBean.UpdateWhere(this.BasicItemData.ID, func() string { value := any(updatedValues.Get(this.BasicItemData.ID)); if value == nil { var zero string; return zero }; return value.(string) }(), updatedValues)
 }
 
 

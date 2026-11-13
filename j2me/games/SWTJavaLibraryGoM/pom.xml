@@ -33,6 +33,7 @@
         <!-- Hand written runtime for generated Go code such as Any -->
         <go.runtime.source.path>G:/mnt/bc/mydev/workgo/j2me/J2SEForGoLibraryGoM/src/main/java</go.runtime.source.path>
         <go.jsinterop.source.path>G:/mnt/bc/mydev/workinggo/replace_these_stub_projects/allbinary_src/J2MEJsInteropCompatibilityJavaLibraryGoM/src/main/java</go.jsinterop.source.path>
+        <go.converter.source.path>G:/mnt/bc/mydev/work/allbinary_src/JavaAsXmlToLanguageLibraryM</go.converter.source.path>
     </properties>
 
     <dependencies>
@@ -60,11 +61,19 @@
             <optional>true</optional>
         </dependency>
 
+        <!-- Go uses the SWT stubs (NoSWTJavaLibrary) until the SWT Go module (org.eclipse.swt.win32.win32.x86_64Go) is built
         <dependency>
             <groupId>org.eclipse.swt</groupId>
             <artifactId>org.eclipse.swt.win32.win32.x86_64Go</artifactId>
-            <!-- AllBinary Platform Version Start -->
             <version>4.3</version>
+            <optional>true</optional>
+        </dependency>
+        -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NoSWTJavaLibraryGo</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
             <!-- AllBinary Platform Version End -->
             <optional>true</optional>
         </dependency>
@@ -90,9 +99,10 @@
                             <target>
                                 <macrodef name="copygo">
                                     <attribute name="dir" />
+                                    <attribute name="includes" default="**/*.go" />
                                     <sequential>
                                         <copy todir="${go.path}/src/org/allbinary" flatten="true" overwrite="true">
-                                            <fileset dir="@{dir}" includes="**/*.go" excludes="**/ag/**" erroronmissingdir="false" />
+                                            <fileset dir="@{dir}" includes="@{includes}" excludes="**/ag/**" erroronmissingdir="false" />
                                         </copy>
                                         <copy todir="${go.path}/src/org/allbinary/game/ag" flatten="true" overwrite="true">
                                             <fileset dir="@{dir}" includes="**/ag/**/*.go" erroronmissingdir="false" />
@@ -100,25 +110,36 @@
                                     </sequential>
                                 </macrodef>
                                 <delete dir="${go.path}/src" quiet="true" />
+                                <!-- Assemble the declared dependency packages. A dependency is copied after the dependencies it includes and lazy-static packages are copied last so their classes win. -->
+                                <!-- The SWT stubs (NoSWTJavaLibraryGo) instead of org.eclipse.swt.win32.win32.x86_64Go -->
+                                <copy todir="${go.path}/src" overwrite="true">
+                                    <fileset dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/NoSWTJavaLibraryGoM/target/go/src" includes="**/*.go" />
+                                </copy>
+                                <copy todir="${go.path}/src" overwrite="true">
+                                    <fileset dir="G:/mnt/bc/mydev/workinggo/allbinary_src/ThreadLibraryGoM/target/go/src" includes="**/*.go" />
+                                </copy>
+                                <!-- Direct dependency variants start: each class several modules define is copied from the first module on the Maven classpath like Java -->
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/logging/LoggingJ2MEAllGoM/src/main/java" includes="**/LogFactory.go,**/LogUtil.go" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/LogNoPlatformJavaLibraryGoM/src/main/java" includes="**/ABHashtable.go,**/ABStack.go,**/ABVector.go,**/AbPathData.go,**/FilePathData.go,**/PreLogUtil.go,**/StdUtil.go,**/TimeStampUtil.go,**/VectorUtil.go" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/LogJ2MEJavaLibraryGoM/src/main/java" includes="**/LogFormatUtil.go,**/SystemProperties.go" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/replace_these_stub_projects/allbinary_src/NoneOnlyJavaLibraryGoM/src/main/java" includes="**/TsUtil.go" />
+                                <!-- Direct dependency variants end -->
+                                <!-- The current hand written runtime replaces the copies inside the dependency packages. -->
                                 <copygo dir="${go.runtime.source.path}" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/J2MEExceptionLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/CommonJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/logging/LoggingJ2MEExceptionGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/lib/BaseMathLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/LogNoPlatformJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/replace_these_stub_projects/allbinary_src/NoneOnlyJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/LogGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/LogJ2MEJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/TempBaseJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/J2SEExceptionLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/lib/BasicMathLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/J2MEUtilJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/ThreadJ2MELibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/logging/LoggingJ2MEAllGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/graphics/swt/org.eclipse.swt.win32.win32.x86_64-4.4.2_allbinary/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/ThreadLibraryGoM/src/main/java" />
                                 <copygo dir="${go.jsinterop.source.path}" />
                                 <copygo dir="${project.basedir}/src/main/java" />
+                                <!-- Regenerate a coherent lazy-static package in target; source trees stay untouched. -->
+                                <mkdir dir="${project.build.directory}/go-converter-classes" />
+                                <javac srcdir="${go.converter.source.path}/src/main/java"
+                                       destdir="${project.build.directory}/go-converter-classes"
+                                       includes="org/allbinary/converter/go/GoTypeIndex.java,org/allbinary/converter/go/GoLazyPackageConverter.java"
+                                       source="11" target="11" encoding="UTF-8" includeantruntime="false" />
+                                <java classname="org.allbinary.converter.go.GoLazyPackageConverter" fork="true" failonerror="true" maxmemory="4g">
+                                    <classpath><pathelement location="${project.build.directory}/go-converter-classes" /></classpath>
+                                    <arg value="${project.basedir}/pom.xml" />
+                                    <arg value="${go.converter.source.path}" />
+                                    <arg value="${go.path}/src/org/allbinary" />
+                                </java>
                                 <!-- Shows what go build compiles -->
                                 <resourcecount property="go.file.count">
                                     <fileset dir="${go.path}/src" includes="**/*.go" />

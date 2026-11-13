@@ -118,3 +118,9 @@ func (this *EditHeaderValidationView) ToValidationInfoNode(document *Document) *
         return nil
 }
 
+
+// throws Exception
+func (this *EditHeaderValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.TopBarView.GetTransformInfoInterface()
+}
+

@@ -43,7 +43,7 @@ func NewOpenGLBitmap(bitmap any) *OpenGLBitmap {
     this := &OpenGLBitmap{}
     this.PlatformBitmapBase = *NewPlatformBitmapBase()
     this.initFields()
-        this.Image = any(bitmap).(IImage)
+        this.Image = func() IImage { value := any(bitmap); if value == nil { var zero IImage; return zero }; return value.(IImage) }()
     return this
 }
 
@@ -55,10 +55,10 @@ func (this *OpenGLBitmap) GetImage() IImage {
 
 func (this *OpenGLBitmap) GetDepth() int {
         if this.Image.IsMutable() {
-            var mutableImage *SwtMutableImage = any(this.Image).(*SwtMutableImage); _ = mutableImage
+            var mutableImage *SwtMutableImage = func() *SwtMutableImage { value := any(this.Image); if value == nil { var zero *SwtMutableImage; return zero }; return value.(*SwtMutableImage) }(); _ = mutableImage
             return mutableImage.GetDepth()
         } else {
-            var immutableImage *SwtImmutableImage = any(this.Image).(*SwtImmutableImage); _ = immutableImage
+            var immutableImage *SwtImmutableImage = func() *SwtImmutableImage { value := any(this.Image); if value == nil { var zero *SwtImmutableImage; return zero }; return value.(*SwtImmutableImage) }(); _ = immutableImage
             return immutableImage.GetDepth()
         }
 }
@@ -66,10 +66,10 @@ func (this *OpenGLBitmap) GetDepth() int {
 
 func (this *OpenGLBitmap) GetPixels(pixels []int, offset int, stride int, x int, y int, width int, height int) {
         if this.Image.IsMutable() {
-            var mutableImage *SwtMutableImage = any(this.Image).(*SwtMutableImage); _ = mutableImage
+            var mutableImage *SwtMutableImage = func() *SwtMutableImage { value := any(this.Image); if value == nil { var zero *SwtMutableImage; return zero }; return value.(*SwtMutableImage) }(); _ = mutableImage
             mutableImage.GetRGB(pixels, offset, stride, x, y, width, height)
         } else {
-            var immutableImage *SwtImmutableImage = any(this.Image).(*SwtImmutableImage); _ = immutableImage
+            var immutableImage *SwtImmutableImage = func() *SwtImmutableImage { value := any(this.Image); if value == nil { var zero *SwtImmutableImage; return zero }; return value.(*SwtImmutableImage) }(); _ = immutableImage
             immutableImage.GetRGB(pixels, offset, stride, x, y, width, height)
         }
 }

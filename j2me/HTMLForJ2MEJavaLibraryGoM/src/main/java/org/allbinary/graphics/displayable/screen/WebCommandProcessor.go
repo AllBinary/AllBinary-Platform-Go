@@ -78,7 +78,7 @@ func (this *WebCommandProcessor) Process(midletCommandListener CommandListener, 
             this.LogUtil.Put(commonStrings.EXCEPTION, this, commonStrings.PROCESS, e)
                 }
             }()
-            PlayN_OpenURL(any(this.List.RemoveAt(0)).(string))
+            PlayN_OpenURL(func() string { value := any(this.List.RemoveAt(0)); if value == nil { var zero string; return zero }; return value.(string) }())
             return
         }(); tryControl1 == 1 {
             return

@@ -74,7 +74,7 @@ func (this *StoreCustomizerComponentUtil) Generate_1(abeClientInformation AbeCli
         var allCustomizedViews IBasicArrayList = customizerUtil.GetTransformInfoObjectConfigGroupComponentNodes(transformInfoInterface); _ = allCustomizedViews
         var size int = allCustomizedViews.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var nextTransformInfoInterface ITransformInfo = any(allCustomizedViews.Get(index)).(ITransformInfo); _ = nextTransformInfoInterface
+            var nextTransformInfoInterface ITransformInfo = func() ITransformInfo { value := any(allCustomizedViews.Get(index)); if value == nil { var zero ITransformInfo; return zero }; return value.(ITransformInfo) }(); _ = nextTransformInfoInterface
             var allViewsToBeModified IBasicArrayList = customizerUtil.GetTransformInfoObjectConfigComponentNodesToCustomize(transformInfoInterface, nextTransformInfoInterface); _ = allViewsToBeModified
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
                 this.LogUtil.PutF("View or component that was modified by a Customizer: " + nextTransformInfoInterface.GetName(), this, "generateModifiedViews()")
@@ -91,7 +91,8 @@ func (this *StoreCustomizerComponentUtil) Generate(args ...any) any {
             return this.Generate_1(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[TransformInfoInterface](args[1]))
         }
         if len(args) == 3 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[TransformInfoInterface](args[1], pass) && Java_IsArg[IBasicArrayList](args[2], pass) {
-            return this.Generate_2(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[TransformInfoInterface](args[1]), Java_Arg[IBasicArrayList](args[2]))
+            this.Generate_2(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[TransformInfoInterface](args[1]), Java_Arg[IBasicArrayList](args[2]))
+            return nil
         }
     }
     panic("No Java overload of StoreCustomizerComponentUtil.generate for the arguments")
@@ -103,7 +104,7 @@ func (this *StoreCustomizerComponentUtil) Generate_2(abeClientInformation AbeCli
         var customizerUtil *CustomizerUtil = CustomizerUtil_GetInstance(); _ = customizerUtil
         var size int = allViewsToBeModifiedVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var nextTransformInfoInterface ITransformInfo = any(allViewsToBeModifiedVector.Get(index)).(ITransformInfo); _ = nextTransformInfoInterface
+            var nextTransformInfoInterface ITransformInfo = func() ITransformInfo { value := any(allViewsToBeModifiedVector.Get(index)); if value == nil { var zero ITransformInfo; return zero }; return value.(ITransformInfo) }(); _ = nextTransformInfoInterface
             var specifiedTransformInfoInterface TransformInfoInterface = customizerUtil.GetTransformInfoInterfaceToCustomize(transformInfoInterface, nextTransformInfoInterface); _ = specifiedTransformInfoInterface
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
                 this.LogUtil.PutF("Retrieved: " + specifiedTransformInfoInterface.GetName(), this, "generateModifiedViews()")

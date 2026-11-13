@@ -56,7 +56,7 @@ func NewCapitalEventHandler() *CapitalEventHandler {
 
 // throws Exception
 func (this *CapitalEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
-        var capitalEventListenerInterface CapitalEventListenerInterface = (any(eventListenerInterface).(CapitalEventListenerInterface)); _ = capitalEventListenerInterface
-        capitalEventListenerInterface.OnCapitalChangeEvent(any(eventObject).(*CapitalEvent))
+        var capitalEventListenerInterface CapitalEventListenerInterface = (func() CapitalEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero CapitalEventListenerInterface; return zero }; return value.(CapitalEventListenerInterface) }()); _ = capitalEventListenerInterface
+        capitalEventListenerInterface.OnCapitalChangeEvent(func() *CapitalEvent { value := any(eventObject); if value == nil { var zero *CapitalEvent; return zero }; return value.(*CapitalEvent) }())
 }
 

@@ -137,7 +137,7 @@ func (this *SearchParams) GetLength() string {
 
 func (this *SearchParams) GetLengthInt() int {
         if this.ListLength != "" {
-            return int(this.ListLength)
+            return Java_ParseInt(this.ListLength)
         } else {
             return int(0)
         }
@@ -156,7 +156,7 @@ func (this *SearchParams) GetEndPage() string {
 
 func (this *SearchParams) GetStartPageInt() int {
         if this.StartPage != "" {
-            return int(this.StartPage)
+            return Java_ParseInt(this.StartPage)
         } else {
             return int(0)
         }
@@ -165,7 +165,7 @@ func (this *SearchParams) GetStartPageInt() int {
 
 func (this *SearchParams) GetEndPageInt() int {
         if this.EndPage != "" {
-            return int(this.EndPage)
+            return Java_ParseInt(this.EndPage)
         } else {
             return int(0)
         }
@@ -190,8 +190,8 @@ func (this *SearchParams) GetFieldsNode(document *Document) *Node {
         var searchValueArray []any = set.ToArray(); _ = searchValueArray
         var size int = len(searchValueArray); _ = size
         for index := int(0); index < size; index++ {
-            var key string = any(searchValueArray[index]).(string); _ = key
-            var searchValue string = any(this.ColumnsAndSearchValues.Get(key)).(string); _ = searchValue
+            var key string = func() string { value := any(searchValueArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = key
+            var searchValue string = func() string { value := any(this.ColumnsAndSearchValues.Get(key)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = searchValue
             fieldsNode.AppendChild(ModDomHelper_CreateNameValueNodes(document, SearchData_FIELD, key, ToDomHelper_ConvertNull(searchValue)))
         }
         return fieldsNode

@@ -177,7 +177,7 @@ func (this *TableTag) Drop() string {
             var anyType any = this.GetTagHelperFactoryInterface().GetInstance(this.GetPropertiesHashMap(), this.PageContext); _ = anyType
             var addressHelperClass reflect.Type = reflect.TypeOf(anyType); _ = addressHelperClass
             var method *Method = addressHelperClass.GetMethod("drop", nil); _ = method
-            var result string = any(method.Invoke(anyType, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(anyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -204,7 +204,7 @@ func (this *TableTag) Create() string {
             var anyType any = this.GetTagHelperFactoryInterface().GetInstance(this.GetPropertiesHashMap(), this.PageContext); _ = anyType
             var addressHelperClass reflect.Type = reflect.TypeOf(anyType); _ = addressHelperClass
             var method *Method = addressHelperClass.GetMethod("create", nil); _ = method
-            var result string = any(method.Invoke(anyType, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(anyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -231,7 +231,7 @@ func (this *TableTag) Restore() string {
             var anyType any = this.GetTagHelperFactoryInterface().GetInstance(this.GetPropertiesHashMap(), this.PageContext); _ = anyType
             var addressHelperClass reflect.Type = reflect.TypeOf(anyType); _ = addressHelperClass
             var method *Method = addressHelperClass.GetMethod("restore", nil); _ = method
-            var result string = any(method.Invoke(anyType, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(anyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -258,7 +258,7 @@ func (this *TableTag) Backup() string {
             var anyType any = this.GetTagHelperFactoryInterface().GetInstance(this.GetPropertiesHashMap(), this.PageContext); _ = anyType
             var addressHelperClass reflect.Type = reflect.TypeOf(anyType); _ = addressHelperClass
             var method *Method = addressHelperClass.GetMethod("backup", nil); _ = method
-            var result string = any(method.Invoke(anyType, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(anyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -284,7 +284,7 @@ func (this *TableTag) Insert() string {
             }()
             var helperClass reflect.Type = reflect.TypeOf(this.RequestObject); _ = helperClass
             var method *Method = helperClass.GetMethod("insert", nil); _ = method
-            var result string = any(method.Invoke(this.RequestObject, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(this.RequestObject, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -310,7 +310,7 @@ func (this *TableTag) Delete() string {
             }()
             var helperClass reflect.Type = reflect.TypeOf(this.RequestObject); _ = helperClass
             var method *Method = helperClass.GetMethod(this.CommonStrings.Delete, nil); _ = method
-            var result string = any(method.Invoke(this.RequestObject, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(this.RequestObject, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -336,7 +336,7 @@ func (this *TableTag) Update() string {
             }()
             var helperClass reflect.Type = reflect.TypeOf(this.RequestObject); _ = helperClass
             var method *Method = helperClass.GetMethod("update", nil); _ = method
-            var result string = any(method.Invoke(this.RequestObject, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(this.RequestObject, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -358,7 +358,7 @@ func (this *TableTag) DoStartTag() int {
                 }
             }()
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
-                var request *HttpServletRequest = any(this.PageContext.GetRequest()).(*HttpServletRequest); _ = request
+                var request *HttpServletRequest = func() *HttpServletRequest { value := any(this.PageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }(); _ = request
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("TableTag Helper: ")
                 stringBuffer.Append(reflect.TypeOf(this.GetTagHelperFactoryInterface()).String())
@@ -376,10 +376,10 @@ func (this *TableTag) DoStartTag() int {
                 }
             }
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
-                this.LogUtil.PutF("TableTag this.getCommand(): " + fmt.Sprint(this.GetCommand()), this, this.TagStrings.DO_START_TAG)
+                this.LogUtil.PutF("TableTag this.getCommand(): " + this.GetCommand(), this, this.TagStrings.DO_START_TAG)
             }
             if this.IsEnabled() {
-                if this.GetCommand() != nil {
+                if this.GetCommand() != "" {
                     if strings.Compare(this.GetCommand(), this.CommonStrings.INSERT) == 0 || strings.Compare(this.GetCommand(), SqlStrings_GetInstance().INSERT_INTO) == 0 || strings.Compare(this.GetCommand(), this.CommonStrings.DELETE) == 0 || strings.Compare(this.GetCommand(), this.CommonStrings.UPDATE) == 0 || strings.Compare(this.GetCommand(), SqlStrings_GetInstance().UPDATE) == 0 {
                         this.RequestObject = this.GetTagRequestHelperFactoryInterface().GetInstance(this.GetPropertiesHashMap(), this.PageContext)
                     }

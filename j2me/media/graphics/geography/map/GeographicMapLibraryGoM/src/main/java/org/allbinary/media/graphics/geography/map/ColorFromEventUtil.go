@@ -68,7 +68,7 @@ func ColorFromEventUtil_GetInstance() *ColorFromEventUtil {
 
 func (this *ColorFromEventUtil) GetForegroundColor(gameCanvasInterface IAllBinaryGameCanvas) *BasicColor {
         var color *BasicColor = this.YELLOW; _ = color
-        var geographicMapCompositeInterface GeographicMapCompositeInterface = any(gameCanvasInterface.GetLayerManager()).(GeographicMapCompositeInterface); _ = geographicMapCompositeInterface
+        var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(gameCanvasInterface.GetLayerManager()); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
         var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
         if geographicMapInterface != nil {
             var foregroundBasicColor *BasicColor = geographicMapInterface.GetForegroundBasicColor(); _ = foregroundBasicColor

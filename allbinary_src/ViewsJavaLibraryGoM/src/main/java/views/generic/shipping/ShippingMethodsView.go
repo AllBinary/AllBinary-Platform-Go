@@ -104,8 +104,8 @@ func (this *ShippingMethodsView) ToXmlNode(document *Document) *Node {
             var size int = shippingVector.Size(); _ = size
             for index := int(0); index < size; index++ {
                 var shippingMethodNode *Node = document.CreateElement(ShippingMethodsData_SHIPPINGMETHODORDERSUMMARY); _ = shippingMethodNode
-                var shipping ShippingInterface = any(shippingVector.Get(index)).(ShippingInterface); _ = shipping
-                var shippingView DomNodeInterface = any(shipping).(DomNodeInterface); _ = shippingView
+                var shipping ShippingInterface = func() ShippingInterface { value := any(shippingVector.Get(index)); if value == nil { var zero ShippingInterface; return zero }; return value.(ShippingInterface) }(); _ = shipping
+                var shippingView DomNodeInterface = func() DomNodeInterface { value := any(shipping); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }(); _ = shippingView
                 shippingMethodNode.AppendChild(shippingView.ToXmlNode(document))
                 var shippingCost *Money = shipping.GetCost(order); _ = shippingCost
                 var subTotal *Money = basket.GetSubTotal(); _ = subTotal
@@ -135,7 +135,7 @@ func (this *ShippingMethodsView) ToXmlNode(document *Document) *Node {
 
 
 func (this *ShippingMethodsView) AddDomNodeInterfaces() {
-        this.AddDomNodeInterface(any(this).(DomNodeInterface))
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(this); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
 }
 
 

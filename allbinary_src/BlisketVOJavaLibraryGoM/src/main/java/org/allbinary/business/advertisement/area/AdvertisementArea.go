@@ -65,13 +65,13 @@ func (this *AdvertisementArea) initFields() {
 func NewAdvertisementArea(hashMap *HashMap) *AdvertisementArea {
     this := &AdvertisementArea{}
     this.initFields()
-        this.Name = any(hashMap.Get(AdvertisementAreaData_GetInstance().NAME)).(string)
-        this.StoreName = any(hashMap.Get(StoreFrontData_GetInstance().NAME)).(string)
-        this.Description = any(hashMap.Get(AdvertisementAreaData_GetInstance().DESCRIPTION)).(string)
-        var constraintsDomString string = any(hashMap.Get(AdvertisementAreaData_GetInstance().CONSTRAINTS)).(string); _ = constraintsDomString
+        this.Name = func() string { value := any(hashMap.Get(AdvertisementAreaData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.StoreName = func() string { value := any(hashMap.Get(StoreFrontData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Description = func() string { value := any(hashMap.Get(AdvertisementAreaData_GetInstance().DESCRIPTION)); if value == nil { var zero string; return zero }; return value.(string) }()
+        var constraintsDomString string = func() string { value := any(hashMap.Get(AdvertisementAreaData_GetInstance().CONSTRAINTS)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = constraintsDomString
         var document *Document = DomDocumentHelper_Create(constraintsDomString); _ = document
         this.AdvertisementAreaConstraintsInterface = NewAdvertisementAreaConstraints(document)
-        this.Campaign = any(hashMap.Get(AdvertisementCampaignData_GetInstance().NAME)).(string)
+        this.Campaign = func() string { value := any(hashMap.Get(AdvertisementCampaignData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }()
     return this
 }
 

@@ -108,7 +108,7 @@ func (this *ValidationTransformTag) IsValid() bool {
             }()
             var helperClass reflect.Type = reflect.TypeOf(this.GetHelper()); _ = helperClass
             var method *Method = helperClass.GetMethod(this.CommonStrings.IS_VALID, nil); _ = method
-            var result bool = any(method.Invoke(this.GetHelper(), nil)).(bool); _ = result
+            var result bool = func() bool { value := any(method.Invoke(this.GetHelper(), nil)); if value == nil { var zero bool; return zero }; return value.(bool) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -133,7 +133,7 @@ func (this *ValidationTransformTag) ValidationInfo() string {
             }()
             var addressHelperClass reflect.Type = reflect.TypeOf(this.GetHelper()); _ = addressHelperClass
             var method *Method = addressHelperClass.GetMethod("validationInfo", nil); _ = method
-            var result string = any(method.Invoke(this.GetHelper(), nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(this.GetHelper(), nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -156,7 +156,7 @@ func (this *ValidationTransformTag) DoStartTag() int {
             }()
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-                var request *HttpServletRequest = any(this.PageContext.GetRequest()).(*HttpServletRequest); _ = request
+                var request *HttpServletRequest = func() *HttpServletRequest { value := any(this.PageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }(); _ = request
                 stringBuffer.Append("ValidationViewTag Start For: ")
                 stringBuffer.Append(this.GetName())
                 stringBuffer.Append("\nView FIle: ")

@@ -84,13 +84,13 @@ func (this *TransformInfoEntity) Insert(values IBasicArrayList) {
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.Put(this.CommonStrings.FAILURE, this, AbSqlBean_INSERT, e)
+                this.LogUtil.Put(this.CommonStrings.FAILURE, this, this.INSERT, e)
             }
                 }
             }()
             this.AbSqlBean.Insert(values)
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, AbSqlBean_INSERT)
+                this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, this.INSERT)
             }
             return
         }(); tryControl1 == 1 {
@@ -130,12 +130,12 @@ func (this *TransformInfoEntity) Get(name string, propertiesHashMap *HashMap, pa
         if hashMap != nil {
             var anyType any = hashMap.Get(transformInfoData.OBJECTCONFIG); _ = anyType
             if anyType != nil {
-                var string_ string = any(anyType).(string); _ = string_
+                var string_ string = func() string { value := any(anyType); if value == nil { var zero string; return zero }; return value.(string) }(); _ = string_
                 hashMap.Put(transformInfoData.OBJECTCONFIG, Encoder_Decode(string_))
             }
             var objectData any = hashMap.Get(transformInfoData.DATA); _ = objectData
             if objectData != nil {
-                var string_ string = any(objectData).(string); _ = string_
+                var string_ string = func() string { value := any(objectData); if value == nil { var zero string; return zero }; return value.(string) }(); _ = string_
                 hashMap.Put(transformInfoData.DATA, Encoder_Decode(string_))
             }
             return this.TransformInfoFactoryInterface.GetInstance(hashMap, propertiesHashMap, pageContext)
@@ -151,9 +151,9 @@ func (this *TransformInfoEntity) GetObjectConfigs(storeName string) IBasicArrayL
         var objectConfigColumnVector IBasicArrayList = this.GetColumnWhere(TransformInfoData_GetInstance().OBJECTCONFIG, StoreFrontData_GetInstance().NAME, storeName); _ = objectConfigColumnVector
         var size int = objectConfigColumnVector.Size(); _ = size
         for i := int(0); i < size; i++ {
-            var objectConfigString string = any(objectConfigColumnVector.Get(i)).(string); _ = objectConfigString
+            var objectConfigString string = func() string { value := any(objectConfigColumnVector.Get(i)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = objectConfigString
             objectConfigString = Encoder_Decode(objectConfigString)
-            objectConfigVector.Add(this.TransformInfoObjectConfigAndManipulatorFactoryInterface.GetInstance(this.AbeClientInformation, any(this).(TransformInfoInterface), DomDocumentHelper_Create(objectConfigString)))
+            objectConfigVector.Add(this.TransformInfoObjectConfigAndManipulatorFactoryInterface.GetInstance(this.AbeClientInformation, func() TransformInfoInterface { value := any(this); if value == nil { var zero TransformInfoInterface; return zero }; return value.(TransformInfoInterface) }(), DomDocumentHelper_Create(objectConfigString)))
         }
         return objectConfigVector
 }
@@ -165,7 +165,7 @@ func (this *TransformInfoEntity) GetNames(storeName string) IBasicArrayList {
         var columnVector IBasicArrayList = this.GetColumnWhere(TransformInfoData_GetInstance().NAME, StoreFrontData_GetInstance().NAME, storeName); _ = columnVector
         var size int = columnVector.Size(); _ = size
         for i := int(0); i < size; i++ {
-            var viewNameString string = any(columnVector.Get(i)).(string); _ = viewNameString
+            var viewNameString string = func() string { value := any(columnVector.Get(i)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = viewNameString
             viewNameVector.Add(viewNameString)
         }
         return viewNameVector
@@ -208,13 +208,13 @@ func (this *TransformInfoEntity) CreateTableStatement() string {
 }
 
 
-func (this *TransformInfoEntity) CreateTable() string {
+func (this *TransformInfoEntity) CreateTable_Java() string {
         return this.AbSqlBean.CreateTable(this.CreateTableStatement())
 }
 
 
 func (this *TransformInfoEntity) Update(updatedValues *HashMap) {
-        this.AbSqlBean.UpdateWhere(TransformInfoData_GetInstance().NAME, any(updatedValues.Get(TransformInfoData_GetInstance().NAME)).(string), updatedValues)
+        this.AbSqlBean.UpdateWhere(TransformInfoData_GetInstance().NAME, func() string { value := any(updatedValues.Get(TransformInfoData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }(), updatedValues)
 }
 
 

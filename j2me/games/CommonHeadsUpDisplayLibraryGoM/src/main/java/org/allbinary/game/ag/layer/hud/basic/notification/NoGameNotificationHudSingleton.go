@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type NoGameNotificationHudSingleton struct {
     LogUtil *LogUtil
@@ -75,25 +75,10 @@ func NewNoGameNotificationHudSingleton() *NoGameNotificationHudSingleton {
                 }
             }()
             var basicHudFactory *BasicHudFactory = BasicHudFactory_GetInstance(); _ = basicHudFactory
-            /* Java local class: move it out of the function
-type NoGameGameNotificationHud struct {
-    GameNotificationHud
-}
-
-            
-
-            func NewNoGameNotificationHudSingleton() *NoGameNotificationHudSingleton {
-                this := &NoGameNotificationHudSingleton{}
-                    
-                    this.UpdateMaxWidth = 40
-                    this.UpdateMaxHeight = 14
-                return this
-            }
-*/
-            this.GameNotificationHud = NewNoGameGameNotificationHud()
+            this.GameNotificationHud = NewNoGameGameNotificationHud(this)
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }
@@ -102,4 +87,20 @@ type NoGameGameNotificationHud struct {
 func (this *NoGameNotificationHudSingleton) GetGameNotificationHud() IGameNotificationHud {
         return this.GameNotificationHud
 }
+
+type NoGameGameNotificationHud struct {
+    Outer *NoGameNotificationHudSingleton
+    GameNotificationHud
+}
+
+    
+
+    func NewNoGameGameNotificationHud(outer *NoGameNotificationHudSingleton) *NoGameGameNotificationHud {
+        this := &NoGameGameNotificationHud{}
+        this.Outer = outer
+            this.GameNotificationHud = *NewGameNotificationHud(BasicHudFactory_GetInstance().TOPCENTER, BasicHudFactory_GetInstance().HORIZONTAL, 2, BasicColorFactory_GetInstance().RED)
+            this.UpdateMaxWidth = 40
+            this.UpdateMaxHeight = 14
+        return this
+    }
 

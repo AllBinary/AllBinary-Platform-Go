@@ -93,10 +93,10 @@ func (this *ImageModifierUtil) SetAlphaF(originalImage IImage, image IImage, ima
 
 
 func (this *ImageModifierUtil) SetAlpha2(originalImage IImage, image IImage, imageIndex int, alpha float32) {
-        var htmlImage *PlaynImage = any(image).(*PlaynImage); _ = htmlImage
-        var canvasImage *CanvasImage = any(htmlImage.GetImage()).(*CanvasImage); _ = canvasImage
-        var originalPlaynImage IImage = any((any(originalImage).(*PlaynImage)).GetImage()).(IImage); _ = originalPlaynImage
-        var canvas ICanvas = canvasImage.Canvas(); _ = canvas
+        var htmlImage *PlaynImage = func() *PlaynImage { value := any(image); if value == nil { var zero *PlaynImage; return zero }; return value.(*PlaynImage) }(); _ = htmlImage
+        var canvasImage *CanvasImage = func() *CanvasImage { value := any(htmlImage.GetImage()); if value == nil { var zero *CanvasImage; return zero }; return value.(*CanvasImage) }(); _ = canvasImage
+        var originalPlaynImage IImage = func() IImage { value := any((func() *PlaynImage { value := any(originalImage); if value == nil { var zero *PlaynImage; return zero }; return value.(*PlaynImage) }()).GetImage()); if value == nil { var zero IImage; return zero }; return value.(IImage) }(); _ = originalPlaynImage
+        var canvas *Canvas = canvasImage.Canvas(); _ = canvas
         canvas.Clear()
         canvas.SetAlpha(alpha)
         canvas.DrawImage(originalPlaynImage, 0, 0)
@@ -106,9 +106,9 @@ func (this *ImageModifierUtil) SetAlpha2(originalImage IImage, image IImage, ima
 func (this *ImageModifierUtil) SetAlpha3(image IImage, alpha float32) {
         var alphaF float32 = alpha; _ = alphaF
         var alphaFloat float32 = alphaF / 255.0; _ = alphaFloat
-        var htmlImage *PlaynImage = any(image).(*PlaynImage); _ = htmlImage
-        var canvasImage *CanvasImage = any(htmlImage.GetImage()).(*CanvasImage); _ = canvasImage
-        var canvas ICanvas = canvasImage.Canvas(); _ = canvas
+        var htmlImage *PlaynImage = func() *PlaynImage { value := any(image); if value == nil { var zero *PlaynImage; return zero }; return value.(*PlaynImage) }(); _ = htmlImage
+        var canvasImage *CanvasImage = func() *CanvasImage { value := any(htmlImage.GetImage()); if value == nil { var zero *CanvasImage; return zero }; return value.(*CanvasImage) }(); _ = canvasImage
+        var canvas *Canvas = canvasImage.Canvas(); _ = canvas
         canvas.SetAlpha(alphaFloat)
 }
 
@@ -126,7 +126,7 @@ func (this *ImageModifierUtil) GetImageArray(originalImageArray []IImage) []IIma
 
 
 func (this *ImageModifierUtil) HandleImage(imageArray []IImage, index int, image IImage) {
-        var image3 IImage = any((any(image).(*PlaynImage)).GetImage()).(IImage); _ = image3
+        var image3 IImage = func() IImage { value := any((func() *PlaynImage { value := any(image); if value == nil { var zero *PlaynImage; return zero }; return value.(*PlaynImage) }()).GetImage()); if value == nil { var zero IImage; return zero }; return value.(IImage) }(); _ = image3
         if image3 != nil {
             if image3.IsReady() || image3.Width() + image3.Height() <= 0 || image.GetName() == this.ResourceCallbackStrings.FROM_DATA {
                 this.Copy(imageArray, index, image, image3)

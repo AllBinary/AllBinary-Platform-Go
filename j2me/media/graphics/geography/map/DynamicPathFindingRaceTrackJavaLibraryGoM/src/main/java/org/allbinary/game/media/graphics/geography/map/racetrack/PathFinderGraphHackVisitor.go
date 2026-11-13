@@ -74,7 +74,7 @@ func (this *PathFinderGraphHackVisitor[V, E]) FixStart(graph *SimpleWeightedGrap
         var geographicMapCellPositionFactory IBasicGeographicMapCellPositionFactory = this.GeographicMapInterface.GetGeographicMapCellPositionFactory(); _ = geographicMapCellPositionFactory
         var tiledLayer IAllBinaryTiledLayer = this.GeographicMapInterface.GetAllBinaryTiledLayer(); _ = tiledLayer
         for index := int(startPathFindingNodeList.Size() - 1); index >= 0; index-- {
-            var startPathFindingNode IPathFindingNode = any(startPathFindingNodeList.Get(index)).(IPathFindingNode); _ = startPathFindingNode
+            var startPathFindingNode IPathFindingNode = func() IPathFindingNode { value := any(startPathFindingNodeList.Get(index)); if value == nil { var zero IPathFindingNode; return zero }; return value.(IPathFindingNode) }(); _ = startPathFindingNode
             var geographicMapCellPosition IGeographicMapCellPosition = startPathFindingNode.PathFindingNode_().GeographicMapCellPosition; _ = geographicMapCellPosition
             var column int = geographicMapCellPosition.GetColumn(); _ = column
             var row int = geographicMapCellPosition.GetRow(); _ = row
@@ -92,7 +92,7 @@ func (this *PathFinderGraphHackVisitor[V, E]) FixEnd(graph *SimpleWeightedGraph[
         var geographicMapCellPositionFactory IBasicGeographicMapCellPositionFactory = this.GeographicMapInterface.GetGeographicMapCellPositionFactory(); _ = geographicMapCellPositionFactory
         var tiledLayer IAllBinaryTiledLayer = this.GeographicMapInterface.GetAllBinaryTiledLayer(); _ = tiledLayer
         for index := int(endPathFindingNodeList.Size() - 1); index >= 0; index-- {
-            var endPathFindingNode IPathFindingNode = any(endPathFindingNodeList.Get(index)).(IPathFindingNode); _ = endPathFindingNode
+            var endPathFindingNode IPathFindingNode = func() IPathFindingNode { value := any(endPathFindingNodeList.Get(index)); if value == nil { var zero IPathFindingNode; return zero }; return value.(IPathFindingNode) }(); _ = endPathFindingNode
             var geographicMapCellPosition IGeographicMapCellPosition = endPathFindingNode.PathFindingNode_().GeographicMapCellPosition; _ = geographicMapCellPosition
             graph.AddVertex(geographicMapCellPosition)
             var column int = geographicMapCellPosition.GetColumn(); _ = column
@@ -109,7 +109,7 @@ func (this *PathFinderGraphHackVisitor[V, E]) FixEnd(graph *SimpleWeightedGraph[
 // throws Exception
 func (this *PathFinderGraphHackVisitor[V, E]) FixOverPassEdges(graph *SimpleWeightedGraph[ICellPosition, *DefaultWeightedEdge]) {
         var geographicMapCellPositionFactory IBasicGeographicMapCellPositionFactory = this.GeographicMapInterface.GetGeographicMapCellPositionFactory(); _ = geographicMapCellPositionFactory
-        var raceTrackGeographicMap *RaceTrackGeographicMap = any(this.GeographicMapInterface).(*RaceTrackGeographicMap); _ = raceTrackGeographicMap
+        var raceTrackGeographicMap *RaceTrackGeographicMap = func() *RaceTrackGeographicMap { value := any(this.GeographicMapInterface); if value == nil { var zero *RaceTrackGeographicMap; return zero }; return value.(*RaceTrackGeographicMap) }(); _ = raceTrackGeographicMap
         var CellPositionArray []ICellPosition = raceTrackGeographicMap.GetRaceTrackData().GetOverPassGeographicMapCellPositionArray(); _ = CellPositionArray
         for index := int(len(CellPositionArray) - 1); index >= 0; index-- {
             var overPassGeographicMapCellPosition ICellPosition = CellPositionArray[index]; _ = overPassGeographicMapCellPosition
@@ -129,8 +129,8 @@ func (this *PathFinderGraphHackVisitor[V, E]) FixOverPassEdges(graph *SimpleWeig
 // throws Exception
 func (this *PathFinderGraphHackVisitor[V, E]) FixPath(startPathFindingNodeList IBasicArrayList, endPathFindingNodeList IBasicArrayList, pathList IBasicArrayList) {
         for index := int(startPathFindingNodeList.Size() - 1); index >= 0; index-- {
-            var endPathFindingNode IPathFindingNode = any(endPathFindingNodeList.Get(index)).(IPathFindingNode); _ = endPathFindingNode
-            var startPathFindingNode IPathFindingNode = any(startPathFindingNodeList.Get(index)).(IPathFindingNode); _ = startPathFindingNode
+            var endPathFindingNode IPathFindingNode = func() IPathFindingNode { value := any(endPathFindingNodeList.Get(index)); if value == nil { var zero IPathFindingNode; return zero }; return value.(IPathFindingNode) }(); _ = endPathFindingNode
+            var startPathFindingNode IPathFindingNode = func() IPathFindingNode { value := any(startPathFindingNodeList.Get(index)); if value == nil { var zero IPathFindingNode; return zero }; return value.(IPathFindingNode) }(); _ = startPathFindingNode
             if BasicGeographicMapUtil_GetInstance().IsSameCellPosition(startPathFindingNode.PathFindingNode_().GeographicMapCellPosition, endPathFindingNode.PathFindingNode_().GeographicMapCellPosition) {
                 if pathList.Remove(endPathFindingNode.PathFindingNode_().GeographicMapCellPosition) {
                     pathList.Remove(startPathFindingNode.PathFindingNode_().GeographicMapCellPosition)
@@ -145,7 +145,7 @@ func (this *PathFinderGraphHackVisitor[V, E]) FixPath(startPathFindingNodeList I
 // throws Exception
 func (this *PathFinderGraphHackVisitor[V, E]) RemoveOverPassEdges(pathList IBasicArrayList) {
         var geographicMapCellPositionFactory IBasicGeographicMapCellPositionFactory = this.GeographicMapInterface.GetGeographicMapCellPositionFactory(); _ = geographicMapCellPositionFactory
-        var raceTrackGeographicMap *RaceTrackGeographicMap = any(this.GeographicMapInterface).(*RaceTrackGeographicMap); _ = raceTrackGeographicMap
+        var raceTrackGeographicMap *RaceTrackGeographicMap = func() *RaceTrackGeographicMap { value := any(this.GeographicMapInterface); if value == nil { var zero *RaceTrackGeographicMap; return zero }; return value.(*RaceTrackGeographicMap) }(); _ = raceTrackGeographicMap
         var CellPositionArray []ICellPosition = raceTrackGeographicMap.GetRaceTrackData().GetOverPassGeographicMapCellPositionArray(); _ = CellPositionArray
         for index := int(len(CellPositionArray) - 1); index >= 0; index-- {
             var overPassGeographicMapCellPosition ICellPosition = CellPositionArray[index]; _ = overPassGeographicMapCellPosition

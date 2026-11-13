@@ -109,7 +109,7 @@ func (this *ImageCacheBase) GetImage(resourceId any) IImage {
         if imageCanBeNull == nil {
             return NullImage_NULL_IMAGE
         }
-        return any(imageCanBeNull).(IImage)
+        return func() IImage { value := any(imageCanBeNull); if value == nil { var zero IImage; return zero }; return value.(IImage) }()
 }
 
 
@@ -139,7 +139,7 @@ func (this *ImageCacheBase) GetFromAvailable(foundIndex int, width int, height i
         if foundIndex != -1 {
             if this.AvailableListOfList[foundIndex].Size() > 0 {
                 var list IBasicArrayList = this.AvailableListOfList[foundIndex]; _ = list
-                return any(list.RemoveAt(list.Size() - 1)).(IImage)
+                return func() IImage { value := any(list.RemoveAt(list.Size() - 1)); if value == nil { var zero IImage; return zero }; return value.(IImage) }()
             }
         }
         return NullImage_NULL_IMAGE

@@ -43,7 +43,7 @@ func NewOpenGLBitmap(bitmap any) *OpenGLBitmap {
     this := &OpenGLBitmap{}
     this.PlatformBitmapBase = *NewPlatformBitmapBase()
     this.initFields()
-        this.Bitmap = any(bitmap).(*Bitmap)
+        this.Bitmap = func() *Bitmap { value := any(bitmap); if value == nil { var zero *Bitmap; return zero }; return value.(*Bitmap) }()
     return this
 }
 

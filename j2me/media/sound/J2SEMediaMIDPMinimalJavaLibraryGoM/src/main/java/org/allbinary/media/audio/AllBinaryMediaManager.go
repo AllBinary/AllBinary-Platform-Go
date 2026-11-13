@@ -89,11 +89,11 @@ func AllBinaryMediaManager_Shutdown(soundsFactoryInterface SoundsFactoryInterfac
 
 
 // throws Exception
-func AllBinaryMediaManager_CreatePlayer(resource string) *Player {
+func AllBinaryMediaManager_CreatePlayer(resource string) Player {
         if strings.HasPrefix(resource, Manager_TONE_DEVICE_LOCATOR) {
             return AllBinaryMediaManager_CreatePlayerFromInputStream(NewByteArrayInputStream(NullUtil_GetInstance().NULL_BYTE_ARRAY), AudioContentTypeDataFactory_GetInstance().MIME_AUDIO_TONE.GetName())
         } else if Features_GetInstance().IsFeature(GameFeatureFactory_GetInstance().SOUND) {
-            if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Player) {
+            if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Player) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
@@ -118,7 +118,7 @@ func AllBinaryMediaManager_CreatePlayer(resource string) *Player {
 
 
 // throws IOException, MediaException
-func AllBinaryMediaManager_CreatePlayerFromInputStream(stream IInputStream, type_ string) *Player {
+func AllBinaryMediaManager_CreatePlayerFromInputStream(stream IInputStream, type_ string) Player {
         panic(errors.New(fmt.Sprint("No Impl")))
 }
 

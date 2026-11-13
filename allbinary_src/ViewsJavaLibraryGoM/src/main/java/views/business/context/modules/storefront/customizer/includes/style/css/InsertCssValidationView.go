@@ -86,7 +86,7 @@ func (this *InsertCssValidationView) IsValid() bool {
                 this.LogUtil.PutF("Started Validation", this, this.CommonStrings.IS_VALID)
             }
             if isValid == true {
-                CustomizerUtil_GetInstance().Insert(this.GetTransformInfoInterface(), any(this.StyleValidationInterface).(DomNodeInterface))
+                CustomizerUtil_GetInstance().Insert(this.GetTransformInfoInterface(), func() DomNodeInterface { value := any(this.StyleValidationInterface); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
             }
             tryControl1, tryResult1 = 1, isValid; return
             return
@@ -148,5 +148,11 @@ func (this *InsertCssValidationView) View() string {
             return tryResult1
         }
         panic("unreachable")
+}
+
+
+// throws Exception
+func (this *InsertCssValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.CssCustomizerView.GetTransformInfoInterface()
 }
 

@@ -58,7 +58,7 @@ func ParamsUtil_ViewParams(params []reflect.Type) string {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             for index := int(0); index < len(params); index++ {
                 stringBuffer.Append(" ")
-                stringBuffer.Append(params[index].GetName())
+                stringBuffer.Append(params[index].String())
             }
             return fmt.Sprint(stringBuffer)
         } else {

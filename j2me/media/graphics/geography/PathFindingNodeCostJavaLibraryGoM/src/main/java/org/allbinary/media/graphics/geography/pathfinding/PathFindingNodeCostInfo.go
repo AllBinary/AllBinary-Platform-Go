@@ -100,7 +100,12 @@ func (this *PathFindingNodeCostInfo) AddCostFromStart(cost int64) {
 
 
 func (this *PathFindingNodeCostInfo) CompareTo(pathFindingNodeCostInfo *PathFindingNodeCostInfo) int {
-        return java_Lang.Long.Compare(this.TotalCostP, pathFindingNodeCostInfo.TotalCostP)
+        if this.TotalCostP < pathFindingNodeCostInfo.TotalCostP {
+            return -1
+        } else if this.TotalCostP > pathFindingNodeCostInfo.TotalCostP {
+            return 1
+        }
+        return 0
 }
 
 

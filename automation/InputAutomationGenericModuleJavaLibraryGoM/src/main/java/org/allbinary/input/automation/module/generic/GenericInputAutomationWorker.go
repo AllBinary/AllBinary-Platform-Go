@@ -74,7 +74,7 @@ func NewGenericInputAutomationWorker(inputAutomationActionInterface InputAutomat
         var vector IBasicArrayList = this.GetGenericProfile().GetGenericProfileDataWorkerTypeVector(); _ = vector
         var size int = vector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var genericProfileDataWorkerType IGenericProfileDataWorkerType = any(vector.Get(index)).(IGenericProfileDataWorkerType); _ = genericProfileDataWorkerType
+            var genericProfileDataWorkerType IGenericProfileDataWorkerType = func() IGenericProfileDataWorkerType { value := any(vector.Get(index)); if value == nil { var zero IGenericProfileDataWorkerType; return zero }; return value.(IGenericProfileDataWorkerType) }(); _ = genericProfileDataWorkerType
             this.LogUtil.PutF("Adding Listener: " + fmt.Sprint(genericProfileDataWorkerType), this, this.CommonStrings.CONSTRUCTOR)
             if genericProfileDataWorkerType == GenericProfileDataWorkerType_COMPARISON {
                 this.GetCaptureWorker().AddListenerInterface(this.GetImageComparisonWorker())
@@ -90,11 +90,11 @@ func NewGenericInputAutomationWorker(inputAutomationActionInterface InputAutomat
 func (this *GenericInputAutomationWorker) ProcessDataWorkerResults() {
         this.LogUtil.PutF(this.CommonStrings.START, this, this.PROCESS_DATA_WORKER_RESULTS)
         this.WaitForDataWorkers()
-        var cacheInterface J2SECacheInterface = any(CapturedBufferedImagesCacheSingleton_GetInstance()).(J2SECacheInterface); _ = cacheInterface
+        var cacheInterface J2SECacheInterface = func() J2SECacheInterface { value := any(CapturedBufferedImagesCacheSingleton_GetInstance()); if value == nil { var zero J2SECacheInterface; return zero }; return value.(J2SECacheInterface) }(); _ = cacheInterface
         var keyArray []any = cacheInterface.KeySet().ToArray(); _ = keyArray
         if len(keyArray) > 0 {
             this.LogUtil.PutF("Image Available", this, this.PROCESS_DATA_WORKER_RESULTS)
-            this.SetFrame(any(keyArray[len(keyArray) - 1]).(int64))
+            this.SetFrame(func() int64 { value := any(keyArray[len(keyArray) - 1]); if value == nil { var zero int64; return zero }; return value.(int64) }())
             if this.GetFrame() > this.LastFrame {
                 this.LogUtil.PutF("Processing new frame: " + fmt.Sprint(this.GetFrame()), this, this.PROCESS_DATA_WORKER_RESULTS)
                 var hashMap *HashMap = this.GetGenericProfile().GetGenericProfileActions().GetHashMap(); _ = hashMap
@@ -103,9 +103,9 @@ func (this *GenericInputAutomationWorker) ProcessDataWorkerResults() {
                 var actionNameArray []any = set.ToArray(); _ = actionNameArray
                 var size int = len(actionNameArray); _ = size
                 for index := int(0); index < size; index++ {
-                    var actionNameString string = any(actionNameArray[index]).(string); _ = actionNameString
+                    var actionNameString string = func() string { value := any(actionNameArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = actionNameString
                     this.LogUtil.PutF("Processing Action: " + actionNameString, this, this.PROCESS_DATA_WORKER_RESULTS)
-                    var genericProfileAction *GenericProfileAction = any(hashMap.Get(actionNameString)).(*GenericProfileAction); _ = genericProfileAction
+                    var genericProfileAction *GenericProfileAction = func() *GenericProfileAction { value := any(hashMap.Get(actionNameString)); if value == nil { var zero *GenericProfileAction; return zero }; return value.(*GenericProfileAction) }(); _ = genericProfileAction
                     var genericProfileActionScript *GenericProfileActionScript = genericProfileAction.GetGenericProfileActionScript(); _ = genericProfileActionScript
                     var vector IBasicArrayList = genericProfileActionScript.GetProfileActionConditionInterfaceVector(); _ = vector
                     CaptureWorkerUtil_ProcessProfileActionConditions(vector, this.GetFrame())

@@ -67,7 +67,7 @@ func (this *ViewSwapper) SetTopViewArray(topViewArray []*View) {
 
 
 func (this *ViewSwapper) SetMainView(id int) {
-        var viewGroup *ViewGroup = any(this.Activity.FindViewById(this.RootViewId)).(*ViewGroup); _ = viewGroup
+        var viewGroup *ViewGroup = func() *ViewGroup { value := any(this.Activity.FindViewById(this.RootViewId)); if value == nil { var zero *ViewGroup; return zero }; return value.(*ViewGroup) }(); _ = viewGroup
         if id != this.CurrentMainViewId {
             for index := int(0); index < len(this.TopViewArray); index++ {
                 viewGroup.RemoveView(this.TopViewArray[index])

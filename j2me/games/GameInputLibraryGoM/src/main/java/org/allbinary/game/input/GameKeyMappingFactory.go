@@ -57,7 +57,7 @@ func GameKeyMappingFactory_GetInstance() *GameKeyMappingFactory {
         if GameKeyMappingFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
             GameKeyMappingFactory_Instance = NewGameKeyMappingFactory()
         }
-        return any(GameKeyMappingFactory_Instance).(*GameKeyMappingFactory)
+        return func() *GameKeyMappingFactory { value := any(GameKeyMappingFactory_Instance); if value == nil { var zero *GameKeyMappingFactory; return zero }; return value.(*GameKeyMappingFactory) }()
 }
 
 

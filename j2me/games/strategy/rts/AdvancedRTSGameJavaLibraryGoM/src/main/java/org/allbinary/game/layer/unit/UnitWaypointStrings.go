@@ -43,6 +43,7 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type UnitWaypointStrings struct {
+    PATHING string
     WANDERING string
     THINKING string
     THINKING_ABOUT_TARGET string
@@ -56,11 +57,16 @@ type UnitWaypointStrings struct {
     ALREADY_THERE_SHORT string
     ALREADY_THERE string
     NEXT_PATH_NODE string
+    _ALL_VISITED_SHORT string
+    _ALREADY_THERE_SHORT string
+    VISITED_MOST_OF_THE_PATH string
+    RETURNING_AS_WAYPOINT_PATH_LIST string
 }
 
 var UnitWaypointStrings_Instance *UnitWaypointStrings = NewUnitWaypointStrings()
 
 func (this *UnitWaypointStrings) initFields() {
+    this.PATHING = "Pathing"
     this.WANDERING = "Order?"
     this.THINKING = "Thinking"
     this.THINKING_ABOUT_TARGET = "Hmmm"
@@ -74,6 +80,10 @@ func (this *UnitWaypointStrings) initFields() {
     this.ALREADY_THERE_SHORT = "Again?"
     this.ALREADY_THERE = "Already There"
     this.NEXT_PATH_NODE = fmt.Sprint(CommonLabels_GetInstance().NEXT) + " Path Node"
+    this._ALL_VISITED_SHORT = " Arrived"
+    this._ALREADY_THERE_SHORT = " Again?"
+    this.VISITED_MOST_OF_THE_PATH = " visited most of the path"
+    this.RETURNING_AS_WAYPOINT_PATH_LIST = " returning as waypointPathsList was runningWaypointPathList"
 }
 
 func NewUnitWaypointStrings() *UnitWaypointStrings {

@@ -112,7 +112,7 @@ func NewAbDatabaseManagement(args ...any) *AbDatabaseManagement {
 }
 func NewAbDatabaseManagement_1(databaseConnectionInfoInterface DatabaseConnectionInfoInterface) *AbDatabaseManagement {
     this := &AbDatabaseManagement{}
-        this.AbSqlBean = *NewAbSqlBean(any(databaseConnectionInfoInterface).(IDbConnectionInfo))
+        this.AbSqlBean = *NewAbSqlBean(func() IDbConnectionInfo { value := any(databaseConnectionInfoInterface); if value == nil { var zero IDbConnectionInfo; return zero }; return value.(IDbConnectionInfo) }())
         this.initFields()
     return this
 }

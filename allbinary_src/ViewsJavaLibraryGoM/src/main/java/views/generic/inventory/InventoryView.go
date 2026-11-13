@@ -98,7 +98,7 @@ func (this *InventoryView) ToXmlNode(document *Document) *Node {
             inventoryNode.AppendChild(ModDomHelper_CreateNameValueNodes(document, SearchData_TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, fmt.Sprint(int(itemVector.Size()))))
             var size int = itemVector.Size(); _ = size
             for index := int(0); index < size; index++ {
-                var itemInterface ItemInterface = any(itemVector.Get(index)).(ItemInterface); _ = itemInterface
+                var itemInterface ItemInterface = func() ItemInterface { value := any(itemVector.Get(index)); if value == nil { var zero ItemInterface; return zero }; return value.(ItemInterface) }(); _ = itemInterface
                 if itemInterface != nil {
                     var node *Node = NewBasicItemView(itemInterface, NewBasicArrayListD()).ToXmlNode(document); _ = node
                     inventoryNode.AppendChild(node)
@@ -116,7 +116,7 @@ func (this *InventoryView) ToXmlNode(document *Document) *Node {
 
 
 func (this *InventoryView) AddDomNodeInterfaces() {
-        this.AddDomNodeInterface(any(this).(DomNodeInterface))
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(this); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
 }
 
 

@@ -56,11 +56,11 @@ func NewAutoCompoundRotationAnimationInterfaceFactory(basicAnimationInterfaceFac
 
 
 func (this *AutoCompoundRotationAnimationInterfaceFactory) CreateArray(size int) []IAnimation {
-        return make([]IRotationAnimation, size)
+        return make([]IAnimation, size)
 }
 
 
 func (this *AutoCompoundRotationAnimationInterfaceFactory) CreateAnimation(animationInterfaceArray []IAnimation) IAnimation {
-        return NewAutoCompoundRotationAnimation(any(animationInterfaceArray).([]IRotationAnimation), this.AnimationBehaviorFactory.GetOrCreateInstance())
+        return NewAutoCompoundRotationAnimation(func() []IRotationAnimation { value := any(animationInterfaceArray); if value == nil { var zero []IRotationAnimation; return zero }; return value.([]IRotationAnimation) }(), this.AnimationBehaviorFactory.GetOrCreateInstance())
 }
 

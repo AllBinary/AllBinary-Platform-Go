@@ -72,7 +72,7 @@ func (this *BasicColorCacheFactory) Add(basicDefaultColor *BasicColor) {
 
 // synchronized
 func (this *BasicColorCacheFactory) GetAndOrCreate(integer int) *BasicColor {
-        var basicColor *BasicColor = any(this.Hashtable.Get(integer)).(*BasicColor); _ = basicColor
+        var basicColor *BasicColor = func() *BasicColor { value := any(this.Hashtable.Get(integer)); if value == nil { var zero *BasicColor; return zero }; return value.(*BasicColor) }(); _ = basicColor
         if basicColor == nil {
             basicColor = BasicColorFactory_GetInstance().CreateInstance(int(integer))
             this.Hashtable.Put(integer, basicColor)

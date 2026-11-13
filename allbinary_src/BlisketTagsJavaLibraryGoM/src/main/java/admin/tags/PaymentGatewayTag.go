@@ -77,7 +77,7 @@ func (this *PaymentGatewayTag) Process() string {
             var anyType any = NewPaymentGatewayHelperFactory().GetInstance(this.GetPropertiesHashMap(), this.PageContext); _ = anyType
             var helperClass reflect.Type = reflect.TypeOf(anyType); _ = helperClass
             var method *Method = helperClass.GetMethod(this.CommonStrings.PROCESS, nil); _ = method
-            var result string = any(method.Invoke(anyType, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(anyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {

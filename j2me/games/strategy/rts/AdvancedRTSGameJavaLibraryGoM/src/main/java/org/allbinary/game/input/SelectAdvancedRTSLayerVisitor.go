@@ -63,17 +63,17 @@ func NewSelectAdvancedRTSLayerVisitor(selectedRTSLayersPlayerGameInput *Selected
 
 
 func (this *SelectAdvancedRTSLayerVisitor) Visit(anyType any) any {
-        var selectedLayer ICollidableDestroyableDamageableLayer = any(anyType).(ICollidableDestroyableDamageableLayer); _ = selectedLayer
+        var selectedLayer ICollidableDestroyableDamageableLayer = func() ICollidableDestroyableDamageableLayer { value := any(anyType); if value == nil { var zero ICollidableDestroyableDamageableLayer; return zero }; return value.(ICollidableDestroyableDamageableLayer) }(); _ = selectedLayer
         if selectedLayer != CollidableDestroyableDamageableLayer_GetNullInstance() && selectedLayer.GetType() == BuildingLayer_GetStaticType() {
-            var rtsGameLayer IAdvancedRTSGameLayer = any(selectedLayer).(IAdvancedRTSGameLayer); _ = rtsGameLayer
+            var rtsGameLayer IAdvancedRTSGameLayer = func() IAdvancedRTSGameLayer { value := any(selectedLayer); if value == nil { var zero IAdvancedRTSGameLayer; return zero }; return value.(IAdvancedRTSGameLayer) }(); _ = rtsGameLayer
             var assignWaypointsUtil *AssignWaypointsUtil = AssignWaypointsUtil_GetInstance(); _ = assignWaypointsUtil
             var list IBasicArrayList = this.SelectedRTSLayersPlayerGameInput.GetSelectedBasicArrayList(); _ = list
             var currentRTSLayer IRTSLayer; _ = currentRTSLayer
             var unitLayer *UnitLayer; _ = unitLayer
             for index := int(list.Size() - 1); index >= 0; index-- {
-                currentRTSLayer = any(list.Get(index)).(IRTSLayer)
+                currentRTSLayer = func() IRTSLayer { value := any(list.Get(index)); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }()
                 if currentRTSLayer.GetType() == UnitLayer_GetStaticType() {
-                    unitLayer = any(currentRTSLayer).(*UnitLayer)
+                    unitLayer = func() *UnitLayer { value := any(currentRTSLayer); if value == nil { var zero *UnitLayer; return zero }; return value.(*UnitLayer) }()
                     unitLayer.SetParentLayer(rtsGameLayer)
                     assignWaypointsUtil.Set(unitLayer, rtsGameLayer)
                 }

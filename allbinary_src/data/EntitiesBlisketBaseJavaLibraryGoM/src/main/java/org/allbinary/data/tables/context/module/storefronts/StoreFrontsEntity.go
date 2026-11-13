@@ -73,13 +73,13 @@ func (this *StoreFrontsEntity) Insert(values IBasicArrayList) {
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.Put(this.CommonStrings.FAILURE, this, AbSqlBean_INSERT, e)
+                this.LogUtil.Put(this.CommonStrings.FAILURE, this, this.INSERT, e)
             }
                 }
             }()
             this.AbSqlBean.Insert(values)
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, AbSqlBean_INSERT)
+                this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, this.INSERT)
             }
             return
         }(); tryControl1 == 1 {
@@ -130,7 +130,7 @@ func (this *StoreFrontsEntity) GetStoreFrontNames() IBasicArrayList {
 
 
 func (this *StoreFrontsEntity) Update(updatedValues *HashMap) {
-        this.AbSqlBean.UpdateWhere(StoreFrontData_GetInstance().NAME, any(updatedValues.Get(StoreFrontData_GetInstance().NAME)).(string), updatedValues)
+        this.AbSqlBean.UpdateWhere(StoreFrontData_GetInstance().NAME, func() string { value := any(updatedValues.Get(StoreFrontData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }(), updatedValues)
 }
 
 
@@ -201,7 +201,7 @@ func (this *StoreFrontsEntity) CreateTableStatement() string {
 }
 
 
-func (this *StoreFrontsEntity) CreateTable() string {
+func (this *StoreFrontsEntity) CreateTable_Java() string {
         return this.AbSqlBean.CreateTable(this.CreateTableStatement())
 }
 

@@ -121,7 +121,7 @@ func (this *ToolJPanel) InitComponents() {
         this.LineJButton.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *ToolJPanel) MouseClicked(evt IMouseEvent) {
+        func (this *ToolJPanel) MouseClicked(evt *MouseEvent) {
                 this.LineJButtonMouseClicked(evt)
         }
 */ NewMouseAdapter())
@@ -131,7 +131,7 @@ func (this *ToolJPanel) InitComponents() {
         this.RectJButton.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *ToolJPanel) MouseClicked(evt IMouseEvent) {
+        func (this *ToolJPanel) MouseClicked(evt *MouseEvent) {
                 this.RectJButtonMouseClicked(evt)
         }
 */ NewMouseAdapter())
@@ -141,7 +141,7 @@ func (this *ToolJPanel) InitComponents() {
         this.ArcJButton.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *ToolJPanel) MousePressed(evt IMouseEvent) {
+        func (this *ToolJPanel) MousePressed(evt *MouseEvent) {
                 this.ArcJButtonMousePressed(evt)
         }
 */ NewMouseAdapter())
@@ -151,7 +151,7 @@ func (this *ToolJPanel) InitComponents() {
         this.StringJButton.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *ToolJPanel) MousePressed(evt IMouseEvent) {
+        func (this *ToolJPanel) MousePressed(evt *MouseEvent) {
                 this.StringJButtonMousePressed(evt)
         }
 */ NewMouseAdapter())
@@ -161,7 +161,7 @@ func (this *ToolJPanel) InitComponents() {
         this.CharJButton.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *ToolJPanel) MousePressed(evt IMouseEvent) {
+        func (this *ToolJPanel) MousePressed(evt *MouseEvent) {
                 this.CharJButtonMousePressed(evt)
         }
 */ NewMouseAdapter())
@@ -171,7 +171,7 @@ func (this *ToolJPanel) InitComponents() {
         this.RoundRectJButton.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *ToolJPanel) MousePressed(evt IMouseEvent) {
+        func (this *ToolJPanel) MousePressed(evt *MouseEvent) {
                 this.RoundRectJButtonMousePressed(evt)
         }
 */ NewMouseAdapter())
@@ -181,7 +181,7 @@ func (this *ToolJPanel) InitComponents() {
         this.ImageJButton.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *ToolJPanel) MousePressed(evt IMouseEvent) {
+        func (this *ToolJPanel) MousePressed(evt *MouseEvent) {
                 this.ImageJButtonMousePressed(evt)
         }
 */ NewMouseAdapter())
@@ -191,7 +191,7 @@ func (this *ToolJPanel) InitComponents() {
         this.FillArcJButton.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *ToolJPanel) MousePressed(evt IMouseEvent) {
+        func (this *ToolJPanel) MousePressed(evt *MouseEvent) {
                 this.FillArcJButtonMousePressed(evt)
         }
 */ NewMouseAdapter())
@@ -201,7 +201,7 @@ func (this *ToolJPanel) InitComponents() {
         this.FillRectJButton.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *ToolJPanel) MousePressed(evt IMouseEvent) {
+        func (this *ToolJPanel) MousePressed(evt *MouseEvent) {
                 this.FillRectJButtonMousePressed(evt)
         }
 */ NewMouseAdapter())
@@ -211,7 +211,7 @@ func (this *ToolJPanel) InitComponents() {
         this.FillRoundRectJButton.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *ToolJPanel) MousePressed(evt IMouseEvent) {
+        func (this *ToolJPanel) MousePressed(evt *MouseEvent) {
                 this.FillRoundRectJButtonMousePressed(evt)
         }
 */ NewMouseAdapter())
@@ -221,7 +221,7 @@ func (this *ToolJPanel) InitComponents() {
         this.DottedLineJButton.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *ToolJPanel) MousePressed(evt IMouseEvent) {
+        func (this *ToolJPanel) MousePressed(evt *MouseEvent) {
                 this.DottedLineJButtonMousePressed(evt)
         }
 */ NewMouseAdapter())
@@ -231,7 +231,7 @@ func (this *ToolJPanel) InitComponents() {
         this.DottedRectButton.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *ToolJPanel) MousePressed(evt IMouseEvent) {
+        func (this *ToolJPanel) MousePressed(evt *MouseEvent) {
                 this.DottedRectButtonMousePressed(evt)
         }
 */ NewMouseAdapter())
@@ -241,7 +241,7 @@ func (this *ToolJPanel) InitComponents() {
         this.DottedArcJButton.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *ToolJPanel) MousePressed(evt IMouseEvent) {
+        func (this *ToolJPanel) MousePressed(evt *MouseEvent) {
                 this.DottedArcJButtonMousePressed(evt)
         }
 */ NewMouseAdapter())
@@ -251,7 +251,7 @@ func (this *ToolJPanel) InitComponents() {
         this.DottedFillRectJButton.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *ToolJPanel) MousePressed(evt IMouseEvent) {
+        func (this *ToolJPanel) MousePressed(evt *MouseEvent) {
                 this.DottedFillRectJButtonMousePressed(evt)
         }
 */ NewMouseAdapter())
@@ -261,7 +261,7 @@ func (this *ToolJPanel) InitComponents() {
         this.DottedFillArcJButton.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *ToolJPanel) MousePressed(evt IMouseEvent) {
+        func (this *ToolJPanel) MousePressed(evt *MouseEvent) {
                 this.DottedFillArcJButtonMousePressed(evt)
         }
 */ NewMouseAdapter())
@@ -271,7 +271,7 @@ func (this *ToolJPanel) InitComponents() {
         this.DottedFillRountRectJButton.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *ToolJPanel) MousePressed(evt IMouseEvent) {
+        func (this *ToolJPanel) MousePressed(evt *MouseEvent) {
                 this.DottedFillRountRectJButtonMousePressed(evt)
         }
 */ NewMouseAdapter())
@@ -282,82 +282,82 @@ func (this *ToolJPanel) InitComponents() {
 }
 
 
-func (this *ToolJPanel) DottedFillRountRectJButtonMousePressed(evt IMouseEvent) {
+func (this *ToolJPanel) DottedFillRountRectJButtonMousePressed(evt *MouseEvent) {
         ToolFactory_GetInstance().SetSelectedTool(this.DottedFillRountRectJButton.GetText())
 }
 
 
-func (this *ToolJPanel) DottedFillArcJButtonMousePressed(evt IMouseEvent) {
+func (this *ToolJPanel) DottedFillArcJButtonMousePressed(evt *MouseEvent) {
         ToolFactory_GetInstance().SetSelectedTool(this.DottedFillArcJButton.GetText())
 }
 
 
-func (this *ToolJPanel) DottedFillRectJButtonMousePressed(evt IMouseEvent) {
+func (this *ToolJPanel) DottedFillRectJButtonMousePressed(evt *MouseEvent) {
         ToolFactory_GetInstance().SetSelectedTool(this.DottedFillRectJButton.GetText())
 }
 
 
-func (this *ToolJPanel) DottedArcJButtonMousePressed(evt IMouseEvent) {
+func (this *ToolJPanel) DottedArcJButtonMousePressed(evt *MouseEvent) {
         ToolFactory_GetInstance().SetSelectedTool(this.DottedArcJButton.GetText())
 }
 
 
-func (this *ToolJPanel) DottedRectButtonMousePressed(evt IMouseEvent) {
+func (this *ToolJPanel) DottedRectButtonMousePressed(evt *MouseEvent) {
         ToolFactory_GetInstance().SetSelectedTool(this.DottedRectButton.GetText())
 }
 
 
-func (this *ToolJPanel) DottedLineJButtonMousePressed(evt IMouseEvent) {
+func (this *ToolJPanel) DottedLineJButtonMousePressed(evt *MouseEvent) {
         ToolFactory_GetInstance().SetSelectedTool(this.DottedLineJButton.GetText())
 }
 
 
-func (this *ToolJPanel) FillRoundRectJButtonMousePressed(evt IMouseEvent) {
+func (this *ToolJPanel) FillRoundRectJButtonMousePressed(evt *MouseEvent) {
         ToolFactory_GetInstance().SetSelectedTool(this.FillRoundRectJButton.GetText())
 }
 
 
-func (this *ToolJPanel) FillRectJButtonMousePressed(evt IMouseEvent) {
+func (this *ToolJPanel) FillRectJButtonMousePressed(evt *MouseEvent) {
         ToolFactory_GetInstance().SetSelectedTool(this.FillRectJButton.GetText())
 }
 
 
-func (this *ToolJPanel) FillArcJButtonMousePressed(evt IMouseEvent) {
+func (this *ToolJPanel) FillArcJButtonMousePressed(evt *MouseEvent) {
         ToolFactory_GetInstance().SetSelectedTool(this.FillArcJButton.GetText())
 }
 
 
-func (this *ToolJPanel) ImageJButtonMousePressed(evt IMouseEvent) {
+func (this *ToolJPanel) ImageJButtonMousePressed(evt *MouseEvent) {
         ToolFactory_GetInstance().SetSelectedTool(this.ImageJButton.GetText())
 }
 
 
-func (this *ToolJPanel) RoundRectJButtonMousePressed(evt IMouseEvent) {
+func (this *ToolJPanel) RoundRectJButtonMousePressed(evt *MouseEvent) {
         ToolFactory_GetInstance().SetSelectedTool(this.RoundRectJButton.GetText())
 }
 
 
-func (this *ToolJPanel) CharJButtonMousePressed(evt IMouseEvent) {
+func (this *ToolJPanel) CharJButtonMousePressed(evt *MouseEvent) {
         ToolFactory_GetInstance().SetSelectedTool(this.CharJButton.GetText())
 }
 
 
-func (this *ToolJPanel) StringJButtonMousePressed(evt IMouseEvent) {
+func (this *ToolJPanel) StringJButtonMousePressed(evt *MouseEvent) {
         ToolFactory_GetInstance().SetSelectedTool(this.StringJButton.GetText())
 }
 
 
-func (this *ToolJPanel) ArcJButtonMousePressed(evt IMouseEvent) {
+func (this *ToolJPanel) ArcJButtonMousePressed(evt *MouseEvent) {
         ToolFactory_GetInstance().SetSelectedTool(this.ArcJButton.GetText())
 }
 
 
-func (this *ToolJPanel) RectJButtonMouseClicked(evt IMouseEvent) {
+func (this *ToolJPanel) RectJButtonMouseClicked(evt *MouseEvent) {
         ToolFactory_GetInstance().SetSelectedTool(this.RectJButton.GetText())
 }
 
 
-func (this *ToolJPanel) LineJButtonMouseClicked(evt IMouseEvent) {
+func (this *ToolJPanel) LineJButtonMouseClicked(evt *MouseEvent) {
         ToolFactory_GetInstance().SetSelectedTool(this.LineJButton.GetText())
 }
 

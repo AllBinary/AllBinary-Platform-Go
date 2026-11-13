@@ -60,6 +60,6 @@ func SWTRunnableProcessor_GetInstance() *SWTRunnableProcessor {
 }
 
 
-func (this *SWTRunnableProcessor) Process(display *Display) {
+func (this *SWTRunnableProcessor) Process(display *EclipseDisplay) {
 }
 

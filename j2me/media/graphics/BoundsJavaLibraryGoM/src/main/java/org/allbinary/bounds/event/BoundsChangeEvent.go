@@ -56,6 +56,6 @@ func NewBoundsChangeEvent(rectangle *Rectangle) *BoundsChangeEvent {
 
 
 func (this *BoundsChangeEvent) GetRectangle() *Rectangle {
-        return any(this.GetSource()).(*Rectangle)
+        return func() *Rectangle { value := any(this.GetSource()); if value == nil { var zero *Rectangle; return zero }; return value.(*Rectangle) }()
 }
 

@@ -76,7 +76,7 @@ func CollidableCompositeLayer_GetNullInstance() ICollidableCompositeLayer {
         if CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYER == NullUtil_GetInstance().NULL_OBJECT {
             CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYER = NewCollidableCompositeLayer(StringUtil_GetInstance().EMPTY_STRING, RectangleFactory_SINGLETON, ViewPositionBase_NULL_VIEW_POSITION, CollidableNeverCollideBehaviorFactory_GetInstance())
         }
-        return any(CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYER).(ICollidableCompositeLayer)
+        return func() ICollidableCompositeLayer { value := any(CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYER); if value == nil { var zero ICollidableCompositeLayer; return zero }; return value.(ICollidableCompositeLayer) }()
 }
 
 

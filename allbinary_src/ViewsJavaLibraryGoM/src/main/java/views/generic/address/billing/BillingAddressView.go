@@ -77,7 +77,7 @@ func NewBillingAddressView(transformInfoInterface TransformInfoInterface) *Billi
     this := &BillingAddressView{}
         this.HttpStoreComponentView = *NewHttpStoreComponentView(transformInfoInterface)
         this.initFields()
-        this.Request = any(this.GetPageContext().GetRequest()).(*HttpServletRequest)
+        this.Request = func() *HttpServletRequest { value := any(this.GetPageContext().GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()
     return this
 }
 
@@ -112,8 +112,8 @@ func (this *BillingAddressView) ToXmlNode(document *Document) *Node {
 
 
 func (this *BillingAddressView) AddDomNodeInterfaces() {
-        this.AddDomNodeInterface(any(this).(DomNodeInterface))
-        this.AddDomNodeInterface(any(NewStatesView()).(DomNodeInterface))
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(this); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(NewStatesView()); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
 }
 
 

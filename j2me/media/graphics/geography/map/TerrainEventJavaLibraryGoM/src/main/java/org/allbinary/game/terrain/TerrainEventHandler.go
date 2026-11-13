@@ -65,7 +65,7 @@ func TerrainEventHandler_GetInstance(anyType any) *TerrainEventHandler {
             eventHandlerCanBeNull = NewTerrainEventHandler()
             TerrainEventHandler_Hashtable.Put(anyType, eventHandlerCanBeNull)
         }
-        return any(eventHandlerCanBeNull).(*TerrainEventHandler)
+        return func() *TerrainEventHandler { value := any(eventHandlerCanBeNull); if value == nil { var zero *TerrainEventHandler; return zero }; return value.(*TerrainEventHandler) }()
 }
 
 
@@ -107,8 +107,8 @@ func (this *TerrainEventHandler) FireEvent(eventObject IAllBinaryEventObject) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, EventStrings_GetInstance().FIRE_EVENT, e)
                     }
                 }()
-                var terrainEventListener *TerrainEventListener = any(this.List.Get(index)).(*TerrainEventListener); _ = terrainEventListener
-                terrainEventListener.OnTerrainEvent(any(eventObject).(*TerrainEvent))
+                var terrainEventListener *TerrainEventListener = func() *TerrainEventListener { value := any(this.List.Get(index)); if value == nil { var zero *TerrainEventListener; return zero }; return value.(*TerrainEventListener) }(); _ = terrainEventListener
+                terrainEventListener.OnTerrainEvent(func() *TerrainEvent { value := any(eventObject); if value == nil { var zero *TerrainEvent; return zero }; return value.(*TerrainEvent) }())
                 return
             }(); tryControl1 == 1 {
                 return
@@ -120,7 +120,7 @@ func (this *TerrainEventHandler) FireEvent(eventObject IAllBinaryEventObject) {
 
 // throws Exception
 func (this *TerrainEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
-        var terrainEventListenerInterface TerrainEventListenerInterface = any(eventListenerInterface).(TerrainEventListenerInterface); _ = terrainEventListenerInterface
-        terrainEventListenerInterface.OnTerrainEvent(any(eventObject).(*TerrainEvent))
+        var terrainEventListenerInterface TerrainEventListenerInterface = func() TerrainEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero TerrainEventListenerInterface; return zero }; return value.(TerrainEventListenerInterface) }(); _ = terrainEventListenerInterface
+        terrainEventListenerInterface.OnTerrainEvent(func() *TerrainEvent { value := any(eventObject); if value == nil { var zero *TerrainEvent; return zero }; return value.(*TerrainEvent) }())
 }
 

@@ -68,7 +68,7 @@ func AdvertisementAreasEntityFactory_GetInstance() AdvertisementAreasEntityInter
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            tryControl1, tryResult1 = 1, any(NewAdvertisementAreasEntity()).(AdvertisementAreasEntityInterface); return
+            tryControl1, tryResult1 = 1, func() AdvertisementAreasEntityInterface { value := any(NewAdvertisementAreasEntity()); if value == nil { var zero AdvertisementAreasEntityInterface; return zero }; return value.(AdvertisementAreasEntityInterface) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1

@@ -57,7 +57,7 @@ func NewUserConfigurationInterfaceFactory() *UserConfigurationInterfaceFactory {
 // throws Exception
 func UserConfigurationInterfaceFactory_GetInstance_1(document *Document) UserConfigurationInterface {
         var configurationNode *Node = DomSearchHelper_GetNode(UserConfigurationData_NAME, document.GetChildNodes()); _ = configurationNode
-        return any(NewUserConfigurationView(configurationNode).GetUserConfigurationInterface()).(UserConfigurationInterface)
+        return func() UserConfigurationInterface { value := any(NewUserConfigurationView(configurationNode).GetUserConfigurationInterface()); if value == nil { var zero UserConfigurationInterface; return zero }; return value.(UserConfigurationInterface) }()
 }
 
 // Java overloads of UserConfigurationInterfaceFactory.getInstance
@@ -79,7 +79,7 @@ func UserConfigurationInterfaceFactory_GetInstance(args ...any) UserConfiguratio
 
 // throws Exception
 func UserConfigurationInterfaceFactory_GetInstance_2(userRole IUserRole) UserConfigurationInterface {
-        var abPath IAbPath = NewAbPath(URLGLOBALS.GetMainPath() + FREEBLISKET_PATH_GLOBALS.GetInstance().USERCONFIGURATIONPATH, fmt.Sprint(UserConfigurationInterfaceFactory_ConfigurationName) + fmt.Sprint(userRole) + fmt.Sprint(AbPathData_GetInstance().EXTENSION_SEP) + fmt.Sprint(UserConfigurationData_UNCRYPTED_EXTENSION)); _ = abPath
+        var abPath IAbPath = NewAbPath(URLGLOBALS_GetMainPath() + fmt.Sprint(FREEBLISKET_PATH_GLOBALS_GetInstance().USERCONFIGURATIONPATH), fmt.Sprint(UserConfigurationInterfaceFactory_ConfigurationName) + fmt.Sprint(userRole) + fmt.Sprint(AbPathData_GetInstance().EXTENSION_SEP) + fmt.Sprint(UserConfigurationData_UNCRYPTED_EXTENSION)); _ = abPath
         var documentString string = NewCryptFileReader(UserConfigurationData_UNCRYPTED_EXTENSION, UserConfigurationData_ENCRYPTED_EXTENSION).Get(abPath); _ = documentString
         var document *Document = DomDocumentHelper_Create(documentString); _ = document
         return UserConfigurationInterfaceFactory_GetInstance(document)

@@ -66,14 +66,14 @@ func ChangedPixelsUtil_GenerateBufferedImageChacheables(imageComparisonInfo *Ima
         var bufferedImageInfo *BufferedImageInfo = BufferedImageInfoFactory_GetInstance(imageComparisonInfo.ImageWidth, imageComparisonInfo.ImageHeight, originalBufferedImage.GetType()); _ = bufferedImageInfo
         var poolInterface PoolInterface = BufferedImagePoolSingleton_GetInstance(); _ = poolInterface
         for index := int(0); index < len(bufferedImageCacheables); index++ {
-            var bufferedImageCacheable *BufferedImageCacheable = any(poolInterface.Remove(bufferedImageInfo)).(*BufferedImageCacheable); _ = bufferedImageCacheable
+            var bufferedImageCacheable *BufferedImageCacheable = func() *BufferedImageCacheable { value := any(poolInterface.Remove(bufferedImageInfo)); if value == nil { var zero *BufferedImageCacheable; return zero }; return value.(*BufferedImageCacheable) }(); _ = bufferedImageCacheable
             bufferedImageCacheables[index] = bufferedImageCacheable
             bufferedImageCacheables[index].GetBufferedImage().SetRGB(ChangedPixelsUtil_START_X, ChangedPixelsUtil_START_Y, bufferedImageInfo.GetWidth(), bufferedImageInfo.GetHeight(), ChangedPixelsUtil_CLEAR_INT_ARRAY, ChangedPixelsUtil_OFFSET, ChangedPixelsUtil_SCAN_SIZE)
         }
         var vector IBasicArrayList = imageComparisonInfo.GetNonMatchingPixelVector(); _ = vector
         var size int = vector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var pixelDelta *PixelDelta = any(vector.Get(index)).(*PixelDelta); _ = pixelDelta
+            var pixelDelta *PixelDelta = func() *PixelDelta { value := any(vector.Get(index)); if value == nil { var zero *PixelDelta; return zero }; return value.(*PixelDelta) }(); _ = pixelDelta
             if pixelDelta.GetColorDelta() == nil {
                 fmt.Print("ColorDelta")
                 os.Exit(0)

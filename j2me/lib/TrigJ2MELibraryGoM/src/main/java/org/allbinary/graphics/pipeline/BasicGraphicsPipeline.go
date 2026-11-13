@@ -94,7 +94,7 @@ func (this *BasicGraphicsPipeline) Translate(x int, y int) {
         var pointFactory *PointFactory = PointFactory_GetInstance(); _ = pointFactory
         var secondPoint IGPoint; _ = secondPoint
         for index := int(0); index < size; index++ {
-            secondPoint = any(this.PointBasicArrayList.BasicArrayList_().ObjectArray[index]).(IGPoint)
+            secondPoint = func() IGPoint { value := any(this.PointBasicArrayList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IGPoint; return zero }; return value.(IGPoint) }()
             if secondPoint.GetX() != 1000 {
                 newBasicArrayList.Add(pointFactory.CreateXY(secondPoint.GetX() + x, secondPoint.GetY() + y))
             } else {
@@ -124,7 +124,7 @@ func (this *BasicGraphicsPipeline) Rotate(angle int) {
         var sin int64; _ = sin
         var cos int64; _ = cos
         for index := int(0); index < size; index++ {
-            secondPoint = any(this.PointBasicArrayList.BasicArrayList_().ObjectArray[index]).(IGPoint)
+            secondPoint = func() IGPoint { value := any(this.PointBasicArrayList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IGPoint; return zero }; return value.(IGPoint) }()
             if secondPoint.GetX() != 1000 {
                 sin = this.NoDecimalTrigTable.Sin(angle)
                 cos = this.NoDecimalTrigTable.Cos(angle)
@@ -151,7 +151,7 @@ func (this *BasicGraphicsPipeline) Mirror(width int) {
         var point IGPoint; _ = point
         var size int = this.PointBasicArrayList.Size(); _ = size
         for index := int(0); index < size; index++ {
-            secondPoint = any(this.PointBasicArrayList.BasicArrayList_().ObjectArray[index]).(IGPoint)
+            secondPoint = func() IGPoint { value := any(this.PointBasicArrayList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IGPoint; return zero }; return value.(IGPoint) }()
             if secondPoint.GetX() != 1000 {
                 newX = 0
                 if secondPoint.GetX() > halfWidth {

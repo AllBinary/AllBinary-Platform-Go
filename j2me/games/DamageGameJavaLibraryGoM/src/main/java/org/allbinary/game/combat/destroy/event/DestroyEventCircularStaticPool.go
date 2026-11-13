@@ -72,7 +72,7 @@ func (this *DestroyEventCircularStaticPool) Init(combatGameCanvas IAllBinaryGame
 
 // throws Exception
 func (this *DestroyEventCircularStaticPool) GetInstanceForLayer(layerInterface IAllBinaryLayer) *DestroyedEvent {
-        var destroyedEvent *DestroyedEvent = any(this.EVENT_POOL.GetNextInstance()).(*DestroyedEvent); _ = destroyedEvent
+        var destroyedEvent *DestroyedEvent = func() *DestroyedEvent { value := any(this.EVENT_POOL.GetNextInstance()); if value == nil { var zero *DestroyedEvent; return zero }; return value.(*DestroyedEvent) }(); _ = destroyedEvent
         destroyedEvent.SetLayerInterfaceForCircularStaticPool(layerInterface)
         return destroyedEvent
 }

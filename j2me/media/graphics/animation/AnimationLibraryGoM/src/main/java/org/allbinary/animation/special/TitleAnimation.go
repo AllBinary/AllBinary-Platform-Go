@@ -104,7 +104,7 @@ func NewTitleAnimation(animationInterfaceArray []IIndexedAnimation, basicColorAr
 func (this *TitleAnimation) NextFrame() {
         var currentTime int64 = this.SystemWrapper.CurrentTimeMillis(); _ = currentTime
         var totalTimeElapsed int64 = currentTime - this.LastFrameStartTime; _ = totalTimeElapsed
-        var indexedAnimationBehavior *IndexedAnimationBehavior = any(this.GetAnimationBehavior()).(*IndexedAnimationBehavior); _ = indexedAnimationBehavior
+        var indexedAnimationBehavior *IndexedAnimationBehavior = func() *IndexedAnimationBehavior { value := any(this.GetAnimationBehavior()); if value == nil { var zero *IndexedAnimationBehavior; return zero }; return value.(*IndexedAnimationBehavior) }(); _ = indexedAnimationBehavior
         if totalTimeElapsed > indexedAnimationBehavior.FrameDelayTime {
             this.PreviousFrame()
             this.LastFrameStartTime = currentTime
@@ -116,7 +116,7 @@ func (this *TitleAnimation) NextFrame() {
 
 
 func (this *TitleAnimation) IsComplete() bool {
-        var indexedAnimationBehavior *IndexedAnimationBehavior = any(this.GetAnimationBehavior()).(*IndexedAnimationBehavior); _ = indexedAnimationBehavior
+        var indexedAnimationBehavior *IndexedAnimationBehavior = func() *IndexedAnimationBehavior { value := any(this.GetAnimationBehavior()); if value == nil { var zero *IndexedAnimationBehavior; return zero }; return value.(*IndexedAnimationBehavior) }(); _ = indexedAnimationBehavior
         if indexedAnimationBehavior.LoopTotal == -1 || indexedAnimationBehavior.LoopIndex < indexedAnimationBehavior.LoopTotal || this.GetFrame() != 0 {
             return false
         } else {
@@ -158,7 +158,7 @@ func (this *TitleAnimation) SetLastFrame() {
 
 func (this *TitleAnimation) Reset() {
         this.SetLastFrame()
-        var indexedAnimationBehavior *IndexedAnimationBehavior = (any(this.GetAnimationBehavior()).(*IndexedAnimationBehavior)); _ = indexedAnimationBehavior
+        var indexedAnimationBehavior *IndexedAnimationBehavior = (func() *IndexedAnimationBehavior { value := any(this.GetAnimationBehavior()); if value == nil { var zero *IndexedAnimationBehavior; return zero }; return value.(*IndexedAnimationBehavior) }()); _ = indexedAnimationBehavior
         indexedAnimationBehavior.Reset()
 }
 

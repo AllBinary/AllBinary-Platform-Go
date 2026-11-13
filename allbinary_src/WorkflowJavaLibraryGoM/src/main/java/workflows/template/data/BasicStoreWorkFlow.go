@@ -59,6 +59,6 @@ func NewBasicStoreWorkFlow(propertiesHashMap *HashMap, pageContext *PageContext)
 
 // throws Exception
 func (this *BasicStoreWorkFlow) GetStoreName() string {
-        return any(this.GetPropertiesHashMap().Get(StoreFrontData_GetInstance().NAME)).(string)
+        return func() string { value := any(this.GetPropertiesHashMap().Get(StoreFrontData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 

@@ -92,7 +92,7 @@ func (this *BasicInputMappingHelpPaintable) Get(keyList IBasicArrayList) string 
         var key IInput; _ = key
         var size int = keyList.Size(); _ = size
         for index := int(0); index < size; index++ {
-            key = any(keyList.BasicArrayList_().ObjectArray[index]).(IInput)
+            key = func() IInput { value := any(keyList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IInput; return zero }; return value.(IInput) }()
             stringBuffer.Append(key.GetName())
             if index + 1 < keyList.Size() {
                 if keyList.Size() == 2 {

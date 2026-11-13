@@ -154,13 +154,13 @@ func ModDomHelper_CreateNameValueNodes_4(document *Document, node *Node, hashMap
         var size int = len(keyArray); _ = size
         for i := int(0); i < size; i++ {
             var objectKey any = keyArray[i]; _ = objectKey
-            var name string = any(objectKey).(string); _ = name
-            var anyType any = any(hashMap.Get(objectKey)).(any); _ = anyType
+            var name string = func() string { value := any(objectKey); if value == nil { var zero string; return zero }; return value.(string) }(); _ = name
+            var anyType any = func() any { value := any(hashMap.Get(objectKey)); if value == nil { var zero any; return zero }; return value.(any) }(); _ = anyType
             if anyType == nil {
                 var value string = stringUtil.EMPTY_STRING; _ = value
                 node.AppendChild(ModDomHelper_CreateNameValueNodes(document, name, value))
             } else if func() bool { _, ok := any(anyType).(string); return ok }() {
-                var value string = stringUtil.GetNonNull(any(anyType).(string)); _ = value
+                var value string = stringUtil.GetNonNull(func() string { value := any(anyType); if value == nil { var zero string; return zero }; return value.(string) }()); _ = value
                 node.AppendChild(ModDomHelper_CreateNameValueNodes(document, name, value))
             } else if func() bool { _, ok := any(anyType).(*HashMap); return ok }() {
                 node.AppendChild(ModDomHelper_CreateNameValueNodes(document, name, hashMap))
@@ -178,7 +178,7 @@ func ModDomHelper_CreateNameValueNodes_5(document *Document, rootNodeName string
         var node *Node = document.CreateElement(rootNodeName); _ = node
         var size int = valueVector.Size(); _ = size
         for i := int(0); i < size; i++ {
-            var value string = stringUtil.GetNonNull(any(valueVector.Get(i)).(string)); _ = value
+            var value string = stringUtil.GetNonNull(func() string { value := any(valueVector.Get(i)); if value == nil { var zero string; return zero }; return value.(string) }()); _ = value
             node.AppendChild(ModDomHelper_CreateNameValueNodes(document, duplicateNodeName, value))
         }
         return node
@@ -191,7 +191,7 @@ func ModDomHelper_CreateNameValueIndexNodes_2(document *Document, rootNodeName s
         var node *Node = document.CreateElement(rootNodeName); _ = node
         var size int = valueVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var value string = stringUtil.GetNonNull(any(valueVector.Get(index)).(string)); _ = value
+            var value string = stringUtil.GetNonNull(func() string { value := any(valueVector.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }()); _ = value
             node.AppendChild(ModDomHelper_CreateNameValueIndexNodes(document, duplicateNodeName, index, value))
         }
         return node
@@ -225,9 +225,9 @@ func ModDomHelper_CreateNodeWithValueNodes_2(document *Document, node *Node, has
         var keyArray []any = keySet.ToArray(); _ = keyArray
         var size int = len(keyArray); _ = size
         for i := int(0); i < size; i++ {
-            var name string = any(keyArray[i]).(string); _ = name
-            var anyType any = any(hashMap.Get(name)).(any); _ = anyType
-            var value string = stringUtil.GetNonNull(any(anyType).(string)); _ = value
+            var name string = func() string { value := any(keyArray[i]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = name
+            var anyType any = func() any { value := any(hashMap.Get(name)); if value == nil { var zero any; return zero }; return value.(any) }(); _ = anyType
+            var value string = stringUtil.GetNonNull(func() string { value := any(anyType); if value == nil { var zero string; return zero }; return value.(string) }()); _ = value
             node.AppendChild(ModDomHelper_CreateTextNode(document, name, value))
         }
         return node

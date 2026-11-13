@@ -69,8 +69,8 @@ func NewStaticPagesRequestHelper(propertiesHashMap *HashMap, pageContext *PageCo
     this := &StaticPagesRequestHelper{}
         this.AbContext = *NewAbContext(propertiesHashMap, pageContext)
         this.initFields()
-        this.Request = any(pageContext.GetRequest()).(*HttpServletRequest)
-        this.XslFile = any(propertiesHashMap.Get(TransformInfoData_GetInstance().TEMPLATEFILENAME)).(string)
+        this.Request = func() *HttpServletRequest { value := any(pageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()
+        this.XslFile = func() string { value := any(propertiesHashMap.Get(TransformInfoData_GetInstance().TEMPLATEFILENAME)); if value == nil { var zero string; return zero }; return value.(string) }()
         this.GetFormData()
     return this
 }
@@ -100,8 +100,8 @@ func (this *StaticPagesRequestHelper) Email() {
             var storeFrontInterface StoreFrontInterface = StoreFrontFactory_GetInstance(this.StoreName); _ = storeFrontInterface
             var adminEmailSubject string = "Generated Static Pages Email Notification"; _ = adminEmailSubject
             var adminEmailTextBody string = "Generated static pages for store: " + this.StoreName; _ = adminEmailTextBody
-            var adminBasicEmailInfo IBasicEmailInfo = any(NewAdminEmailInfo(adminEmailSubject, adminEmailTextBody)).(IBasicEmailInfo); _ = adminBasicEmailInfo
-            var storeAdminBasicEmailInfo IBasicEmailInfo = any(NewStoreEmailInfo(storeFrontInterface, adminEmailSubject, adminEmailTextBody)).(IBasicEmailInfo); _ = storeAdminBasicEmailInfo
+            var adminBasicEmailInfo IBasicEmailInfo = func() IBasicEmailInfo { value := any(NewAdminEmailInfo(adminEmailSubject, adminEmailTextBody)); if value == nil { var zero IBasicEmailInfo; return zero }; return value.(IBasicEmailInfo) }(); _ = adminBasicEmailInfo
+            var storeAdminBasicEmailInfo IBasicEmailInfo = func() IBasicEmailInfo { value := any(NewStoreEmailInfo(storeFrontInterface, adminEmailSubject, adminEmailTextBody)); if value == nil { var zero IBasicEmailInfo; return zero }; return value.(IBasicEmailInfo) }(); _ = storeAdminBasicEmailInfo
             var storeAdminEmailInfo *EmailInfo = NewEmailInfo(storeAdminBasicEmailInfo); _ = storeAdminEmailInfo
             var adminEmailInfo *EmailInfo = NewEmailInfo(adminBasicEmailInfo); _ = adminEmailInfo
             var adminUserEmailEventHandler *UserEmailEventHandler = AdminUserEmailEventHandlerSingletons_GetInstance().GetInstance(this.AbeClientInformation, UserEmailEventNameData_STOREGENERATINGSTATICPAGES); _ = adminUserEmailEventHandler
@@ -159,7 +159,7 @@ func (this *StaticPagesRequestHelper) MakePublic() string {
             }()
             var storeFrontInterface StoreFrontInterface = StoreFrontFactory_GetInstance(this.StoreName); _ = storeFrontInterface
             var fromAbPath IAbPath = NewAbPath(storeFrontInterface.GetTestHtmlPath() + storeFrontInterface.GetStaticPath(), StringUtil_GetInstance().EMPTY_STRING); _ = fromAbPath
-            var toAbPath IAbPath = NewAbPath(fmt.Sprint(AbContext_URLGLOBALS.GetWebappPath()) + storeFrontInterface.GetName() + fmt.Sprint(AbPathData_GetInstance().SEPARATOR) + fmt.Sprint(storeFrontInterface.GetStaticPath()), StringUtil_GetInstance().EMPTY_STRING); _ = toAbPath
+            var toAbPath IAbPath = NewAbPath(URLGLOBALS_GetWebappPath() + storeFrontInterface.GetName() + fmt.Sprint(AbPathData_GetInstance().SEPARATOR) + storeFrontInterface.GetStaticPath(), StringUtil_GetInstance().EMPTY_STRING); _ = toAbPath
             FileUtil_GetInstance().Copy(fromAbPath, toAbPath)
             var success string = "Made Public"; _ = success
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {

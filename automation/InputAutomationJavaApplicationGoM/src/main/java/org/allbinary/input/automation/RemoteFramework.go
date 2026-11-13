@@ -45,7 +45,7 @@ var _ = unicode.IsDigit
 type RemoteFramework interface {
     Connect(host string) BundleContext
     Disconnect(bc BundleContext)
-    GetSystemProperties(bc BundleContext) Map
+    GetSystemProperties(bc BundleContext) interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] }
 }
 
 

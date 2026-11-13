@@ -188,7 +188,7 @@ func (this *InitInfoEntity) Add() {
 }
 
 
-func (this *InitInfoEntity) CreateTable() string {
+func (this *InitInfoEntity) CreateTable_Java() string {
         if this.InitSql.CreateTable(this.TableData) {
             return this.TableName + this.CREATED_SUCCESS
         } else {

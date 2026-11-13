@@ -79,7 +79,7 @@ func NewRTSLayerHudPaintable() *RTSLayerHudPaintable {
 
 func (this *RTSLayerHudPaintable) UpdateMeasurement(graphics IGraphics) {
         this.SelectionHudPaintable.UpdateMeasurement(graphics)
-        var font Font = graphics.GetFont(); _ = font
+        var font *Font = graphics.GetFont(); _ = font
         this.FontHeight = font.GetHeight()
         this.CostY1 = (this.Y + ((len(this.WeaponProperties) + 1) * this.FontHeight))
         if !AndroidUtil_IsAndroid() {
@@ -92,7 +92,7 @@ func (this *RTSLayerHudPaintable) UpdateMeasurement(graphics IGraphics) {
 
 func (this *RTSLayerHudPaintable) UpdateSelectionInfo() {
         this.SetName(this.GetRtsLayer().GetName())
-        var partInterface IBasicWeaponPart = any(this.GetRtsLayer().GetPartInterfaceArray()[0]).(IBasicWeaponPart); _ = partInterface
+        var partInterface IBasicWeaponPart = func() IBasicWeaponPart { value := any(this.GetRtsLayer().GetPartInterfaceArray()[0]); if value == nil { var zero IBasicWeaponPart; return zero }; return value.(IBasicWeaponPart) }(); _ = partInterface
         this.WeaponProperties = partInterface.GetWeaponProperties().ToStringArray()
         this.MyFontProcessor = this.UpdateMyFontProcessor
 }

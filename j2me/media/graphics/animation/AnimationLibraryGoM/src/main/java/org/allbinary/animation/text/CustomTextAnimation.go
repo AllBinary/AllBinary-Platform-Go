@@ -46,7 +46,7 @@ type CustomTextAnimation struct {
     TextAnimation
     FontDebugFactory *FontDebugFactory
     FontSize int
-    Font Font
+    Font *Font
     LastText string
     HasChanged bool
     TextWidth int
@@ -60,6 +60,7 @@ type ICustomTextAnimation interface {
     CustomTextAnimation_() *CustomTextAnimation
     PaintXY(graphics IGraphics, x int, y int)
     SetScale(scaleX float32, scaleY float32)
+    SetTextWithOnMeasure(text string, textChangeListener *TextChangeListener)
     SetText(text string)
     GetText() string
     GetWidth() int
@@ -93,7 +94,7 @@ func NewCustomTextAnimation(text string, fontSize int, animationBehavior IAnimat
 
 func (this *CustomTextAnimation) PaintXY(graphics IGraphics, x int, y int) {
         this.MyFontProcessor.Process(graphics)
-        var existingFont Font = graphics.GetFont(); _ = existingFont
+        var existingFont *Font = graphics.GetFont(); _ = existingFont
         this.FontDebugFactory.SetFont(this.Font, graphics)
         this.TextAnimation.PaintXYNoUpdate(graphics, x, y)
         this.FontDebugFactory.SetFont(existingFont, graphics)
@@ -106,6 +107,11 @@ func (this *CustomTextAnimation) SetScale(scaleX float32, scaleY float32) {
         }
         this.HasChanged = true
         this.Font = Font_GetFont(Font_FACE_SYSTEM, Font_STYLE_PLAIN, int((float32(this.FontSize) * scaleX)))
+}
+
+
+func (this *CustomTextAnimation) SetTextWithOnMeasure(text string, textChangeListener *TextChangeListener) {
+        this.TextAnimation.SetTextWithOnMeasure(text, textChangeListener)
 }
 
 

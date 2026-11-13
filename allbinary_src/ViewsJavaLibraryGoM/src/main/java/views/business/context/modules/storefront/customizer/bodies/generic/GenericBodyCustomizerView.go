@@ -81,8 +81,8 @@ func NewGenericBodyCustomizerView(transformInfoInterface TransformInfoInterface)
 
 // throws Exception
 func (this *GenericBodyCustomizerView) AddDomNodeInterfaces() {
-        this.AddDomNodeInterface(any(this.Body).(DomNodeInterface))
-        this.AddDomNodeInterface(any(this).(DomNodeInterface))
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(this.Body); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(this); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
 }
 
 

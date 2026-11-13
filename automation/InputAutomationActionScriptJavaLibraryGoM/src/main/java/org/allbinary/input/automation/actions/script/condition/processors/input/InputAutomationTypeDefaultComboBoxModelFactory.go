@@ -60,7 +60,7 @@ func InputAutomationTypeDefaultComboBoxModelFactory_GetInstance() *DefaultComboB
         var nameArray []any = set.ToArray(); _ = nameArray
         var size int = len(nameArray); _ = size
         for index := int(0); index < size; index++ {
-            defaultComboBoxModel.AddElement(any(nameArray[index]).(string))
+            defaultComboBoxModel.AddElement(func() string { value := any(nameArray[index]); if value == nil { var zero string; return zero }; return value.(string) }())
         }
         return defaultComboBoxModel
 }

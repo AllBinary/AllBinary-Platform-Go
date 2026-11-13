@@ -91,7 +91,7 @@ func NewUpgradableRTSLayerHudPaintable() *UpgradableRTSLayerHudPaintable {
 
 func (this *UpgradableRTSLayerHudPaintable) UpdateMeasurement(graphics IGraphics) {
         this.SelectionHudPaintable.UpdateMeasurement(graphics)
-        var font Font = graphics.GetFont(); _ = font
+        var font *Font = graphics.GetFont(); _ = font
         this.CharHeight = font.GetHeight()
         this.CharWidth = MyFontProcessor_DefaultCharWidth(font)
 }
@@ -113,7 +113,7 @@ func (this *UpgradableRTSLayerHudPaintable) Update() {
 
 
 func (this *UpgradableRTSLayerHudPaintable) UpdateSelectionInfo() {
-        var rtsLayer IRTSLayer = any(this.GetRtsLayer()).(IRTSLayer); _ = rtsLayer
+        var rtsLayer IRTSLayer = func() IRTSLayer { value := any(this.GetRtsLayer()); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = rtsLayer
         this.RtsLayerCompositePaintableLateInit.Update(rtsLayer)
         this.SetAnimationInterface(rtsLayer.GetVerticleBuildAnimationInterface())
         this.SetName(rtsLayer.GetName())
@@ -121,7 +121,7 @@ func (this *UpgradableRTSLayerHudPaintable) UpdateSelectionInfo() {
 
 
 func (this *UpgradableRTSLayerHudPaintable) UpdateInfo() {
-        var rtsLayer IRTSLayer = any(this.GetRtsLayer()).(IRTSLayer); _ = rtsLayer
+        var rtsLayer IRTSLayer = func() IRTSLayer { value := any(this.GetRtsLayer()); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = rtsLayer
         this.PercentComplete = rtsLayer.GetPercentComplete()
         if this.PercentComplete < 10 {
             this.PercentCompleteX = 32

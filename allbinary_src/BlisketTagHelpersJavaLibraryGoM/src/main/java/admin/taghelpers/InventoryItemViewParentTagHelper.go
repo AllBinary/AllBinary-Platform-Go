@@ -62,7 +62,7 @@ func InventoryItemViewParentTagHelper_GetInstance() *InventoryItemViewParentTagH
 func (this *InventoryItemViewParentTagHelper) GetInventoryItemView(inventoryTag IHelperTag) IInventoryItemView {
         if inventoryTag != nil {
             this.CheckForValidationViewHelper(inventoryTag.GetHelper())
-            var validationViewHelper *ValidationViewHelper = any(inventoryTag.GetHelper()).(*ValidationViewHelper); _ = validationViewHelper
+            var validationViewHelper *ValidationViewHelper = func() *ValidationViewHelper { value := any(inventoryTag.GetHelper()); if value == nil { var zero *ValidationViewHelper; return zero }; return value.(*ValidationViewHelper) }(); _ = validationViewHelper
             var viewObject TransformInterface = validationViewHelper.GetViewObject(); _ = viewObject
             if viewObject.GetTypeId() != InventoryItemView_TYPE_ID {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
@@ -71,7 +71,7 @@ func (this *InventoryItemViewParentTagHelper) GetInventoryItemView(inventoryTag 
                 stringBuffer.Append(reflect.TypeOf(inventoryTag.GetHelper()).String())
                 panic(errors.New(fmt.Sprint(fmt.Sprint(stringBuffer))))
             }
-            return any(viewObject).(IInventoryItemView)
+            return func() IInventoryItemView { value := any(viewObject); if value == nil { var zero IInventoryItemView; return zero }; return value.(IInventoryItemView) }()
         } else {
             panic(errors.New(fmt.Sprint("Must have parent tag.")))
         }
@@ -82,7 +82,7 @@ func (this *InventoryItemViewParentTagHelper) GetInventoryItemView(inventoryTag 
 func (this *InventoryItemViewParentTagHelper) GetDownloadableInventoryItemView(inventoryTag IHelperTag) IDownloadableInventoryItemView {
         if inventoryTag != nil {
             this.CheckForValidationViewHelper(inventoryTag.GetHelper())
-            var validationViewHelper *ValidationViewHelper = any(inventoryTag.GetHelper()).(*ValidationViewHelper); _ = validationViewHelper
+            var validationViewHelper *ValidationViewHelper = func() *ValidationViewHelper { value := any(inventoryTag.GetHelper()); if value == nil { var zero *ValidationViewHelper; return zero }; return value.(*ValidationViewHelper) }(); _ = validationViewHelper
             var viewObject TransformInterface = validationViewHelper.GetViewObject(); _ = viewObject
             if viewObject.GetTypeId() != DownloadableInventoryItemView_TYPE_ID {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
@@ -91,7 +91,7 @@ func (this *InventoryItemViewParentTagHelper) GetDownloadableInventoryItemView(i
                 stringBuffer.Append(reflect.TypeOf(inventoryTag.GetHelper()).String())
                 panic(errors.New(fmt.Sprint(fmt.Sprint(stringBuffer))))
             }
-            return any(viewObject).(IDownloadableInventoryItemView)
+            return func() IDownloadableInventoryItemView { value := any(viewObject); if value == nil { var zero IDownloadableInventoryItemView; return zero }; return value.(IDownloadableInventoryItemView) }()
         } else {
             panic(errors.New(fmt.Sprint("Must have parent tag.")))
         }
@@ -102,7 +102,7 @@ func (this *InventoryItemViewParentTagHelper) GetDownloadableInventoryItemView(i
 func (this *InventoryItemViewParentTagHelper) GetRequestMapInterface(inventoryTag IHelperTag) RequestMapInterface {
         if inventoryTag != nil {
             this.CheckForValidationViewHelper(inventoryTag.GetHelper())
-            var validationViewHelper *ValidationViewHelper = any(inventoryTag.GetHelper()).(*ValidationViewHelper); _ = validationViewHelper
+            var validationViewHelper *ValidationViewHelper = func() *ValidationViewHelper { value := any(inventoryTag.GetHelper()); if value == nil { var zero *ValidationViewHelper; return zero }; return value.(*ValidationViewHelper) }(); _ = validationViewHelper
             var viewObject TransformInterface = validationViewHelper.GetViewObject(); _ = viewObject
             if viewObject.GetTypeId() != InventoryItemView_TYPE_ID && viewObject.GetTypeId() != DownloadableInventoryItemView_TYPE_ID {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
@@ -111,7 +111,7 @@ func (this *InventoryItemViewParentTagHelper) GetRequestMapInterface(inventoryTa
                 stringBuffer.Append(reflect.TypeOf(inventoryTag.GetHelper()).String())
                 panic(errors.New(fmt.Sprint(fmt.Sprint(stringBuffer))))
             }
-            return any(viewObject).(RequestMapInterface)
+            return func() RequestMapInterface { value := any(viewObject); if value == nil { var zero RequestMapInterface; return zero }; return value.(RequestMapInterface) }()
         } else {
             panic(errors.New(fmt.Sprint("Must have parent tag.")))
         }

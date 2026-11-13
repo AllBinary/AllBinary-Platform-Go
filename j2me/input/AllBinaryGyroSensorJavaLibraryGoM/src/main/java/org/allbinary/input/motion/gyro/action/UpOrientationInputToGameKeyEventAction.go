@@ -53,7 +53,7 @@ func UpOrientationInputToGameKeyEventAction_GetInstance() IGameKeyCompleteMotion
         if UpOrientationInputToGameKeyEventAction_Instance == NullUtil_GetInstance().NULL_OBJECT {
             UpOrientationInputToGameKeyEventAction_Instance = NewUpOrientationInputToGameKeyEventAction()
         }
-        return any(UpOrientationInputToGameKeyEventAction_Instance).(IGameKeyCompleteMotionGestureInputEvent)
+        return func() IGameKeyCompleteMotionGestureInputEvent { value := any(UpOrientationInputToGameKeyEventAction_Instance); if value == nil { var zero IGameKeyCompleteMotionGestureInputEvent; return zero }; return value.(IGameKeyCompleteMotionGestureInputEvent) }()
 }
 
 

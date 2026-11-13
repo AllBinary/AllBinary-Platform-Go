@@ -68,7 +68,7 @@ func (this *AdvertisementCampaign) GetComponent() any {
 
 
 func (this *AdvertisementCampaign) GetName() string {
-        return any(this.HashMap.Get(AdvertisementCampaignData_GetInstance().NAME)).(string)
+        return func() string { value := any(this.HashMap.Get(AdvertisementCampaignData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 

@@ -61,7 +61,7 @@ func NewAddValidationStoreFrontView(transformInfoInterface TransformInfoInterfac
     this := &AddValidationStoreFrontView{}
         this.HttpContextView = *NewHttpContextView(transformInfoInterface)
         this.initFields()
-        this.NewStoreFrontInterface = any(NewStoreFront(any(this.GetPageContext().GetRequest()).(*HttpServletRequest))).(StoreFrontInterface)
+        this.NewStoreFrontInterface = func() StoreFrontInterface { value := any(NewStoreFront(func() *HttpServletRequest { value := any(this.GetPageContext().GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }())); if value == nil { var zero StoreFrontInterface; return zero }; return value.(StoreFrontInterface) }()
         if this.NewStoreFrontInterface.GetName() == "" {
             this.NewStoreFrontInterface.SetName(this.GetWeblisketSession().GetStoreName())
         }
@@ -103,8 +103,8 @@ func (this *AddValidationStoreFrontView) IsValid() bool {
 // throws Exception
 func (this *AddValidationStoreFrontView) GetStoreViewsPath() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-        stringBuffer.Append(HttpContextView_URLGLOBALS.GetMainPath())
-        stringBuffer.Append(HttpContextView_FREEBLISKET_PATH_GLOBALS.GetInstance().XSLPATH)
+        stringBuffer.Append(URLGLOBALS_GetMainPath())
+        stringBuffer.Append(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH)
         stringBuffer.Append(this.NewStoreFrontInterface.GetName())
         return fmt.Sprint(stringBuffer)
 }
@@ -154,5 +154,11 @@ func (this *AddValidationStoreFrontView) ToValidationInfoNode(document *Document
 // throws Exception
 func (this *AddValidationStoreFrontView) View() string {
         return this.Views.ValidationOnlyTempUtil.GetInstance().View(this)
+}
+
+
+// throws Exception
+func (this *AddValidationStoreFrontView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.HttpContextView.GetTransformInfoInterface()
 }
 

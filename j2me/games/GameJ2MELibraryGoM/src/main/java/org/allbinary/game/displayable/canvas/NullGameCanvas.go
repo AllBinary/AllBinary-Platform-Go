@@ -79,7 +79,7 @@ func NullGameCanvas_GetInstance() *NullGameCanvas {
         if NullGameCanvas_Instance == NullUtil_GetInstance().NULL_OBJECT {
             NullGameCanvas_Instance = NullGameCanvas_CreateNull()
         }
-        return any(NullGameCanvas_Instance).(*NullGameCanvas)
+        return func() *NullGameCanvas { value := any(NullGameCanvas_Instance); if value == nil { var zero *NullGameCanvas; return zero }; return value.(*NullGameCanvas) }()
 }
 
 

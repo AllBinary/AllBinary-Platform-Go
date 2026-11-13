@@ -64,7 +64,7 @@ func NewInputAutomationRobotOSGIServiceVisitor() *InputAutomationRobotOSGIServic
 
 
 func (this *InputAutomationRobotOSGIServiceVisitor) Visit_1(anyType any) any {
-        return this.Visit(any(anyType).(OSGIServiceInterface)).(any)
+        return this.Visit(func() OSGIServiceInterface { value := any(anyType); if value == nil { var zero OSGIServiceInterface; return zero }; return value.(OSGIServiceInterface) }()).(any)
 }
 
 // Java overloads of InputAutomationRobotOSGIServiceVisitor.visit
@@ -92,7 +92,7 @@ func (this *InputAutomationRobotOSGIServiceVisitor) Visit_2(osgiServiceInterface
                 }
             }()
             this.LogUtil.PutF(this.CommonStrings.START, this, "visit")
-            var inputAutomationRobotServiceInterface InputAutomationRobotServiceInterface = any(osgiServiceInterface).(InputAutomationRobotServiceInterface); _ = inputAutomationRobotServiceInterface
+            var inputAutomationRobotServiceInterface InputAutomationRobotServiceInterface = func() InputAutomationRobotServiceInterface { value := any(osgiServiceInterface); if value == nil { var zero InputAutomationRobotServiceInterface; return zero }; return value.(InputAutomationRobotServiceInterface) }(); _ = inputAutomationRobotServiceInterface
             var inputRobotInterfaceArray []InputRobotInterface = inputAutomationRobotServiceInterface.GetInputRobotInterfaceArray(); _ = inputRobotInterfaceArray
             for index := int(0); index < len(inputRobotInterfaceArray); index++ {
                 this.LogUtil.PutF("Adding: " + inputRobotInterfaceArray[index].GetName(), this, "visit")

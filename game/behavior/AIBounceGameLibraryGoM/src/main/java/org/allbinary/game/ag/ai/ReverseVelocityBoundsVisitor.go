@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type ReverseVelocityBoundsVisitor struct {
     LogUtil *LogUtil
@@ -64,8 +64,8 @@ func NewReverseVelocityBoundsVisitor(layerInterface LayerInterface) *ReverseVelo
     this := &ReverseVelocityBoundsVisitor{}
     this.initFields()
         this.LayerInterface = layerInterface
-        var velocityInterfaceCompositeInterface VelocityInterfaceCompositeInterface = any(layerInterface).(VelocityInterfaceCompositeInterface); _ = velocityInterfaceCompositeInterface
-        this.VelocityInterface = any(velocityInterfaceCompositeInterface.GetVelocityProperties()).(VelocityInterface)
+        var velocityInterfaceCompositeInterface VelocityInterfaceCompositeInterface = func() VelocityInterfaceCompositeInterface { value := any(layerInterface); if value == nil { var zero VelocityInterfaceCompositeInterface; return zero }; return value.(VelocityInterfaceCompositeInterface) }(); _ = velocityInterfaceCompositeInterface
+        this.VelocityInterface = func() VelocityInterface { value := any(velocityInterfaceCompositeInterface.GetVelocityProperties()); if value == nil { var zero VelocityInterface; return zero }; return value.(VelocityInterface) }()
     return this
 }
 

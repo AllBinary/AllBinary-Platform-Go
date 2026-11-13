@@ -69,7 +69,7 @@ func NewGestureOnlyMotionRecognizer() *GestureOnlyMotionRecognizer {
 
 // throws Exception
 func (this *GestureOnlyMotionRecognizer) ProcessStartMotionEvent(x int, y int, deviceId int, modifiers int) {
-        var point *CustomGPoint = any(GestureOnlyMotionRecognizer_PointCircularPool.GetNextInstance()).(*CustomGPoint); _ = point
+        var point *CustomGPoint = func() *CustomGPoint { value := any(GestureOnlyMotionRecognizer_PointCircularPool.GetNextInstance()); if value == nil { var zero *CustomGPoint; return zero }; return value.(*CustomGPoint) }(); _ = point
         point.SetX(x)
         point.SetY(y)
         this.MotionGestureRecognizer.ProcessPressedMotionEvent(point, deviceId, modifiers)
@@ -78,7 +78,7 @@ func (this *GestureOnlyMotionRecognizer) ProcessStartMotionEvent(x int, y int, d
 
 // throws Exception
 func (this *GestureOnlyMotionRecognizer) ProcessEndMotionEvent(x int, y int, deviceId int, modifiers int) {
-        var point *CustomGPoint = any(GestureOnlyMotionRecognizer_PointCircularPool.GetNextInstance()).(*CustomGPoint); _ = point
+        var point *CustomGPoint = func() *CustomGPoint { value := any(GestureOnlyMotionRecognizer_PointCircularPool.GetNextInstance()); if value == nil { var zero *CustomGPoint; return zero }; return value.(*CustomGPoint) }(); _ = point
         point.SetX(x)
         point.SetY(y)
         this.MotionGestureRecognizer.ProcessReleasedMotionEvent(point, deviceId, modifiers)
@@ -87,7 +87,7 @@ func (this *GestureOnlyMotionRecognizer) ProcessEndMotionEvent(x int, y int, dev
 
 // throws Exception
 func (this *GestureOnlyMotionRecognizer) ProcessDraggedMotionEvent(x int, y int, deviceId int, modifiers int) {
-        var point *CustomGPoint = any(GestureOnlyMotionRecognizer_PointCircularPool.GetNextInstance()).(*CustomGPoint); _ = point
+        var point *CustomGPoint = func() *CustomGPoint { value := any(GestureOnlyMotionRecognizer_PointCircularPool.GetNextInstance()); if value == nil { var zero *CustomGPoint; return zero }; return value.(*CustomGPoint) }(); _ = point
         point.SetX(x)
         point.SetY(y)
         this.MotionGestureRecognizer.ProcessDraggedMotionEvent(point, deviceId, modifiers)

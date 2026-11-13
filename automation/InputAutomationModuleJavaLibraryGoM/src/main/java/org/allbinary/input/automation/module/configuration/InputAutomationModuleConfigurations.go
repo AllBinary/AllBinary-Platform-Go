@@ -65,8 +65,8 @@ func NewInputAutomationModuleConfigurations(args ...any) *InputAutomationModuleC
         if len(args) == 2 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[*Document](args[1], pass) {
             return NewInputAutomationModuleConfigurations_2(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[*Document](args[1]))
         }
-        if len(args) == 1 && Java_IsArg[IList[*InputAutomationModuleConfiguration]](args[0], pass) {
-            return NewInputAutomationModuleConfigurations_3(Java_Arg[IList[*InputAutomationModuleConfiguration]](args[0]))
+        if len(args) == 1 && Java_IsArg[List[*InputAutomationModuleConfiguration]](args[0], pass) {
+            return NewInputAutomationModuleConfigurations_3(Java_Arg[List[*InputAutomationModuleConfiguration]](args[0]))
         }
         if len(args) == 0 {
             return NewInputAutomationModuleConfigurations_4()
@@ -81,7 +81,7 @@ func NewInputAutomationModuleConfigurations_1(abeClientInformation AbeClientInfo
         var bytes []int8 = make([]int8, 100000); _ = bytes
         var idFile *FileInputStream = NewFileInputStream(file); _ = idFile
         var length int = idFile.Read(bytes); _ = length
-        var data string = string(bytes); _ = data
+        var data string = Java_StringFromBytes(bytes); _ = data
         var endIndex int = strings.LastIndex(data, string('>')); _ = endIndex
         var document *Document = DomDocumentHelper_Create(data[0:endIndex + 1]); _ = document
         var nodeList *NodeList = document.GetElementsByTagName(NewInputAutomationModulesData_NAME); _ = nodeList
@@ -111,7 +111,7 @@ func NewInputAutomationModuleConfigurations_2(abeClientInformation AbeClientInfo
 }
 
 
-func NewInputAutomationModuleConfigurations_3(inputAutomationModuleConfigurationList IList[*InputAutomationModuleConfiguration]) *InputAutomationModuleConfigurations {
+func NewInputAutomationModuleConfigurations_3(inputAutomationModuleConfigurationList List[*InputAutomationModuleConfiguration]) *InputAutomationModuleConfigurations {
     this := &InputAutomationModuleConfigurations{}
     this.initFields()
         this.SetHashMap(NewHashMap())

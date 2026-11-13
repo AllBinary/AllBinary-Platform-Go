@@ -69,7 +69,7 @@ func (this *Globals) Init(classLoader *ClassLoader, pathString string) {
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
         var appUrlGlobals *AppUrlGlobals = NewAppUrlGlobals(); _ = appUrlGlobals
         appUrlGlobals.SetWebappPath(pathString)
-        URLGLOBALS.Init(appUrlGlobals)
+        URLGLOBALS_Init(appUrlGlobals)
         WebappClassLoaderInfo_SetLoader(classLoader)
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         stringBuffer.Append("Setting Up AllBinary System Configuration Args: ")
@@ -85,12 +85,12 @@ func (this *Globals) Init(classLoader *ClassLoader, pathString string) {
             stringBuffer.Append(CommonSeps_GetInstance().SPACE)
             stringBuffer.Append(CommonSeps_GetInstance().EQUALS)
             stringBuffer.Append(CommonSeps_GetInstance().SPACE)
-            stringBuffer.Append(URLGLOBALS.GetWebappPath())
+            stringBuffer.Append(URLGLOBALS_GetWebappPath())
             this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, commonStrings.INIT)
         }
         stringBuffer.Delete(0, stringBuffer.Length())
         stringBuffer.Append("Webapp Path Set To: ")
-        stringBuffer.Append(URLGLOBALS.GetWebappPath())
+        stringBuffer.Append(URLGLOBALS_GetWebappPath())
         this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, commonStrings.INIT)
 }
 

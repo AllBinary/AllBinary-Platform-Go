@@ -70,9 +70,9 @@ func ArtificialIntelligenceInterfaceFactoryInterfaceFactory_GetInstance() *Artif
 
 
 func (this *ArtificialIntelligenceInterfaceFactoryInterfaceFactory) GetInstanceFromCollection(hashtable *ABHashtable[any, any]) ArtificialIntelligenceInterfaceFactoryInterface {
-        var typeInteger int = any(hashtable.Get(any(BasicAI_ID).(any))).(int); _ = typeInteger
+        var typeInteger int = func() int { value := any(hashtable.Get(func() any { value := any(BasicAI_ID); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero int; return zero }; return value.(int) }(); _ = typeInteger
         var type_ int = int(typeInteger); _ = type_
-        var artificialIntelligenceInterfaceFactoryInterface ArtificialIntelligenceInterfaceFactoryInterface = any(this.List.BasicArrayList_().ObjectArray[type_ - 1]).(ArtificialIntelligenceInterfaceFactoryInterface); _ = artificialIntelligenceInterfaceFactoryInterface
+        var artificialIntelligenceInterfaceFactoryInterface ArtificialIntelligenceInterfaceFactoryInterface = func() ArtificialIntelligenceInterfaceFactoryInterface { value := any(this.List.BasicArrayList_().ObjectArray[type_ - 1]); if value == nil { var zero ArtificialIntelligenceInterfaceFactoryInterface; return zero }; return value.(ArtificialIntelligenceInterfaceFactoryInterface) }(); _ = artificialIntelligenceInterfaceFactoryInterface
         return artificialIntelligenceInterfaceFactoryInterface
 }
 

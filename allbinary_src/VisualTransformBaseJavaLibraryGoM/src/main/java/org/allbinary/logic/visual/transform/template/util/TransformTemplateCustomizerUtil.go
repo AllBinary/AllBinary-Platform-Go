@@ -82,10 +82,10 @@ func NewTransformTemplateCustomizerUtil() *TransformTemplateCustomizerUtil {
         this.CUSTOMIZER_NAME = SPACE + fmt.Sprint(CustomizerTransformInfoData_NAME)
         this.BODY_VIEWNAMEKEY = SPACE + fmt.Sprint(BodyData_GetInstance().VIEWNAMEKEY)
         this.TITLE_VIEWNAMEKEY = SPACE + fmt.Sprint(TitleData_GetInstance().VIEWNAMEKEY)
-        this.GLOBALS_NEW = fmt.Sprint(GLOBALS2.NEW) + SPACE
+        this.GLOBALS_NEW = fmt.Sprint(GLOBALS2_NEW) + SPACE
         this.GLOBALS_INSERT = fmt.Sprint(commonStrings.INSERT) + SPACE
         this.GLOBALS_DELETE = fmt.Sprint(commonStrings.DELETE) + SPACE
-        this.GLOBALS_EDIT = fmt.Sprint(GLOBALS2.EDIT) + SPACE
+        this.GLOBALS_EDIT = fmt.Sprint(GLOBALS2_EDIT) + SPACE
         this.GLOBALS_UPDATE = fmt.Sprint(commonStrings.UPDATE) + SPACE
     return this
 }

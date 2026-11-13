@@ -79,15 +79,15 @@ func (this *ImageJ2MEScaleUtil) ScaleArray(images []IImage, width int, height in
 func (this *ImageJ2MEScaleUtil) Scale(image IImage, width int, height int) IImage {
         var originalPlayNImage IImage = nil; _ = originalPlayNImage
         if image.IsMutable() {
-            var originalHTMLImage *PlaynMutableImage = any(image).(*PlaynMutableImage); _ = originalHTMLImage
-            originalPlayNImage = any(originalHTMLImage.GetImage()).(IImage)
+            var originalHTMLImage *PlaynMutableImage = func() *PlaynMutableImage { value := any(image); if value == nil { var zero *PlaynMutableImage; return zero }; return value.(*PlaynMutableImage) }(); _ = originalHTMLImage
+            originalPlayNImage = func() IImage { value := any(originalHTMLImage.GetImage()); if value == nil { var zero IImage; return zero }; return value.(IImage) }()
         } else {
-            var originalHTMLImage *PlaynImmutableImage = any(image).(*PlaynImmutableImage); _ = originalHTMLImage
-            originalPlayNImage = any(originalHTMLImage.GetImage()).(IImage)
+            var originalHTMLImage *PlaynImmutableImage = func() *PlaynImmutableImage { value := any(image); if value == nil { var zero *PlaynImmutableImage; return zero }; return value.(*PlaynImmutableImage) }(); _ = originalHTMLImage
+            originalPlayNImage = func() IImage { value := any(originalHTMLImage.GetImage()); if value == nil { var zero IImage; return zero }; return value.(IImage) }()
         }
         var scaledImage IImage = Image_CreateImage(width, height); _ = scaledImage
-        var htmlImage *PlaynMutableImage = any(scaledImage).(*PlaynMutableImage); _ = htmlImage
-        var canvasImage *CanvasImage = any(htmlImage.GetImage()).(*CanvasImage); _ = canvasImage
+        var htmlImage *PlaynMutableImage = func() *PlaynMutableImage { value := any(scaledImage); if value == nil { var zero *PlaynMutableImage; return zero }; return value.(*PlaynMutableImage) }(); _ = htmlImage
+        var canvasImage *CanvasImage = func() *CanvasImage { value := any(htmlImage.GetImage()); if value == nil { var zero *CanvasImage; return zero }; return value.(*CanvasImage) }(); _ = canvasImage
         var canvasSurface *CanvasSurface = htmlImage.GetCanvasSurface(canvasImage); _ = canvasSurface
         canvasSurface.DrawImage(originalPlayNImage, 0, 0, scaledImage.GetWidth(), scaledImage.GetHeight(), 0, 0, image.GetWidth(), image.GetHeight())
         return scaledImage

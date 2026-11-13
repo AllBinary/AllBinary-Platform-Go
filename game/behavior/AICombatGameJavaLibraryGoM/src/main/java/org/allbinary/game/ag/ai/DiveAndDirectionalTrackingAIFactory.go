@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type DiveAndDirectionalTrackingAIFactory struct {
 }
@@ -58,13 +58,13 @@ func NewDiveAndDirectionalTrackingAIFactory() *DiveAndDirectionalTrackingAIFacto
 
 // throws Exception
 func (this *DiveAndDirectionalTrackingAIFactory) GetInstance(hashtable *ABHashtable[any, any], ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) ArtificialIntelligenceInterface {
-        var visitorCanBeNull any = hashtable.Get(any(BasicAI_AI_VISITOR).(any)); _ = visitorCanBeNull
+        var visitorCanBeNull any = hashtable.Get(func() any { value := any(BasicAI_AI_VISITOR); if value == nil { var zero any; return zero }; return value.(any) }()); _ = visitorCanBeNull
         if visitorCanBeNull == nil {
             visitorCanBeNull = ThrustAIVisitorFactory_GetInstance()
         }
         var hashtable2 *ABHashtable[any, any] = NewBasicProbabilityAIDataFactory().GetInstance(); _ = hashtable2
         hashtable2.Put(BasicAI_AI_VISITOR, LastKeyAIVisitorFactory_GetInstance())
         var artificialIntelligenceInterface ArtificialIntelligenceInterface = NewBasicRandomAIFactory().GetInstance(hashtable2, ownerLayerInterface, gameInput); _ = artificialIntelligenceInterface
-        return NewDiveAndDirectionalTrackingAI(ownerLayerInterface, artificialIntelligenceInterface, gameInput, any(visitorCanBeNull).(IVisitor))
+        return NewDiveAndDirectionalTrackingAI(ownerLayerInterface, artificialIntelligenceInterface, gameInput, func() IVisitor { value := any(visitorCanBeNull); if value == nil { var zero IVisitor; return zero }; return value.(IVisitor) }())
 }
 

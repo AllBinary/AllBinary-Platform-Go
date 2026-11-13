@@ -95,7 +95,7 @@ func (this *BasePathFinderGraphVisitor) Visit(graph any, startPathFindingNodeLis
 func (this *BasePathFinderGraphVisitor) FixPath(startPathFindingNodeList IBasicArrayList, endPathFindingNodeList IBasicArrayList, pathList IBasicArrayList) {
         var startPathFindingNode IPathFindingNode; _ = startPathFindingNode
         for index := int(startPathFindingNodeList.Size() - 1); index >= 0; index-- {
-            startPathFindingNode = any(startPathFindingNodeList.Get(index)).(IPathFindingNode)
+            startPathFindingNode = func() IPathFindingNode { value := any(startPathFindingNodeList.Get(index)); if value == nil { var zero IPathFindingNode; return zero }; return value.(IPathFindingNode) }()
             pathList.Remove(startPathFindingNode.PathFindingNode_().GeographicMapCellPosition)
             pathList.AddAt(0, startPathFindingNode.PathFindingNode_().GeographicMapCellPosition)
         }

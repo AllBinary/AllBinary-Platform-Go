@@ -63,7 +63,7 @@ func (this *StoreThemeCategoryView) StoreThemeCategoryView_() *StoreThemeCategor
 
 func NewStoreThemeCategoryView(categoryInterface StoreThemeCategoryInterface) *StoreThemeCategoryView {
     this := &StoreThemeCategoryView{}
-        this.CategoryView = *NewCategoryView(any(categoryInterface).(StoreThemeCategoryInterface))
+        this.CategoryView = *NewCategoryView(func() StoreThemeCategoryInterface { value := any(categoryInterface); if value == nil { var zero StoreThemeCategoryInterface; return zero }; return value.(StoreThemeCategoryInterface) }())
     return this
 }
 
@@ -71,12 +71,12 @@ func NewStoreThemeCategoryView(categoryInterface StoreThemeCategoryInterface) *S
 // throws Exception
 func (this *StoreThemeCategoryView) ToXmlNode(document *Document) *Node {
         var node *Node = this.CategoryView.ToXmlNode(document); _ = node
-        var storeThemeCategoryInterface StoreThemeCategoryInterface = any(this.GetCategoryInterface()).(StoreThemeCategoryInterface); _ = storeThemeCategoryInterface
-        var themeValidationArray []*ThemeValidation = any(storeThemeCategoryInterface.GetThemes().ToArray()).([]*ThemeValidation); _ = themeValidationArray
+        var storeThemeCategoryInterface StoreThemeCategoryInterface = func() StoreThemeCategoryInterface { value := any(this.GetCategoryInterface()); if value == nil { var zero StoreThemeCategoryInterface; return zero }; return value.(StoreThemeCategoryInterface) }(); _ = storeThemeCategoryInterface
+        var themeValidationArray []*ThemeValidation = func() []*ThemeValidation { value := any(storeThemeCategoryInterface.GetThemes().ToArray()); if value == nil { var zero []*ThemeValidation; return zero }; return value.([]*ThemeValidation) }(); _ = themeValidationArray
         Arrays_Sort(themeValidationArray, NewThemeComparator())
         var size int = len(themeValidationArray); _ = size
         for index := int(0); index < size; index++ {
-            var themeValidation *ThemeValidation = any(themeValidationArray[index]).(*ThemeValidation); _ = themeValidation
+            var themeValidation *ThemeValidation = func() *ThemeValidation { value := any(themeValidationArray[index]); if value == nil { var zero *ThemeValidation; return zero }; return value.(*ThemeValidation) }(); _ = themeValidation
             node.AppendChild(themeValidation.ToXmlNode(document))
         }
         return node

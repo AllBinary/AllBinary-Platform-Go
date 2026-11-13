@@ -42,14 +42,16 @@ var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
 
+type TouchButtonAndroidResources_Init = Init
+
 type TouchButtonAndroidResources struct {
-    Init
+    TouchButtonAndroidResources_Init
 }
 
 
 func NewTouchButtonAndroidResources() *TouchButtonAndroidResources {
     this := &TouchButtonAndroidResources{}
-    this.Init = *NewInit()
+    this.TouchButtonAndroidResources_Init = *NewInit()
     return this
 }
 

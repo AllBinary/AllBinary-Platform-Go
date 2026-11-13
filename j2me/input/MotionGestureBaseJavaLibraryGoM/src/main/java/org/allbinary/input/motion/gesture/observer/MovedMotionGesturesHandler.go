@@ -63,7 +63,7 @@ func NewMovedMotionGesturesHandler() *MovedMotionGesturesHandler {
 
 // throws Exception
 func (this *MovedMotionGesturesHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
-        var baseMotionGestureEventListener BaseMotionGestureEventListener = any(eventListenerInterface).(BaseMotionGestureEventListener); _ = baseMotionGestureEventListener
-        baseMotionGestureEventListener.OnMotionGestureEvent(any(eventObject).(*MotionGestureEvent))
+        var baseMotionGestureEventListener BaseMotionGestureEventListener = func() BaseMotionGestureEventListener { value := any(eventListenerInterface); if value == nil { var zero BaseMotionGestureEventListener; return zero }; return value.(BaseMotionGestureEventListener) }(); _ = baseMotionGestureEventListener
+        baseMotionGestureEventListener.OnMotionGestureEvent(func() *MotionGestureEvent { value := any(eventObject); if value == nil { var zero *MotionGestureEvent; return zero }; return value.(*MotionGestureEvent) }())
 }
 

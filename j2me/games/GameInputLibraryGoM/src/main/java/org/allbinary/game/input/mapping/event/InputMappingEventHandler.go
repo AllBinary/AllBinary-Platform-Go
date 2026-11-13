@@ -63,7 +63,7 @@ func InputMappingEventHandler_GetInstance() *InputMappingEventHandler {
 
 // throws Exception
 func (this *InputMappingEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
-        var inputMappingEventListenerInterface InputMappingEventListenerInterface = any(eventListenerInterface).(InputMappingEventListenerInterface); _ = inputMappingEventListenerInterface
-        inputMappingEventListenerInterface.OnInputMappingEvent(any(eventObject).(*InputMappingEvent))
+        var inputMappingEventListenerInterface InputMappingEventListenerInterface = func() InputMappingEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero InputMappingEventListenerInterface; return zero }; return value.(InputMappingEventListenerInterface) }(); _ = inputMappingEventListenerInterface
+        inputMappingEventListenerInterface.OnInputMappingEvent(func() *InputMappingEvent { value := any(eventObject); if value == nil { var zero *InputMappingEvent; return zero }; return value.(*InputMappingEvent) }())
 }
 

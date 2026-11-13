@@ -56,7 +56,7 @@ func NewWaypointEventHandler() *WaypointEventHandler {
 
 // throws Exception
 func (this *WaypointEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
-        var waypointEventListenerInterface WaypointEventListenerInterface = (any(eventListenerInterface).(WaypointEventListenerInterface)); _ = waypointEventListenerInterface
-        waypointEventListenerInterface.OnWaypointEvent(any(eventObject).(*RTSLayerEvent))
+        var waypointEventListenerInterface WaypointEventListenerInterface = (func() WaypointEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero WaypointEventListenerInterface; return zero }; return value.(WaypointEventListenerInterface) }()); _ = waypointEventListenerInterface
+        waypointEventListenerInterface.OnWaypointEvent(func() *RTSLayerEvent { value := any(eventObject); if value == nil { var zero *RTSLayerEvent; return zero }; return value.(*RTSLayerEvent) }())
 }
 

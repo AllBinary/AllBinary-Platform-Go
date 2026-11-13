@@ -83,7 +83,7 @@ func (this *CustomUriResolver) Resolve(href string, base string) *Source {
             stringBuffer.Append(this.Path)
             stringBuffer.Append(AbPathData_GetInstance().SEPARATOR)
             stringBuffer.Append(href)
-            var fileAbPath IAbPath = any(NewAbFilePath(fmt.Sprint(stringBuffer))).(IAbPath); _ = fileAbPath
+            var fileAbPath IAbPath = func() IAbPath { value := any(NewAbFilePath(fmt.Sprint(stringBuffer))); if value == nil { var zero IAbPath; return zero }; return value.(IAbPath) }(); _ = fileAbPath
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().XMLLOGGING) {
                 stringBuffer.Delete(0, stringBuffer.Length())
                 stringBuffer.Append(this.UriResolverStrings.ATTEMPT)
@@ -93,7 +93,7 @@ func (this *CustomUriResolver) Resolve(href string, base string) *Source {
                 stringBuffer.Append(this.UriResolverStrings.NEW_PATH)
                 stringBuffer.Append(fmt.Sprint(fileAbPath))
                 stringBuffer.Append(this.UriResolverStrings.NOTE)
-                stringBuffer.Append(FREEBLISKET_PATH_GLOBALS.GetInstance().XSLPATH)
+                stringBuffer.Append(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH)
                 stringBuffer.Append(this.UriResolverStrings.URL_GLOBAL)
                 stringBuffer.Append(this.UriResolverStrings.REQUIRED_EXTENSION)
                 stringBuffer.Append(this.BasicURIResolver.GetExtension())

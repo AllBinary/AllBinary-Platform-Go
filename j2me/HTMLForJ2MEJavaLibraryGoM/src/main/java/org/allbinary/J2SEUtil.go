@@ -65,7 +65,7 @@ func (this *J2SEUtil) GetHashMapAsArray(hashMap *HashMap) []any {
 }
 
 
-func (this *J2SEUtil) GetMapAsArray(map_ Map[any, any]) []any {
+func (this *J2SEUtil) GetMapAsArray(map_ interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] }) []any {
         var objectArray []any = map_.KeySet().ToArray(); _ = objectArray
         return objectArray
 }

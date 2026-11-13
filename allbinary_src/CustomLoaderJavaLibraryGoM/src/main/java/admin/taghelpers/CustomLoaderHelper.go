@@ -115,7 +115,7 @@ func (this *CustomLoaderHelper) SetWebappPath(path string) {
             }()
             var urlGlobals *AppUrlGlobals = NewAppUrlGlobals(); _ = urlGlobals
             urlGlobals.SetWebappPath(path)
-            URLGLOBALS.Init(urlGlobals)
+            URLGLOBALS_Init(urlGlobals)
             return
         }(); tryControl1 == 1 {
             return

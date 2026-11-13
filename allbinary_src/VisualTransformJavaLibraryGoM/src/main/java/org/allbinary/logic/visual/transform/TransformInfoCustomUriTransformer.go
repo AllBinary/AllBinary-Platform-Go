@@ -51,8 +51,8 @@ type TransformInfoCustomUriTransformer struct {
 func NewTransformInfoCustomUriTransformer(abeClientInformation AbeClientInformationInterface, transformInfoInterface TransformInfoInterface) *TransformInfoCustomUriTransformer {
     this := &TransformInfoCustomUriTransformer{}
         this.BasicTransformer = *NewBasicTransformer(abeClientInformation, transformInfoInterface)
-        var transformInfoObjectConfigInterface TransformInfoObjectConfigInterface = any(TransformInfoObjectConfigAndManipulatorFactory_GetInstance().GetInstance(abeClientInformation, transformInfoInterface)).(TransformInfoObjectConfigInterface); _ = transformInfoObjectConfigInterface
-        this.SetURIResolver(any(NewCustomUriResolver(transformInfoObjectConfigInterface.GetImportUriPath(), any(this.GetURIResolver()).(*BasicUriResolver))).(*URIResolver))
+        var transformInfoObjectConfigInterface TransformInfoObjectConfigInterface = func() TransformInfoObjectConfigInterface { value := any(TransformInfoObjectConfigAndManipulatorFactory_GetInstance().GetInstance(abeClientInformation, transformInfoInterface)); if value == nil { var zero TransformInfoObjectConfigInterface; return zero }; return value.(TransformInfoObjectConfigInterface) }(); _ = transformInfoObjectConfigInterface
+        this.SetURIResolver(func() *URIResolver { value := any(NewCustomUriResolver(transformInfoObjectConfigInterface.GetImportUriPath(), func() *BasicUriResolver { value := any(this.GetURIResolver()); if value == nil { var zero *BasicUriResolver; return zero }; return value.(*BasicUriResolver) }())); if value == nil { var zero *URIResolver; return zero }; return value.(*URIResolver) }())
     return this
 }
 

@@ -113,7 +113,7 @@ func (this *MiniBasketView) ToXmlNode(document *Document) *Node {
 
 
 func (this *MiniBasketView) AddDomNodeInterfaces() {
-        this.AddDomNodeInterface(any(this).(DomNodeInterface))
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(this); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
 }
 
 

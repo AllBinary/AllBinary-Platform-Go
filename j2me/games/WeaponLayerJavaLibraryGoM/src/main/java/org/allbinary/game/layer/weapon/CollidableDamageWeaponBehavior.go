@@ -90,8 +90,8 @@ func (this *CollidableDamageWeaponBehavior) Collide(ownerLayer ICollidableCompos
 
 
 func (this *CollidableDamageWeaponBehavior) IsCollisionInterface(ownerLayer ICollidableCompositeLayer, collidableInterfaceCompositeInterface CollidableInterfaceCompositeInterface) bool {
-        if this.CollisionHelper.IsCollidable(any(collidableInterfaceCompositeInterface).(ICollidableCompositeLayer)) {
-            var layerInterface IAllBinaryLayer = any(collidableInterfaceCompositeInterface).(IAllBinaryLayer); _ = layerInterface
+        if this.CollisionHelper.IsCollidable(func() ICollidableCompositeLayer { value := any(collidableInterfaceCompositeInterface); if value == nil { var zero ICollidableCompositeLayer; return zero }; return value.(ICollidableCompositeLayer) }()) {
+            var layerInterface IAllBinaryLayer = func() IAllBinaryLayer { value := any(collidableInterfaceCompositeInterface); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }(); _ = layerInterface
             if ownerLayer.GetGroupInterface()[0] != layerInterface.GetGroupInterface()[0] {
                 if this.LayerCollisionUtil.IsCollision(ownerLayer, layerInterface) {
                     return true
@@ -104,7 +104,7 @@ func (this *CollidableDamageWeaponBehavior) IsCollisionInterface(ownerLayer ICol
 
 // throws Exception
 func (this *CollidableDamageWeaponBehavior) CollideInterface(ownerLayer ICollidableCompositeLayer, collidableInterfaceCompositeInterface CollidableInterfaceCompositeInterface) {
-        this.DamageUtil.Process(any(ownerLayer).(DamageableInterface), any(collidableInterfaceCompositeInterface).(DamageableInterface))
+        this.DamageUtil.Process(func() DamageableInterface { value := any(ownerLayer); if value == nil { var zero DamageableInterface; return zero }; return value.(DamageableInterface) }(), func() DamageableInterface { value := any(collidableInterfaceCompositeInterface); if value == nil { var zero DamageableInterface; return zero }; return value.(DamageableInterface) }())
         this.Collided = true
 }
 

@@ -82,7 +82,7 @@ func (this *ImageComparisonSearchWorker) OnImageComparisonResultsEvent(imageComp
 
 
 func (this *ImageComparisonSearchWorker) OnEvent(allBinaryEventObject IAllBinaryEventObject) {
-        this.OnImageComparisonResultsEvent(any(allBinaryEventObject).(*ImageComparisonResultsEvent))
+        this.OnImageComparisonResultsEvent(func() *ImageComparisonResultsEvent { value := any(allBinaryEventObject); if value == nil { var zero *ImageComparisonResultsEvent; return zero }; return value.(*ImageComparisonResultsEvent) }())
 }
 
 
@@ -111,7 +111,7 @@ func (this *ImageComparisonSearchWorker) Run() {
             this.SetRunning(true)
             var timeHelper ITimeDelayHelper = NewTimeDelayHelper(1000); _ = timeHelper
             timeHelper.SetStartTimeTNT()
-            var imageComparisonInfo *ImageComparisonResult = any(this.ImageComparisonInfoVector.Get(0)).(*ImageComparisonResult); _ = imageComparisonInfo
+            var imageComparisonInfo *ImageComparisonResult = func() *ImageComparisonResult { value := any(this.ImageComparisonInfoVector.Get(0)); if value == nil { var zero *ImageComparisonResult; return zero }; return value.(*ImageComparisonResult) }(); _ = imageComparisonInfo
             this.LogUtil.PutF(fmt.Sprint(imageComparisonInfo), this, this.CommonStrings.RUN)
             var latestBufferedImage *BufferedImage = imageComparisonInfo.GetBufferedImages()[1]; _ = latestBufferedImage
             this.ImageComparisonInfoVector.Remove(imageComparisonInfo)

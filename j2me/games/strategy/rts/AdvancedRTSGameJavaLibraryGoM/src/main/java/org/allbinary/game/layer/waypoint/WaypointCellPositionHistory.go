@@ -74,7 +74,7 @@ func (this *WaypointCellPositionHistory) Add(cellPosition ICellPosition, layerIn
 
 func (this *WaypointCellPositionHistory) AddList(list IBasicArrayList, layerInterface IAllBinaryLayer) {
         for index := int(list.Size() - 1); index >= 0; index-- {
-            this.Add(any(list.Get(index)).(ICellPosition), layerInterface)
+            this.Add(func() ICellPosition { value := any(list.Get(index)); if value == nil { var zero ICellPosition; return zero }; return value.(ICellPosition) }(), layerInterface)
         }
 }
 
@@ -113,7 +113,7 @@ func (this *WaypointCellPositionHistory) IsCellPositionWithDrop(cellPosition ICe
 
 func (this *WaypointCellPositionHistory) AnyCellPositionWithDrop(list IBasicArrayList) bool {
         for index := int(list.Size() - 1); index >= 0; index-- {
-            if this.IsCellPositionWithDrop(any(list.Get(index)).(ICellPosition)) {
+            if this.IsCellPositionWithDrop(func() ICellPosition { value := any(list.Get(index)); if value == nil { var zero ICellPosition; return zero }; return value.(ICellPosition) }()) {
                 return true
             }
         }
@@ -124,7 +124,7 @@ func (this *WaypointCellPositionHistory) AnyCellPositionWithDrop(list IBasicArra
 func (this *WaypointCellPositionHistory) GetLayerInterface(cellPosition ICellPosition) IAllBinaryLayer {
         var index int = this.PositionList.IndexOf(cellPosition); _ = index
         if index >= 0 {
-            return any(this.LayerList.Get(index)).(IAllBinaryLayer)
+            return func() IAllBinaryLayer { value := any(this.LayerList.Get(index)); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }()
         } else {
             return AllBinaryLayer_NULL_ALLBINARY_LAYER
         }

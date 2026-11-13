@@ -89,10 +89,10 @@ func (this *CellPositionsUtil) GetAll(geographicMapInterface IBasicGeographicMap
 func (this *CellPositionsUtil) GetAllSurrounding(geographicMapInterface IBasicGeographicMap, occupyList IBasicArrayList, reusableList IBasicArrayList) IBasicArrayList {
         reusableList.Clear()
         for index := int(occupyList.Size() - 1); index >= 0; index-- {
-            var layerGeographicMapCellPosition IGeographicMapCellPosition = any(occupyList.Get(index)).(IGeographicMapCellPosition); _ = layerGeographicMapCellPosition
+            var layerGeographicMapCellPosition IGeographicMapCellPosition = func() IGeographicMapCellPosition { value := any(occupyList.Get(index)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }(); _ = layerGeographicMapCellPosition
             var surroundingGeographicMapCellPositionList IBasicArrayList = this.GetAllSurroundingAt(geographicMapInterface, layerGeographicMapCellPosition, this.ReusableSingleThreadedSurroundingList); _ = surroundingGeographicMapCellPositionList
             for index2 := int(surroundingGeographicMapCellPositionList.Size() - 1); index2 >= 0; index2-- {
-                var geographicMapCellPosition IGeographicMapCellPosition = any(surroundingGeographicMapCellPositionList.Get(index2)).(IGeographicMapCellPosition); _ = geographicMapCellPosition
+                var geographicMapCellPosition IGeographicMapCellPosition = func() IGeographicMapCellPosition { value := any(surroundingGeographicMapCellPositionList.Get(index2)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }(); _ = geographicMapCellPosition
                 if !reusableList.Contains(geographicMapCellPosition) && !occupyList.Contains(geographicMapCellPosition) {
                     reusableList.Add(geographicMapCellPosition)
                 }

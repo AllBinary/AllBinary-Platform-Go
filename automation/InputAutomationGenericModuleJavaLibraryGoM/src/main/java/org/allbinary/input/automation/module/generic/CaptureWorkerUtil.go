@@ -66,7 +66,7 @@ func CaptureWorkerUtil_ProcessProfileActionConditions(vector IBasicArrayList, fr
         logUtil.PutF(commonStrings.START, "CaptureWorkerUtil", "processProfileActionConditions")
         var size int = vector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var profileActionConditionInterface ProfileActionScriptConditionInterface = any(vector.Get(index)).(ProfileActionScriptConditionInterface); _ = profileActionConditionInterface
+            var profileActionConditionInterface ProfileActionScriptConditionInterface = func() ProfileActionScriptConditionInterface { value := any(vector.Get(index)); if value == nil { var zero ProfileActionScriptConditionInterface; return zero }; return value.(ProfileActionScriptConditionInterface) }(); _ = profileActionConditionInterface
             if profileActionConditionInterface.ShouldProcess(frame) {
                 profileActionConditionInterface.Process(frame)
             } else {

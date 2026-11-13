@@ -63,8 +63,9 @@ type IStreetAddressesEntity interface {
     SetDefault(value string)
     GetUserName() string
     CreateTableStatement() string
-    CreateTable() string
+    CreateTable_Java() string
     Drop() string
+    DropTable() string
 }
 
 func (this *StreetAddressesEntity) StreetAddressesEntity_() *StreetAddressesEntity {
@@ -122,7 +123,7 @@ func (this *StreetAddressesEntity) Remove(index int) {
             }()
             var whereHashMap *HashMap = StdUtil_GetInstance().CreateHashMap(); _ = whereHashMap
             whereHashMap.Put(UserData_USERNAME, this.UserName)
-            whereHashMap.Put(StreetAddressData_ID, any(fmt.Sprint(index)).(string))
+            whereHashMap.Put(StreetAddressData_ID, func() string { value := any(fmt.Sprint(index)); if value == nil { var zero string; return zero }; return value.(string) }())
             this.AbSqlBean.DeleteWhere(whereHashMap)
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
                 this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, "remove")
@@ -240,7 +241,7 @@ func (this *StreetAddressesEntity) Get_1() IBasicArrayList {
             var addressList IBasicArrayList = this.AbSqlBean.GetRows(keyAndValue); _ = addressList
             var size int = addressList.Size(); _ = size
             for index := int(0); index < size; index++ {
-                var addressHashMap *HashMap = any(addressList.Get(index)).(*HashMap); _ = addressHashMap
+                var addressHashMap *HashMap = func() *HashMap { value := any(addressList.Get(index)); if value == nil { var zero *HashMap; return zero }; return value.(*HashMap) }(); _ = addressHashMap
                 var streetAddress *StreetAddress = NewStreetAddress(addressHashMap); _ = streetAddress
                 if streetAddress != nil {
                     streetAddressVector.Add(streetAddress)
@@ -379,12 +380,17 @@ func (this *StreetAddressesEntity) CreateTableStatement() string {
 }
 
 
-func (this *StreetAddressesEntity) CreateTable() string {
+func (this *StreetAddressesEntity) CreateTable_Java() string {
         return this.AbSqlBean.CreateTable(this.CreateTableStatement())
 }
 
 
 func (this *StreetAddressesEntity) Drop() string {
+        return this.AbSqlBean.DropTable()
+}
+
+
+func (this *StreetAddressesEntity) DropTable() string {
         return this.AbSqlBean.DropTable()
 }
 

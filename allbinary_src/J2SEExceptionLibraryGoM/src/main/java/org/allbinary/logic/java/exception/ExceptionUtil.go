@@ -69,13 +69,11 @@ func NewExceptionUtil() *ExceptionUtil {
 
 func (this *ExceptionUtil) GetStackTrace(e error) string {
         if e != nil {
-            var byteArrayOutputStream *strings.Builder = &strings.Builder{}; _ = byteArrayOutputStream
-            var printStream *PrintStream = byteArrayOutputStream; _ = printStream
-            fmt.Fprintln(printStream, e)
-            var output string = byteArrayOutputStream.String(); _ = output
-            if output != "" {
-                return output
-            }
+            var byteArrayOutputStream *ByteArrayOutputStream = NewByteArrayOutputStream(); _ = byteArrayOutputStream
+            var printStream *PrintStream = NewPrintStream(byteArrayOutputStream); _ = printStream
+            fmt.Fprintln(Java_PrintWriter(printStream), e)
+            var output string = fmt.Sprint(byteArrayOutputStream); _ = output
+            return output
         }
         return this.NONE
 }

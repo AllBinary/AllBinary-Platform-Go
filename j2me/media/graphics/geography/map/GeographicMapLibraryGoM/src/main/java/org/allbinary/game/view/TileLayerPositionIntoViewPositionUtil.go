@@ -53,7 +53,7 @@ func NewTileLayerPositionIntoViewPositionUtil() *TileLayerPositionIntoViewPositi
 
 
 func TileLayerPositionIntoViewPositionUtil_Init(gameCanvasInterface IAllBinaryGameCanvas, viewPosition *TileLayerPositionIntoViewPosition) {
-        var geographicMapCompositeInterface GeographicMapCompositeInterface = any(gameCanvasInterface.GetLayerManager()).(GeographicMapCompositeInterface); _ = geographicMapCompositeInterface
+        var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(gameCanvasInterface.GetLayerManager()); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
         var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
         var tiledLayer IAllBinaryTiledLayer = geographicMapInterface.GetAllBinaryTiledLayer(); _ = tiledLayer
         viewPosition.SetTiledLayer(tiledLayer)

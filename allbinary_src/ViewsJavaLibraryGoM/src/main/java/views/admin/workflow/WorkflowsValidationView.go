@@ -116,3 +116,9 @@ func (this *WorkflowsValidationView) ToValidationInfoNode(document *Document) *N
         return nil
 }
 
+
+// throws Exception
+func (this *WorkflowsValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.WorkFlowsView.GetTransformInfoInterface()
+}
+

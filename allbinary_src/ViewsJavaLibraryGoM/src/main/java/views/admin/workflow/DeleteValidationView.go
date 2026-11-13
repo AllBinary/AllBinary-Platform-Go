@@ -139,3 +139,9 @@ func (this *DeleteValidationView) ToValidationInfoNode(document *Document) *Node
         return nil
 }
 
+
+// throws Exception
+func (this *DeleteValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.WorkFlowView.GetTransformInfoInterface()
+}
+

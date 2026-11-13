@@ -95,9 +95,9 @@ func (this *AbSqlBean) GetField_1(key string, value string, requestedField strin
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
-                this.LogUtil.Put(fmt.Sprint(this.FAILED_SQL_STATEMENT) + sqlStatement, this, this.METHOD_GET_FIELD, e)
+                this.LogUtil.Put(this.FAILED_SQL_STATEMENT + sqlStatement, this, this.METHOD_GET_FIELD, e)
             }
-            tryControl1, tryResult1 = 1, fmt.Sprint(this.FAILED_SQL_STATEMENT) + sqlStatement; return
+            tryControl1, tryResult1 = 1, this.FAILED_SQL_STATEMENT + sqlStatement; return
                 }
             }()
             var field string = this.StringUtil.EMPTY_STRING; _ = field
@@ -150,9 +150,9 @@ func (this *AbSqlBean) GetField_2(keysAndValues *HashMap, requestedField string)
                     _ = e
             var sqlStatement string = fmt.Sprint(stringBuffer); _ = sqlStatement
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
-                this.LogUtil.Put(fmt.Sprint(this.FAILED_SQL_STATEMENT) + sqlStatement, this, this.METHOD_GET_FIELD, e)
+                this.LogUtil.Put(this.FAILED_SQL_STATEMENT + sqlStatement, this, this.METHOD_GET_FIELD, e)
             }
-            tryControl1, tryResult1 = 1, fmt.Sprint(this.FAILED_SQL_STATEMENT) + sqlStatement; return
+            tryControl1, tryResult1 = 1, this.FAILED_SQL_STATEMENT + sqlStatement; return
                 }
             }()
             var field string = this.StringUtil.EMPTY_STRING; _ = field
@@ -162,8 +162,8 @@ func (this *AbSqlBean) GetField_2(keysAndValues *HashMap, requestedField string)
             var key string; _ = key
             var value string; _ = value
             for i := int(0); i < size; i++ {
-                key = any(keyArray[i]).(string)
-                value = any(keysAndValues.Get(key)).(string)
+                key = func() string { value := any(keyArray[i]); if value == nil { var zero string; return zero }; return value.(string) }()
+                value = func() string { value := any(keysAndValues.Get(key)); if value == nil { var zero string; return zero }; return value.(string) }()
                 stringBuffer.Append(key)
                 stringBuffer.Append(this.SqlStrings.EQUAL_QUOTE)
                 stringBuffer.Append(value)
@@ -205,9 +205,9 @@ func (this *AbSqlBean) IsSubsetOfEntry(key string, value string, columnsAndValue
                     _ = e
             var sqlStatement string = fmt.Sprint(stringBuffer); _ = sqlStatement
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
-                this.LogUtil.Put(fmt.Sprint(this.FAILED_SQL_STATEMENT) + sqlStatement, this, this.METHOD_IS_SUBSET_OF_ENTRY, e)
+                this.LogUtil.Put(this.FAILED_SQL_STATEMENT + sqlStatement, this, this.METHOD_IS_SUBSET_OF_ENTRY, e)
             }
-            tryControl1, tryResult1 = 1, fmt.Sprint(this.FAILED_SQL_STATEMENT) + sqlStatement; return
+            tryControl1, tryResult1 = 1, this.FAILED_SQL_STATEMENT + sqlStatement; return
                 }
             }()
             var keyArray []any = columnsAndValues.KeySet().ToArray(); _ = keyArray
@@ -235,7 +235,7 @@ func (this *AbSqlBean) IsSubsetOfEntry(key string, value string, columnsAndValue
                 for i := int(0); i < size2; i++ {
                     columnName = fmt.Sprint(keyArray2[i])
                     field = fmt.Sprint(rset.GetObject(columnName))
-                    if strings.Compare(field, any(columnsAndValues.Get(columnName)).(string)) != 0 {
+                    if strings.Compare(field, func() string { value := any(columnsAndValues.Get(columnName)); if value == nil { var zero string; return zero }; return value.(string) }()) != 0 {
                         tryControl1, tryResult1 = 1, org_Allbinary.Globals.GLOBALS2.NOTASUBSET; return
                     }
                 }

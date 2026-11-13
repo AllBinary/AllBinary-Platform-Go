@@ -83,7 +83,7 @@ func (this *PaymentGatewaysView) ToXmlNode(document *Document) *Node {
             var paymentGatewaysNode *Node = document.CreateElement(PaymentGatewaysData_NAME); _ = paymentGatewaysNode
             var size int = this.PaymentGatewayVector.Size(); _ = size
             for index := int(0); index < size; index++ {
-                var paymentType *BasicPaymentType = any(this.PaymentGatewayVector.Get(index)).(*BasicPaymentType); _ = paymentType
+                var paymentType *BasicPaymentType = func() *BasicPaymentType { value := any(this.PaymentGatewayVector.Get(index)); if value == nil { var zero *BasicPaymentType; return zero }; return value.(*BasicPaymentType) }(); _ = paymentType
                 var hashMap *HashMap = paymentType.ToHashMap(); _ = hashMap
                 hashMap.Put(EntryData_GetInstance().DEFAULT, PaymentTypeUtil_GetInstance().GetDefault(storeName).GetBasicPaymentType().GetName())
                 var paymentGatewayNode *Node = ModDomHelper_CreateNodeWithValueNodes(document, fmt.Sprint(PaymentGatewayData_NAME), hashMap); _ = paymentGatewayNode
@@ -99,7 +99,7 @@ func (this *PaymentGatewaysView) ToXmlNode(document *Document) *Node {
 
 
 func (this *PaymentGatewaysView) AddDomNodeInterfaces() {
-        this.AddDomNodeInterface(any(this).(DomNodeInterface))
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(this); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
 }
 
 

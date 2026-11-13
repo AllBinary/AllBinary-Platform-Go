@@ -69,19 +69,19 @@ func AbFileSystem_GetInstance() *AbFileSystem {
 
 func (this *AbFileSystem) IsDirectoryOrFile(path string) bool {
         var file *File = NewFile(path); _ = file
-        return File_IsDirectory() || file.IsFile()
+        return file.IsDirectory() || file.IsFile()
 }
 
 
 func (this *AbFileSystem) IsDirectory(path string) bool {
-        return File_IsDirectory()
+        return NewFile(path).IsDirectory()
 }
 
 
 func (this *AbFileSystem) GetFilesAsStringArrayForPath(currentDirPath string) []string {
         var file *File = NewFile(currentDirPath); _ = file
-        if File_Exists() {
-            return File_List()
+        if file.Exists() {
+            return file.List()
         } else {
             return StringUtil_GetInstance().GetArrayInstance()
         }
@@ -122,7 +122,7 @@ func (this *AbFileSystem) ReadAsString_2(fileName string, bytes []int8) string {
             closeable = idFile
             var size int = idFile.Read(bytes); _ = size
             if size > 0 {
-                tryControl1, tryResult1 = 1, string(bytes[0:0 + size]); return
+                tryControl1, tryResult1 = 1, Java_StringFromBytes(bytes[0:0 + size]); return
             }
             return
         }(); tryControl1 == 1 {
@@ -143,7 +143,7 @@ func (this *AbFileSystem) Close(closeable any) bool {
                 }
             }()
             if closeable != nil {
-                var inputStream IInputStream = (any(closeable).(IInputStream)); _ = inputStream
+                var inputStream IInputStream = (func() IInputStream { value := any(closeable); if value == nil { var zero IInputStream; return zero }; return value.(IInputStream) }()); _ = inputStream
                 inputStream.Close()
             }
             tryControl1, tryResult1 = 1, true; return

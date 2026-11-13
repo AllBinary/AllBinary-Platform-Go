@@ -77,7 +77,7 @@ func DocumentToNode_Remove(documentString string, start string, end string) stri
         var startIndex int; _ = startIndex
         for (func() int { startIndex = strings.Index(documentString, string(start)); return startIndex }()) != -1 {
             if startIndex >= 0 {
-                var endIndex int = documentString.IndexOf(end, startIndex); _ = endIndex
+                var endIndex int = Java_StringIndexOf(documentString, string(end), startIndex); _ = endIndex
                 if endIndex >= 0 {
                     var startString string = documentString[0:startIndex]; _ = startString
                     var resultString string = documentString[endIndex + 1:]; _ = resultString

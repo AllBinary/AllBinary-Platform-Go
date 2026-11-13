@@ -42,8 +42,10 @@ var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
 
+type KeyFactoryInitializer_Init = Init
+
 type KeyFactoryInitializer struct {
-    Init
+    KeyFactoryInitializer_Init
     LogUtil *LogUtil
 }
 
@@ -54,7 +56,7 @@ func (this *KeyFactoryInitializer) initFields() {
 
 func NewKeyFactoryInitializer() *KeyFactoryInitializer {
     this := &KeyFactoryInitializer{}
-    this.Init = *NewInit()
+    this.KeyFactoryInitializer_Init = *NewInit()
     this.initFields()
     return this
 }

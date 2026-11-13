@@ -52,7 +52,7 @@ type StoreThemeCategoryPathValidationView struct {
 
 func NewStoreThemeCategoryPathValidationView(categoryInterface StoreThemeCategoryInterface) *StoreThemeCategoryPathValidationView {
     this := &StoreThemeCategoryPathValidationView{}
-        this.StoreThemeCategoryPathView = *NewStoreThemeCategoryPathView(any(categoryInterface).(StoreThemeCategoryInterface))
+        this.StoreThemeCategoryPathView = *NewStoreThemeCategoryPathView(func() StoreThemeCategoryInterface { value := any(categoryInterface); if value == nil { var zero StoreThemeCategoryInterface; return zero }; return value.(StoreThemeCategoryInterface) }())
     return this
 }
 

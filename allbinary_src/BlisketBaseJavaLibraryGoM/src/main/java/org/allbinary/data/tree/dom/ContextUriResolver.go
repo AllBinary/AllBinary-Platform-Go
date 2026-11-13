@@ -77,9 +77,9 @@ func (this *ContextUriResolver) Resolve(href string, base string) *Source {
                 }
             }()
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-            stringBuffer.Append(URLGLOBALS.GetMainPath())
-            stringBuffer.Append(FREEBLISKET_PATH_GLOBALS.GetInstance().XSLPATH)
-            stringBuffer.Append(FREEBLISKET_PATH_GLOBALS.GetInstance().INSTALLPATH)
+            stringBuffer.Append(URLGLOBALS_GetMainPath())
+            stringBuffer.Append(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH)
+            stringBuffer.Append(FREEBLISKET_PATH_GLOBALS_GetInstance().INSTALLPATH)
             stringBuffer.Append(AbPathData_GetInstance().SEPARATOR)
             stringBuffer.Append(href)
             var fileAbPath IAbPath = NewAbFilePath(fmt.Sprint(stringBuffer)); _ = fileAbPath
@@ -92,7 +92,7 @@ func (this *ContextUriResolver) Resolve(href string, base string) *Source {
                 stringBuffer.Append(this.UriResolverStrings.NEW_PATH)
                 stringBuffer.Append(fmt.Sprint(fileAbPath))
                 stringBuffer.Append(this.UriResolverStrings.NOTE)
-                stringBuffer.Append(FREEBLISKET_PATH_GLOBALS.GetInstance().XSLPATH)
+                stringBuffer.Append(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH)
                 stringBuffer.Append(this.UriResolverStrings.URL_GLOBAL)
                 stringBuffer.Append(this.UriResolverStrings.REQUIRED_EXTENSION)
                 stringBuffer.Append(this.BasicURIResolver.GetExtension())
@@ -116,7 +116,7 @@ func (this *ContextUriResolver) ToString() string {
             tryControl1, tryResult1 = 1, "ContextUriResolver - Does not work without webapp path should be changed"; return
                 }
             }()
-            tryControl1, tryResult1 = 1, URLGLOBALS.GetMainPath() + FREEBLISKET_PATH_GLOBALS.GetInstance().INSTALLPATH + this.UriResolverStrings.IMPORT_URL; return
+            tryControl1, tryResult1 = 1, URLGLOBALS_GetMainPath() + fmt.Sprint(FREEBLISKET_PATH_GLOBALS_GetInstance().INSTALLPATH) + fmt.Sprint(this.UriResolverStrings.IMPORT_URL); return
             return
         }(); tryControl1 == 1 {
             return tryResult1

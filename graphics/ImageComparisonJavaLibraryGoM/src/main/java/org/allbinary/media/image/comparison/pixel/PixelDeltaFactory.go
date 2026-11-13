@@ -67,7 +67,7 @@ func init() {
                 }
             }()
             logUtil.PutF(commonStrings.START, instance, STATIC_BLOCK)
-            PixelDeltaFactory_CacheInterface = any(CacheInterfaceFactory_GetInstance(CacheTypeFactory_GetInstance().CACHE, CachePolicyFactory_GetInstance().THIRTY_MINUTES_TEN_THOUSAND_MAX)).(AutomaticCacheInterface)
+            PixelDeltaFactory_CacheInterface = func() AutomaticCacheInterface { value := any(CacheInterfaceFactory_GetInstance(CacheTypeFactory_GetInstance().CACHE, CachePolicyFactory_GetInstance().THIRTY_MINUTES_TEN_THOUSAND_MAX)); if value == nil { var zero AutomaticCacheInterface; return zero }; return value.(AutomaticCacheInterface) }()
             logUtil.PutF(commonStrings.END, instance, STATIC_BLOCK)
             return
         }(); tryControl1 == 1 {
@@ -87,7 +87,7 @@ func NewPixelDeltaFactory() *PixelDeltaFactory {
 func PixelDeltaFactory_GetInstance(x int, y int, rgb1 int, rgb2 int) *PixelDelta {
         var point IGPoint = PointFactory_GetInstance().CreateXY(x, y); _ = point
         var colorDelta *ColorDelta = ColorDeltaFactory_GetInstance(rgb1, rgb2); _ = colorDelta
-        var pixelDelta *PixelDelta = any(PixelDeltaFactory_CacheInterface.Get(PixelDelta_GetKey(point, colorDelta))).(*PixelDelta); _ = pixelDelta
+        var pixelDelta *PixelDelta = func() *PixelDelta { value := any(PixelDeltaFactory_CacheInterface.Get(PixelDelta_GetKey(point, colorDelta))); if value == nil { var zero *PixelDelta; return zero }; return value.(*PixelDelta) }(); _ = pixelDelta
         if pixelDelta == nil {
             pixelDelta = NewPixelDelta(point, colorDelta)
         }

@@ -65,7 +65,7 @@ func PlatformFormInputMappingFactory_GetInstance() *PlatformFormInputMappingFact
         if PlatformFormInputMappingFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
             PlatformFormInputMappingFactory_Instance = NewPlatformFormInputMappingFactory()
         }
-        return any(PlatformFormInputMappingFactory_Instance).(*PlatformFormInputMappingFactory)
+        return func() *PlatformFormInputMappingFactory { value := any(PlatformFormInputMappingFactory_Instance); if value == nil { var zero *PlatformFormInputMappingFactory; return zero }; return value.(*PlatformFormInputMappingFactory) }()
 }
 
 

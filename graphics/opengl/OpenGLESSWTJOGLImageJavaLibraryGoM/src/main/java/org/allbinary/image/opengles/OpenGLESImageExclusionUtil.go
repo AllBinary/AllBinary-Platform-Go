@@ -76,7 +76,7 @@ func (this *OpenGLESImageExclusionUtil) IsCustomScaling(image IImage) bool {
             var size int = this.List.Size(); _ = size
             var name string; _ = name
             for index := int(0); index < size; index++ {
-                name = any(this.List.Get(index)).(string)
+                name = func() string { value := any(this.List.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }()
                 if strings.HasPrefix(imageName, name) {
                     isNormalScaling = true
                 }

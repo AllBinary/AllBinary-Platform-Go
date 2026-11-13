@@ -56,7 +56,7 @@ func NewImageFileFilter() *ImageFileFilter {
 
 
 func (this *ImageFileFilter) Accept(f *File) bool {
-        if File_IsDirectory() {
+        if f.IsDirectory() {
             return true
         }
         var s string = f.GetName(); _ = s

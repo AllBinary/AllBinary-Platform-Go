@@ -111,8 +111,8 @@ func (this *RotationSpriteImageJPanel) Process() {
                     var imageProcessorInput *ImageProcessorInput = this.GetImageProcessorInput(); _ = imageProcessorInput
                     var bufferedImageArray []*BufferedImage = imageProcessorInput.GetBufferedImageArray(); _ = bufferedImageArray
                     for index := int(0); index < len(bufferedImageArray); index++ {
-                        var totalFrames int = fmt.Sprint(any(this.TotalFramesJComboBox.GetSelectedItem()).(string)); _ = totalFrames
-                        var totalAngle int = fmt.Sprint(any(this.TotalAngleJComboBox.GetSelectedItem()).(string)); _ = totalAngle
+                        var totalFrames int = Java_ParseInt(func() string { value := any(this.TotalFramesJComboBox.GetSelectedItem()); if value == nil { var zero string; return zero }; return value.(string) }()); _ = totalFrames
+                        var totalAngle int = Java_ParseInt(func() string { value := any(this.TotalAngleJComboBox.GetSelectedItem()); if value == nil { var zero string; return zero }; return value.(string) }()); _ = totalAngle
                         generatedBufferedImageArray = ImageJ2SERotationUtil_GetInstance().GetRotatedImages(bufferedImageArray[index], totalFrames, totalAngle)
                         this.Result = ImageJ2SERotationUtil_GetInstance().CreateSpriteImage(generatedBufferedImageArray)
                         this.GetParent().Repaint()
@@ -124,7 +124,7 @@ func (this *RotationSpriteImageJPanel) Process() {
                             logUtil.PutF("New File Path: " + filePath, this, this.CommonStrings.RUN)
                             file = NewFile(filePath)
                         }
-                        var isWritten bool = ImageIO_Write(any(this.Result).(*RenderedImage), this.ImageStrings.PNG, file); _ = isWritten
+                        var isWritten bool = ImageIO_Write(func() *RenderedImage { value := any(this.Result); if value == nil { var zero *RenderedImage; return zero }; return value.(*RenderedImage) }(), this.ImageStrings.PNG, file); _ = isWritten
                         logUtil.PutF("File: " + fmt.Sprint(file) + " Wrote: " + fmt.Sprint(isWritten), this, this.CommonStrings.RUN)
                     }
                     return

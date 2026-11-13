@@ -136,7 +136,7 @@ func (this *LogFormatUtil) GetO(exception any) string {
             }
             stringBuffer.Append(this.STACK_TRACE)
             if exception != this.NullUtil.NULL_OBJECT {
-                stringBuffer.Append(this.ExceptionUtil.GetStackTrace(any(exception).(error)))
+                stringBuffer.Append(this.ExceptionUtil.GetStackTrace(func() error { value := any(exception); if value == nil { var zero error; return zero }; return value.(error) }()))
             } else {
                 stringBuffer.Append(this.StringUtil.NULL_STRING)
             }

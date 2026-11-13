@@ -102,7 +102,7 @@ func NewTransformHttpRequestDocument_1(pageContext *PageContext, weblisketSessio
             panic(e)
                 }
             }()
-            var contentType string = AcceptableResponseGenerator_GetInstance().Get(any(pageContext.GetRequest()).(*HttpServletRequest)); _ = contentType
+            var contentType string = AcceptableResponseGenerator_GetInstance().Get(func() *HttpServletRequest { value := any(pageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()); _ = contentType
             this.Document = DomDocumentHelper_Create()
             var contentTypeNode *Node = this.Document.CreateElement(contentType); _ = contentTypeNode
             var languageTypeNode *Node = this.Document.CreateElement(TransformHttpRequestDocument_Language); _ = languageTypeNode
@@ -116,7 +116,7 @@ func NewTransformHttpRequestDocument_1(pageContext *PageContext, weblisketSessio
             }
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }
@@ -147,7 +147,7 @@ func NewTransformHttpRequestDocument_2(searchRequest *SearchRequest) *TransformH
             this.Document.AppendChild(contentTypeNode)
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }

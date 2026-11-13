@@ -77,7 +77,7 @@ func (this *SpecialItemsHelper) Create() string {
             tryControl1, tryResult1 = 1, error_; return
                 }
             }()
-            var success string = SpecialItemsEntityFactory_GetInstance().GetSpecialItemsEntityInstance().CreateTable(); _ = success
+            var success string = SpecialItemsEntityFactory_GetInstance().GetSpecialItemsEntityInstance().CreateTable_Java(); _ = success
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "create()")
             }

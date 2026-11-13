@@ -90,8 +90,23 @@ func (this *NullInputRobot) KeyRelease(keycode int) {
 }
 
 
-func (this *NullInputRobot) MouseMove(x int, y int) {
+func (this *NullInputRobot) MouseMove_1(x int, y int) {
         this.LogUtil.PutF("X: " + fmt.Sprint(x) + " Y: " + fmt.Sprint(y), this, "mouseMove")
+}
+
+// Java overloads of NullInputRobot.mouseMove
+func (this *NullInputRobot) MouseMove(args ...any) {
+    for pass := 0; pass < 2; pass++ {
+        if len(args) == 2 && Java_IsArg[int](args[0], pass) && Java_IsArg[int](args[1], pass) {
+            this.MouseMove_1(Java_Arg[int](args[0]), Java_Arg[int](args[1]))
+            return
+        }
+        if len(args) == 1 && Java_IsArg[*Point](args[0], pass) {
+            this.MouseMove_2(Java_Arg[*Point](args[0]))
+            return
+        }
+    }
+    this.AbstractInputRobot.MouseMove(args...)
 }
 
 
@@ -151,5 +166,37 @@ func (this *NullInputRobot) String() string {
 
 
 func (this *NullInputRobot) WaitForIdle() {
+}
+
+
+func (this *NullInputRobot) MouseMove_2(point *Point) {
+        this.AbstractInputRobot.MouseMove(point)
+}
+
+
+// throws Exception
+func (this *NullInputRobot) MouseMoveToTarget_1(rectangle *Rectangle) {
+        this.AbstractInputRobot.MouseMoveToTarget(rectangle)
+}
+
+// Java overloads of NullInputRobot.mouseMoveToTarget
+func (this *NullInputRobot) MouseMoveToTarget(args ...any) {
+    for pass := 0; pass < 2; pass++ {
+        if len(args) == 1 && Java_IsArg[*Rectangle](args[0], pass) {
+            this.MouseMoveToTarget_1(Java_Arg[*Rectangle](args[0]))
+            return
+        }
+        if len(args) == 3 && Java_IsArg[*Rectangle](args[0], pass) && Java_IsArg[int](args[1], pass) && Java_IsArg[int](args[2], pass) {
+            this.MouseMoveToTarget_2(Java_Arg[*Rectangle](args[0]), Java_Arg[int](args[1]), Java_Arg[int](args[2]))
+            return
+        }
+    }
+    this.AbstractInputRobot.MouseMoveToTarget(args...)
+}
+
+
+// throws Exception
+func (this *NullInputRobot) MouseMoveToTarget_2(rectangle *Rectangle, x int, y int) {
+        this.AbstractInputRobot.MouseMoveToTarget(rectangle, x, y)
 }
 

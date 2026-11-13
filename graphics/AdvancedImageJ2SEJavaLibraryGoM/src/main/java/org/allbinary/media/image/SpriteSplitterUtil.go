@@ -114,9 +114,9 @@ func (this *SpriteSplitterUtil) Process(imageProcessorInput *ImageProcessorInput
                 }
                 this.LogUtil.PutF("Processing Rows from Cells", this, this.CommonStrings.RUN)
                 var imageUnifierProperties *ImageUnifierProperties = NewImageUnifierProperties(); _ = imageUnifierProperties
-                imageUnifierProperties.SetRows(fmt.Sprint(1))
-                imageUnifierProperties.SetColumns(fmt.Sprint(columns))
-                var imageUnifierCell *ImageUnifierCell = NewImageUnifierCell(fmt.Sprint(cellWidth - (2 * widthReduction)), fmt.Sprint(cellHeight - (2 * heightReduction))); _ = imageUnifierCell
+                imageUnifierProperties.SetRows(int(1))
+                imageUnifierProperties.SetColumns(int(columns))
+                var imageUnifierCell *ImageUnifierCell = NewImageUnifierCell(int(cellWidth - (2 * widthReduction)), int(cellHeight - (2 * heightReduction))); _ = imageUnifierCell
                 imageUnifierProperties.SetImageUnifierCell(imageUnifierCell)
                 for index2 := int(0); index2 < rows; index2++ {
                     y = cellHeight * index2
@@ -153,9 +153,9 @@ func (this *SpriteSplitterUtil) Process(imageProcessorInput *ImageProcessorInput
                     }
                 }
                 var imageUnifierProperties *ImageUnifierProperties = NewImageUnifierProperties(); _ = imageUnifierProperties
-                imageUnifierProperties.SetRows(fmt.Sprint(1))
-                imageUnifierProperties.SetColumns(fmt.Sprint(columns))
-                var imageUnifierCell *ImageUnifierCell = NewImageUnifierCell(fmt.Sprint(cellWidth - (2 * widthReduction)) + increaseWidth, fmt.Sprint(cellHeight - (2 * heightReduction) + increaseHeight)); _ = imageUnifierCell
+                imageUnifierProperties.SetRows(int(1))
+                imageUnifierProperties.SetColumns(int(columns))
+                var imageUnifierCell *ImageUnifierCell = NewImageUnifierCell(int(cellWidth - (2 * widthReduction)) + increaseWidth, int(cellHeight - (2 * heightReduction) + increaseHeight)); _ = imageUnifierCell
                 imageUnifierProperties.SetImageUnifierCell(imageUnifierCell)
                 this.LogUtil.PutF("Processing Rows from Cells for each Direction", this, this.CommonStrings.RUN)
                 for index2 := int(0); index2 < rows; index2++ {

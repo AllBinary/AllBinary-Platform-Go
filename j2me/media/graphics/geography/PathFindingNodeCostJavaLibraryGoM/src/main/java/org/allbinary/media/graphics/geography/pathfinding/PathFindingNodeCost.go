@@ -95,11 +95,11 @@ func (this *PathFindingNodeCost) ToString() string {
         stringBuffer.Append(fmt.Sprint(this.GetPathFindingNodeCostInfo()))
         stringBuffer.Append(" Path: ")
         stringBuffer.Append(fmt.Sprint(this.GeographicMapCellPosition))
-        var pathFindingNode IPathFindingNode = any(this.Parent).(IPathFindingNode); _ = pathFindingNode
+        var pathFindingNode IPathFindingNode = func() IPathFindingNode { value := any(this.Parent); if value == nil { var zero IPathFindingNode; return zero }; return value.(IPathFindingNode) }(); _ = pathFindingNode
         for pathFindingNode != nil {
             stringBuffer.Append(fmt.Sprint(pathFindingNode.PathFindingNode_().GeographicMapCellPosition))
             stringBuffer.Append(this.CommonSeps.SPACE)
-            pathFindingNode = any(pathFindingNode.PathFindingNode_().Parent).(IPathFindingNode)
+            pathFindingNode = func() IPathFindingNode { value := any(pathFindingNode.PathFindingNode_().Parent); if value == nil { var zero IPathFindingNode; return zero }; return value.(IPathFindingNode) }()
         }
         return fmt.Sprint(stringBuffer)
 }

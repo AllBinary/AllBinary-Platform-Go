@@ -116,7 +116,7 @@ func (this *FileUtil) Write_2(inputStream IInputStream, dataOutputStream *AbData
             defer func() {
             StreamUtil_GetInstance().Close(dataOutputStream)
             }()
-            dataOutputStream = any(StreamUtil_GetInstance().Get(inputStream, dataOutputStream, make([]int8, 16384))).(*AbDataOutputStream)
+            dataOutputStream = func() *AbDataOutputStream { value := any(StreamUtil_GetInstance().Get(inputStream, dataOutputStream, make([]int8, 16384))); if value == nil { var zero *AbDataOutputStream; return zero }; return value.(*AbDataOutputStream) }()
             dataOutputStream.Flush()
             return
         }(); tryControl1 == 1 {
@@ -131,7 +131,7 @@ func (this *FileUtil) Write_3(inputStream IInputStream, dataOutputStream *AbData
             defer func() {
             StreamUtil_GetInstance().Close(dataOutputStream)
             }()
-            dataOutputStream = any(StreamUtil_GetInstance().Get(inputStream, dataOutputStream, buffer)).(*AbDataOutputStream)
+            dataOutputStream = func() *AbDataOutputStream { value := any(StreamUtil_GetInstance().Get(inputStream, dataOutputStream, buffer)); if value == nil { var zero *AbDataOutputStream; return zero }; return value.(*AbDataOutputStream) }()
             dataOutputStream.Flush()
             return
         }(); tryControl1 == 1 {
@@ -147,7 +147,7 @@ func (this *FileUtil) Copy_1(dataInputStream IAbFileInputStream, dataOutputStrea
             StreamUtil_GetInstance().Close(dataOutputStream)
             StreamUtil_GetInstance().Close(dataInputStream)
             }()
-            dataOutputStream = any(StreamUtil_GetInstance().Get(dataInputStream, dataOutputStream, make([]int8, 16384))).(*AbDataOutputStream)
+            dataOutputStream = func() *AbDataOutputStream { value := any(StreamUtil_GetInstance().Get(dataInputStream, dataOutputStream, make([]int8, 16384))); if value == nil { var zero *AbDataOutputStream; return zero }; return value.(*AbDataOutputStream) }()
             dataOutputStream.Flush()
             return
         }(); tryControl1 == 1 {
@@ -159,7 +159,8 @@ func (this *FileUtil) Copy_1(dataInputStream IAbFileInputStream, dataOutputStrea
 func (this *FileUtil) Copy(args ...any) any {
     for pass := 0; pass < 2; pass++ {
         if len(args) == 2 && Java_IsArg[IAbFileInputStream](args[0], pass) && Java_IsArg[*AbDataOutputStream](args[1], pass) {
-            return this.Copy_1(Java_Arg[IAbFileInputStream](args[0]), Java_Arg[*AbDataOutputStream](args[1]))
+            this.Copy_1(Java_Arg[IAbFileInputStream](args[0]), Java_Arg[*AbDataOutputStream](args[1]))
+            return nil
         }
         if len(args) == 2 && Java_IsArg[IAbPath](args[0], pass) && Java_IsArg[IAbPath](args[1], pass) {
             return this.Copy_2(Java_Arg[IAbPath](args[0]), Java_Arg[IAbPath](args[1]))
@@ -173,7 +174,7 @@ func (this *FileUtil) Copy(args ...any) any {
 func (this *FileUtil) FixPath(file *AbFile, path IAbPath, realPath IAbPath, cloud string) IAbPath {
         var beginIndex int = strings.Index(file.GetPath(), string(cloud)) + len(cloud); _ = beginIndex
         var endIndex int = strings.Index(file.GetPath(), string(file.GetName())); _ = endIndex
-        var fixedPathString string = fmt.Sprint(realPath.ToFileSystemString()) + file.GetPath()[beginIndex:endIndex]; _ = fixedPathString
+        var fixedPathString string = realPath.ToFileSystemString() + file.GetPath()[beginIndex:endIndex]; _ = fixedPathString
         var fixedPath IAbPath = NewAbPath(fixedPathString, StringUtil_GetInstance().EMPTY_STRING); _ = fixedPath
         this.Directory.Create(fixedPath)
         var string_ string = fixedPath.ToFileSystemString(); _ = string_
@@ -403,7 +404,7 @@ func (this *FileUtil) CopyFile_2(fromFile *AbFile, toFile *AbFile, overwriteNewe
                 tryControl1 = 1; return
             }
             var dataOutputStream *AbDataOutputStream = DataOutputStreamFactory_GetInstance().GetInstanceForAbFile(toFile); _ = dataOutputStream
-            var fileInputStream IAbFileInputStream = NewAbFileInputStream(fromFile); _ = fileInputStream
+            var fileInputStream IAbFileInputStream = AbFileInputStream_CreateFromAbFile(fromFile); _ = fileInputStream
             this.Copy(fileInputStream, dataOutputStream)
             return
         }(); tryControl1 == 1 {
@@ -431,7 +432,7 @@ func FileUtil_GetNewDirectory(fromFile *AbFile) string {
 func (this *FileUtil) CopyDirectoryPortion(fromDirectoryAbPath IAbPath, toDirectoryAbPath IAbPath, overwriteNewer bool, overwriteAll bool, current int, total int) {
         var file *AbFile = AbFile_CreateAbFileFromAbPath(fromDirectoryAbPath); _ = file
         if !file.IsDirectory() {
-            panic(errors.New(fmt.Sprint("Not a directory: " + fmt.Sprint(file.GetPath()))))
+            panic(errors.New(fmt.Sprint("Not a directory: " + file.GetPath())))
         }
         var fileList IBasicArrayList = this.Directory.Search(file, true); _ = fileList
         var size int = fileList.Size(); _ = size
@@ -455,15 +456,15 @@ func (this *FileUtil) CopyDirectoryPortion(fromDirectoryAbPath IAbPath, toDirect
         }
         var nextFile *AbFile; _ = nextFile
         for index := int(start); index < end; index++ {
-            nextFile = any(fileList.Get(index)).(*AbFile)
+            nextFile = func() *AbFile { value := any(fileList.Get(index)); if value == nil { var zero *AbFile; return zero }; return value.(*AbFile) }()
             if nextFile.IsDirectory() {
             } else {
                 var path string = NewAbPath(nextFile.GetPath(), StringUtil_GetInstance().EMPTY_STRING).GetPath(); _ = path
                 var beginIndex int = len(fromDirectoryAbPath.GetPath()); _ = beginIndex
-                if path.IndexOf(URLGLOBALS.GetWebappPath()) < 0 {
-                    beginIndex -= len(NewAbPath(URLGLOBALS.GetWebappPath(), StringUtil_GetInstance().EMPTY_STRING).GetPath())
+                if strings.Index(path, string(URLGLOBALS_GetWebappPath())) < 0 {
+                    beginIndex -= len(NewAbPath(URLGLOBALS_GetWebappPath(), StringUtil_GetInstance().EMPTY_STRING).GetPath())
                 }
-                var newPath string = fmt.Sprint(toDirectoryAbPath.ToFileSystemString()) + path.Substring(beginIndex); _ = newPath
+                var newPath string = toDirectoryAbPath.ToFileSystemString() + path[beginIndex:]; _ = newPath
                 var toFile *AbFile = AbFile_CreateAbFileFromAbPath(NewAbPath(newPath, StringUtil_GetInstance().EMPTY_STRING)); _ = toFile
                 this.CopyFile(nextFile, toFile, overwriteNewer, overwriteAll)
             }
@@ -498,7 +499,7 @@ func (this *FileUtil) CopyDirectory(fromFile *AbFile, to *AbFile) {
                 this.LogUtil.PutF(fmt.Sprint(stringBuffer), FileUtil_GetInstance(), "copyDirectory")
             }
             var newDirectory string = FileUtil_GetNewDirectory(fromFile); _ = newDirectory
-            var newDirectoryAbPath IAbPath = NewAbPath(fmt.Sprint(to.GetPath() + AbPathData_GetInstance().SEPARATOR) + newDirectory, StringUtil_GetInstance().EMPTY_STRING); _ = newDirectoryAbPath
+            var newDirectoryAbPath IAbPath = NewAbPath(to.GetPath() + fmt.Sprint(AbPathData_GetInstance().SEPARATOR) + newDirectory, StringUtil_GetInstance().EMPTY_STRING); _ = newDirectoryAbPath
             if !this.Directory.Create(newDirectoryAbPath) {
                 panic(errors.New(fmt.Sprint("Failed to create directory: " + fmt.Sprint(newDirectoryAbPath))))
             }

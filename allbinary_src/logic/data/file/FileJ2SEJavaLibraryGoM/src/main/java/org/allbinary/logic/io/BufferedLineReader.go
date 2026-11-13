@@ -70,6 +70,12 @@ func (this *BufferedLineReader) ReadLine() string {
 }
 
 
+// throws Exception
+func (this *BufferedLineReader) Ready() bool {
+        return this.TmpIn.Ready()
+}
+
+
 func (this *BufferedLineReader) GetSize() int64 {
         return 0
 }

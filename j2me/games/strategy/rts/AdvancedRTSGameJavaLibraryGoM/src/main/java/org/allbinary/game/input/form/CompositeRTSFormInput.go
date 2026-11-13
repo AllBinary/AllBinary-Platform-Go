@@ -73,7 +73,7 @@ func NewCompositeRTSFormInput(groupInterface []*Group, isPrimaryWaypointCreator 
 // throws Exception
 func (this *CompositeRTSFormInput) SetAllBinaryGameLayerManager(allBinaryGameLayerManager IAllBinaryGameLayerManager) {
         this.RTSFormInput.SetAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        var geographicMapCompositeInterface GeographicMapCompositeInterface = any(allBinaryGameLayerManager).(GeographicMapCompositeInterface); _ = geographicMapCompositeInterface
+        var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(allBinaryGameLayerManager); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
         var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
         var size int = len(this.RtsFormInputArray); _ = size
         for index := int(0); index < size; index++ {

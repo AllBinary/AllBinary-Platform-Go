@@ -198,7 +198,7 @@ func (this *GenericProfileActionsJPanel) UpdateProfileActionUI(profileActionName
             this.SetGenericProfileActionJPanel(NewGenericProfileActionJPanel())
             this.GetGenericProfileActionJPanel().SetGenericProfileAction(genericProfileAction)
             this.GetGenericProfileActionJPanel().UpdateProfileActionUI()
-            var layout *GroupLayout = any(this.BlankGenericProfileActionJPanel.GetLayout()).(*GroupLayout); _ = layout
+            var layout *GroupLayout = func() *GroupLayout { value := any(this.BlankGenericProfileActionJPanel.GetLayout()); if value == nil { var zero *GroupLayout; return zero }; return value.(*GroupLayout) }(); _ = layout
             layout.SetHorizontalGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGap(0, 395, Short_MAX_VALUE).AddComponent(this.GetGenericProfileActionJPanel(), javax_Swing.GroupLayout.PREFERRED_SIZE, javax_Swing.GroupLayout.DEFAULT_SIZE, javax_Swing.GroupLayout.PREFERRED_SIZE))
             layout.SetVerticalGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGap(0, 256, Short_MAX_VALUE).AddComponent(this.GetGenericProfileActionJPanel(), javax_Swing.GroupLayout.PREFERRED_SIZE, javax_Swing.GroupLayout.DEFAULT_SIZE, javax_Swing.GroupLayout.PREFERRED_SIZE))
             this.LogUtil.PutF("Setting Configuration Profile Actions JPanel", this, "genericProfileActionsJListValueChanged")
@@ -215,7 +215,7 @@ func (this *GenericProfileActionsJPanel) GenericProfileActionsJListValueChanged(
             this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "genericProfileActionsJListValueChanged", e)
                 }
             }()
-            var profileActionNameString string = any(this.GenericProfileActionsJList.GetSelectedValue()).(string); _ = profileActionNameString
+            var profileActionNameString string = func() string { value := any(this.GenericProfileActionsJList.GetSelectedValue()); if value == nil { var zero string; return zero }; return value.(string) }(); _ = profileActionNameString
             this.UpdateProfileActionUI(profileActionNameString)
             return
         }(); tryControl1 == 1 {
@@ -257,7 +257,7 @@ func (this *GenericProfileActionsJPanel) DeleteActionJButtonActionPerformed(evt 
             }()
             var anyType []any = this.GenericProfileActionsJList.GetSelectedValues(); _ = anyType
             for index := int(0); index < len(anyType); index++ {
-                var nextSelectedValueString string = any(anyType[index]).(string); _ = nextSelectedValueString
+                var nextSelectedValueString string = func() string { value := any(anyType[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = nextSelectedValueString
                 this.GetGenericProfileActions().Remove(nextSelectedValueString)
             }
             this.SelectFirstElement()
@@ -273,7 +273,7 @@ func (this *GenericProfileActionsJPanel) SelectFirstElement() {
         this.SetModel()
         if this.GenericProfileActionsJList.GetModel().GetSize() > 0 {
             this.GenericProfileActionsJList.SetSelectedValue(this.GenericProfileActionsJList.GetModel().GetElementAt(0), true)
-            this.UpdateProfileActionUI(any(this.GenericProfileActionsJList.GetModel().GetElementAt(0)).(string))
+            this.UpdateProfileActionUI(func() string { value := any(this.GenericProfileActionsJList.GetModel().GetElementAt(0)); if value == nil { var zero string; return zero }; return value.(string) }())
         } else {
             this.BlankGenericProfileActionJPanel.RemoveAll()
             this.BlankGenericProfileActionJPanel.Repaint()

@@ -64,8 +64,8 @@ func NewStoreFrontInventoryStatistics(storeFrontInterface StoreFrontInterface) *
         var itemVector IBasicArrayList = inventoryEntityInterface.GetItems(storeFrontInterface); _ = itemVector
         var size int = itemVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var itemInterface ItemInterface = any(itemVector.Get(index)).(ItemInterface); _ = itemInterface
-            var numberInStock int = int(fmt.Sprint(itemInterface.GetNumber())); _ = numberInStock
+            var itemInterface ItemInterface = func() ItemInterface { value := any(itemVector.Get(index)); if value == nil { var zero ItemInterface; return zero }; return value.(ItemInterface) }(); _ = itemInterface
+            var numberInStock int = int(Java_ParseInt(itemInterface.GetNumber())); _ = numberInStock
             this.TotalNumberOfItems = this.TotalNumberOfItems + int64(numberInStock)
             var itemPriceMoney *Money = itemInterface.GetPrice(); _ = itemPriceMoney
             itemPriceMoney.Multiply(numberInStock)

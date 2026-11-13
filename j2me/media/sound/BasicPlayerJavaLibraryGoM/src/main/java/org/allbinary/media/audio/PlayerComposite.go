@@ -46,12 +46,12 @@ var _ = unicode.IsDigit
 type PlayerComposite struct {
     LogUtil *LogUtil
     CommonStrings *CommonStrings
-    Player *Player
+    Player Player
     TimeElapsedHelper ITimeDelayHelper
     GameTickTimeDelayHelper *GameTickTimeDelayHelper
 }
 
-// Implements Controllable, *Player
+// Implements Controllable, Player
 
 
 func (this *PlayerComposite) initFields() {
@@ -63,7 +63,7 @@ func (this *PlayerComposite) initFields() {
 }
 
 
-func NewPlayerComposite(player *Player, repeatTime int) *PlayerComposite {
+func NewPlayerComposite(player Player, repeatTime int) *PlayerComposite {
     this := &PlayerComposite{}
     this.initFields()
         this.Player = player
@@ -218,12 +218,12 @@ func (this *PlayerComposite) GetControls() []Control {
 
 
 func (this *PlayerComposite) SetVolume(leftVolume int, rightVolume int) {
-        var controllable2 Controllable2 = (any(this.Player).(Controllable2)); _ = controllable2
+        var controllable2 Controllable2 = (func() Controllable2 { value := any(this.Player); if value == nil { var zero Controllable2; return zero }; return value.(Controllable2) }()); _ = controllable2
         controllable2.SetVolume(leftVolume, rightVolume)
 }
 
 
-func (this *PlayerComposite) GetPlayerP() *Player {
+func (this *PlayerComposite) GetPlayerP() Player {
         return this.Player
 }
 

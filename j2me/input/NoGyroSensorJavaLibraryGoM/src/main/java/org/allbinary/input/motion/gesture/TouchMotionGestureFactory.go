@@ -83,7 +83,7 @@ func TouchMotionGestureFactory_GetInstance() *TouchMotionGestureFactory {
         if TouchMotionGestureFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
             TouchMotionGestureFactory_Instance = NewTouchMotionGestureFactory()
         }
-        return any(TouchMotionGestureFactory_Instance).(*TouchMotionGestureFactory)
+        return func() *TouchMotionGestureFactory { value := any(TouchMotionGestureFactory_Instance); if value == nil { var zero *TouchMotionGestureFactory; return zero }; return value.(*TouchMotionGestureFactory) }()
 }
 
 

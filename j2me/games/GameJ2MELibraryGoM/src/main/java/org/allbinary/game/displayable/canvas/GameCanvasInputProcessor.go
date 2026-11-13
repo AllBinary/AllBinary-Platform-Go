@@ -122,7 +122,7 @@ func (this *GameCanvasInputProcessor) RemoveGameKeyEvent(canvas ICanvas, keyCode
             }()
             var gameKey *GameKey = this.InputToGameKeyMapping.GetInstanceForCanvas(canvas, keyCode); _ = gameKey
             if gameKey != this.NONE {
-                var gameKeyEventSourceInterface GameKeyEventSourceInterface = any(canvas).(GameKeyEventSourceInterface); _ = gameKeyEventSourceInterface
+                var gameKeyEventSourceInterface GameKeyEventSourceInterface = func() GameKeyEventSourceInterface { value := any(canvas); if value == nil { var zero GameKeyEventSourceInterface; return zero }; return value.(GameKeyEventSourceInterface) }(); _ = gameKeyEventSourceInterface
                 var gameKeyEvent *GameKeyEvent = this.GameKeyEventFactory.GetInstanceForInput(gameKeyEventSourceInterface, gameKey); _ = gameKeyEvent
                 this.UpGameKeyEventHandler.FireEvent(gameKeyEvent)
                 this.UpGameKeyEventHandler.GetInstanceForDevice(deviceId).FireEvent(gameKeyEvent)

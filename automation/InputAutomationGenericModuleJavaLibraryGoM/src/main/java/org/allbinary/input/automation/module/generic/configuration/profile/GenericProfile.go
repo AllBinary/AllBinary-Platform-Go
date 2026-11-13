@@ -122,7 +122,7 @@ func (this *GenericProfile) ToXmlNode(document *Document) *Node {
         var node *Node = ModDomHelper_CreateTextNode(document, GenericProfileData_NAME, this.Name); _ = node
         var size int = this.Vector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var genericProfileDataWorkerType IGenericProfileDataWorkerType = any(this.Vector.Get(index)).(IGenericProfileDataWorkerType); _ = genericProfileDataWorkerType
+            var genericProfileDataWorkerType IGenericProfileDataWorkerType = func() IGenericProfileDataWorkerType { value := any(this.Vector.Get(index)); if value == nil { var zero IGenericProfileDataWorkerType; return zero }; return value.(IGenericProfileDataWorkerType) }(); _ = genericProfileDataWorkerType
             node.AppendChild(genericProfileDataWorkerType.ToXmlNode(document))
         }
         return node

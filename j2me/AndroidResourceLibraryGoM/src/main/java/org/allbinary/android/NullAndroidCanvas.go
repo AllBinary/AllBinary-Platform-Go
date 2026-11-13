@@ -45,7 +45,7 @@ var _ = unicode.IsDigit
 type NullAndroidCanvas struct {
 }
 
-var NullAndroidCanvas_NULL_CANVAS ICanvas = NewCanvas()
+var NullAndroidCanvas_NULL_CANVAS *Canvas = NewCanvas()
 var NullAndroidCanvas_NULL_MEDIA_PLAYER *MediaPlayer = NewMediaPlayer()
 
 func NewNullAndroidCanvas() *NullAndroidCanvas {

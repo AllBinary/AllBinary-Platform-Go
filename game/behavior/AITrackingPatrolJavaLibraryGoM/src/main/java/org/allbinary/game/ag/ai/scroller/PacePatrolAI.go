@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type PacePatrolAI struct {
     BasePatrolAI
@@ -124,7 +124,7 @@ func (this *PacePatrolAI) SetFiringDirectionForTargetIfInRange() *Direction {
         var directionCompositeInterface DirectionCompositeInterface; _ = directionCompositeInterface
         var size int = this.TrackingList.Size(); _ = size
         for index := int(0); index < size; index++ {
-            lastTrackingEvent = any(this.TrackingList.Get(0)).(*TrackingEvent)
+            lastTrackingEvent = func() *TrackingEvent { value := any(this.TrackingList.Get(0)); if value == nil { var zero *TrackingEvent; return zero }; return value.(*TrackingEvent) }()
             lastTrackingLayerInterface = lastTrackingEvent.GetLayerInterface()
             var x int = lastTrackingLayerInterface.GetXP(); _ = x
             var y int = lastTrackingLayerInterface.GetYP(); _ = y
@@ -134,7 +134,7 @@ func (this *PacePatrolAI) SetFiringDirectionForTargetIfInRange() *Direction {
             var absYDistance int = max(yDistance, -(yDistance)); _ = absYDistance
             if absYDistance <= 100 {
                 if absXDistance < this.GetFiringDistance() / 2 {
-                    directionCompositeInterface = any(this.GetOwnerLayerInterface()).(DirectionCompositeInterface)
+                    directionCompositeInterface = func() DirectionCompositeInterface { value := any(this.GetOwnerLayerInterface()); if value == nil { var zero DirectionCompositeInterface; return zero }; return value.(DirectionCompositeInterface) }()
                     if xDistance < 0 && directionCompositeInterface.GetDirection() == directionFactory.RIGHT {
                         direction = directionFactory.RIGHT
                     } else if xDistance > 0 && directionCompositeInterface.GetDirection() == directionFactory.LEFT {

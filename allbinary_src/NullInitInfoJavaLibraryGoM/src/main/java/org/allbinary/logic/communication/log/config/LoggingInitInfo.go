@@ -148,7 +148,7 @@ func LoggingInitInfo_GetTypeList() IBasicArrayList {
         var allLogTypeVector IBasicArrayList = NewBasicArrayListD(); _ = allLogTypeVector
         var size int = LoggingInitInfo_LogConfigInfoList.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var logConfigInfo *LogConfig = any(LoggingInitInfo_LogConfigInfoList.BasicArrayList_().ObjectArray[index]).(*LogConfig); _ = logConfigInfo
+            var logConfigInfo *LogConfig = func() *LogConfig { value := any(LoggingInitInfo_LogConfigInfoList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero *LogConfig; return zero }; return value.(*LogConfig) }(); _ = logConfigInfo
             var logTypeVector IBasicArrayList = logConfigInfo.GetTypeVector(); _ = logTypeVector
             if logConfigInfo.IsEnabled() {
                 allLogTypeVector.AddAllList(logTypeVector)

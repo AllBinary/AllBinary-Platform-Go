@@ -67,7 +67,7 @@ func ProductListingFactory_GetInstance(searchRequest *SearchRequest) ProductList
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            tryControl1, tryResult1 = 1, any(NewProductListing(searchRequest)).(ProductListingInterface); return
+            tryControl1, tryResult1 = 1, func() ProductListingInterface { value := any(NewProductListing(searchRequest)); if value == nil { var zero ProductListingInterface; return zero }; return value.(ProductListingInterface) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1

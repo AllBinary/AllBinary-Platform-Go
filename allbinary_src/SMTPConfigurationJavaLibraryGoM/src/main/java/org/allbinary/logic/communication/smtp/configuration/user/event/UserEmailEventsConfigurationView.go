@@ -75,12 +75,12 @@ func NewUserEmailEventsConfigurationView(args ...any) *UserEmailEventsConfigurat
 func NewUserEmailEventsConfigurationView_1(node *Node) *UserEmailEventsConfigurationView {
     this := &UserEmailEventsConfigurationView{}
     this.initFields()
-        this.UserEmailEventsConfigurationInterface = any(NewUserEmailEventsConfiguration()).(UserEmailEventsConfigurationInterface)
+        this.UserEmailEventsConfigurationInterface = func() UserEmailEventsConfigurationInterface { value := any(NewUserEmailEventsConfiguration()); if value == nil { var zero UserEmailEventsConfigurationInterface; return zero }; return value.(UserEmailEventsConfigurationInterface) }()
         var childNodeList *NodeList = node.GetChildNodes(); _ = childNodeList
         var emailEventConfigurationNodeVector IBasicArrayList = DomSearchHelper_GetAllNodesNoThrow(UserEmailEventConfigurationData_NAME, childNodeList); _ = emailEventConfigurationNodeVector
         var size int = emailEventConfigurationNodeVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var userEmailConfigurationNode *Node = any(emailEventConfigurationNodeVector.Get(index)).(*Node); _ = userEmailConfigurationNode
+            var userEmailConfigurationNode *Node = func() *Node { value := any(emailEventConfigurationNodeVector.Get(index)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = userEmailConfigurationNode
             var userEmailEventConfigurationView *UserEmailEventConfigurationView = NewUserEmailEventConfigurationView(userEmailConfigurationNode); _ = userEmailEventConfigurationView
             this.UserEmailEventsConfigurationInterface.AddUserEmailEventConfiguration(userEmailEventConfigurationView.GetUserEmailEventConfigurationInterface())
         }
@@ -113,8 +113,8 @@ func (this *UserEmailEventsConfigurationView) ToXmlNode(document *Document) *Nod
         var eventNameArray []any = set.ToArray(); _ = eventNameArray
         var size int = len(eventNameArray); _ = size
         for index := int(0); index < size; index++ {
-            var eventName string = any(eventNameArray[index]).(string); _ = eventName
-            var userEmailEventsConfigurationInterface UserEmailEventConfigurationInterface = any(emailEventHashMap.Get(eventName)).(UserEmailEventConfigurationInterface); _ = userEmailEventsConfigurationInterface
+            var eventName string = func() string { value := any(eventNameArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = eventName
+            var userEmailEventsConfigurationInterface UserEmailEventConfigurationInterface = func() UserEmailEventConfigurationInterface { value := any(emailEventHashMap.Get(eventName)); if value == nil { var zero UserEmailEventConfigurationInterface; return zero }; return value.(UserEmailEventConfigurationInterface) }(); _ = userEmailEventsConfigurationInterface
             var userEmailEventConfigurationView *UserEmailEventConfigurationView = NewUserEmailEventConfigurationView(userEmailEventsConfigurationInterface); _ = userEmailEventConfigurationView
             node.AppendChild(userEmailEventConfigurationView.ToXmlNode(document))
         }

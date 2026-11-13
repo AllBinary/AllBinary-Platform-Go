@@ -84,7 +84,7 @@ func NewGraphicsException_1(msg string, obj any, method string) *GraphicsExcepti
             this.LogUtil.Put(msg, obj, method, this)
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }
@@ -105,7 +105,7 @@ func NewGraphicsException_2(msg string, className string, method string) *Graphi
             this.LogUtil.Put(msg, className, method, this)
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }

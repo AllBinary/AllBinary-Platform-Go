@@ -51,7 +51,7 @@ type AbeClassLoader struct {
     Key string
 }
 
-var AbeClassLoader_Classes Map = StdUtil_GetInstance().CreateHashMap()
+var AbeClassLoader_Classes interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] } = StdUtil_GetInstance().CreateHashMap()
 var AbeClassLoader_PATH string
 
 func (this *AbeClassLoader) initFields() {
@@ -74,7 +74,7 @@ func NewAbeClassLoader(parent *ClassLoader, key string) *AbeClassLoader {
 
 
 func (this *AbeClassLoader) FindLoadedClass1(name string) reflect.Type {
-        return any(AbeClassLoader_Classes.Get(name)).(reflect.Type)
+        return func() reflect.Type { value := any(AbeClassLoader_Classes.Get(name)); if value == nil { var zero reflect.Type; return zero }; return value.(reflect.Type) }()
 }
 
 

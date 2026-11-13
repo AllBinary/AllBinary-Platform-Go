@@ -79,7 +79,7 @@ func NewPathFindingNode(parent any, geographicMapCellPosition IGeographicMapCell
 
 
 func (this *PathFindingNode) GetParentP() IPathFindingNode {
-        return any(this.Parent).(IPathFindingNode)
+        return func() IPathFindingNode { value := any(this.Parent); if value == nil { var zero IPathFindingNode; return zero }; return value.(IPathFindingNode) }()
 }
 
 

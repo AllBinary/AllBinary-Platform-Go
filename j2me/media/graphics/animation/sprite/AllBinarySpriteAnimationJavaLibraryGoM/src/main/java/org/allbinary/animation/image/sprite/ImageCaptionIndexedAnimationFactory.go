@@ -107,7 +107,7 @@ func (this *ImageCaptionIndexedAnimationFactory) GetInstance(instanceId int) IAn
         var animationInterface IAnimation = NewImageAnimation(scaledImage, this.AnimationBehaviorFactory.GetOrCreateInstance()); _ = animationInterface
         var sprite *Sprite = this.AnimationFactorySpriteScaleUtil.CreateImage(this.SpriteMovieImage, this.FrameWidth, this.FrameHeight, this.ScaleProperties.ScaleWidth, this.ScaleProperties.ScaleHeight); _ = sprite
         var movieIndexedAnimationInterface IIndexedAnimation = NewSpriteIndexedAnimation(sprite, this.SpriteMovieImage, BasicColorUtil_GetInstance().ZERO_ARRAY, this.AnimationBehaviorFactory.GetOrCreateInstance()); _ = movieIndexedAnimationInterface
-        var player *Player = this.SoundInterface.GetPlayerP(); _ = player
+        var player Player = this.SoundInterface.GetPlayerP(); _ = player
         if player == nil {
             panic(errors.New(fmt.Sprint("Sound Was not Initialized")))
         }

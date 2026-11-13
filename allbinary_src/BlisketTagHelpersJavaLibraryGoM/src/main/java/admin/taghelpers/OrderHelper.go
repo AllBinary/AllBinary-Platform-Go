@@ -69,8 +69,8 @@ func NewOrderHelper(propertiesHashMap *HashMap, pageContext *PageContext) *Order
     this.initFields()
         this.PropertiesHashMap = propertiesHashMap
         this.PageContext = pageContext
-        this.Request = any(pageContext.GetRequest()).(*HttpServletRequest)
-        var storeName string = any(propertiesHashMap.Get(StoreFrontData_GetInstance().NAME)).(string); _ = storeName
+        this.Request = func() *HttpServletRequest { value := any(pageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()
+        var storeName string = func() string { value := any(propertiesHashMap.Get(StoreFrontData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = storeName
         if !StringValidationUtil_GetInstance().IsEmpty(storeName) {
             this.StoreFrontInterface = StoreFrontFactory_GetInstance(storeName)
         }
@@ -113,17 +113,17 @@ func (this *OrderHelper) SetPaymentGateway() bool {
             }()
             var paymentGatewayBoolean bool = false; _ = paymentGatewayBoolean
             var orderInterface OrderInterface = this.WeblisketSession.GetOrder(); _ = orderInterface
-            var requestPaymentGateway string = any(this.Request.GetParameter(fmt.Sprint(PaymentGatewayData_NAME))).(string); _ = requestPaymentGateway
+            var requestPaymentGateway string = func() string { value := any(this.Request.GetParameter(fmt.Sprint(PaymentGatewayData_NAME))); if value == nil { var zero string; return zero }; return value.(string) }(); _ = requestPaymentGateway
             if !StringValidationUtil_GetInstance().IsEmpty(requestPaymentGateway) {
                 this.WeblisketSession.SetPaymentMethod(requestPaymentGateway)
                 orderInterface.SetPaymentMethod(requestPaymentGateway)
                 paymentGatewayBoolean = true
             }
-            var paymentGatewayEntityInterface *PaymentGatewayEntity = any(PaymentGatewayEntityFactory_GetInstance()).(*PaymentGatewayEntity); _ = paymentGatewayEntityInterface
+            var paymentGatewayEntityInterface *PaymentGatewayEntity = func() *PaymentGatewayEntity { value := any(PaymentGatewayEntityFactory_GetInstance()); if value == nil { var zero *PaymentGatewayEntity; return zero }; return value.(*PaymentGatewayEntity) }(); _ = paymentGatewayEntityInterface
             var paymentTypeVector IBasicArrayList = paymentGatewayEntityInterface.FindPaymentTypeVectorByStore(this.WeblisketSession.GetStoreName()); _ = paymentTypeVector
             if paymentTypeVector.Size() == 1 {
-                var paymentType *BasicPaymentType = any(paymentTypeVector.Get(0)).(*BasicPaymentType); _ = paymentType
-                var paymentGatewayInterface PaymentGatewayInterface = any(paymentGatewayEntityInterface.GetPaymentGatewayInterface(this.WeblisketSession.GetStoreName(), paymentType)).(PaymentGatewayInterface); _ = paymentGatewayInterface
+                var paymentType *BasicPaymentType = func() *BasicPaymentType { value := any(paymentTypeVector.Get(0)); if value == nil { var zero *BasicPaymentType; return zero }; return value.(*BasicPaymentType) }(); _ = paymentType
+                var paymentGatewayInterface PaymentGatewayInterface = func() PaymentGatewayInterface { value := any(paymentGatewayEntityInterface.GetPaymentGatewayInterface(this.WeblisketSession.GetStoreName(), paymentType)); if value == nil { var zero PaymentGatewayInterface; return zero }; return value.(PaymentGatewayInterface) }(); _ = paymentGatewayInterface
                 var paymentGateway string = paymentGatewayInterface.GetName(); _ = paymentGateway
                 this.WeblisketSession.SetPaymentMethod(paymentGateway)
                 orderInterface.SetPaymentMethod(paymentGateway)
@@ -176,7 +176,7 @@ func (this *OrderHelper) Process() string {
             }()
             var order OrderInterface = this.WeblisketSession.GetOrder(); _ = order
             order.SetStoreName(this.StoreFrontInterface.GetName())
-            var result string = OrderProcessorUtil_GetInstance().Process(this.WeblisketSession.GetUserName(), any(order).(IOrder)); _ = result
+            var result string = OrderProcessorUtil_GetInstance().Process(this.WeblisketSession.GetUserName(), func() IOrder { value := any(order); if value == nil { var zero IOrder; return zero }; return value.(IOrder) }()); _ = result
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
                 this.LogUtil.PutF("Successfully Processed Order: " + result, this, "processOrder()")
             }

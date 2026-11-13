@@ -110,8 +110,8 @@ func (this *MultipartRequestParamForwardHelper) GetParams() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         var size int = this.ParamVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var key string = any(this.ParamVector.Get(index)).(string); _ = key
-            var value string = any(hashMap.Get(key)).(string); _ = value
+            var key string = func() string { value := any(this.ParamVector.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = key
+            var value string = func() string { value := any(hashMap.Get(key)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = value
             if index != 0 {
                 stringBuffer.Append(AMP)
             } else {
@@ -127,7 +127,7 @@ func (this *MultipartRequestParamForwardHelper) GetParams() string {
 
 func (this *MultipartRequestParamForwardHelper) ShouldForward() bool {
         var hashMap *HashMap = this.RequestMapInterface.GetRequestHashMap(); _ = hashMap
-        var requestCommand string = any(hashMap.Get(GLOBALS2.ADMINCOMMAND)).(string); _ = requestCommand
+        var requestCommand string = func() string { value := any(hashMap.Get(GLOBALS2_ADMINCOMMAND)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = requestCommand
         if StringValidationUtil_GetInstance().IsEmpty(this.Command) || (!StringValidationUtil_GetInstance().IsEmpty(requestCommand) && strings.Compare(this.Command, requestCommand) == 0) {
             return true
         }

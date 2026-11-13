@@ -41,6 +41,10 @@ type IABTextItem interface {
     KeyPressed(keyCode int)
     PaintUnselected(graphics IGraphics, x int, y int)
     GetLabelStringComponent() *ABStringComponent
+    GetMinimumWidth() int
+    GetMinimumHeight() int
+    GetLabel() string
+    PaintXY(graphics IGraphics, x int, y int)
 }
 
 func (this *ABTextItem) ABTextItem_() *ABTextItem {
@@ -66,5 +70,25 @@ func (this *ABTextItem) PaintUnselected(graphics IGraphics, x int, y int) {
 
 func (this *ABTextItem) GetLabelStringComponent() *ABStringComponent {
         return ABStringComponent_NULL_STRING_COMPONENT
+}
+
+
+func (this *ABTextItem) GetMinimumWidth() int {
+        return this.CustomCustomItem.GetMinimumWidth()
+}
+
+
+func (this *ABTextItem) GetMinimumHeight() int {
+        return this.CustomCustomItem.GetMinimumHeight()
+}
+
+
+func (this *ABTextItem) GetLabel() string {
+        return this.CustomCustomItem.GetLabel()
+}
+
+
+func (this *ABTextItem) PaintXY(graphics IGraphics, x int, y int) {
+        this.CustomCustomItem.PaintXY(graphics, x, y)
 }
 

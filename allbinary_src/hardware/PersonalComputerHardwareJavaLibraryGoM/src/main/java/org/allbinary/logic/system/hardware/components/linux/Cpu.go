@@ -144,13 +144,13 @@ func (this *Cpu) Init_2(lineNumberReader *LineNumberReader, filePath string) {
                     this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Cpu File BasicArrayList Size: ").Appendint(fileVector.Size())), this, this.CommonStrings.CONSTRUCTOR)
                 }
                 if !fileVector.IsEmpty() {
-                    var file *AbFile = any(fileVector.Get(0)).(*AbFile); _ = file
+                    var file *AbFile = func() *AbFile { value := any(fileVector.Get(0)); if value == nil { var zero *AbFile; return zero }; return value.(*AbFile) }(); _ = file
                     lineNumberReader = NewLineNumberReader(NewFileReader(file.GetPath()))
                 }
             }
             if lineNumberReader != nil {
                 var nextLine string = lineNumberReader.ReadLine(); _ = nextLine
-                for lineNumberReader != nil && nextLine != "" {
+                for nextLine != "" {
                     var index int = strings.Index(nextLine, string(':')); _ = index
                     if index >= 0 {
                         var key string = nextLine[0:index]; _ = key
@@ -192,42 +192,42 @@ func (this *Cpu) Init_2(lineNumberReader *LineNumberReader, filePath string) {
 
 
 func (this *Cpu) GetProcessor() string {
-        return any(this.CpuHashMap.Get(CpuInfo_PROCESSOR)).(string)
+        return func() string { value := any(this.CpuHashMap.Get(CpuInfo_PROCESSOR)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *Cpu) GetVendorId() string {
-        return any(this.CpuHashMap.Get(CpuInfo_VENDORID)).(string)
+        return func() string { value := any(this.CpuHashMap.Get(CpuInfo_VENDORID)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *Cpu) GetCpuFamily() string {
-        return any(this.CpuHashMap.Get(CpuInfo_CPUFAMILY)).(string)
+        return func() string { value := any(this.CpuHashMap.Get(CpuInfo_CPUFAMILY)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *Cpu) GetModel() string {
-        return any(this.CpuHashMap.Get(CpuInfo_MODEL)).(string)
+        return func() string { value := any(this.CpuHashMap.Get(CpuInfo_MODEL)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *Cpu) GetModelName() string {
-        return any(this.CpuHashMap.Get(CpuInfo_MODELNAME)).(string)
+        return func() string { value := any(this.CpuHashMap.Get(CpuInfo_MODELNAME)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *Cpu) GetStepping() string {
-        return any(this.CpuHashMap.Get(CpuInfo_STEPPING)).(string)
+        return func() string { value := any(this.CpuHashMap.Get(CpuInfo_STEPPING)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *Cpu) GetCpuSpeed() string {
-        return any(this.CpuHashMap.Get(CpuInfo_CPUMHZ)).(string)
+        return func() string { value := any(this.CpuHashMap.Get(CpuInfo_CPUMHZ)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *Cpu) GetCacheSize() string {
-        return any(this.CpuHashMap.Get(CpuInfo_CACHESIZE)).(string)
+        return func() string { value := any(this.CpuHashMap.Get(CpuInfo_CACHESIZE)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 

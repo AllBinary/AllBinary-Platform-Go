@@ -96,7 +96,7 @@ func NewTransformInfoDomNode_1(node *Node) *TransformInfoDomNode {
         }
         var transformInfoData *TransformInfoData = TransformInfoData_GetInstance(); _ = transformInfoData
         var attributes *NamedNodeMap = node.GetAttributes(); _ = attributes
-        var attrNode *Attr = any(attributes.GetNamedItem(transformInfoData.NAME)).(*Attr); _ = attrNode
+        var attrNode *Attr = func() *Attr { value := any(attributes.GetNamedItem(transformInfoData.NAME)); if value == nil { var zero *Attr; return zero }; return value.(*Attr) }(); _ = attrNode
         var name string = attrNode.GetValue(); _ = name
         var nodeList *NodeList = node.GetChildNodes(); _ = nodeList
         if nodeList.GetLength() > 1 {
@@ -117,7 +117,7 @@ func NewTransformInfoDomNode_1(node *Node) *TransformInfoDomNode {
             var templateFileName string = DomNodeHelper_GetTextNodeValue(templateFileNameNode); _ = templateFileName
             var dataFileNameNode *Node = DomSearchHelper_GetNode(transformInfoData.DATAFILENAME, nodeList); _ = dataFileNameNode
             var dataFileName string = DomNodeHelper_GetTextNodeValue(dataFileNameNode); _ = dataFileName
-            this.TransformInfoInterface = any(NewTransformInfo(name, objectFileName, objectConfigFileName, templateFileName, dataFileName)).(TransformInfoInterface)
+            this.TransformInfoInterface = func() TransformInfoInterface { value := any(NewTransformInfo(name, objectFileName, objectConfigFileName, templateFileName, dataFileName)); if value == nil { var zero TransformInfoInterface; return zero }; return value.(TransformInfoInterface) }()
         } else {
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
@@ -128,9 +128,9 @@ func NewTransformInfoDomNode_1(node *Node) *TransformInfoDomNode {
                 stringBuffer.Append(" children")
                 this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "TransformInfoObjectConfigComponent(Node node)")
             }
-            this.TransformInfoInterface = any(NewTransformInfo(name)).(TransformInfoInterface)
+            this.TransformInfoInterface = func() TransformInfoInterface { value := any(NewTransformInfo(name)); if value == nil { var zero TransformInfoInterface; return zero }; return value.(TransformInfoInterface) }()
         }
-        var templateAttrNode *Attr = any(attributes.GetNamedItem(transformInfoData.MAPPED)).(*Attr); _ = templateAttrNode
+        var templateAttrNode *Attr = func() *Attr { value := any(attributes.GetNamedItem(transformInfoData.MAPPED)); if value == nil { var zero *Attr; return zero }; return value.(*Attr) }(); _ = templateAttrNode
         if templateAttrNode != nil {
             this.MappedName = templateAttrNode.GetValue()
         } else {

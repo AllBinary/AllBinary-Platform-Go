@@ -75,7 +75,7 @@ func (this *DamageUtil) Process(damageableInterface DamageableInterface, damagea
 
 // throws Exception
 func (this *DamageUtil) DebugDamage(collidableInterfaceCompositeInterface1 ICollidableCompositeLayer, collidableInterfaceCompositeInterface ICollidableCompositeLayer) {
-        var collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer = any(collidableInterfaceCompositeInterface).(ICollidableDestroyableDamageableLayer); _ = collidableDestroyableDamageableLayer
+        var collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer = func() ICollidableDestroyableDamageableLayer { value := any(collidableInterfaceCompositeInterface); if value == nil { var zero ICollidableDestroyableDamageableLayer; return zero }; return value.(ICollidableDestroyableDamageableLayer) }(); _ = collidableDestroyableDamageableLayer
         var damage int = collidableDestroyableDamageableLayer.GetDamage(0); _ = damage
         if damage > 20000 {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer

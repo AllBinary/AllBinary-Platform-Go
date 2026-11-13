@@ -53,7 +53,7 @@ func RollRightOrientationInputToGameKeyEventAction_GetInstance() IGameKeyComplet
         if RollRightOrientationInputToGameKeyEventAction_Instance == NullUtil_GetInstance().NULL_OBJECT {
             RollRightOrientationInputToGameKeyEventAction_Instance = NewRollRightOrientationInputToGameKeyEventAction()
         }
-        return any(RollRightOrientationInputToGameKeyEventAction_Instance).(IGameKeyCompleteMotionGestureInputEvent)
+        return func() IGameKeyCompleteMotionGestureInputEvent { value := any(RollRightOrientationInputToGameKeyEventAction_Instance); if value == nil { var zero IGameKeyCompleteMotionGestureInputEvent; return zero }; return value.(IGameKeyCompleteMotionGestureInputEvent) }()
 }
 
 

@@ -100,8 +100,8 @@ func (this *DestroyedEventHandler) FireEvent(eventObject IAllBinaryEventObject) 
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, EventStrings_GetInstance().FIRE_EVENT, e)
                     }
                 }()
-                var collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer = any(this.List.BasicArrayList_().ObjectArray[index]).(ICollidableDestroyableDamageableLayer); _ = collidableDestroyableDamageableLayer
-                collidableDestroyableDamageableLayer.OnDestroyed(any(eventObject).(*DestroyedEvent))
+                var collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer = func() ICollidableDestroyableDamageableLayer { value := any(this.List.BasicArrayList_().ObjectArray[index]); if value == nil { var zero ICollidableDestroyableDamageableLayer; return zero }; return value.(ICollidableDestroyableDamageableLayer) }(); _ = collidableDestroyableDamageableLayer
+                collidableDestroyableDamageableLayer.OnDestroyed(func() *DestroyedEvent { value := any(eventObject); if value == nil { var zero *DestroyedEvent; return zero }; return value.(*DestroyedEvent) }())
                 return
             }(); tryControl1 == 1 {
                 return
@@ -113,7 +113,7 @@ func (this *DestroyedEventHandler) FireEvent(eventObject IAllBinaryEventObject) 
 
 // throws Exception
 func (this *DestroyedEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
-        var destroyedEventListenerInterface DestroyedEventListenerInterface = any(eventListenerInterface).(DestroyedEventListenerInterface); _ = destroyedEventListenerInterface
-        destroyedEventListenerInterface.OnDestroyed(any(eventObject).(*DestroyedEvent))
+        var destroyedEventListenerInterface DestroyedEventListenerInterface = func() DestroyedEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero DestroyedEventListenerInterface; return zero }; return value.(DestroyedEventListenerInterface) }(); _ = destroyedEventListenerInterface
+        destroyedEventListenerInterface.OnDestroyed(func() *DestroyedEvent { value := any(eventObject); if value == nil { var zero *DestroyedEvent; return zero }; return value.(*DestroyedEvent) }())
 }
 

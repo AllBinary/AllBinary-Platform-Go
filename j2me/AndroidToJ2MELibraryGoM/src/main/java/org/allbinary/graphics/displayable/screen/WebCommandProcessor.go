@@ -80,9 +80,9 @@ func (this *WebCommandProcessor) Process(midletCommandListener CommandListener, 
             this.LogUtil.Put(commonStrings.EXCEPTION, this, "process", e)
                 }
             }()
-            var context *Context = any(this.AboutCommandProcessor.GetContext()).(*Context); _ = context
+            var context *Context = func() *Context { value := any(this.AboutCommandProcessor.GetContext()); if value == nil { var zero *Context; return zero }; return value.(*Context) }(); _ = context
             var intent *Intent = NewIntent(context, TsUtil_GetInstance().GetClassClassLoader(this).LoadClass(this.WEB_VIEW_ACTIVITY)); _ = intent
-            intent.PutExtra(this.AboutCommandProcessor.URL, any(this.List.RemoveAt(0)).(string))
+            intent.PutExtra(this.AboutCommandProcessor.URL, func() string { value := any(this.List.RemoveAt(0)); if value == nil { var zero string; return zero }; return value.(string) }())
             intent.SetFlags(Intent_FLAG_ACTIVITY_NEW_TASK)
             context.StartActivity(intent)
             return

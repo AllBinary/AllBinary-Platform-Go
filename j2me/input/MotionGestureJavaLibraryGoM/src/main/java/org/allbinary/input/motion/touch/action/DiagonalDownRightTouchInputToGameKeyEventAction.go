@@ -53,7 +53,7 @@ func DiagonalDownRightTouchInputToGameKeyEventAction_GetInstance() IGameKeyCompl
         if DiagonalDownRightTouchInputToGameKeyEventAction_Instance == NullUtil_GetInstance().NULL_OBJECT {
             DiagonalDownRightTouchInputToGameKeyEventAction_Instance = NewDiagonalDownRightTouchInputToGameKeyEventAction()
         }
-        return any(DiagonalDownRightTouchInputToGameKeyEventAction_Instance).(IGameKeyCompleteMotionGestureInputEvent)
+        return func() IGameKeyCompleteMotionGestureInputEvent { value := any(DiagonalDownRightTouchInputToGameKeyEventAction_Instance); if value == nil { var zero IGameKeyCompleteMotionGestureInputEvent; return zero }; return value.(IGameKeyCompleteMotionGestureInputEvent) }()
 }
 
 

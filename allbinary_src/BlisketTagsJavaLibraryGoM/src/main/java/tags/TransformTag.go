@@ -114,7 +114,7 @@ func (this *TransformTag) View() string {
             panic(e)
                 }
             }()
-            var result string = any(reflect.TypeOf(this.GetHelper()).GetMethod("view", nil).Invoke(this.GetHelper(), nil)).(string); _ = result
+            var result string = func() string { value := any(reflect.TypeOf(this.GetHelper()).GetMethod("view", nil).Invoke(this.GetHelper(), nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {

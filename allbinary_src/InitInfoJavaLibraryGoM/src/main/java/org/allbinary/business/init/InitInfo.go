@@ -140,9 +140,9 @@ func (this *InitInfo) Set_2(hashMap *HashMap) {
             }
                 }
             }()
-            this.Testing = any(hashMap.Get(this.TESTING)).(string)
-            this.MainPath = NewAbPath(any(hashMap.Get(this.MAINPATH)).(string), StringUtil_GetInstance().EMPTY_STRING)
-            this.TestHtmlPath = NewAbPath(any(hashMap.Get(this.TESTHTMLPATH)).(string), StringUtil_GetInstance().EMPTY_STRING)
+            this.Testing = func() string { value := any(hashMap.Get(this.TESTING)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.MainPath = NewAbPath(func() string { value := any(hashMap.Get(this.MAINPATH)); if value == nil { var zero string; return zero }; return value.(string) }(), StringUtil_GetInstance().EMPTY_STRING)
+            this.TestHtmlPath = NewAbPath(func() string { value := any(hashMap.Get(this.TESTHTMLPATH)); if value == nil { var zero string; return zero }; return value.(string) }(), StringUtil_GetInstance().EMPTY_STRING)
             return
         }(); tryControl1 == 1 {
             return

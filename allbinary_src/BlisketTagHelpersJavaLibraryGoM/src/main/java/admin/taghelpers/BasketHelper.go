@@ -69,7 +69,7 @@ func NewBasketHelper(hashMap *HashMap, pageContext *PageContext) *BasketHelper {
     this.initFields()
         this.PropertiesHashMap = hashMap
         this.PageContext = pageContext
-        var storeName string = any(this.PropertiesHashMap.Get(StoreFrontData_GetInstance().NAME)).(string); _ = storeName
+        var storeName string = func() string { value := any(this.PropertiesHashMap.Get(StoreFrontData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = storeName
         if storeName != "" {
             this.StoreFrontInterface = StoreFrontFactory_GetInstance(storeName)
         }

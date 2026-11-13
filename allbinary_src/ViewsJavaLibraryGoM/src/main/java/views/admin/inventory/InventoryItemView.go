@@ -106,7 +106,7 @@ func NewInventoryItemView_1(transformInfoInterface TransformInfoInterface) *Inve
     this := &InventoryItemView{}
         this.HttpStoreComponentView = *NewHttpStoreComponentView(transformInfoInterface)
         this.initFields()
-        this.Request = any(this.GetPageContext().GetRequest()).(*HttpServletRequest)
+        this.Request = func() *HttpServletRequest { value := any(this.GetPageContext().GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()
         this.GetFormData()
     return this
 }
@@ -116,7 +116,7 @@ func NewInventoryItemView_2(transformInfoInterface TransformInfoInterface, empty
     this := &InventoryItemView{}
         this.HttpStoreComponentView = *NewHttpStoreComponentView(transformInfoInterface)
         this.initFields()
-        this.Request = any(this.GetPageContext().GetRequest()).(*HttpServletRequest)
+        this.Request = func() *HttpServletRequest { value := any(this.GetPageContext().GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()
     return this
 }
 
@@ -131,7 +131,7 @@ func (this *InventoryItemView) GetFormData() {
         this.SetRequestHashMap(NewMultipartRequestParams(this.Request).ToHashMap())
         var imageFileItemObject any = this.GetRequestHashMap().Get(this.BasicItemData.IMAGE); _ = imageFileItemObject
         if HttpFileUploadUtil_GetInstance().IsValid(imageFileItemObject) {
-            var fileItem *FileItem = any(imageFileItemObject).(*FileItem); _ = fileItem
+            var fileItem *FileItem = func() *FileItem { value := any(imageFileItemObject); if value == nil { var zero *FileItem; return zero }; return value.(*FileItem) }(); _ = fileItem
             if fileItem != nil && fileItem.GetSize() > 1 {
                 this.ImageFileName = HttpRequestUtil_GetInstance().GenerateFileName(fileItem.GetName())
                 var pathData *AbPathData = AbPathData_GetInstance(); _ = pathData
@@ -148,7 +148,7 @@ func (this *InventoryItemView) GetFormData() {
                 }
             }
         }
-        this.ItemInterface = any(NewBasicItem(this.GetRequestHashMap())).(ItemInterface)
+        this.ItemInterface = func() ItemInterface { value := any(NewBasicItem(this.GetRequestHashMap())); if value == nil { var zero ItemInterface; return zero }; return value.(ItemInterface) }()
 }
 
 
@@ -157,7 +157,7 @@ func (this *InventoryItemView) AddDomNodeInterfaces() {
         var downloadableItem *DownloadableItem; _ = downloadableItem
         var size int = this.DownloadableItemVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            downloadableItem = any(this.DownloadableItemVector.Get(index)).(*DownloadableItem)
+            downloadableItem = func() *DownloadableItem { value := any(this.DownloadableItemVector.Get(index)); if value == nil { var zero *DownloadableItem; return zero }; return value.(*DownloadableItem) }()
             vector.Add(NewDownloadableItemView(downloadableItem))
         }
         this.AddDomNodeInterface(NewBasicItemView(this.ItemInterface, vector))
@@ -198,11 +198,11 @@ func (this *InventoryItemView) ProcessImageFiles() {
         var fieldNameArray []any = set.ToArray(); _ = fieldNameArray
         var size int = len(fieldNameArray); _ = size
         for index := int(0); index < size; index++ {
-            var fieldName string = any(fieldNameArray[index]).(string); _ = fieldName
+            var fieldName string = func() string { value := any(fieldNameArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = fieldName
             if strings.Compare(fieldName, this.BasicItemData.IMAGE) == 0 {
                 var storeFrontInterface StoreFrontInterface = StoreFrontFactory_GetInstance(this.GetWeblisketSession().GetStoreName()); _ = storeFrontInterface
                 var inventoryUploadMediaUtil *InventoryUploadMediaUtil = NewInventoryUploadMediaUtil(storeFrontInterface, this.ItemInterface); _ = inventoryUploadMediaUtil
-                var fileItem *FileItem = any(this.GetRequestHashMap().Get(this.BasicItemData.IMAGE)).(*FileItem); _ = fileItem
+                var fileItem *FileItem = func() *FileItem { value := any(this.GetRequestHashMap().Get(this.BasicItemData.IMAGE)); if value == nil { var zero *FileItem; return zero }; return value.(*FileItem) }(); _ = fileItem
                 this.ItemInterface = inventoryUploadMediaUtil.SaveFiles(fileItem.Get(), this.ImageFileName, this.MediaData)
             }
         }

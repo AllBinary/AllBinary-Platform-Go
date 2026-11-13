@@ -77,10 +77,10 @@ func NewUserFactory_GetInstance(args ...any) UserInterface {
 
 // throws Exception
 func NewUserFactory_GetInstance_2(transformInfoInterface TransformInfoInterface) UserInterface {
-        var httpTransformInfoInterface TransformInfoHttpInterface = any(transformInfoInterface).(TransformInfoHttpInterface); _ = httpTransformInfoInterface
-        var httpServletRequest *HttpServletRequest = any(httpTransformInfoInterface.GetPageContext().GetRequest()).(*HttpServletRequest); _ = httpServletRequest
+        var httpTransformInfoInterface TransformInfoHttpInterface = func() TransformInfoHttpInterface { value := any(transformInfoInterface); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }(); _ = httpTransformInfoInterface
+        var httpServletRequest *HttpServletRequest = func() *HttpServletRequest { value := any(httpTransformInfoInterface.GetPageContext().GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }(); _ = httpServletRequest
         var hashMap *HashMap = NewRequestParams(httpServletRequest).ToHashMap(); _ = hashMap
-        var role string = any(httpTransformInfoInterface.GetPropertiesHashMap().Get(UserRoleData_NAME)).(string); _ = role
+        var role string = func() string { value := any(httpTransformInfoInterface.GetPropertiesHashMap().Get(UserRoleData_NAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = role
         hashMap.Put(UserRoleData_NAME, role)
         return CreateUserFactory_GetInstance(hashMap)
 }
@@ -90,7 +90,7 @@ func NewUserFactory_GetInstance_2(transformInfoInterface TransformInfoInterface)
 func NewUserFactory_GetInstance_3(httpServletRequest *HttpServletRequest, propertiesHashMap *HashMap) UserInterface {
         if propertiesHashMap != nil {
             var requestHashMap *HashMap = NewRequestParams(httpServletRequest).ToHashMap(); _ = requestHashMap
-            var roleString string = any(propertiesHashMap.Get(UserRoleData_NAME)).(string); _ = roleString
+            var roleString string = func() string { value := any(propertiesHashMap.Get(UserRoleData_NAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = roleString
             requestHashMap.Put(UserRoleData_NAME, roleString)
             return CreateUserFactory_GetInstance(requestHashMap)
         } else {

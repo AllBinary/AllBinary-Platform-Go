@@ -60,7 +60,7 @@ func CollidableWeaponBehavior_GetNullInstance() *CollidableWeaponBehavior {
         if CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIOR == NullUtil_GetInstance().NULL_OBJECT {
             CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIOR = NewCollidableWeaponBehavior(false)
         }
-        return any(CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIOR).(*CollidableWeaponBehavior)
+        return func() *CollidableWeaponBehavior { value := any(CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIOR); if value == nil { var zero *CollidableWeaponBehavior; return zero }; return value.(*CollidableWeaponBehavior) }()
 }
 
 
@@ -99,8 +99,8 @@ func (this *CollidableWeaponBehavior) Collide(ownerLayer ICollidableCompositeLay
 
 
 func (this *CollidableWeaponBehavior) IsCollisionInterface(ownerLayer ICollidableCompositeLayer, collidableInterfaceCompositeInterface CollidableInterfaceCompositeInterface) bool {
-        if this.CollisionHelper.IsCollidable(any(collidableInterfaceCompositeInterface).(ICollidableCompositeLayer)) {
-            var layerInterface IAllBinaryLayer = any(collidableInterfaceCompositeInterface).(IAllBinaryLayer); _ = layerInterface
+        if this.CollisionHelper.IsCollidable(func() ICollidableCompositeLayer { value := any(collidableInterfaceCompositeInterface); if value == nil { var zero ICollidableCompositeLayer; return zero }; return value.(ICollidableCompositeLayer) }()) {
+            var layerInterface IAllBinaryLayer = func() IAllBinaryLayer { value := any(collidableInterfaceCompositeInterface); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }(); _ = layerInterface
             if ownerLayer.GetGroupInterface()[0] != layerInterface.GetGroupInterface()[0] {
                 if this.LayerCollisionUtil.IsCollision(ownerLayer, layerInterface) {
                     return true
@@ -113,8 +113,8 @@ func (this *CollidableWeaponBehavior) IsCollisionInterface(ownerLayer ICollidabl
 
 // throws Exception
 func (this *CollidableWeaponBehavior) CollideInterface(ownerLayer ICollidableCompositeLayer, collidableInterfaceCompositeInterface CollidableInterfaceCompositeInterface) {
-        var ownerDamageableInterface DamageableInterface = any(ownerLayer).(DamageableInterface); _ = ownerDamageableInterface
-        var damageableInterface DamageableInterface = any(collidableInterfaceCompositeInterface).(DamageableInterface); _ = damageableInterface
+        var ownerDamageableInterface DamageableInterface = func() DamageableInterface { value := any(ownerLayer); if value == nil { var zero DamageableInterface; return zero }; return value.(DamageableInterface) }(); _ = ownerDamageableInterface
+        var damageableInterface DamageableInterface = func() DamageableInterface { value := any(collidableInterfaceCompositeInterface); if value == nil { var zero DamageableInterface; return zero }; return value.(DamageableInterface) }(); _ = damageableInterface
         this.DamageUtil.Process(ownerDamageableInterface, damageableInterface)
         this.Collided = true
 }

@@ -42,14 +42,16 @@ var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
 
+type ResourceInitialization_Init = Init
+
 type ResourceInitialization struct {
-    Init
+    ResourceInitialization_Init
 }
 
 
 func NewResourceInitialization() *ResourceInitialization {
     this := &ResourceInitialization{}
-    this.Init = *NewInit()
+    this.ResourceInitialization_Init = *NewInit()
     return this
 }
 

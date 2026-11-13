@@ -92,7 +92,7 @@ func (this *AddTaxValidationView) IsValid() bool {
             }
             var size int = streetAddressList.Size(); _ = size
             for index := int(0); index < size; index++ {
-                var aStreetAddress *StreetAddress = any(streetAddressList.Get(index)).(*StreetAddress); _ = aStreetAddress
+                var aStreetAddress *StreetAddress = func() *StreetAddress { value := any(streetAddressList.Get(index)); if value == nil { var zero *StreetAddress; return zero }; return value.(*StreetAddress) }(); _ = aStreetAddress
                 if strings.Compare(aStreetAddress.GetName(), ShippingAddressData_TAX) == 0 {
                     tryControl1, tryResult1 = 1, false; return
                 }
@@ -133,7 +133,7 @@ func (this *AddTaxValidationView) ValidationInfo() string {
             var streetAddressList IBasicArrayList = billingAddressesEntity.Get().(IBasicArrayList); _ = streetAddressList
             var size int = streetAddressList.Size(); _ = size
             for index := int(0); index < size; index++ {
-                var aStreetAddress *StreetAddress = any(streetAddressList.Get(index)).(*StreetAddress); _ = aStreetAddress
+                var aStreetAddress *StreetAddress = func() *StreetAddress { value := any(streetAddressList.Get(index)); if value == nil { var zero *StreetAddress; return zero }; return value.(*StreetAddress) }(); _ = aStreetAddress
                 if strings.Compare(aStreetAddress.GetName(), ShippingAddressData_TAX) == 0 {
                     stringBuffer.Append("Not a valid tax location<br/>")
                 }
@@ -154,5 +154,11 @@ func (this *AddTaxValidationView) ToValidationInfoDoc() *Document {
 
 func (this *AddTaxValidationView) ToValidationInfoNode(document *Document) *Node {
         return nil
+}
+
+
+// throws Exception
+func (this *AddTaxValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.ShippingAddressView.GetTransformInfoInterface()
 }
 

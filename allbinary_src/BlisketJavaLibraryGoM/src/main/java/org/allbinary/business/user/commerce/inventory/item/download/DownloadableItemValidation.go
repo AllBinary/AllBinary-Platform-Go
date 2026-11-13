@@ -76,25 +76,25 @@ func (this *DownloadableItemValidation) IsValid() bool {
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
-            if this.DownloadableItem.GetId() == nil || len(this.DownloadableItem.GetId()) < 1 || len(this.DownloadableItem.GetId()) > AbSqlData_MAXNUM {
+            if this.DownloadableItem.GetId() == "" || len(this.DownloadableItem.GetId()) < 1 || len(this.DownloadableItem.GetId()) > AbSqlData_MAXNUM {
                 tryControl1, tryResult1 = 1, false; return
             }
-            if this.DownloadableItem.GetId() != nil && !StringValidationUtil_GetInstance().IsNumber(this.DownloadableItem.GetId()) {
+            if this.DownloadableItem.GetId() != "" && !StringValidationUtil_GetInstance().IsNumber(this.DownloadableItem.GetId()) {
                 tryControl1, tryResult1 = 1, false; return
             }
-            if this.DownloadableItem.GetSystem() == nil || len(this.DownloadableItem.GetSystem()) < 1 || len(this.DownloadableItem.GetSystem()) > AbSqlData_MAXSTRING {
+            if this.DownloadableItem.GetSystem() == "" || len(this.DownloadableItem.GetSystem()) < 1 || len(this.DownloadableItem.GetSystem()) > AbSqlData_MAXSTRING {
                 tryControl1, tryResult1 = 1, false; return
             }
-            if this.DownloadableItem.GetPlatform() == nil || len(this.DownloadableItem.GetPlatform()) < 1 || len(this.DownloadableItem.GetPlatform()) > AbSqlData_MAXSTRING {
+            if this.DownloadableItem.GetPlatform() == "" || len(this.DownloadableItem.GetPlatform()) < 1 || len(this.DownloadableItem.GetPlatform()) > AbSqlData_MAXSTRING {
                 tryControl1, tryResult1 = 1, false; return
             }
-            if this.DownloadableItem.GetSpecialName() == nil || len(this.DownloadableItem.GetSpecialName()) < 0 || len(this.DownloadableItem.GetSpecialName()) > AbSqlData_MAXSTRING {
+            if this.DownloadableItem.GetSpecialName() == "" || len(this.DownloadableItem.GetSpecialName()) < 0 || len(this.DownloadableItem.GetSpecialName()) > AbSqlData_MAXSTRING {
                 tryControl1, tryResult1 = 1, false; return
             }
-            if this.DownloadableItem.GetVersion() == nil || len(this.DownloadableItem.GetVersion()) < 1 || len(this.DownloadableItem.GetVersion()) > AbSqlData_MAXSTRING {
+            if this.DownloadableItem.GetVersion() == "" || len(this.DownloadableItem.GetVersion()) < 1 || len(this.DownloadableItem.GetVersion()) > AbSqlData_MAXSTRING {
                 tryControl1, tryResult1 = 1, false; return
             }
-            if this.DownloadableItem.GetChanges() == nil || len(this.DownloadableItem.GetChanges()) < 1 || len(this.DownloadableItem.GetChanges()) > AbSqlData_MAXBLOB {
+            if this.DownloadableItem.GetChanges() == "" || len(this.DownloadableItem.GetChanges()) < 1 || len(this.DownloadableItem.GetChanges()) > AbSqlData_MAXBLOB {
                 tryControl1, tryResult1 = 1, false; return
             }
             if this.DownloadableItem.GetSize() == nil {
@@ -113,7 +113,7 @@ func (this *DownloadableItemValidation) IsValid() bool {
                     tryControl1, tryResult1 = 1, false; return
                 }
             }
-            if this.DownloadableItem.GetRetries() == nil {
+            if this.DownloadableItem.GetRetries() == "" {
                 tryControl1, tryResult1 = 1, false; return
             } else {
                 var size string = this.DownloadableItem.GetRetries(); _ = size
@@ -143,35 +143,35 @@ func (this *DownloadableItemValidation) ValidationInfo() string {
                 }
             }()
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-            if this.DownloadableItem.GetId() == nil || len(this.DownloadableItem.GetId()) < 1 || len(this.DownloadableItem.GetId()) > AbSqlData_MAXNUM {
+            if this.DownloadableItem.GetId() == "" || len(this.DownloadableItem.GetId()) < 1 || len(this.DownloadableItem.GetId()) > AbSqlData_MAXNUM {
                 stringBuffer.Append("Id is invalid. Must be number < ")
                 stringBuffer.Appendint(AbSqlData_MAXNUM)
                 stringBuffer.Append(" and > 0 digits.<br/>")
             }
-            if this.DownloadableItem.GetId() != nil && !StringValidationUtil_GetInstance().IsNumber(this.DownloadableItem.GetId()) {
+            if this.DownloadableItem.GetId() != "" && !StringValidationUtil_GetInstance().IsNumber(this.DownloadableItem.GetId()) {
                 stringBuffer.Append("Id is invalid. Must be > 0.<br/>")
             }
-            if this.DownloadableItem.GetSystem() == nil || len(this.DownloadableItem.GetSystem()) < 1 || len(this.DownloadableItem.GetSystem()) > AbSqlData_MAXSTRING {
+            if this.DownloadableItem.GetSystem() == "" || len(this.DownloadableItem.GetSystem()) < 1 || len(this.DownloadableItem.GetSystem()) > AbSqlData_MAXSTRING {
                 stringBuffer.Append("System value is invalid. Must be < ")
                 stringBuffer.Appendint(AbSqlData_MAXSTRING)
                 stringBuffer.Append(" and > 0 characters long.<br/>")
             }
-            if this.DownloadableItem.GetPlatform() == nil || len(this.DownloadableItem.GetPlatform()) < 1 || len(this.DownloadableItem.GetPlatform()) > AbSqlData_MAXSTRING {
+            if this.DownloadableItem.GetPlatform() == "" || len(this.DownloadableItem.GetPlatform()) < 1 || len(this.DownloadableItem.GetPlatform()) > AbSqlData_MAXSTRING {
                 stringBuffer.Append("Platform value is invalid. Must be < ")
                 stringBuffer.Appendint(AbSqlData_MAXSTRING)
                 stringBuffer.Append(" and > 0 characters long.<br/>")
             }
-            if this.DownloadableItem.GetSpecialName() == nil || len(this.DownloadableItem.GetSpecialName()) < 0 || len(this.DownloadableItem.GetSpecialName()) > AbSqlData_MAXSTRING {
+            if this.DownloadableItem.GetSpecialName() == "" || len(this.DownloadableItem.GetSpecialName()) < 0 || len(this.DownloadableItem.GetSpecialName()) > AbSqlData_MAXSTRING {
                 stringBuffer.Append("Special Name value is invalid. Must be < ")
                 stringBuffer.Appendint(AbSqlData_MAXSTRING)
                 stringBuffer.Append(" and > 0 characters long.<br/>")
             }
-            if this.DownloadableItem.GetVersion() == nil || len(this.DownloadableItem.GetVersion()) < 1 || len(this.DownloadableItem.GetVersion()) > AbSqlData_MAXSTRING {
+            if this.DownloadableItem.GetVersion() == "" || len(this.DownloadableItem.GetVersion()) < 1 || len(this.DownloadableItem.GetVersion()) > AbSqlData_MAXSTRING {
                 stringBuffer.Append("Version value is invalid. Must be < ")
                 stringBuffer.Appendint(AbSqlData_MAXSTRING)
                 stringBuffer.Append(" and > 0 characters long.<br/>")
             }
-            if this.DownloadableItem.GetChanges() == nil || len(this.DownloadableItem.GetChanges()) < 0 || len(this.DownloadableItem.GetChanges()) > AbSqlData_MAXBLOB {
+            if this.DownloadableItem.GetChanges() == "" || len(this.DownloadableItem.GetChanges()) < 0 || len(this.DownloadableItem.GetChanges()) > AbSqlData_MAXBLOB {
                 stringBuffer.Append("Changes value is invalid. Must be < ")
                 stringBuffer.Appendint(AbSqlData_MAXBLOB)
                 stringBuffer.Append(" and >= 0 characters long.<br/>")
@@ -196,7 +196,7 @@ func (this *DownloadableItemValidation) ValidationInfo() string {
                     stringBuffer.Append(" and > 0 digits.<br/>")
                 }
             }
-            if this.DownloadableItem.GetRetries() == nil {
+            if this.DownloadableItem.GetRetries() == "" {
                 stringBuffer.Append("Retries is null")
             } else {
                 var size string = this.DownloadableItem.GetRetries(); _ = size

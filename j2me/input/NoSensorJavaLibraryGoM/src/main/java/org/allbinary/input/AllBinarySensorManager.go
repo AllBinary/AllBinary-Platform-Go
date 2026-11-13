@@ -65,7 +65,7 @@ func AllBinarySensorManager_GetInstance() *AllBinarySensorManager {
         if AllBinarySensorManager_Instance == NullUtil_GetInstance().NULL_OBJECT {
             AllBinarySensorManager_Instance = NewAllBinarySensorManager()
         }
-        return any(AllBinarySensorManager_Instance).(*AllBinarySensorManager)
+        return func() *AllBinarySensorManager { value := any(AllBinarySensorManager_Instance); if value == nil { var zero *AllBinarySensorManager; return zero }; return value.(*AllBinarySensorManager) }()
 }
 
 
@@ -84,7 +84,7 @@ func NewAllBinarySensorManager() *AllBinarySensorManager {
             AccelerometerSensorFactory_Init()
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }

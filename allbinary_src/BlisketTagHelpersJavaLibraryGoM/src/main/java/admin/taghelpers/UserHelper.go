@@ -69,8 +69,8 @@ func NewUserHelper(hashMap *HashMap, pageContext *PageContext) *UserHelper {
     this.initFields()
         this.HashMap = hashMap
         this.PageContext = pageContext
-        this.Request = any(pageContext.GetRequest()).(*HttpServletRequest)
-        this.Path = Table_URLGLOBALS.GetMainPath() + Table_FREEBLISKET_PATH_GLOBALS.GetInstance().XSLPATH
+        this.Request = func() *HttpServletRequest { value := any(pageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()
+        this.Path = URLGLOBALS_GetMainPath() + fmt.Sprint(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH)
         this.Portion = NewPortion(hashMap)
     return this
 }
@@ -126,7 +126,7 @@ func (this *UserHelper) Insert() string {
                 }
             }()
             var userInterface UserInterface = NewUserFactory_GetInstance(this.Request, this.HashMap); _ = userInterface
-            var enable string = any(this.HashMap.Get(EntryData_GetInstance().ENABLE)).(string); _ = enable
+            var enable string = func() string { value := any(this.HashMap.Get(EntryData_GetInstance().ENABLE)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = enable
             if !StringValidationUtil_GetInstance().IsEmpty(enable) {
                 userInterface.SetEnable(enable)
             }
@@ -213,7 +213,7 @@ func (this *UserHelper) Create() string {
             tryControl1, tryResult1 = 1, error_; return
                 }
             }()
-            var success string = UserEntityFactory_GetInstance().CreateTable(); _ = success
+            var success string = UserEntityFactory_GetInstance().CreateTable_Java(); _ = success
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPER) {
                 this.LogUtil.PutF(success, this, "create()")
             }

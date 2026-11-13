@@ -89,7 +89,7 @@ func (this *CustomLoaderTag) SetCustomLoaderWebappPath() {
             }()
             var urlGlobals *AppUrlGlobals = NewAppUrlGlobals(); _ = urlGlobals
             urlGlobals.SetWebappPath(this.WebappPath)
-            CustomTagSupport_URLGLOBALS.Init(urlGlobals)
+            URLGLOBALS_Init(urlGlobals)
             return
         }(); tryControl1 == 1 {
             return
@@ -112,7 +112,7 @@ func (this *CustomLoaderTag) DoStartTag() int {
                 this.LogUtil.PutF(this.CommonStrings.START, this, this.TagStrings.DO_START_TAG)
             }
             if this.Command != "" {
-                if strings.Compare(this.Command, CustomTagSupport_GLOBALS2.SET) == 0 {
+                if strings.Compare(this.Command, GLOBALS2_SET) == 0 {
                     this.SetCustomLoaderWebappPath()
                 }
             }

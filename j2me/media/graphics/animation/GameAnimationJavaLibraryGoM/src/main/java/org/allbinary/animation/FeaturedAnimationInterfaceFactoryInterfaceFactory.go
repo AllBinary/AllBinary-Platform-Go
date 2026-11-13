@@ -74,7 +74,7 @@ func (this *FeaturedAnimationInterfaceFactoryInterfaceFactory) GetRectangleXY(re
         var scale int = int(GameConfigurationCentral_GetInstance().SCALE.GetValue()); _ = scale
         var size int = this.GetList().Size(); _ = size
         for index := int(0); index < size; index++ {
-            var featureInterface FeatureResourceAnimationInterfaceFactoryInterface = any(list.BasicArrayList_().ObjectArray[index]).(FeatureResourceAnimationInterfaceFactoryInterface); _ = featureInterface
+            var featureInterface FeatureResourceAnimationInterfaceFactoryInterface = func() FeatureResourceAnimationInterfaceFactoryInterface { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero FeatureResourceAnimationInterfaceFactoryInterface; return zero }; return value.(FeatureResourceAnimationInterfaceFactoryInterface) }(); _ = featureInterface
             if featureInterface.IsFeature() {
                 var rectangle *Rectangle = featureInterface.GetRectangle(resource); _ = rectangle
                 if rectangle != RectangleFactory_SINGLETON {
@@ -88,13 +88,13 @@ func (this *FeaturedAnimationInterfaceFactoryInterfaceFactory) GetRectangleXY(re
 
 // throws Exception
 func (this *FeaturedAnimationInterfaceFactoryInterfaceFactory) GetProcedural(resource string) ProceduralAnimationInterfaceFactoryInterface {
-        return any(this.GetBasicAnimationInterfaceFactoryInstance(resource)).(ProceduralAnimationInterfaceFactoryInterface)
+        return func() ProceduralAnimationInterfaceFactoryInterface { value := any(this.GetBasicAnimationInterfaceFactoryInstance(resource)); if value == nil { var zero ProceduralAnimationInterfaceFactoryInterface; return zero }; return value.(ProceduralAnimationInterfaceFactoryInterface) }()
 }
 
 
 // throws Exception
 func (this *FeaturedAnimationInterfaceFactoryInterfaceFactory) Get(resource string) AnimationInterfaceFactoryInterface {
-        return any(this.GetBasicAnimationInterfaceFactoryInstance(resource)).(AnimationInterfaceFactoryInterface)
+        return func() AnimationInterfaceFactoryInterface { value := any(this.GetBasicAnimationInterfaceFactoryInstance(resource)); if value == nil { var zero AnimationInterfaceFactoryInterface; return zero }; return value.(AnimationInterfaceFactoryInterface) }()
 }
 
 
@@ -106,7 +106,7 @@ func (this *FeaturedAnimationInterfaceFactoryInterfaceFactory) GetBasicAnimation
         var featureInterface FeatureResourceAnimationInterfaceFactoryInterface; _ = featureInterface
         var animationInterfaceFactoryInterface BasicAnimationInterfaceFactoryInterface; _ = animationInterfaceFactoryInterface
         for index := int(0); index < size; index++ {
-            featureInterface = any(list.BasicArrayList_().ObjectArray[index]).(FeatureResourceAnimationInterfaceFactoryInterface)
+            featureInterface = func() FeatureResourceAnimationInterfaceFactoryInterface { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero FeatureResourceAnimationInterfaceFactoryInterface; return zero }; return value.(FeatureResourceAnimationInterfaceFactoryInterface) }()
             if featureInterface.IsFeature() {
                 resourceTypeAvailableList.Add(featureInterface)
                 animationInterfaceFactoryInterface = featureInterface.GetBasicAnimationInterfaceFactoryInstance(resource)
@@ -136,7 +136,7 @@ func (this *FeaturedAnimationInterfaceFactoryInterfaceFactory) GetBasicAnimation
             stringBuffer.Append(resource)
             for index := int(0); index < size; index++ {
                 stringBuffer.Append(CommonSeps_GetInstance().NEW_LINE)
-                featureInterface = any(list.BasicArrayList_().ObjectArray[index]).(FeatureResourceAnimationInterfaceFactoryInterface)
+                featureInterface = func() FeatureResourceAnimationInterfaceFactoryInterface { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero FeatureResourceAnimationInterfaceFactoryInterface; return zero }; return value.(FeatureResourceAnimationInterfaceFactoryInterface) }()
                 if featureInterface.IsFeature() {
                     stringBuffer.Append(StringUtil_GetInstance().ToString(featureInterface))
                     stringBuffer.Append(HAS_KEY)
@@ -148,7 +148,7 @@ func (this *FeaturedAnimationInterfaceFactoryInterfaceFactory) GetBasicAnimation
         } else {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             for index := int(0); index < size; index++ {
-                featureInterface = any(list.BasicArrayList_().ObjectArray[index]).(FeatureResourceAnimationInterfaceFactoryInterface)
+                featureInterface = func() FeatureResourceAnimationInterfaceFactoryInterface { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero FeatureResourceAnimationInterfaceFactoryInterface; return zero }; return value.(FeatureResourceAnimationInterfaceFactoryInterface) }()
                 stringBuffer.Append(fmt.Sprint(featureInterface))
                 stringBuffer.Append(CommonSeps_GetInstance().SPACE)
             }

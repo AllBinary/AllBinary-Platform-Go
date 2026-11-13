@@ -75,7 +75,7 @@ func NewUserConfiguration(args ...any) *UserConfiguration {
 func NewUserConfiguration_1() *UserConfiguration {
     this := &UserConfiguration{}
     this.initFields()
-        this.UserEmailConfigurationInterface = any(NewUserEmailConfiguration()).(UserEmailConfigurationInterface)
+        this.UserEmailConfigurationInterface = func() UserEmailConfigurationInterface { value := any(NewUserEmailConfiguration()); if value == nil { var zero UserEmailConfigurationInterface; return zero }; return value.(UserEmailConfigurationInterface) }()
         this.TimeCreated = NewTimeCreated(0)
         this.TimeLastModified = NewTimeLastModified(0)
     return this
@@ -85,9 +85,9 @@ func NewUserConfiguration_1() *UserConfiguration {
 func NewUserConfiguration_2(hashMap *HashMap) *UserConfiguration {
     this := &UserConfiguration{}
     this.initFields()
-        this.UserEmailConfigurationInterface = any(NewUserEmailConfiguration(hashMap)).(UserEmailConfigurationInterface)
-        this.TimeCreated = NewTimeCreated(any(hashMap.Get(EntryData_GetInstance().TIMECREATED)).(string))
-        this.TimeLastModified = NewTimeLastModified(any(hashMap.Get(EntryData_GetInstance().LASTMODIFIED)).(string))
+        this.UserEmailConfigurationInterface = func() UserEmailConfigurationInterface { value := any(NewUserEmailConfiguration(hashMap)); if value == nil { var zero UserEmailConfigurationInterface; return zero }; return value.(UserEmailConfigurationInterface) }()
+        this.TimeCreated = NewTimeCreated(func() string { value := any(hashMap.Get(EntryData_GetInstance().TIMECREATED)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.TimeLastModified = NewTimeLastModified(func() string { value := any(hashMap.Get(EntryData_GetInstance().LASTMODIFIED)); if value == nil { var zero string; return zero }; return value.(string) }())
     return this
 }
 

@@ -92,10 +92,10 @@ func (this *InputPersistance) Save(abeClientInformation AbeClientInformationInte
         var inputObjectArray []any = this.HashtableUtil.GetKeysAsArray(hashtable); _ = inputObjectArray
         var size int = len(inputObjectArray); _ = size
         for index := int(0); index < size; index++ {
-            gameActionInput = any(inputObjectArray[index]).(IInput)
-            list = any(hashtable.Get(inputObjectArray[index])).(IBasicArrayList)
+            gameActionInput = func() IInput { value := any(inputObjectArray[index]); if value == nil { var zero IInput; return zero }; return value.(IInput) }()
+            list = func() IBasicArrayList { value := any(hashtable.Get(inputObjectArray[index])); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }()
             for index2 := int(0); index2 < list.Size(); index2++ {
-                input = any(list.Get(index2)).(IInput)
+                input = func() IInput { value := any(list.Get(index2)); if value == nil { var zero IInput; return zero }; return value.(IInput) }()
             }
         }
         recordStore.CloseRecordStore()

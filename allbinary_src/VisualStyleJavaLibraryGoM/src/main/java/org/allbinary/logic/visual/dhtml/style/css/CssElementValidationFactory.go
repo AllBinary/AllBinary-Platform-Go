@@ -55,6 +55,6 @@ func NewCssElementValidationFactory() *CssElementValidationFactory {
 
 // throws Exception
 func CssElementValidationFactory_GetInstance(node *Node) ValidationInterface {
-        return any(NewCssElementValidation(node)).(ValidationInterface)
+        return func() ValidationInterface { value := any(NewCssElementValidation(node)); if value == nil { var zero ValidationInterface; return zero }; return value.(ValidationInterface) }()
 }
 

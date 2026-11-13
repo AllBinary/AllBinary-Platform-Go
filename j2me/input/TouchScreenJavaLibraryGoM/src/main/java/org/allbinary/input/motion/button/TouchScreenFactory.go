@@ -77,7 +77,7 @@ func NewTouchScreenFactory() *TouchScreenFactory {
             this.SetMultiTouch(false)
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }

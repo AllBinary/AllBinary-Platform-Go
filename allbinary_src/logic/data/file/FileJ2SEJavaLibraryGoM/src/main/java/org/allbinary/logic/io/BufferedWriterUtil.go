@@ -110,7 +110,7 @@ func (this *BufferedWriterUtil) Overwrite(args ...any) {
 // throws Exception
 func (this *BufferedWriterUtil) Overwrite_2(abFile *AbFile, data string) {
         if abFile.Exists() {
-            this.LogUtil.PutF(this.REMOVING_OLD + fmt.Sprint(abFile.GetPath()), this, this.CommonStrings.CREATE)
+            this.LogUtil.PutF(this.REMOVING_OLD + abFile.GetPath(), this, this.CommonStrings.CREATE)
             abFile.Delete()
         } else {
             var name string = AbPathData_GetInstance().RemoveNameFromPath(abFile.GetAbsolutePath()); _ = name

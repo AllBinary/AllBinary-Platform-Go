@@ -61,8 +61,8 @@ func NewNewView(transformInfoInterface TransformInfoInterface) *NewView {
     this := &NewView{}
         this.WorkFlowView = *NewWorkFlowView(transformInfoInterface)
         this.initFields()
-        var httpTransformInfoInterface TransformInfoHttpInterface = any(this.GetTransformInfoInterface()).(TransformInfoHttpInterface); _ = httpTransformInfoInterface
-        this.WorkFlowInterface = NewWorkFlowFactory_GetInstance().GetInstance(this.AbeClientInformation, any(httpTransformInfoInterface.GetPropertiesHashMap().Get(DynamicObjectData_NAME)).(string))
+        var httpTransformInfoInterface TransformInfoHttpInterface = func() TransformInfoHttpInterface { value := any(this.GetTransformInfoInterface()); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }(); _ = httpTransformInfoInterface
+        this.WorkFlowInterface = NewWorkFlowFactory_GetInstance().GetInstance(this.AbeClientInformation, func() string { value := any(httpTransformInfoInterface.GetPropertiesHashMap().Get(DynamicObjectData_NAME)); if value == nil { var zero string; return zero }; return value.(string) }())
     return this
 }
 
@@ -118,5 +118,11 @@ func (this *NewView) ToValidationInfoDoc() *Document {
 
 func (this *NewView) ToValidationInfoNode(document *Document) *Node {
         return nil
+}
+
+
+// throws Exception
+func (this *NewView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.WorkFlowView.GetTransformInfoInterface()
 }
 

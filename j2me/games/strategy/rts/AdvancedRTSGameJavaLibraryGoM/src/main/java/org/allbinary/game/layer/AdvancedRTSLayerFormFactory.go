@@ -73,7 +73,7 @@ func NewAdvancedRTSLayerFormFactory(label string, itemArrayFactoryInterface Item
             scrollSelectionForm = RTSScrollSelectionFormFactory_GetInstance(label, items)
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
         this.ScrollSelectionForm = scrollSelectionForm
     return this

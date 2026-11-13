@@ -75,7 +75,7 @@ func NewEmailServerConfigurationView_1(node *Node) *EmailServerConfigurationView
         var server string = DomNodeHelper_GetTextNodeValue(EmailServerConfigurationData_SERVER, childNodeList); _ = server
         var accountName string = DomNodeHelper_GetTextNodeValue(EmailServerConfigurationData_ACCOUNT, childNodeList); _ = accountName
         var password string = DomNodeHelper_GetTextNodeValue(EmailServerConfigurationData_PASSWORD, childNodeList); _ = password
-        this.EmailServerConfigurationInterface = any(NewEmailServerConfiguration(accountName, password, server)).(EmailServerConfigurationInterface)
+        this.EmailServerConfigurationInterface = func() EmailServerConfigurationInterface { value := any(NewEmailServerConfiguration(accountName, password, server)); if value == nil { var zero EmailServerConfigurationInterface; return zero }; return value.(EmailServerConfigurationInterface) }()
     return this
 }
 

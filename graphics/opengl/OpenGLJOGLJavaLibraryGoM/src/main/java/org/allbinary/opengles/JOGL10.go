@@ -61,7 +61,7 @@ type JOGL10 struct {
     GL_QUAD_STRIP int
 }
 
-// Implements GL10
+// Implements IGL10
 
 // The Java class JOGL10 has subclasses so its variables are this interface
 type IJOGL10 interface {

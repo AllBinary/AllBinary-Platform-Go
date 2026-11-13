@@ -65,8 +65,8 @@ func (this *FREEBLISKET_PATH_GLOBALS) initFields() {
     this.TEMPLATEPATH = "template" + fmt.Sprint(AbPathData_GetInstance().SEPARATOR)
     this.STYLEPATH = this.TEMPLATEPATH + "style" + fmt.Sprint(AbPathData_GetInstance().SEPARATOR)
     this.THEMEPATH = this.STYLEPATH + "theme" + fmt.Sprint(AbPathData_GetInstance().SEPARATOR)
-    this.DBINITPATH = fmt.Sprint(PATH_GLOBALS.GetInstance().INIT_PATH) + "db" + fmt.Sprint(AbPathData_GetInstance().SEPARATOR)
-    this.LINEDATAPATH = fmt.Sprint(PATH_GLOBALS.GetInstance().INIT_PATH) + "lineData" + fmt.Sprint(AbPathData_GetInstance().SEPARATOR)
+    this.DBINITPATH = fmt.Sprint(PATH_GLOBALS_GetInstance().INIT_PATH) + "db" + fmt.Sprint(AbPathData_GetInstance().SEPARATOR)
+    this.LINEDATAPATH = fmt.Sprint(PATH_GLOBALS_GetInstance().INIT_PATH) + "lineData" + fmt.Sprint(AbPathData_GetInstance().SEPARATOR)
     
     
     
@@ -88,7 +88,7 @@ func NewFREEBLISKET_PATH_GLOBALS() *FREEBLISKET_PATH_GLOBALS {
         stringBuffer.Append(AbPathData_GetInstance().SEPARATOR)
         this.INSTALLPATH = fmt.Sprint(stringBuffer)
         stringBuffer.Delete(0, stringBuffer.Length())
-        stringBuffer.Append(PATH_GLOBALS.GetInstance().INIT_PATH)
+        stringBuffer.Append(PATH_GLOBALS_GetInstance().INIT_PATH)
         stringBuffer.Append("views")
         stringBuffer.Append(AbPathData_GetInstance().SEPARATOR)
         this.XSLPATH = fmt.Sprint(stringBuffer)

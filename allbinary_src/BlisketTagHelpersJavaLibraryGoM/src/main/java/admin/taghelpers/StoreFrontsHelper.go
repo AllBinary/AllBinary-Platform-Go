@@ -107,7 +107,7 @@ func (this *StoreFrontsHelper) Create() string {
             tryControl1, tryResult1 = 1, error_; return
                 }
             }()
-            var success string = StoreFrontsEntityFactory_GetInstance().GetStoreFrontsEntityInstance().CreateTable(); _ = success
+            var success string = StoreFrontsEntityFactory_GetInstance().GetStoreFrontsEntityInstance().CreateTable_Java(); _ = success
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "create()")
             }
@@ -193,7 +193,7 @@ func (this *StoreFrontsHelper) GenerateSelect() string {
             storeSelect.AddAttribute(StoreFrontsHelper_CLASS, StoreFrontsHelper_TEXT)
             var size int = storeNamesVector.Size(); _ = size
             for index := int(0); index < size; index++ {
-                var storeName string = any(storeNamesVector.Get(index)).(string); _ = storeName
+                var storeName string = func() string { value := any(storeNamesVector.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = storeName
                 storeSelect.AddOption(storeName)
             }
             success += storeSelect

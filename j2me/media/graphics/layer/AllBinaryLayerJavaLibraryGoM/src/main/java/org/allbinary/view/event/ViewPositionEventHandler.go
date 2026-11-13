@@ -97,8 +97,8 @@ func (this *ViewPositionEventHandler) FireEvent(eventObject IAllBinaryEventObjec
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, EventStrings_GetInstance().FIRE_EVENT, e)
                     }
                 }()
-                var layerInterface IAllBinaryLayer = any(this.List.BasicArrayList_().ObjectArray[index]).(IAllBinaryLayer); _ = layerInterface
-                layerInterface.OnChangeEvent(any(eventObject).(*ViewPositionEvent))
+                var layerInterface IAllBinaryLayer = func() IAllBinaryLayer { value := any(this.List.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }(); _ = layerInterface
+                layerInterface.OnChangeEvent(func() *ViewPositionEvent { value := any(eventObject); if value == nil { var zero *ViewPositionEvent; return zero }; return value.(*ViewPositionEvent) }())
                 return
             }(); tryControl1 == 1 {
                 return
@@ -110,7 +110,7 @@ func (this *ViewPositionEventHandler) FireEvent(eventObject IAllBinaryEventObjec
 
 // throws Exception
 func (this *ViewPositionEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
-        var viewPositionEventListenerInterface ViewPositionEventListenerInterface = (any(eventListenerInterface).(ViewPositionEventListenerInterface)); _ = viewPositionEventListenerInterface
-        viewPositionEventListenerInterface.OnChangeEvent(any(eventObject).(*ViewPositionEvent))
+        var viewPositionEventListenerInterface ViewPositionEventListenerInterface = (func() ViewPositionEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero ViewPositionEventListenerInterface; return zero }; return value.(ViewPositionEventListenerInterface) }()); _ = viewPositionEventListenerInterface
+        viewPositionEventListenerInterface.OnChangeEvent(func() *ViewPositionEvent { value := any(eventObject); if value == nil { var zero *ViewPositionEvent; return zero }; return value.(*ViewPositionEvent) }())
 }
 

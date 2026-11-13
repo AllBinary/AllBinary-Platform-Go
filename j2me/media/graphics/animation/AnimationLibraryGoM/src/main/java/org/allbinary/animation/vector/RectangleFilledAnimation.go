@@ -58,6 +58,8 @@ type IRectangleFilledAnimation interface {
     PaintXY(graphics IGraphics, x int, y int)
     SetWidth(width int)
     SetHeight(height int)
+    GetBasicColorP() *BasicColor
+    SetBasicColorP(basicColor *BasicColor)
 }
 
 func (this *RectangleFilledAnimation) RectangleFilledAnimation_() *RectangleFilledAnimation {
@@ -99,5 +101,15 @@ func (this *RectangleFilledAnimation) SetWidth(width int) {
 
 func (this *RectangleFilledAnimation) SetHeight(height int) {
         this.HeightP = height
+}
+
+
+func (this *RectangleFilledAnimation) GetBasicColorP() *BasicColor {
+        return this.Animation.GetBasicColorP()
+}
+
+
+func (this *RectangleFilledAnimation) SetBasicColorP(basicColor *BasicColor) {
+        this.Animation.SetBasicColorP(basicColor)
 }
 

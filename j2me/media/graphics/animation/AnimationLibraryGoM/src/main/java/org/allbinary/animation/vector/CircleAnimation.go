@@ -57,6 +57,8 @@ type ICircleAnimation interface {
     CircleAnimation_() *CircleAnimation
     NextFrame()
     PaintXY(graphics IGraphics, x int, y int)
+    GetBasicColorP() *BasicColor
+    SetBasicColorP(basicColor *BasicColor)
 }
 
 func (this *CircleAnimation) CircleAnimation_() *CircleAnimation {
@@ -89,5 +91,15 @@ func (this *CircleAnimation) NextFrame() {
 func (this *CircleAnimation) PaintXY(graphics IGraphics, x int, y int) {
         this.BasicSetColorUtil.SetBasicColorP3(graphics, this.GetBasicColorP(), this.GetColor())
         graphics.DrawArc(x, y, this.Width, this.Height, 0, this.TOTAL_ANGLE)
+}
+
+
+func (this *CircleAnimation) GetBasicColorP() *BasicColor {
+        return this.Animation.GetBasicColorP()
+}
+
+
+func (this *CircleAnimation) SetBasicColorP(basicColor *BasicColor) {
+        this.Animation.SetBasicColorP(basicColor)
 }
 

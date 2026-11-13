@@ -88,7 +88,7 @@ func (this *RemoteHighScoresSubmissionProcessor) Process(remoteHighScores *Remot
             hashtable.Put(RemoteHighScoresData_GetInstance().GAME_CONFIGURATION, fmt.Sprint(GameConfigurationCentral_GetInstance()))
             hashtable.Put(RemoteHighScoresData_GetInstance().SCORE, fmt.Sprint(highScore.GetScore()))
             if XmlRpcAbeClient_IsOnline {
-                var resultHashtable *ABHashtable[any, any] = any(NewXmlRpcRemoteHighScoresClient(abeClientInformation, "highscoresubmissionservicessl.php", "HighScoreSubmissionService.process").Get(hashtable, this.NoCrypt)).(*ABHashtable[any, any]); _ = resultHashtable
+                var resultHashtable *ABHashtable[any, any] = func() *ABHashtable[any, any] { value := any(NewXmlRpcRemoteHighScoresClient(abeClientInformation, "highscoresubmissionservicessl.php", "HighScoreSubmissionService.process").Get_Java(hashtable, this.NoCrypt)); if value == nil { var zero *ABHashtable[any, any]; return zero }; return value.(*ABHashtable[any, any]) }(); _ = resultHashtable
                 remoteHighScores.Update(resultHashtable)
             }
             return

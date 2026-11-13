@@ -80,8 +80,8 @@ func PathParser_ParsePath(d string, outX []int, outY []int, maxPoints int) int {
             var tok string = tokens[Java_PostIncrement(&idx)]; _ = tok
             var cmd rune = rune(tok[0]); _ = cmd
             if cmd == 'M' || cmd == 'm' {
-                var x int = fixedPoint.ToFixed(func() float64 { value, _ := strconv.ParseFloat(tokens[Java_PostIncrement(&idx)], 64); return value }()); _ = x
-                var y int = fixedPoint.ToFixed(func() float64 { value, _ := strconv.ParseFloat(tokens[Java_PostIncrement(&idx)], 64); return value }()); _ = y
+                var x int = fixedPoint.ToFixed(Java_ParseDouble(tokens[Java_PostIncrement(&idx)])); _ = x
+                var y int = fixedPoint.ToFixed(Java_ParseDouble(tokens[Java_PostIncrement(&idx)])); _ = y
                 if cmd == 'm' {
                     x += curX
                     y += curY
@@ -94,8 +94,8 @@ func PathParser_ParsePath(d string, outX []int, outY []int, maxPoints int) int {
                 outY[count[0]] = curY
                 count[0]++
             } else if cmd == 'L' || cmd == 'l' {
-                var x int = fixedPoint.ToFixed(func() float64 { value, _ := strconv.ParseFloat(tokens[Java_PostIncrement(&idx)], 64); return value }()); _ = x
-                var y int = fixedPoint.ToFixed(func() float64 { value, _ := strconv.ParseFloat(tokens[Java_PostIncrement(&idx)], 64); return value }()); _ = y
+                var x int = fixedPoint.ToFixed(Java_ParseDouble(tokens[Java_PostIncrement(&idx)])); _ = x
+                var y int = fixedPoint.ToFixed(Java_ParseDouble(tokens[Java_PostIncrement(&idx)])); _ = y
                 if cmd == 'l' {
                     x += curX
                     y += curY
@@ -106,7 +106,7 @@ func PathParser_ParsePath(d string, outX []int, outY []int, maxPoints int) int {
                 outY[count[0]] = curY
                 count[0]++
             } else if cmd == 'V' || cmd == 'v' {
-                var y int = fixedPoint.ToFixed(func() float64 { value, _ := strconv.ParseFloat(tokens[Java_PostIncrement(&idx)], 64); return value }()); _ = y
+                var y int = fixedPoint.ToFixed(Java_ParseDouble(tokens[Java_PostIncrement(&idx)])); _ = y
                 if cmd == 'v' {
                     y += curY
                 }
@@ -115,12 +115,12 @@ func PathParser_ParsePath(d string, outX []int, outY []int, maxPoints int) int {
                 outY[count[0]] = curY
                 count[0]++
             } else if cmd == 'C' || cmd == 'c' {
-                var x1 int = fixedPoint.ToFixed(func() float64 { value, _ := strconv.ParseFloat(tokens[Java_PostIncrement(&idx)], 64); return value }()); _ = x1
-                var y1 int = fixedPoint.ToFixed(func() float64 { value, _ := strconv.ParseFloat(tokens[Java_PostIncrement(&idx)], 64); return value }()); _ = y1
-                var x2 int = fixedPoint.ToFixed(func() float64 { value, _ := strconv.ParseFloat(tokens[Java_PostIncrement(&idx)], 64); return value }()); _ = x2
-                var y2 int = fixedPoint.ToFixed(func() float64 { value, _ := strconv.ParseFloat(tokens[Java_PostIncrement(&idx)], 64); return value }()); _ = y2
-                var x3 int = fixedPoint.ToFixed(func() float64 { value, _ := strconv.ParseFloat(tokens[Java_PostIncrement(&idx)], 64); return value }()); _ = x3
-                var y3 int = fixedPoint.ToFixed(func() float64 { value, _ := strconv.ParseFloat(tokens[Java_PostIncrement(&idx)], 64); return value }()); _ = y3
+                var x1 int = fixedPoint.ToFixed(Java_ParseDouble(tokens[Java_PostIncrement(&idx)])); _ = x1
+                var y1 int = fixedPoint.ToFixed(Java_ParseDouble(tokens[Java_PostIncrement(&idx)])); _ = y1
+                var x2 int = fixedPoint.ToFixed(Java_ParseDouble(tokens[Java_PostIncrement(&idx)])); _ = x2
+                var y2 int = fixedPoint.ToFixed(Java_ParseDouble(tokens[Java_PostIncrement(&idx)])); _ = y2
+                var x3 int = fixedPoint.ToFixed(Java_ParseDouble(tokens[Java_PostIncrement(&idx)])); _ = x3
+                var y3 int = fixedPoint.ToFixed(Java_ParseDouble(tokens[Java_PostIncrement(&idx)])); _ = y3
                 if cmd == 'c' {
                     x1 += curX
                     y1 += curY
@@ -141,8 +141,8 @@ func PathParser_ParsePath(d string, outX []int, outY []int, maxPoints int) int {
             }
             for idx < len(tokens) && !PathParser_IsCommand(tokens[idx]) {
                 if cmd == 'M' || cmd == 'm' || cmd == 'L' || cmd == 'l' {
-                    var x int = fixedPoint.ToFixed(func() float64 { value, _ := strconv.ParseFloat(tokens[Java_PostIncrement(&idx)], 64); return value }()); _ = x
-                    var y int = fixedPoint.ToFixed(func() float64 { value, _ := strconv.ParseFloat(tokens[Java_PostIncrement(&idx)], 64); return value }()); _ = y
+                    var x int = fixedPoint.ToFixed(Java_ParseDouble(tokens[Java_PostIncrement(&idx)])); _ = x
+                    var y int = fixedPoint.ToFixed(Java_ParseDouble(tokens[Java_PostIncrement(&idx)])); _ = y
                     if cmd == 'm' || cmd == 'l' {
                         x += curX
                         y += curY
@@ -153,7 +153,7 @@ func PathParser_ParsePath(d string, outX []int, outY []int, maxPoints int) int {
                     outY[count[0]] = curY
                     count[0]++
                 } else if cmd == 'V' || cmd == 'v' {
-                    var y int = fixedPoint.ToFixed(func() float64 { value, _ := strconv.ParseFloat(tokens[Java_PostIncrement(&idx)], 64); return value }()); _ = y
+                    var y int = fixedPoint.ToFixed(Java_ParseDouble(tokens[Java_PostIncrement(&idx)])); _ = y
                     if cmd == 'v' {
                         y += curY
                     }

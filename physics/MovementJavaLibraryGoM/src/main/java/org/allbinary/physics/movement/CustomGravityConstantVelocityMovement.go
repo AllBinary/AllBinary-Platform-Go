@@ -68,7 +68,7 @@ func NewCustomGravityConstantVelocityMovement(speedBasicDecimal *BasicDecimal, c
 func (this *CustomGravityConstantVelocityMovement) Process(layer IAllBinaryGameLayer) {
         this.BasicConstantVelocityMovement.Process(layer)
         this.GravityUtil.Process(this.GetVelocityProperties(), this.CustomGravity)
-        var velocityProperties *VelocityProperties = any(this.GetVelocityProperties()).(*VelocityProperties); _ = velocityProperties
+        var velocityProperties *VelocityProperties = func() *VelocityProperties { value := any(this.GetVelocityProperties()); if value == nil { var zero *VelocityProperties; return zero }; return value.(*VelocityProperties) }(); _ = velocityProperties
         velocityProperties.LimitMaxYForwardVelocity()
 }
 

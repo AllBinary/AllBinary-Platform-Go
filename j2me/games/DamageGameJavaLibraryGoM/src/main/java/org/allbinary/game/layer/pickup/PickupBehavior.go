@@ -63,7 +63,7 @@ func PickupBehavior_GetNullInstance() *PickupBehavior {
         if PickupBehavior_NULL_PICKUP_BEHAVIOR == NullUtil_GetInstance().NULL_OBJECT {
             PickupBehavior_NULL_PICKUP_BEHAVIOR = NewPickupBehavior(CollidableCompositeLayer_GetNullInstance(), 0)
         }
-        return any(PickupBehavior_NULL_PICKUP_BEHAVIOR).(*PickupBehavior)
+        return func() *PickupBehavior { value := any(PickupBehavior_NULL_PICKUP_BEHAVIOR); if value == nil { var zero *PickupBehavior; return zero }; return value.(*PickupBehavior) }()
 }
 
 
@@ -86,7 +86,7 @@ func (this *PickupBehavior) DoPickup(pickupProcessorInterface PickupProcessorInt
             this.LogUtil.Put(commonStrings.EXCEPTION, this, "doPickup", e)
                 }
             }()
-            var healthInterfaceCompositeInterface HealthInterfaceCompositeInterface = any(this.OwnerLayerInterface).(HealthInterfaceCompositeInterface); _ = healthInterfaceCompositeInterface
+            var healthInterfaceCompositeInterface HealthInterfaceCompositeInterface = func() HealthInterfaceCompositeInterface { value := any(this.OwnerLayerInterface); if value == nil { var zero HealthInterfaceCompositeInterface; return zero }; return value.(HealthInterfaceCompositeInterface) }(); _ = healthInterfaceCompositeInterface
             if healthInterfaceCompositeInterface.GetHealthInterface().IsAlive() {
                 pickupProcessorInterface.Process(this.OwnerLayerInterface)
             }
@@ -111,13 +111,13 @@ func (this *PickupBehavior) DoPickupLayer(pickupLayerInterface PickedUpLayerInte
             var pickedUpLayerType *PickedUpLayerType = pickedUpLayerInterfaceFactoryInterface.GetPickedUpLayerType(); _ = pickedUpLayerType
             var pickedUpLayerTypeFactory *PickedUpLayerTypeFactory = PickedUpLayerTypeFactory_GetInstance(); _ = pickedUpLayerTypeFactory
             if pickedUpLayerType == pickedUpLayerTypeFactory.BEAM || pickedUpLayerType == pickedUpLayerTypeFactory.MINE || pickedUpLayerType == pickedUpLayerTypeFactory.PROJECTILE || pickedUpLayerType == pickedUpLayerTypeFactory.ENHANCEMENT {
-                this.Add(any(pickedUpLayerInterfaceFactoryInterface).(CountedPickedUpLayerInterfaceFactoryInterface))
+                this.Add(func() CountedPickedUpLayerInterfaceFactoryInterface { value := any(pickedUpLayerInterfaceFactoryInterface); if value == nil { var zero CountedPickedUpLayerInterfaceFactoryInterface; return zero }; return value.(CountedPickedUpLayerInterfaceFactoryInterface) }())
             } else if pickedUpLayerInterfaceFactoryInterface.GetPickedUpLayerType() == pickedUpLayerTypeFactory.PART {
-                var collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer = any(this.OwnerLayerInterface).(ICollidableDestroyableDamageableLayer); _ = collidableDestroyableDamageableLayer
+                var collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer = func() ICollidableDestroyableDamageableLayer { value := any(this.OwnerLayerInterface); if value == nil { var zero ICollidableDestroyableDamageableLayer; return zero }; return value.(ICollidableDestroyableDamageableLayer) }(); _ = collidableDestroyableDamageableLayer
                 collidableDestroyableDamageableLayer.AddPart(pickedUpLayerInterfaceFactoryInterface)
             } else if pickedUpLayerType == pickedUpLayerTypeFactory.NONE {
             } else {
-                var pickupProcessorInterface PickupProcessorInterface = any(pickedUpLayerInterfaceFactoryInterface).(PickupProcessorInterface); _ = pickupProcessorInterface
+                var pickupProcessorInterface PickupProcessorInterface = func() PickupProcessorInterface { value := any(pickedUpLayerInterfaceFactoryInterface); if value == nil { var zero PickupProcessorInterface; return zero }; return value.(PickupProcessorInterface) }(); _ = pickupProcessorInterface
                 this.DoPickup(pickupProcessorInterface)
             }
             pickupLayerInterface.SetPickedUp()
@@ -135,20 +135,20 @@ func (this *PickupBehavior) Add(countedPickedUpLayerInterfaceFactoryInterface Co
 
 
 func (this *PickupBehavior) AddAt(countedPickedUpLayerInterfaceFactoryInterface CountedPickedUpLayerInterfaceFactoryInterface, partIndex int) {
-        var collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer = any(this.OwnerLayerInterface).(ICollidableDestroyableDamageableLayer); _ = collidableDestroyableDamageableLayer
-        var countedLayerInterfaceFactory *CountedLayerInterfaceFactoryPart = any(collidableDestroyableDamageableLayer.GetPartInterfaceArray()[partIndex]).(*CountedLayerInterfaceFactoryPart); _ = countedLayerInterfaceFactory
+        var collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer = func() ICollidableDestroyableDamageableLayer { value := any(this.OwnerLayerInterface); if value == nil { var zero ICollidableDestroyableDamageableLayer; return zero }; return value.(ICollidableDestroyableDamageableLayer) }(); _ = collidableDestroyableDamageableLayer
+        var countedLayerInterfaceFactory *CountedLayerInterfaceFactoryPart = func() *CountedLayerInterfaceFactoryPart { value := any(collidableDestroyableDamageableLayer.GetPartInterfaceArray()[partIndex]); if value == nil { var zero *CountedLayerInterfaceFactoryPart; return zero }; return value.(*CountedLayerInterfaceFactoryPart) }(); _ = countedLayerInterfaceFactory
         countedLayerInterfaceFactory.SetTotal(countedLayerInterfaceFactory.GetTotal() + countedPickedUpLayerInterfaceFactoryInterface.GetTotal())
 }
 
 
 func (this *PickupBehavior) GetFirstAvailableCountedLayerInterfaceFactory(pickedUpLayerTypeArray []*PickedUpLayerType) *CountedLayerInterfaceFactoryPart {
-        var collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer = any(this.OwnerLayerInterface).(ICollidableDestroyableDamageableLayer); _ = collidableDestroyableDamageableLayer
+        var collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer = func() ICollidableDestroyableDamageableLayer { value := any(this.OwnerLayerInterface); if value == nil { var zero ICollidableDestroyableDamageableLayer; return zero }; return value.(ICollidableDestroyableDamageableLayer) }(); _ = collidableDestroyableDamageableLayer
         var partInterfaceArray []PartInterface = collidableDestroyableDamageableLayer.GetPartInterfaceArray(); _ = partInterfaceArray
         var size int = len(partInterfaceArray); _ = size
         var nextCountedLayerInterfaceFactory *CountedLayerInterfaceFactoryPart; _ = nextCountedLayerInterfaceFactory
         var countedPickedUpLayerInterfaceFactory ICountedPickedUpLayerInterfaceFactory; _ = countedPickedUpLayerInterfaceFactory
         for index := int(this.CountedIndex); index < size; index++ {
-            nextCountedLayerInterfaceFactory = any(collidableDestroyableDamageableLayer.GetPartInterfaceArray()[index]).(*CountedLayerInterfaceFactoryPart)
+            nextCountedLayerInterfaceFactory = func() *CountedLayerInterfaceFactoryPart { value := any(collidableDestroyableDamageableLayer.GetPartInterfaceArray()[index]); if value == nil { var zero *CountedLayerInterfaceFactoryPart; return zero }; return value.(*CountedLayerInterfaceFactoryPart) }()
             countedPickedUpLayerInterfaceFactory = nextCountedLayerInterfaceFactory.GetCountedPickedUpLayerInterfaceFactory()
             for index2 := int(len(pickedUpLayerTypeArray)); Java_PreDecrement(&index2) >= 0;  {
                 if countedPickedUpLayerInterfaceFactory.GetPickedUpLayerType() == pickedUpLayerTypeArray[index2] {
@@ -165,12 +165,12 @@ func (this *PickupBehavior) GetFirstAvailableCountedLayerInterfaceFactory(picked
 // throws Exception
 func (this *PickupBehavior) GetCountedLayerInterfaceFactoryForSlot(slotIndex int) *CountedLayerInterfaceFactoryPart {
         var currentSlot int = 0; _ = currentSlot
-        var collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer = any(this.OwnerLayerInterface).(ICollidableDestroyableDamageableLayer); _ = collidableDestroyableDamageableLayer
+        var collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer = func() ICollidableDestroyableDamageableLayer { value := any(this.OwnerLayerInterface); if value == nil { var zero ICollidableDestroyableDamageableLayer; return zero }; return value.(ICollidableDestroyableDamageableLayer) }(); _ = collidableDestroyableDamageableLayer
         var partInterfaceArray []PartInterface = collidableDestroyableDamageableLayer.GetPartInterfaceArray(); _ = partInterfaceArray
         var size int = len(partInterfaceArray); _ = size
         var nextCountedLayerInterfaceFactory *CountedLayerInterfaceFactoryPart; _ = nextCountedLayerInterfaceFactory
         for index := int(this.CountedIndex); index < size; index++ {
-            nextCountedLayerInterfaceFactory = any(collidableDestroyableDamageableLayer.GetPartInterfaceArray()[index]).(*CountedLayerInterfaceFactoryPart)
+            nextCountedLayerInterfaceFactory = func() *CountedLayerInterfaceFactoryPart { value := any(collidableDestroyableDamageableLayer.GetPartInterfaceArray()[index]); if value == nil { var zero *CountedLayerInterfaceFactoryPart; return zero }; return value.(*CountedLayerInterfaceFactoryPart) }()
             if nextCountedLayerInterfaceFactory.GetTotal() > 0 {
                 if currentSlot == slotIndex {
                     return nextCountedLayerInterfaceFactory

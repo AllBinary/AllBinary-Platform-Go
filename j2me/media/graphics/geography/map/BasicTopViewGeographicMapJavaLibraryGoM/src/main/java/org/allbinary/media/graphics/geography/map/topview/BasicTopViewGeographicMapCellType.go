@@ -73,7 +73,7 @@ func NewBasicTopViewGeographicMapCellType(name string, types IBasicArrayList, co
         var typeAsInteger int; _ = typeAsInteger
         var type_ int; _ = type_
         for index := int(0); index < size; index++ {
-            typeAsInteger = (any(types.Get(index)).(int))
+            typeAsInteger = (func() int { value := any(types.Get(index)); if value == nil { var zero int; return zero }; return value.(int) }())
             type_ = int(typeAsInteger)
             if GeographicMapCellTypeFactory_GetInstance().GetGeographicMapCellTypeArray()[type_] == nil {
                 NewRaceTrackGeographicMapCellType(name, type_, cost, 0)

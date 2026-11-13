@@ -69,7 +69,7 @@ func (this *DownloadItemsTag) DoStartTag() int {
                 }
             }()
             if this.IsEnabled() {
-                if this.GetCommand() != nil {
+                if this.GetCommand() != "" {
                     if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.BACKUP) != 0 && strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.RESTORE) != 0 && strings.Compare(this.GetCommand(), this.CommonStrings.CREATE) != 0 && strings.Compare(this.GetCommand(), this.CommonStrings.DROP) != 0 {
                         var parentTag *Tag = this.GetParent(); _ = parentTag
                         ParentInventoryTagHelper_GetInstance().IsValid(this, parentTag)

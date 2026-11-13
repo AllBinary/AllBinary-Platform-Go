@@ -73,6 +73,12 @@ func (this *ValidationView) ToValidationInfoNode(document *Document) *Node {
 
 
 func (this *ValidationView) ValidationInfo() string {
-        return BasketView_MESSAGES.CONTACTADMIN
+        return MESSAGES_CONTACTADMIN
+}
+
+
+// throws Exception
+func (this *ValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.BasketView.GetTransformInfoInterface()
 }
 

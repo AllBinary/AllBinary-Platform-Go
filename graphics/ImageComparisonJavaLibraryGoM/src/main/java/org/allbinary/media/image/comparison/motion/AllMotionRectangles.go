@@ -62,7 +62,7 @@ func (this *AllMotionRectangles) CreateMotionRectangles(imageComparisonInfo *Ima
         var vector IBasicArrayList = imageComparisonInfo.GetNonMatchingPixelVector(); _ = vector
         var size int = vector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var pixelDelta *PixelDelta = any(vector.Get(index)).(*PixelDelta); _ = pixelDelta
+            var pixelDelta *PixelDelta = func() *PixelDelta { value := any(vector.Get(index)); if value == nil { var zero *PixelDelta; return zero }; return value.(*PixelDelta) }(); _ = pixelDelta
             this.AddPixelDeltaToAMotionRectangle(pixelDelta)
         }
 }
@@ -73,7 +73,7 @@ func (this *AllMotionRectangles) AddPixelDeltaToExistingMotionRectangle(pixelDel
         var vector IBasicArrayList = this.GetVector(); _ = vector
         var size int = vector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var motionRectangle *MotionRectangle = any(vector.Get(index)).(*MotionRectangle); _ = motionRectangle
+            var motionRectangle *MotionRectangle = func() *MotionRectangle { value := any(vector.Get(index)); if value == nil { var zero *MotionRectangle; return zero }; return value.(*MotionRectangle) }(); _ = motionRectangle
             if this.ShouldPixelDeltaPartOfMotionRectangle(motionRectangle, pixelDelta) {
                 var newWidth int = pixelDelta.GetPoint().GetX() - motionRectangle.GetRectangle().X; _ = newWidth
                 var newHeight int = pixelDelta.GetPoint().GetY() - motionRectangle.GetRectangle().Y; _ = newHeight

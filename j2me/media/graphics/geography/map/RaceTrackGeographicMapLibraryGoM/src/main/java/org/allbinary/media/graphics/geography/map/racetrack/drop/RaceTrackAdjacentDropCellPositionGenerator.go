@@ -83,13 +83,13 @@ func (this *RaceTrackAdjacentDropCellPositionGenerator) GetFirstNonRoadAdjacentC
         this.SurroundingCellPositions[1] = geographicMapCellPositionFactory.GetAt(column, row + 1)
         this.SurroundingCellPositions[2] = geographicMapCellPositionFactory.GetAt(column - 1, row)
         this.SurroundingCellPositions[3] = geographicMapCellPositionFactory.GetAt(column + 1, row)
-        var baseRaceTrackGeographicMap IBaseRaceTrackGeographicMap = any(this.RaceTrackGeographicMap).(IBaseRaceTrackGeographicMap); _ = baseRaceTrackGeographicMap
-        var raceTrackGeographicMapCellTypeFactory IRaceTrackGeographicMapCellTypeFactory = any(baseRaceTrackGeographicMap.GetGeographicMapCellTypeFactory()).(IRaceTrackGeographicMapCellTypeFactory); _ = raceTrackGeographicMapCellTypeFactory
+        var baseRaceTrackGeographicMap IBaseRaceTrackGeographicMap = func() IBaseRaceTrackGeographicMap { value := any(this.RaceTrackGeographicMap); if value == nil { var zero IBaseRaceTrackGeographicMap; return zero }; return value.(IBaseRaceTrackGeographicMap) }(); _ = baseRaceTrackGeographicMap
+        var raceTrackGeographicMapCellTypeFactory IRaceTrackGeographicMapCellTypeFactory = func() IRaceTrackGeographicMapCellTypeFactory { value := any(baseRaceTrackGeographicMap.GetGeographicMapCellTypeFactory()); if value == nil { var zero IRaceTrackGeographicMapCellTypeFactory; return zero }; return value.(IRaceTrackGeographicMapCellTypeFactory) }(); _ = raceTrackGeographicMapCellTypeFactory
         var geographicMapCellPosition IGeographicMapCellPosition; _ = geographicMapCellPosition
         var raceTrackGeographicMapCellType *RaceTrackGeographicMapCellType; _ = raceTrackGeographicMapCellType
         for index := int(len(this.SurroundingCellPositions)); Java_PreDecrement(&index) >= 0;  {
             geographicMapCellPosition = this.SurroundingCellPositions[index]
-            raceTrackGeographicMapCellType = any(this.RaceTrackGeographicMap.GetCellTypeAt(geographicMapCellPosition)).(*RaceTrackGeographicMapCellType)
+            raceTrackGeographicMapCellType = func() *RaceTrackGeographicMapCellType { value := any(this.RaceTrackGeographicMap.GetCellTypeAt(geographicMapCellPosition)); if value == nil { var zero *RaceTrackGeographicMapCellType; return zero }; return value.(*RaceTrackGeographicMapCellType) }()
             if !raceTrackGeographicMapCellTypeFactory.IsPath(raceTrackGeographicMapCellType) {
                 nonRoadGeographicMapCellPosition = geographicMapCellPosition
                 break
@@ -108,7 +108,7 @@ func (this *RaceTrackAdjacentDropCellPositionGenerator) Update(allBinaryGameLaye
 
 // throws Exception
 func (this *RaceTrackAdjacentDropCellPositionGenerator) Drop(allBinaryLayerManager IAllBinaryLayerManager, index int) {
-        var geographicMapCellPosition IGeographicMapCellPosition = any(this.List.Get(index)).(IGeographicMapCellPosition); _ = geographicMapCellPosition
+        var geographicMapCellPosition IGeographicMapCellPosition = func() IGeographicMapCellPosition { value := any(this.List.Get(index)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }(); _ = geographicMapCellPosition
         var randomGeographicMapCellPosition IGeographicMapCellPosition = this.GetFirstNonRoadAdjacentCellPosition(geographicMapCellPosition.GetColumn(), geographicMapCellPosition.GetRow()); _ = randomGeographicMapCellPosition
         if randomGeographicMapCellPosition == nil {
             return
@@ -127,14 +127,14 @@ func (this *RaceTrackAdjacentDropCellPositionGenerator) Drop(allBinaryLayerManag
             var y int = point.GetY(); _ = y
             var z int = point.GetZ(); _ = z
             var layerInterface IAllBinaryLayer = RaceTrackAdjacentDropLayerFactory_GetInstance().GetRandomInstance().GetNextInstance(this.Hashtable, x, y, z); _ = layerInterface
-            var baseRaceTrackGeographicMap IBaseRaceTrackGeographicMap = any(this.RaceTrackGeographicMap).(IBaseRaceTrackGeographicMap); _ = baseRaceTrackGeographicMap
+            var baseRaceTrackGeographicMap IBaseRaceTrackGeographicMap = func() IBaseRaceTrackGeographicMap { value := any(this.RaceTrackGeographicMap); if value == nil { var zero IBaseRaceTrackGeographicMap; return zero }; return value.(IBaseRaceTrackGeographicMap) }(); _ = baseRaceTrackGeographicMap
             var list IBasicArrayList = this.LayerCoveringCellPositionsUtil.GetAll(baseRaceTrackGeographicMap, randomGeographicMapCellPosition, layerInterface, NewBasicArrayListD()); _ = list
             if dropCellPositionHistory.AnyCellPositionWithDrop(list) {
                 return
             }
             var geographicMapCellType IGeographicMapCellType; _ = geographicMapCellType
             for index2 := int(list.Size()); Java_PreDecrement(&index2) >= 0;  {
-                geographicMapCellType = this.RaceTrackGeographicMap.GetCellTypeAt(any(list.Get(index2)).(IGeographicMapCellPosition))
+                geographicMapCellType = this.RaceTrackGeographicMap.GetCellTypeAt(func() IGeographicMapCellPosition { value := any(list.Get(index2)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }())
                 if this.RaceTrackGeographicMapCellTypeFactory.IsPath(geographicMapCellType) {
                     return
                 }

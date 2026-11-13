@@ -59,7 +59,7 @@ func (this *ImageColorRangeResults) initFields() {
 func NewImageColorRangeResults() *ImageColorRangeResults {
     this := &ImageColorRangeResults{}
     this.initFields()
-        this.SetColorRangeInterface(any(NewColorRange()).(ColorRangeInterface))
+        this.SetColorRangeInterface(func() ColorRangeInterface { value := any(NewColorRange()); if value == nil { var zero ColorRangeInterface; return zero }; return value.(ColorRangeInterface) }())
     return this
 }
 

@@ -67,7 +67,7 @@ func UrlGlobalsViewFactory_GetInstance() DomNodeInterface {
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            tryControl1, tryResult1 = 1, any(NewUrlGlobalsView()).(DomNodeInterface); return
+            tryControl1, tryResult1 = 1, func() DomNodeInterface { value := any(NewUrlGlobalsView()); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1

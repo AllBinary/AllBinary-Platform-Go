@@ -188,7 +188,7 @@ func (this *LinuxHardware) Init_2(lineNumberReader *LineNumberReader, filePath s
             if lineNumberReader == nil {
                 var fileVector IBasicArrayList = SubDirectory_GetInstance().Search(filePath, AbFile_CreateAbFile(FilePathData_GetInstance().PATH_START)); _ = fileVector
                 if !fileVector.IsEmpty() {
-                    var file *AbFile = any(fileVector.Get(0)).(*AbFile); _ = file
+                    var file *AbFile = func() *AbFile { value := any(fileVector.Get(0)); if value == nil { var zero *AbFile; return zero }; return value.(*AbFile) }(); _ = file
                     lineNumberReader = NewLineNumberReader(NewFileReader(file.GetPath()))
                 }
                 if lineNumberReader == nil {
@@ -200,7 +200,7 @@ func (this *LinuxHardware) Init_2(lineNumberReader *LineNumberReader, filePath s
                     this.LogUtil.PutF("PCI File Found", this, this.CommonStrings.CONSTRUCTOR)
                 }
                 var nextLine string = lineNumberReader.ReadLine(); _ = nextLine
-                for lineNumberReader != nil && nextLine != "" {
+                for nextLine != "" {
                     if this.IsNextHardware(nextLine) {
                         break
                     }
@@ -215,7 +215,7 @@ func (this *LinuxHardware) Init_2(lineNumberReader *LineNumberReader, filePath s
                     componentData.Append(CommonSeps_GetInstance().NEW_LINE)
                     nextLine = lineNumberReader.ReadLine()
                     var componentType string = PCComponentFactory_GetInstance().GetComponentType(nextLine); _ = componentType
-                    for lineNumberReader != nil {
+                    for true {
                         componentData.Append(nextLine)
                         componentData.Append(CommonSeps_GetInstance().NEW_LINE)
                         nextLine = lineNumberReader.ReadLine()
@@ -242,62 +242,62 @@ func (this *LinuxHardware) Init_2(lineNumberReader *LineNumberReader, filePath s
 
 
 func (this *LinuxHardware) GetMultimedia(index int) MediaInterface {
-        return any(this.MultimediaInterfaceVector.Get(index)).(MediaInterface)
+        return func() MediaInterface { value := any(this.MultimediaInterfaceVector.Get(index)); if value == nil { var zero MediaInterface; return zero }; return value.(MediaInterface) }()
 }
 
 
 func (this *LinuxHardware) GetBridge(index int) BridgeInterface {
-        return any(this.BridgeInterfaceVector.Get(index)).(BridgeInterface)
+        return func() BridgeInterface { value := any(this.BridgeInterfaceVector.Get(index)); if value == nil { var zero BridgeInterface; return zero }; return value.(BridgeInterface) }()
 }
 
 
 func (this *LinuxHardware) GetCpu(index int) CpuInterface {
-        return any(this.CpuInterfaceVector.Get(index)).(CpuInterface)
+        return func() CpuInterface { value := any(this.CpuInterfaceVector.Get(index)); if value == nil { var zero CpuInterface; return zero }; return value.(CpuInterface) }()
 }
 
 
 func (this *LinuxHardware) GetEthernet(index int) EthernetInterface {
-        return any(this.EthernetInterfaceVector.Get(index)).(EthernetInterface)
+        return func() EthernetInterface { value := any(this.EthernetInterfaceVector.Get(index)); if value == nil { var zero EthernetInterface; return zero }; return value.(EthernetInterface) }()
 }
 
 
 func (this *LinuxHardware) GetFireWire(index int) FireWireInterface {
-        return any(this.FireWireInterfaceVector.Get(index)).(FireWireInterface)
+        return func() FireWireInterface { value := any(this.FireWireInterfaceVector.Get(index)); if value == nil { var zero FireWireInterface; return zero }; return value.(FireWireInterface) }()
 }
 
 
 func (this *LinuxHardware) GetHardDriveController(index int) HardDriveControllerInterface {
-        return any(this.HardDriveControllerInterfaceVector.Get(index)).(HardDriveControllerInterface)
+        return func() HardDriveControllerInterface { value := any(this.HardDriveControllerInterfaceVector.Get(index)); if value == nil { var zero HardDriveControllerInterface; return zero }; return value.(HardDriveControllerInterface) }()
 }
 
 
 func (this *LinuxHardware) GetHardDrive(index int) HardDriveInterface {
-        return any(this.HardDriveInterfaceVector.Get(index)).(HardDriveInterface)
+        return func() HardDriveInterface { value := any(this.HardDriveInterfaceVector.Get(index)); if value == nil { var zero HardDriveInterface; return zero }; return value.(HardDriveInterface) }()
 }
 
 
 func (this *LinuxHardware) GetMachineAccessControlAddress(index int) MachineAccessControlAddressInterface {
-        return any(this.MacInterfaceVector.Get(index)).(MachineAccessControlAddressInterface)
+        return func() MachineAccessControlAddressInterface { value := any(this.MacInterfaceVector.Get(index)); if value == nil { var zero MachineAccessControlAddressInterface; return zero }; return value.(MachineAccessControlAddressInterface) }()
 }
 
 
 func (this *LinuxHardware) GetMonitor(index int) MonitorInterface {
-        return any(this.MonitorInterfaceVector.Get(index)).(MonitorInterface)
+        return func() MonitorInterface { value := any(this.MonitorInterfaceVector.Get(index)); if value == nil { var zero MonitorInterface; return zero }; return value.(MonitorInterface) }()
 }
 
 
 func (this *LinuxHardware) GetUsb(index int) UsbInterface {
-        return any(this.UsbInterfaceVector.Get(index)).(UsbInterface)
+        return func() UsbInterface { value := any(this.UsbInterfaceVector.Get(index)); if value == nil { var zero UsbInterface; return zero }; return value.(UsbInterface) }()
 }
 
 
 func (this *LinuxHardware) GetVideo(index int) VideoInterface {
-        return any(this.VideoInterfaceVector.Get(index)).(VideoInterface)
+        return func() VideoInterface { value := any(this.VideoInterfaceVector.Get(index)); if value == nil { var zero VideoInterface; return zero }; return value.(VideoInterface) }()
 }
 
 
 func (this *LinuxHardware) GetComponent(index int) HardwareComponentInterface {
-        return any(this.ComponentInterfaceVector.Get(index)).(HardwareComponentInterface)
+        return func() HardwareComponentInterface { value := any(this.ComponentInterfaceVector.Get(index)); if value == nil { var zero HardwareComponentInterface; return zero }; return value.(HardwareComponentInterface) }()
 }
 
 
@@ -305,7 +305,7 @@ func (this *LinuxHardware) ToString() string {
         var hardwareBuffer *StringMaker = NewStringMaker(); _ = hardwareBuffer
         var size int = this.ComponentInterfaceVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var componentInterface HardwareComponentInterface = any(this.ComponentInterfaceVector.Get(index)).(HardwareComponentInterface); _ = componentInterface
+            var componentInterface HardwareComponentInterface = func() HardwareComponentInterface { value := any(this.ComponentInterfaceVector.Get(index)); if value == nil { var zero HardwareComponentInterface; return zero }; return value.(HardwareComponentInterface) }(); _ = componentInterface
             hardwareBuffer.Append("Component ")
             hardwareBuffer.Appendint(index)
             hardwareBuffer.Append(": \n")

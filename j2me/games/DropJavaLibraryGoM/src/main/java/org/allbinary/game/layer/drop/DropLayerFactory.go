@@ -78,7 +78,7 @@ func (this *DropLayerFactory) GetSize() int {
 
 
 func (this *DropLayerFactory) GetRandomInstance() PickedUpLayerInterfaceFactoryInterface {
-        return any(this.BasicArrayListUtil.GetRandom(this.List)).(PickedUpLayerInterfaceFactoryInterface)
+        return func() PickedUpLayerInterfaceFactoryInterface { value := any(this.BasicArrayListUtil.GetRandom(this.List)); if value == nil { var zero PickedUpLayerInterfaceFactoryInterface; return zero }; return value.(PickedUpLayerInterfaceFactoryInterface) }()
 }
 
 

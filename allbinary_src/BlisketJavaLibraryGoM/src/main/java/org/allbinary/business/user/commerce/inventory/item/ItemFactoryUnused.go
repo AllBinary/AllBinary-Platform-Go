@@ -55,7 +55,7 @@ func NewItemFactoryUnused() *ItemFactoryUnused {
 
 // throws MoneyException
 func ItemFactoryUnused_GetInstance_1(hashMap *HashMap) TableMappingInterface {
-        return any(NewItem(hashMap)).(TableMappingInterface)
+        return func() TableMappingInterface { value := any(NewItem(hashMap)); if value == nil { var zero TableMappingInterface; return zero }; return value.(TableMappingInterface) }()
 }
 
 // Java overloads of ItemFactoryUnused.getInstance
@@ -74,6 +74,6 @@ func ItemFactoryUnused_GetInstance(args ...any) TableMappingInterface {
 
 // throws Exception, MoneyException
 func ItemFactoryUnused_GetInstance_2(request *HttpServletRequest) TableMappingInterface {
-        return any(NewItem(NewRequestParams(request).ToHashMap())).(TableMappingInterface)
+        return func() TableMappingInterface { value := any(NewItem(NewRequestParams(request).ToHashMap())); if value == nil { var zero TableMappingInterface; return zero }; return value.(TableMappingInterface) }()
 }
 

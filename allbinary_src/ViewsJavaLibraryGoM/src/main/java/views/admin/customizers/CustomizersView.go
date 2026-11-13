@@ -97,15 +97,15 @@ func (this *CustomizersView) ToXmlNode(document *Document) *Node {
             var unsortedCustomizerViewVector IBasicArrayList = NewBasicArrayListD(); _ = unsortedCustomizerViewVector
             var size int = this.CustomizersVector.Size(); _ = size
             for index := int(0); index < size; index++ {
-                var viewName string = any(this.CustomizersVector.Get(index)).(string); _ = viewName
-                if strings.Index(viewName, string(CustomizerTransformInfoData_NAME)) > 0 && strings.Index(viewName, string(HttpStoreComponentView_GLOBALS2.EDIT)) > 0 && strings.Index(viewName, string(BodyData_GetInstance().VIEWNAMEKEY)) > 0 && strings.Index(viewName, string(TitleData_GetInstance().VIEWNAMEKEY)) > 0 {
+                var viewName string = func() string { value := any(this.CustomizersVector.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = viewName
+                if strings.Index(viewName, string(CustomizerTransformInfoData_NAME)) > 0 && strings.Index(viewName, string(GLOBALS2_EDIT)) > 0 && strings.Index(viewName, string(BodyData_GetInstance().VIEWNAMEKEY)) > 0 && strings.Index(viewName, string(TitleData_GetInstance().VIEWNAMEKEY)) > 0 {
                     unsortedCustomizerViewVector.Add(viewName)
                 }
             }
-            var objectArray []any = any(unsortedCustomizerViewVector.ToArray()).([]any); _ = objectArray
+            var objectArray []any = func() []any { value := any(unsortedCustomizerViewVector.ToArray()); if value == nil { var zero []any; return zero }; return value.([]any) }(); _ = objectArray
             Arrays_Sort(objectArray, NewStringComparator())
             for index := int(0); index < len(objectArray); index++ {
-                var viewName string = any(objectArray[index]).(string); _ = viewName
+                var viewName string = func() string { value := any(objectArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = viewName
                 var viewNameNode *Node = ModDomHelper_CreateNameValueNodes(document, TransformTemplateCustomizerData_NAME, viewName, TransformTemplateCustomizerUtil_GetInstance().GetPageNameHack(viewName, this.GetWeblisketSession().GetStoreName())); _ = viewNameNode
                 node.AppendChild(viewNameNode)
             }
@@ -119,7 +119,7 @@ func (this *CustomizersView) ToXmlNode(document *Document) *Node {
 
 
 func (this *CustomizersView) AddDomNodeInterfaces() {
-        this.AddDomNodeInterface(any(this).(DomNodeInterface))
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(this); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
 }
 
 

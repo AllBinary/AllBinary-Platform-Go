@@ -58,7 +58,7 @@ func (this *AllAnalogControllerVisitor) Process(allbinaryLayerManager IAllBinary
         var analogLocationInputList IBasicArrayList = AnalogLocationInputFactory_GetInstance().GetList(); _ = analogLocationInputList
         var analogLocationInput *AnalogLocationInput; _ = analogLocationInput
         for index := int(analogLocationInputList.Size() - 1); index >= 0; index-- {
-            analogLocationInput = any(analogLocationInputList.Get(index)).(*AnalogLocationInput)
+            analogLocationInput = func() *AnalogLocationInput { value := any(analogLocationInputList.Get(index)); if value == nil { var zero *AnalogLocationInput; return zero }; return value.(*AnalogLocationInput) }()
             analogLocationInputProcessor.Process(allbinaryLayerManager, analogLocationInput)
         }
 }

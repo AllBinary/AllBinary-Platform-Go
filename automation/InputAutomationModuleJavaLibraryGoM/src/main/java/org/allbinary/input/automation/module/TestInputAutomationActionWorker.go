@@ -79,8 +79,8 @@ func (this *TestInputAutomationActionWorker) Process() {
         var inputTypeNameArray []any = set.ToArray(); _ = inputTypeNameArray
         var size int = len(inputTypeNameArray); _ = size
         for index := int(0); index < size; index++ {
-            var inputTypeNameString string = any(inputTypeNameArray[index]).(string); _ = inputTypeNameString
-            var robot InputRobotInterface = any(hashtable.Get(inputTypeNameString)).(InputRobotInterface); _ = robot
+            var inputTypeNameString string = func() string { value := any(inputTypeNameArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = inputTypeNameString
+            var robot InputRobotInterface = func() InputRobotInterface { value := any(hashtable.Get(inputTypeNameString)); if value == nil { var zero InputRobotInterface; return zero }; return value.(InputRobotInterface) }(); _ = robot
             if this.Sleep > 0 {
                 time.Sleep(time.Duration(this.Sleep) * time.Millisecond)
             }

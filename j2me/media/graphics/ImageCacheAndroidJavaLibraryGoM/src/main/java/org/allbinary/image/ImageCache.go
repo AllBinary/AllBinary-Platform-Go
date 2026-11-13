@@ -126,10 +126,10 @@ func (this *ImageCache) Get(caller string, width int, height int) IImage {
 // throws Exception
 func (this *ImageCache) GetWithKey(key any) IImage {
         var resourceUtil *ResourceUtil = ResourceUtil_GetInstance(); _ = resourceUtil
-        var resourceId int = resourceUtil.GetResourceId(any(key).(string)); _ = resourceId
+        var resourceId int = resourceUtil.GetResourceId(func() string { value := any(key); if value == nil { var zero string; return zero }; return value.(string) }()); _ = resourceId
         var image IImage = this.GetImage(resourceId); _ = image
         if image == NullImage_NULL_IMAGE {
-            var inputStream IInputStream = resourceUtil.GetResourceAsStream(any(key).(string)); _ = inputStream
+            var inputStream IInputStream = resourceUtil.GetResourceAsStream(func() string { value := any(key); if value == nil { var zero string; return zero }; return value.(string) }()); _ = inputStream
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 IImage) {
                 defer func() {
                     if recovered := recover(); recovered != nil {

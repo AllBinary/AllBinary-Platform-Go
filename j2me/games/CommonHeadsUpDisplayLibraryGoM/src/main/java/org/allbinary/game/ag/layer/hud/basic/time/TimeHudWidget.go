@@ -42,16 +42,16 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type TimeHudWidget struct {
     BasicHud
     TIME_STRING string
     TIME_CHAR_ARRAY []rune
     Offset int
-    String []rune
+    String_ []rune
     TotalDigits int
-    Timer ITimer
+    Timer *HudTimer
 }
 
 
@@ -59,19 +59,19 @@ func (this *TimeHudWidget) initFields() {
     this.TIME_STRING = "Time "
     this.TIME_CHAR_ARRAY = []rune{'T', 'i', 'm', 'e', ' '}
     
-    this.String = PrimitiveLongSingleton_GetInstance().ZERO
+    this.String_ = PrimitiveLongSingleton_GetInstance().ZERO
     this.TotalDigits = 1
     
 }
 
 
 // throws Exception
-func TimeHudWidget_GetInstance(location int, direction int, basicColor *BasicColor, timer ITimer) *TimeHudWidget {
+func TimeHudWidget_GetInstance(location int, direction int, basicColor *BasicColor, timer *HudTimer) *TimeHudWidget {
         return NewTimeHudWidget(location, direction, 2, basicColor, timer)
 }
 
 
-func NewTimeHudWidget(location int, direction int, bufferZone int, basicColor *BasicColor, timer ITimer) *TimeHudWidget {
+func NewTimeHudWidget(location int, direction int, bufferZone int, basicColor *BasicColor, timer *HudTimer) *TimeHudWidget {
     this := &TimeHudWidget{}
         this.BasicHud = *NewBasicHud(location, direction, bufferZone, basicColor)
         this.initFields()
@@ -83,7 +83,7 @@ func NewTimeHudWidget(location int, direction int, bufferZone int, basicColor *B
 
 
 func (this *TimeHudWidget) UpdateMeasurement(graphics IGraphics) {
-        var font Font = graphics.GetFont(); _ = font
+        var font *Font = graphics.GetFont(); _ = font
         this.UpdateMaxWidth = font.GetSize() * 5
         this.Offset = font.StringWidth(this.TIME_STRING) + MyFontProcessor_DefaultStringWidth(font, 3)
         this.BasicHud.UpdateMeasurement(graphics)
@@ -97,17 +97,17 @@ func (this *TimeHudWidget) Update() {
 
 
 func (this *TimeHudWidget) Set() {
-        this.String = this.Timer.GetTimeChars()
+        this.String_ = this.Timer.GetTimeChars()
         this.TotalDigits = this.Timer.GetCurrentTotalDigits()
 }
 
 
-func (this *TimeHudWidget) GetTimer() ITimer {
+func (this *TimeHudWidget) GetTimer() *HudTimer {
         return this.Timer
 }
 
 
 func (this *TimeHudWidget) Paint(graphics IGraphics) {
-        this.BasicHud.PaintDX(graphics, this.TIME_CHAR_ARRAY, 0, len(this.TIME_CHAR_ARRAY), this.String, 0, this.TotalDigits, this.Offset)
+        this.BasicHud.PaintDX(graphics, this.TIME_CHAR_ARRAY, 0, len(this.TIME_CHAR_ARRAY), this.String_, 0, this.TotalDigits, this.Offset)
 }
 

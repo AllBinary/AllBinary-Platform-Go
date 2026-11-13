@@ -82,7 +82,7 @@ func (this *TestInputForMotionRectanglesResultsWorker) OnMotionRectanglesImageCo
 
 
 func (this *TestInputForMotionRectanglesResultsWorker) OnEvent(allBinaryEventObject IAllBinaryEventObject) {
-        this.OnMotionRectanglesImageComparisonResultsEvent(any(allBinaryEventObject).(*MotionRectanglesResultsEvent))
+        this.OnMotionRectanglesImageComparisonResultsEvent(func() *MotionRectanglesResultsEvent { value := any(allBinaryEventObject); if value == nil { var zero *MotionRectanglesResultsEvent; return zero }; return value.(*MotionRectanglesResultsEvent) }())
 }
 
 
@@ -111,16 +111,16 @@ func (this *TestInputForMotionRectanglesResultsWorker) Run() {
             this.SetRunning(true)
             var timeHelper ITimeDelayHelper = NewTimeDelayHelper(1000); _ = timeHelper
             timeHelper.SetStartTimeTNT()
-            var motionRectangles IMotionRectangles = any(this.GetMotionRectanglesVector().Get(0)).(IMotionRectangles); _ = motionRectangles
+            var motionRectangles IMotionRectangles = func() IMotionRectangles { value := any(this.GetMotionRectanglesVector().Get(0)); if value == nil { var zero IMotionRectangles; return zero }; return value.(IMotionRectangles) }(); _ = motionRectangles
             var motionRectangleVector IBasicArrayList = motionRectangles.GetVector(); _ = motionRectangleVector
             if motionRectangleVector.Size() > 0 {
-                var rectangle *Rectangle = any(motionRectangleVector.Get(0)).(*Rectangle); _ = rectangle
+                var rectangle *Rectangle = func() *Rectangle { value := any(motionRectangleVector.Get(0)); if value == nil { var zero *Rectangle; return zero }; return value.(*Rectangle) }(); _ = rectangle
                 var robotHashtable *ABHashtable[any, any] = InputRobotFactory_GetInstance().Get().(*ABHashtable); _ = robotHashtable
                 var inputTypeNameArray []any = robotHashtable.KeySet().ToArray(); _ = inputTypeNameArray
                 var size int = len(inputTypeNameArray); _ = size
                 for index := int(0); index < size; index++ {
-                    var inputTypeNameString string = any(inputTypeNameArray[index]).(string); _ = inputTypeNameString
-                    var inputRobotInterface InputRobotInterface = any(robotHashtable.Get(inputTypeNameString)).(InputRobotInterface); _ = inputRobotInterface
+                    var inputTypeNameString string = func() string { value := any(inputTypeNameArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = inputTypeNameString
+                    var inputRobotInterface InputRobotInterface = func() InputRobotInterface { value := any(robotHashtable.Get(inputTypeNameString)); if value == nil { var zero InputRobotInterface; return zero }; return value.(InputRobotInterface) }(); _ = inputRobotInterface
                     inputRobotInterface.MouseMoveToTarget(rectangle)
                     if strings.Compare(inputRobotInterface.GetName(), TempInputRobotNames_DX_NAME) == 0 {
                         inputRobotInterface.MousePress(InputEvent_BUTTON1_MASK)

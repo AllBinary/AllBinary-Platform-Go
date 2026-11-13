@@ -77,7 +77,7 @@ func NewThemeCustomizerView(transformInfoInterface TransformInfoInterface) *Them
 
 // throws Exception
 func (this *ThemeCustomizerView) AddDomNodeInterfaces() {
-        this.AddDomNodeInterface(any(this.ValidationInterface).(DomNodeInterface))
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(this.ValidationInterface); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
 }
 
 

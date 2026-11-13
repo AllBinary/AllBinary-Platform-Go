@@ -190,8 +190,8 @@ func (this *NullClip) IsOpen() bool {
 }
 
 
-func (this *NullClip) GetControls() []Control {
-        return make([]Control, 0)
+func (this *NullClip) GetControls() []*Control {
+        return make([]*Control, 0)
 }
 
 
@@ -200,7 +200,7 @@ func (this *NullClip) IsControlSupported(control *Type) bool {
 }
 
 
-func (this *NullClip) GetControl(control *Type) Control {
+func (this *NullClip) GetControl(control *Type) *Control {
         return NullClip_NULL_CONTROL
 }
 

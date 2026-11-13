@@ -72,7 +72,7 @@ func (this *ImagePersistanceUtil) SaveWithBatik(file *AbFile, bufferedImage *Buf
         }(); tryControl1 == 1 {
             return
         }
-        this.LogUtil.PutF("Wrote Image: " + fmt.Sprint(file.GetAbsolutePath()), this, this.CommonStrings.SAVE)
+        this.LogUtil.PutF("Wrote Image: " + file.GetAbsolutePath(), this, this.CommonStrings.SAVE)
 }
 
 
@@ -146,7 +146,7 @@ func (this *ImagePersistanceUtil) SaveWithImageIO_2(file *File, bufferedImage *B
                 this.LogUtil.PutF("Unable to save image to jpeg file type.", this, this.CommonStrings.SAVE)
                 tryControl1 = 1; return
             }
-            writer = any(iter.Next()).(*ImageWriter)
+            writer = func() *ImageWriter { value := any(iter.Next()); if value == nil { var zero *ImageWriter; return zero }; return value.(*ImageWriter) }()
             ios = ImageIO_CreateImageOutputStream(file)
             writer.SetOutput(ios)
             var iwp *ImageWriteParam = writer.GetDefaultWriteParam(); _ = iwp

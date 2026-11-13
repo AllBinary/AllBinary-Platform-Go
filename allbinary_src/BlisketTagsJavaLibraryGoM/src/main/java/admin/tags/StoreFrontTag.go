@@ -89,7 +89,7 @@ func (this *StoreFrontTag) GetCurrentLocation() string {
             }()
             var anyType any = NewStoreFrontHelperFactory().GetInstance(this.PropertiesHashMap, this.PageContext); _ = anyType
             var method *Method = reflect.TypeOf(anyType).GetMethod("getCurrentLocation", nil); _ = method
-            var result string = any(method.Invoke(anyType, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(anyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -111,7 +111,7 @@ func (this *StoreFrontTag) GetCurrentHomeLocation() string {
             }()
             var anyType any = NewStoreFrontHelperFactory().GetInstance(this.PropertiesHashMap, this.PageContext); _ = anyType
             var method *Method = reflect.TypeOf(anyType).GetMethod("getCurrentHomeLocation", nil); _ = method
-            var result string = any(method.Invoke(anyType, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(anyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {

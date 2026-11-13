@@ -61,7 +61,7 @@ func BlisketServletUtil_GetInstance() *BlisketServletUtil {
 func (this *BlisketServletUtil) Init(request *HttpServletRequest) {
         var urlGlobals *AppUrlGlobals = NewAppUrlGlobals(); _ = urlGlobals
         urlGlobals.SetWebappPath(request.GetServletContext().GetRealPath(AbPathData_GetInstance().SEPARATOR))
-        URLGLOBALS.Init(urlGlobals)
-        WebappClassLoaderInfo_SetLoader(reflect.TypeOf(this).GetClassLoader())
+        URLGLOBALS_Init(urlGlobals)
+        WebappClassLoaderInfo_SetLoader(Java_GetClassLoader(reflect.TypeOf(this)))
 }
 

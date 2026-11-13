@@ -71,8 +71,8 @@ func VirtualKeyboardEventHandler_GetInstance() *VirtualKeyboardEventHandler {
 
 // throws Exception
 func (this *VirtualKeyboardEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
-        var virtualKeyboardEventListenerInterface VirtualKeyboardEventListenerInterface = any(eventListenerInterface).(VirtualKeyboardEventListenerInterface); _ = virtualKeyboardEventListenerInterface
-        virtualKeyboardEventListenerInterface.OnVirtualKeyboardEvent(any(eventObject).(*VirtualKeyboardEvent))
+        var virtualKeyboardEventListenerInterface VirtualKeyboardEventListenerInterface = func() VirtualKeyboardEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero VirtualKeyboardEventListenerInterface; return zero }; return value.(VirtualKeyboardEventListenerInterface) }(); _ = virtualKeyboardEventListenerInterface
+        virtualKeyboardEventListenerInterface.OnVirtualKeyboardEvent(func() *VirtualKeyboardEvent { value := any(eventObject); if value == nil { var zero *VirtualKeyboardEvent; return zero }; return value.(*VirtualKeyboardEvent) }())
 }
 
 

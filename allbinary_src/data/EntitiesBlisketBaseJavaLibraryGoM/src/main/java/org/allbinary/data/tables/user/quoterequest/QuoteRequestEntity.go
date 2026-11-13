@@ -73,13 +73,13 @@ func (this *QuoteRequestEntity) Insert(values IBasicArrayList) {
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.Put(this.CommonStrings.FAILURE, this, AbSqlBean_INSERT, e)
+                this.LogUtil.Put(this.CommonStrings.FAILURE, this, this.INSERT, e)
             }
                 }
             }()
             this.AbSqlBean.Insert(values)
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, AbSqlBean_INSERT)
+                this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, this.INSERT)
             }
             return
         }(); tryControl1 == 1 {
@@ -107,7 +107,7 @@ func (this *QuoteRequestEntity) GetIds(userName string) IBasicArrayList {
 }
 
 
-func (this *QuoteRequestEntity) DeleteWhere(key string, value string) {
+func (this *QuoteRequestEntity) DeleteWhere_1(key string, value string) {
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -126,6 +126,17 @@ func (this *QuoteRequestEntity) DeleteWhere(key string, value string) {
         }(); tryControl1 == 1 {
             return
         }
+}
+
+// Java overloads of QuoteRequestEntity.deleteWhere
+func (this *QuoteRequestEntity) DeleteWhere(args ...any) {
+    for pass := 0; pass < 2; pass++ {
+        if len(args) == 2 && Java_IsArg[string](args[0], pass) && Java_IsArg[string](args[1], pass) {
+            this.DeleteWhere_1(Java_Arg[string](args[0]), Java_Arg[string](args[1]))
+            return
+        }
+    }
+    this.AbSqlBean.DeleteWhere(args...)
 }
 
 
@@ -157,7 +168,7 @@ func (this *QuoteRequestEntity) CreateTableStatement() string {
 }
 
 
-func (this *QuoteRequestEntity) CreateTable() string {
+func (this *QuoteRequestEntity) CreateTable_Java() string {
         return this.AbSqlBean.CreateTable(this.CreateTableStatement())
 }
 

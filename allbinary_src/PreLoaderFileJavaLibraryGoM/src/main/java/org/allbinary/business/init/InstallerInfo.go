@@ -48,7 +48,7 @@ type InstallerInfo struct {
 
 var InstallerInfo_Instance *InstallerInfo = NewInstallerInfo()
 var InstallerInfo_INITFILENAME string = "installerdata.dat"
-var InstallerInfo_PACKAGE string = PATH_GLOBALS.GetInstance().INIT_PATH
+var InstallerInfo_PACKAGE string = PATH_GLOBALS_GetInstance().INIT_PATH
 var InstallerInfo_UserName string = StringUtil_GetInstance().EMPTY_STRING
 var InstallerInfo_Password string = StringUtil_GetInstance().EMPTY_STRING
 var InstallerInfo_HasRead bool = false
@@ -68,7 +68,7 @@ func NewInstallerInfo() *InstallerInfo {
 // throws Exception
 // synchronized
 func (this *InstallerInfo) Write() {
-        var FILEABPATH IAbPath = NewAbPath(URLGLOBALS.GetMainPath() + InstallerInfo_PACKAGE, InstallerInfo_INITFILENAME); _ = FILEABPATH
+        var FILEABPATH IAbPath = NewAbPath(URLGLOBALS_GetMainPath() + fmt.Sprint(InstallerInfo_PACKAGE), InstallerInfo_INITFILENAME); _ = FILEABPATH
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -98,7 +98,7 @@ func (this *InstallerInfo) Write() {
 // throws Exception
 // synchronized
 func (this *InstallerInfo) Read() {
-        var FILEABPATH IAbPath = NewAbPath(URLGLOBALS.GetMainPath() + InstallerInfo_PACKAGE, InstallerInfo_INITFILENAME); _ = FILEABPATH
+        var FILEABPATH IAbPath = NewAbPath(URLGLOBALS_GetMainPath() + fmt.Sprint(InstallerInfo_PACKAGE), InstallerInfo_INITFILENAME); _ = FILEABPATH
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {

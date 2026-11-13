@@ -59,11 +59,11 @@ func NewSimultaneousCompoundRotationAnimationInterfaceFactory(basicAnimationInte
 
 
 func (this *SimultaneousCompoundRotationAnimationInterfaceFactory) CreateArray(size int) []IAnimation {
-        return make([]IRotationAnimation, size)
+        return make([]IAnimation, size)
 }
 
 
 func (this *SimultaneousCompoundRotationAnimationInterfaceFactory) CreateAnimation(animationInterfaceArray []IAnimation) IAnimation {
-        return NewSimultaneousCompoundRotationAnimation(any(animationInterfaceArray).([]IRotationAnimation), this.AnimationBehaviorFactory.GetOrCreateInstance())
+        return NewSimultaneousCompoundRotationAnimation(func() []IRotationAnimation { value := any(animationInterfaceArray); if value == nil { var zero []IRotationAnimation; return zero }; return value.([]IRotationAnimation) }(), this.AnimationBehaviorFactory.GetOrCreateInstance())
 }
 

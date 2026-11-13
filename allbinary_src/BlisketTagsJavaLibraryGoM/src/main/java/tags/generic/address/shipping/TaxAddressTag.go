@@ -66,7 +66,7 @@ func (this *TaxAddressTag) DoStartTag() int {
             tryControl1, tryResult1 = 1, StoreValidationTransformTag_SKIP_BODY; return
                 }
             }()
-            if this.GetCommand() != nil {
+            if this.GetCommand() != "" {
                 if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.VIEW) == 0 {
                     this.SetName("Basic Shipping Address View")
                     this.SetObjectFile("views.generic.address.shipping.TaxValidationView")
@@ -80,7 +80,7 @@ func (this *TaxAddressTag) DoStartTag() int {
                     this.SetName("Basic Shipping Address View")
                     this.SetObjectFile("views.generic.address.shipping.UpdateTaxValidationView")
                 } else {
-                    panic(errors.New(fmt.Sprint("No Such View Command: " + fmt.Sprint(this.GetCommand()))))
+                    panic(errors.New(fmt.Sprint("No Such View Command: " + this.GetCommand())))
                 }
                 tryControl1, tryResult1 = 1, this.StoreValidationTransformTag.DoStartTag(); return
             }

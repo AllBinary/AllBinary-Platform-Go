@@ -76,7 +76,7 @@ func (this *InputMappingHelpPaintable) initFields() {
     this.ActionBasicColor = BasicColorUtil_GetInstance().ZERO_ARRAY
     this.InputBasicColorArray = func() [][]*BasicColor { array := make([][]*BasicColor, 0); for index := range array { array[index] = make([]*BasicColor, 0) }; return array }()
     
-    this.UpdateMyFontProperties = NewUpdateMyFontProperties()
+    this.UpdateMyFontProperties = NewUpdateMyFontProperties(this)
 }
 
 
@@ -96,8 +96,8 @@ func NewInputMappingHelpPaintable(gameInputMappingArray []*GameInputMapping, bac
 
 
 func (this *InputMappingHelpPaintable) UpdateMeasurement(graphics IGraphics) {
-        var font Font = graphics.GetFont(); _ = font
-        var updateMyFontProperties *UpdateMyFontProperties = NewUpdateMyFontProperties(); _ = updateMyFontProperties
+        var font *Font = graphics.GetFont(); _ = font
+        var updateMyFontProperties *UpdateMyFontProperties = NewUpdateMyFontProperties(this); _ = updateMyFontProperties
         updateMyFontProperties.CharHeight = font.GetHeight()
         var stringMaker *StringMaker = NewStringMaker(); _ = stringMaker
         var inputInfo []string = this.InputInfo; _ = inputInfo
@@ -127,7 +127,7 @@ func (this *InputMappingHelpPaintable) UpdateMeasurement(graphics IGraphics) {
             updateMyFontProperties.SepArray[index] = make([]string, size2)
             updateMyFontProperties.SepWidthArray[index] = make([]int, size2)
             for index2 := int(0); index2 < size2; index2++ {
-                input = any(list.BasicArrayList_().ObjectArray[index2]).(IInput)
+                input = func() IInput { value := any(list.BasicArrayList_().ObjectArray[index2]); if value == nil { var zero IInput; return zero }; return value.(IInput) }()
                 updateMyFontProperties.InputDeltaXArray[index][index2] = font.StringWidth(input.GetName())
                 updateMyFontProperties.SepArray[index][index2] = this.EMPTY_STRING
                 if index2 + 1 < list.Size() {
@@ -201,7 +201,7 @@ func (this *InputMappingHelpPaintable) Get(keyList IBasicArrayList) string {
         var key IInput; _ = key
         var size int = keyList.Size(); _ = size
         for index := int(0); index < size; index++ {
-            key = any(keyList.BasicArrayList_().ObjectArray[index]).(IInput)
+            key = func() IInput { value := any(keyList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IInput; return zero }; return value.(IInput) }()
             stringBuffer.Append(key.GetName())
             if index + 1 < keyList.Size() {
                 if keyList.Size() == 2 {
@@ -240,13 +240,13 @@ func (this *InputMappingHelpPaintable) Paint(graphics IGraphics) {
             list = this.KeyMappingArray[index]
             size2 = list.Size()
             beginWidth = this.UpdateMyFontProperties.KeymappingBeginWidthArray[index]
-            graphics.SetColor(int(this.ActionBasicColor[index]))
+            graphics.SetColor(this.ActionBasicColor[index].IntValue())
             actionString = this.UpdateMyFontProperties.ActionStringArray[index]
             graphics.DrawString(actionString, halfWidth - beginWidth + deltaX, y, this.Anchor)
             deltaX += this.UpdateMyFontProperties.ActionStringDeltaXArray[index]
             for index2 := int(0); index2 < size2; index2++ {
-                input = any(list.BasicArrayList_().ObjectArray[index2]).(IInput)
-                graphics.SetColor(int(this.InputBasicColorArray[index][index2]))
+                input = func() IInput { value := any(list.BasicArrayList_().ObjectArray[index2]); if value == nil { var zero IInput; return zero }; return value.(IInput) }()
+                graphics.SetColor(this.InputBasicColorArray[index][index2].IntValue())
                 graphics.DrawString(input.GetName(), halfWidth - beginWidth + deltaX, y, this.Anchor)
                 deltaX += this.UpdateMyFontProperties.InputDeltaXArray[index][index2]
                 sep = this.UpdateMyFontProperties.SepArray[index][index2]
@@ -258,6 +258,7 @@ func (this *InputMappingHelpPaintable) Paint(graphics IGraphics) {
 }
 
 type UpdateMyFontProperties struct {
+    Outer *InputMappingHelpPaintable
     ActionStringArray []string
     KeymappingBeginWidthArray []int
     ActionStringDeltaXArray []int
@@ -273,13 +274,14 @@ func (this *UpdateMyFontProperties) initFields() {
         this.KeymappingBeginWidthArray = NullUtil_GetInstance().NULL_INT_ARRAY
         this.ActionStringDeltaXArray = NullUtil_GetInstance().NULL_INT_ARRAY
         this.InputDeltaXArray = NullUtil_GetInstance().NULL_INT_ARRAY_ARRAY
-        this.SepArray = func() [][]string { array := make([][]string, 0); for index := range array { array[index] = make([]string, 0) }; return array }()
+        this.SepArray = StringUtil_GetInstance().ONE_EMPTY_STRING_ARRAY_OF_ARRAYS
         this.SepWidthArray = NullUtil_GetInstance().NULL_INT_ARRAY_ARRAY
         
 }
 
-func NewUpdateMyFontProperties() *UpdateMyFontProperties {
+func NewUpdateMyFontProperties(outer *InputMappingHelpPaintable) *UpdateMyFontProperties {
     this := &UpdateMyFontProperties{}
+    this.Outer = outer
     this.initFields()
     return this
 }

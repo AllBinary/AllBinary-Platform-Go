@@ -86,7 +86,7 @@ func (this *EmailsNotUsed) ToXmlNode(document *Document) *Node {
             var node *Node = document.CreateElement(EmailData_NAME); _ = node
             var size int = this.EmailInfoVector.Size(); _ = size
             for index := int(0); index < size; index++ {
-                var email *Email = any(this.EmailInfoVector.Get(index)).(*Email); _ = email
+                var email *Email = func() *Email { value := any(this.EmailInfoVector.Get(index)); if value == nil { var zero *Email; return zero }; return value.(*Email) }(); _ = email
                 var emailNode *Node = email.ToXmlNode(document); _ = emailNode
                 if emailNode != nil {
                     node.AppendChild(emailNode)

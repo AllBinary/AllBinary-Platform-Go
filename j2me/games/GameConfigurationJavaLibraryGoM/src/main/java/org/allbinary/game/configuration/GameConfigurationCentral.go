@@ -89,7 +89,7 @@ func GameConfigurationCentral_GetInstance() *GameConfigurationCentral {
         if GameConfigurationCentral_SINGLETON == NullUtil_GetInstance().NULL_OBJECT {
             GameConfigurationCentral_SINGLETON = NewGameConfigurationCentral()
         }
-        return any(GameConfigurationCentral_SINGLETON).(*GameConfigurationCentral)
+        return func() *GameConfigurationCentral { value := any(GameConfigurationCentral_SINGLETON); if value == nil { var zero *GameConfigurationCentral; return zero }; return value.(*GameConfigurationCentral) }()
 }
 
 
@@ -133,9 +133,9 @@ func (this *GameConfigurationCentral) Load(abeClientInformation AbeClientInforma
             var list IBasicArrayList = keyValuePersistance.GetIds(); _ = list
             if list.Size() > 0 {
                 var hashtable *ABHashtable[any, any] = keyValuePersistance.Get(0); _ = hashtable
-                var anyType any = any(this.SCALE.GetName()).(any); _ = anyType
-                var value string = any(hashtable.Get(anyType)).(string); _ = value
-                this.SCALE.SetValue(smallIntegerSingletonFactory.GetAt(int(fmt.Sprint(value))))
+                var anyType any = func() any { value := any(this.SCALE.GetName()); if value == nil { var zero any; return zero }; return value.(any) }(); _ = anyType
+                var value string = func() string { value := any(hashtable.Get(anyType)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = value
+                this.SCALE.SetValue(smallIntegerSingletonFactory.GetAt(int(Java_ParseInt(value))))
             } else {
                 this.LogUtil.PutF("No Game Configuration To Load", this, commonStrings.LOAD)
             }

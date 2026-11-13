@@ -98,17 +98,17 @@ func NewRootStoreThemeCategoryProperties_4(transformInfoInterface TransformInfoI
 
 // throws Exception
 func (this *RootStoreThemeCategoryProperties) InitPath() {
-        var transformInfoHttpStoreInterface TransformInfoHttpStoreInterface = any(this.TransformInfoInterface).(TransformInfoHttpStoreInterface); _ = transformInfoHttpStoreInterface
+        var transformInfoHttpStoreInterface TransformInfoHttpStoreInterface = func() TransformInfoHttpStoreInterface { value := any(this.TransformInfoInterface); if value == nil { var zero TransformInfoHttpStoreInterface; return zero }; return value.(TransformInfoHttpStoreInterface) }(); _ = transformInfoHttpStoreInterface
         var storeFrontInterface StoreFrontInterface = StoreFrontFactory_GetInstance(transformInfoHttpStoreInterface.GetStoreName()); _ = storeFrontInterface
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         stringBuffer.Append(AbPathData_GetInstance().SEPARATOR)
-        stringBuffer.Append(RootStoreCategoryProperties_FREEBLISKET_PATH_GLOBALS.GetInstance().XSLPATH)
+        stringBuffer.Append(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH)
         stringBuffer.Append(storeFrontInterface.GetName())
         stringBuffer.Append(AbPathData_GetInstance().SEPARATOR)
-        stringBuffer.Append(RootStoreCategoryProperties_FREEBLISKET_PATH_GLOBALS.GetInstance().THEMEPATH)
+        stringBuffer.Append(FREEBLISKET_PATH_GLOBALS_GetInstance().THEMEPATH)
         var abPath IAbPath = NewAbPath(fmt.Sprint(stringBuffer), StringUtil_GetInstance().EMPTY_STRING); _ = abPath
-        var httpServletRequest *HttpServletRequest = any(transformInfoHttpStoreInterface.GetPageContext().GetRequest()).(*HttpServletRequest); _ = httpServletRequest
+        var httpServletRequest *HttpServletRequest = func() *HttpServletRequest { value := any(transformInfoHttpStoreInterface.GetPageContext().GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }(); _ = httpServletRequest
         this.WebAppAbPath = NewAbPath(fmt.Sprint(httpServletRequest.GetContextPath()) + fmt.Sprint(abPath), StringUtil_GetInstance().EMPTY_STRING)
-        this.SetRootFilePath(NewAbPath(fmt.Sprint(RootStoreCategoryProperties_URLGLOBALS.GetMainPath()) + fmt.Sprint(abPath), StringUtil_GetInstance().EMPTY_STRING))
+        this.SetRootFilePath(NewAbPath(URLGLOBALS_GetMainPath() + fmt.Sprint(abPath), StringUtil_GetInstance().EMPTY_STRING))
 }
 

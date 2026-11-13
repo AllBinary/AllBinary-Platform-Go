@@ -62,7 +62,7 @@ func NewDirectoryDataModel(file *AbFile) *DirectoryDataModel {
     this := &DirectoryDataModel{}
     this.initFields()
         this.FileBasicArrayList = Directory_GetInstance().Search(file)
-        this.TransformDocumentInterface = any(TransformDocumentFactory_GetInstance()).(TransformDocumentInterface)
+        this.TransformDocumentInterface = func() TransformDocumentInterface { value := any(TransformDocumentFactory_GetInstance()); if value == nil { var zero TransformDocumentInterface; return zero }; return value.(TransformDocumentInterface) }()
     return this
 }
 
@@ -95,7 +95,7 @@ func (this *DirectoryDataModel) ToXmlNode(document *Document) *Node {
         var nextFile *AbFile; _ = nextFile
         var fileNode *Node; _ = fileNode
         for index := int(0); index < size; index++ {
-            nextFile = any(this.FileBasicArrayList.Get(index)).(*AbFile)
+            nextFile = func() *AbFile { value := any(this.FileBasicArrayList.Get(index)); if value == nil { var zero *AbFile; return zero }; return value.(*AbFile) }()
             fileNode = NewFileDomDataModel(nextFile).ToXmlNode(document)
             dirNode.AppendChild(fileNode)
         }

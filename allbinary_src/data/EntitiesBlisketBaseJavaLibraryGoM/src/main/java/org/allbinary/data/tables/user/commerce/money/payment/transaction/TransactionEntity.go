@@ -78,7 +78,7 @@ func (this *TransactionEntity) Remove(userName string, orderNumber string) {
                 }
             }()
             var whereHashMap *HashMap = StdUtil_GetInstance().CreateHashMap(); _ = whereHashMap
-            whereHashMap.Put(OrderData_ID, any(orderNumber).(string))
+            whereHashMap.Put(OrderData_ID, func() string { value := any(orderNumber); if value == nil { var zero string; return zero }; return value.(string) }())
             whereHashMap.Put(UserData_USERNAME, userName)
             this.AbSqlBean.DeleteWhere(whereHashMap)
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
@@ -132,7 +132,7 @@ func (this *TransactionEntity) CreateTableStatement() string {
 }
 
 
-func (this *TransactionEntity) CreateTable() string {
+func (this *TransactionEntity) CreateTable_Java() string {
         return this.AbSqlBean.CreateTable(this.CreateTableStatement())
 }
 

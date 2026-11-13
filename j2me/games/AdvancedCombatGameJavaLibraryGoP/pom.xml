@@ -57,12 +57,12 @@
         <module>../../../graphics/opengl/OpenGLESBaseJavaLibraryGoM</module>
 
         <!-- Not used in Platform Libraries -->
-        <module>../licensing/LicensingJavaLibraryP</module>
+        <module>../licensing/LicensingJavaLibraryGoP</module>
         <module>../../../allbinary_src/allbinary_src_generic_event_srcGoM</module>
         <!--
         -->
 
-        <module>../../android/AllBinaryAndroidLibraryP</module>
+        <module>../../android/AllBinaryAndroidLibraryGoP</module>
         <!-- Not used in Platform Libraries -->
         <!--
         <module>../../ProgressAndroidJavaLibraryGoM</module>

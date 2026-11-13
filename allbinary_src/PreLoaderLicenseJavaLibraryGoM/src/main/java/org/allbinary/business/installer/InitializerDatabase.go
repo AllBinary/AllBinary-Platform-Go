@@ -75,8 +75,8 @@ func (this *InitializerDatabase) initFields() {
 // Java overloads of new InitializerDatabase
 func NewInitializerDatabase(args ...any) *InitializerDatabase {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 2 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[Map](args[1], pass) {
-            return NewInitializerDatabase_1(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[Map](args[1]))
+        if len(args) == 2 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] }](args[1], pass) {
+            return NewInitializerDatabase_1(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] }](args[1]))
         }
         if len(args) == 2 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[*HashMap](args[1], pass) {
             return NewInitializerDatabase_2(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[*HashMap](args[1]))
@@ -84,7 +84,7 @@ func NewInitializerDatabase(args ...any) *InitializerDatabase {
     }
     panic("No Java overload of new InitializerDatabase for the arguments")
 }
-func NewInitializerDatabase_1(abeClientInformation AbeClientInformationInterface, map_ Map) *InitializerDatabase {
+func NewInitializerDatabase_1(abeClientInformation AbeClientInformationInterface, map_ interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] }) *InitializerDatabase {
     this := &InitializerDatabase{}
     this.initFields()
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
@@ -93,8 +93,8 @@ func NewInitializerDatabase_1(abeClientInformation AbeClientInformationInterface
         var keyArray []any = keys.ToArray(); _ = keyArray
         var size int = len(keyArray); _ = size
         for index := int(0); index < size; index++ {
-            var key string = any(keyArray[index]).(string); _ = key
-            var values []string = any(map_.Get(key)).([]string); _ = values
+            var key string = func() string { value := any(keyArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = key
+            var values []string = func() []string { value := any(map_.Get(key)); if value == nil { var zero []string; return zero }; return value.([]string) }(); _ = values
             hashMap.Put(key, values[0])
             stringBuffer.Delete(0, stringBuffer.Length())
             stringBuffer.Append("key: ")
@@ -126,12 +126,12 @@ func (this *InitializerDatabase) GetFormData(abeClientInformation AbeClientInfor
                 }
             }()
             var initializerData *InitializerData = InitializerData_GetInstance(); _ = initializerData
-            this.SetAdminDbUserName(any(hashMap.Get(initializerData.DBUSER)).(string))
-            this.SetAdminDbPassword(any(hashMap.Get(initializerData.DBPASSWORD)).(string))
-            this.SetAdminJdbcDriver(any(hashMap.Get(initializerData.ADMINJDBCDRIVER)).(string))
-            this.SetAdminSchema(any(hashMap.Get(initializerData.ADMINSCHEMA)).(string))
-            this.SetAdminServer(any(hashMap.Get(initializerData.ADMINSERVER)).(string))
-            this.SetAdminPort(any(hashMap.Get(initializerData.ADMINPORT)).(string))
+            this.SetAdminDbUserName(func() string { value := any(hashMap.Get(initializerData.DBUSER)); if value == nil { var zero string; return zero }; return value.(string) }())
+            this.SetAdminDbPassword(func() string { value := any(hashMap.Get(initializerData.DBPASSWORD)); if value == nil { var zero string; return zero }; return value.(string) }())
+            this.SetAdminJdbcDriver(func() string { value := any(hashMap.Get(initializerData.ADMINJDBCDRIVER)); if value == nil { var zero string; return zero }; return value.(string) }())
+            this.SetAdminSchema(func() string { value := any(hashMap.Get(initializerData.ADMINSCHEMA)); if value == nil { var zero string; return zero }; return value.(string) }())
+            this.SetAdminServer(func() string { value := any(hashMap.Get(initializerData.ADMINSERVER)); if value == nil { var zero string; return zero }; return value.(string) }())
+            this.SetAdminPort(func() string { value := any(hashMap.Get(initializerData.ADMINPORT)); if value == nil { var zero string; return zero }; return value.(string) }())
             var dbConnectionInfo IDbConnectionInfo = NewDbConnectionInfo(); _ = dbConnectionInfo
             var adminDbName string = StringUtil_GetInstance().EMPTY_STRING; _ = adminDbName
             dbConnectionInfo.SetJdbcDriver(this.GetAdminJdbcDriver())
@@ -141,7 +141,7 @@ func (this *InitializerDatabase) GetFormData(abeClientInformation AbeClientInfor
             dbConnectionInfo.SetSchema(this.GetAdminSchema())
             dbConnectionInfo.SetServer(this.GetAdminServer())
             dbConnectionInfo.SetPort(this.GetAdminPort())
-            this.InitDb = NewDynamicInitDb(abeClientInformation, any(dbConnectionInfo).(DatabaseConnectionInfoInterface))
+            this.InitDb = NewDynamicInitDb(abeClientInformation, func() DatabaseConnectionInfoInterface { value := any(dbConnectionInfo); if value == nil { var zero DatabaseConnectionInfoInterface; return zero }; return value.(DatabaseConnectionInfoInterface) }())
             return
         }(); tryControl1 == 1 {
             return

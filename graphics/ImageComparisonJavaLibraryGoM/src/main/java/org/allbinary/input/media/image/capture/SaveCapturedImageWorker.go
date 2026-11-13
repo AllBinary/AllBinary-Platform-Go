@@ -88,7 +88,7 @@ func (this *SaveCapturedImageWorker) OnCaptureEvent(capturedImageEvent *Captured
 
 
 func (this *SaveCapturedImageWorker) OnEvent(allBinaryEventObject IAllBinaryEventObject) {
-        this.OnCaptureEvent(any(allBinaryEventObject).(*CapturedImageWorkerResultsEvent))
+        this.OnCaptureEvent(func() *CapturedImageWorkerResultsEvent { value := any(allBinaryEventObject); if value == nil { var zero *CapturedImageWorkerResultsEvent; return zero }; return value.(*CapturedImageWorkerResultsEvent) }())
 }
 
 
@@ -105,7 +105,7 @@ func (this *SaveCapturedImageWorker) Run() {
             this.SetRunning(true)
             var timeHelper ITimeDelayHelper = NewTimeDelayHelper(1000); _ = timeHelper
             timeHelper.SetStartTimeTNT()
-            var capturedImageWorkerResultsEvent *CapturedImageWorkerResultsEvent = (any(this.CapturedImageWorkerResultsEventVector.Get(0)).(*CapturedImageWorkerResultsEvent)); _ = capturedImageWorkerResultsEvent
+            var capturedImageWorkerResultsEvent *CapturedImageWorkerResultsEvent = (func() *CapturedImageWorkerResultsEvent { value := any(this.CapturedImageWorkerResultsEventVector.Get(0)); if value == nil { var zero *CapturedImageWorkerResultsEvent; return zero }; return value.(*CapturedImageWorkerResultsEvent) }()); _ = capturedImageWorkerResultsEvent
             var screenBufferedImage *BufferedImage = capturedImageWorkerResultsEvent.GetBufferedImage(); _ = screenBufferedImage
             NewCapturedImageInputOutput().Save(screenBufferedImage, capturedImageWorkerResultsEvent.GetFrame())
             this.CapturedImageWorkerResultsEventVector.Remove(capturedImageWorkerResultsEvent)

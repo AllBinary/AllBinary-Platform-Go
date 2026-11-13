@@ -83,7 +83,7 @@ func (this *BillingAddressTag) Set() string {
             var anyType any = NewBillingAddressHelperFactory().GetInstance(this.GetPropertiesHashMap(), this.PageContext); _ = anyType
             var addressHelperClass reflect.Type = reflect.TypeOf(anyType); _ = addressHelperClass
             var method *Method = addressHelperClass.GetMethod("set", nil); _ = method
-            var result string = any(method.Invoke(anyType, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(anyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -106,7 +106,7 @@ func (this *BillingAddressTag) SetToShippingAddress() string {
             var anyType any = NewBillingAddressHelperFactory().GetInstance(this.GetPropertiesHashMap(), this.PageContext); _ = anyType
             var addressHelperClass reflect.Type = reflect.TypeOf(anyType); _ = addressHelperClass
             var method *Method = addressHelperClass.GetMethod("setToShippingAddress", nil); _ = method
-            var result string = any(method.Invoke(anyType, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(anyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -128,7 +128,7 @@ func (this *BillingAddressTag) DoStartTag() int {
                 }
             }()
             if this.IsEnabled() {
-                if this.GetCommand() != nil {
+                if this.GetCommand() != "" {
                     if strings.Compare(this.GetCommand(), BillingAddressData_SELECT) == 0 {
                         this.Set()
                         tryControl1, tryResult1 = 1, this.EVAL_BODY_INCLUDE; return

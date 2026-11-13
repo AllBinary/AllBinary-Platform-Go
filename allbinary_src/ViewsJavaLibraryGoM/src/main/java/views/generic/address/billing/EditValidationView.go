@@ -65,11 +65,11 @@ func NewEditValidationView(transformInfoInterface TransformInfoInterface) *EditV
 
 
 func (this *EditValidationView) IsValid() bool {
-        if this.GetWeblisketSession().GetUserName() != nil {
+        if this.GetWeblisketSession().GetUserName() != "" {
             return false
         }
         var billingAddressesEntity *BillingAddressesEntity = NewBillingAddressesEntity(this.GetWeblisketSession().GetUserName()); _ = billingAddressesEntity
-        this.StreetAddress = billingAddressesEntity.Get(int(this.Value)).(*StreetAddress)
+        this.StreetAddress = billingAddressesEntity.Get(Java_ParseInt(this.Value)).(*StreetAddress)
         if this.StreetAddress == nil {
             return false
         }
@@ -89,5 +89,11 @@ func (this *EditValidationView) ToValidationInfoDoc() *Document {
 
 func (this *EditValidationView) ToValidationInfoNode(document *Document) *Node {
         return nil
+}
+
+
+// throws Exception
+func (this *EditValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.BillingAddressView.GetTransformInfoInterface()
 }
 

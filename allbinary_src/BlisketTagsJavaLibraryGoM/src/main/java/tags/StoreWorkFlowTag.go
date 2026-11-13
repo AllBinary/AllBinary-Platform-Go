@@ -106,7 +106,7 @@ func (this *StoreWorkFlowTag) Process() int {
             }
             var helperClass reflect.Type = reflect.TypeOf(this.GetHelper()); _ = helperClass
             var method *Method = helperClass.GetMethod(this.CommonStrings.PROCESS, nil); _ = method
-            var result int = any(method.Invoke(this.GetHelper(), nil)).(int); _ = result
+            var result int = func() int { value := any(method.Invoke(this.GetHelper(), nil)); if value == nil { var zero int; return zero }; return value.(int) }(); _ = result
             tryControl1, tryResult1 = 1, int(result); return
             return
         }(); tryControl1 == 1 {

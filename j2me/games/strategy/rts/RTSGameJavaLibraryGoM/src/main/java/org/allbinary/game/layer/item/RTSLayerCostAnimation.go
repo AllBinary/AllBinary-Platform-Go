@@ -85,7 +85,7 @@ func NewRTSLayerCostAnimation(image IImage, layerInterfaceFactoryInterface CostL
 
 
 func (this *RTSLayerCostAnimation) UpdateMeasurement(graphics IGraphics) {
-        var font Font = graphics.GetFont(); _ = font
+        var font *Font = graphics.GetFont(); _ = font
         this.FontHeight = font.GetHeight()
         this.AdjustedCostX = font.StringWidth(this.DOLLAR)
         this.MyFontProcessor = MyFontProcessor_GetInstance()

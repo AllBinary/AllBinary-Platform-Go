@@ -69,7 +69,7 @@ func NewVectorExplosionAnimationFactory(basicColor *BasicColor, animationBehavio
 
 // throws Exception
 func (this *VectorExplosionAnimationFactory) GetInstanceAnimation(animationInterface IAnimation) IAnimation {
-        var vectorRotationAnimationInterface VectorAnimationInterface = any(animationInterface).(VectorAnimationInterface); _ = vectorRotationAnimationInterface
+        var vectorRotationAnimationInterface VectorAnimationInterface = func() VectorAnimationInterface { value := any(animationInterface); if value == nil { var zero VectorAnimationInterface; return zero }; return value.(VectorAnimationInterface) }(); _ = vectorRotationAnimationInterface
         var frame int = vectorRotationAnimationInterface.GetFrame(); _ = frame
         var framePoints [][]int = vectorRotationAnimationInterface.GetPoints(frame); _ = framePoints
         var points [][][]int = this.VectorExplosionGenerator.GetInstance(framePoints, 6, this.VectorExplosionGenerator.ROTATION); _ = points

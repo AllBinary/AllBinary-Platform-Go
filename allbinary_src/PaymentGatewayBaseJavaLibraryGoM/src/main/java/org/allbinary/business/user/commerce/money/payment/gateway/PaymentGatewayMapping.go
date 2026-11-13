@@ -75,6 +75,6 @@ func (this *PaymentGatewayMapping) ToVector() IBasicArrayList {
 
 // throws Exception
 func (this *PaymentGatewayMapping) GetKey() any {
-        return any(this.PaymentGatewayInterface.GetKey()).(any)
+        return func() any { value := any(this.PaymentGatewayInterface.GetKey()); if value == nil { var zero any; return zero }; return value.(any) }()
 }
 

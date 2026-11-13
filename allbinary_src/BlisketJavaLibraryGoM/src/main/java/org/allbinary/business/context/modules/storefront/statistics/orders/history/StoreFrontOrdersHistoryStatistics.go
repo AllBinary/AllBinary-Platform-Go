@@ -75,7 +75,7 @@ func NewStoreFrontOrdersHistoryStatistics(storeFrontInterface StoreFrontInterfac
         var orderHistoryInterface OrderHistoryInterface; _ = orderHistoryInterface
         var size int = orderHistoryInterfaceVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            orderHistoryInterface = any(orderHistoryInterfaceVector.Get(index)).(OrderHistoryInterface)
+            orderHistoryInterface = func() OrderHistoryInterface { value := any(orderHistoryInterfaceVector.Get(index)); if value == nil { var zero OrderHistoryInterface; return zero }; return value.(OrderHistoryInterface) }()
             numberOfOrders = numberOfOrders + 1
             this.SubTotalMoney.Add(orderHistoryInterface.GetSubTotal())
             this.ShippingCostMoney.Add(orderHistoryInterface.GetShippingCost())

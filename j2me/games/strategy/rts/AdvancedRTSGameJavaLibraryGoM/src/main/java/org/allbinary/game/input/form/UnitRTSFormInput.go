@@ -71,7 +71,7 @@ func NewUnitRTSFormInput(groupInterface []*Group) *UnitRTSFormInput {
 // throws Exception
 func (this *UnitRTSFormInput) SetAllBinaryGameLayerManager(allBinaryGameLayerManager IAllBinaryGameLayerManager) {
         this.RTSFormInput.SetAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        var geographicMapCompositeInterface GeographicMapCompositeInterface = any(allBinaryGameLayerManager).(GeographicMapCompositeInterface); _ = geographicMapCompositeInterface
+        var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(allBinaryGameLayerManager); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
         var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
         this.NoMoneyGameNotificationEvent.SetBasicColorP(geographicMapInterface.GetForegroundBasicColor())
         this.NewUnitGameNotificationEvent.SetBasicColorP(geographicMapInterface.GetForegroundBasicColor())
@@ -81,25 +81,25 @@ func (this *UnitRTSFormInput) SetAllBinaryGameLayerManager(allBinaryGameLayerMan
 // throws Exception
 func (this *UnitRTSFormInput) ProcessGameSpecific(associatedRtsLayer ICollidableDestroyableDamageableLayer, rtsPlayerLayerInterface RTSPlayerLayerInterface, layerManager IAllBinaryLayerManager, item IABCustomItem, itemIndex int) {
         this.RTSFormInput.Process(layerManager)
-        var associatedRtsLayer2 IRTSLayer = any(associatedRtsLayer).(IRTSLayer); _ = associatedRtsLayer2
+        var associatedRtsLayer2 IRTSLayer = func() IRTSLayer { value := any(associatedRtsLayer); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = associatedRtsLayer2
         var geographicMapCellPositionArea IGeographicMapCellPositionAreaBase = associatedRtsLayer2.RTSLayer_().GeographicMapCellPositionAreaBase; _ = geographicMapCellPositionArea
         var geographicMapCellPosition IGeographicMapCellPosition = geographicMapCellPositionArea.GetNextSurroundingGeographicMapCellPosition(); _ = geographicMapCellPosition
         this.GetHashtable().Put(Layer_ID, associatedRtsLayer)
-        this.GetHashtable().Put(UnitRTSFormInput_DECAL_ID, (any(rtsPlayerLayerInterface).(AdvancedRTSPlayerLayerInterface)).GetDecalBasicColor())
+        this.GetHashtable().Put(UnitRTSFormInput_DECAL_ID, (func() AdvancedRTSPlayerLayerInterface { value := any(rtsPlayerLayerInterface); if value == nil { var zero AdvancedRTSPlayerLayerInterface; return zero }; return value.(AdvancedRTSPlayerLayerInterface) }()).GetDecalBasicColor())
         if this.NewUnconstructedRTSLayerInterfaceArray[itemIndex] == CollidableDestroyableDamageableLayer_GetNullInstance() {
             this.NewUnconstructedRTSLayerInterfaceArray[itemIndex] = this.GetInstance(layerManager, item, geographicMapCellPosition)
         } else {
             var cellPoint IGPoint = geographicMapCellPosition.GetPoint(); _ = cellPoint
-            var rtsLayer IRTSLayer = any(this.NewUnconstructedRTSLayerInterfaceArray[itemIndex]).(IRTSLayer); _ = rtsLayer
+            var rtsLayer IRTSLayer = func() IRTSLayer { value := any(this.NewUnconstructedRTSLayerInterfaceArray[itemIndex]); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = rtsLayer
             rtsLayer.SetPosition(cellPoint.GetX(), cellPoint.GetY(), rtsLayer.GetZP())
-            var geographicMapCompositeInterface GeographicMapCompositeInterface = any(rtsLayer.RTSLayer_().AllBinaryGameLayerManagerP).(GeographicMapCompositeInterface); _ = geographicMapCompositeInterface
+            var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(rtsLayer.RTSLayer_().AllBinaryGameLayerManagerP); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
             var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
             rtsLayer.RTSLayer_().GeographicMapCellPositionAreaBase.Update(geographicMapInterface)
         }
         var cellPoint IGPoint = geographicMapCellPosition.GetMidPoint(); _ = cellPoint
-        var rtsLayer IRTSLayer = any(this.NewUnconstructedRTSLayerInterfaceArray[itemIndex]).(IRTSLayer); _ = rtsLayer
+        var rtsLayer IRTSLayer = func() IRTSLayer { value := any(this.NewUnconstructedRTSLayerInterfaceArray[itemIndex]); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = rtsLayer
         rtsLayer.SetPosition(cellPoint.GetX() - rtsLayer.GetHalfWidth(), cellPoint.GetY() - rtsLayer.GetHalfHeight(), rtsLayer.GetZP())
-        this.AttemptBuild(associatedRtsLayer2, rtsPlayerLayerInterface, layerManager, any(rtsLayer).(IRTSLayer), itemIndex)
+        this.AttemptBuild(associatedRtsLayer2, rtsPlayerLayerInterface, layerManager, func() IRTSLayer { value := any(rtsLayer); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(), itemIndex)
 }
 
 
@@ -120,9 +120,9 @@ func (this *UnitRTSFormInput) AttemptBuild(associatedRtsLayer IRTSLayer, rtsPlay
             this.NewUnconstructedRTSLayerInterfaceArray[itemIndex] = CollidableDestroyableDamageableLayer_GetNullInstance()
             rtsPlayerLayerInterface.Add(BuildingSound_GetInstance())
             capital.RemoveMoney(cost)
-            AssignWaypointsUtil_GetInstance().Set(any(layerInterface).(*UnitLayer), any(associatedRtsLayer).(IAdvancedRTSGameLayer))
+            AssignWaypointsUtil_GetInstance().Set(func() *UnitLayer { value := any(layerInterface); if value == nil { var zero *UnitLayer; return zero }; return value.(*UnitLayer) }(), func() IAdvancedRTSGameLayer { value := any(associatedRtsLayer); if value == nil { var zero IAdvancedRTSGameLayer; return zero }; return value.(IAdvancedRTSGameLayer) }())
             layerManager.AppendAt(layerInterface, PlayersSingletonFactory_Total)
-            var advancedRTSPlayerLayerInterface AdvancedRTSPlayerLayerInterface = any(rtsPlayerLayerInterface).(AdvancedRTSPlayerLayerInterface); _ = advancedRTSPlayerLayerInterface
+            var advancedRTSPlayerLayerInterface AdvancedRTSPlayerLayerInterface = func() AdvancedRTSPlayerLayerInterface { value := any(rtsPlayerLayerInterface); if value == nil { var zero AdvancedRTSPlayerLayerInterface; return zero }; return value.(AdvancedRTSPlayerLayerInterface) }(); _ = advancedRTSPlayerLayerInterface
             var advancedPlayerOwnedRTSLayers *AdvancedPlayerOwnedRTSLayers = advancedRTSPlayerLayerInterface.GetAdvancedPlayerOwnedRTSLayers(); _ = advancedPlayerOwnedRTSLayers
             advancedPlayerOwnedRTSLayers.AddUnit(layerInterface)
             if !rtsPlayerLayerInterface.ImplmentsArtificialIntelligenceCompositeInterface() {

@@ -89,7 +89,7 @@ func (this *KeylessBasicArrayListCache) Get() IBasicArrayList {
             if this.Index >= this.List.Size() {
                 this.AddDefault()
             }
-            var list IBasicArrayList = any(this.GetAt(Java_PostIncrement(&this.Index))).(IBasicArrayList); _ = list
+            var list IBasicArrayList = func() IBasicArrayList { value := any(this.GetAt(Java_PostIncrement(&this.Index))); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(); _ = list
             tryControl1, tryResult1 = 1, list; return
             return
         }(); tryControl1 == 1 {
@@ -103,7 +103,7 @@ func (this *KeylessBasicArrayListCache) Clear() {
         this.IndexedBasicArrayListCache.Clear()
         var basicArrayList IBasicArrayList; _ = basicArrayList
         for index := int(this.List.Size() - 1); index >= 0; index-- {
-            basicArrayList = (any(this.List.BasicArrayList_().ObjectArray[index]).(IBasicArrayList))
+            basicArrayList = (func() IBasicArrayList { value := any(this.List.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }())
             basicArrayList.Clear()
         }
 }
@@ -117,7 +117,7 @@ func (this *KeylessBasicArrayListCache) Log() string {
         var basicArrayList IBasicArrayList; _ = basicArrayList
         for index := int(this.List.Size() - 1); index >= 0; index-- {
             stringBuffer.Append(S_LABEL)
-            basicArrayList = (any(this.List.BasicArrayList_().ObjectArray[index]).(IBasicArrayList))
+            basicArrayList = (func() IBasicArrayList { value := any(this.List.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }())
             stringBuffer.Appendint(basicArrayList.Size())
         }
         return fmt.Sprint(stringBuffer)

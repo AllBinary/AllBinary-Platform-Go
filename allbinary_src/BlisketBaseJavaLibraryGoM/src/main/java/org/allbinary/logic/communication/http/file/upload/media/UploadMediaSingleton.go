@@ -69,8 +69,8 @@ func NewUploadMediaSingleton() *UploadMediaSingleton {
         var mediaDataNameArray []any = set.ToArray(); _ = mediaDataNameArray
         var size int = len(mediaDataNameArray); _ = size
         for index := int(0); index < size; index++ {
-            var mediaDataName string = any(mediaDataNameArray[index]).(string); _ = mediaDataName
-            var mediaData *MediaData = any(hashMap.Get(mediaDataName)).(*MediaData); _ = mediaData
+            var mediaDataName string = func() string { value := any(mediaDataNameArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = mediaDataName
+            var mediaData *MediaData = func() *MediaData { value := any(hashMap.Get(mediaDataName)); if value == nil { var zero *MediaData; return zero }; return value.(*MediaData) }(); _ = mediaData
             this.ReaderFileTypesHashMap.Put(mediaData.GetName(), mediaData.GetType())
         }
         var mediaIOUtil *MediaIOUtil = MediaIOUtil_GetInstance(); _ = mediaIOUtil
@@ -149,7 +149,7 @@ func (this *UploadMediaSingleton) IsWriterMedia(mediaFileType string, aMediaType
 
 func (this *UploadMediaSingleton) IsMedia_2(mediaFileType string, aMediaType string, hashMap *HashMap) bool {
         if hashMap.ContainsKey(mediaFileType) {
-            var mediaType string = any(hashMap.Get(mediaFileType)).(string); _ = mediaType
+            var mediaType string = func() string { value := any(hashMap.Get(mediaFileType)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = mediaType
             if strings.Compare(mediaType, aMediaType) == 0 {
                 return true
             } else {

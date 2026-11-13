@@ -147,7 +147,7 @@ func (this *OpenGLCapabilities) InitCapabilities(gl GL10) {
             var openGLFeatureFactory *OpenGLFeatureFactory = OpenGLFeatureFactory_GetInstance(); _ = openGLFeatureFactory
             var openGLImageSpecificFactory *OpenGLImageSpecificFactory = OpenGLImageSpecificFactory_GetInstance(); _ = openGLImageSpecificFactory
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-            this.GlVersionString = gl.GlGetString(GL10.GL_VERSION)
+            this.GlVersionString = gl.GlGetString(GL10_GL_VERSION)
             var GL_SHADING_LANGUAGE_VERSION int = 0x8b8c; _ = GL_SHADING_LANGUAGE_VERSION
             this.GlShaderVersionString = gl.GlGetString(GL_SHADING_LANGUAGE_VERSION)
             if this.GlShaderVersionString == "" {
@@ -167,15 +167,15 @@ func (this *OpenGLCapabilities) InitCapabilities(gl GL10) {
                     if startIndex >= 0 {
                         this.GlShaderVersionString = this.GlShaderVersionString[startIndex + 1:]
                     }
-                    this.ShaderVersion = func() int { value, _ := strconv.Atoi(strings.ReplaceAll(this.GlShaderVersionString, string(CommonSeps_GetInstance().PERIOD), string(StringUtil_GetInstance().EMPTY_STRING))); return value }()
+                    this.ShaderVersion = Java_ParseInt(strings.ReplaceAll(this.GlShaderVersionString, string(CommonSeps_GetInstance().PERIOD), string(StringUtil_GetInstance().EMPTY_STRING)))
                 }
                 return
             }(); tryControl2 == 1 {
                 tryControl1 = 1; return
             }
-            this.GlRenderer = gl.GlGetString(GL10.GL_RENDERER)
-            this.GlVendor = gl.GlGetString(GL10.GL_VENDOR)
-            this.GlExtensions = gl.GlGetString(GL10.GL_EXTENSIONS)
+            this.GlRenderer = gl.GlGetString(GL10_GL_RENDERER)
+            this.GlVendor = gl.GlGetString(GL10_GL_VENDOR)
+            this.GlExtensions = gl.GlGetString(GL10_GL_EXTENSIONS)
             if strings.Index(this.GlExtensions, string(this.GL_EXT_GPU_SHADER_100)) >= 0 {
                 this.GlExtensionGPUShader100 = true
             } else {
@@ -246,7 +246,7 @@ func (this *OpenGLCapabilities) InitCapabilities(gl GL10) {
                 openGLImageSpecificFactory.SetImageFactory(NewOpenGLESGL10ImageFactory())
             }
             var maxTextureSizeArray []int = make([]int, 1); _ = maxTextureSizeArray
-            gl.GlGetIntegerv(GL10.GL_MAX_TEXTURE_SIZE, maxTextureSizeArray, 0)
+            gl.GlGetIntegerv(GL10_GL_MAX_TEXTURE_SIZE, maxTextureSizeArray, 0)
             this.MaxTextureSize = maxTextureSizeArray[0]
             this.Initialized = true
             return

@@ -112,8 +112,8 @@ type PaymentGatewayInterface interface {
     SetSpecial9(value string)
     SetLastModified(value string)
     SetTimeEntered(value string)
-    ToHashMap(isEncrypted bool) *HashMap
-    ToVector(isEncrypted bool) IBasicArrayList
+    ToHashMap_Java(isEncrypted bool) *HashMap
+    ToVector_Java(isEncrypted bool) IBasicArrayList
 }
 
 

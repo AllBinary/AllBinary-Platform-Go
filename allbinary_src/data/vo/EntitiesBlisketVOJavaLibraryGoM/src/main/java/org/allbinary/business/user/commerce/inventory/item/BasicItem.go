@@ -211,35 +211,35 @@ func NewBasicItem_1(itemHashMap *HashMap) *BasicItem {
         if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PRODUCTSEARCHLOGGING) {
             this.LogUtil.PutF(this.CommonStrings.START, this, "Constructor(HashMap)")
         }
-        this.ItemId = any(itemHashMap.Get(this.BasicItemData.ID)).(string)
-        this.Number = any(itemHashMap.Get(this.BasicItemData.NUMBER)).(string)
-        this.InBaskets = any(itemHashMap.Get(this.BasicItemData.INBASKETS)).(string)
-        this.Weight = any(itemHashMap.Get(this.BasicItemData.WEIGHT)).(string)
-        this.Enabled = any(itemHashMap.Get(EntryData_GetInstance().ENABLE)).(string)
-        this.NewOrUsed = any(itemHashMap.Get(this.BasicItemData.NEWORUSED)).(string)
-        this.Summary = any(itemHashMap.Get(this.BasicItemData.SUMMARY)).(string)
-        this.Distributor = any(itemHashMap.Get(this.BasicItemData.DISTRIBUTOR)).(string)
-        this.IdUsedByDistributor = any(itemHashMap.Get(this.BasicItemData.IDUSEDBYDISTRIBUTOR)).(string)
-        this.ProducedBy = any(itemHashMap.Get(this.BasicItemData.PRODUCEDBY)).(string)
-        this.ProductionDate = any(itemHashMap.Get(this.BasicItemData.PRODUCTIONDATE)).(string)
-        this.StartProductionDate = any(itemHashMap.Get(this.BasicItemData.STARTPRODUCTIONDATE)).(string)
-        this.Description = any(itemHashMap.Get(this.BasicItemData.DESCRIPTION)).(string)
-        this.Keywords = any(itemHashMap.Get(this.BasicItemData.KEYWORDS)).(string)
-        this.Category = any(itemHashMap.Get(this.BasicItemData.CATEGORY)).(string)
-        this.Type = any(itemHashMap.Get(this.BasicItemData.TYPE)).(string)
-        this.SmallImage = any(itemHashMap.Get(this.BasicItemData.SMALLIMAGE)).(string)
-        this.MediumImage = any(itemHashMap.Get(this.BasicItemData.MEDIUMIMAGE)).(string)
-        this.LargeImage = any(itemHashMap.Get(this.BasicItemData.LARGEIMAGE)).(string)
-        this.TimeEntered = any(itemHashMap.Get(EntryData_GetInstance().TIMECREATED)).(string)
-        this.LastModified = any(itemHashMap.Get(EntryData_GetInstance().LASTMODIFIED)).(string)
-        this.Price = NewMoney(any(itemHashMap.Get(this.BasicItemData.PRICE)).(string))
-        this.Comment = any(itemHashMap.Get(this.BasicItemData.COMMENT)).(string)
-        this.Customs = any(itemHashMap.Get(this.BasicItemData.CUSTOMS)).(string)
-        this.SetDownloads(any(itemHashMap.Get(this.BasicItemData.DOWNLOADS)).(string))
-        this.Groups = any(itemHashMap.Get(this.BasicItemData.GROUPS)).(string)
-        this.Options = any(itemHashMap.Get(this.BasicItemData.OPTIONS)).(string)
-        this.Permissions = any(itemHashMap.Get(this.BasicItemData.PERMISSIONS)).(string)
-        this.Specials = any(itemHashMap.Get(this.BasicItemData.SPECIALS)).(string)
+        this.ItemId = func() string { value := any(itemHashMap.Get(this.BasicItemData.ID)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Number = func() string { value := any(itemHashMap.Get(this.BasicItemData.NUMBER)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.InBaskets = func() string { value := any(itemHashMap.Get(this.BasicItemData.INBASKETS)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Weight = func() string { value := any(itemHashMap.Get(this.BasicItemData.WEIGHT)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Enabled = func() string { value := any(itemHashMap.Get(EntryData_GetInstance().ENABLE)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.NewOrUsed = func() string { value := any(itemHashMap.Get(this.BasicItemData.NEWORUSED)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Summary = func() string { value := any(itemHashMap.Get(this.BasicItemData.SUMMARY)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Distributor = func() string { value := any(itemHashMap.Get(this.BasicItemData.DISTRIBUTOR)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.IdUsedByDistributor = func() string { value := any(itemHashMap.Get(this.BasicItemData.IDUSEDBYDISTRIBUTOR)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.ProducedBy = func() string { value := any(itemHashMap.Get(this.BasicItemData.PRODUCEDBY)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.ProductionDate = func() string { value := any(itemHashMap.Get(this.BasicItemData.PRODUCTIONDATE)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.StartProductionDate = func() string { value := any(itemHashMap.Get(this.BasicItemData.STARTPRODUCTIONDATE)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Description = func() string { value := any(itemHashMap.Get(this.BasicItemData.DESCRIPTION)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Keywords = func() string { value := any(itemHashMap.Get(this.BasicItemData.KEYWORDS)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Category = func() string { value := any(itemHashMap.Get(this.BasicItemData.CATEGORY)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Type = func() string { value := any(itemHashMap.Get(this.BasicItemData.TYPE)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.SmallImage = func() string { value := any(itemHashMap.Get(this.BasicItemData.SMALLIMAGE)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.MediumImage = func() string { value := any(itemHashMap.Get(this.BasicItemData.MEDIUMIMAGE)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.LargeImage = func() string { value := any(itemHashMap.Get(this.BasicItemData.LARGEIMAGE)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.TimeEntered = func() string { value := any(itemHashMap.Get(EntryData_GetInstance().TIMECREATED)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.LastModified = func() string { value := any(itemHashMap.Get(EntryData_GetInstance().LASTMODIFIED)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Price = NewMoney(func() string { value := any(itemHashMap.Get(this.BasicItemData.PRICE)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.Comment = func() string { value := any(itemHashMap.Get(this.BasicItemData.COMMENT)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Customs = func() string { value := any(itemHashMap.Get(this.BasicItemData.CUSTOMS)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.SetDownloads(func() string { value := any(itemHashMap.Get(this.BasicItemData.DOWNLOADS)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.Groups = func() string { value := any(itemHashMap.Get(this.BasicItemData.GROUPS)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Options = func() string { value := any(itemHashMap.Get(this.BasicItemData.OPTIONS)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Permissions = func() string { value := any(itemHashMap.Get(this.BasicItemData.PERMISSIONS)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Specials = func() string { value := any(itemHashMap.Get(this.BasicItemData.SPECIALS)); if value == nil { var zero string; return zero }; return value.(string) }()
     return this
 }
 
@@ -402,7 +402,7 @@ func (this *BasicItem) SetCustoms(value string) {
 func (this *BasicItem) SetDownloads(value string) {
         this.Downloads = value
         if !StringValidationUtil_GetInstance().IsEmpty(this.Downloads) {
-            var downloadInteger int = fmt.Sprint(this.Downloads); _ = downloadInteger
+            var downloadInteger int = Java_ParseInt(this.Downloads); _ = downloadInteger
             if int(downloadInteger) != 0 {
                 this.SetDownloadable(true)
             }
@@ -592,7 +592,7 @@ func (this *BasicItem) GetEnabled() string {
 
 func (this *BasicItem) GetTotal() *Money {
         var itemTotal *Money = NewMoney(this.Price); _ = itemTotal
-        itemTotal.Multiply(int(int(this.Number)))
+        itemTotal.Multiply(int(Java_ParseInt(this.Number)))
         return itemTotal
 }
 
@@ -678,6 +678,6 @@ func (this *BasicItem) ToVector() IBasicArrayList {
 
 // throws Exception
 func (this *BasicItem) GetKey() any {
-        return any(this.GetId()).(any)
+        return func() any { value := any(this.GetId()); if value == nil { var zero any; return zero }; return value.(any) }()
 }
 

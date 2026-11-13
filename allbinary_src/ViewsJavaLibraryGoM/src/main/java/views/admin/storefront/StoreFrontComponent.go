@@ -70,7 +70,7 @@ func NewStoreFrontComponent(transformInfoInterface TransformInfoInterface) *Stor
     this := &StoreFrontComponent{}
         this.HttpStoreComponentView = *NewHttpStoreComponentView(transformInfoInterface)
         this.initFields()
-        this.NewStoreFrontInterface = any(NewStoreFront(any(this.GetPageContext().GetRequest()).(*HttpServletRequest))).(StoreFrontInterface)
+        this.NewStoreFrontInterface = func() StoreFrontInterface { value := any(NewStoreFront(func() *HttpServletRequest { value := any(this.GetPageContext().GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }())); if value == nil { var zero StoreFrontInterface; return zero }; return value.(StoreFrontInterface) }()
         if this.NewStoreFrontInterface.GetName() == "" {
             this.NewStoreFrontInterface.SetName(this.GetWeblisketSession().GetStoreName())
         }

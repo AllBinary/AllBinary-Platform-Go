@@ -63,7 +63,7 @@ func NewDisplayChangeEventHandler() *DisplayChangeEventHandler {
 
 // throws Exception
 func (this *DisplayChangeEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
-        var displayChangeEventListener DisplayChangeEventListener = (any(eventListenerInterface).(DisplayChangeEventListener)); _ = displayChangeEventListener
-        displayChangeEventListener.OnDisplayChangeEvent(any(eventObject).(*DisplayChangeEvent))
+        var displayChangeEventListener DisplayChangeEventListener = (func() DisplayChangeEventListener { value := any(eventListenerInterface); if value == nil { var zero DisplayChangeEventListener; return zero }; return value.(DisplayChangeEventListener) }()); _ = displayChangeEventListener
+        displayChangeEventListener.OnDisplayChangeEvent(func() *DisplayChangeEvent { value := any(eventObject); if value == nil { var zero *DisplayChangeEvent; return zero }; return value.(*DisplayChangeEvent) }())
 }
 

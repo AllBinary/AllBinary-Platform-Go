@@ -67,7 +67,7 @@ func UserEntityFactory_GetInstance() *UserEntity {
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            tryControl1, tryResult1 = 1, any(NewUserEntity()).(*UserEntity); return
+            tryControl1, tryResult1 = 1, func() *UserEntity { value := any(NewUserEntity()); if value == nil { var zero *UserEntity; return zero }; return value.(*UserEntity) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1

@@ -63,7 +63,7 @@ func Features_GetInstance() *Features {
         if Features_SINGLETON == NullUtil_GetInstance().NULL_OBJECT {
             Features_SINGLETON = NewFeatures()
         }
-        return any(Features_SINGLETON).(*Features)
+        return func() *Features { value := any(Features_SINGLETON); if value == nil { var zero *Features; return zero }; return value.(*Features) }()
 }
 
 

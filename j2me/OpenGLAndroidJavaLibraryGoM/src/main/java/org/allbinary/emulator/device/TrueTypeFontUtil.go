@@ -89,7 +89,7 @@ func (this *TrueTypeFontUtil) SaveFontAtlasAsFile() {
             var path string = file.GetAbsolutePath() + CanvasStrings_GetInstance().FONT_ATLAS; _ = path
             this.LogUtil.PutF(path, this, commonStrings.CONSTRUCTOR)
             var fos *FileOutputStream = NewFileOutputStream(path); _ = fos
-            var bitmap *Bitmap = (any(this.FontImage.OpenGLESImage_().OpenGLBitmap.GetImage()).(AndroidImageInterface)).GetBitmap(); _ = bitmap
+            var bitmap *Bitmap = (func() AndroidImageInterface { value := any(this.FontImage.OpenGLESImage_().OpenGLBitmap.GetImage()); if value == nil { var zero AndroidImageInterface; return zero }; return value.(AndroidImageInterface) }()).GetBitmap(); _ = bitmap
             bitmap.Compress(Bitmap_CompressFormat.PNG, 100, fos)
             return
         }(); tryControl1 == 1 {
@@ -109,7 +109,7 @@ func (this *TrueTypeFontUtil) GetFontBitmapGL(gl GL10, filename string, cellSize
             var typeface *Typeface = Typeface_DEFAULT; _ = typeface
             var textureSize int = this.GetAsTextureSize(this.CELLS_PER_ROW * cellSize); _ = textureSize
             var bitmap *Bitmap = Bitmap_CreateBitmap(textureSize, textureSize, Bitmap_Config.ARGB_8888); _ = bitmap
-            var canvas ICanvas = NewCanvas(bitmap); _ = canvas
+            var canvas *Canvas = NewCanvas(bitmap); _ = canvas
             var paint *Paint = NewPaint(); _ = paint
             paint.SetTypeface(typeface)
             paint.SetTextSize(float32(this.RealFontSize))
@@ -120,7 +120,7 @@ func (this *TrueTypeFontUtil) GetFontBitmapGL(gl GL10, filename string, cellSize
             var x int; _ = x
             var y int; _ = y
             for index := int(0); index < this.Size; index++ {
-                this.CharacterArray[0] = this.Pattern.CharAt(index)
+                this.CharacterArray[0] = rune(this.Pattern[index])
                 paint.GetTextBounds(this.CharacterArray, 0, 1, bounds)
                 this._characterWidth[index] = bounds.Right
                 if bounds.Bottom - bounds.Top > biggestHeight {
@@ -157,7 +157,7 @@ func (this *TrueTypeFontUtil) GetFontBitmapGL(gl GL10, filename string, cellSize
             }
             canvas.Save()
             var image IImage = AndroidImmutableImage_Create(bitmap); _ = image
-            this.FontImage = any(this.PreResourceImageUtil.Encapsulate(image)).(IOpenGLESImage)
+            this.FontImage = func() IOpenGLESImage { value := any(this.PreResourceImageUtil.Encapsulate(image)); if value == nil { var zero IOpenGLESImage; return zero }; return value.(IOpenGLESImage) }()
             return this.FontImage
         } else {
             return this.FontImage
@@ -173,7 +173,7 @@ func (this *TrueTypeFontUtil) GetFontWidths(filename string, fontSize int) []int
         paint.SetARGB(255, 255, 255, 255)
         var bounds *Rect = NewRect(); _ = bounds
         for index := int(0); index < this.Size; index++ {
-            this.CharacterArray[0] = this.Pattern.CharAt(index)
+            this.CharacterArray[0] = rune(this.Pattern[index])
             paint.GetTextBounds(this.CharacterArray, 0, 1, bounds)
             if index < this.LastCapIndex {
                 if this.CharacterArray[0] == '1' {

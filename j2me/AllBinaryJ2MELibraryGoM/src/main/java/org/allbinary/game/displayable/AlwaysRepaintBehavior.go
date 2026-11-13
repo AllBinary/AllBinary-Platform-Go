@@ -72,28 +72,7 @@ func (this *AlwaysRepaintBehavior) Repaint(canvas ICanvas) {
         if features.IsFeature(openGLFeatureFactory.OPENGL) {
             DisplayInfoSingleton_GetInstance().Process()
         } else {
-            var thread IThread = NewThread(/* Java anonymous class body: implement it as a named type
-                
-
-            func (this *AlwaysRepaintBehavior) Run() {
-                    if tryControl1 := func() (tryControl1 int) {
-                        defer func() {
-                            if recovered := recover(); recovered != nil {
-                                e := Java_ToError(recovered)
-                                _ = e
-                        var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-                        var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
-                        logUtil.Put(commonStrings.EXCEPTION, this, commonStrings.RUN, e)
-                            }
-                        }()
-                        canvas.Repaint()
-                        DisplayInfoSingleton_GetInstance().Process()
-                        return
-                    }(); tryControl1 == 1 {
-                        return
-                    }
-            }
-*/ NewARunnable(), this.NAME); _ = thread
+            var thread IThread = NewThread(NewRepaintRunnable(canvas), this.NAME); _ = thread
             thread.Start()
         }
 }

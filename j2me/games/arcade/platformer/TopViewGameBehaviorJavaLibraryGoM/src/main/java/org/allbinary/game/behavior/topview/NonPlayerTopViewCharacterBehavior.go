@@ -63,7 +63,7 @@ func NewNonPlayerTopViewCharacterBehavior() *NonPlayerTopViewCharacterBehavior {
 
 
 // throws Exception
-func (this *NonPlayerTopViewCharacterBehavior) TerrainEvent(layer IAllBinaryLayer, direction *Direction, x int, y int, geographicMapInterfaceArray []IBasicGeographicMap, geographicMapCellTypeArray []IGeographicMapCellType, geographicMapCellPosition IGeographicMapCellPosition) {
+func (this *NonPlayerTopViewCharacterBehavior) TerrainEvent_Java(layer IAllBinaryLayer, direction *Direction, x int, y int, geographicMapInterfaceArray []IBasicGeographicMap, geographicMapCellTypeArray []IGeographicMapCellType, geographicMapCellPosition IGeographicMapCellPosition) {
         var maxColumns int = geographicMapInterfaceArray[0].GetAllBinaryTiledLayer().GetColumns(); _ = maxColumns
         if geographicMapCellPosition.GetColumn() > 0 && geographicMapCellPosition.GetColumn() < maxColumns {
             var nextTerrainGeographicMapCellPosition IGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION; _ = nextTerrainGeographicMapCellPosition

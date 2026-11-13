@@ -96,9 +96,9 @@ func (this *AdvertisementAreasEntity) Get_1(storeName string) IBasicArrayList {
         var vector IBasicArrayList = NewBasicArrayListD(); _ = vector
         var size int = hashMapVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var hashMap *HashMap = any(hashMapVector.Get(index)).(*HashMap); _ = hashMap
+            var hashMap *HashMap = func() *HashMap { value := any(hashMapVector.Get(index)); if value == nil { var zero *HashMap; return zero }; return value.(*HashMap) }(); _ = hashMap
             if hashMap != nil {
-                vector.Add(any(NewAdvertisementArea(hashMap)).(AdvertisementAreaInterface))
+                vector.Add(func() AdvertisementAreaInterface { value := any(NewAdvertisementArea(hashMap)); if value == nil { var zero AdvertisementAreaInterface; return zero }; return value.(AdvertisementAreaInterface) }())
             }
         }
         return vector
@@ -125,7 +125,7 @@ func (this *AdvertisementAreasEntity) Get_2(storeName string, advertisementAreaN
         keysAndValues.Put(AdvertisementAreaData_GetInstance().NAME, advertisementAreaName)
         var hashMap *HashMap = this.AbSqlBean.GetRow(keysAndValues); _ = hashMap
         if hashMap != nil {
-            return any(NewAdvertisementArea(hashMap)).(AdvertisementAreaInterface)
+            return func() AdvertisementAreaInterface { value := any(NewAdvertisementArea(hashMap)); if value == nil { var zero AdvertisementAreaInterface; return zero }; return value.(AdvertisementAreaInterface) }()
         } else {
             return nil
         }
@@ -143,18 +143,23 @@ func (this *AdvertisementAreasEntity) CreateTableStatement() string {
 }
 
 
-func (this *AdvertisementAreasEntity) CreateTable() string {
+func (this *AdvertisementAreasEntity) CreateTable_Java() string {
         var returnStr string = this.AbSqlBean.CreateTable(this.CreateTableStatement()); _ = returnStr
         return returnStr
 }
 
 
 func (this *AdvertisementAreasEntity) Update(updatedValues *HashMap) {
-        this.AbSqlBean.UpdateWhere(AdvertisementAreaData_GetInstance().NAME, any(updatedValues.Get(AdvertisementAreaData_GetInstance().NAME)).(string), updatedValues)
+        this.AbSqlBean.UpdateWhere(AdvertisementAreaData_GetInstance().NAME, func() string { value := any(updatedValues.Get(AdvertisementAreaData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }(), updatedValues)
 }
 
 
 func (this *AdvertisementAreasEntity) DropTable() string {
         return this.AbSqlBean.DropTable()
+}
+
+
+func (this *AdvertisementAreasEntity) Insert(values IBasicArrayList) {
+        this.AbSqlBean.Insert(values)
 }
 

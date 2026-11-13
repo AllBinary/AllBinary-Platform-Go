@@ -57,7 +57,7 @@ func NewOptimizedGameInputLayerProcessorForCollidableLayer() *OptimizedGameInput
 
 // throws Exception
 func (this *OptimizedGameInputLayerProcessorForCollidableLayer) ProcessAt(allBinaryLayerManager IAllBinaryLayerManager, layerInterface IAllBinaryLayer, index int) {
-        var gameInputInterface IAllBinaryGameLayer = any(layerInterface).(IAllBinaryGameLayer); _ = gameInputInterface
+        var gameInputInterface IAllBinaryGameLayer = func() IAllBinaryGameLayer { value := any(layerInterface); if value == nil { var zero IAllBinaryGameLayer; return zero }; return value.(IAllBinaryGameLayer) }(); _ = gameInputInterface
         gameInputInterface.ProcessInput(allBinaryLayerManager)
 }
 

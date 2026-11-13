@@ -75,7 +75,7 @@ func NewMultiSelectPaintable() *MultiSelectPaintable {
 
 func (this *MultiSelectPaintable) UpdateMeasurement(graphics IGraphics) {
         this.SelectionHudPaintable.UpdateMeasurement(graphics)
-        var font Font = graphics.GetFont(); _ = font
+        var font *Font = graphics.GetFont(); _ = font
         this.TotalWidth = font.StringWidth(this.TOTAL)
         this.TextLine2Y = (this.Y + font.GetHeight())
 }
@@ -86,7 +86,7 @@ func (this *MultiSelectPaintable) Update(list IBasicArrayList) {
         var size int = list.Size(); _ = size
         this.TotalCharArray = this.GetPrimitiveLongUtil().GetCharArray(size)
         for index := int(list.Size() - 1); index >= 0; index-- {
-            var rtsLayer IRTSLayer = any(list.Get(index)).(IRTSLayer); _ = rtsLayer
+            var rtsLayer IRTSLayer = func() IRTSLayer { value := any(list.Get(index)); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = rtsLayer
             if !this.RootNameList.Contains(rtsLayer.GetRootName()) {
                 this.RootNameList.Add(rtsLayer.GetRootName())
             }
@@ -94,7 +94,7 @@ func (this *MultiSelectPaintable) Update(list IBasicArrayList) {
         var COMMA_SEP string = CommonSeps_GetInstance().COMMA_SEP; _ = COMMA_SEP
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         for index := int(this.RootNameList.Size() - 1); index >= 0; index-- {
-            var rootName string = any(this.RootNameList.Get(index)).(string); _ = rootName
+            var rootName string = func() string { value := any(this.RootNameList.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = rootName
             stringBuffer.Append(rootName)
             if index != 0 {
                 stringBuffer.Append(COMMA_SEP)

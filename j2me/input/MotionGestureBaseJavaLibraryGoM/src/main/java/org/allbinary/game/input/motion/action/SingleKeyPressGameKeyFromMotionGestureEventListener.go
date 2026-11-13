@@ -75,7 +75,7 @@ func (this *SingleKeyPressGameKeyFromMotionGestureEventListener) OnCompleteMotio
             this.LogUtil.Put(commonStrings.EXCEPTION, this, "onCompleteMotionGestureInputEvent", e)
                 }
             }()
-            var gameKeyCompleteMotionGestureInputEvent IGameKeyCompleteMotionGestureInputEvent = any(completeMotionGestureInputEvent).(IGameKeyCompleteMotionGestureInputEvent); _ = gameKeyCompleteMotionGestureInputEvent
+            var gameKeyCompleteMotionGestureInputEvent IGameKeyCompleteMotionGestureInputEvent = func() IGameKeyCompleteMotionGestureInputEvent { value := any(completeMotionGestureInputEvent); if value == nil { var zero IGameKeyCompleteMotionGestureInputEvent; return zero }; return value.(IGameKeyCompleteMotionGestureInputEvent) }(); _ = gameKeyCompleteMotionGestureInputEvent
             var gameKeyEvent *GameKeyEvent = gameKeyCompleteMotionGestureInputEvent.GetGameKeyEvent(); _ = gameKeyEvent
             PressGameKeyEventHandler_GetInstance().FireEvent(gameKeyEvent)
             return

@@ -67,15 +67,15 @@ func NewImageRotationUtil() *ImageRotationUtil {
 
 func (this *ImageRotationUtil) RotateImage(originalImage IImage, image IImage, totalAngle int) {
         if image.IsMutable() {
-            var j2seImage *J2SEMutableImage = any(image).(*J2SEMutableImage); _ = j2seImage
-            var newBufferedImage *BufferedImage = any(j2seImage.GetImage()).(*BufferedImage); _ = newBufferedImage
+            var j2seImage *J2SEMutableImage = func() *J2SEMutableImage { value := any(image); if value == nil { var zero *J2SEMutableImage; return zero }; return value.(*J2SEMutableImage) }(); _ = j2seImage
+            var newBufferedImage *BufferedImage = func() *BufferedImage { value := any(j2seImage.GetImage()); if value == nil { var zero *BufferedImage; return zero }; return value.(*BufferedImage) }(); _ = newBufferedImage
             var originalAwtImage IImage = nil; _ = originalAwtImage
             if originalImage.IsMutable() {
-                var originalJ2SEImage *J2SEMutableImage = any(originalImage).(*J2SEMutableImage); _ = originalJ2SEImage
-                originalAwtImage = any(originalJ2SEImage.GetImage()).(IImage)
+                var originalJ2SEImage *J2SEMutableImage = func() *J2SEMutableImage { value := any(originalImage); if value == nil { var zero *J2SEMutableImage; return zero }; return value.(*J2SEMutableImage) }(); _ = originalJ2SEImage
+                originalAwtImage = func() IImage { value := any(originalJ2SEImage.GetImage()); if value == nil { var zero IImage; return zero }; return value.(IImage) }()
             } else {
-                var originalJ2SEImage *J2SEImmutableImage = any(originalImage).(*J2SEImmutableImage); _ = originalJ2SEImage
-                originalAwtImage = any(originalJ2SEImage.GetImage()).(IImage)
+                var originalJ2SEImage *J2SEImmutableImage = func() *J2SEImmutableImage { value := any(originalImage); if value == nil { var zero *J2SEImmutableImage; return zero }; return value.(*J2SEImmutableImage) }(); _ = originalJ2SEImage
+                originalAwtImage = func() IImage { value := any(originalJ2SEImage.GetImage()); if value == nil { var zero IImage; return zero }; return value.(IImage) }()
             }
             this.ImageJ2SERotationUtil.RotateImage(originalAwtImage, newBufferedImage, totalAngle)
         } else {
@@ -90,14 +90,14 @@ func (this *ImageRotationUtil) CreateRotatedImage(originalImage IImage, rotation
         if image.IsMutable() {
             var originalAwtImage IImage = nil; _ = originalAwtImage
             if originalImage.IsMutable() {
-                var originalJ2SEImage *J2SEMutableImage = any(originalImage).(*J2SEMutableImage); _ = originalJ2SEImage
-                originalAwtImage = any(originalJ2SEImage.GetImage()).(IImage)
+                var originalJ2SEImage *J2SEMutableImage = func() *J2SEMutableImage { value := any(originalImage); if value == nil { var zero *J2SEMutableImage; return zero }; return value.(*J2SEMutableImage) }(); _ = originalJ2SEImage
+                originalAwtImage = func() IImage { value := any(originalJ2SEImage.GetImage()); if value == nil { var zero IImage; return zero }; return value.(IImage) }()
             } else {
-                var originalJ2SEImage *J2SEImmutableImage = any(originalImage).(*J2SEImmutableImage); _ = originalJ2SEImage
-                originalAwtImage = any(originalJ2SEImage.GetImage()).(IImage)
+                var originalJ2SEImage *J2SEImmutableImage = func() *J2SEImmutableImage { value := any(originalImage); if value == nil { var zero *J2SEImmutableImage; return zero }; return value.(*J2SEImmutableImage) }(); _ = originalJ2SEImage
+                originalAwtImage = func() IImage { value := any(originalJ2SEImage.GetImage()); if value == nil { var zero IImage; return zero }; return value.(IImage) }()
             }
-            var j2seImage *J2SEMutableImage = any(image).(*J2SEMutableImage); _ = j2seImage
-            var newBufferedImage *BufferedImage = any(j2seImage.GetImage()).(*BufferedImage); _ = newBufferedImage
+            var j2seImage *J2SEMutableImage = func() *J2SEMutableImage { value := any(image); if value == nil { var zero *J2SEMutableImage; return zero }; return value.(*J2SEMutableImage) }(); _ = j2seImage
+            var newBufferedImage *BufferedImage = func() *BufferedImage { value := any(j2seImage.GetImage()); if value == nil { var zero *BufferedImage; return zero }; return value.(*BufferedImage) }(); _ = newBufferedImage
             var bufferedImage *BufferedImage = this.ImageJ2SERotationUtil.CreateRotatedImage(originalAwtImage, newBufferedImage, rotationInDegrees); _ = bufferedImage
             return image
         } else {

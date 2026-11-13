@@ -83,7 +83,7 @@ func (this *StaticPagesTag) GenerateStaticPages() string {
             var anyType any = NewStaticPagesRequestHelperFactory().GetInstance(this.GetPropertiesHashMap(), this.PageContext); _ = anyType
             var helperClass reflect.Type = reflect.TypeOf(anyType); _ = helperClass
             var method *Method = helperClass.GetMethod("generateStaticPages", nil); _ = method
-            var result string = any(method.Invoke(anyType, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(anyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -106,7 +106,7 @@ func (this *StaticPagesTag) MakePublic() string {
             var anyType any = NewStaticPagesRequestHelperFactory().GetInstance(this.GetPropertiesHashMap(), this.PageContext); _ = anyType
             var helperClass reflect.Type = reflect.TypeOf(anyType); _ = helperClass
             var method *Method = helperClass.GetMethod("makePublic", nil); _ = method
-            var result string = any(method.Invoke(anyType, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(anyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -128,7 +128,7 @@ func (this *StaticPagesTag) DoStartTag() int {
                 }
             }()
             if this.IsEnabled() {
-                if this.GetCommand() != nil {
+                if this.GetCommand() != "" {
                     if strings.Compare(this.GetCommand(), SearchData_GENERATESTATICPAGES) == 0 {
                         this.GetPropertiesHashMap().Put(TransformInfoData_GetInstance().TEMPLATEFILENAME, this.XslFile)
                         var output string = this.GenerateStaticPages(); _ = output

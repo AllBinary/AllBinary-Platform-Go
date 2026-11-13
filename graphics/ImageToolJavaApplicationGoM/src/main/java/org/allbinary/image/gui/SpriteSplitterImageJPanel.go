@@ -128,13 +128,13 @@ func (this *SpriteSplitterImageJPanel) Process() {
                         }
                     }()
                     var spriteSplitterUtil *SpriteSplitterUtil = SpriteSplitterUtil_GetInstance(); _ = spriteSplitterUtil
-                    var spriteType string = any(this.SpriteTypeJComboBox.GetSelectedItem()).(string); _ = spriteType
-                    var totalFrames int = fmt.Sprint(any(this.TotalFramesJComboBox.GetSelectedItem()).(string)); _ = totalFrames
-                    var totalAnimations int = fmt.Sprint(any(this.TotalAnimationsJComboBox.GetSelectedItem()).(string)); _ = totalAnimations
-                    var widthReduction int = fmt.Sprint(this.WidthReductionTextField.GetText()); _ = widthReduction
-                    var heightReduction int = fmt.Sprint(this.HeightReductionTextField.GetText()); _ = heightReduction
-                    var increaseWidth int = fmt.Sprint(this.IncreaseWidthTextField.GetText()); _ = increaseWidth
-                    var increaseHeight int = fmt.Sprint(this.IncreaseHeightTextField.GetText()); _ = increaseHeight
+                    var spriteType string = func() string { value := any(this.SpriteTypeJComboBox.GetSelectedItem()); if value == nil { var zero string; return zero }; return value.(string) }(); _ = spriteType
+                    var totalFrames int = Java_ParseInt(func() string { value := any(this.TotalFramesJComboBox.GetSelectedItem()); if value == nil { var zero string; return zero }; return value.(string) }()); _ = totalFrames
+                    var totalAnimations int = Java_ParseInt(func() string { value := any(this.TotalAnimationsJComboBox.GetSelectedItem()); if value == nil { var zero string; return zero }; return value.(string) }()); _ = totalAnimations
+                    var widthReduction int = Java_ParseInt(this.WidthReductionTextField.GetText()); _ = widthReduction
+                    var heightReduction int = Java_ParseInt(this.HeightReductionTextField.GetText()); _ = heightReduction
+                    var increaseWidth int = Java_ParseInt(this.IncreaseWidthTextField.GetText()); _ = increaseWidth
+                    var increaseHeight int = Java_ParseInt(this.IncreaseHeightTextField.GetText()); _ = increaseHeight
                     spriteSplitterUtil.Process(this.GetImageProcessorInput(), totalFrames, totalAnimations, widthReduction, heightReduction, increaseWidth, increaseHeight, spriteType, this)
                     return
                 }(); tryControl1 == 1 {
@@ -319,7 +319,7 @@ func (this *SpriteSplitterImageJPanel) Visit(generatedBufferedImage *BufferedIma
             filePath = fmt.Sprint(NewStringMaker().Append(filePath[0:extensionIndex]).Append(this.CommonSeps.UNDERSCORE).Append(name).Append(this.ImageStrings.PNG_EXTENSION))
             file = NewFile(filePath)
         }
-        var isWritten bool = ImageIO_Write(any(this.Result).(*RenderedImage), this.ImageStrings.PNG, file); _ = isWritten
+        var isWritten bool = ImageIO_Write(func() *RenderedImage { value := any(this.Result); if value == nil { var zero *RenderedImage; return zero }; return value.(*RenderedImage) }(), this.ImageStrings.PNG, file); _ = isWritten
         this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("File: ").Append(StringUtil_GetInstance().ToString(file)).Append(" Wrote: ").Appendboolean(isWritten)), this, this.CommonStrings.RUN)
 }
 

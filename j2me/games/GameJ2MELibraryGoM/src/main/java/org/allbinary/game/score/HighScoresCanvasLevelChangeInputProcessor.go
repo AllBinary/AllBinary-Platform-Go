@@ -72,7 +72,7 @@ func NewHighScoresCanvasLevelChangeInputProcessor(highScoresCanvas *HighScoresCa
 
 
 func (this *HighScoresCanvasLevelChangeInputProcessor) UpdateMeasurement(graphics IGraphics) {
-        var font Font = graphics.GetFont(); _ = font
+        var font *Font = graphics.GetFont(); _ = font
         this.FontHeight = font.GetHeight()
         this.MyFontProcessor = MyFontProcessor_GetInstance()
 }

@@ -70,6 +70,6 @@ func NewMotionEventCircularPool(id int) *MotionEventCircularPool {
 // throws Exception
 // synchronized
 func (this *MotionEventCircularPool) GetInstance(motionGestureInput *MotionGestureInput) *MotionGestureEvent {
-        return any(this.EventPool.GetInstance(motionGestureInput.GetId() - this.MIN)).(*MotionGestureEvent)
+        return func() *MotionGestureEvent { value := any(this.EventPool.GetInstance(motionGestureInput.GetId() - this.MIN)); if value == nil { var zero *MotionGestureEvent; return zero }; return value.(*MotionGestureEvent) }()
 }
 

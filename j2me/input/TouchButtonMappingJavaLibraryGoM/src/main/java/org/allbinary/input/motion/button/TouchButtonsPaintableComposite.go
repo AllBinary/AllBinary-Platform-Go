@@ -100,7 +100,7 @@ func (this *TouchButtonsPaintableComposite) OnCompleteMotionGestureInputEvent(co
             }()
             this.LogUtil.PutF(this.CommonStrings.START, this, "onCompleteMotionGestureInputEvent")
             var touchMotionGestureFactory *TouchMotionGestureFactory = TouchMotionGestureFactory_GetInstance(); _ = touchMotionGestureFactory
-            var gameKeyCompleteMotionGestureInputEvent IGameKeyCompleteMotionGestureInputEvent = any(completeMotionGestureInputEvent).(IGameKeyCompleteMotionGestureInputEvent); _ = gameKeyCompleteMotionGestureInputEvent
+            var gameKeyCompleteMotionGestureInputEvent IGameKeyCompleteMotionGestureInputEvent = func() IGameKeyCompleteMotionGestureInputEvent { value := any(completeMotionGestureInputEvent); if value == nil { var zero IGameKeyCompleteMotionGestureInputEvent; return zero }; return value.(IGameKeyCompleteMotionGestureInputEvent) }(); _ = gameKeyCompleteMotionGestureInputEvent
             var gameKey *GameKey = gameKeyCompleteMotionGestureInputEvent.GetGameKey(); _ = gameKey
             var motionGestureInput *MotionGestureInput = completeMotionGestureInputEvent.GetMotionGestureInput(); _ = motionGestureInput
             if motionGestureInput == touchMotionGestureFactory.RELEASED {

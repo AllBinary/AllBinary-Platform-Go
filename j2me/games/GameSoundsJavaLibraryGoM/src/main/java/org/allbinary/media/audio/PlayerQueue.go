@@ -101,7 +101,7 @@ func (this *PlayerQueue) Process() bool {
             }()
             var played bool = false; _ = played
             if this.List.Size() > 0 {
-                sound = any(this.List.RemoveAt(0)).(ISound)
+                sound = func() ISound { value := any(this.List.RemoveAt(0)); if value == nil { var zero ISound; return zero }; return value.(ISound) }()
                 if sound != nil {
                     sound.GetPlayerP().Start()
                 }

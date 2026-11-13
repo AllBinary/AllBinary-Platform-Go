@@ -53,7 +53,7 @@ func UpTrackballInputToGameKeyEventAction_GetInstance() IGameKeyCompleteMotionGe
         if UpTrackballInputToGameKeyEventAction_Instance == NullUtil_GetInstance().NULL_OBJECT {
             UpTrackballInputToGameKeyEventAction_Instance = NewUpTrackballInputToGameKeyEventAction()
         }
-        return any(UpTrackballInputToGameKeyEventAction_Instance).(IGameKeyCompleteMotionGestureInputEvent)
+        return func() IGameKeyCompleteMotionGestureInputEvent { value := any(UpTrackballInputToGameKeyEventAction_Instance); if value == nil { var zero IGameKeyCompleteMotionGestureInputEvent; return zero }; return value.(IGameKeyCompleteMotionGestureInputEvent) }()
 }
 
 

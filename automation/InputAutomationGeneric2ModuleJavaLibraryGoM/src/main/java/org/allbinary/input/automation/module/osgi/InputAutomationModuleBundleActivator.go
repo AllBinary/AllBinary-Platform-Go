@@ -98,7 +98,7 @@ func (this *InputAutomationModuleBundleActivator) Init() {
 func (this *InputAutomationModuleBundleActivator) GetInputAutomationConfigurationModuleChangeListener(context BundleContext) InputAutomationConfigurationModuleChangeListener {
         var serviceReference ServiceReference = context.GetServiceReference(reflect.TypeOf((*InputAutomationConfigurationModuleChangeListener)(nil)).Elem().GetName()); _ = serviceReference
         if serviceReference != nil {
-            var inputAutomationConfigurationModuleChangeListener InputAutomationConfigurationModuleChangeListener = any(context.GetService(serviceReference)).(InputAutomationConfigurationModuleChangeListener); _ = inputAutomationConfigurationModuleChangeListener
+            var inputAutomationConfigurationModuleChangeListener InputAutomationConfigurationModuleChangeListener = func() InputAutomationConfigurationModuleChangeListener { value := any(context.GetService(serviceReference)); if value == nil { var zero InputAutomationConfigurationModuleChangeListener; return zero }; return value.(InputAutomationConfigurationModuleChangeListener) }(); _ = inputAutomationConfigurationModuleChangeListener
             if inputAutomationConfigurationModuleChangeListener == nil {
                 panic(errors.New(fmt.Sprint("No Service For ServiceReference")))
             }

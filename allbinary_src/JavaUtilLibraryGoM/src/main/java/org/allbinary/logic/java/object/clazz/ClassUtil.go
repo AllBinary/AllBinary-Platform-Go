@@ -91,7 +91,7 @@ func ClassUtil_ViewAll_2(myClass reflect.Type, lineBreak string) string {
             stringBuffer.Append(lineBreak)
             for index := int(0); index < len(classes); index++ {
                 stringBuffer.Append("Class: ")
-                stringBuffer.Append(classes[index].GetName())
+                stringBuffer.Append(classes[index].String())
                 stringBuffer.Append(lineBreak)
             }
             stringBuffer.Append(InterfaceUtil_ViewAll(myClass, lineBreak))

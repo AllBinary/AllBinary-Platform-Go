@@ -68,7 +68,7 @@ func (this *BasicGeographicMapExtractedPathCacheFactory) Init(maxConcurrentPaths
 
 func (this *BasicGeographicMapExtractedPathCacheFactory) GetPath() IBasicArrayList {
         if this.List.Size() > 0 {
-            return any(this.List.RemoveAt(0)).(IBasicArrayList)
+            return func() IBasicArrayList { value := any(this.List.RemoveAt(0)); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }()
         } else {
             return NewBasicArrayListS(this.MaxPaths)
         }

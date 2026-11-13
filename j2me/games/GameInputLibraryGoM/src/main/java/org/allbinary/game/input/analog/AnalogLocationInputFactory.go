@@ -54,7 +54,7 @@ func NewAnalogLocationInputFactory() *AnalogLocationInputFactory {
 func (this *AnalogLocationInputFactory) AddPlayer(playerInputId int) {
         var analogLocationInput *AnalogLocationInput = AnalogLocationInput_NULL_ANALOG_LOCATION_INPUT; _ = analogLocationInput
         if playerInputId < this.List.Size() {
-            analogLocationInput = any(this.List.Get(playerInputId)).(*AnalogLocationInput)
+            analogLocationInput = func() *AnalogLocationInput { value := any(this.List.Get(playerInputId)); if value == nil { var zero *AnalogLocationInput; return zero }; return value.(*AnalogLocationInput) }()
         }
         if analogLocationInput == AnalogLocationInput_NULL_ANALOG_LOCATION_INPUT {
             analogLocationInput = NewAnalogLocationInput(playerInputId)
@@ -64,7 +64,7 @@ func (this *AnalogLocationInputFactory) AddPlayer(playerInputId int) {
 
 
 func (this *AnalogLocationInputFactory) GetInstanceForPlayer(playerInputId int) *AnalogLocationInput {
-        return any(this.List.Get(playerInputId)).(*AnalogLocationInput)
+        return func() *AnalogLocationInput { value := any(this.List.Get(playerInputId)); if value == nil { var zero *AnalogLocationInput; return zero }; return value.(*AnalogLocationInput) }()
 }
 
 

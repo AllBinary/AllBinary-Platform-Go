@@ -82,7 +82,7 @@ func (this *UnitWaypointBehavior2) initFields() {
     
     
     this.TargetWithoutCachedPathLayerInterface = CollidableDestroyableDamageableLayer_GetNullInstance()
-    this.BuildingSteeringVisitor = NewBuildingSteeringVisitor()
+    this.BuildingSteeringVisitor = NewBuildingSteeringVisitor(this)
 }
 
 
@@ -128,7 +128,7 @@ func (this *UnitWaypointBehavior2) ProcessTick(allBinaryLayerManager IAllBinaryL
                 if this.WaitingOnTargetPath {
                     this.SetTargetPath()
                 } else if this.WaitingOnWaypointPath {
-                    this.SetWaypointPath(any(this.WaypointPathRunnable.GetTargetLayer()).(IAdvancedRTSGameLayer))
+                    this.SetWaypointPath(func() IAdvancedRTSGameLayer { value := any(this.WaypointPathRunnable.GetTargetLayer()); if value == nil { var zero IAdvancedRTSGameLayer; return zero }; return value.(IAdvancedRTSGameLayer) }())
                 } else {
                     panic(errors.New(fmt.Sprint("Should not happen")))
                 }
@@ -173,10 +173,10 @@ func (this *UnitWaypointBehavior2) ProcessPossibleTarget(layerInterface IAdvance
         this.AssociatedAdvancedRTSGameLayer.Waypoint2LogHelperP.ProcessPossibleTarget(this.AssociatedAdvancedRTSGameLayer, this, layerInterface, anotherTargetDistance, isShorterThanCurrentTargetDistance, isCurrentTargetDestroyed)
         if this.IsWaypointListEmptyOrOnlyTargets() && this.IsInSensorRange(layerInterface, anotherTargetDistance) && (isShorterThanCurrentTargetDistance || isCurrentTargetDestroyed) {
             this.AssociatedAdvancedRTSGameLayer.Waypoint2LogHelperP.ProcessSetTarget(this.AssociatedAdvancedRTSGameLayer, this, layerInterface, anotherTargetDistance)
-            this.SetTarget(layerInterface, anotherTargetDistance)
+            this.SetTarget_Java(layerInterface, anotherTargetDistance)
         } else if this.IsCloseRange(layerInterface, anotherTargetDistance) && (isShorterThanCurrentTargetDistance || isCurrentTargetDestroyed) {
             this.AssociatedAdvancedRTSGameLayer.Waypoint2LogHelperP.ProcessPossibleTargetCloser(this.AssociatedAdvancedRTSGameLayer, this, layerInterface, anotherTargetDistance)
-            this.SetTarget(layerInterface, anotherTargetDistance)
+            this.SetTarget_Java(layerInterface, anotherTargetDistance)
         }
 }
 
@@ -188,7 +188,7 @@ func (this *UnitWaypointBehavior2) TeleportIfNoProgress() {
                 this.AssociatedAdvancedRTSGameLayer.TeleportTo(this.NextUnvisitedPathGeographicMapCellPosition)
             }
             if this.GetCompleteTimeDelayHelper().IsTimeTNT() {
-                var geographicMapCellPosition IGeographicMapCellPosition = any(this.CurrentGeographicMapCellHistoryP.GetTracked().Get(this.CurrentGeographicMapCellHistoryP.GetSize() - 1)).(IGeographicMapCellPosition); _ = geographicMapCellPosition
+                var geographicMapCellPosition IGeographicMapCellPosition = func() IGeographicMapCellPosition { value := any(this.CurrentGeographicMapCellHistoryP.GetTracked().Get(this.CurrentGeographicMapCellHistoryP.GetSize() - 1)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }(); _ = geographicMapCellPosition
                 this.AssociatedAdvancedRTSGameLayer.TeleportTo(geographicMapCellPosition)
             }
         }
@@ -196,7 +196,7 @@ func (this *UnitWaypointBehavior2) TeleportIfNoProgress() {
 
 
 // throws Exception
-func (this *UnitWaypointBehavior2) SetTarget(layerInterface IAdvancedRTSGameLayer, anotherTargetDistance int) {
+func (this *UnitWaypointBehavior2) SetTarget_Java(layerInterface IAdvancedRTSGameLayer, anotherTargetDistance int) {
         this.AssociatedAdvancedRTSGameLayer.Waypoint2LogHelperP.SetTarget(this.AssociatedAdvancedRTSGameLayer, this, layerInterface, anotherTargetDistance)
         this.AssociatedAdvancedRTSGameLayer.GetCaptionAnimationHelper().Update(this.UnitWaypointStrings.TARGET, BasicColorFactory_GetInstance().GREEN)
         this.AssociatedAdvancedRTSGameLayer.SetLoad(0)
@@ -206,7 +206,7 @@ func (this *UnitWaypointBehavior2) SetTarget(layerInterface IAdvancedRTSGameLaye
         this.TargetList.Clear()
         if !this.IsCloseRange(layerInterface, anotherTargetDistance) && this.CanInsertWaypoint(0, this.CurrentTargetLayerInterfaceP) {
             var geographicMapCellPosition IGeographicMapCellPosition = this.AssociatedAdvancedRTSGameLayer.GetCurrentGeographicMapCellPosition(); _ = geographicMapCellPosition
-            var pathFindingLayerInterface PathFindingLayerInterface = (any(this.CurrentTargetLayerInterfaceP).(PathFindingLayerInterface)); _ = pathFindingLayerInterface
+            var pathFindingLayerInterface PathFindingLayerInterface = (func() PathFindingLayerInterface { value := any(this.CurrentTargetLayerInterfaceP); if value == nil { var zero PathFindingLayerInterface; return zero }; return value.(PathFindingLayerInterface) }()); _ = pathFindingLayerInterface
             var waypoint IWaypointBase = pathFindingLayerInterface.GetWaypointBehavior().GetWaypoint(); _ = waypoint
             var list IBasicArrayList = waypoint.GetPathsListFromCacheOnly(geographicMapCellPosition); _ = list
             this.SetWaypointPathsList(list)
@@ -249,7 +249,7 @@ func (this *UnitWaypointBehavior2) SetGeographicMapCellHistoryPath(geographicMap
 func (this *UnitWaypointBehavior2) ProcessWaypoint() {
         var size int = this.TargetList.Size(); _ = size
         if size > 0 {
-            var targetLayer IAdvancedRTSGameLayer = any(this.TargetList.Get(0)).(IAdvancedRTSGameLayer); _ = targetLayer
+            var targetLayer IAdvancedRTSGameLayer = func() IAdvancedRTSGameLayer { value := any(this.TargetList.Get(0)); if value == nil { var zero IAdvancedRTSGameLayer; return zero }; return value.(IAdvancedRTSGameLayer) }(); _ = targetLayer
             this.AssociatedAdvancedRTSGameLayer.Waypoint2LogHelperP.ProcessWaypoint(this.AssociatedAdvancedRTSGameLayer, this, targetLayer, size)
             if targetLayer.IsDestroyed() {
                 this.AssociatedAdvancedRTSGameLayer.GetCaptionAnimationHelper().Update(this.UnitWaypointStrings.WAYPOINT_DESTROYED_SHORT, this.BasicColorFactory.YELLOW)
@@ -262,10 +262,10 @@ func (this *UnitWaypointBehavior2) ProcessWaypoint() {
                         this.AssociatedAdvancedRTSGameLayer.Waypoint2LogHelperP.ProcessWaypointTrackedVisit(this.AssociatedAdvancedRTSGameLayer, geographicMapCellPosition)
                     }
                     if this.CurrentGeographicMapCellHistoryP.IsAllVisited2() && this.CurrentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer_GetNullInstance() {
-                        var oldWaypointLayer IAdvancedRTSGameLayer = any(this.CurrentTargetLayerInterfaceP).(IAdvancedRTSGameLayer); _ = oldWaypointLayer
+                        var oldWaypointLayer IAdvancedRTSGameLayer = func() IAdvancedRTSGameLayer { value := any(this.CurrentTargetLayerInterfaceP); if value == nil { var zero IAdvancedRTSGameLayer; return zero }; return value.(IAdvancedRTSGameLayer) }(); _ = oldWaypointLayer
                         oldWaypointLayer.GetWaypointBehavior().GetWaypoint().Visit(this.AssociatedAdvancedRTSGameLayer)
                         this.AssociatedAdvancedRTSGameLayer.GetCaptionAnimationHelper().Update(this.UnitWaypointStrings.ALL_VISITED_SHORT, this.BasicColorFactory.GREEN)
-                        this.RemoveWaypoint(any(this.CurrentTargetLayerInterfaceP).(IAdvancedRTSGameLayer), this.UnitWaypointStrings.ALL_VISITED)
+                        this.RemoveWaypoint(func() IAdvancedRTSGameLayer { value := any(this.CurrentTargetLayerInterfaceP); if value == nil { var zero IAdvancedRTSGameLayer; return zero }; return value.(IAdvancedRTSGameLayer) }(), this.UnitWaypointStrings.ALL_VISITED)
                     }
                 } else if this.CurrentTargetLayerInterfaceP == nil || this.WaypointOverridesAttacking {
                     var list IBasicArrayList = targetLayer.GetWaypointBehavior().GetWaypoint().GetPathsListFromCacheOnly(geographicMapCellPosition); _ = list
@@ -336,7 +336,7 @@ func (this *UnitWaypointBehavior2) VisitIfAtMidPoint(geographicMapCellPosition I
 func (this *UnitWaypointBehavior2) ProcessTargetList() {
         this.TargetWithoutCachedPathLayerInterface = CollidableDestroyableDamageableLayer_GetNullInstance()
         for index := int(this.GetPossibleTargetList().Size() - 1); index >= 0; index-- {
-            var layerInterface IAdvancedRTSGameLayer = any(this.GetPossibleTargetList().Get(index)).(IAdvancedRTSGameLayer); _ = layerInterface
+            var layerInterface IAdvancedRTSGameLayer = func() IAdvancedRTSGameLayer { value := any(this.GetPossibleTargetList().Get(index)); if value == nil { var zero IAdvancedRTSGameLayer; return zero }; return value.(IAdvancedRTSGameLayer) }(); _ = layerInterface
             if layerInterface.IsDestroyed() {
                 this.GetPossibleTargetList().Remove(layerInterface)
             } else {
@@ -346,7 +346,7 @@ func (this *UnitWaypointBehavior2) ProcessTargetList() {
         if this.TargetWithoutCachedPathLayerInterface != CollidableDestroyableDamageableLayer_GetNullInstance() {
             this.WaitingOnTargetPath = true
             this.AssociatedAdvancedRTSGameLayer.GetCaptionAnimationHelper().Update(this.UnitWaypointStrings.THINKING_ABOUT_TARGET, this.BasicColorFactory.GREEN)
-            this.RunWaypointPathTask(any(this.CurrentTargetLayerInterfaceP).(IAdvancedRTSGameLayer))
+            this.RunWaypointPathTask(func() IAdvancedRTSGameLayer { value := any(this.CurrentTargetLayerInterfaceP); if value == nil { var zero IAdvancedRTSGameLayer; return zero }; return value.(IAdvancedRTSGameLayer) }())
         }
         this.GetPossibleTargetList().Clear()
 }
@@ -456,7 +456,7 @@ func (this *UnitWaypointBehavior2) IsWaypointListEmptyOrOnlyTargets() bool {
             return true
         }
         for index := int(list.Size() - 1); index >= 0; index-- {
-            var layerInterface IAdvancedRTSGameLayer = any(list.Get(index)).(IAdvancedRTSGameLayer); _ = layerInterface
+            var layerInterface IAdvancedRTSGameLayer = func() IAdvancedRTSGameLayer { value := any(list.Get(index)); if value == nil { var zero IAdvancedRTSGameLayer; return zero }; return value.(IAdvancedRTSGameLayer) }(); _ = layerInterface
             if layerInterface.IsWaypointListEmptyOrOnlyTargets() {
                 return false
             }
@@ -520,6 +520,7 @@ func (this *UnitWaypointBehavior2) BuildingChase(allbinaryLayer IAllBinaryLayer,
 }
 
 type BuildingSteeringVisitor struct {
+    Outer *UnitWaypointBehavior2
     SteeringVisitor
     PositionList IBasicArrayList
 }
@@ -529,15 +530,16 @@ func (this *BuildingSteeringVisitor) initFields() {
         this.PositionList = NewBasicArrayListD()
 }
 
-func NewBuildingSteeringVisitor() *BuildingSteeringVisitor {
+func NewBuildingSteeringVisitor(outer *UnitWaypointBehavior2) *BuildingSteeringVisitor {
     this := &BuildingSteeringVisitor{}
+    this.Outer = outer
     this.SteeringVisitor = *NewSteeringVisitor()
     this.initFields()
     return this
 }
     
 
-    func (this *UnitWaypointBehavior2) Visit(anyType any) any {
+    func (this *BuildingSteeringVisitor) Visit(anyType any) any {
             var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 any) {
                 defer func() {
@@ -550,9 +552,9 @@ func NewBuildingSteeringVisitor() *BuildingSteeringVisitor {
                     }
                 }()
                 if this.GetList().Size() > 0 {
-                    var allbinaryLayer IAllBinaryLayer = any(this.GetList().Get(0)).(IAllBinaryLayer); _ = allbinaryLayer
-                    var cellPosition IGeographicMapCellPosition = any(this.GetPositionList().Get(0)).(IGeographicMapCellPosition); _ = cellPosition
-                    var clear_ bool = this.BuildingChase(allbinaryLayer, cellPosition); _ = clear_
+                    var allbinaryLayer IAllBinaryLayer = func() IAllBinaryLayer { value := any(this.GetList().Get(0)); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }(); _ = allbinaryLayer
+                    var cellPosition IGeographicMapCellPosition = func() IGeographicMapCellPosition { value := any(this.GetPositionList().Get(0)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }(); _ = cellPosition
+                    var clear_ bool = this.Outer.BuildingChase(allbinaryLayer, cellPosition); _ = clear_
                     if clear_ {
                         this.GetList().Clear()
                         this.PositionList.Clear()
@@ -569,7 +571,7 @@ func NewBuildingSteeringVisitor() *BuildingSteeringVisitor {
     }
     
 
-    func (this *UnitWaypointBehavior2) GetPositionList() IBasicArrayList {
+    func (this *BuildingSteeringVisitor) GetPositionList() IBasicArrayList {
             return this.PositionList
     }
 

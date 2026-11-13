@@ -80,7 +80,7 @@ func NewSpecialAnimation(animationBehavior IAnimationBehavior) *SpecialAnimation
 
 
 func (this *SpecialAnimation) NextFrame() {
-        var indexedAnimationBehavior *IndexedAnimationBehavior = (any(this.AnimationBehaviorP).(*IndexedAnimationBehavior)); _ = indexedAnimationBehavior
+        var indexedAnimationBehavior *IndexedAnimationBehavior = (func() *IndexedAnimationBehavior { value := any(this.AnimationBehaviorP); if value == nil { var zero *IndexedAnimationBehavior; return zero }; return value.(*IndexedAnimationBehavior) }()); _ = indexedAnimationBehavior
         indexedAnimationBehavior.LoopIndex++
 }
 

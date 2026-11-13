@@ -82,7 +82,7 @@ func (this *InsertMetaValidationView) IsValid() bool {
                 }
             }()
             var isValid bool = true; _ = isValid
-            CustomizerUtil_GetInstance().Insert(this.GetTransformInfoInterface(), any(this).(DomNodeInterface))
+            CustomizerUtil_GetInstance().Insert(this.GetTransformInfoInterface(), func() DomNodeInterface { value := any(this); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
             tryControl1, tryResult1 = 1, isValid; return
             return
         }(); tryControl1 == 1 {
@@ -121,5 +121,11 @@ func (this *InsertMetaValidationView) ToValidationInfoDoc() *Document {
 
 func (this *InsertMetaValidationView) ToValidationInfoNode(document *Document) *Node {
         return nil
+}
+
+
+// throws Exception
+func (this *InsertMetaValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.MetaView.GetTransformInfoInterface()
 }
 

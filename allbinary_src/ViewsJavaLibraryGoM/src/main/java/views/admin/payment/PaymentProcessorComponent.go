@@ -65,9 +65,9 @@ func NewPaymentProcessorComponent(transformInfoInterface TransformInfoInterface)
 func (this *PaymentProcessorComponent) AddDomNodeInterfaces() {
         var paymentProcessorInterface PaymentProcessorInterface = PaymentProcessorInterfaceFactory_GetInstance().GetInstance(this.GetTransformInfoInterface()); _ = paymentProcessorInterface
         paymentProcessorInterface.Process()
-        var httpTransformInfoInterface TransformInfoHttpInterface = any(this.GetTransformInfoInterface()).(TransformInfoHttpInterface); _ = httpTransformInfoInterface
+        var httpTransformInfoInterface TransformInfoHttpInterface = func() TransformInfoHttpInterface { value := any(this.GetTransformInfoInterface()); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }(); _ = httpTransformInfoInterface
         httpTransformInfoInterface.GetWeblisketSession().RemoveBasket()
-        this.AddDomNodeInterface(any(paymentProcessorInterface).(DomNodeInterface))
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(paymentProcessorInterface); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
 }
 
 

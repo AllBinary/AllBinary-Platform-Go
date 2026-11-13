@@ -170,7 +170,7 @@ func NewTransformInfo_3(name string, objectFileName string, objectConfigFileName
 func (this *TransformInfo) Override(hashMap *HashMap) {
         var transformInfoData *TransformInfoData = TransformInfoData_GetInstance(); _ = transformInfoData
         var stringValidationUtil *StringValidationUtil = StringValidationUtil_GetInstance(); _ = stringValidationUtil
-        var aName string = any(hashMap.Get(transformInfoData.NAME)).(string); _ = aName
+        var aName string = func() string { value := any(hashMap.Get(transformInfoData.NAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = aName
         if !stringValidationUtil.IsEmpty(aName) {
             this.Name = aName
         }
@@ -182,21 +182,21 @@ func (this *TransformInfo) Override(hashMap *HashMap) {
             stringBuffer.Append(fmt.Sprint(hashMap))
             this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "override(HashMap hashMap)")
         }
-        var aStoreName string = any(hashMap.Get(StoreFrontData_GetInstance().NAME)).(string); _ = aStoreName
+        var aStoreName string = func() string { value := any(hashMap.Get(StoreFrontData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = aStoreName
         if !stringValidationUtil.IsEmpty(aStoreName) {
             this.StoreName = aStoreName
         }
-        var aObjectFileName string = any(hashMap.Get(transformInfoData.OBJECTFILENAME)).(string); _ = aObjectFileName
+        var aObjectFileName string = func() string { value := any(hashMap.Get(transformInfoData.OBJECTFILENAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = aObjectFileName
         if !stringValidationUtil.IsEmpty(aObjectFileName) {
             this.ObjectFileName = aObjectFileName
         }
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-        stringBuffer.Append(URLGLOBALS.GetMainPath())
-        stringBuffer.Append(FREEBLISKET_PATH_GLOBALS.GetInstance().XSLPATH)
+        stringBuffer.Append(URLGLOBALS_GetMainPath())
+        stringBuffer.Append(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH)
         stringBuffer.Append(this.StoreName)
         stringBuffer.Append(AbPathData_GetInstance().SEPARATOR)
         var fileAbPath IAbPath = NewAbPath(fmt.Sprint(stringBuffer), StringUtil_GetInstance().EMPTY_STRING); _ = fileAbPath
-        var aObject string = any(hashMap.Get(transformInfoData.OBJECT)).(string); _ = aObject
+        var aObject string = func() string { value := any(hashMap.Get(transformInfoData.OBJECT)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = aObject
         if !stringValidationUtil.IsEmpty(aObject) {
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
                 this.LogUtil.PutF("TransformInfo override view Object for: " + this.GetName(), this, "override(HashMap hashMap)")
@@ -206,31 +206,31 @@ func (this *TransformInfo) Override(hashMap *HashMap) {
                 this.AnyType = fileDataString
             }
         }
-        if !stringValidationUtil.IsEmpty(any(hashMap.Get(transformInfoData.OBJECTCONFIG)).(string)) {
+        if !stringValidationUtil.IsEmpty(func() string { value := any(hashMap.Get(transformInfoData.OBJECTCONFIG)); if value == nil { var zero string; return zero }; return value.(string) }()) {
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
                 this.LogUtil.PutF("TransformInfo override ObjectConfig for: " + this.GetName(), this, "override(HashMap hashMap)")
             }
-            this.SetObjectConfig(any(hashMap.Get(transformInfoData.OBJECTCONFIG)).(string))
+            this.SetObjectConfig(func() string { value := any(hashMap.Get(transformInfoData.OBJECTCONFIG)); if value == nil { var zero string; return zero }; return value.(string) }())
         }
-        var objectConfigFileName string = any(hashMap.Get(transformInfoData.OBJECTCONFIGFILENAME)).(string); _ = objectConfigFileName
+        var objectConfigFileName string = func() string { value := any(hashMap.Get(transformInfoData.OBJECTCONFIGFILENAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = objectConfigFileName
         if !stringValidationUtil.IsEmpty(objectConfigFileName) {
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
                 this.LogUtil.PutF("TransformInfo override ObjectConfig File for: " + this.GetName(), this, "override(HashMap hashMap)")
             }
             this.SetObjectConfigFile(objectConfigFileName)
         }
-        var type_ string = any(hashMap.Get(OutputTypeData_GetInstance().NAME)).(string); _ = type_
+        var type_ string = func() string { value := any(hashMap.Get(OutputTypeData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = type_
         if !stringValidationUtil.IsEmpty(type_) {
             if this.GetObjectConfigInterface() == nil {
                 this.SetObjectConfigInterface(NewTransformInfoObjectConfig(this))
             }
             this.GetObjectConfigInterface().SetOutputTypeName(type_)
         }
-        var aTemplateFileName string = any(hashMap.Get(transformInfoData.TEMPLATEFILENAME)).(string); _ = aTemplateFileName
+        var aTemplateFileName string = func() string { value := any(hashMap.Get(transformInfoData.TEMPLATEFILENAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = aTemplateFileName
         if !stringValidationUtil.IsEmpty(aTemplateFileName) {
             this.TemplateFileName = aTemplateFileName
         }
-        var aTemplate string = any(hashMap.Get(transformInfoData.TEMPLATE)).(string); _ = aTemplate
+        var aTemplate string = func() string { value := any(hashMap.Get(transformInfoData.TEMPLATE)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = aTemplate
         if !stringValidationUtil.IsEmpty(aTemplate) {
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
                 this.LogUtil.PutF("TransformInfo override Template for: " + this.GetName(), this, "override(HashMap hashMap)")
@@ -240,11 +240,11 @@ func (this *TransformInfo) Override(hashMap *HashMap) {
                 this.Template = fileDataString
             }
         }
-        var aDataFileName string = any(hashMap.Get(transformInfoData.DATAFILENAME)).(string); _ = aDataFileName
+        var aDataFileName string = func() string { value := any(hashMap.Get(transformInfoData.DATAFILENAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = aDataFileName
         if !stringValidationUtil.IsEmpty(aDataFileName) {
             this.DataFileName = aDataFileName
         }
-        var aData string = any(hashMap.Get(transformInfoData.DATA)).(string); _ = aData
+        var aData string = func() string { value := any(hashMap.Get(transformInfoData.DATA)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = aData
         if !stringValidationUtil.IsEmpty(aData) {
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
                 this.LogUtil.PutF("TransformInfo override Data for: " + this.GetName(), this, "override(HashMap hashMap)")
@@ -424,7 +424,7 @@ func (this *TransformInfo) GetData() string {
                         e := Java_ToError(recovered)
                         _ = e
                 if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
-                    this.LogUtil.Put("Could Not Load Data from: " + fmt.Sprint(this.GetDataFile()), this, "getData()", e)
+                    this.LogUtil.Put("Could Not Load Data from: " + this.GetDataFile(), this, "getData()", e)
                 }
                     }
                 }()
@@ -538,7 +538,7 @@ func (this *TransformInfo) ToVector() IBasicArrayList {
 
 
 func (this *TransformInfo) GetKey() any {
-        return any(this.GetName()).(any)
+        return func() any { value := any(this.GetName()); if value == nil { var zero any; return zero }; return value.(any) }()
 }
 
 

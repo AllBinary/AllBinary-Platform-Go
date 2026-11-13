@@ -75,13 +75,13 @@ func (this *DownloadItemsEntity) Insert(values IBasicArrayList) {
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.Put(this.CommonStrings.FAILURE, this, AbSqlBean_INSERT, e)
+                this.LogUtil.Put(this.CommonStrings.FAILURE, this, this.INSERT, e)
             }
                 }
             }()
             this.AbSqlBean.Insert(values)
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, AbSqlBean_INSERT)
+                this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, this.INSERT)
             }
             return
         }(); tryControl1 == 1 {
@@ -113,7 +113,7 @@ func (this *DownloadItemsEntity) Delete(value string) {
 
 
 func (this *DownloadItemsEntity) Update(updatedValues *HashMap) {
-        this.AbSqlBean.UpdateWhere(DownloadItemData_ID, any(updatedValues.Get(DownloadItemData_ID)).(string), updatedValues)
+        this.AbSqlBean.UpdateWhere(DownloadItemData_ID, func() string { value := any(updatedValues.Get(DownloadItemData_ID)); if value == nil { var zero string; return zero }; return value.(string) }(), updatedValues)
 }
 
 
@@ -124,7 +124,7 @@ func (this *DownloadItemsEntity) GetForItem_1(id string) IBasicArrayList {
         var vector IBasicArrayList = this.AbSqlBean.GetRows(keysAndValues); _ = vector
         var size int = vector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var hashMap *HashMap = any(vector.Get(index)).(*HashMap); _ = hashMap
+            var hashMap *HashMap = func() *HashMap { value := any(vector.Get(index)); if value == nil { var zero *HashMap; return zero }; return value.(*HashMap) }(); _ = hashMap
             returnVector.Add(NewDownloadableItem(hashMap))
         }
         if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
@@ -155,7 +155,7 @@ func (this *DownloadItemsEntity) GetForItem_2(id string, downloadItemId string) 
         var vector IBasicArrayList = this.AbSqlBean.GetRows(keysAndValues); _ = vector
         var size int = vector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var hashMap *HashMap = any(vector.Get(index)).(*HashMap); _ = hashMap
+            var hashMap *HashMap = func() *HashMap { value := any(vector.Get(index)); if value == nil { var zero *HashMap; return zero }; return value.(*HashMap) }(); _ = hashMap
             returnVector.Add(NewDownloadableItem(hashMap))
         }
         if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
@@ -173,7 +173,7 @@ func (this *DownloadItemsEntity) CreateTableStatement() string {
 }
 
 
-func (this *DownloadItemsEntity) CreateTable() string {
+func (this *DownloadItemsEntity) CreateTable_Java() string {
         return this.AbSqlBean.CreateTable(this.CreateTableStatement())
 }
 

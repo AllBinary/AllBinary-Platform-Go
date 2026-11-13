@@ -110,7 +110,7 @@ func (this *ThreadPool) RunAPriorityTask() {
             if runnable == this.NULL_RUNNABLE {
                 return
             }
-            this.CurrentPriorityRunnable = any(runnable).(PriorityRunnable)
+            this.CurrentPriorityRunnable = func() PriorityRunnable { value := any(runnable); if value == nil { var zero PriorityRunnable; return zero }; return value.(PriorityRunnable) }()
             if !(this.CurrentPriorityRunnable == this.ThreadObjectUtil.NULL_PRIORITY_RUNNABLE) {
                 this.CurrentPriorityRunnable.Reset()
                 this.CurrentPriorityRunnable.Run()
@@ -146,7 +146,7 @@ func (this *ThreadPool) RunTaskWithPriority(task PriorityRunnable) {
             var runnable PriorityRunnable; _ = runnable
             var lowerPriorityRunnable PriorityRunnable = this.ThreadObjectUtil.NULL_PRIORITY_RUNNABLE; _ = lowerPriorityRunnable
             for index := int(0); index < size; index++ {
-                runnable = any(this.TaskQueue.Get(index)).(PriorityRunnable)
+                runnable = func() PriorityRunnable { value := any(this.TaskQueue.Get(index)); if value == nil { var zero PriorityRunnable; return zero }; return value.(PriorityRunnable) }()
                 if runnable.GetPriority() > task.GetPriority() {
                     lowerPriorityRunnable = runnable
                     break
@@ -179,7 +179,7 @@ func (this *ThreadPool) GetTask() Runnable {
         if this.TaskQueue.IsEmpty() {
             return this.NULL_RUNNABLE
         }
-        return any(this.TaskQueue.RemoveAt(0)).(Runnable)
+        return func() Runnable { value := any(this.TaskQueue.RemoveAt(0)); if value == nil { var zero Runnable; return zero }; return value.(Runnable) }()
 }
 
 

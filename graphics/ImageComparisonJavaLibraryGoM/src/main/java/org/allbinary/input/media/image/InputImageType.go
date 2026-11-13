@@ -85,7 +85,7 @@ func (this *InputImageType) GetName() string {
 
 
 func InputImageType_GetInstance(imageTypeString string) *InputImageType {
-        return any(InputImageType_HashMap.Get(imageTypeString)).(*InputImageType)
+        return func() *InputImageType { value := any(InputImageType_HashMap.Get(imageTypeString)); if value == nil { var zero *InputImageType; return zero }; return value.(*InputImageType) }()
 }
 
 

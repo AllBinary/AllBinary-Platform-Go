@@ -97,7 +97,7 @@ func RemoteHighScores_GetInstancePreload(abeClientInformation AbeClientInformati
             tryControl1, tryResult1 = 1, RemoteErrorHighScoresSingletonFactory_GetInstance(); return
                 }
             }()
-            var highScores IHighScores = any(RemoteHighScores_HashTable.Get(gameInfo)).(IHighScores); _ = highScores
+            var highScores IHighScores = func() IHighScores { value := any(RemoteHighScores_HashTable.Get(gameInfo)); if value == nil { var zero IHighScores; return zero }; return value.(IHighScores) }(); _ = highScores
             if highScores == nil {
                 highScores = NewRemoteHighScores(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending, preload)
                 RemoteHighScores_HashTable.Put(gameInfo, highScores)
@@ -118,14 +118,14 @@ func (this *RemoteHighScores) AddHighScore(newHighScore *HighScore) {
 
 func (this *RemoteHighScores) Update(hashtable *ABHashtable[any, any]) {
         this.GetList().Clear()
-        var vector IBasicArrayList = any(hashtable.Get(any(RemoteHighScoresData_GetInstance().HIGH_SCORES).(any))).(IBasicArrayList); _ = vector
+        var vector IBasicArrayList = func() IBasicArrayList { value := any(hashtable.Get(func() any { value := any(RemoteHighScoresData_GetInstance().HIGH_SCORES); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(); _ = vector
         if vector != nil {
             var size int = vector.Size(); _ = size
             for index := int(0); index < size; index++ {
-                var highScoreVector IBasicArrayList = any(vector.Get(index)).(IBasicArrayList); _ = highScoreVector
-                var displayName string = any(highScoreVector.Get(0)).(string); _ = displayName
-                var score string = any(highScoreVector.Get(1)).(string); _ = score
-                var longScore int64 = func() int64 { value, _ := strconv.ParseInt(score, 10, 64); return value }(); _ = longScore
+                var highScoreVector IBasicArrayList = func() IBasicArrayList { value := any(vector.Get(index)); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(); _ = highScoreVector
+                var displayName string = func() string { value := any(highScoreVector.Get(0)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = displayName
+                var score string = func() string { value := any(highScoreVector.Get(1)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = score
+                var longScore int64 = Java_ParseLong(score); _ = longScore
                 var highScore *HighScore = NewHighScore(-1, displayName, nil, longScore); _ = highScore
                 this.GetList().Add(highScore)
             }

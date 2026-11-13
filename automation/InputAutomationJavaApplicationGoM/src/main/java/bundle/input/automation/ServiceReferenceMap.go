@@ -46,7 +46,7 @@ type ServiceReferenceMap struct {
     ServiceReference ServiceReference
 }
 
-// Implements Map
+// Implements interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] }
 
 
 func (this *ServiceReferenceMap) initFields() {
@@ -83,7 +83,7 @@ func (this *ServiceReferenceMap) ContainsValue(value any) bool {
 
 
 func (this *ServiceReferenceMap) Get(key any) any {
-        return this.ServiceReference.GetProperty(any(key).(string))
+        return this.ServiceReference.GetProperty(func() string { value := any(key); if value == nil { var zero string; return zero }; return value.(string) }())
 }
 
 
@@ -97,7 +97,7 @@ func (this *ServiceReferenceMap) Remove(key any) any {
 }
 
 
-func (this *ServiceReferenceMap) PutAll(m Map) {
+func (this *ServiceReferenceMap) PutAll(m interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] }) {
 }
 
 
@@ -121,7 +121,7 @@ func (this *ServiceReferenceMap) EntrySet() Set {
 }
 
 
-func ServiceReferenceMap_ToString(map_ Map) string {
+func ServiceReferenceMap_ToString(map_ interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] }) string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         return fmt.Sprint(stringBuffer)
 }

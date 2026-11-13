@@ -56,7 +56,7 @@ func NewGeologicalGeographicMapCellPositionFactoryInitVisitor() *GeologicalGeogr
 
 // throws Exception
 func (this *GeologicalGeographicMapCellPositionFactoryInitVisitor) Visit(tiledLayer IAllBinaryTiledLayer, cellPosition IGeographicMapCellPosition) {
-        var geologicalGeographicMapCellPosition *GeologicalGeographicMapCellPosition = (any(cellPosition).(*GeologicalGeographicMapCellPosition)); _ = geologicalGeographicMapCellPosition
+        var geologicalGeographicMapCellPosition *GeologicalGeographicMapCellPosition = (func() *GeologicalGeographicMapCellPosition { value := any(cellPosition); if value == nil { var zero *GeologicalGeographicMapCellPosition; return zero }; return value.(*GeologicalGeographicMapCellPosition) }()); _ = geologicalGeographicMapCellPosition
         geologicalGeographicMapCellPosition.GetGeologicalResource().Init()
 }
 

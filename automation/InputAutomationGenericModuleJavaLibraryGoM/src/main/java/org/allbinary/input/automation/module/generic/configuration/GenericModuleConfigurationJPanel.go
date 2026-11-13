@@ -349,7 +349,7 @@ func (this *GenericModuleConfigurationJPanel) UpdateProfileUI(profileNameString 
             this.GetSelectedGenericProfile().SetGenericProfileActions(NewGenericProfileActions(genericProfileActionsJPanel, profileNameString))
             genericProfileActionsJPanel.SetGenericProfileActions(this.GetSelectedGenericProfile().GetGenericProfileActions())
             genericProfileActionsJPanel.SelectFirstElement()
-            var layout *GroupLayout = any(this.GetBlankGenericProfileActionsJPanel().GetLayout()).(*GroupLayout); _ = layout
+            var layout *GroupLayout = func() *GroupLayout { value := any(this.GetBlankGenericProfileActionsJPanel().GetLayout()); if value == nil { var zero *GroupLayout; return zero }; return value.(*GroupLayout) }(); _ = layout
             layout.SetHorizontalGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGap(0, 395, Short_MAX_VALUE).AddComponent(genericProfileActionsJPanel, javax_Swing.GroupLayout.PREFERRED_SIZE, javax_Swing.GroupLayout.DEFAULT_SIZE, javax_Swing.GroupLayout.PREFERRED_SIZE))
             layout.SetVerticalGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGap(0, 256, Short_MAX_VALUE).AddComponent(genericProfileActionsJPanel, javax_Swing.GroupLayout.PREFERRED_SIZE, javax_Swing.GroupLayout.DEFAULT_SIZE, javax_Swing.GroupLayout.PREFERRED_SIZE))
             this.UpdateProfileOptions()
@@ -365,7 +365,7 @@ func (this *GenericModuleConfigurationJPanel) SelectFirstElement() {
         this.GenericProfilesJList.SetModel(this.GetGenericProfiles().GetDefaultListModelHelper().GetListModel())
         if this.GenericProfilesJList.GetModel().GetSize() > 0 {
             this.GenericProfilesJList.SetSelectedValue(this.GenericProfilesJList.GetModel().GetElementAt(0), true)
-            this.UpdateProfileUI(any(this.GenericProfilesJList.GetModel().GetElementAt(0)).(string))
+            this.UpdateProfileUI(func() string { value := any(this.GenericProfilesJList.GetModel().GetElementAt(0)); if value == nil { var zero string; return zero }; return value.(string) }())
         }
 }
 
@@ -381,7 +381,7 @@ func (this *GenericModuleConfigurationJPanel) UpdateProfileOptions() {
         this.CaptureMotionAnalysisJCheckBox.SetSelected(false)
         var size int = vector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var genericProfileDataWorkerType IGenericProfileDataWorkerType = any(vector.Get(index)).(IGenericProfileDataWorkerType); _ = genericProfileDataWorkerType
+            var genericProfileDataWorkerType IGenericProfileDataWorkerType = func() IGenericProfileDataWorkerType { value := any(vector.Get(index)); if value == nil { var zero IGenericProfileDataWorkerType; return zero }; return value.(IGenericProfileDataWorkerType) }(); _ = genericProfileDataWorkerType
             this.LogUtil.PutF(genericProfile.GetName() + " has GenericProfileDataWorkerType: " + fmt.Sprint(genericProfileDataWorkerType), this, "updateProfileOptions")
             if genericProfileDataWorkerType == GenericProfileDataWorkerType_SCREEN_CAPTURE {
                 this.LogUtil.PutF("Screen Capture Selected", this, "updateProfileOptions")
@@ -444,7 +444,7 @@ func (this *GenericModuleConfigurationJPanel) GenericProfilesJListValueChanged(e
             this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "genericProfilesJListValueChanged", e)
                 }
             }()
-            var profileNameString string = any(this.GenericProfilesJList.GetSelectedValue()).(string); _ = profileNameString
+            var profileNameString string = func() string { value := any(this.GenericProfilesJList.GetSelectedValue()); if value == nil { var zero string; return zero }; return value.(string) }(); _ = profileNameString
             this.UpdateProfileUI(profileNameString)
             return
         }(); tryControl1 == 1 {
@@ -464,7 +464,7 @@ func (this *GenericModuleConfigurationJPanel) DeleteProfileJButtonActionPerforme
             }()
             var anyType []any = this.GenericProfilesJList.GetSelectedValues(); _ = anyType
             for index := int(0); index < len(anyType); index++ {
-                var nextSelectedValueString string = any(anyType[index]).(string); _ = nextSelectedValueString
+                var nextSelectedValueString string = func() string { value := any(anyType[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = nextSelectedValueString
                 this.GetGenericProfiles().Remove(nextSelectedValueString)
             }
             this.SelectFirstElement()

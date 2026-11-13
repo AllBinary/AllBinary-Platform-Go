@@ -106,7 +106,7 @@ func NewBuildingLayer(remoteInfo *RemoteInfo, buildingPropertiesFactory IBuildin
 
 
 func (this *BuildingLayer) InitVisibility(rtsPlayerLayerInterface RTSPlayerLayerInterface) {
-        var advancedRTSPlayerLayerInterface AdvancedRTSPlayerLayerInterface = any(rtsPlayerLayerInterface).(AdvancedRTSPlayerLayerInterface); _ = advancedRTSPlayerLayerInterface
+        var advancedRTSPlayerLayerInterface AdvancedRTSPlayerLayerInterface = func() AdvancedRTSPlayerLayerInterface { value := any(rtsPlayerLayerInterface); if value == nil { var zero AdvancedRTSPlayerLayerInterface; return zero }; return value.(AdvancedRTSPlayerLayerInterface) }(); _ = advancedRTSPlayerLayerInterface
         if advancedRTSPlayerLayerInterface.IsLocalPlayer() {
             this.Local = true
             this.AddVisibility()
@@ -133,7 +133,7 @@ func (this *BuildingLayer) OnMovement(trackingEvent *TrackingEvent) {
             this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "onMovement", e)
                 }
             }()
-            var layerInterface IAdvancedRTSGameLayer = any(trackingEvent.GetLayerInterface()).(IAdvancedRTSGameLayer); _ = layerInterface
+            var layerInterface IAdvancedRTSGameLayer = func() IAdvancedRTSGameLayer { value := any(trackingEvent.GetLayerInterface()); if value == nil { var zero IAdvancedRTSGameLayer; return zero }; return value.(IAdvancedRTSGameLayer) }(); _ = layerInterface
             if layerInterface.GetGroupInterface()[0] != this.GetGroupInterface()[0] {
                 layerInterface.OnMovementFound(this.TrackingEvent)
             }
@@ -257,9 +257,9 @@ func (this *BuildingLayer) GenerateMoveOutOfBuildAreaPaths() {
         var list IBasicArrayList; _ = list
         for index2 := int(occupyList.Size() - 1); index2 >= 0; index2-- {
             pathsList = NewBasicArrayListD()
-            occupyGeographicMapCellPosition = any(occupyList.Get(index2)).(IGeographicMapCellPosition)
+            occupyGeographicMapCellPosition = func() IGeographicMapCellPosition { value := any(occupyList.Get(index2)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }()
             for index := int(surroundList.Size() - 1); index >= 0; index-- {
-                surroundGeographicMapCellPosition = any(surroundList.Get(index)).(IGeographicMapCellPosition)
+                surroundGeographicMapCellPosition = func() IGeographicMapCellPosition { value := any(surroundList.Get(index)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }()
                 if geographicMapDirectionUtil.GetEightDirectionFromCellPositionToAdjacentCellPosition(surroundGeographicMapCellPosition, occupyGeographicMapCellPosition) != NO_DIRECTION {
                     list = NewBasicArrayListS(1)
                     list.Add(surroundGeographicMapCellPosition)
@@ -272,7 +272,7 @@ func (this *BuildingLayer) GenerateMoveOutOfBuildAreaPaths() {
 
 
 func (this *BuildingLayer) GetMoveOutOfBuildAreaPath(geographicMapCellPosition IGeographicMapCellPosition) IBasicArrayList {
-        var pathsList IBasicArrayList = any(this.PathsHashtable.Get(geographicMapCellPosition)).(IBasicArrayList); _ = pathsList
+        var pathsList IBasicArrayList = func() IBasicArrayList { value := any(this.PathsHashtable.Get(geographicMapCellPosition)); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(); _ = pathsList
         return pathsList
 }
 
@@ -379,5 +379,15 @@ func (this *BuildingLayer) GetType() int {
 
 func BuildingLayer_GetStaticType() int {
         return 2
+}
+
+
+func (this *BuildingLayer) GetRotationAnimationInterface() IRotationAnimation {
+        return this.AdvancedRTSGameLayer.GetRotationAnimationInterface()
+}
+
+
+func (this *BuildingLayer) SetFrame(index int) {
+        this.AdvancedRTSGameLayer.SetFrame(index)
 }
 

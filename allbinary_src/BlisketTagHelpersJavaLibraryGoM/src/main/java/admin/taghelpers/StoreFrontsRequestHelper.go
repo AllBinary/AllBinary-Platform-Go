@@ -72,7 +72,7 @@ func NewStoreFrontsRequestHelper(hashMap *HashMap, pageContext *PageContext) *St
     this.ModifyTable = *NewModifyTable()
     this.initFields()
         this.PageContext = pageContext
-        this.Request = any(pageContext.GetRequest()).(*HttpServletRequest)
+        this.Request = func() *HttpServletRequest { value := any(pageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()
         this.WeblisketSession = NewWeblisketSession(hashMap, pageContext)
         this.Portion = NewPortion(hashMap)
         this.GetFormData()
@@ -83,7 +83,7 @@ func NewStoreFrontsRequestHelper(hashMap *HashMap, pageContext *PageContext) *St
 // throws Exception
 func (this *StoreFrontsRequestHelper) GetFormData() {
         this.StoreName = this.WeblisketSession.GetStoreName()
-        this.ModifyingStoreFrontInterface = any(NewStoreFront(this.Request)).(StoreFrontInterface)
+        this.ModifyingStoreFrontInterface = func() StoreFrontInterface { value := any(NewStoreFront(this.Request)); if value == nil { var zero StoreFrontInterface; return zero }; return value.(StoreFrontInterface) }()
 }
 
 
@@ -134,8 +134,8 @@ func (this *StoreFrontsRequestHelper) SendStoreCreatedEmails() {
         stringBuffer.Append("UserName: ")
         stringBuffer.Append(this.WeblisketSession.GetUserName())
         var adminEmailTextBody string = fmt.Sprint(stringBuffer); _ = adminEmailTextBody
-        var adminBasicEmailInfo IBasicEmailInfo = any(NewAdminEmailInfo(adminEmailSubject, adminEmailTextBody)).(IBasicEmailInfo); _ = adminBasicEmailInfo
-        var storeAdminBasicEmailInfo IBasicEmailInfo = any(NewStoreEmailInfo(this.ModifyingStoreFrontInterface, storeManagerEmailSubject, adminEmailTextBody)).(IBasicEmailInfo); _ = storeAdminBasicEmailInfo
+        var adminBasicEmailInfo IBasicEmailInfo = func() IBasicEmailInfo { value := any(NewAdminEmailInfo(adminEmailSubject, adminEmailTextBody)); if value == nil { var zero IBasicEmailInfo; return zero }; return value.(IBasicEmailInfo) }(); _ = adminBasicEmailInfo
+        var storeAdminBasicEmailInfo IBasicEmailInfo = func() IBasicEmailInfo { value := any(NewStoreEmailInfo(this.ModifyingStoreFrontInterface, storeManagerEmailSubject, adminEmailTextBody)); if value == nil { var zero IBasicEmailInfo; return zero }; return value.(IBasicEmailInfo) }(); _ = storeAdminBasicEmailInfo
         var storeAdminEmailInfo *EmailInfo = NewEmailInfo(storeAdminBasicEmailInfo); _ = storeAdminEmailInfo
         var adminEmailInfo *EmailInfo = NewEmailInfo(adminBasicEmailInfo); _ = adminEmailInfo
         var adminUserEmailEventHandler *UserEmailEventHandler = AdminUserEmailEventHandlerSingletons_GetInstance().GetInstance(this.AbeClientInformation, UserEmailEventNameData_STORECREATED); _ = adminUserEmailEventHandler

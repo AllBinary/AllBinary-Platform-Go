@@ -89,7 +89,7 @@ func (this *HighScore) GetScore() int64 {
 
 // throws Exception
 func (this *HighScore) GetAsBytes() []int8 {
-        var byteArrayOutputStream *strings.Builder = &strings.Builder{}; _ = byteArrayOutputStream
+        var byteArrayOutputStream *ByteArrayOutputStream = NewByteArrayOutputStream(); _ = byteArrayOutputStream
         var outputStream IDataOutputStream = NewDataOutputStream(byteArrayOutputStream); _ = outputStream
         outputStream.WriteUTF(this.GetName())
         outputStream.WriteLong(this.GetScore())

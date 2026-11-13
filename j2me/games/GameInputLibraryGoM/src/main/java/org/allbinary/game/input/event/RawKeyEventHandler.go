@@ -79,7 +79,7 @@ func (this *RawKeyEventHandler) AddListeners(vector IBasicArrayList) {
         var eventListenerInterface RawKeyEventListener; _ = eventListenerInterface
         var size int = vector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            eventListenerInterface = any(vector.Get(index)).(RawKeyEventListener)
+            eventListenerInterface = func() RawKeyEventListener { value := any(vector.Get(index)); if value == nil { var zero RawKeyEventListener; return zero }; return value.(RawKeyEventListener) }()
             this.AddListener(eventListenerInterface)
         }
 }
@@ -123,7 +123,7 @@ func (this *RawKeyEventHandler) FireEvent(keyCode int, deviceId int, repeated bo
                 this.LogUtil.Put(commonStrings.EXCEPTION, this, EventStrings_GetInstance().FIRE_EVENT, e)
                     }
                 }()
-                eventListenerInterface = any(this.EventListenerInterfaceList.Get(index)).(RawKeyEventListener)
+                eventListenerInterface = func() RawKeyEventListener { value := any(this.EventListenerInterfaceList.Get(index)); if value == nil { var zero RawKeyEventListener; return zero }; return value.(RawKeyEventListener) }()
                 this.Process(keyCode, deviceId, repeated, eventListenerInterface)
                 return
             }(); tryControl1 == 1 {
@@ -161,7 +161,7 @@ func (this *RawKeyEventHandler) ToString() string {
                 this.LogUtil.Put(commonStrings.EXCEPTION, this, commonStrings.TOSTRING, e)
                     }
                 }()
-                eventListenerInterface = any(this.EventListenerInterfaceList.Get(index)).(RawKeyEventListener)
+                eventListenerInterface = func() RawKeyEventListener { value := any(this.EventListenerInterfaceList.Get(index)); if value == nil { var zero RawKeyEventListener; return zero }; return value.(RawKeyEventListener) }()
                 stringBuffer.Append(RawKeyEventHandler_LISTENER_LABEL)
                 stringBuffer.Append(fmt.Sprint(eventListenerInterface))
                 return

@@ -74,7 +74,7 @@ func (this *ConstrainedMotionRectangles) ApplyMotionRectangleConstraints(motionR
         var vector2 IBasicArrayList = motionRectangles.GetVector(); _ = vector2
         var size int = vector2.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var motionRectangle *MotionRectangle = any(vector2.Get(index)).(*MotionRectangle); _ = motionRectangle
+            var motionRectangle *MotionRectangle = func() *MotionRectangle { value := any(vector2.Get(index)); if value == nil { var zero *MotionRectangle; return zero }; return value.(*MotionRectangle) }(); _ = motionRectangle
             var rectangle *Rectangle = motionRectangle.GetRectangle(); _ = rectangle
             var isTooSmall bool = this.GetMotionRectangleConstraintsInterface().IsTooSmall(rectangle); _ = isTooSmall
             if isTooSmall {

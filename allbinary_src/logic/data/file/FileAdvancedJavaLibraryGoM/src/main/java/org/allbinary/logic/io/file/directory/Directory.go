@@ -139,18 +139,18 @@ func (this *Directory) Remove_2(existingDirectory string) {
 }
 
 
-func (this *Directory) Search_1(fileFilter *FileFilter, file *AbFile) IBasicArrayList {
+func (this *Directory) Search_1(fileFilter FileFilter, file *AbFile) IBasicArrayList {
         return this.Search(fileFilter, file, false)
 }
 
 // Java overloads of Directory.search
 func (this *Directory) Search(args ...any) IBasicArrayList {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 2 && Java_IsArg[*FileFilter](args[0], pass) && Java_IsArg[*AbFile](args[1], pass) {
-            return this.Search_1(Java_Arg[*FileFilter](args[0]), Java_Arg[*AbFile](args[1]))
+        if len(args) == 2 && Java_IsArg[FileFilter](args[0], pass) && Java_IsArg[*AbFile](args[1], pass) {
+            return this.Search_1(Java_Arg[FileFilter](args[0]), Java_Arg[*AbFile](args[1]))
         }
-        if len(args) == 3 && Java_IsArg[*FileFilter](args[0], pass) && Java_IsArg[*AbFile](args[1], pass) && Java_IsArg[bool](args[2], pass) {
-            return this.Search_2(Java_Arg[*FileFilter](args[0]), Java_Arg[*AbFile](args[1]), Java_Arg[bool](args[2]))
+        if len(args) == 3 && Java_IsArg[FileFilter](args[0], pass) && Java_IsArg[*AbFile](args[1], pass) && Java_IsArg[bool](args[2], pass) {
+            return this.Search_2(Java_Arg[FileFilter](args[0]), Java_Arg[*AbFile](args[1]), Java_Arg[bool](args[2]))
         }
         if len(args) == 1 && Java_IsArg[*AbFile](args[0], pass) {
             return this.Search_3(Java_Arg[*AbFile](args[0]))
@@ -175,7 +175,7 @@ func (this *Directory) Search(args ...any) IBasicArrayList {
 }
 
 
-func (this *Directory) Search_2(fileFilter *FileFilter, file *AbFile, isRecursiveSearch bool) IBasicArrayList {
+func (this *Directory) Search_2(fileFilter FileFilter, file *AbFile, isRecursiveSearch bool) IBasicArrayList {
         var fileList IBasicArrayList = NewBasicArrayListD(); _ = fileList
         var recursiveFileList IBasicArrayList; _ = recursiveFileList
         if file.IsDirectory() {
@@ -247,7 +247,7 @@ func (this *Directory) Search_6(searchValue string, file *AbFile, isRecursiveSea
                 return fileList
             }
             for index := int(0); index < len(files); index++ {
-                if files[index].GetPath().IndexOf(searchValue) >= 0 {
+                if strings.Index(files[index].GetPath(), string(searchValue)) >= 0 {
                     fileList.Add(files[index])
                 }
                 if isRecursiveSearch {

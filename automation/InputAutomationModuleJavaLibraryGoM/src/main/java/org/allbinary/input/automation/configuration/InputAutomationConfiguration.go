@@ -46,7 +46,7 @@ var _ = unicode.IsDigit
 type InputAutomationConfiguration struct {
     LogUtil *LogUtil
     Installed bool
-    InputAutomationModuleConfigurationList IList[*InputAutomationModuleConfiguration]
+    InputAutomationModuleConfigurationList List[*InputAutomationModuleConfiguration]
 }
 
 var InputAutomationConfiguration_FILENAME string = "InputAutomationConfig.xml"
@@ -81,7 +81,7 @@ func (this *InputAutomationConfiguration) SetInstalled(installed bool) {
 }
 
 
-func (this *InputAutomationConfiguration) GetInputAutomationModuleConfigurationList() IList[*InputAutomationModuleConfiguration] {
+func (this *InputAutomationConfiguration) GetInputAutomationModuleConfigurationList() List[*InputAutomationModuleConfiguration] {
         return this.InputAutomationModuleConfigurationList
 }
 

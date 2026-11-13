@@ -78,7 +78,7 @@ func NewAndroidHardware() *AndroidHardware {
 
 // throws Exception
 func (this *AndroidHardware) Init(filePath string) {
-        var lineNumberReader *Closeable = NullCloseable_NULL_CLOSEABLE; _ = lineNumberReader
+        var lineNumberReader Closeable = NullCloseable_NULL_CLOSEABLE; _ = lineNumberReader
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -115,7 +115,7 @@ func (this *AndroidHardware) Get(filePath string) *LineNumberReader {
 
 
 func (this *AndroidHardware) GetComponent(index int) HardwareComponentInterface {
-        return any(this.ComponentInterfaceVector.Get(index)).(HardwareComponentInterface)
+        return func() HardwareComponentInterface { value := any(this.ComponentInterfaceVector.Get(index)); if value == nil { var zero HardwareComponentInterface; return zero }; return value.(HardwareComponentInterface) }()
 }
 
 
@@ -123,7 +123,7 @@ func (this *AndroidHardware) ToString() string {
         var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
         var size int = this.ComponentInterfaceVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var componentInterface HardwareComponentInterface = any(this.ComponentInterfaceVector.Get(index)).(HardwareComponentInterface); _ = componentInterface
+            var componentInterface HardwareComponentInterface = func() HardwareComponentInterface { value := any(this.ComponentInterfaceVector.Get(index)); if value == nil { var zero HardwareComponentInterface; return zero }; return value.(HardwareComponentInterface) }(); _ = componentInterface
             stringBuilder.Append(fmt.Sprint(componentInterface))
             stringBuilder.Append(CommonSeps_GetInstance().NEW_LINE)
         }

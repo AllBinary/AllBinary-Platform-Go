@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type TopUBoundBounceAIFactory struct {
 }
@@ -58,8 +58,8 @@ func NewTopUBoundBounceAIFactory() *TopUBoundBounceAIFactory {
 
 // throws Exception
 func (this *TopUBoundBounceAIFactory) GetInstance(hashtable *ABHashtable[any, any], ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) ArtificialIntelligenceInterface {
-        var velocityInterfaceCompositeInterface VelocityInterfaceCompositeInterface = any(ownerLayerInterface).(VelocityInterfaceCompositeInterface); _ = velocityInterfaceCompositeInterface
-        var velocityInterface VelocityInterface = any(velocityInterfaceCompositeInterface.GetVelocityProperties()).(VelocityInterface); _ = velocityInterface
+        var velocityInterfaceCompositeInterface VelocityInterfaceCompositeInterface = func() VelocityInterfaceCompositeInterface { value := any(ownerLayerInterface); if value == nil { var zero VelocityInterfaceCompositeInterface; return zero }; return value.(VelocityInterfaceCompositeInterface) }(); _ = velocityInterfaceCompositeInterface
+        var velocityInterface VelocityInterface = func() VelocityInterface { value := any(velocityInterfaceCompositeInterface.GetVelocityProperties()); if value == nil { var zero VelocityInterface; return zero }; return value.(VelocityInterface) }(); _ = velocityInterface
         var maxDistancePerTick int = (velocityInterface.GetMaxForwardVelocity() >> velocityInterface.GetVelocityXBasicDecimalP().GetScaledFactor()); _ = maxDistancePerTick
         var halfWidth int = ownerLayerInterface.GetWidth() * 2 + maxDistancePerTick + 1; _ = halfWidth
         var halfHeight int = ownerLayerInterface.GetHeight() * 2 + maxDistancePerTick + 1; _ = halfHeight

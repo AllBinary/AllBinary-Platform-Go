@@ -49,7 +49,7 @@ type AndroidInfoFactory struct {
 var AndroidInfoFactory_Instance *AndroidInfoFactory = NewAndroidInfoFactory()
 
 func (this *AndroidInfoFactory) initFields() {
-    this.Version = func() int { value, _ := strconv.Atoi(Build_VERSION.SDK); return value }()
+    this.Version = Java_ParseInt(Build_VERSION.SDK)
 }
 
 func NewAndroidInfoFactory() *AndroidInfoFactory {

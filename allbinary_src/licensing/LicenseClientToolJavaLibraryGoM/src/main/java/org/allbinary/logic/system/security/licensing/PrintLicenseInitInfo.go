@@ -50,7 +50,7 @@ var PrintLicenseInitInfo_PATH string = "G:\\mnt\\bc\\mydev\\work\\allbinary_src\
 
 func NewPrintLicenseInitInfo(options []string) *PrintLicenseInitInfo {
     this := &PrintLicenseInitInfo{}
-        LicenseInitInfoUtil_GetInstance().SetFilePath(PrintLicenseInitInfo_PATH + PATH_GLOBALS.GetInstance().INIT_PATH)
+        LicenseInitInfoUtil_GetInstance().SetFilePath(PrintLicenseInitInfo_PATH + PATH_GLOBALS_GetInstance().INIT_PATH)
     return this
 }
 
@@ -61,7 +61,7 @@ func (this *PrintLicenseInitInfo) GetLicenseInitInfo() *LicenseInitInfo {
         if FileFactory_GetInstance().IsFile(licenseInitInfoUtil.GetFilePath()) {
             return licenseInitInfoUtil.Read()
         } else {
-            fmt.Println("No Licence File at: " + fmt.Sprint(licenseInitInfoUtil.GetFilePath()))
+            fmt.Println("No Licence File at: " + licenseInitInfoUtil.GetFilePath())
             return NewLicenseInitInfo()
         }
 }
@@ -78,7 +78,7 @@ func (this *PrintLicenseInitInfo) PrintInitInfo() {
                 }
             }()
             var licenseInitInfo *LicenseInitInfo = this.GetLicenseInitInfo(); _ = licenseInitInfo
-            fmt.Println("License ID: " + fmt.Sprint(licenseInitInfo.GetLicenseId()))
+            fmt.Println("License ID: " + licenseInitInfo.GetLicenseId())
             var list IBasicArrayList = licenseInitInfo.GetServerList(); _ = list
             var size int = list.Size(); _ = size
             for index := int(0); index < size; index++ {

@@ -79,7 +79,7 @@ func init() {
                 }
             }()
             logUtil.PutF(commonStrings.START, instance, STATIC_BLOCK)
-            CapturedBufferedImagesCacheSingleton_CacheInterface = any(CacheInterfaceFactory_GetInstance((CacheTypeFactory_GetInstance().SET), (CachePolicyFactory_GetInstance().ONE_MINUTE_FIVE_MAX))).(AutomaticCacheInterface)
+            CapturedBufferedImagesCacheSingleton_CacheInterface = func() AutomaticCacheInterface { value := any(CacheInterfaceFactory_GetInstance((CacheTypeFactory_GetInstance().SET), (CachePolicyFactory_GetInstance().ONE_MINUTE_FIVE_MAX))); if value == nil { var zero AutomaticCacheInterface; return zero }; return value.(AutomaticCacheInterface) }()
             logUtil.PutF(commonStrings.END, instance, STATIC_BLOCK)
             return
         }(); tryControl1 == 1 {

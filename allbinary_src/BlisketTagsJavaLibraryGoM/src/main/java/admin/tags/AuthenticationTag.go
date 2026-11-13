@@ -114,7 +114,7 @@ func (this *AuthenticationTag) ChangePassword() bool {
             var anyType any = NewAuthenticationRequestHelperFactory().GetInstance(this.PropertiesHashMap, this.PageContext); _ = anyType
             var addressHelperClass reflect.Type = reflect.TypeOf(anyType); _ = addressHelperClass
             var method *Method = addressHelperClass.GetMethod("changePassword", nil); _ = method
-            var result bool = any(method.Invoke(anyType, nil)).(bool); _ = result
+            var result bool = func() bool { value := any(method.Invoke(anyType, nil)); if value == nil { var zero bool; return zero }; return value.(bool) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -137,7 +137,7 @@ func (this *AuthenticationTag) NewPassword() bool {
             var anyType any = NewAuthenticationRequestHelperFactory().GetInstance(this.PropertiesHashMap, this.PageContext); _ = anyType
             var addressHelperClass reflect.Type = reflect.TypeOf(anyType); _ = addressHelperClass
             var method *Method = addressHelperClass.GetMethod("newPassword", nil); _ = method
-            var result bool = any(method.Invoke(anyType, nil)).(bool); _ = result
+            var result bool = func() bool { value := any(method.Invoke(anyType, nil)); if value == nil { var zero bool; return zero }; return value.(bool) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -160,7 +160,7 @@ func (this *AuthenticationTag) InvalidateSession() int {
             var anyType any = NewAuthenticationHelperFactory().GetInstance(this.PropertiesHashMap, this.PageContext); _ = anyType
             var addressHelperClass reflect.Type = reflect.TypeOf(anyType); _ = addressHelperClass
             var method *Method = addressHelperClass.GetMethod("invalidateSession", nil); _ = method
-            var resultInteger int = any(method.Invoke(anyType, nil)).(int); _ = resultInteger
+            var resultInteger int = func() int { value := any(method.Invoke(anyType, nil)); if value == nil { var zero int; return zero }; return value.(int) }(); _ = resultInteger
             tryControl1, tryResult1 = 1, int(resultInteger); return
             return
         }(); tryControl1 == 1 {
@@ -183,7 +183,7 @@ func (this *AuthenticationTag) IsSessionOld() bool {
             var anyType any = NewAuthenticationHelperFactory().GetInstance(this.PropertiesHashMap, this.PageContext); _ = anyType
             var helperClass reflect.Type = reflect.TypeOf(anyType); _ = helperClass
             var method *Method = helperClass.GetMethod("isSessionOld", nil); _ = method
-            var resultBoolean bool = any(method.Invoke(anyType, nil)).(bool); _ = resultBoolean
+            var resultBoolean bool = func() bool { value := any(method.Invoke(anyType, nil)); if value == nil { var zero bool; return zero }; return value.(bool) }(); _ = resultBoolean
             tryControl1, tryResult1 = 1, resultBoolean; return
             return
         }(); tryControl1 == 1 {
@@ -208,7 +208,7 @@ func (this *AuthenticationTag) IsRoleValid() bool {
             var methodParams []reflect.Type = []reflect.Type{reflect.TypeOf(this.UserName), reflect.TypeOf(this.Password), reflect.TypeOf(this.Roles)}; _ = methodParams
             var method *Method = addressHelperClass.GetMethod("isRoleValid", methodParams); _ = method
             var methodArgs []any = []any{this.UserName, this.Password, this.Roles}; _ = methodArgs
-            var resultBoolean bool = any(method.Invoke(anyType, methodArgs)).(bool); _ = resultBoolean
+            var resultBoolean bool = func() bool { value := any(method.Invoke(anyType, methodArgs)); if value == nil { var zero bool; return zero }; return value.(bool) }(); _ = resultBoolean
             tryControl1, tryResult1 = 1, resultBoolean; return
             return
         }(); tryControl1 == 1 {
@@ -231,7 +231,7 @@ func (this *AuthenticationTag) ValidRole() string {
             var anyType any = NewAuthenticationHelperFactory().GetInstance(this.PropertiesHashMap, this.PageContext); _ = anyType
             var addressHelperClass reflect.Type = reflect.TypeOf(anyType); _ = addressHelperClass
             var method *Method = addressHelperClass.GetMethod("validRole", nil); _ = method
-            var result string = any(method.Invoke(anyType, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(anyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -254,7 +254,7 @@ func (this *AuthenticationTag) InvalidRole() string {
             var anyType any = NewAuthenticationHelperFactory().GetInstance(this.PropertiesHashMap, this.PageContext); _ = anyType
             var addressHelperClass reflect.Type = reflect.TypeOf(anyType); _ = addressHelperClass
             var method *Method = addressHelperClass.GetMethod("invalidRole", nil); _ = method
-            var result string = any(method.Invoke(anyType, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(anyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -279,7 +279,7 @@ func (this *AuthenticationTag) IsAuthenticationSessionValid() bool {
             var methodParams []reflect.Type = []reflect.Type{reflect.TypeOf(this.Roles)}; _ = methodParams
             var method *Method = addressHelperClass.GetMethod("isAuthenticationSessionValid", methodParams); _ = method
             var methodArgs []any = []any{this.Roles}; _ = methodArgs
-            var resultBoolean bool = any(method.Invoke(anyType, methodArgs)).(bool); _ = resultBoolean
+            var resultBoolean bool = func() bool { value := any(method.Invoke(anyType, methodArgs)); if value == nil { var zero bool; return zero }; return value.(bool) }(); _ = resultBoolean
             tryControl1, tryResult1 = 1, resultBoolean; return
             return
         }(); tryControl1 == 1 {
@@ -304,7 +304,7 @@ func (this *AuthenticationTag) ProcessIfNewLogin() bool {
             var methodParams []reflect.Type = []reflect.Type{reflect.TypeOf(this.UserName), reflect.TypeOf(this.Password)}; _ = methodParams
             var method *Method = helperClass.GetMethod("processIfNewLogin", methodParams); _ = method
             var methodArgs []any = []any{this.UserName, this.Password}; _ = methodArgs
-            var resultBoolean bool = any(method.Invoke(anyType, methodArgs)).(bool); _ = resultBoolean
+            var resultBoolean bool = func() bool { value := any(method.Invoke(anyType, methodArgs)); if value == nil { var zero bool; return zero }; return value.(bool) }(); _ = resultBoolean
             tryControl1, tryResult1 = 1, resultBoolean; return
             return
         }(); tryControl1 == 1 {
@@ -327,7 +327,7 @@ func (this *AuthenticationTag) ProcessInvalidation() bool {
             var anyType any = NewAuthenticationHelperFactory().GetInstance(this.PropertiesHashMap, this.PageContext); _ = anyType
             var addressHelperClass reflect.Type = reflect.TypeOf(anyType); _ = addressHelperClass
             var method *Method = addressHelperClass.GetMethod("processInvalidation", nil); _ = method
-            var resultBoolean bool = any(method.Invoke(anyType, nil)).(bool); _ = resultBoolean
+            var resultBoolean bool = func() bool { value := any(method.Invoke(anyType, nil)); if value == nil { var zero bool; return zero }; return value.(bool) }(); _ = resultBoolean
             tryControl1, tryResult1 = 1, resultBoolean; return
             return
         }(); tryControl1 == 1 {
@@ -350,7 +350,7 @@ func (this *AuthenticationTag) DoStartTag() int {
             }()
             var stringUtil *StringUtil = StringUtil_GetInstance(); _ = stringUtil
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
-                var request *HttpServletRequest = any(this.PageContext.GetRequest()).(*HttpServletRequest); _ = request
+                var request *HttpServletRequest = func() *HttpServletRequest { value := any(this.PageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }(); _ = request
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append(" Request URI: ")
                 stringBuffer.Append(request.GetRequestURI())

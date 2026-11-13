@@ -110,8 +110,8 @@ func (this *CreateIconImagesJPanel) Process() {
                     var width int = 0; _ = width
                     var height int = 0; _ = height
                     for index2 := int(0); index2 < size; index2++ {
-                        width = int((any(iconWidthList.Get(index2)).(int)))
-                        height = int((any(iconHeightList.Get(index2)).(int)))
+                        width = int((func() int { value := any(iconWidthList.Get(index2)); if value == nil { var zero int; return zero }; return value.(int) }()))
+                        height = int((func() int { value := any(iconHeightList.Get(index2)); if value == nil { var zero int; return zero }; return value.(int) }()))
                         var generatedBufferedImageArray []*BufferedImage = imageUtil.CreateBufferedImage3(imageProcessorInput.GetBufferedImageArray(), width, height, true); _ = generatedBufferedImageArray
                         var imagePersistanceUtil *ImagePersistanceUtil = ImagePersistanceUtil_GetInstance(); _ = imagePersistanceUtil
                         for index := int(0); index < len(generatedBufferedImageArray); index++ {

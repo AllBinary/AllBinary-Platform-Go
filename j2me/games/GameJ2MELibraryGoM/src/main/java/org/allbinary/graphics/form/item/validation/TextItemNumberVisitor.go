@@ -62,7 +62,7 @@ func NewTextItemNumberVisitor() *TextItemNumberVisitor {
 
 
 func (this *TextItemNumberVisitor) Visit(anyType any) any {
-        var value string = any(anyType).(string); _ = value
+        var value string = func() string { value := any(anyType); if value == nil { var zero string; return zero }; return value.(string) }(); _ = value
         if len(value) < 2 {
             var stringValidationUtil *StringValidationUtil = StringValidationUtil_GetInstance(); _ = stringValidationUtil
             if stringValidationUtil.IsNumber(value) {

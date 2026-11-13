@@ -58,11 +58,11 @@ func GenericProfileCaptureWorkerFactory_GetInstance(genericProfile *GenericProfi
         var vector IBasicArrayList = genericProfile.GetGenericProfileDataWorkerTypeVector(); _ = vector
         var size int = vector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var genericProfileDataWorkerType IGenericProfileDataWorkerType = any(vector.Get(index)).(IGenericProfileDataWorkerType); _ = genericProfileDataWorkerType
+            var genericProfileDataWorkerType IGenericProfileDataWorkerType = func() IGenericProfileDataWorkerType { value := any(vector.Get(index)); if value == nil { var zero IGenericProfileDataWorkerType; return zero }; return value.(IGenericProfileDataWorkerType) }(); _ = genericProfileDataWorkerType
             if genericProfileDataWorkerType == GenericProfileDataWorkerType_SCREEN_CAPTURE {
                 return NewScreenCaptureImagesWorker()
             } else if genericProfileDataWorkerType == GenericProfileDataWorkerType_SAVED_CAPTURE {
-                return NewSavedCaptureImagesWorker(any(genericProfileDataWorkerType).(*SavedCaptureGenericProfileDataWorkerType))
+                return NewSavedCaptureImagesWorker(func() *SavedCaptureGenericProfileDataWorkerType { value := any(genericProfileDataWorkerType); if value == nil { var zero *SavedCaptureGenericProfileDataWorkerType; return zero }; return value.(*SavedCaptureGenericProfileDataWorkerType) }())
             }
         }
         panic(errors.New(fmt.Sprint("No CaptureWorkerInterface specified in GenericProfile")))

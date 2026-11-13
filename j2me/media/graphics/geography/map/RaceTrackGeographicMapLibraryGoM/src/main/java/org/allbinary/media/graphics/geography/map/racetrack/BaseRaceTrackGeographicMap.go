@@ -62,6 +62,14 @@ type IBaseRaceTrackGeographicMap interface {
     GetMiniBasicGeographicMap() IBasicGeographicMap
     GetRaceTrackData() *RaceTrackData
     SetRaceTrackData(raceTrackData *RaceTrackData)
+    GetId() int
+    GetName() string
+    Reset()
+    GetAllBinaryTiledLayer() IAllBinaryTiledLayer
+    GetCellTypeFromMapCellTypeInt(cellTypeId int) int
+    GetCellTypeAt(cellPosition IGeographicMapCellPosition) IGeographicMapCellType
+    GetForegroundBasicColor() *BasicColor
+    GetBackgroundBasicColor() *BasicColor
 }
 
 func (this *BaseRaceTrackGeographicMap) BaseRaceTrackGeographicMap_() *BaseRaceTrackGeographicMap {
@@ -128,5 +136,46 @@ func (this *BaseRaceTrackGeographicMap) GetRaceTrackData() *RaceTrackData {
 
 func (this *BaseRaceTrackGeographicMap) SetRaceTrackData(raceTrackData *RaceTrackData) {
         this.RaceTrackData = raceTrackData
+}
+
+
+func (this *BaseRaceTrackGeographicMap) GetId() int {
+        return this.BasicGeographicMap.GetId()
+}
+
+
+func (this *BaseRaceTrackGeographicMap) GetName() string {
+        return this.BasicGeographicMap.GetName()
+}
+
+
+func (this *BaseRaceTrackGeographicMap) Reset() {
+        this.BasicGeographicMap.Reset()
+}
+
+
+func (this *BaseRaceTrackGeographicMap) GetAllBinaryTiledLayer() IAllBinaryTiledLayer {
+        return this.BasicGeographicMap.GetAllBinaryTiledLayer()
+}
+
+
+func (this *BaseRaceTrackGeographicMap) GetCellTypeFromMapCellTypeInt(cellTypeId int) int {
+        return this.BasicGeographicMap.GetCellTypeFromMapCellTypeInt(cellTypeId)
+}
+
+
+// throws Exception
+func (this *BaseRaceTrackGeographicMap) GetCellTypeAt(cellPosition IGeographicMapCellPosition) IGeographicMapCellType {
+        return this.BasicGeographicMap.GetCellTypeAt(cellPosition)
+}
+
+
+func (this *BaseRaceTrackGeographicMap) GetForegroundBasicColor() *BasicColor {
+        return this.BasicGeographicMap.GetForegroundBasicColor()
+}
+
+
+func (this *BaseRaceTrackGeographicMap) GetBackgroundBasicColor() *BasicColor {
+        return this.BasicGeographicMap.GetBackgroundBasicColor()
 }
 

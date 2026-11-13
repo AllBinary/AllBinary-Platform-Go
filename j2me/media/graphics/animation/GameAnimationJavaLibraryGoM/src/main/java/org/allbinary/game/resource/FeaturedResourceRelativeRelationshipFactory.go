@@ -72,7 +72,7 @@ func (this *FeaturedResourceRelativeRelationshipFactory) GetRelativeRelationship
         var featureReleaseList IBasicArrayList = this.GetList(); _ = featureReleaseList
         var size int = this.GetList().Size(); _ = size
         for index := int(0); index < size; index++ {
-            var featureInterface ResourceRelativeRelationshipFactoryInterface = any(featureReleaseList.BasicArrayList_().ObjectArray[index]).(ResourceRelativeRelationshipFactoryInterface); _ = featureInterface
+            var featureInterface ResourceRelativeRelationshipFactoryInterface = func() ResourceRelativeRelationshipFactoryInterface { value := any(featureReleaseList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero ResourceRelativeRelationshipFactoryInterface; return zero }; return value.(ResourceRelativeRelationshipFactoryInterface) }(); _ = featureInterface
             if featureInterface.IsFeature() {
                 var list IBasicArrayList = featureInterface.GetResourceRelativeRelationshipList(resource); _ = list
                 if list != this.BasicArrayListUtil.GetImmutableInstance() {
@@ -90,7 +90,7 @@ func (this *FeaturedResourceRelativeRelationshipFactory) Duplicate(list IBasicAr
         var newList IBasicArrayList = NewBasicArrayListD(); _ = newList
         var size int = list.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var relativeRelationship IRelativeRelationship = any(list.BasicArrayList_().ObjectArray[index]).(IRelativeRelationship); _ = relativeRelationship
+            var relativeRelationship IRelativeRelationship = func() IRelativeRelationship { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IRelativeRelationship; return zero }; return value.(IRelativeRelationship) }(); _ = relativeRelationship
             newList.Add(NewRelativeLayerRelationship(layer, pointFactory.CreateXY(relativeRelationship.GetX(), relativeRelationship.GetY()), BasicArrayListUtil_GetInstance().GetImmutableInstance()))
         }
         return newList

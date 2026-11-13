@@ -75,7 +75,7 @@ func (this *StoreFrontsTag) GenerateSelect() string {
             }()
             var anyType any = this.GetTagHelperFactoryInterface().GetInstance(this.GetPropertiesHashMap(), this.PageContext); _ = anyType
             var method *Method = reflect.TypeOf(anyType).GetMethod("generateSelect", nil); _ = method
-            var result string = any(method.Invoke(anyType, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(anyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -97,7 +97,7 @@ func (this *StoreFrontsTag) Install() string {
             }()
             var anyType any = this.GetTagRequestHelperFactoryInterface().GetInstance(this.GetPropertiesHashMap(), this.PageContext); _ = anyType
             var method *Method = reflect.TypeOf(anyType).GetMethod("install", nil); _ = method
-            var result string = any(method.Invoke(anyType, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(anyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -119,7 +119,7 @@ func (this *StoreFrontsTag) SendStoreCreatedEmails() string {
             }()
             var anyType any = this.GetTagRequestHelperFactoryInterface().GetInstance(this.GetPropertiesHashMap(), this.PageContext); _ = anyType
             var method *Method = reflect.TypeOf(anyType).GetMethod("sendStoreCreatedEmails", nil); _ = method
-            var result string = any(method.Invoke(anyType, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(anyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -141,7 +141,7 @@ func (this *StoreFrontsTag) DoStartTag() int {
                 }
             }()
             if this.IsEnabled() {
-                if this.GetCommand() != nil {
+                if this.GetCommand() != "" {
                     var storeFrontData *StoreFrontData = StoreFrontData_GetInstance(); _ = storeFrontData
                     if strings.Compare(this.GetCommand(), storeFrontData.SELECT) == 0 {
                         this.PageContext.GetOut().Print(this.GenerateSelect())

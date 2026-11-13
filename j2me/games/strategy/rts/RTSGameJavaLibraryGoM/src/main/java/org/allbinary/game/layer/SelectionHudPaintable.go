@@ -121,7 +121,7 @@ func NewSelectionHudPaintable() *SelectionHudPaintable {
 
 func (this *SelectionHudPaintable) UpdateMeasurement(graphics IGraphics) {
         var commonButtons *CommonButtons = CommonButtons_GetInstance(); _ = commonButtons
-        var font Font = graphics.GetFont(); _ = font
+        var font *Font = graphics.GetFont(); _ = font
         this.SetHeight(commonButtons.STANDARD_BUTTON_SIZE + font.GetHeight())
         this.MyFontProcessor = MyFontProcessor_GetInstance()
 }

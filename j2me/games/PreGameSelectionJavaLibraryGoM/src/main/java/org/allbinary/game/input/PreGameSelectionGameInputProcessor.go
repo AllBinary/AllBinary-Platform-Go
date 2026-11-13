@@ -65,32 +65,7 @@ func (this *PreGameSelectionGameInputProcessor) initFields() {
     
     
     
-    this.AbRunnable = /* Java anonymous class body: implement it as a named type
-        
-
-    func (this *PreGameSelectionGameInputProcessor) Run() {
-            if tryControl1 := func() (tryControl1 int) {
-                defer func() {
-                    if recovered := recover(); recovered != nil {
-                        e := Java_ToError(recovered)
-                        _ = e
-                this.SetRunning(false)
-                var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
-                var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-                logUtil.Put(commonStrings.EXCEPTION, this, commonStrings.RUN, e)
-                    }
-                }()
-                this.SetRunning(true)
-                SecondaryPlayerQueueFactory_GetInstance().Add(SelectSound_GetInstance())
-                this.GameCanvas.SetGameState(this.NextGameState)
-                GameKeyEventHandler_GetInstance().RemoveListener(this.GetPlayerGameInput())
-                this.SetRunning(false)
-                return
-            }(); tryControl1 == 1 {
-                return
-            }
-    }
-*/ NewABRunnable()
+    this.AbRunnable = NewPreGameSelectionRunnable(this, this)
 }
 
 
@@ -164,4 +139,49 @@ func (this *PreGameSelectionGameInputProcessor) GetName() string {
 func (this *PreGameSelectionGameInputProcessor) GetPlayerGameInput() IPlayerGameInput {
         return this.PlayerGameInput
 }
+
+type PreGameSelectionRunnable struct {
+    Outer *PreGameSelectionGameInputProcessor
+    ABRunnable
+    InputProcessor *PreGameSelectionGameInputProcessor
+}
+
+
+func (this *PreGameSelectionRunnable) initFields() {
+        
+}
+    
+
+    func NewPreGameSelectionRunnable(outer *PreGameSelectionGameInputProcessor, inputProcessor *PreGameSelectionGameInputProcessor) *PreGameSelectionRunnable {
+        this := &PreGameSelectionRunnable{}
+        this.Outer = outer
+        this.ABRunnable = *NewABRunnable()
+        this.initFields()
+            this.InputProcessor = inputProcessor
+        return this
+    }
+    
+
+    func (this *PreGameSelectionRunnable) Run() {
+            if tryControl1 := func() (tryControl1 int) {
+                defer func() {
+                    if recovered := recover(); recovered != nil {
+                        e := Java_ToError(recovered)
+                        _ = e
+                this.SetRunning(false)
+                var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
+                var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
+                logUtil.Put(commonStrings.EXCEPTION, this, commonStrings.RUN, e)
+                    }
+                }()
+                this.SetRunning(true)
+                SecondaryPlayerQueueFactory_GetInstance().Add(SelectSound_GetInstance())
+                this.InputProcessor.GameCanvas.SetGameState(this.InputProcessor.NextGameState)
+                GameKeyEventHandler_GetInstance().RemoveListener(this.InputProcessor.GetPlayerGameInput())
+                this.SetRunning(false)
+                return
+            }(); tryControl1 == 1 {
+                return
+            }
+    }
 

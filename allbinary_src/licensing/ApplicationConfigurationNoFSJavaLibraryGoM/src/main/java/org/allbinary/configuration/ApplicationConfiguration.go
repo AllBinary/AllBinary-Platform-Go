@@ -49,7 +49,7 @@ func ApplicationConfiguration_GetInstance() *ApplicationConfiguration {
         if ApplicationConfiguration_Instance == NullUtil_GetInstance().NULL_OBJECT {
             ApplicationConfiguration_Instance = NewApplicationConfiguration()
         }
-        return any(ApplicationConfiguration_Instance).(*ApplicationConfiguration)
+        return func() *ApplicationConfiguration { value := any(ApplicationConfiguration_Instance); if value == nil { var zero *ApplicationConfiguration; return zero }; return value.(*ApplicationConfiguration) }()
 }
 
 
@@ -68,7 +68,7 @@ func NewApplicationConfiguration() *ApplicationConfiguration {
             this.Read()
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }

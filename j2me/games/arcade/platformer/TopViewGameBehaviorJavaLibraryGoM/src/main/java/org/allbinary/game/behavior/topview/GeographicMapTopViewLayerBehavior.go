@@ -53,7 +53,7 @@ type IGeographicMapTopViewLayerBehavior interface {
     GetGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(geographicMapInterfaceArray []IBasicGeographicMap, geographicMapCellTypeArray []IGeographicMapCellType, velocityProperties *VelocityProperties, layer IAllBinaryLayer, x int, y int) IGeographicMapCellPosition
     GetGeographicMapCellPositionIfNotSolidBlockOrOffMap(geographicMapInterfaceArray []IBasicGeographicMap, geographicMapCellTypeArray []IGeographicMapCellType, geographicMapCellPosition IGeographicMapCellPosition, velocityProperties *VelocityProperties, layer IAllBinaryLayer) IGeographicMapCellPosition
     GetGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap(geographicMapInterfaceArray []IBasicGeographicMap, geographicMapCellTypeArray []IGeographicMapCellType, geographicMapCellPositionList IBasicArrayList, velocityProperties *VelocityProperties, layer IAllBinaryLayer) IGeographicMapCellPosition
-    Gravity(velocityProperties *VelocityProperties, geographicMapInterfaceArray []IBasicGeographicMap, geographicMapCellTypeArray []IGeographicMapCellType, geographicMapCellPosition IGeographicMapCellPosition)
+    Gravity_Java(velocityProperties *VelocityProperties, geographicMapInterfaceArray []IBasicGeographicMap, geographicMapCellTypeArray []IGeographicMapCellType, geographicMapCellPosition IGeographicMapCellPosition)
     Left(geographicMapInterfaceArray []IBasicGeographicMap, geographicMapCellTypeArray []IGeographicMapCellType, velocityProperties *VelocityProperties, layer IAllBinaryLayer)
     Move(geographicMapInterfaceArray []IBasicGeographicMap, geographicMapCellTypeArray []IGeographicMapCellType, velocityProperties *VelocityProperties, layer IAllBinaryLayer, x int, y int) bool
     MoveAndLand(geographicMapInterfaceArray []IBasicGeographicMap, geographicMapCellTypeArray []IGeographicMapCellType, geographicMapCellPosition IGeographicMapCellPosition, velocityProperties *VelocityProperties, layer IAllBinaryLayer, x int, y int)
@@ -94,7 +94,7 @@ func (this *GeographicMapTopViewLayerBehavior) GetGeographicMapCellPositionFromL
 
 
 // throws Exception
-func (this *GeographicMapTopViewLayerBehavior) Gravity(velocityProperties *VelocityProperties, geographicMapInterfaceArray []IBasicGeographicMap, geographicMapCellTypeArray []IGeographicMapCellType, geographicMapCellPosition IGeographicMapCellPosition) {
+func (this *GeographicMapTopViewLayerBehavior) Gravity_Java(velocityProperties *VelocityProperties, geographicMapInterfaceArray []IBasicGeographicMap, geographicMapCellTypeArray []IGeographicMapCellType, geographicMapCellPosition IGeographicMapCellPosition) {
 }
 
 
@@ -123,7 +123,7 @@ func (this *GeographicMapTopViewLayerBehavior) HasSolidBlock(geographicMapInterf
         var size int = len(geographicMapInterfaceArray); _ = size
         var basicTopViewGeographicMapCellTypeFactory *BasicTopViewGeographicMapCellTypeFactory; _ = basicTopViewGeographicMapCellTypeFactory
         for index := int(0); index < size; index++ {
-            basicTopViewGeographicMapCellTypeFactory = any(geographicMapInterfaceArray[index].GetGeographicMapCellTypeFactory()).(*BasicTopViewGeographicMapCellTypeFactory)
+            basicTopViewGeographicMapCellTypeFactory = func() *BasicTopViewGeographicMapCellTypeFactory { value := any(geographicMapInterfaceArray[index].GetGeographicMapCellTypeFactory()); if value == nil { var zero *BasicTopViewGeographicMapCellTypeFactory; return zero }; return value.(*BasicTopViewGeographicMapCellTypeFactory) }()
             if basicTopViewGeographicMapCellTypeFactory.BLOCK_CELL_TYPE.IsType(geographicMapCellTypeArray[index]) {
                 return true
             }
@@ -136,7 +136,7 @@ func (this *GeographicMapTopViewLayerBehavior) IsOffMap(geographicMapInterfaceAr
         var size int = len(geographicMapInterfaceArray); _ = size
         var basicTopViewGeographicMapCellTypeFactory *BasicTopViewGeographicMapCellTypeFactory; _ = basicTopViewGeographicMapCellTypeFactory
         for index := int(0); index < size; index++ {
-            basicTopViewGeographicMapCellTypeFactory = any(geographicMapInterfaceArray[index].GetGeographicMapCellTypeFactory()).(*BasicTopViewGeographicMapCellTypeFactory)
+            basicTopViewGeographicMapCellTypeFactory = func() *BasicTopViewGeographicMapCellTypeFactory { value := any(geographicMapInterfaceArray[index].GetGeographicMapCellTypeFactory()); if value == nil { var zero *BasicTopViewGeographicMapCellTypeFactory; return zero }; return value.(*BasicTopViewGeographicMapCellTypeFactory) }()
             if basicTopViewGeographicMapCellTypeFactory.OFF_MAP_CELL_TYPE.IsType(geographicMapCellTypeArray[index]) {
                 return true
             }

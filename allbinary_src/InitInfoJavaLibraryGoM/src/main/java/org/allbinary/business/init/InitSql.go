@@ -54,7 +54,7 @@ type InitSql struct {
     Userid string
     Password string
     TableName string
-    Conn IConnection
+    Conn *Connection
     UseridAndPassword bool
     SUCCESS_SQL_STATEMENT string
     FAILED_SQL_STATEMENT string
@@ -205,8 +205,8 @@ func (this *InitSql) GetRow(keysAndValues *HashMap) *HashMap {
             var keyArray []any = set.ToArray(); _ = keyArray
             var size int = len(keyArray); _ = size
             for i := int(0); i < size; i++ {
-                var key string = any(keyArray[i]).(string); _ = key
-                var value string = any(keysAndValues.Get(key)).(string); _ = value
+                var key string = func() string { value := any(keyArray[i]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = key
+                var value string = func() string { value := any(keysAndValues.Get(key)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = value
                 stringBuffer.Append(key)
                 stringBuffer.Append(this.SqlStrings.EQUAL_QUOTE)
                 stringBuffer.Append(this.GetValue(value))
@@ -269,7 +269,7 @@ func (this *InitSql) UpdateWhere(key string, value string, updatedKeyValuePairs 
                 stringBuffer.Append(this.CommonSeps.SPACE)
                 stringBuffer.Append(columnName)
                 stringBuffer.Append(this.EQUAL_QUOTE)
-                var columnValue string = any(updatedKeyValuePairs.Get(columnName)).(string); _ = columnValue
+                var columnValue string = func() string { value := any(updatedKeyValuePairs.Get(columnName)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = columnValue
                 if columnValue == "" {
                     columnValue = this.StringUtil.EMPTY_STRING
                 } else {
@@ -314,11 +314,11 @@ func (this *InitSql) Insert(values IBasicArrayList) {
             }()
             var size int = values.Size(); _ = size
             for i := int(0); i < size - 1; i++ {
-                var value string = this.GetValue(any(values.Get(i)).(string)); _ = value
+                var value string = this.GetValue(func() string { value := any(values.Get(i)); if value == nil { var zero string; return zero }; return value.(string) }()); _ = value
                 stringBuffer.Append(value)
                 stringBuffer.Append(this.SqlStrings.SINGLE_QUOTE_COMMA_SEP)
             }
-            var value string = this.GetValue(any(values.Get(values.Size() - 1)).(string)); _ = value
+            var value string = this.GetValue(func() string { value := any(values.Get(values.Size() - 1)); if value == nil { var zero string; return zero }; return value.(string) }()); _ = value
             stringBuffer.Append(value)
             stringBuffer.Append(this.INSERT_END)
             var sqlStatement string = fmt.Sprint(stringBuffer); _ = sqlStatement
@@ -414,7 +414,7 @@ func (this *InitSql) Initialize() {
                         e := Java_ToError(recovered)
                         _ = e
                 if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGERROR) {
-                    PreLogUtil_PutOE("LoadDriver Failed: " + fmt.Sprint(this.DatabaseConnectionInfoInterface.GetJdbcDriver()), this.INIT_SQL, "initialize()", e)
+                    PreLogUtil_PutOE("LoadDriver Failed: " + this.DatabaseConnectionInfoInterface.GetJdbcDriver(), this.INIT_SQL, "initialize()", e)
                 }
                 panic(e)
                     }

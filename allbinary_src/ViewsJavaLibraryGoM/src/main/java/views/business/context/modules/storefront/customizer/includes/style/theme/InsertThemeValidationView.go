@@ -101,7 +101,7 @@ func (this *InsertThemeValidationView) IsValid() bool {
             this.ValidationInterface = themeValidation.GetCssStyleValidation()
             isValid = this.ValidationInterface.IsValid()
             if isValid == true {
-                CustomizerUtil_GetInstance().Insert(this.GetTransformInfoInterface(), any(this.ValidationInterface).(DomNodeInterface))
+                CustomizerUtil_GetInstance().Insert(this.GetTransformInfoInterface(), func() DomNodeInterface { value := any(this.ValidationInterface); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
             }
             tryControl1, tryResult1 = 1, isValid; return
             return
@@ -163,5 +163,11 @@ func (this *InsertThemeValidationView) View() string {
             return tryResult1
         }
         panic("unreachable")
+}
+
+
+// throws Exception
+func (this *InsertThemeValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.ThemeCustomizerView.GetTransformInfoInterface()
 }
 

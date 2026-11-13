@@ -44,7 +44,7 @@ var _ = unicode.IsDigit
 
 type AbBasicCrypt struct {
     Cipher *Cipher
-    SecretKey *SecretKey
+    SecretKey SecretKey
     Algorithm string
     Key []int8
 }
@@ -73,11 +73,11 @@ func NewAbBasicCrypt(algorithm string, key string) *AbBasicCrypt {
                 }
             }()
             this.Algorithm = algorithm
-            this.Key = key.GetBytes()
+            this.Key = Java_GetBytes(key)
             this.Init()
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }
@@ -95,7 +95,7 @@ func (this *AbBasicCrypt) Init() {
             }()
             var sunJce *Provider = NewSunJCE(); _ = sunJce
             Security_AddProvider(sunJce)
-            var keySpec *KeySpec = KeySpecFactory_GetInstance().GetInstance(this.Algorithm, this.Key); _ = keySpec
+            var keySpec KeySpec = KeySpecFactory_GetInstance().GetInstance(this.Algorithm, this.Key); _ = keySpec
             var keyFactory *SecretKeyFactory = SecretKeyFactory_GetInstance(this.Algorithm); _ = keyFactory
             this.SecretKey = keyFactory.GenerateSecret(keySpec)
             this.Cipher = Cipher_GetInstance(this.Algorithm)

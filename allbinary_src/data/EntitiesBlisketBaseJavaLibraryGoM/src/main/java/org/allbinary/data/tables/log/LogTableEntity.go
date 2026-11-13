@@ -72,7 +72,33 @@ func (this *LogTableEntity) CreateTableStatement() string {
 }
 
 
-func (this *LogTableEntity) CreateTable() string {
+func (this *LogTableEntity) CreateTable_Java() string {
         return this.AbSqlBean.CreateTable(this.CreateTableStatement())
+}
+
+
+func (this *LogTableEntity) DeleteWhere_1(key string, value string) {
+        this.AbSqlBean.DeleteWhere(key, value)
+}
+
+// Java overloads of LogTableEntity.deleteWhere
+func (this *LogTableEntity) DeleteWhere(args ...any) {
+    for pass := 0; pass < 2; pass++ {
+        if len(args) == 2 && Java_IsArg[string](args[0], pass) && Java_IsArg[string](args[1], pass) {
+            this.DeleteWhere_1(Java_Arg[string](args[0]), Java_Arg[string](args[1]))
+            return
+        }
+    }
+    this.AbSqlBean.DeleteWhere(args...)
+}
+
+
+func (this *LogTableEntity) Insert(values IBasicArrayList) {
+        this.AbSqlBean.Insert(values)
+}
+
+
+func (this *LogTableEntity) DropTable() string {
+        return this.AbSqlBean.DropTable()
 }
 

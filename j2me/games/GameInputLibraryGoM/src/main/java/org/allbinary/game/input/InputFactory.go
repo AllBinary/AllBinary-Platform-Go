@@ -69,7 +69,7 @@ func InputFactory_GetInstance() *InputFactory {
         if InputFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
             InputFactory_Instance = NewInputFactory()
         }
-        return any(InputFactory_Instance).(*InputFactory)
+        return func() *InputFactory { value := any(InputFactory_Instance); if value == nil { var zero *InputFactory; return zero }; return value.(*InputFactory) }()
 }
 
 

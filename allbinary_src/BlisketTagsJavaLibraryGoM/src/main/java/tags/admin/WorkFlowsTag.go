@@ -66,7 +66,7 @@ func (this *WorkFlowsTag) DoStartTag() int {
             tryControl1, tryResult1 = 1, StoreValidationTransformTag_SKIP_BODY; return
                 }
             }()
-            if this.GetCommand() != nil {
+            if this.GetCommand() != "" {
                 if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.NEW) == 0 {
                     this.SetName("New WorkFlow View")
                     this.SetObjectFile("views.admin.workflow.NewView")
@@ -94,7 +94,7 @@ func (this *WorkFlowsTag) DoStartTag() int {
                 } else if strings.Compare(this.GetCommand(), this.CommonStrings.CREATE) == 0 {
                     panic(errors.New(fmt.Sprint("View not implemented")))
                 } else {
-                    panic(errors.New(fmt.Sprint("No Such View Command: " + fmt.Sprint(this.GetCommand()))))
+                    panic(errors.New(fmt.Sprint("No Such View Command: " + this.GetCommand())))
                 }
                 tryControl1, tryResult1 = 1, this.StoreValidationTransformTag.DoStartTag(); return
             }

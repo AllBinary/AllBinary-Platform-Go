@@ -80,14 +80,14 @@ func NewInputRobotFactory() *InputRobotFactory {
             var screens []*GraphicsDevice = graphenv.GetScreenDevices(); _ = screens
             var inputRobotInterface InputRobotInterface; _ = inputRobotInterface
             for i := int(0); i < len(screens); i++ {
-                inputRobotInterface = any(NewInputRobot(screens[i])).(InputRobotInterface)
+                inputRobotInterface = func() InputRobotInterface { value := any(NewInputRobot(screens[i])); if value == nil { var zero InputRobotInterface; return zero }; return value.(InputRobotInterface) }()
                 this.LogUtil.PutF("Adding Robot: " + inputRobotInterface.GetName(), this, "getRobots")
                 this.Get().(*ABHashtable).Put(inputRobotInterface.GetName(), inputRobotInterface)
             }
             this.LogUtil.PutF("Number Of Robots: " + fmt.Sprint(this.Hashtable.Size()), this, "getRobots")
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }
@@ -125,7 +125,7 @@ func (this *InputRobotFactory) LoadLibraries() {
         var nameArray []any = set.ToArray(); _ = nameArray
         var size int = len(nameArray); _ = size
         for index := int(0); index < size; index++ {
-            var inputRobotInterface InputRobotInterface = InputRobotFactory_GetInstance().Get(any(nameArray[index]).(string)).(InputRobotInterface); _ = inputRobotInterface
+            var inputRobotInterface InputRobotInterface = InputRobotFactory_GetInstance().Get(func() string { value := any(nameArray[index]); if value == nil { var zero string; return zero }; return value.(string) }()).(InputRobotInterface); _ = inputRobotInterface
             InputRobotFactory_LoadLibrary(inputRobotInterface)
         }
 }
@@ -137,7 +137,7 @@ func InputRobotFactory_LoadLibraries(collection Collection) {
         logUtil.PutF("Loading Libraries", "InputRobotFactory", "loadLibraries")
         var iterator Iterator = collection.Iterator(); _ = iterator
         for iterator.HasNext() {
-            InputRobotFactory_LoadLibrary(any(iterator.Next()).(InputRobotInterface))
+            InputRobotFactory_LoadLibrary(func() InputRobotInterface { value := any(iterator.Next()); if value == nil { var zero InputRobotInterface; return zero }; return value.(InputRobotInterface) }())
         }
 }
 
@@ -147,7 +147,7 @@ func InputRobotFactory_LoadLibrary(inputRobotInterface InputRobotInterface) {
         var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
         if InterfaceUtil_IsImplemented(reflect.TypeOf((*SecuredNativeLibraryInterface)(nil)).Elem(), inputRobotInterface) {
             logUtil.PutF("Loading Library: " + inputRobotInterface.GetName(), "InputRobotFactory", "loadLibraries")
-            var securedNativeLibraryInterface SecuredNativeLibraryInterface = any(inputRobotInterface).(SecuredNativeLibraryInterface); _ = securedNativeLibraryInterface
+            var securedNativeLibraryInterface SecuredNativeLibraryInterface = func() SecuredNativeLibraryInterface { value := any(inputRobotInterface); if value == nil { var zero SecuredNativeLibraryInterface; return zero }; return value.(SecuredNativeLibraryInterface) }(); _ = securedNativeLibraryInterface
             securedNativeLibraryInterface.Load()
         }
 }
@@ -161,10 +161,10 @@ func (this *InputRobotFactory) UnloadLibraries() {
         var inputRobotArray []any = set.ToArray(); _ = inputRobotArray
         var size int = len(inputRobotArray); _ = size
         for index := int(0); index < size; index++ {
-            inputRobotInterface = this.Get(any(inputRobotArray[index]).(string)).(InputRobotInterface)
+            inputRobotInterface = this.Get(func() string { value := any(inputRobotArray[index]); if value == nil { var zero string; return zero }; return value.(string) }()).(InputRobotInterface)
             if InterfaceUtil_IsImplemented(reflect.TypeOf((*SecuredNativeLibraryInterface)(nil)).Elem(), inputRobotInterface) {
                 this.LogUtil.PutF("Unloading Library: " + inputRobotInterface.GetName(), this, "unloadLibraries")
-                var securedNativeLibraryInterface SecuredNativeLibraryInterface = any(inputRobotInterface).(SecuredNativeLibraryInterface); _ = securedNativeLibraryInterface
+                var securedNativeLibraryInterface SecuredNativeLibraryInterface = func() SecuredNativeLibraryInterface { value := any(inputRobotInterface); if value == nil { var zero SecuredNativeLibraryInterface; return zero }; return value.(SecuredNativeLibraryInterface) }(); _ = securedNativeLibraryInterface
                 securedNativeLibraryInterface.Unload()
             }
         }
@@ -192,6 +192,6 @@ func (this *InputRobotFactory) Get(args ...any) any {
 
 func (this *InputRobotFactory) Get_2(name string) InputRobotInterface {
         this.LogUtil.PutF("Getting Robot: " + name, this, "getRobots")
-        return any(this.Hashtable.Get(name)).(InputRobotInterface)
+        return func() InputRobotInterface { value := any(this.Hashtable.Get(name)); if value == nil { var zero InputRobotInterface; return zero }; return value.(InputRobotInterface) }()
 }
 

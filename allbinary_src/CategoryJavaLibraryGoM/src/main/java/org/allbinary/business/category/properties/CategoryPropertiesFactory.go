@@ -76,7 +76,7 @@ func NewCategoryPropertiesFactory(args ...any) *CategoryPropertiesFactory {
 func NewCategoryPropertiesFactory_1(name string) *CategoryPropertiesFactory {
     this := &CategoryPropertiesFactory{}
     this.initFields()
-        this.CategoryPropertiesInterface = any(NewCategoryProperties(name)).(CategoryPropertiesInterface)
+        this.CategoryPropertiesInterface = func() CategoryPropertiesInterface { value := any(NewCategoryProperties(name)); if value == nil { var zero CategoryPropertiesInterface; return zero }; return value.(CategoryPropertiesInterface) }()
     return this
 }
 
@@ -84,7 +84,7 @@ func NewCategoryPropertiesFactory_1(name string) *CategoryPropertiesFactory {
 func NewCategoryPropertiesFactory_2(node *Node) *CategoryPropertiesFactory {
     this := &CategoryPropertiesFactory{}
     this.initFields()
-        this.CategoryPropertiesInterface = any(NewCategoryProperties(node)).(CategoryPropertiesInterface)
+        this.CategoryPropertiesInterface = func() CategoryPropertiesInterface { value := any(NewCategoryProperties(node)); if value == nil { var zero CategoryPropertiesInterface; return zero }; return value.(CategoryPropertiesInterface) }()
     return this
 }
 
@@ -92,7 +92,7 @@ func NewCategoryPropertiesFactory_2(node *Node) *CategoryPropertiesFactory {
 func NewCategoryPropertiesFactory_3(categoryPropertiesHashMap *HashMap) *CategoryPropertiesFactory {
     this := &CategoryPropertiesFactory{}
     this.initFields()
-        this.CategoryPropertiesInterface = any(NewCategoryProperties(categoryPropertiesHashMap)).(CategoryPropertiesInterface)
+        this.CategoryPropertiesInterface = func() CategoryPropertiesInterface { value := any(NewCategoryProperties(categoryPropertiesHashMap)); if value == nil { var zero CategoryPropertiesInterface; return zero }; return value.(CategoryPropertiesInterface) }()
     return this
 }
 
@@ -110,7 +110,7 @@ func (this *CategoryPropertiesFactory) GetInstance() CategoryPropertiesInterface
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            tryControl1, tryResult1 = 1, any(this.CategoryPropertiesInterface).(CategoryPropertiesInterface); return
+            tryControl1, tryResult1 = 1, func() CategoryPropertiesInterface { value := any(this.CategoryPropertiesInterface); if value == nil { var zero CategoryPropertiesInterface; return zero }; return value.(CategoryPropertiesInterface) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1

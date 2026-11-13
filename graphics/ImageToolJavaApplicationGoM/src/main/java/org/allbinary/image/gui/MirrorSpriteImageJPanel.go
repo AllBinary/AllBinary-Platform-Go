@@ -123,7 +123,7 @@ func (this *MirrorSpriteImageJPanel) Process() {
                             logUtil.PutF("Renamed File: " + filePath, this, this.CommonStrings.RUN)
                             file = NewFile(filePath)
                         }
-                        var isWritten bool = ImageIO_Write(any(this.Result).(*RenderedImage), this.ImageStrings.PNG, file); _ = isWritten
+                        var isWritten bool = ImageIO_Write(func() *RenderedImage { value := any(this.Result); if value == nil { var zero *RenderedImage; return zero }; return value.(*RenderedImage) }(), this.ImageStrings.PNG, file); _ = isWritten
                         logUtil.PutF("File: " + fmt.Sprint(file) + " Wrote: " + fmt.Sprint(isWritten), this, this.CommonStrings.RUN)
                     }
                     return

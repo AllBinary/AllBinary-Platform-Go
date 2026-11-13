@@ -75,18 +75,18 @@ func (this *ImageModifierUtil) SetBasicColorP(basicColor *BasicColor) {
 func (this *ImageModifierUtil) SetColor(unusedOriginalImage IImage, image IImage, imageIndex int, basicColor *BasicColor) {
         var newBufferedImage IImage; _ = newBufferedImage
         if image.IsMutable() {
-            var swtImage *SwtMutableImage = any(image).(*SwtMutableImage); _ = swtImage
-            newBufferedImage = any(swtImage.GetImage()).(IImage)
+            var swtImage *SwtMutableImage = func() *SwtMutableImage { value := any(image); if value == nil { var zero *SwtMutableImage; return zero }; return value.(*SwtMutableImage) }(); _ = swtImage
+            newBufferedImage = func() IImage { value := any(swtImage.GetImage()); if value == nil { var zero IImage; return zero }; return value.(IImage) }()
         } else {
-            var swtImage *SwtImmutableImage = any(image).(*SwtImmutableImage); _ = swtImage
-            newBufferedImage = any(swtImage.GetImage()).(IImage)
+            var swtImage *SwtImmutableImage = func() *SwtImmutableImage { value := any(image); if value == nil { var zero *SwtImmutableImage; return zero }; return value.(*SwtImmutableImage) }(); _ = swtImage
+            newBufferedImage = func() IImage { value := any(swtImage.GetImage()); if value == nil { var zero IImage; return zero }; return value.(IImage) }()
         }
         var r int16 = basicColor.Red; _ = r
         var g int16 = basicColor.Green; _ = g
         var b int16 = basicColor.Blue; _ = b
         var width int = image.GetWidth(); _ = width
         var height int = image.GetHeight(); _ = height
-        var imageData *ImageData = newBufferedImage.GetImageData(); _ = imageData
+        var imageData *EclipseImageData = newBufferedImage.GetImageData(); _ = imageData
         if imageData.Depth == 24 {
             var rx int; _ = rx
             var gx int; _ = gx
@@ -112,7 +112,7 @@ func (this *ImageModifierUtil) SetColor(unusedOriginalImage IImage, image IImage
 func (this *ImageModifierUtil) ChangeColor(unusedOriginalImage IImage, image IImage, imageIndex int, basicColor *BasicColor) {
         if this.Features.IsFeature(OpenGLFeatureFactory_GetInstance().OPENGL) {
             if image.GetType() >= OpenGLESImage_TYPE {
-                var openGLESImage IOpenGLESImage = (any(image).(IOpenGLESImage)); _ = openGLESImage
+                var openGLESImage IOpenGLESImage = (func() IOpenGLESImage { value := any(image); if value == nil { var zero IOpenGLESImage; return zero }; return value.(IOpenGLESImage) }()); _ = openGLESImage
                 openGLESImage.OpenGLESImage_().ImageProcessor = ModifierOpenGLESImageProcessor_GetInstance()
                 openGLESImage.OpenGLESImage_().OpenGLESImageProperties.Redf = basicColor.GetRedComponent()
                 openGLESImage.OpenGLESImage_().OpenGLESImageProperties.Greenf = basicColor.GetGreenComponent()
@@ -122,11 +122,11 @@ func (this *ImageModifierUtil) ChangeColor(unusedOriginalImage IImage, image IIm
         }
         var newBufferedImage IImage; _ = newBufferedImage
         if image.IsMutable() {
-            var swtImage *SwtMutableImage = any(image).(*SwtMutableImage); _ = swtImage
-            newBufferedImage = any(swtImage.GetImage()).(IImage)
+            var swtImage *SwtMutableImage = func() *SwtMutableImage { value := any(image); if value == nil { var zero *SwtMutableImage; return zero }; return value.(*SwtMutableImage) }(); _ = swtImage
+            newBufferedImage = func() IImage { value := any(swtImage.GetImage()); if value == nil { var zero IImage; return zero }; return value.(IImage) }()
         } else {
-            var swtImage *SwtImmutableImage = any(image).(*SwtImmutableImage); _ = swtImage
-            newBufferedImage = any(swtImage.GetImage()).(IImage)
+            var swtImage *SwtImmutableImage = func() *SwtImmutableImage { value := any(image); if value == nil { var zero *SwtImmutableImage; return zero }; return value.(*SwtImmutableImage) }(); _ = swtImage
+            newBufferedImage = func() IImage { value := any(swtImage.GetImage()); if value == nil { var zero IImage; return zero }; return value.(IImage) }()
         }
         var MAX float32 = 255.0; _ = MAX
         var r float32 = (float32(basicColor.Red)) / MAX; _ = r
@@ -135,7 +135,7 @@ func (this *ImageModifierUtil) ChangeColor(unusedOriginalImage IImage, image IIm
         var rx int; _ = rx
         var gx int; _ = gx
         var bx int; _ = bx
-        var imageData *ImageData = newBufferedImage.GetImageData(); _ = imageData
+        var imageData *EclipseImageData = newBufferedImage.GetImageData(); _ = imageData
         if imageData.Depth == 24 {
             var size int = len(imageData.Data); _ = size
             for index := int(0); index < size; index += 4 {
@@ -156,7 +156,7 @@ func (this *ImageModifierUtil) ChangeColor(unusedOriginalImage IImage, image IIm
 func (this *ImageModifierUtil) SetAlpha(unusedOriginalImage IImage, image IImage, imageIndex int, alphaInt int) {
         if this.Features.IsFeature(OpenGLFeatureFactory_GetInstance().OPENGL) {
             if image.GetType() >= OpenGLESImage_TYPE {
-                var openGLESImage IOpenGLESImage = (any(image).(IOpenGLESImage)); _ = openGLESImage
+                var openGLESImage IOpenGLESImage = (func() IOpenGLESImage { value := any(image); if value == nil { var zero IOpenGLESImage; return zero }; return value.(IOpenGLESImage) }()); _ = openGLESImage
                 openGLESImage.OpenGLESImage_().ImageProcessor = ModifierOpenGLESImageProcessor_GetInstance()
                 openGLESImage.OpenGLESImage_().OpenGLESImageProperties.Alphaf = (float32(alphaInt)) / 255
                 return
@@ -170,11 +170,11 @@ func (this *ImageModifierUtil) SetAlphaSWT(image IImage, alphaInt int) {
         var alpha int8 = int8(alphaInt); _ = alpha
         var newBufferedImage IImage; _ = newBufferedImage
         if image.IsMutable() {
-            var swtImage *SwtMutableImage = any(image).(*SwtMutableImage); _ = swtImage
-            newBufferedImage = any(swtImage.GetImage()).(IImage)
+            var swtImage *SwtMutableImage = func() *SwtMutableImage { value := any(image); if value == nil { var zero *SwtMutableImage; return zero }; return value.(*SwtMutableImage) }(); _ = swtImage
+            newBufferedImage = func() IImage { value := any(swtImage.GetImage()); if value == nil { var zero IImage; return zero }; return value.(IImage) }()
         } else {
-            var swtImage *SwtImmutableImage = any(image).(*SwtImmutableImage); _ = swtImage
-            newBufferedImage = any(swtImage.GetImage()).(IImage)
+            var swtImage *SwtImmutableImage = func() *SwtImmutableImage { value := any(image); if value == nil { var zero *SwtImmutableImage; return zero }; return value.(*SwtImmutableImage) }(); _ = swtImage
+            newBufferedImage = func() IImage { value := any(swtImage.GetImage()); if value == nil { var zero IImage; return zero }; return value.(IImage) }()
         }
         newBufferedImage.GetImageData().Alpha = alpha
 }

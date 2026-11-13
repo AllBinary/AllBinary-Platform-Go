@@ -70,7 +70,7 @@ func (this *SimultaneousCompoundIndexAnimationInterfaceFactory) GetInstance(inst
         var size int = len(this.BasicAnimationInterfaceFactoryInterfaceArray); _ = size
         var animationInterfaceArray []IIndexedAnimation = make([]IIndexedAnimation, size); _ = animationInterfaceArray
         for index := int(0); index < size; index++ {
-            animationInterfaceArray[index] = any(this.BasicAnimationInterfaceFactoryInterfaceArray[index].GetInstance(instanceId)).(IIndexedAnimation)
+            animationInterfaceArray[index] = func() IIndexedAnimation { value := any(this.BasicAnimationInterfaceFactoryInterfaceArray[index].GetInstance(instanceId)); if value == nil { var zero IIndexedAnimation; return zero }; return value.(IIndexedAnimation) }()
         }
         return this.GetOrCreate(animationInterfaceArray)
 }

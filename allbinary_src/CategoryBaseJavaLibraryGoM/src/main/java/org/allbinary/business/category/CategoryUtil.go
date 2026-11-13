@@ -63,7 +63,7 @@ func CategoryUtil_GetPathLevel(categoryPath IAbPath) int {
 // synchronized
 func CategoryUtil_GetNameFromNode(node *Node) string {
         var attributes *NamedNodeMap = node.GetAttributes(); _ = attributes
-        var attrNode *Attr = any(attributes.GetNamedItem(CategoryData_GetInstance().LABEL)).(*Attr); _ = attrNode
+        var attrNode *Attr = func() *Attr { value := any(attributes.GetNamedItem(CategoryData_GetInstance().LABEL)); if value == nil { var zero *Attr; return zero }; return value.(*Attr) }(); _ = attrNode
         if attrNode != nil {
             return attrNode.GetValue()
         } else {

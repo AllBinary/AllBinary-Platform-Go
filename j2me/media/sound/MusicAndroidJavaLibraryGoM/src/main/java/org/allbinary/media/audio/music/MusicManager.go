@@ -118,7 +118,7 @@ func (this *MusicManager) Process() {
 
 func (this *MusicManager) Show() {
         for index := int(this.SongList.Size()); Java_PreDecrement(&index) >= 0;  {
-            var sound ISound = any(this.SongList.Get(index)).(ISound); _ = sound
+            var sound ISound = func() ISound { value := any(this.SongList.Get(index)); if value == nil { var zero ISound; return zero }; return value.(ISound) }(); _ = sound
             var duration int64 = int64(sound.GetDuration()); _ = duration
             PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append(this.PLAY).Append(sound.GetResource()).Append(this.FOR).Appendlong(duration)), this, this.CommonStrings.PROCESS)
         }
@@ -140,7 +140,7 @@ func (this *MusicManager) StartNewSong() {
             }()
             this.ResourceUtil.GetContext().StopService(this.CurrentIntent)
             if this.NextSongSound == NoSound_GetInstance() {
-                this.CurrentSongSound = any(this.BasicArrayListUtil.GetRandom(this.SongList)).(ISound)
+                this.CurrentSongSound = func() ISound { value := any(this.BasicArrayListUtil.GetRandom(this.SongList)); if value == nil { var zero ISound; return zero }; return value.(ISound) }()
             } else {
                 this.CurrentSongSound = this.NextSongSound
                 this.NextSongSound = NoSound_GetInstance()
@@ -167,7 +167,7 @@ func (this *MusicManager) Stop() {
 
 func MusicManager_Pause(activity *Activity, musicServiceClass reflect.Type) {
         var commonStateStrings *CommonStateStrings = CommonStateStrings_GetInstance(); _ = commonStateStrings
-        var musicPauseIntent *Intent = NewIntent(any(activity).(*Context), musicServiceClass); _ = musicPauseIntent
+        var musicPauseIntent *Intent = NewIntent(func() *Context { value := any(activity); if value == nil { var zero *Context; return zero }; return value.(*Context) }(), musicServiceClass); _ = musicPauseIntent
         musicPauseIntent.PutExtra(commonStateStrings.ON_START_COMMAND, 1)
         activity.StartService(musicPauseIntent)
 }

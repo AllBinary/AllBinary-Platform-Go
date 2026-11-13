@@ -58,8 +58,8 @@ func NewOrderIdGenerator() *OrderIdGenerator {
     this.UniqueIdGenerator = *NewUniqueIdGenerator()
     this.initFields()
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-        stringBuffer.Append(UniqueIdGenerator_URLGLOBALS.GetMainPath())
-        stringBuffer.Append(UniqueIdGenerator_PATH_GLOBALS.GetInstance().INIT_PATH)
+        stringBuffer.Append(URLGLOBALS_GetMainPath())
+        stringBuffer.Append(PATH_GLOBALS_GetInstance().INIT_PATH)
         stringBuffer.Append(this.IDFILE)
         stringBuffer.Append(UniqueIdGenerator_EXT)
         this.UniqueIdGenerator.SetFile(fmt.Sprint(stringBuffer), this.IDFILE)

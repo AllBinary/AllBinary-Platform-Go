@@ -115,7 +115,7 @@ func (this *ImageComparisonWorker) OnCaptureEvent(capturedImageWorkerResultsEven
 
 // synchronized
 func (this *ImageComparisonWorker) OnEvent(allBinaryEventObject IAllBinaryEventObject) {
-        this.OnCaptureEvent(any(allBinaryEventObject).(*CapturedImageWorkerResultsEvent))
+        this.OnCaptureEvent(func() *CapturedImageWorkerResultsEvent { value := any(allBinaryEventObject); if value == nil { var zero *CapturedImageWorkerResultsEvent; return zero }; return value.(*CapturedImageWorkerResultsEvent) }())
 }
 
 
@@ -134,8 +134,8 @@ func (this *ImageComparisonWorker) Run() {
             timeHelper.SetStartTimeTNT()
             if this.ImageComparatorConstraintsInterface.IsFrameAllowed(this.Index2) {
                 var capturedImageWorkerResultsEvent []*CapturedImageWorkerResultsEvent = make([]*CapturedImageWorkerResultsEvent, 2); _ = capturedImageWorkerResultsEvent
-                capturedImageWorkerResultsEvent[0] = any(this.BufferedImageVector.Get(0)).(*CapturedImageWorkerResultsEvent)
-                capturedImageWorkerResultsEvent[1] = any(this.BufferedImageVector.Get(1)).(*CapturedImageWorkerResultsEvent)
+                capturedImageWorkerResultsEvent[0] = func() *CapturedImageWorkerResultsEvent { value := any(this.BufferedImageVector.Get(0)); if value == nil { var zero *CapturedImageWorkerResultsEvent; return zero }; return value.(*CapturedImageWorkerResultsEvent) }()
+                capturedImageWorkerResultsEvent[1] = func() *CapturedImageWorkerResultsEvent { value := any(this.BufferedImageVector.Get(1)); if value == nil { var zero *CapturedImageWorkerResultsEvent; return zero }; return value.(*CapturedImageWorkerResultsEvent) }()
                 if this.ImageComparatorConstraintsInterface.IsImageValid(capturedImageWorkerResultsEvent[0].GetBufferedImage()) && this.ImageComparatorConstraintsInterface.IsImageValid(capturedImageWorkerResultsEvent[1].GetBufferedImage()) {
                     var imageComparisonResult *ImageComparisonResult = this.ImageComparator.Compare(capturedImageWorkerResultsEvent[0].GetBufferedImage(), capturedImageWorkerResultsEvent[1].GetBufferedImage(), capturedImageWorkerResultsEvent[0].GetFrame(), capturedImageWorkerResultsEvent[1].GetFrame(), 0); _ = imageComparisonResult
                     var frame int64 = capturedImageWorkerResultsEvent[1].GetFrame(); _ = frame

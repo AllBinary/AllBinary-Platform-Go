@@ -72,7 +72,7 @@ func NewImageTypeUtil() *ImageTypeUtil {
 func (this *ImageTypeUtil) IsSupported(mediaFileType string) bool {
         mediaFileType = strings.ToLower(mediaFileType)
         for index := int(this.List.Size() - 1); index >= 0; index-- {
-            var name string = any(this.List.Get(index)).(string); _ = name
+            var name string = func() string { value := any(this.List.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = name
             if strings.Compare(mediaFileType, name) == 0 {
                 return true
             }

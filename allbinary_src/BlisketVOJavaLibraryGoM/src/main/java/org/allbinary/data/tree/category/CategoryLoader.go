@@ -259,7 +259,7 @@ func (this *CategoryLoader) GetAll_3(parentCategoryInterface CategoryInterface, 
                 for index := int(0); index < categoryNodeList.GetLength(); index++ {
                     var categoryNode *Node = categoryNodeList.Item(index); _ = categoryNode
                     if categoryNode != nil && categoryNode.GetNodeName().CompareTo(CategoryData_GetInstance().NAME) == 0 {
-                        var categoryInterface CategoryInterface = any(this.CategoryFactoryInterface.GetInstance(parentCategoryInterface.GetHierarchy().GetRoot(), parentCategoryInterface, categoryNode)).(CategoryInterface); _ = categoryInterface
+                        var categoryInterface CategoryInterface = func() CategoryInterface { value := any(this.CategoryFactoryInterface.GetInstance(parentCategoryInterface.GetHierarchy().GetRoot(), parentCategoryInterface, categoryNode)); if value == nil { var zero CategoryInterface; return zero }; return value.(CategoryInterface) }(); _ = categoryInterface
                         parentCategoryInterface.AddChild(categoryInterface)
                     }
                 }
@@ -290,7 +290,7 @@ func (this *CategoryLoader) AddProperties(loadedCategoryInterface CategoryInterf
                 for index := int(0); index < categoryNodeList.GetLength(); index++ {
                     var categoryNode *Node = categoryNodeList.Item(index); _ = categoryNode
                     if categoryNode != nil && categoryNode.GetNodeName().CompareTo(CategoryData_GetInstance().NAME) == 0 {
-                        var categoryPropertiesInterface CategoryPropertiesInterface = any(NewCategoryProperties(categoryNode)).(CategoryPropertiesInterface); _ = categoryPropertiesInterface
+                        var categoryPropertiesInterface CategoryPropertiesInterface = func() CategoryPropertiesInterface { value := any(NewCategoryProperties(categoryNode)); if value == nil { var zero CategoryPropertiesInterface; return zero }; return value.(CategoryPropertiesInterface) }(); _ = categoryPropertiesInterface
                         loadedCategoryInterface.AddChildProperty(categoryPropertiesInterface)
                     }
                 }

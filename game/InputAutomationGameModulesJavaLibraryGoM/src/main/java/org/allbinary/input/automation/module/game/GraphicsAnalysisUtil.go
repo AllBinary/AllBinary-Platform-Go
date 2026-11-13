@@ -57,9 +57,9 @@ func NewGraphicsAnalysisUtil() *GraphicsAnalysisUtil {
 // throws Exception
 func GraphicsAnalysisUtil_GetNominator(bufferedImage *BufferedImage, min_x int, max_x int, y int) float64 {
         for index := int(int(max_x)); index > int(min_x); index -= 1 {
-            var colorInteger int = fmt.Sprint(bufferedImage.GetRGB(index, int(y))); _ = colorInteger
+            var colorInteger int = Java_ParseInt(bufferedImage.GetRGB(index, int(y))); _ = colorInteger
             var automaticCacheInterface AutomaticCacheInterface = ColorCacheFactory_GetInstance(); _ = automaticCacheInterface
-            var colorCacheable *ColorCacheable = any(automaticCacheInterface.Get(colorInteger)).(*ColorCacheable); _ = colorCacheable
+            var colorCacheable *ColorCacheable = func() *ColorCacheable { value := any(automaticCacheInterface.Get(colorInteger)); if value == nil { var zero *ColorCacheable; return zero }; return value.(*ColorCacheable) }(); _ = colorCacheable
             var color *Color = colorCacheable.GetColor(); _ = color
             if color.GetRed() < GraphicsAnalysisUtil_MAX && color.GetGreen() < GraphicsAnalysisUtil_MAX && color.GetBlue() < GraphicsAnalysisUtil_MAX {
             } else {

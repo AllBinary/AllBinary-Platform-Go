@@ -132,12 +132,12 @@ func (this *DomHelper) ToString(document *Document) string {
                 }
             }()
             var domSource *DOMSource = NewDOMSource(document); _ = domSource
-            var byteArrayOutputStream *strings.Builder = &strings.Builder{}; _ = byteArrayOutputStream
+            var byteArrayOutputStream *ByteArrayOutputStream = NewByteArrayOutputStream(); _ = byteArrayOutputStream
             var streamResult *StreamResult = NewStreamResult(byteArrayOutputStream); _ = streamResult
             var copyTransformerFactory *TransformerFactory = TransformerFactory_NewInstance(); _ = copyTransformerFactory
             var copyTransformer *Transformer = copyTransformerFactory.NewTransformer(); _ = copyTransformer
             copyTransformer.Transform(domSource, streamResult)
-            tryControl1, tryResult1 = 1, byteArrayOutputStream.String(); return
+            tryControl1, tryResult1 = 1, fmt.Sprint(byteArrayOutputStream); return
             return
         }(); tryControl1 == 1 {
             return tryResult1
@@ -242,7 +242,7 @@ func (this *DomHelper) SearchNodeList(args ...any) *Node {
 func (this *DomHelper) SearchNodeList_2(nodeName string, nodeList IBasicArrayList) *Node {
         var numberOfNodes int = nodeList.Size(); _ = numberOfNodes
         for index := int(0); index < numberOfNodes; index++ {
-            var node *Node = any(nodeList.Get(index)).(*Node); _ = node
+            var node *Node = func() *Node { value := any(nodeList.Get(index)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = node
             this.LogUtil.PutF("NodeName: " + fmt.Sprint(node.GetNodeName()), this, "searchNodeList")
             if node.GetNodeName().CompareTo(nodeName) == 0 {
                 return node

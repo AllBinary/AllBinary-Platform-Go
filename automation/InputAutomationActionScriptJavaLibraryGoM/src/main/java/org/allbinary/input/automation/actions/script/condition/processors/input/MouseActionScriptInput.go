@@ -89,14 +89,14 @@ func NewMouseActionScriptInput_1(node *Node) *MouseActionScriptInput {
                 var childNode *Node = nodeList.Item(index); _ = childNode
                 if childNode.GetNodeName().CompareTo(MouseActionScriptInputData_BUTTONS) == 0 {
                     var buttons string = DomNodeHelper_GetTextNodeValue(childNode); _ = buttons
-                    this.SetButtonClicks(int(fmt.Sprint(buttons)))
+                    this.SetButtonClicks(int(Java_ParseInt(buttons)))
                 } else if childNode.GetNodeName().CompareTo(MouseActionScriptInputData_MOVE) == 0 {
                     var mouseXNode *Node = DomSearchHelper_GetNode(MouseActionScriptInputData_MOVE_X, childNode.GetChildNodes()); _ = mouseXNode
                     var mouseXString string = DomNodeHelper_GetTextNodeValue(mouseXNode); _ = mouseXString
-                    var mouseXInteger int = fmt.Sprint(mouseXString); _ = mouseXInteger
+                    var mouseXInteger int = Java_ParseInt(mouseXString); _ = mouseXInteger
                     var mouseYNode *Node = DomSearchHelper_GetNode(MouseActionScriptInputData_MOVE_Y, childNode.GetChildNodes()); _ = mouseYNode
                     var mouseYString string = DomNodeHelper_GetTextNodeValue(mouseYNode); _ = mouseYString
-                    var mouseYInteger int = fmt.Sprint(mouseYString); _ = mouseYInteger
+                    var mouseYInteger int = Java_ParseInt(mouseYString); _ = mouseYInteger
                     var newPoint *Point = NewPoint(int(mouseXInteger), int(mouseYInteger)); _ = newPoint
                     this.SetPoint(newPoint)
                 } else {

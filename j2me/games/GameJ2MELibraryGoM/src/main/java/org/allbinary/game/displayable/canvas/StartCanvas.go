@@ -185,7 +185,7 @@ func (this *StartCanvas) GetCustomCommands() []any {
             var inApplicationPurchaseFactory *InApplicationPurchaseFactory = InApplicationPurchaseFactory_GetInstance(); _ = inApplicationPurchaseFactory
             if inApplicationPurchaseFactory.IsEnabled() {
                 var list IBasicArrayList = LockableFeatureFactory_GetInstance().GetList(); _ = list
-                if list.Size() > 0 && !inApplicationPurchaseFactory.IsPurchased(any(list.Get(0)).(*LockableFeature)) {
+                if list.Size() > 0 && !inApplicationPurchaseFactory.IsPurchased(func() *LockableFeature { value := any(list.Get(0)); if value == nil { var zero *LockableFeature; return zero }; return value.(*LockableFeature) }()) {
                     commandList.Add(gameCommandsFactory.BUY_COMMAND)
                 }
             }
@@ -221,7 +221,7 @@ func (this *StartCanvas) InitCommands(cmdListener CommandListener) {
         var commandArray []any = this.GetCustomCommands(); _ = commandArray
         var size int = len(commandArray); _ = size
         for index := int(0); index < size; index++ {
-            this.AddCommand(any(commandArray[index]).(ICommand))
+            this.AddCommand(func() ICommand { value := any(commandArray[index]); if value == nil { var zero ICommand; return zero }; return value.(ICommand) }())
         }
         CustomGameMenuUtil_Add(this)
         this.SetCommandListener(cmdListener)
@@ -239,7 +239,7 @@ func (this *StartCanvas) MediaInit() {
 }
 
 
-func (this *StartCanvas) ItemStateChanged(item IItem) {
+func (this *StartCanvas) ItemStateChanged(item ILcduiItem) {
         ForcedLogUtil_Log(this.CommonStrings.NOT_IMPLEMENTED, this)
 }
 
@@ -499,11 +499,11 @@ func (this *StartCanvas) Process() {
         this.GetMenuInputProcessor().ProcessInputList()
         this.PreDemoProcess()
         if this.State == 0 {
-            var indexedAnimationBehavior *IndexedAnimationBehavior = any(this.GetSpecialAnimationInterface().GetAnimationBehavior()).(*IndexedAnimationBehavior); _ = indexedAnimationBehavior
+            var indexedAnimationBehavior *IndexedAnimationBehavior = func() *IndexedAnimationBehavior { value := any(this.GetSpecialAnimationInterface().GetAnimationBehavior()); if value == nil { var zero *IndexedAnimationBehavior; return zero }; return value.(*IndexedAnimationBehavior) }(); _ = indexedAnimationBehavior
             if indexedAnimationBehavior.LoopIndex < 1 {
                 this.TimeDelayHelper.SetStartTimeTNT()
             }
-            var demoGameMidlet IDemoGameMidlet = any(this.GetCustomCommandListener()).(IDemoGameMidlet); _ = demoGameMidlet
+            var demoGameMidlet IDemoGameMidlet = func() IDemoGameMidlet { value := any(this.GetCustomCommandListener()); if value == nil { var zero IDemoGameMidlet; return zero }; return value.(IDemoGameMidlet) }(); _ = demoGameMidlet
         }
 }
 
@@ -734,5 +734,20 @@ func (this *StartCanvas) IsRunningInAnotherThread() bool {
 
 func (this *StartCanvas) GetGameInitializationInterfaceFactoryInterface() *BasicBuildGameInitializerFactory {
         return this.GameInitializationInterfaceFactoryInterface
+}
+
+
+func (this *StartCanvas) GetTitle() string {
+        return this.RunnableCanvas.GetTitle()
+}
+
+
+func (this *StartCanvas) IsPaused() bool {
+        return this.RunnableCanvas.IsPaused()
+}
+
+
+func (this *StartCanvas) GetType() int {
+        return this.RunnableCanvas.GetType()
 }
 

@@ -149,7 +149,7 @@ func NewProgressCanvas(title string, backgroundBasicColor *BasicColor, foregroun
 
 
 func (this *ProgressCanvas) UpdateMeasurement(graphics IGraphics) {
-        var font Font = graphics.GetFont(); _ = font
+        var font *Font = graphics.GetFont(); _ = font
         this.Gauge.SetHeight(font.GetHeight() + 2)
         this.MyFontProcessor = MyFontProcessor_GetInstance()
 }
@@ -308,28 +308,4 @@ func (this *ProgressCanvas) SetBackground(background bool) {
 func (this *ProgressCanvas) IsBackground() bool {
         return this.Background
 }
-
-type ProgressPaintable struct {
-    Paintable
-    ProgressCanvas IProgressCanvas
-}
-
-
-func (this *ProgressPaintable) initFields() {
-        
-}
-    
-
-    func NewProgressCanvas(progressCanvas IProgressCanvas) *ProgressCanvas {
-        this := &ProgressCanvas{}
-        this.Paintable = *NewPaintable()
-        this.initFields()
-            this.ProgressCanvas = progressCanvas
-        return this
-    }
-    
-
-    func (this *ProgressCanvas) Paint(graphics IGraphics) {
-            this.ProgressCanvas.Paint2(graphics)
-    }
 

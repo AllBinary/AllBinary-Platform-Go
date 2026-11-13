@@ -63,6 +63,8 @@ type MyCanvas struct {
 type IMyCanvas interface {
     ICanvas
     MyCanvas_() *MyCanvas
+    GetWidth() int
+    GetHeight() int
     SetFullScreenMode(mode bool)
     SizeChanged(w int, h int)
     GetCommandStack() *ABStack[any]
@@ -124,6 +126,16 @@ func NewMyCanvas(name string, childNameList IBasicArrayList) *MyCanvas {
 }
 
 
+func (this *MyCanvas) GetWidth() int {
+        return this.Canvas.GetWidth()
+}
+
+
+func (this *MyCanvas) GetHeight() int {
+        return this.Canvas.GetHeight()
+}
+
+
 func (this *MyCanvas) SetFullScreenMode(mode bool) {
         this.Canvas.SetFullScreenMode(mode)
         this.DisplayInfo.Update(this, this.CanvasStrings.SET_FULL_SCREEN_MODE)
@@ -166,7 +178,7 @@ func (this *MyCanvas) RemoveCommand(command ICommand) {
 func (this *MyCanvas) RemoveAllCommands() {
         var size int = this.CommandStack.Size(); _ = size
         for index := int(0); index < size; index++ {
-            this.Canvas.RemoveCommand(any(this.CommandStack.Pop()).(ICommand))
+            this.Canvas.RemoveCommand(func() ICommand { value := any(this.CommandStack.Pop()); if value == nil { var zero ICommand; return zero }; return value.(ICommand) }())
         }
 }
 

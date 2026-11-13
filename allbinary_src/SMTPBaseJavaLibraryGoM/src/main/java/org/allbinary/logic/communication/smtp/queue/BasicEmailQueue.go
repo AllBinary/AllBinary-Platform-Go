@@ -76,8 +76,8 @@ func BasicEmailQueue_GetInstance() *BasicEmailQueue {
 
 // throws Exception
 // synchronized
-func (this *BasicEmailQueue) Offer(emailInterface EmailInterface) bool {
-        this.Offer(any(emailInterface).(any))
+func (this *BasicEmailQueue) Offer_Java(emailInterface EmailInterface) bool {
+        this.Offer(func() any { value := any(emailInterface); if value == nil { var zero any; return zero }; return value.(any) }())
         this.Post(emailInterface)
         return true
 }
@@ -85,14 +85,15 @@ func (this *BasicEmailQueue) Offer(emailInterface EmailInterface) bool {
 
 // synchronized
 func (this *BasicEmailQueue) Remove_1(emailInterface EmailInterface) {
-        this.Remove(any(emailInterface).(any))
+        this.Remove(func() any { value := any(emailInterface); if value == nil { var zero any; return zero }; return value.(any) }())
 }
 
 // Java overloads of BasicEmailQueue.remove
 func (this *BasicEmailQueue) Remove(args ...any) any {
     for pass := 0; pass < 2; pass++ {
         if len(args) == 1 && Java_IsArg[EmailInterface](args[0], pass) {
-            return this.Remove_1(Java_Arg[EmailInterface](args[0]))
+            this.Remove_1(Java_Arg[EmailInterface](args[0]))
+            return nil
         }
         if len(args) == 0 {
             return this.Remove_2()
@@ -123,7 +124,7 @@ func (this *BasicEmailQueue) Post(emailInterface EmailInterface) {
 func (this *BasicEmailQueue) ProcessAllUnsent() {
         var size int = this.QueueVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var emailInterface EmailInterface = any(this.QueueVector.Get(index)).(EmailInterface); _ = emailInterface
+            var emailInterface EmailInterface = func() EmailInterface { value := any(this.QueueVector.Get(index)); if value == nil { var zero EmailInterface; return zero }; return value.(EmailInterface) }(); _ = emailInterface
             if this.Send(emailInterface) {
                 this.Remove(emailInterface)
                 this.ProcessAllUnsent()
@@ -140,17 +141,17 @@ func (this *BasicEmailQueue) Send(emailInterface EmailInterface) bool {
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
-                this.LogUtil.Put("Failed Email Send Debug: " + fmt.Sprint(emailInterface.GetDebugInfo()), this, "send", e)
+                this.LogUtil.Put("Failed Email Send Debug: " + emailInterface.GetDebugInfo(), this, "send", e)
             }
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
-                this.LogUtil.PutF("Sending: " + fmt.Sprint(emailInterface.Log()), this, "send")
+                this.LogUtil.PutF("Sending: " + emailInterface.Log(), this, "send")
             }
             Transport_Send(emailInterface.GetMimeMessage())
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
-                this.LogUtil.PutF("Email Send Debug: " + fmt.Sprint(emailInterface.GetDebugInfo()), this, "send")
+                this.LogUtil.PutF("Email Send Debug: " + emailInterface.GetDebugInfo(), this, "send")
             }
             tryControl1, tryResult1 = 1, true; return
             return

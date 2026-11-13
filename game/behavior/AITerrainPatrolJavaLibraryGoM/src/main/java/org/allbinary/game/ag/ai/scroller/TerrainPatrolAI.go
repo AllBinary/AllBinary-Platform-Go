@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type TerrainPatrolAI struct {
     PacePatrolAI
@@ -79,7 +79,7 @@ func (this *TerrainPatrolAI) ChangeDirectionIfCliffReached() {
         var list IBasicArrayList = this.TerrainEventListener.GetList(); _ = list
         var size int = list.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var terrainEvent *TerrainEvent = any(list.RemoveAt(index)).(*TerrainEvent); _ = terrainEvent
+            var terrainEvent *TerrainEvent = func() *TerrainEvent { value := any(list.RemoveAt(index)); if value == nil { var zero *TerrainEvent; return zero }; return value.(*TerrainEvent) }(); _ = terrainEvent
             var basicTerrainInfo *BasicTerrainInfo = terrainEvent.GetBasicTerrainInfo(); _ = basicTerrainInfo
             var angle IAngle = basicTerrainInfo.GetAngle(); _ = angle
             if angle == this.DOWN {

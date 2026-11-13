@@ -166,7 +166,7 @@ func NewRootStoreCategoryProperties_4(transformInfoInterface TransformInfoInterf
     this := &RootStoreCategoryProperties{}
     this.initFields()
         this.TransformInfoInterface = transformInfoInterface
-        var categoryPath string = any(categoryPropertiesHashMap.Get(CategoryData_GetInstance().NAME)).(string); _ = categoryPath
+        var categoryPath string = func() string { value := any(categoryPropertiesHashMap.Get(CategoryData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = categoryPath
         this.AbPath = NewAbPath(categoryPath, StringUtil_GetInstance().EMPTY_STRING)
         this.Category = this.PathData.GetNameFromPath(categoryPath)
         if StringValidationUtil_GetInstance().IsEmpty(this.Category) {
@@ -181,12 +181,12 @@ func NewRootStoreCategoryProperties_4(transformInfoInterface TransformInfoInterf
 
 // throws Exception
 func (this *RootStoreCategoryProperties) InitPath() {
-        var transformInfoHttpStoreInterface TransformInfoHttpInterface = any(this.TransformInfoInterface).(TransformInfoHttpInterface); _ = transformInfoHttpStoreInterface
+        var transformInfoHttpStoreInterface TransformInfoHttpInterface = func() TransformInfoHttpInterface { value := any(this.TransformInfoInterface); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }(); _ = transformInfoHttpStoreInterface
         var storeFrontInterface StoreFrontInterface = StoreFrontFactory_GetInstance(transformInfoHttpStoreInterface.GetStoreName()); _ = storeFrontInterface
         var postPath string = storeFrontInterface.GetCurrentHostNamePath() + storeFrontInterface.GetCategoryPath(); _ = postPath
-        var httpServletRequest *HttpServletRequest = any(transformInfoHttpStoreInterface.GetPageContext().GetRequest()).(*HttpServletRequest); _ = httpServletRequest
+        var httpServletRequest *HttpServletRequest = func() *HttpServletRequest { value := any(transformInfoHttpStoreInterface.GetPageContext().GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }(); _ = httpServletRequest
         this.WebAppAbPath = NewAbPath(fmt.Sprint(httpServletRequest.GetContextPath()) + postPath, StringUtil_GetInstance().EMPTY_STRING)
-        this.SetRootFilePath(NewAbPath(fmt.Sprint(URLGLOBALS.GetMainPath()) + postPath, StringUtil_GetInstance().EMPTY_STRING))
+        this.SetRootFilePath(NewAbPath(URLGLOBALS_GetMainPath() + postPath, StringUtil_GetInstance().EMPTY_STRING))
 }
 
 
@@ -201,7 +201,7 @@ func (this *RootStoreCategoryProperties) IsRoot() bool {
 
 
 func (this *RootStoreCategoryProperties) GetKey() any {
-        return any(this.GetValue()).(any)
+        return func() any { value := any(this.GetValue()); if value == nil { var zero any; return zero }; return value.(any) }()
 }
 
 
@@ -237,7 +237,7 @@ func (this *RootStoreCategoryProperties) GetPath(categoryHierarchyInterface Cate
 
 
 func (this *RootStoreCategoryProperties) GetFileName() string {
-        return this.GetValue() + AbPathData_GetInstance().EXTENSION_SEP + CategoryData_GetInstance().UNCRYPTED_EXTENSION
+        return this.GetValue() + fmt.Sprint(AbPathData_GetInstance().EXTENSION_SEP) + fmt.Sprint(CategoryData_GetInstance().UNCRYPTED_EXTENSION)
 }
 
 

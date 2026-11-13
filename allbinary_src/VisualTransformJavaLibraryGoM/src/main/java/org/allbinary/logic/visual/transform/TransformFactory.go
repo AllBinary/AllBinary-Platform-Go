@@ -83,7 +83,7 @@ func (this *TransformFactory) GetInstance_1(abeClientInformation AbeClientInform
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORY) {
                 this.LogUtil.PutF("Creating Transform: " + viewName, this, this.CommonStrings.GET_INSTANCE)
             }
-            var ownerTransformInfoHttpInterface TransformInfoHttpInterface = any(ownerTransformInfoInterface).(TransformInfoHttpInterface); _ = ownerTransformInfoHttpInterface
+            var ownerTransformInfoHttpInterface TransformInfoHttpInterface = func() TransformInfoHttpInterface { value := any(ownerTransformInfoInterface); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }(); _ = ownerTransformInfoHttpInterface
             var transformInfoEntity *TransformInfoEntity = TransformInfoEntityBuilder_GetInstance(); _ = transformInfoEntity
             var transformInfoInterface TransformInfoInterface = transformInfoEntity.Get(viewName, ownerTransformInfoHttpInterface.GetPropertiesHashMap(), ownerTransformInfoHttpInterface.GetPageContext()); _ = transformInfoInterface
             if transformInfoInterface == nil {
@@ -94,7 +94,7 @@ func (this *TransformFactory) GetInstance_1(abeClientInformation AbeClientInform
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORY) {
                 this.LogUtil.PutF("Created Transform: " + viewName, this, this.CommonStrings.GET_INSTANCE)
             }
-            tryControl1, tryResult1 = 1, any(anyType).(TransformInterface); return
+            tryControl1, tryResult1 = 1, func() TransformInterface { value := any(anyType); if value == nil { var zero TransformInterface; return zero }; return value.(TransformInterface) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1
@@ -129,7 +129,7 @@ func (this *TransformFactory) GetInstance_2(abeClientInformation AbeClientInform
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORYERROR) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Failed To Get Instance: ")
-                stringBuffer.Append(any(propertiesHashMap.Get(TransformInfoData_GetInstance().NAME)).(string))
+                stringBuffer.Append(func() string { value := any(propertiesHashMap.Get(TransformInfoData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }())
                 stringBuffer.Append("->TransformFactory")
                 this.LogUtil.Put(fmt.Sprint(stringBuffer), this, this.CommonStrings.GET_INSTANCE, e)
             }
@@ -141,17 +141,17 @@ func (this *TransformFactory) GetInstance_2(abeClientInformation AbeClientInform
                 this.LogUtil.PutF("Creating Transform: " + fmt.Sprint(propertiesHashMap.Get(transformInfoData.NAME)), this, this.CommonStrings.GET_INSTANCE)
             }
             var transformInfoEntity *TransformInfoEntity = TransformInfoEntityBuilder_GetInstance(); _ = transformInfoEntity
-            var transformInfoInterface TransformInfoInterface = transformInfoEntity.Get(any(propertiesHashMap.Get(transformInfoData.NAME)).(string), propertiesHashMap, pageContext); _ = transformInfoInterface
+            var transformInfoInterface TransformInfoInterface = transformInfoEntity.Get(func() string { value := any(propertiesHashMap.Get(transformInfoData.NAME)); if value == nil { var zero string; return zero }; return value.(string) }(), propertiesHashMap, pageContext); _ = transformInfoInterface
             if transformInfoInterface != nil {
                 transformInfoInterface.Override(propertiesHashMap)
             } else {
-                transformInfoInterface = any(TransformInfoHttpFactory_GetInstance(propertiesHashMap, pageContext)).(TransformInfoInterface)
+                transformInfoInterface = func() TransformInfoInterface { value := any(TransformInfoHttpFactory_GetInstance(propertiesHashMap, pageContext)); if value == nil { var zero TransformInfoInterface; return zero }; return value.(TransformInfoInterface) }()
             }
             var anyType any = TransformInfoObjectFactory_GetInstance().GetInstance(abeClientInformation, transformInfoInterface); _ = anyType
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORY) {
                 this.LogUtil.PutF("Created Transform: " + fmt.Sprint(propertiesHashMap.Get(transformInfoData.NAME)), this, this.CommonStrings.GET_INSTANCE)
             }
-            tryControl1, tryResult1 = 1, any(anyType).(TransformInterface); return
+            tryControl1, tryResult1 = 1, func() TransformInterface { value := any(anyType); if value == nil { var zero TransformInterface; return zero }; return value.(TransformInterface) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1
@@ -180,7 +180,7 @@ func (this *TransformFactory) GetInstance_3(abeClientInformation AbeClientInform
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORY) {
                 this.LogUtil.PutF("Created Transform: " + transformInfoInterface.GetName(), this, "getInstance(TransformInfoInterface)")
             }
-            tryControl1, tryResult1 = 1, any(anyType).(TransformInterface); return
+            tryControl1, tryResult1 = 1, func() TransformInterface { value := any(anyType); if value == nil { var zero TransformInterface; return zero }; return value.(TransformInterface) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1

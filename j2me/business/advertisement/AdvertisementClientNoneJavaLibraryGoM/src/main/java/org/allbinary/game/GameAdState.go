@@ -62,3 +62,8 @@ func NewGameAdState(adConfiguration IAdConfiguration) *GameAdState {
 func (this *GameAdState) OnVirtualKeyboardEvent(virtualKeyboardEvent *VirtualKeyboardEvent) {
 }
 
+
+func (this *GameAdState) OnEvent(eventObject IAllBinaryEventObject) {
+        this.GameAdStateBase.OnEvent(eventObject)
+}
+

@@ -142,3 +142,9 @@ func (this *AddValidationUserView) View() string {
         return this.Views.ValidationOnlyTempUtil.GetInstance().View(this)
 }
 
+
+// throws Exception
+func (this *AddValidationUserView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.HttpStoreComponentView.GetTransformInfoInterface()
+}
+

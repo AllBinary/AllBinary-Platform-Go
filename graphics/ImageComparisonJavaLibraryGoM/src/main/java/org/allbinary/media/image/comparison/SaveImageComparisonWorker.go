@@ -74,7 +74,7 @@ func (this *SaveImageComparisonWorker) OnImageComparisonResultsEvent(imageCompar
 
 
 func (this *SaveImageComparisonWorker) OnEvent(allBinaryEventObject IAllBinaryEventObject) {
-        this.OnImageComparisonResultsEvent(any(allBinaryEventObject).(*ImageComparisonResultsEvent))
+        this.OnImageComparisonResultsEvent(func() *ImageComparisonResultsEvent { value := any(allBinaryEventObject); if value == nil { var zero *ImageComparisonResultsEvent; return zero }; return value.(*ImageComparisonResultsEvent) }())
 }
 
 
@@ -103,7 +103,7 @@ func (this *SaveImageComparisonWorker) Run() {
             this.SetRunning(true)
             var timeHelper ITimeDelayHelper = NewTimeDelayHelper(1000); _ = timeHelper
             timeHelper.SetStartTimeTNT()
-            var imageComparisonResultsEvent *ImageComparisonResultsEvent = any(this.ImageComparisonInfoVector.Get(0)).(*ImageComparisonResultsEvent); _ = imageComparisonResultsEvent
+            var imageComparisonResultsEvent *ImageComparisonResultsEvent = func() *ImageComparisonResultsEvent { value := any(this.ImageComparisonInfoVector.Get(0)); if value == nil { var zero *ImageComparisonResultsEvent; return zero }; return value.(*ImageComparisonResultsEvent) }(); _ = imageComparisonResultsEvent
             var imageComparisonInfo *ImageComparisonResult = imageComparisonResultsEvent.GetImageComparisonResult(); _ = imageComparisonInfo
             this.LogUtil.PutF(fmt.Sprint(imageComparisonInfo), this, this.CommonStrings.RUN)
             NewComparisonImageInputOutput().Save(imageComparisonInfo, imageComparisonInfo.GetFrameTwo())

@@ -86,8 +86,8 @@ func (this *MotionRectangle) SetPixelDeltaVector(pixelDeltaVector IBasicArrayLis
 
 
 func (this *MotionRectangle) Clone() any {
-        var motionRectangle *MotionRectangle = NewMotionRectangle(any(this.GetRectangle().Clone()).(*Rectangle)); _ = motionRectangle
-        motionRectangle.SetPixelDeltaVector(any(this.GetPixelDeltaVector().Clone()).(IBasicArrayList))
+        var motionRectangle *MotionRectangle = NewMotionRectangle(func() *Rectangle { value := any(this.GetRectangle().Clone()); if value == nil { var zero *Rectangle; return zero }; return value.(*Rectangle) }()); _ = motionRectangle
+        motionRectangle.SetPixelDeltaVector(func() IBasicArrayList { value := any(this.GetPixelDeltaVector().Clone()); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }())
         return motionRectangle
 }
 

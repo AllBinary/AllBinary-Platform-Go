@@ -84,9 +84,9 @@ func HardwareFactory_GetInstance_2(os IGenericOperatingSystem) HardwareInterface
             }()
             var operatingSystems *OperatingSystems = OperatingSystems_GetInstance(); _ = operatingSystems
             if strings.Compare(os.GetName(), operatingSystems.LINUX) == 0 {
-                tryControl1, tryResult1 = 1, any(NewLinuxHardware()).(HardwareInterface); return
+                tryControl1, tryResult1 = 1, func() HardwareInterface { value := any(NewLinuxHardware()); if value == nil { var zero HardwareInterface; return zero }; return value.(HardwareInterface) }(); return
             } else if strings.Index(os.GetName(), string(operatingSystems.WINDOWS)) >= 0 {
-                tryControl1, tryResult1 = 1, any(NewWindowsHardware()).(HardwareInterface); return
+                tryControl1, tryResult1 = 1, func() HardwareInterface { value := any(NewWindowsHardware()); if value == nil { var zero HardwareInterface; return zero }; return value.(HardwareInterface) }(); return
             }
             panic(errors.New(fmt.Sprint("No Hardware Imp for: " + os.GetName())))
             return

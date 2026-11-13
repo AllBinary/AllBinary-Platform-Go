@@ -118,8 +118,8 @@ func (this *ResizeImageJPanel) Process() {
                         }
                     }()
                     var imageUtil *ImageUtil = ImageUtil_GetInstance(); _ = imageUtil
-                    var percent int = fmt.Sprint(any(this.JComboBox1.GetSelectedItem()).(string)); _ = percent
-                    var percentAsFloat float32 = func() float32 { value, _ := strconv.ParseFloat(this.FloatPercentJTextField.GetText(), 32); return float32(value) }(); _ = percentAsFloat
+                    var percent int = Java_ParseInt(func() string { value := any(this.JComboBox1.GetSelectedItem()); if value == nil { var zero string; return zero }; return value.(string) }()); _ = percent
+                    var percentAsFloat float32 = Java_ParseFloat(this.FloatPercentJTextField.GetText()); _ = percentAsFloat
                     var imageProcessorInput *ImageProcessorInput = this.GetImageProcessorInput(); _ = imageProcessorInput
                     var files []*File = imageProcessorInput.GetFiles(); _ = files
                     var generatedBufferedImageArray []*BufferedImage = nil; _ = generatedBufferedImageArray
@@ -128,8 +128,8 @@ func (this *ResizeImageJPanel) Process() {
                     } else if int(percent) != -1 {
                         generatedBufferedImageArray = imageUtil.CreateBufferedImageForResize(imageProcessorInput.GetBufferedImageArray(), percent, true)
                     } else {
-                        var width int = fmt.Sprint(any(this.JTextField1.GetText()).(string)); _ = width
-                        var height int = fmt.Sprint(any(this.JTextField2.GetText()).(string)); _ = height
+                        var width int = Java_ParseInt(func() string { value := any(this.JTextField1.GetText()); if value == nil { var zero string; return zero }; return value.(string) }()); _ = width
+                        var height int = Java_ParseInt(func() string { value := any(this.JTextField2.GetText()); if value == nil { var zero string; return zero }; return value.(string) }()); _ = height
                         generatedBufferedImageArray = imageUtil.CreateBufferedImage3(imageProcessorInput.GetBufferedImageArray(), width, height, true)
                     }
                     var araster *Raster = generatedBufferedImageArray[0].GetAlphaRaster(); _ = araster

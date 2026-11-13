@@ -84,7 +84,7 @@ func (this *ImageSwtRotationUtil) GetRotatedImage(bufferedImage IImage, totalAng
 }
 
 
-func (this *ImageSwtRotationUtil) GetRotatedImage2(bufferedImage IImage, newBufferedImage IImage, gc *GC, angle float32) IImage {
+func (this *ImageSwtRotationUtil) GetRotatedImage2(bufferedImage IImage, newBufferedImage IImage, gc *EclipseGC, angle float32) IImage {
         if !this.Features.IsFeature(this.GameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION) {
             this.LogUtil.PutF(this.NO_COPY, this, this.CommonStrings.CONSTRUCTOR)
             return bufferedImage
@@ -93,12 +93,12 @@ func (this *ImageSwtRotationUtil) GetRotatedImage2(bufferedImage IImage, newBuff
 }
 
 
-func (this *ImageSwtRotationUtil) RotateImage(originalSwtImage IImage, newSwtImage IImage, gc *GC, totalAngle int) IImage {
+func (this *ImageSwtRotationUtil) RotateImage(originalSwtImage IImage, newSwtImage IImage, gc *EclipseGC, totalAngle int) IImage {
         return this.GetRotatedImage2(originalSwtImage, newSwtImage, gc, totalAngle)
 }
 
 
-func (this *ImageSwtRotationUtil) GetRotatedImageSWT(bufferedImage IImage, newSwtImage IImage, gc *GC, totalAngle int) IImage {
+func (this *ImageSwtRotationUtil) GetRotatedImageSWT(bufferedImage IImage, newSwtImage IImage, gc *EclipseGC, totalAngle int) IImage {
         return this.GetRotatedImage2(bufferedImage, newSwtImage, gc, totalAngle)
 }
 
@@ -127,11 +127,11 @@ func (this *ImageSwtRotationUtil) CreateSpriteImage(bufferedImageArray []IImage)
             rows++
         }
         var firstBufferedImage IImage = bufferedImageArray[0]; _ = firstBufferedImage
-        var imageData *ImageData = firstBufferedImage.GetImageData(); _ = imageData
+        var imageData *EclipseImageData = firstBufferedImage.GetImageData(); _ = imageData
         var bufferedImage IImage = this.ImageUtil.Create(imageData.Width * columns, imageData.Height * rows); _ = bufferedImage
-        var gc *GC = NewGC(bufferedImage); _ = gc
-        gc.SetAntialias(SWT_ON)
-        gc.SetInterpolation(SWT_HIGH)
+        var gc *EclipseGC = NewEclipseGC(bufferedImage); _ = gc
+        gc.SetAntialias(EclipseSWT_ON)
+        gc.SetInterpolation(EclipseSWT_HIGH)
         var columnIndex int = 0; _ = columnIndex
         var rowIndex int = 0; _ = rowIndex
         var nextBufferedImage IImage; _ = nextBufferedImage

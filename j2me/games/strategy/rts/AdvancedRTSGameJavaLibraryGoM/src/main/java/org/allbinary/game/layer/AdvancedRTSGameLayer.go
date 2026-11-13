@@ -120,7 +120,7 @@ func (this *AdvancedRTSGameLayer) UpdateWaypointBehavior(geographicMapInterface 
 
 
 func (this *AdvancedRTSGameLayer) InitVisibility(rtsPlayerLayerInterface RTSPlayerLayerInterface) {
-        var advancedRTSPlayerLayerInterface AdvancedRTSPlayerLayerInterface = any(rtsPlayerLayerInterface).(AdvancedRTSPlayerLayerInterface); _ = advancedRTSPlayerLayerInterface
+        var advancedRTSPlayerLayerInterface AdvancedRTSPlayerLayerInterface = func() AdvancedRTSPlayerLayerInterface { value := any(rtsPlayerLayerInterface); if value == nil { var zero AdvancedRTSPlayerLayerInterface; return zero }; return value.(AdvancedRTSPlayerLayerInterface) }(); _ = advancedRTSPlayerLayerInterface
         if advancedRTSPlayerLayerInterface.IsLocalPlayer() || advancedRTSPlayerLayerInterface.GetGameType() == GameTypeFactory_GetInstance().BOT {
             this.SetVisible(true)
         } else {
@@ -160,7 +160,7 @@ func (this *AdvancedRTSGameLayer) SetParentLayer(parentLayer PathFindingLayerInt
 
 
 func (this *AdvancedRTSGameLayer) GetWaypointBehavior() IWaypointBehaviorBase {
-        return any(this.WaypointBehaviorBase).(IWaypointBehaviorBase)
+        return func() IWaypointBehaviorBase { value := any(this.WaypointBehaviorBase); if value == nil { var zero IWaypointBehaviorBase; return zero }; return value.(IWaypointBehaviorBase) }()
 }
 
 
@@ -186,8 +186,8 @@ func (this *AdvancedRTSGameLayer) GetWaypointRunnableLogHelper() IWaypointRunnab
 
 func (this *AdvancedRTSGameLayer) ShouldAddWaypointFromBuilding() bool {
         if this.ParentLayer != NullPathFindingLayer_NULL_PATH_FINDING_LAYER {
-            var parentAdvancedRTSGameLayer IAdvancedRTSGameLayer = any(this.ParentLayer).(IAdvancedRTSGameLayer); _ = parentAdvancedRTSGameLayer
-            if parentAdvancedRTSGameLayer.GetType() != UnitLayer_GetStaticType() {
+            var parentAdvancedRTSGameLayer IAdvancedRTSGameLayer = func() IAdvancedRTSGameLayer { value := any(this.ParentLayer); if value == nil { var zero IAdvancedRTSGameLayer; return zero }; return value.(IAdvancedRTSGameLayer) }(); _ = parentAdvancedRTSGameLayer
+            if parentAdvancedRTSGameLayer.GetType() != 1 {
                 return true
             }
         }
@@ -196,7 +196,7 @@ func (this *AdvancedRTSGameLayer) ShouldAddWaypointFromBuilding() bool {
 
 
 func (this *AdvancedRTSGameLayer) IsWaypointListEmptyOrOnlyTargets() bool {
-        if this.GetType() != UnitLayer_GetStaticType() {
+        if this.GetType() != 1 {
             return true
         }
         return false
@@ -279,7 +279,7 @@ func (this *AdvancedRTSGameLayer) BuildingChase(allbinaryLayer IAllBinaryLayer, 
 
 // throws Exception
 func (this *AdvancedRTSGameLayer) GetSurroundingGeographicMapCellPositionList() IBasicArrayList {
-        var geographicMapCompositeInterface GeographicMapCompositeInterface = any(this.AllBinaryGameLayerManagerP).(GeographicMapCompositeInterface); _ = geographicMapCompositeInterface
+        var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(this.AllBinaryGameLayerManagerP); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
         var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
         this.GeographicMapCellPositionAreaBase.Update(geographicMapInterface)
         return this.GeographicMapCellPositionAreaBase.GetSurroundingGeographicMapCellPositionList()
@@ -314,7 +314,7 @@ func (this *AdvancedRTSGameLayer) OnDestroyed(destroyedEvent *DestroyedEvent) {
             var layerInterface IAllBinaryLayer = destroyedEvent.GetLayerInterface(); _ = layerInterface
             if layerInterface == this {
                 DestroyedEventHandler_GetInstance().RemoveListener(this)
-                var waypoint IWaypointBase = any(this.GetWaypointBehavior().GetWaypoint()).(IWaypointBase); _ = waypoint
+                var waypoint IWaypointBase = func() IWaypointBase { value := any(this.GetWaypointBehavior().GetWaypoint()); if value == nil { var zero IWaypointBase; return zero }; return value.(IWaypointBase) }(); _ = waypoint
                 waypoint.Reset()
             }
             return

@@ -76,7 +76,7 @@ func (this *PopupMenuInputProcessor) Init(rectangle *Rectangle) {
 // throws Exception
 func (this *PopupMenuInputProcessor) ProcessInput(key int) int {
         if key == Canvas_KEY_STAR {
-            var gameCanvas IAllBinaryGameCanvas = any(this.GetCanvas()).(IAllBinaryGameCanvas); _ = gameCanvas
+            var gameCanvas IAllBinaryGameCanvas = func() IAllBinaryGameCanvas { value := any(this.GetCanvas()); if value == nil { var zero IAllBinaryGameCanvas; return zero }; return value.(IAllBinaryGameCanvas) }(); _ = gameCanvas
             gameCanvas.ToggleMenu()
             return 1
         }
@@ -101,7 +101,7 @@ func (this *PopupMenuInputProcessor) ProcessInputList() int {
             var key int = 0; _ = key
             var gameKeyEvent *GameKeyEvent; _ = gameKeyEvent
             for index := int(0); index < size; index++ {
-                gameKeyEvent = any(list.BasicArrayList_().ObjectArray[index]).(*GameKeyEvent)
+                gameKeyEvent = func() *GameKeyEvent { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero *GameKeyEvent; return zero }; return value.(*GameKeyEvent) }()
                 if gameKeyEvent != nil {
                     key = gameKeyEvent.GetKey()
                     if this.ProcessInput(key) == 1 {
@@ -127,7 +127,7 @@ func (this *PopupMenuInputProcessor) ProcessInputList() int {
 func (this *PopupMenuInputProcessor) ProcessMotionInputs() int {
         var lastIndex int = this.MotionGestureEventList.Size() - 1; _ = lastIndex
         if lastIndex >= 0 {
-            var motionGestureEvent *MotionGestureEvent = any(this.MotionGestureEventList.BasicArrayList_().ObjectArray[lastIndex]).(*MotionGestureEvent); _ = motionGestureEvent
+            var motionGestureEvent *MotionGestureEvent = func() *MotionGestureEvent { value := any(this.MotionGestureEventList.BasicArrayList_().ObjectArray[lastIndex]); if value == nil { var zero *MotionGestureEvent; return zero }; return value.(*MotionGestureEvent) }(); _ = motionGestureEvent
             this.ProcessMotionInput(motionGestureEvent)
         }
         this.MotionGestureEventList.Clear()
@@ -148,7 +148,7 @@ func (this *PopupMenuInputProcessor) ProcessMotionInput(motionGestureEvent *Moti
             var rectPoint IGPoint = this.Rectangle.GetPoint(); _ = rectPoint
             if this.RectangleCollisionUtil.IsInside(rectPoint.GetX(), rectPoint.GetY(), this.Rectangle.GetMaxX() + 20, this.Rectangle.GetMaxY(), point.GetX(), point.GetY()) {
                 if this.ClickTimeHelper.IsTimeTNT() {
-                    var gameCanvas IAllBinaryGameCanvas = any(this.GetCanvas()).(IAllBinaryGameCanvas); _ = gameCanvas
+                    var gameCanvas IAllBinaryGameCanvas = func() IAllBinaryGameCanvas { value := any(this.GetCanvas()); if value == nil { var zero IAllBinaryGameCanvas; return zero }; return value.(IAllBinaryGameCanvas) }(); _ = gameCanvas
                     gameCanvas.ToggleMenu()
                 }
             }

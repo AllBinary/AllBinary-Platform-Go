@@ -46,7 +46,7 @@ type SecretComposite struct {
     BaseSecretComposite
     ByteUtil *ByteUtil
     Cipher *Cipher
-    SecretKey *SecretKey
+    SecretKey SecretKey
     Key []int8
 }
 
@@ -59,7 +59,7 @@ func (this *SecretComposite) initFields() {
 }
 
 
-func NewSecretComposite(secretKey *SecretKey, cipher *Cipher, key []int8) *SecretComposite {
+func NewSecretComposite(secretKey SecretKey, cipher *Cipher, key []int8) *SecretComposite {
     this := &SecretComposite{}
     this.BaseSecretComposite = *NewBaseSecretComposite()
     this.initFields()

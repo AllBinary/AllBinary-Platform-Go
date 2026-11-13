@@ -76,7 +76,7 @@ func (this *ResourceRelativeRelationshipFactory) GetResourceRelativeRelationship
         if listCanBeNull == nil {
             return this.BasicArrayListUtil.GetImmutableInstance()
         }
-        return any(listCanBeNull).(IBasicArrayList)
+        return func() IBasicArrayList { value := any(listCanBeNull); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }()
 }
 
 

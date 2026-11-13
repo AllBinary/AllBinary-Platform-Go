@@ -47,7 +47,7 @@ func NewMultiPlayerGameFeatureFactory() *MultiPlayerGameFeatureFactory {
 
 func (this *MultiPlayerGameFeatureFactory) AddCommands(anyType any) {
         var gameCommandsFactory *GameCommandsFactory = GameCommandsFactory_GetInstance(); _ = gameCommandsFactory
-        var canvas ICanvas = any(anyType).(ICanvas); _ = canvas
+        var canvas ICanvas = func() ICanvas { value := any(anyType); if value == nil { var zero ICanvas; return zero }; return value.(ICanvas) }(); _ = canvas
         canvas.AddCommand(gameCommandsFactory.QUIT_COMMAND)
 }
 

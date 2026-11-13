@@ -76,7 +76,7 @@ func AbResponseHandler_SendJspTagRedirect(pageContext *PageContext, e error) {
             if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAGERROR) {
                 logUtil.Put("Jsp Tag Exception", "AbResponseHandler", "sendJspRedirect()", e)
             }
-            AbResponseHandler_SendRedirect(pageContext, FREEBLISKET_PATH_GLOBALS.GetInstance().ERRORPAGE)
+            AbResponseHandler_SendRedirect(pageContext, FREEBLISKET_PATH_GLOBALS_GetInstance().ERRORPAGE)
             return
         }(); tryControl1 == 1 {
             return
@@ -101,7 +101,7 @@ func AbResponseHandler_SendServletRedirect(pageContext *PageContext, e error) {
             if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAGERROR) {
                 logUtil.Put("Jsp Tag Exception", "AbResponseHandler", "sendJspRedirect()", e)
             }
-            AbResponseHandler_SendRedirect(pageContext, FREEBLISKET_PATH_GLOBALS.GetInstance().ERRORPAGE)
+            AbResponseHandler_SendRedirect(pageContext, FREEBLISKET_PATH_GLOBALS_GetInstance().ERRORPAGE)
             return
         }(); tryControl1 == 1 {
             return
@@ -126,7 +126,7 @@ func AbResponseHandler_SendJspTagLicensingRedirect(pageContext *PageContext, e e
             if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAGERROR) {
                 logUtil.Put("Licensing Exception", "AbResponseHandler", "sendJspTagLicensingRedirect()", e)
             }
-            AbResponseHandler_SendRedirect(pageContext, FREEBLISKET_PATH_GLOBALS.GetInstance().LICENSEERRORPAGE)
+            AbResponseHandler_SendRedirect(pageContext, FREEBLISKET_PATH_GLOBALS_GetInstance().LICENSEERRORPAGE)
             return
         }(); tryControl1 == 1 {
             return
@@ -151,7 +151,7 @@ func AbResponseHandler_SendServletLicensingRedirect(pageContext *PageContext, e 
             if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAGERROR) {
                 logUtil.Put("Licensing Exception", "AbResponseHandler", "sendServletLicensingRedirect()", e)
             }
-            AbResponseHandler_SendRedirect(pageContext, FREEBLISKET_PATH_GLOBALS.GetInstance().LICENSEERRORPAGE)
+            AbResponseHandler_SendRedirect(pageContext, FREEBLISKET_PATH_GLOBALS_GetInstance().LICENSEERRORPAGE)
             return
         }(); tryControl1 == 1 {
             return
@@ -161,8 +161,8 @@ func AbResponseHandler_SendServletLicensingRedirect(pageContext *PageContext, e 
 
 // throws Exception
 func AbResponseHandler_SendRedirect(pageContext *PageContext, page string) {
-        var request *HttpServletRequest = any(pageContext.GetRequest()).(*HttpServletRequest); _ = request
-        var response *HttpServletResponse = any(pageContext.GetResponse()).(*HttpServletResponse); _ = response
+        var request *HttpServletRequest = func() *HttpServletRequest { value := any(pageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }(); _ = request
+        var response *HttpServletResponse = func() *HttpServletResponse { value := any(pageContext.GetResponse()); if value == nil { var zero *HttpServletResponse; return zero }; return value.(*HttpServletResponse) }(); _ = response
         var requestDispatcher *RequestDispatcher = request.GetRequestDispatcher(page); _ = requestDispatcher
         if response.IsCommitted() {
             response.SendRedirect(page)

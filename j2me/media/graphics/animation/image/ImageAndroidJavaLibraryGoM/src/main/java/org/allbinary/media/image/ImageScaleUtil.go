@@ -93,23 +93,23 @@ func (this *ImageScaleUtil) CreateImage3(imageCache IImageCache, originalImage I
 
 // throws Exception
 func (this *ImageScaleUtil) CreateImage(imageCache IImageCache, originalImage IImage, scaleX float32, scaleY float32, cached bool) IImage {
-        var originalAndroidImage AndroidImageInterface = any(originalImage).(AndroidImageInterface); _ = originalAndroidImage
+        var originalAndroidImage AndroidImageInterface = func() AndroidImageInterface { value := any(originalImage); if value == nil { var zero AndroidImageInterface; return zero }; return value.(AndroidImageInterface) }(); _ = originalAndroidImage
         var originalBitmap *Bitmap = originalAndroidImage.GetBitmap(); _ = originalBitmap
         var width int = int((originalBitmap.GetWidth() * scaleX)); _ = width
         var height int = int((originalBitmap.GetHeight() * scaleY)); _ = height
         var index int = this.ImageBasicArrayList.IndexOf(originalImage); _ = index
         var alreadyAvailable bool = false; _ = alreadyAvailable
         if index >= 0 {
-            var scaleX2Float float32 = any(this.ScaleXBasicArrayList.Get(index)).(float32); _ = scaleX2Float
+            var scaleX2Float float32 = func() float32 { value := any(this.ScaleXBasicArrayList.Get(index)); if value == nil { var zero float32; return zero }; return value.(float32) }(); _ = scaleX2Float
             var scaleX2 float32 = float32(scaleX2Float); _ = scaleX2
-            var scaleY2Float float32 = any(this.ScaleYBasicArrayList.Get(index)).(float32); _ = scaleY2Float
+            var scaleY2Float float32 = func() float32 { value := any(this.ScaleYBasicArrayList.Get(index)); if value == nil { var zero float32; return zero }; return value.(float32) }(); _ = scaleY2Float
             var scaleY2 float32 = float32(scaleY2Float); _ = scaleY2
             if scaleX2 == scaleX && scaleY2 == scaleY {
                 alreadyAvailable = true
             }
         }
         if alreadyAvailable {
-            return any(this.ScaledImageBasicArrayList.Get(index)).(IImage)
+            return func() IImage { value := any(this.ScaledImageBasicArrayList.Get(index)); if value == nil { var zero IImage; return zero }; return value.(IImage) }()
         } else {
             var scaledImage IImage = this.GetScaledImage(imageCache, originalImage, scaleX, scaleY, width, height, cached); _ = scaledImage
             this.ImageBasicArrayList.Add(originalImage)
@@ -142,7 +142,7 @@ func (this *ImageScaleUtil) GetScaledImage(imageCache IImageCache, originalImage
 
 func (this *ImageScaleUtil) Scale(image IImage, matrix *Matrix, scaleX float32, scaleY float32) {
         matrix.SetScale(scaleX, scaleY)
-        var canvas ICanvas = (any(image).(AndroidImageInterface)).GetCanvas(); _ = canvas
+        var canvas *Canvas = (func() AndroidImageInterface { value := any(image); if value == nil { var zero AndroidImageInterface; return zero }; return value.(AndroidImageInterface) }()).GetCanvas(); _ = canvas
         canvas.Concat(matrix)
 }
 

@@ -134,7 +134,7 @@ func (this *CssStyleValidation) IsValid() bool {
             }
             var size int = this.CssStyleElementVector.Size(); _ = size
             for i := int(0); i < size; i++ {
-                var styleValidationInterface ValidationInterface = any(this.CssStyleElementVector.Get(i)).(ValidationInterface); _ = styleValidationInterface
+                var styleValidationInterface ValidationInterface = func() ValidationInterface { value := any(this.CssStyleElementVector.Get(i)); if value == nil { var zero ValidationInterface; return zero }; return value.(ValidationInterface) }(); _ = styleValidationInterface
                 if !styleValidationInterface.IsValid() {
                     isValid = false
                 }
@@ -190,7 +190,7 @@ func (this *CssStyleValidation) ToXmlNode(document *Document) *Node {
         node.AppendChild(styleNode)
         var size int = this.CssStyleElementVector.Size(); _ = size
         for i := int(0); i < size; i++ {
-            var styleDomNodeInterface DomNodeInterface = any(this.CssStyleElementVector.Get(i)).(DomNodeInterface); _ = styleDomNodeInterface
+            var styleDomNodeInterface DomNodeInterface = func() DomNodeInterface { value := any(this.CssStyleElementVector.Get(i)); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }(); _ = styleDomNodeInterface
             styleNode.AppendChild(styleDomNodeInterface.ToXmlNode(document))
         }
         return node

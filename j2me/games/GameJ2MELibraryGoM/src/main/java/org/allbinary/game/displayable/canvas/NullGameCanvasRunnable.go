@@ -140,7 +140,7 @@ func (this *NullGameCanvasRunnable) GetGameState() *GameState {
 }
 
 
-func (this *NullGameCanvasRunnable) ItemStateChanged(item IItem) {
+func (this *NullGameCanvasRunnable) ItemStateChanged(item ILcduiItem) {
 }
 
 

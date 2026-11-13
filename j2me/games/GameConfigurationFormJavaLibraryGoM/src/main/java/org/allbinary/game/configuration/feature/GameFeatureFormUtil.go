@@ -69,13 +69,13 @@ func GameFeatureFormUtil_GetInstance() *GameFeatureFormUtil {
 func (this *GameFeatureFormUtil) GetChoiceGroup(hashtable *ABHashtable[any, any], name string, option int) IChoiceGroup {
         var stringMaker *StringMaker = NewStringMaker(); _ = stringMaker
         var choiceGroup IChoiceGroup = NewChoiceGroup(name, option, StringUtil_GetInstance().GetArrayInstance(), NullImage_NULL_IMAGE_ARRAY); _ = choiceGroup
-        var list IBasicArrayList = any(hashtable.Get(any(name).(any))).(IBasicArrayList); _ = list
+        var list IBasicArrayList = func() IBasicArrayList { value := any(hashtable.Get(func() any { value := any(name); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(); _ = list
         var features *Features = Features_GetInstance(); _ = features
         var ADD_CHOICE string = ": Adding Choice: "; _ = ADD_CHOICE
         var GET_CHOICE_GROUP string = "getChoiceGroup"; _ = GET_CHOICE_GROUP
         var size int = list.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var gameFeature IFeature = any(list.BasicArrayList_().ObjectArray[index]).(IFeature); _ = gameFeature
+            var gameFeature IFeature = func() IFeature { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IFeature; return zero }; return value.(IFeature) }(); _ = gameFeature
             stringMaker.Delete(0, stringMaker.Length())
             this.LogUtil.PutF(fmt.Sprint(stringMaker.Append(name).Append(ADD_CHOICE).Append(fmt.Sprint(gameFeature))), this, GET_CHOICE_GROUP)
             choiceGroup.Append(fmt.Sprint(gameFeature), NullImage_NULL_IMAGE)
@@ -95,7 +95,7 @@ func (this *GameFeatureFormUtil) AddChoiceGroup(form ICommandForm, hashtable *AB
         var objectArray []any = HashtableUtil_GetInstance().GetKeysAsArray(hashtable); _ = objectArray
         var name string; _ = name
         for index := int(0); index < size; index++ {
-            name = any(objectArray[index]).(string)
+            name = func() string { value := any(objectArray[index]); if value == nil { var zero string; return zero }; return value.(string) }()
             stringMaker.Delete(0, stringMaker.Length())
             this.LogUtil.PutF(fmt.Sprint(stringMaker.Append(ADDING_CHOICE_GROUP).Append(name)), this, ADD_CHOICE_GROUP)
             this.MeUtil.AppendItem(form, this.GetChoiceGroup(hashtable, name, option))
@@ -107,11 +107,11 @@ func (this *GameFeatureFormUtil) AddChoiceGroup(form ICommandForm, hashtable *AB
 func (this *GameFeatureFormUtil) SetDefault(form ICommandForm) {
         var size int = form.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var item IItem = form.Get(index); _ = item
+            var item ILcduiItem = form.Get(index); _ = item
             if func() bool { _, ok := any(item).(*GameConfigurationGauge); return ok }() {
-                GameConfigurationUtil_GetInstance().SetDefault(any(item).(*GameConfigurationGauge))
+                GameConfigurationUtil_GetInstance().SetDefault(func() *GameConfigurationGauge { value := any(item); if value == nil { var zero *GameConfigurationGauge; return zero }; return value.(*GameConfigurationGauge) }())
             } else if func() bool { _, ok := any(item).(IChoiceGroup); return ok }() {
-                GameFeatureUtil_GetInstance().SetDefault(any(item).(IChoiceGroup))
+                GameFeatureUtil_GetInstance().SetDefault(func() IChoiceGroup { value := any(item); if value == nil { var zero IChoiceGroup; return zero }; return value.(IChoiceGroup) }())
             }
         }
 }

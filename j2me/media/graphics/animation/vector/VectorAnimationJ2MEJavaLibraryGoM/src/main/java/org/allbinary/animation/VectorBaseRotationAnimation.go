@@ -64,6 +64,8 @@ type IVectorBaseRotationAnimation interface {
     PaintXY(graphics IGraphics, x int, y int)
     GetPoints(frame int) [][]int
     SetPoints(currentPoints [][][]int)
+    GetBasicColorP() *BasicColor
+    SetBasicColorP(basicColor *BasicColor)
 }
 
 func (this *VectorBaseRotationAnimation) VectorBaseRotationAnimation_() *VectorBaseRotationAnimation {
@@ -169,5 +171,15 @@ func (this *VectorBaseRotationAnimation) GetPoints(frame int) [][]int {
 func (this *VectorBaseRotationAnimation) SetPoints(currentPoints [][][]int) {
         this.CurrentPoints = currentPoints
         this.CircularIndexUtil = CircularIndexUtil_CreateInstance(len(this.CurrentPoints))
+}
+
+
+func (this *VectorBaseRotationAnimation) GetBasicColorP() *BasicColor {
+        return this.RotationAnimation.GetBasicColorP()
+}
+
+
+func (this *VectorBaseRotationAnimation) SetBasicColorP(basicColor *BasicColor) {
+        this.RotationAnimation.SetBasicColorP(basicColor)
 }
 

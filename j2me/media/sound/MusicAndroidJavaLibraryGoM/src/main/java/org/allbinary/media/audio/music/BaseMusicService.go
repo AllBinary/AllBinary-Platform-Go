@@ -175,8 +175,8 @@ func (this *MusicRunnable) initFields() {
 }
                 
 
-                func NewBaseMusicService(baseMusicService IBaseMusicService) *BaseMusicService {
-                    this := &BaseMusicService{}
+                func NewMusicRunnable(baseMusicService IBaseMusicService) *MusicRunnable {
+                    this := &MusicRunnable{}
                     this.ARunnable = *NewARunnable()
                     this.initFields()
                         this.BaseMusicService = baseMusicService
@@ -184,7 +184,7 @@ func (this *MusicRunnable) initFields() {
                 }
                 
 
-                func (this *BaseMusicService) Run() {
+                func (this *MusicRunnable) Run() {
                         var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
                         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
                         var commonStateStrings *CommonStateStrings = CommonStateStrings_GetInstance(); _ = commonStateStrings

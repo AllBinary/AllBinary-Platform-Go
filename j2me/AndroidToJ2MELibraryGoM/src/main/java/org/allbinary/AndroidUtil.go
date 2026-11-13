@@ -46,7 +46,7 @@ type AndroidUtil struct {
 }
 
 var AndroidUtil_NULL_ACTIVITY *Activity = NewActivity()
-var AndroidUtil_Version int = func() int { value, _ := strconv.Atoi(Build_VERSION.SDK); return value }()
+var AndroidUtil_Version int = Java_ParseInt(Build_VERSION.SDK)
 
 func NewAndroidUtil() *AndroidUtil {
     this := &AndroidUtil{}

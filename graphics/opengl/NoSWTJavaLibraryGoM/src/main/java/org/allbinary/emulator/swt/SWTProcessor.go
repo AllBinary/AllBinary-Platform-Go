@@ -49,7 +49,7 @@ type SWTProcessor struct {
 // The Java class SWTProcessor has subclasses so its variables are this interface
 type ISWTProcessor interface {
     SWTProcessor_() *SWTProcessor
-    Process(display *Display)
+    Process(display *EclipseDisplay)
 }
 
 func (this *SWTProcessor) SWTProcessor_() *SWTProcessor {
@@ -74,7 +74,7 @@ func SWTProcessor_GetInstance() ISWTProcessor {
 }
 
 
-func (this *SWTProcessor) Process(display *Display) {
+func (this *SWTProcessor) Process(display *EclipseDisplay) {
         display.Sleep()
 }
 

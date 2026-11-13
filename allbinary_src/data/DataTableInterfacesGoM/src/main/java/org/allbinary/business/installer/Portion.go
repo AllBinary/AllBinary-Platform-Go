@@ -57,8 +57,8 @@ func (this *Portion) initFields() {
 func NewPortion(hashMap *HashMap) *Portion {
     this := &Portion{}
     this.initFields()
-        this.Current = any(hashMap.Get("current")).(int)
-        this.Total = any(hashMap.Get("total")).(int)
+        this.Current = func() int { value := any(hashMap.Get("current")); if value == nil { var zero int; return zero }; return value.(int) }()
+        this.Total = func() int { value := any(hashMap.Get("total")); if value == nil { var zero int; return zero }; return value.(int) }()
     return this
 }
 

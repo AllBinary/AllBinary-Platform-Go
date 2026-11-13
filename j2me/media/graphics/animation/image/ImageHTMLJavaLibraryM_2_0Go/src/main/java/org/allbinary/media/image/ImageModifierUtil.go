@@ -95,10 +95,10 @@ func (this *ImageModifierUtil) SetAlphaF(originalImage IImage, image IImage, ima
 
 
 func (this *ImageModifierUtil) SetAlpha2(originalImage IImage, image IImage, imageIndex int, alpha float32) {
-        var htmlImage *PlaynImage = any(image).(*PlaynImage); _ = htmlImage
-        var canvasImage *ImageImpl = any(htmlImage.GetImage()).(*ImageImpl); _ = canvasImage
-        var originalPlaynImage *CoreImage = any((any(originalImage).(*PlaynImage)).GetImage()).(*CoreImage); _ = originalPlaynImage
-        var canvas ICanvas = this.PlaynUtil.GetCanvas(canvasImage); _ = canvas
+        var htmlImage *PlaynImage = func() *PlaynImage { value := any(image); if value == nil { var zero *PlaynImage; return zero }; return value.(*PlaynImage) }(); _ = htmlImage
+        var canvasImage *ImageImpl = func() *ImageImpl { value := any(htmlImage.GetImage()); if value == nil { var zero *ImageImpl; return zero }; return value.(*ImageImpl) }(); _ = canvasImage
+        var originalPlaynImage *CoreImage = func() *CoreImage { value := any((func() *PlaynImage { value := any(originalImage); if value == nil { var zero *PlaynImage; return zero }; return value.(*PlaynImage) }()).GetImage()); if value == nil { var zero *CoreImage; return zero }; return value.(*CoreImage) }(); _ = originalPlaynImage
+        var canvas *Canvas = this.PlaynUtil.GetCanvas(canvasImage); _ = canvas
         canvas.Clear()
         canvas.SetAlpha(alpha)
         canvas.Draw(originalPlaynImage, 0, 0)
@@ -108,9 +108,9 @@ func (this *ImageModifierUtil) SetAlpha2(originalImage IImage, image IImage, ima
 func (this *ImageModifierUtil) SetAlpha3(image IImage, alpha float32) {
         var alphaF float32 = alpha; _ = alphaF
         var alphaFloat float32 = alphaF / 255.0; _ = alphaFloat
-        var htmlImage *PlaynImage = any(image).(*PlaynImage); _ = htmlImage
-        var canvasImage *ImageImpl = any(htmlImage.GetImage()).(*ImageImpl); _ = canvasImage
-        var canvas ICanvas = this.PlaynUtil.GetCanvas(canvasImage); _ = canvas
+        var htmlImage *PlaynImage = func() *PlaynImage { value := any(image); if value == nil { var zero *PlaynImage; return zero }; return value.(*PlaynImage) }(); _ = htmlImage
+        var canvasImage *ImageImpl = func() *ImageImpl { value := any(htmlImage.GetImage()); if value == nil { var zero *ImageImpl; return zero }; return value.(*ImageImpl) }(); _ = canvasImage
+        var canvas *Canvas = this.PlaynUtil.GetCanvas(canvasImage); _ = canvas
         canvas.SetAlpha(alphaFloat)
 }
 
@@ -128,26 +128,12 @@ func (this *ImageModifierUtil) GetImageArray(originalImageArray []IImage) []IIma
 
 
 func (this *ImageModifierUtil) HandleImage(imageArray []IImage, index int, image IImage) {
-        var image3 *CoreImage = any((any(image).(*PlaynImage)).GetImage()).(*CoreImage); _ = image3
+        var image3 *CoreImage = func() *CoreImage { value := any((func() *PlaynImage { value := any(image); if value == nil { var zero *PlaynImage; return zero }; return value.(*PlaynImage) }()).GetImage()); if value == nil { var zero *CoreImage; return zero }; return value.(*CoreImage) }(); _ = image3
         if image3 != nil {
             if image3.IsReady() || image3.Width() + image3.Height() <= 0 || image.GetName() == this.ResourceCallbackStrings.FROM_DATA {
                 this.Copy(imageArray, index, image, image3)
             } else {
-                var callback *Callback = /* Java anonymous class body: implement it as a named type
-                    
-
-                func (this *ImageModifierUtil) OnSuccess(resource any) {
-                        var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
-                        logUtil.PutF(fmt.Sprint(this.ResourceCallbackStrings.DONE) + image.GetName(), this, this.ResourceCallbackStrings.HANDLE_IMAGE)
-                        this.Copy(imageArray, index, image, image3)
-                }
-                    
-
-                func (this *ImageModifierUtil) OnFailure(e error) {
-                        var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
-                        logUtil.Put(fmt.Sprint(NewStringMaker().Append(this.CommonStrings.EXCEPTION_LABEL).Append(this.ResourceCallbackStrings.ERROR).Append(image.GetName())), this, this.ResourceCallbackStrings.HANDLE_IMAGE, e)
-                }
-*/ NewCallback(); _ = callback
+                var callback *Callback = NewImageCopyCallback(this, this, imageArray, index, image, image3); _ = callback
                 image3.AddCallback(callback)
             }
         } else {
@@ -182,4 +168,52 @@ func (this *ImageModifierUtil) Reset() {
             this.AlphaArray[index] = true
         }
 }
+
+type ImageCopyCallback struct {
+    Outer *ImageModifierUtil
+    ImageModifierUtil *ImageModifierUtil
+    ImageArray []IImage
+    Index int
+    Image IImage
+    Image3 *CoreImage
+}
+
+// Implements *Callback
+
+
+func (this *ImageCopyCallback) initFields() {
+        
+        
+        
+        
+        
+}
+    
+
+    func NewImageCopyCallback(outer *ImageModifierUtil, imageModifierUtil *ImageModifierUtil, imageArray []IImage, index int, image IImage, image3 *CoreImage) *ImageCopyCallback {
+        this := &ImageCopyCallback{}
+        this.Outer = outer
+        this.initFields()
+            this.ImageModifierUtil = imageModifierUtil
+            this.ImageArray = imageArray
+            this.Index = index
+            this.Image = image
+            this.Image3 = image3
+        return this
+    }
+    
+
+    func (this *ImageCopyCallback) OnSuccess(resource any) {
+            var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
+            var resourceCallbackStrings *ResourceCallbackStrings = this.ImageModifierUtil.ResourceCallbackStrings; _ = resourceCallbackStrings
+            logUtil.PutF(fmt.Sprint(resourceCallbackStrings.DONE) + this.Image.GetName(), this, resourceCallbackStrings.HANDLE_IMAGE)
+            this.ImageModifierUtil.Copy(this.ImageArray, this.Index, this.Image, this.Image3)
+    }
+    
+
+    func (this *ImageCopyCallback) OnFailure(e error) {
+            var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
+            var resourceCallbackStrings *ResourceCallbackStrings = this.ImageModifierUtil.ResourceCallbackStrings; _ = resourceCallbackStrings
+            logUtil.Put(fmt.Sprint(NewStringMaker().Append(this.ImageModifierUtil.CommonStrings.EXCEPTION_LABEL).Append(resourceCallbackStrings.ERROR).Append(this.Image.GetName())), this, resourceCallbackStrings.HANDLE_IMAGE, e)
+    }
 

@@ -125,9 +125,9 @@ func (this *TransformInfoObjectConfigAndManipulatorFactory) GetInstance_2(abeCli
             }()
             var stringValidationUtil *StringValidationUtil = StringValidationUtil_GetInstance(); _ = stringValidationUtil
             if transformInfoInterface != nil && !stringValidationUtil.IsEmpty(transformInfoInterface.GetStoreName()) {
-                tryControl1, tryResult1 = 1, any(NewGenericStoreTransformInfoObjectConfig(abeClientInformation, transformInfoInterface)).(TransformInfoObjectConfigInterface); return
+                tryControl1, tryResult1 = 1, func() TransformInfoObjectConfigInterface { value := any(NewGenericStoreTransformInfoObjectConfig(abeClientInformation, transformInfoInterface)); if value == nil { var zero TransformInfoObjectConfigInterface; return zero }; return value.(TransformInfoObjectConfigInterface) }(); return
             } else {
-                tryControl1, tryResult1 = 1, any(NewTransformInfoObjectConfig(transformInfoInterface)).(TransformInfoObjectConfigInterface); return
+                tryControl1, tryResult1 = 1, func() TransformInfoObjectConfigInterface { value := any(NewTransformInfoObjectConfig(transformInfoInterface)); if value == nil { var zero TransformInfoObjectConfigInterface; return zero }; return value.(TransformInfoObjectConfigInterface) }(); return
             }
             return
         }(); tryControl1 == 1 {
@@ -156,9 +156,9 @@ func (this *TransformInfoObjectConfigAndManipulatorFactory) GetInstance_3(abeCli
             }()
             var stringValidationUtil *StringValidationUtil = StringValidationUtil_GetInstance(); _ = stringValidationUtil
             if transformInfoInterface != nil && !stringValidationUtil.IsEmpty(transformInfoInterface.GetStoreName()) {
-                tryControl1, tryResult1 = 1, any(NewGenericStoreTransformInfoObjectConfig(abeClientInformation, transformInfoInterface, document)).(TransformInfoObjectConfigInterface); return
+                tryControl1, tryResult1 = 1, func() TransformInfoObjectConfigInterface { value := any(NewGenericStoreTransformInfoObjectConfig(abeClientInformation, transformInfoInterface, document)); if value == nil { var zero TransformInfoObjectConfigInterface; return zero }; return value.(TransformInfoObjectConfigInterface) }(); return
             } else {
-                tryControl1, tryResult1 = 1, any(NewTransformInfoObjectConfig(transformInfoInterface, document)).(TransformInfoObjectConfigInterface); return
+                tryControl1, tryResult1 = 1, func() TransformInfoObjectConfigInterface { value := any(NewTransformInfoObjectConfig(transformInfoInterface, document)); if value == nil { var zero TransformInfoObjectConfigInterface; return zero }; return value.(TransformInfoObjectConfigInterface) }(); return
             }
             return
         }(); tryControl1 == 1 {

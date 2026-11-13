@@ -90,7 +90,7 @@ func (this *PageValidationView) IsValid() bool {
             }
             var size int = allViewsToBeModifiedVector.Size(); _ = size
             for index := int(0); index < size; index++ {
-                var transformInfoInterface ITransformInfo = any(allViewsToBeModifiedVector.Get(index)).(ITransformInfo); _ = transformInfoInterface
+                var transformInfoInterface ITransformInfo = func() ITransformInfo { value := any(allViewsToBeModifiedVector.Get(index)); if value == nil { var zero ITransformInfo; return zero }; return value.(ITransformInfo) }(); _ = transformInfoInterface
                 var viewNameOfViewToBeModified string = transformInfoInterface.GetName(); _ = viewNameOfViewToBeModified
                 if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
                     var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
@@ -99,7 +99,7 @@ func (this *PageValidationView) IsValid() bool {
                     stringBuffer.Append(viewNameOfViewToBeModified)
                     this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "insert()")
                 }
-                var httpTransformInfoInterface TransformInfoHttpInterface = any(this.GetTransformInfoInterface()).(TransformInfoHttpInterface); _ = httpTransformInfoInterface
+                var httpTransformInfoInterface TransformInfoHttpInterface = func() TransformInfoHttpInterface { value := any(this.GetTransformInfoInterface()); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }(); _ = httpTransformInfoInterface
                 var specifiedTransformInfoInterface TransformInfoInterface = transformInfoEntityInterface.Get(viewNameOfViewToBeModified, httpTransformInfoInterface.GetPropertiesHashMap(), httpTransformInfoInterface.GetPageContext()); _ = specifiedTransformInfoInterface
                 if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
                     var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
@@ -111,9 +111,9 @@ func (this *PageValidationView) IsValid() bool {
                 var hashMap *HashMap = StdUtil_GetInstance().CreateHashMap(); _ = hashMap
                 var title string = specifiedTransformInfoInterface.GetName()[len(this.GetTransformInfoInterface().GetStoreName()):]; _ = title
                 if strings.Compare(title, "index") == 0 {
-                    hashMap.Put(TitleData_GetInstance().TEXT, fmt.Sprint(this.GetTransformInfoInterface().GetStoreName()) + " - Home Page")
+                    hashMap.Put(TitleData_GetInstance().TEXT, this.GetTransformInfoInterface().GetStoreName() + " - Home Page")
                 } else {
-                    hashMap.Put(TitleData_GetInstance().TEXT, fmt.Sprint(this.GetTransformInfoInterface().GetStoreName()) + " -" + title)
+                    hashMap.Put(TitleData_GetInstance().TEXT, this.GetTransformInfoInterface().GetStoreName() + " -" + title)
                 }
                 var pageValidation *PageValidation = NewPageValidation(hashMap); _ = pageValidation
                 if pageValidation.IsValid() == false {
@@ -159,25 +159,25 @@ func (this *PageValidationView) ValidationInfo() string {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             var transformInfoEntityInterface *TransformInfoEntity = TransformInfoEntityBuilder_GetInstance(); _ = transformInfoEntityInterface
             var objectConfig TransformInfoObjectConfigInterface = this.GetTransformInfoInterface().GetObjectConfigInterface(); _ = objectConfig
-            var httpTransformInfoInterface TransformInfoHttpInterface = any(this.GetTransformInfoInterface()).(TransformInfoHttpInterface); _ = httpTransformInfoInterface
+            var httpTransformInfoInterface TransformInfoHttpInterface = func() TransformInfoHttpInterface { value := any(this.GetTransformInfoInterface()); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }(); _ = httpTransformInfoInterface
             var allViewsToBeModifiedVector IBasicArrayList = objectConfig.GetGroupTransforms(); _ = allViewsToBeModifiedVector
             var size int = allViewsToBeModifiedVector.Size(); _ = size
             for index := int(0); index < size; index++ {
-                var transformInfoInterface ITransformInfo = any(allViewsToBeModifiedVector.Get(index)).(ITransformInfo); _ = transformInfoInterface
+                var transformInfoInterface ITransformInfo = func() ITransformInfo { value := any(allViewsToBeModifiedVector.Get(index)); if value == nil { var zero ITransformInfo; return zero }; return value.(ITransformInfo) }(); _ = transformInfoInterface
                 var viewNameOfViewToBeModified string = transformInfoInterface.GetName(); _ = viewNameOfViewToBeModified
                 var specifiedTransformInfoInterface TransformInfoInterface = transformInfoEntityInterface.Get(viewNameOfViewToBeModified, httpTransformInfoInterface.GetPropertiesHashMap(), httpTransformInfoInterface.GetPageContext()); _ = specifiedTransformInfoInterface
                 var hashMap *HashMap = StdUtil_GetInstance().CreateHashMap(); _ = hashMap
                 var title string = specifiedTransformInfoInterface.GetName()[len(this.GetTransformInfoInterface().GetStoreName()):]; _ = title
                 if strings.Compare(title, "index") == 0 {
-                    hashMap.Put(TitleData_GetInstance().TEXT, fmt.Sprint(this.GetTransformInfoInterface().GetStoreName()) + " - Home Page")
+                    hashMap.Put(TitleData_GetInstance().TEXT, this.GetTransformInfoInterface().GetStoreName() + " - Home Page")
                 } else {
-                    hashMap.Put(TitleData_GetInstance().TEXT, fmt.Sprint(this.GetTransformInfoInterface().GetStoreName()) + " -" + title)
+                    hashMap.Put(TitleData_GetInstance().TEXT, this.GetTransformInfoInterface().GetStoreName() + " -" + title)
                 }
                 var pageValidation *PageValidation = NewPageValidation(hashMap); _ = pageValidation
                 if pageValidation.IsValid() == false {
                     stringBuffer.Append("TransformInfo Name for PageValidation:" + specifiedTransformInfoInterface.GetName())
                     stringBuffer.Append("PageValidation:" + fmt.Sprint(hashMap))
-                    stringBuffer.Append("PageValidation Info:" + fmt.Sprint(pageValidation.ValidationInfo()))
+                    stringBuffer.Append("PageValidation Info:" + pageValidation.ValidationInfo())
                 }
             }
             tryControl1, tryResult1 = 1, fmt.Sprint(stringBuffer); return
@@ -196,5 +196,11 @@ func (this *PageValidationView) ToValidationInfoDoc() *Document {
 
 func (this *PageValidationView) ToValidationInfoNode(document *Document) *Node {
         return nil
+}
+
+
+// throws Exception
+func (this *PageValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.PageView.GetTransformInfoInterface()
 }
 

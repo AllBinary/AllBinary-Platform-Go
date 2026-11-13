@@ -152,7 +152,7 @@ func (this *SelectionTool) MakeSelection() {
         var graphicItemArray []any = hashMap.KeySet().ToArray(); _ = graphicItemArray
         var size int = len(graphicItemArray); _ = size
         for index := int(0); index < size; index++ {
-            var item GraphicItemInterface = any(hashMap.Get(graphicItemArray[index])).(GraphicItemInterface); _ = item
+            var item GraphicItemInterface = func() GraphicItemInterface { value := any(hashMap.Get(graphicItemArray[index])); if value == nil { var zero GraphicItemInterface; return zero }; return value.(GraphicItemInterface) }(); _ = item
             if item.GetName() == LinesGraphicItem_GetStaticName() {
                 if RectangleCollisionPointUtil_AllPointsInsideCell(xRect, yRect, xRect2, yRect2, item.GetPointsInterface().GetPoints(), this.CanvasJPanel.GetXPixelsPerWorkAreaPixel(), this.CanvasJPanel.GetYPixelsPerWorkAreaPixel()) {
                     item.SetColor(Color_YELLOW)
@@ -221,30 +221,30 @@ func SelectionTool_GetStaticName() string {
 }
 
 
-func (this *SelectionTool) MouseClicked(mouseEvent IMouseEvent, xPixelsPerCell int, yPixelsPerCell int) {
+func (this *SelectionTool) MouseClicked(mouseEvent *MouseEvent, xPixelsPerCell int, yPixelsPerCell int) {
 }
 
 
-func (this *SelectionTool) MouseMoved(mouseEvent IMouseEvent, xPixelsPerCell int, yPixelsPerCell int) {
+func (this *SelectionTool) MouseMoved(mouseEvent *MouseEvent, xPixelsPerCell int, yPixelsPerCell int) {
 }
 
 
-func (this *SelectionTool) MouseEntered(mouseEvent IMouseEvent) {
+func (this *SelectionTool) MouseEntered(mouseEvent *MouseEvent) {
 }
 
 
-func (this *SelectionTool) MouseExited(mouseEvent IMouseEvent) {
+func (this *SelectionTool) MouseExited(mouseEvent *MouseEvent) {
 }
 
 
-func (this *SelectionTool) MousePressed(mouseEvent IMouseEvent, xPixelsPerCell int, yPixelsPerCell int) {
+func (this *SelectionTool) MousePressed(mouseEvent *MouseEvent, xPixelsPerCell int, yPixelsPerCell int) {
         this.LogUtil.PutF(this.CommonStrings.START, this, MouseStrings_GetInstance().MOUSE_PRESSED)
         this.StartPoint = PointFactory_GetInstance().CreateXY(mouseEvent.GetX(), mouseEvent.GetY())
         this.EndPoint = this.StartPoint
 }
 
 
-func (this *SelectionTool) MouseReleased(mouseEvent IMouseEvent, xPixelsPerCell int, yPixelsPerCell int) {
+func (this *SelectionTool) MouseReleased(mouseEvent *MouseEvent, xPixelsPerCell int, yPixelsPerCell int) {
         this.LogUtil.PutF(this.CommonStrings.START, this, MouseStrings_GetInstance().MOUSE_RELEASED)
         this.EndPoint = PointFactory_GetInstance().CreateXY(mouseEvent.GetX(), mouseEvent.GetY())
         this.Active = false
@@ -252,26 +252,26 @@ func (this *SelectionTool) MouseReleased(mouseEvent IMouseEvent, xPixelsPerCell 
 }
 
 
-func (this *SelectionTool) MouseDragged(mouseEvent IMouseEvent, xPixelsPerCell int, yPixelsPerCell int) {
+func (this *SelectionTool) MouseDragged(mouseEvent *MouseEvent, xPixelsPerCell int, yPixelsPerCell int) {
         this.EndPoint = PointFactory_GetInstance().CreateXY(mouseEvent.GetX(), mouseEvent.GetY())
 }
 
 
-func (this *SelectionTool) KeyPressed(keyEvent IKeyEvent) {
-        if keyEvent.GetKeyCode() == keyEvent.KeyEvent_().VK_CONTROL {
+func (this *SelectionTool) KeyPressed(keyEvent *KeyEvent) {
+        if keyEvent.GetKeyCode() == keyEvent.VK_CONTROL {
             this.ControlIdDown = true
         }
 }
 
 
-func (this *SelectionTool) KeyReleased(keyEvent IKeyEvent) {
-        if keyEvent.GetKeyCode() == keyEvent.KeyEvent_().VK_CONTROL {
+func (this *SelectionTool) KeyReleased(keyEvent *KeyEvent) {
+        if keyEvent.GetKeyCode() == keyEvent.VK_CONTROL {
             this.ControlIdDown = false
         }
 }
 
 
-func (this *SelectionTool) KeyTyped(keyEvent IKeyEvent) {
+func (this *SelectionTool) KeyTyped(keyEvent *KeyEvent) {
 }
 
 

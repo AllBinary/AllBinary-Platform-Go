@@ -139,7 +139,7 @@ func (this *ThreadPool) RunTaskWithPriority(task PriorityRunnable) {
                 var runnable PriorityRunnable; _ = runnable
                 var lowerPriorityRunnable PriorityRunnable = this.ThreadObjectUtil.NULL_PRIORITY_RUNNABLE; _ = lowerPriorityRunnable
                 for index := int(0); index < size; index++ {
-                    runnable = any(this.TaskQueue.Get(index)).(PriorityRunnable)
+                    runnable = func() PriorityRunnable { value := any(this.TaskQueue.Get(index)); if value == nil { var zero PriorityRunnable; return zero }; return value.(PriorityRunnable) }()
                     if runnable.GetPriority() > task.GetPriority() {
                         lowerPriorityRunnable = runnable
                         break
@@ -179,7 +179,7 @@ func (this *ThreadPool) GetTask() Runnable {
                 }
                 Java_Wait(this)
             }
-            var runnable Runnable = any(this.TaskQueue.RemoveAt(0)).(Runnable); _ = runnable
+            var runnable Runnable = func() Runnable { value := any(this.TaskQueue.RemoveAt(0)); if value == nil { var zero Runnable; return zero }; return value.(Runnable) }(); _ = runnable
             return runnable
         }
 }

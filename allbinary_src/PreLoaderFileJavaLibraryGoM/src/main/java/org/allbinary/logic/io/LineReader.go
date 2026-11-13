@@ -46,7 +46,7 @@ type LineReader struct {
     LogUtil *LogUtil
     CommonStrings *CommonStrings
     FileName string
-    String string
+    String_ string
     Index int
     IdFile IAbFileInputStream
     IdData IDataInputStream
@@ -81,10 +81,10 @@ func NewLineReader(fileName string) *LineReader {
             this.FileName = fileName
             this.IdFile = NewAbFileInputStream(fileName)
             this.IdFile.Read(bytes)
-            this.String = string(bytes)
+            this.String_ = Java_StringFromBytes(bytes)
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }
@@ -102,7 +102,7 @@ func (this *LineReader) HasNext() bool {
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
-            var nextIndex int = this.String.IndexOf(CommonSeps_GetInstance().NEW_LINE, this.Index); _ = nextIndex
+            var nextIndex int = Java_StringIndexOf(this.String_, string(CommonSeps_GetInstance().NEW_LINE), this.Index); _ = nextIndex
             if nextIndex == -1 {
                 tryControl1, tryResult1 = 1, false; return
             }
@@ -128,11 +128,11 @@ func (this *LineReader) Next() string {
             panic(e)
                 }
             }()
-            var nextIndex int = this.String.IndexOf(CommonSeps_GetInstance().NEW_LINE, this.Index); _ = nextIndex
+            var nextIndex int = Java_StringIndexOf(this.String_, string(CommonSeps_GetInstance().NEW_LINE), this.Index); _ = nextIndex
             if nextIndex == -1 {
                 panic(errors.New(fmt.Sprint("next() should have been called first")))
             }
-            var temp string = this.String[this.Index:nextIndex]; _ = temp
+            var temp string = this.String_[this.Index:nextIndex]; _ = temp
             this.Index = nextIndex + 1
             tryControl1, tryResult1 = 1, temp; return
             return

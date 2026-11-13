@@ -80,7 +80,7 @@ func (this *OverrideObjectConfigRootContextView) View() string {
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
                 this.LogUtil.PutF("View Name: " + this.GetTransformInfoInterface().GetName(), this, "view()")
             }
-            var rootTransformInfoInterface TransformInfoInterface = any(NewTransformInfoHttp(any(this.GetTransformInfoInterface()).(ITransformInfoHttp))).(TransformInfoInterface); _ = rootTransformInfoInterface
+            var rootTransformInfoInterface TransformInfoInterface = func() TransformInfoInterface { value := any(NewTransformInfoHttp(func() ITransformInfoHttp { value := any(this.GetTransformInfoInterface()); if value == nil { var zero ITransformInfoHttp; return zero }; return value.(ITransformInfoHttp) }())); if value == nil { var zero TransformInfoInterface; return zero }; return value.(TransformInfoInterface) }(); _ = rootTransformInfoInterface
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             stringBuffer.Append(this.GetTransformInfoInterface().GetStoreName())
             stringBuffer.Append(CommonSeps_GetInstance().SPACE)
@@ -98,7 +98,7 @@ func (this *OverrideObjectConfigRootContextView) View() string {
             }
             var transformFactory *TransformFactory = TransformFactory_GetInstance(); _ = transformFactory
             var rootComponentInterface TransformInterface = transformFactory.GetInstance(this.AbeClientInformation, rootTransformInfoInterface.GetName(), rootTransformInfoInterface); _ = rootComponentInterface
-            var transformTemplateInterface TransformTemplateInterface = any(rootComponentInterface).(TransformTemplateInterface); _ = transformTemplateInterface
+            var transformTemplateInterface TransformTemplateInterface = func() TransformTemplateInterface { value := any(rootComponentInterface); if value == nil { var zero TransformTemplateInterface; return zero }; return value.(TransformTemplateInterface) }(); _ = transformTemplateInterface
             var componentInterface TransformInterface = transformFactory.GetInstance(this.AbeClientInformation, transformTemplateInterface.GetName(), rootComponentInterface.GetTransformInfoInterface()); _ = componentInterface
             var transformInfoObjectConfigInterface TransformInfoObjectConfigInterface = TransformInfoObjectConfigAndManipulatorFactory_GetInstance().GetInstance(this.AbeClientInformation, componentInterface.GetTransformInfoInterface(), overrideObjectConfigDocument); _ = transformInfoObjectConfigInterface
             componentInterface.GetTransformInfoInterface().SetObjectConfigInterface(transformInfoObjectConfigInterface)

@@ -108,7 +108,7 @@ func NewGenericBodyValidation_3(hashMap *HashMap) *GenericBodyValidation {
 
 // throws Exception
 func (this *GenericBodyValidation) GetFormData(hashMap *HashMap) {
-        this.Body = any(hashMap.Get(BodyData_GetInstance().NAME)).(string)
+        this.Body = func() string { value := any(hashMap.Get(BodyData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 

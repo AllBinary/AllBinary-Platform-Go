@@ -83,7 +83,7 @@ func (this *IndependentVectorExplosionRotationAnimationFactory) Init() {
 func (this *IndependentVectorExplosionRotationAnimationFactory) GetInstanceAnimation(animationInterface IAnimation) IAnimation {
         var frame int = 0; _ = frame
         if animationInterface != nil {
-            var rotationAnimationInterface IIndexedAnimation = any(animationInterface).(IIndexedAnimation); _ = rotationAnimationInterface
+            var rotationAnimationInterface IIndexedAnimation = func() IIndexedAnimation { value := any(animationInterface); if value == nil { var zero IIndexedAnimation; return zero }; return value.(IIndexedAnimation) }(); _ = rotationAnimationInterface
             frame = rotationAnimationInterface.GetFrame()
         }
         var points [][][]int = this.VectorExplosionGenerator.GetInstance(this.FramePoints[frame], 6, this.VectorExplosionGenerator.ROTATION); _ = points

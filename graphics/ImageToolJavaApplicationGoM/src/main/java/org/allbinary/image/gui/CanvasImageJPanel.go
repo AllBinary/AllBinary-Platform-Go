@@ -117,10 +117,10 @@ func (this *CanvasImageJPanel) Process() {
                     }()
                     var canvasTrimUtil *CanvasTrimUtil = CanvasTrimUtil_GetInstance(); _ = canvasTrimUtil
                     var canvasExpandUtil *CanvasExpandUtil = CanvasExpandUtil_GetInstance(); _ = canvasExpandUtil
-                    var leftReduction int = fmt.Sprint(this.WidthReductionTextField1.GetText()); _ = leftReduction
-                    var topReduction int = fmt.Sprint(this.HeightReductionTextField1.GetText()); _ = topReduction
-                    var widthReduction int = fmt.Sprint(this.WidthReductionTextField.GetText()); _ = widthReduction
-                    var heightReduction int = fmt.Sprint(this.HeightReductionTextField.GetText()); _ = heightReduction
+                    var leftReduction int = Java_ParseInt(this.WidthReductionTextField1.GetText()); _ = leftReduction
+                    var topReduction int = Java_ParseInt(this.HeightReductionTextField1.GetText()); _ = topReduction
+                    var widthReduction int = Java_ParseInt(this.WidthReductionTextField.GetText()); _ = widthReduction
+                    var heightReduction int = Java_ParseInt(this.HeightReductionTextField.GetText()); _ = heightReduction
                     if leftReduction <= 0 || topReduction <= 0 || widthReduction <= 0 || heightReduction <= 0 {
                         canvasTrimUtil.Process(this.GetImageProcessorInput(), -leftReduction, -topReduction, -widthReduction, -heightReduction, this)
                     } else {
@@ -251,7 +251,7 @@ func (this *CanvasImageJPanel) Visit(generatedBufferedImage *BufferedImage, name
             filePath = fmt.Sprint(NewStringMaker().Append(filePath[0:extensionIndex]).Append(this.CommonSeps.UNDERSCORE).Append(name).Append(this.ImageStrings.PNG_EXTENSION))
             file = NewFile(filePath)
         }
-        var isWritten bool = ImageIO_Write(any(this.Result).(*RenderedImage), this.ImageStrings.PNG, file); _ = isWritten
+        var isWritten bool = ImageIO_Write(func() *RenderedImage { value := any(this.Result); if value == nil { var zero *RenderedImage; return zero }; return value.(*RenderedImage) }(), this.ImageStrings.PNG, file); _ = isWritten
         this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("File: ").Append(StringUtil_GetInstance().ToString(file)).Append(" Wrote: ").Appendboolean(isWritten)), this, this.CommonStrings.RUN)
 }
 

@@ -68,7 +68,7 @@ func NewBasicPlatormGeographicMapCellType(types IBasicArrayList) *BasicPlatormGe
         var typeAsInteger int; _ = typeAsInteger
         var type_ int; _ = type_
         for index := int(0); index < size; index++ {
-            typeAsInteger = (any(types.Get(index)).(int))
+            typeAsInteger = (func() int { value := any(types.Get(index)); if value == nil { var zero int; return zero }; return value.(int) }())
             type_ = int(typeAsInteger)
             NewGeographicMapCellType(type_, 0)
             typeArray[index] = type_

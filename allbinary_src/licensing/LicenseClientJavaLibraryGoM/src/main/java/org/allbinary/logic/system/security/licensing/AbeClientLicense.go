@@ -73,16 +73,16 @@ func NewAbeClientLicense(hashtable *ABHashtable[any, any]) *AbeClientLicense {
                 this.Hashtable.Put(abeClientInformationData.KEY, keyValue)
             }
         }
-        this.Id = any(hashtable.Get(abeClientInformationData.LICENSEID)).(string)
-        var vector IBasicArrayList = any(hashtable.Get(abeClientInformationData.LICENSESERVERS)).(IBasicArrayList); _ = vector
+        this.Id = func() string { value := any(hashtable.Get(abeClientInformationData.LICENSEID)); if value == nil { var zero string; return zero }; return value.(string) }()
+        var vector IBasicArrayList = func() IBasicArrayList { value := any(hashtable.Get(abeClientInformationData.LICENSESERVERS)); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(); _ = vector
         this.Servers = NewBasicArrayListD()
         var size int = vector.Size(); _ = size
         for index := int(0); index < size; index++ {
             this.Servers.Add(vector.Get(index))
         }
         var stringUtil *StringUtil = StringUtil_GetInstance(); _ = stringUtil
-        this.SetSpecial(stringUtil.GetNonNull(any(hashtable.Get(abeClientInformationData.SPECIAL)).(string)))
-        var licenseTypeString string = stringUtil.GetNonNull(any(hashtable.Get(abeClientInformationData.LICENSE_TYPE)).(string)); _ = licenseTypeString
+        this.SetSpecial(stringUtil.GetNonNull(func() string { value := any(hashtable.Get(abeClientInformationData.SPECIAL)); if value == nil { var zero string; return zero }; return value.(string) }()))
+        var licenseTypeString string = stringUtil.GetNonNull(func() string { value := any(hashtable.Get(abeClientInformationData.LICENSE_TYPE)); if value == nil { var zero string; return zero }; return value.(string) }()); _ = licenseTypeString
         this.LicenseType = LicenseTypeFactory_GetInstance().GetInstance(licenseTypeString)
     return this
 }
@@ -104,7 +104,7 @@ func (this *AbeClientLicense) HasKey() bool {
 
 
 func (this *AbeClientLicense) GetKey(keyName string) string {
-        return any(this.Hashtable.Get(keyName)).(string)
+        return func() string { value := any(this.Hashtable.Get(keyName)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
@@ -142,7 +142,7 @@ func (this *AbeClientLicense) ToString() string {
         var serverVector IBasicArrayList = this.GetServers(); _ = serverVector
         var size int = serverVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var nextServerString string = any(serverVector.Get(index)).(string); _ = nextServerString
+            var nextServerString string = func() string { value := any(serverVector.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = nextServerString
             stringBuffer.Append("Server: ")
             stringBuffer.Append(nextServerString)
             stringBuffer.Append(BREAK)

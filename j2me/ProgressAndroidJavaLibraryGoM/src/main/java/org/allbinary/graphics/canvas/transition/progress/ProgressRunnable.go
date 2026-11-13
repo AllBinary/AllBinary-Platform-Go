@@ -70,8 +70,8 @@ func NewProgressRunnable(midletActivity *Activity, progressCanvas IProgressCanva
     this := &ProgressRunnable{}
     this.ARunnable = *NewARunnable()
     this.initFields()
-        var midletActivity2 IMidletActivityBase = any(midletActivity).(IMidletActivityBase); _ = midletActivity2
-        this.MidletActivity = any(midletActivity2).(SimpleProgressActivityInterface)
+        var midletActivity2 IMidletActivityBase = func() IMidletActivityBase { value := any(midletActivity); if value == nil { var zero IMidletActivityBase; return zero }; return value.(IMidletActivityBase) }(); _ = midletActivity2
+        this.MidletActivity = func() SimpleProgressActivityInterface { value := any(midletActivity2); if value == nil { var zero SimpleProgressActivityInterface; return zero }; return value.(SimpleProgressActivityInterface) }()
         this.ProgressCanvas = progressCanvas
     return this
 }

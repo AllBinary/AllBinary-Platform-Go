@@ -109,7 +109,7 @@ func GameCommandsFactory_GetInstance() *GameCommandsFactory {
         if GameCommandsFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
             GameCommandsFactory_Instance = NewGameCommandsFactory()
         }
-        return any(GameCommandsFactory_Instance).(*GameCommandsFactory)
+        return func() *GameCommandsFactory { value := any(GameCommandsFactory_Instance); if value == nil { var zero *GameCommandsFactory; return zero }; return value.(*GameCommandsFactory) }()
 }
 
 

@@ -51,7 +51,7 @@ type StoreTransformer struct {
 func NewStoreTransformer(abeClientInformation AbeClientInformationInterface, transformInfoInterface TransformInfoInterface) *StoreTransformer {
     this := &StoreTransformer{}
         this.BasicTransformer = *NewBasicTransformer(abeClientInformation, transformInfoInterface)
-        this.SetURIResolver(any(NewStoreUriResolver(this.GetTransformInfoInterface(), any(this.GetURIResolver()).(*BasicUriResolver))).(*URIResolver))
+        this.SetURIResolver(func() *URIResolver { value := any(NewStoreUriResolver(this.GetTransformInfoInterface(), func() *BasicUriResolver { value := any(this.GetURIResolver()); if value == nil { var zero *BasicUriResolver; return zero }; return value.(*BasicUriResolver) }())); if value == nil { var zero *URIResolver; return zero }; return value.(*URIResolver) }())
     return this
 }
 

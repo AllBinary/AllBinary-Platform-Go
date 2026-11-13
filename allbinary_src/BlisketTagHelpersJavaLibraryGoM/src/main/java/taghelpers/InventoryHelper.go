@@ -71,10 +71,10 @@ func NewInventoryHelper(propertiesHashMap *HashMap, pageContext *PageContext) *I
     this := &InventoryHelper{}
     this.TagHelper = *NewTagHelper()
     this.initFields()
-        this.Response = any(pageContext.GetResponse()).(*HttpServletResponse)
-        this.Request = any(pageContext.GetRequest()).(*HttpServletRequest)
-        var storeName string = any(propertiesHashMap.Get(StoreFrontData_GetInstance().NAME)).(string); _ = storeName
-        var xslFile string = any(propertiesHashMap.Get(TransformInfoData_GetInstance().TEMPLATEFILENAME)).(string); _ = xslFile
+        this.Response = func() *HttpServletResponse { value := any(pageContext.GetResponse()); if value == nil { var zero *HttpServletResponse; return zero }; return value.(*HttpServletResponse) }()
+        this.Request = func() *HttpServletRequest { value := any(pageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()
+        var storeName string = func() string { value := any(propertiesHashMap.Get(StoreFrontData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = storeName
+        var xslFile string = func() string { value := any(propertiesHashMap.Get(TransformInfoData_GetInstance().TEMPLATEFILENAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = xslFile
         if storeName != "" {
             var storeFrontInterface StoreFrontInterface = StoreFrontFactory_GetInstance(storeName); _ = storeFrontInterface
             var contentType string = AcceptableResponseGenerator_GetInstance().Get(this.Request); _ = contentType
@@ -132,7 +132,7 @@ func (this *InventoryHelper) Search() string {
                 }
             }()
             var stringUtil *StringUtil = StringUtil_GetInstance(); _ = stringUtil
-            var keywords string = any(this.SearchRequest.GetParams().Get().Get(this.BasicItemData.KEYWORDS)).(string); _ = keywords
+            var keywords string = func() string { value := any(this.SearchRequest.GetParams().Get().Get(this.BasicItemData.KEYWORDS)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = keywords
             if keywords == "" || strings.Compare(keywords, stringUtil.EMPTY_STRING) == 0 {
                 tryControl1, tryResult1 = 1, "Please enter a keyword in the search field above the Search button."; return
             }

@@ -90,7 +90,7 @@ func (this *MultipartRequestParamForwardTag) DoStartTag() int {
             tryControl1, tryResult1 = 1, Tag_SKIP_BODY; return
                 }
             }()
-            var parentTag IHelperTag = any(this.GetParent()).(IHelperTag); _ = parentTag
+            var parentTag IHelperTag = func() IHelperTag { value := any(this.GetParent()); if value == nil { var zero IHelperTag; return zero }; return value.(IHelperTag) }(); _ = parentTag
             ParentInventoryTagHelper_GetInstance().IsValid(this, parentTag)
             var hashMap *HashMap = StdUtil_GetInstance().CreateHashMap(); _ = hashMap
             hashMap.Put(AbTagData_PARENT, parentTag)

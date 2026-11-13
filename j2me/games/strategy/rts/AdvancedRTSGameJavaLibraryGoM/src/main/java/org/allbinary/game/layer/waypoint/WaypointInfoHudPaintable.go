@@ -83,13 +83,13 @@ func NewWaypointInfoHudPaintable() *WaypointInfoHudPaintable {
 
 func (this *WaypointInfoHudPaintable) UpdateMeasurement(graphics IGraphics) {
         this.SelectionHudPaintable.UpdateMeasurement(graphics)
-        var font Font = graphics.GetFont(); _ = font
+        var font *Font = graphics.GetFont(); _ = font
         this.TextLine2Y = (this.Y + font.GetHeight())
 }
 
 
 func (this *WaypointInfoHudPaintable) UpdateSelectionInfo() {
-        var rtsLayer IRTSLayer = any(this.RtsLayerP).(IRTSLayer); _ = rtsLayer
+        var rtsLayer IRTSLayer = func() IRTSLayer { value := any(this.RtsLayerP); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = rtsLayer
         this.SetName(rtsLayer.GetName())
         this.SetAnimationInterface(rtsLayer.GetVerticleBuildAnimationInterface())
         this.KeyvalueDrawString.Update(rtsLayer.GetParentLayer().GetName())

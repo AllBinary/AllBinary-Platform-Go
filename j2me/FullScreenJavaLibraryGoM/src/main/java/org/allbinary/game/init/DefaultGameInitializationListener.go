@@ -63,7 +63,7 @@ func NewDefaultGameInitializationListener() *DefaultGameInitializationListener {
     this.initFields()
         var gameInitializedEventHandler *GameInitializedEventHandler = GameInitializedEventHandler_GetInstance(); _ = gameInitializedEventHandler
         gameInitializedEventHandler.RemoveAllListeners()
-        gameInitializedEventHandler.AddListenerInterface(any(this).(GameInitializedListenerInterface))
+        gameInitializedEventHandler.AddListenerInterface(func() GameInitializedListenerInterface { value := any(this); if value == nil { var zero GameInitializedListenerInterface; return zero }; return value.(GameInitializedListenerInterface) }())
     return this
 }
 

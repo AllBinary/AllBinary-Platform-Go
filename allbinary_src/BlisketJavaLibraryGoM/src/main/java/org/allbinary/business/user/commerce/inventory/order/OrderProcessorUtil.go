@@ -69,8 +69,8 @@ func (this *OrderProcessorUtil) Process(userName string, order IOrder) string {
         var orderItems *OrderItemsEntity = NewOrderItemsEntity(); _ = orderItems
         var orderHistory *OrderHistoryEntity = NewOrderHistoryEntity(); _ = orderHistory
         order.SetId(NewOrderIdGenerator().GetNext())
-        orderItems.Insert(userName, order)
-        orderHistory.Insert(userName, order)
+        orderItems.Insert_Java(userName, order)
+        orderHistory.Insert_Java(userName, order)
         return this.ORDER_PROCESSED
 }
 

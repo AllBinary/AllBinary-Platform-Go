@@ -39,7 +39,8 @@ type IXmlRpcClient interface {
     XmlRpcClient_() *XmlRpcClient
     GetURL() *URL
     SetBasicAuthentication(user string, password string)
-    Execute(args ...any) any
+    Execute(method string, params IBasicArrayList) any
+    ExecuteWithCrypt(method string, params IBasicArrayList, cryptInterface CryptInterface) any
 }
 
 func (this *XmlRpcClient) XmlRpcClient_() *XmlRpcClient {
@@ -70,26 +71,13 @@ func (this *XmlRpcClient) SetBasicAuthentication(user string, password string) {
 
 
 // throws XmlRpcException, IOException
-func (this *XmlRpcClient) Execute_1(method string, params IBasicArrayList) any {
+func (this *XmlRpcClient) Execute(method string, params IBasicArrayList) any {
         return NullUtil_GetInstance().NULL_OBJECT
-}
-
-// Java overloads of XmlRpcClient.execute
-func (this *XmlRpcClient) Execute(args ...any) any {
-    for pass := 0; pass < 2; pass++ {
-        if len(args) == 2 && Java_IsArg[string](args[0], pass) && Java_IsArg[IBasicArrayList](args[1], pass) {
-            return this.Execute_1(Java_Arg[string](args[0]), Java_Arg[IBasicArrayList](args[1]))
-        }
-        if len(args) == 3 && Java_IsArg[string](args[0], pass) && Java_IsArg[IBasicArrayList](args[1], pass) && Java_IsArg[CryptInterface](args[2], pass) {
-            return this.Execute_2(Java_Arg[string](args[0]), Java_Arg[IBasicArrayList](args[1]), Java_Arg[CryptInterface](args[2]))
-        }
-    }
-    panic("No Java overload of XmlRpcClient.execute for the arguments")
 }
 
 
 // throws XmlRpcException, IOException
-func (this *XmlRpcClient) Execute_2(method string, params IBasicArrayList, cryptInterface CryptInterface) any {
+func (this *XmlRpcClient) ExecuteWithCrypt(method string, params IBasicArrayList, cryptInterface CryptInterface) any {
         return NullUtil_GetInstance().NULL_OBJECT
 }
 

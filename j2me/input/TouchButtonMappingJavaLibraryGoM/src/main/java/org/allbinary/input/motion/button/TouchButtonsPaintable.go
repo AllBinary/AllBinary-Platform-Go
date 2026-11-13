@@ -74,11 +74,11 @@ func (this *TouchButtonsPaintable) Paint(graphics IGraphics) {
         this.BasicSetColorUtil.SetBasicColorP3(graphics, this.ForegroundBasicColor, this.ForegroundColor)
         var touchButton ITouchButton; _ = touchButton
         for index := int(list.Size()); Java_PreDecrement(&index) >= 0;  {
-            touchButton = any(list.BasicArrayList_().ObjectArray[index]).(ITouchButton)
+            touchButton = func() ITouchButton { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero ITouchButton; return zero }; return value.(ITouchButton) }()
             touchButton.Paint(graphics)
         }
         for index := int(list.Size()); Java_PreDecrement(&index) >= 0;  {
-            touchButton = any(list.BasicArrayList_().ObjectArray[index]).(ITouchButton)
+            touchButton = func() ITouchButton { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero ITouchButton; return zero }; return value.(ITouchButton) }()
             touchButton.PaintHint(graphics)
         }
 }

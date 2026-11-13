@@ -98,8 +98,8 @@ func NewCategoryHierarchy_2(rootCategoryInterface CategoryInterface, parentCateg
 func NewCategoryHierarchy_3(rootCategoryInterface CategoryInterface, parentCategoryInterface CategoryInterface, categoryPropertiesHashMap *HashMap) *CategoryHierarchy {
     this := &CategoryHierarchy{}
     this.initFields()
-        var levelString string = StringUtil_GetInstance().GetNonNull(any(categoryPropertiesHashMap.Get(CategoryData_GetInstance().LEVEL)).(string)); _ = levelString
-        this.Level = int(fmt.Sprint(levelString))
+        var levelString string = StringUtil_GetInstance().GetNonNull(func() string { value := any(categoryPropertiesHashMap.Get(CategoryData_GetInstance().LEVEL)); if value == nil { var zero string; return zero }; return value.(string) }()); _ = levelString
+        this.Level = int(Java_ParseInt(levelString))
         this.SetRoot(rootCategoryInterface)
         this.SetParent(parentCategoryInterface)
     return this

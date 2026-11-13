@@ -80,7 +80,7 @@ func NewMetaView(transformInfoInterface TransformInfoInterface) *MetaView {
 
 
 func (this *MetaView) AddDomNodeInterfaces() {
-        this.AddDomNodeInterface(any(this.MetasValidation).(DomNodeInterface))
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(this.MetasValidation); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
 }
 
 

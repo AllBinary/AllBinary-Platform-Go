@@ -43,10 +43,10 @@ func (this *AndroidMediaPlayerWrapperListener) initFields() {
     this.LogUtil = LogUtil_GetInstance()
     this.CommonStrings = CommonStrings_GetInstance()
     this.AndroidMediaPlayerWrapper = AndroidMediaPlayerWrapper_NULL_ANDROID_MEDIA_PLAYER_WRAPPER
-    this.MOnBufferingUpdateListener = NewAndroidMediaPlayerOnBufferingUpdateListener(this)
-    this.MOnPreparedListener = NewAndroidMediaPlayerOnPreparedListener(this)
-    this.MOnErrorListener = NewAndroidMediaPlayerOnErrorListener(this)
-    this.MOnCompletionListener = NewAndroidMediaPlayerOnCompletionListener(this)
+    this.MOnBufferingUpdateListener = NewAndroidMediaPlayerOnBufferingUpdateListener(this, this)
+    this.MOnPreparedListener = NewAndroidMediaPlayerOnPreparedListener(this, this)
+    this.MOnErrorListener = NewAndroidMediaPlayerOnErrorListener(this, this)
+    this.MOnCompletionListener = NewAndroidMediaPlayerOnCompletionListener(this, this)
 }
 
 
@@ -70,12 +70,13 @@ func NewAndroidMediaPlayerWrapperListener(androidMediaPlayerWrapper *AndroidMedi
             mediaPlayer.SetOnErrorListener(this.MOnErrorListener)
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }
 
 type MediaPlayerOnBufferingUpdateListener struct {
+    Outer *AndroidMediaPlayerWrapperListener
 }
 
 // Implements *OnBufferingUpdateListener
@@ -91,16 +92,18 @@ func (this *MediaPlayerOnBufferingUpdateListener) MediaPlayerOnBufferingUpdateLi
 }
 
 
-func NewMediaPlayerOnBufferingUpdateListener() *MediaPlayerOnBufferingUpdateListener {
+func NewMediaPlayerOnBufferingUpdateListener(outer *AndroidMediaPlayerWrapperListener) *MediaPlayerOnBufferingUpdateListener {
     this := &MediaPlayerOnBufferingUpdateListener{}
+    this.Outer = outer
     return this
 }
     
 
-    func (this *AndroidMediaPlayerWrapperListener) OnBufferingUpdate(mediaPlayer *MediaPlayer, i int) {
+    func (this *MediaPlayerOnBufferingUpdateListener) OnBufferingUpdate(mediaPlayer *MediaPlayer, i int) {
     }
 
 type MediaPlayerOnPreparedListener struct {
+    Outer *AndroidMediaPlayerWrapperListener
 }
 
 // Implements *OnPreparedListener
@@ -116,16 +119,18 @@ func (this *MediaPlayerOnPreparedListener) MediaPlayerOnPreparedListener_() *Med
 }
 
 
-func NewMediaPlayerOnPreparedListener() *MediaPlayerOnPreparedListener {
+func NewMediaPlayerOnPreparedListener(outer *AndroidMediaPlayerWrapperListener) *MediaPlayerOnPreparedListener {
     this := &MediaPlayerOnPreparedListener{}
+    this.Outer = outer
     return this
 }
     
 
-    func (this *AndroidMediaPlayerWrapperListener) OnPrepared(mp *MediaPlayer) {
+    func (this *MediaPlayerOnPreparedListener) OnPrepared(mp *MediaPlayer) {
     }
 
 type MediaPlayerOnErrorListener struct {
+    Outer *AndroidMediaPlayerWrapperListener
 }
 
 // Implements *OnErrorListener
@@ -141,17 +146,19 @@ func (this *MediaPlayerOnErrorListener) MediaPlayerOnErrorListener_() *MediaPlay
 }
 
 
-func NewMediaPlayerOnErrorListener() *MediaPlayerOnErrorListener {
+func NewMediaPlayerOnErrorListener(outer *AndroidMediaPlayerWrapperListener) *MediaPlayerOnErrorListener {
     this := &MediaPlayerOnErrorListener{}
+    this.Outer = outer
     return this
 }
     
 
-    func (this *AndroidMediaPlayerWrapperListener) OnError(mp *MediaPlayer, what int, extra int) bool {
+    func (this *MediaPlayerOnErrorListener) OnError(mp *MediaPlayer, what int, extra int) bool {
             return false
     }
 
 type MediaPlayerOnCompletionListener struct {
+    Outer *AndroidMediaPlayerWrapperListener
 }
 
 // Implements *OnCompletionListener
@@ -167,16 +174,18 @@ func (this *MediaPlayerOnCompletionListener) MediaPlayerOnCompletionListener_() 
 }
 
 
-func NewMediaPlayerOnCompletionListener() *MediaPlayerOnCompletionListener {
+func NewMediaPlayerOnCompletionListener(outer *AndroidMediaPlayerWrapperListener) *MediaPlayerOnCompletionListener {
     this := &MediaPlayerOnCompletionListener{}
+    this.Outer = outer
     return this
 }
     
 
-    func (this *AndroidMediaPlayerWrapperListener) OnCompletion(mp *MediaPlayer) {
+    func (this *MediaPlayerOnCompletionListener) OnCompletion(mp *MediaPlayer) {
     }
 
 type AndroidMediaPlayerOnBufferingUpdateListener struct {
+    Outer *AndroidMediaPlayerWrapperListener
     MediaPlayerOnBufferingUpdateListener
     ON_BUFFERING_UPDATE string
     AndroidMediaPlayerWrapperListener *AndroidMediaPlayerWrapperListener
@@ -189,8 +198,9 @@ func (this *AndroidMediaPlayerOnBufferingUpdateListener) initFields() {
 }
     
 
-    func NewAndroidMediaPlayerWrapperListener(androidMediaPlayerWrapperListener *AndroidMediaPlayerWrapperListener) *AndroidMediaPlayerWrapperListener {
-        this := &AndroidMediaPlayerWrapperListener{}
+    func NewAndroidMediaPlayerOnBufferingUpdateListener(outer *AndroidMediaPlayerWrapperListener, androidMediaPlayerWrapperListener *AndroidMediaPlayerWrapperListener) *AndroidMediaPlayerOnBufferingUpdateListener {
+        this := &AndroidMediaPlayerOnBufferingUpdateListener{}
+        this.Outer = outer
         this.MediaPlayerOnBufferingUpdateListener = *NewMediaPlayerOnBufferingUpdateListener()
         this.initFields()
             this.AndroidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener
@@ -198,13 +208,14 @@ func (this *AndroidMediaPlayerOnBufferingUpdateListener) initFields() {
     }
     
 
-    func (this *AndroidMediaPlayerWrapperListener) OnBufferingUpdate(mediaPlayer *MediaPlayer, i int) {
+    func (this *AndroidMediaPlayerOnBufferingUpdateListener) OnBufferingUpdate(mediaPlayer *MediaPlayer, i int) {
             var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
             logUtil.PutF(fmt.Sprint(NewStringMaker().Append("Update buffer: ").Appendint(i).Append("%")), this, this.ON_BUFFERING_UPDATE)
             this.AndroidMediaPlayerWrapperListener.AndroidMediaPlayerWrapper.Update(PlayerListener_DEVICE_UNAVAILABLE)
     }
 
 type AndroidMediaPlayerOnPreparedListener struct {
+    Outer *AndroidMediaPlayerWrapperListener
     MediaPlayerOnPreparedListener
     ON_PREPARE string
     AndroidMediaPlayerWrapperListener *AndroidMediaPlayerWrapperListener
@@ -217,8 +228,9 @@ func (this *AndroidMediaPlayerOnPreparedListener) initFields() {
 }
     
 
-    func NewAndroidMediaPlayerWrapperListener(androidMediaPlayerWrapperListener *AndroidMediaPlayerWrapperListener) *AndroidMediaPlayerWrapperListener {
-        this := &AndroidMediaPlayerWrapperListener{}
+    func NewAndroidMediaPlayerOnPreparedListener(outer *AndroidMediaPlayerWrapperListener, androidMediaPlayerWrapperListener *AndroidMediaPlayerWrapperListener) *AndroidMediaPlayerOnPreparedListener {
+        this := &AndroidMediaPlayerOnPreparedListener{}
+        this.Outer = outer
         this.MediaPlayerOnPreparedListener = *NewMediaPlayerOnPreparedListener()
         this.initFields()
             this.AndroidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener
@@ -226,7 +238,7 @@ func (this *AndroidMediaPlayerOnPreparedListener) initFields() {
     }
     
 
-    func (this *AndroidMediaPlayerWrapperListener) OnPrepared(mp *MediaPlayer) {
+    func (this *AndroidMediaPlayerOnPreparedListener) OnPrepared(mp *MediaPlayer) {
             var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
             logUtil.PutF(commonStrings.START, this, this.ON_PREPARE)
@@ -234,6 +246,7 @@ func (this *AndroidMediaPlayerOnPreparedListener) initFields() {
     }
 
 type AndroidMediaPlayerOnErrorListener struct {
+    Outer *AndroidMediaPlayerWrapperListener
     MediaPlayerOnErrorListener
     ON_ERROR string
     AndroidMediaPlayerWrapperListener *AndroidMediaPlayerWrapperListener
@@ -246,8 +259,9 @@ func (this *AndroidMediaPlayerOnErrorListener) initFields() {
 }
     
 
-    func NewAndroidMediaPlayerWrapperListener(androidMediaPlayerWrapperListener *AndroidMediaPlayerWrapperListener) *AndroidMediaPlayerWrapperListener {
-        this := &AndroidMediaPlayerWrapperListener{}
+    func NewAndroidMediaPlayerOnErrorListener(outer *AndroidMediaPlayerWrapperListener, androidMediaPlayerWrapperListener *AndroidMediaPlayerWrapperListener) *AndroidMediaPlayerOnErrorListener {
+        this := &AndroidMediaPlayerOnErrorListener{}
+        this.Outer = outer
         this.MediaPlayerOnErrorListener = *NewMediaPlayerOnErrorListener()
         this.initFields()
             this.AndroidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener
@@ -255,7 +269,7 @@ func (this *AndroidMediaPlayerOnErrorListener) initFields() {
     }
     
 
-    func (this *AndroidMediaPlayerWrapperListener) OnError(mp *MediaPlayer, what int, extra int) bool {
+    func (this *AndroidMediaPlayerOnErrorListener) OnError(mp *MediaPlayer, what int, extra int) bool {
             var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
             logUtil.PutF(fmt.Sprint(NewStringMaker().Append(CommonLabels_GetInstance().START_LABEL).Append("What: ").Appendint(what).Append(" Extra: ").Appendint(extra)), this, this.ON_ERROR)
             this.AndroidMediaPlayerWrapperListener.AndroidMediaPlayerWrapper.Update(PlayerListener_ERROR)
@@ -263,6 +277,7 @@ func (this *AndroidMediaPlayerOnErrorListener) initFields() {
     }
 
 type AndroidMediaPlayerOnCompletionListener struct {
+    Outer *AndroidMediaPlayerWrapperListener
     MediaPlayerOnCompletionListener
     ON_COMPLETE string
     AndroidMediaPlayerWrapperListener *AndroidMediaPlayerWrapperListener
@@ -275,8 +290,9 @@ func (this *AndroidMediaPlayerOnCompletionListener) initFields() {
 }
     
 
-    func NewAndroidMediaPlayerWrapperListener(androidMediaPlayerWrapperListener *AndroidMediaPlayerWrapperListener) *AndroidMediaPlayerWrapperListener {
-        this := &AndroidMediaPlayerWrapperListener{}
+    func NewAndroidMediaPlayerOnCompletionListener(outer *AndroidMediaPlayerWrapperListener, androidMediaPlayerWrapperListener *AndroidMediaPlayerWrapperListener) *AndroidMediaPlayerOnCompletionListener {
+        this := &AndroidMediaPlayerOnCompletionListener{}
+        this.Outer = outer
         this.MediaPlayerOnCompletionListener = *NewMediaPlayerOnCompletionListener()
         this.initFields()
             this.AndroidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener
@@ -284,7 +300,7 @@ func (this *AndroidMediaPlayerOnCompletionListener) initFields() {
     }
     
 
-    func (this *AndroidMediaPlayerWrapperListener) OnCompletion(mp *MediaPlayer) {
+    func (this *AndroidMediaPlayerOnCompletionListener) OnCompletion(mp *MediaPlayer) {
             var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
             logUtil.PutF(commonStrings.START, this, this.ON_COMPLETE)

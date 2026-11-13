@@ -72,8 +72,8 @@ func (this *LevelLayersFinder) Get(hashtable *ABHashtable[any, any]) IBasicArray
         var integerCanBeNull int; _ = integerCanBeNull
         var cachedIntegerCanBeNull int; _ = cachedIntegerCanBeNull
         for this.EnumerationUtil.HasMoreElements(enumeration) {
-            layerHashtableCanBeNull = any(hashtable.Get(any(this.EnumerationUtil.NextElement(enumeration)).(any))).(*ABHashtable[any, any])
-            integerCanBeNull = any(layerHashtableCanBeNull.Get(any(Layer_ID).(any))).(int)
+            layerHashtableCanBeNull = func() *ABHashtable[any, any] { value := any(hashtable.Get(func() any { value := any(this.EnumerationUtil.NextElement(enumeration)); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero *ABHashtable[any, any]; return zero }; return value.(*ABHashtable[any, any]) }()
+            integerCanBeNull = func() int { value := any(layerHashtableCanBeNull.Get(func() any { value := any(Layer_ID); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero int; return zero }; return value.(int) }()
             cachedIntegerCanBeNull = smallIntegerSingletonFactory.GetAt(int(integerCanBeNull))
             if !list.Contains(cachedIntegerCanBeNull) {
                 list.Add(cachedIntegerCanBeNull)

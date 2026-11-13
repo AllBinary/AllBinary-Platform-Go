@@ -66,14 +66,14 @@ func NewMotionRectanglesImageInputOutput() *MotionRectanglesImageInputOutput {
 // throws Exception
 func (this *MotionRectanglesImageInputOutput) Save_1(frame int64) {
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-        var motionRectanglesResultsFrameCacheable *MotionRectanglesResultsFrameCacheable = any((any(AllMotionRectanglesResultsCacheSingleton_GetInstance()).(AutomaticCacheInterface)).Get(frame)).(*MotionRectanglesResultsFrameCacheable); _ = motionRectanglesResultsFrameCacheable
+        var motionRectanglesResultsFrameCacheable *MotionRectanglesResultsFrameCacheable = func() *MotionRectanglesResultsFrameCacheable { value := any((func() AutomaticCacheInterface { value := any(AllMotionRectanglesResultsCacheSingleton_GetInstance()); if value == nil { var zero AutomaticCacheInterface; return zero }; return value.(AutomaticCacheInterface) }()).Get(frame)); if value == nil { var zero *MotionRectanglesResultsFrameCacheable; return zero }; return value.(*MotionRectanglesResultsFrameCacheable) }(); _ = motionRectanglesResultsFrameCacheable
         if motionRectanglesResultsFrameCacheable != nil {
             var motionRectangles IMotionRectangles = motionRectanglesResultsFrameCacheable.GetMotionRectangles(); _ = motionRectangles
             this.Save(motionRectangles, frame)
-            motionRectanglesResultsFrameCacheable = any((any(ConsolidatedMotionRectanglesResultsCacheSingleton_GetInstance()).(AutomaticCacheInterface)).Get(frame)).(*MotionRectanglesResultsFrameCacheable)
+            motionRectanglesResultsFrameCacheable = func() *MotionRectanglesResultsFrameCacheable { value := any((func() AutomaticCacheInterface { value := any(ConsolidatedMotionRectanglesResultsCacheSingleton_GetInstance()); if value == nil { var zero AutomaticCacheInterface; return zero }; return value.(AutomaticCacheInterface) }()).Get(frame)); if value == nil { var zero *MotionRectanglesResultsFrameCacheable; return zero }; return value.(*MotionRectanglesResultsFrameCacheable) }()
             motionRectangles = motionRectanglesResultsFrameCacheable.GetMotionRectangles()
             this.Save(motionRectangles, frame)
-            motionRectanglesResultsFrameCacheable = any((any(ConstrainedMotionRectanglesResultsCacheSingleton_GetInstance()).(AutomaticCacheInterface)).Get(frame)).(*MotionRectanglesResultsFrameCacheable)
+            motionRectanglesResultsFrameCacheable = func() *MotionRectanglesResultsFrameCacheable { value := any((func() AutomaticCacheInterface { value := any(ConstrainedMotionRectanglesResultsCacheSingleton_GetInstance()); if value == nil { var zero AutomaticCacheInterface; return zero }; return value.(AutomaticCacheInterface) }()).Get(frame)); if value == nil { var zero *MotionRectanglesResultsFrameCacheable; return zero }; return value.(*MotionRectanglesResultsFrameCacheable) }()
             motionRectangles = motionRectanglesResultsFrameCacheable.GetMotionRectangles()
             this.Save(motionRectangles, frame)
         } else {
@@ -125,7 +125,7 @@ func (this *MotionRectanglesImageInputOutput) Save_2(motionRectangles IMotionRec
         var bufferedImageInfo *BufferedImageInfo = BufferedImageInfoFactory_GetInstance(imageComparisonInfo.ImageWidth, imageComparisonInfo.ImageHeight, originalBufferedImage.GetType()); _ = bufferedImageInfo
         var poolInterface PoolInterface = BufferedImagePoolSingleton_GetInstance(); _ = poolInterface
         for index := int(0); index < this.NUMBER_OF_IMAGES; index++ {
-            bufferedImageCacheables[index] = any(poolInterface.Remove(bufferedImageInfo)).(*BufferedImageCacheable)
+            bufferedImageCacheables[index] = func() *BufferedImageCacheable { value := any(poolInterface.Remove(bufferedImageInfo)); if value == nil { var zero *BufferedImageCacheable; return zero }; return value.(*BufferedImageCacheable) }()
         }
         bufferedImageCacheables[0].GetBufferedImage().SetData(imageComparisonInfo.GetBufferedImages()[1].GetData())
         if this.NUMBER_OF_IMAGES > 1 {
@@ -139,7 +139,7 @@ func (this *MotionRectanglesImageInputOutput) Save_2(motionRectangles IMotionRec
         var rectangelList IBasicArrayList = motionRectangles.GetVector(); _ = rectangelList
         var size int = rectangelList.Size(); _ = size
         for index2 := int(0); index2 < size; index2++ {
-            var motionRectangle *MotionRectangle = any(rectangelList.Get(index2)).(*MotionRectangle); _ = motionRectangle
+            var motionRectangle *MotionRectangle = func() *MotionRectangle { value := any(rectangelList.Get(index2)); if value == nil { var zero *MotionRectangle; return zero }; return value.(*MotionRectangle) }(); _ = motionRectangle
             var rectangle *Rectangle = motionRectangle.GetRectangle(); _ = rectangle
             for index := int(0); index < this.NUMBER_OF_IMAGES; index++ {
                 bufferedImageGraphicsArray[index].SetColor(Color_ORANGE)

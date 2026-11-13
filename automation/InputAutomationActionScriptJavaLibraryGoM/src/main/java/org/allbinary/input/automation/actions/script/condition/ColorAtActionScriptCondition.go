@@ -58,7 +58,7 @@ func (this *ColorAtActionScriptCondition) initFields() {
     this.LogUtil = LogUtil_GetInstance()
     
     
-    this.ColorRangeInterface = any(NewColorRange()).(ColorRangeInterface)
+    this.ColorRangeInterface = func() ColorRangeInterface { value := any(NewColorRange()); if value == nil { var zero ColorRangeInterface; return zero }; return value.(ColorRangeInterface) }()
 }
 
 
@@ -88,28 +88,28 @@ func NewColorAtActionScriptCondition_1(node *Node) *ColorAtActionScriptCondition
                 var childNode *Node = nodeList.Item(index); _ = childNode
                 if childNode.GetNodeName().CompareTo(ColorAtActionScriptConditionData_LOCATION_X) == 0 {
                     var locationX string = DomNodeHelper_GetTextNodeValue(childNode); _ = locationX
-                    this.Point.X = fmt.Sprint(locationX)
+                    this.Point.X = Java_ParseInt(locationX)
                 } else if childNode.GetNodeName().CompareTo(ColorAtActionScriptConditionData_LOCATION_Y) == 0 {
                     var locationY string = DomNodeHelper_GetTextNodeValue(childNode); _ = locationY
-                    this.Point.Y = fmt.Sprint(locationY)
+                    this.Point.Y = Java_ParseInt(locationY)
                 } else if childNode.GetNodeName().CompareTo(ColorAtActionScriptConditionData_MIN_RED) == 0 {
                     var string_ string = DomNodeHelper_GetTextNodeValue(childNode); _ = string_
-                    this.GetColorRangeInterface().SetMinRed(fmt.Sprint(string_))
+                    this.GetColorRangeInterface().SetMinRed(Java_ParseInt(string_))
                 } else if childNode.GetNodeName().CompareTo(ColorAtActionScriptConditionData_MAX_RED) == 0 {
                     var string_ string = DomNodeHelper_GetTextNodeValue(childNode); _ = string_
-                    this.GetColorRangeInterface().SetMaxRed(fmt.Sprint(string_))
+                    this.GetColorRangeInterface().SetMaxRed(Java_ParseInt(string_))
                 } else if childNode.GetNodeName().CompareTo(ColorAtActionScriptConditionData_MIN_GREEN) == 0 {
                     var string_ string = DomNodeHelper_GetTextNodeValue(childNode); _ = string_
-                    this.GetColorRangeInterface().SetMinGreen(fmt.Sprint(string_))
+                    this.GetColorRangeInterface().SetMinGreen(Java_ParseInt(string_))
                 } else if childNode.GetNodeName().CompareTo(ColorAtActionScriptConditionData_MAX_GREEN) == 0 {
                     var string_ string = DomNodeHelper_GetTextNodeValue(childNode); _ = string_
-                    this.GetColorRangeInterface().SetMaxGreen(fmt.Sprint(string_))
+                    this.GetColorRangeInterface().SetMaxGreen(Java_ParseInt(string_))
                 } else if childNode.GetNodeName().CompareTo(ColorAtActionScriptConditionData_MIN_BLUE) == 0 {
                     var string_ string = DomNodeHelper_GetTextNodeValue(childNode); _ = string_
-                    this.GetColorRangeInterface().SetMinBlue(fmt.Sprint(string_))
+                    this.GetColorRangeInterface().SetMinBlue(Java_ParseInt(string_))
                 } else if childNode.GetNodeName().CompareTo(ColorAtActionScriptConditionData_MAX_BLUE) == 0 {
                     var string_ string = DomNodeHelper_GetTextNodeValue(childNode); _ = string_
-                    this.GetColorRangeInterface().SetMaxBlue(fmt.Sprint(string_))
+                    this.GetColorRangeInterface().SetMaxBlue(Java_ParseInt(string_))
                 }
             }
         } else {
@@ -175,11 +175,11 @@ func (this *ColorAtActionScriptCondition) ToXmlNode(document *Document) *Node {
 
 // throws Exception
 func (this *ColorAtActionScriptCondition) ShouldProcess(frame int64) bool {
-        var capturedBufferedImageCacheable *BufferedImageFrameCacheable = any((any(CapturedBufferedImagesCacheSingleton_GetInstance()).(AutomaticCacheInterface)).Get(fmt.Sprint(frame))).(*BufferedImageFrameCacheable); _ = capturedBufferedImageCacheable
+        var capturedBufferedImageCacheable *BufferedImageFrameCacheable = func() *BufferedImageFrameCacheable { value := any((func() AutomaticCacheInterface { value := any(CapturedBufferedImagesCacheSingleton_GetInstance()); if value == nil { var zero AutomaticCacheInterface; return zero }; return value.(AutomaticCacheInterface) }()).Get(fmt.Sprint(frame))); if value == nil { var zero *BufferedImageFrameCacheable; return zero }; return value.(*BufferedImageFrameCacheable) }(); _ = capturedBufferedImageCacheable
         var bufferedImage *BufferedImage = capturedBufferedImageCacheable.GetBufferedImage(); _ = bufferedImage
         var automaticCacheInterface AutomaticCacheInterface = ColorCacheFactory_GetInstance(); _ = automaticCacheInterface
-        var colorInteger int = fmt.Sprint(bufferedImage.GetRGB(this.GetPoint().X, this.GetPoint().Y)); _ = colorInteger
-        var colorCacheable *ColorCacheable = any(automaticCacheInterface.Get(colorInteger)).(*ColorCacheable); _ = colorCacheable
+        var colorInteger int = Java_ParseInt(bufferedImage.GetRGB(this.GetPoint().X, this.GetPoint().Y)); _ = colorInteger
+        var colorCacheable *ColorCacheable = func() *ColorCacheable { value := any(automaticCacheInterface.Get(colorInteger)); if value == nil { var zero *ColorCacheable; return zero }; return value.(*ColorCacheable) }(); _ = colorCacheable
         var color *Color = colorCacheable.GetColor(); _ = color
         if this.ColorRangeInterface.IsInRange(color) {
             return this.BasicProfileActionScriptCondition.ShouldProcess(frame)

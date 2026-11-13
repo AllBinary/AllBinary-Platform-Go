@@ -82,7 +82,7 @@ func NewMultipartRequestParams_2(pageContext *PageContext) *MultipartRequestPara
     this := &MultipartRequestParams{}
         this.RequestParams = *NewRequestParams()
         this.initFields()
-        this.ProcessMultipartRequest(any(pageContext.GetRequest()).(*HttpServletRequest))
+        this.ProcessMultipartRequest(func() *HttpServletRequest { value := any(pageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }())
     return this
 }
 
@@ -105,7 +105,7 @@ func (this *MultipartRequestParams) ProcessMultipartRequest(request *HttpServlet
                 }
             }()
             var specialRequest *HashMap = StdUtil_GetInstance().CreateHashMap(); _ = specialRequest
-            var multipartRequestList IList = AbFileUploadFactory_GetInstance().GetFileItemStreamList(request); _ = multipartRequestList
+            var multipartRequestList List = AbFileUploadFactory_GetInstance().GetFileItemStreamList(request); _ = multipartRequestList
             if multipartRequestList != nil {
                 if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTPREQUEST) {
                     this.LogUtil.PutF("FileItem List Size: " + fmt.Sprint(multipartRequestList.Size()), this, "processMultipartRequest()")
@@ -113,7 +113,7 @@ func (this *MultipartRequestParams) ProcessMultipartRequest(request *HttpServlet
                 var fileItemArray []any = multipartRequestList.ToArray(); _ = fileItemArray
                 var size int = len(fileItemArray); _ = size
                 for index := int(0); index < size; index++ {
-                    var fileItem *FileItem = any(fileItemArray[index]).(*FileItem); _ = fileItem
+                    var fileItem *FileItem = func() *FileItem { value := any(fileItemArray[index]); if value == nil { var zero *FileItem; return zero }; return value.(*FileItem) }(); _ = fileItem
                     var name string = fileItem.GetName(); _ = name
                     if StringValidationUtil_GetInstance().IsEmpty(name) {
                         specialRequest.Put(fileItem.GetFieldName(), fileItem.GetString())
@@ -137,7 +137,7 @@ func (this *MultipartRequestParams) ProcessMultipartRequest(request *HttpServlet
 // throws Exception
 func (this *MultipartRequestParams) ToHashMap() *HashMap {
         if this.Special {
-            return any(this.GetMap()).(*HashMap)
+            return func() *HashMap { value := any(this.GetMap()); if value == nil { var zero *HashMap; return zero }; return value.(*HashMap) }()
         } else {
             return this.RequestParams.ToHashMap()
         }

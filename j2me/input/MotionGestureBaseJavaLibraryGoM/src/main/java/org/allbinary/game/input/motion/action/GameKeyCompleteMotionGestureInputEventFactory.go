@@ -74,7 +74,7 @@ func (this *GameKeyCompleteMotionGestureInputEventFactory) Add(gameKeyCompleteMo
 func (this *GameKeyCompleteMotionGestureInputEventFactory) UpdateAll() {
         this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(CommonLabels_GetInstance().START_LABEL).Appendint(this.EventList.Size())), this, "updateAll")
         for index := int(this.EventList.Size() - 1); index >= 0; index-- {
-            var gameKeyCompleteMotionGestureInputEvent IGameKeyCompleteMotionGestureInputEvent = any(this.EventList.BasicArrayList_().ObjectArray[index]).(IGameKeyCompleteMotionGestureInputEvent); _ = gameKeyCompleteMotionGestureInputEvent
+            var gameKeyCompleteMotionGestureInputEvent IGameKeyCompleteMotionGestureInputEvent = func() IGameKeyCompleteMotionGestureInputEvent { value := any(this.EventList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IGameKeyCompleteMotionGestureInputEvent; return zero }; return value.(IGameKeyCompleteMotionGestureInputEvent) }(); _ = gameKeyCompleteMotionGestureInputEvent
             gameKeyCompleteMotionGestureInputEvent.Update()
         }
 }

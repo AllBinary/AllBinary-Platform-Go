@@ -100,7 +100,7 @@ func (this *Waypoint2SelectedLogHelper) InitRange(associatedAdvancedRTSGameLayer
 
 
 func (this *Waypoint2SelectedLogHelper) ProcessPossibleTarget(associatedAdvancedRTSGameLayer PathFindingLayerInterface, waypointBehaviorBase IWaypointBehaviorBase, layerInterface PathFindingLayerInterface, anotherTargetDistance int, isShorterThanCurrentTargetDistance bool, isCurrentTargetDestroyed bool) {
-        if waypointBehaviorBase.IsWaypointListEmptyOrOnlyTargets() && waypointBehaviorBase.IsInSensorRange(any(layerInterface).(ICollidableDestroyableDamageableLayer), anotherTargetDistance) {
+        if waypointBehaviorBase.IsWaypointListEmptyOrOnlyTargets() && waypointBehaviorBase.IsInSensorRange(func() ICollidableDestroyableDamageableLayer { value := any(layerInterface); if value == nil { var zero ICollidableDestroyableDamageableLayer; return zero }; return value.(ICollidableDestroyableDamageableLayer) }(), anotherTargetDistance) {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             stringBuffer.Append(associatedAdvancedRTSGameLayer.GetName())
             stringBuffer.Append(this.ONLY_TARGETS)

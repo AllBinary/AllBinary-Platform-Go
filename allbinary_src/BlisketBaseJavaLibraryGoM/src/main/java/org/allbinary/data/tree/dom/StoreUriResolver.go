@@ -80,9 +80,9 @@ func (this *StoreUriResolver) Resolve(href string, base string) *Source {
                 }
             }()
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-            var transformInfoHttpStoreInterface TransformInfoHttpStoreInterface = any(this.ParentTransformInfoInterface).(TransformInfoHttpStoreInterface); _ = transformInfoHttpStoreInterface
-            stringBuffer.Append(URLGLOBALS.GetMainPath()).Append(FREEBLISKET_PATH_GLOBALS.GetInstance().XSLPATH).Append(transformInfoHttpStoreInterface.GetStoreName()).Append(AbPathData_GetInstance().SEPARATOR).Append(href)
-            var fileAbPath IAbPath = any(NewAbFilePath(fmt.Sprint(stringBuffer))).(IAbPath); _ = fileAbPath
+            var transformInfoHttpStoreInterface TransformInfoHttpStoreInterface = func() TransformInfoHttpStoreInterface { value := any(this.ParentTransformInfoInterface); if value == nil { var zero TransformInfoHttpStoreInterface; return zero }; return value.(TransformInfoHttpStoreInterface) }(); _ = transformInfoHttpStoreInterface
+            stringBuffer.Append(URLGLOBALS_GetMainPath()).Append(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH).Append(transformInfoHttpStoreInterface.GetStoreName()).Append(AbPathData_GetInstance().SEPARATOR).Append(href)
+            var fileAbPath IAbPath = func() IAbPath { value := any(NewAbFilePath(fmt.Sprint(stringBuffer))); if value == nil { var zero IAbPath; return zero }; return value.(IAbPath) }(); _ = fileAbPath
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().XMLLOGGING) {
                 stringBuffer.Delete(0, stringBuffer.Length())
                 stringBuffer.Append(this.UriResolverStrings.ATTEMPT)
@@ -92,7 +92,7 @@ func (this *StoreUriResolver) Resolve(href string, base string) *Source {
                 stringBuffer.Append(this.UriResolverStrings.NEW_PATH)
                 stringBuffer.Append(fmt.Sprint(fileAbPath))
                 stringBuffer.Append(this.UriResolverStrings.NOTE)
-                stringBuffer.Append(FREEBLISKET_PATH_GLOBALS.GetInstance().XSLPATH)
+                stringBuffer.Append(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH)
                 stringBuffer.Append(this.UriResolverStrings.URL_GLOBAL)
                 stringBuffer.Append(this.UriResolverStrings.REQUIRED_EXTENSION)
                 stringBuffer.Append(this.BasicURIResolver.GetExtension())
@@ -116,7 +116,7 @@ func (this *StoreUriResolver) ToString() string {
             tryControl1, tryResult1 = 1, "StoreUriResolver - Does not work without webapp path should be changed"; return
                 }
             }()
-            tryControl1, tryResult1 = 1, fmt.Sprint(URLGLOBALS.GetMainPath() + FREEBLISKET_PATH_GLOBALS.GetInstance().XSLPATH) + "{Store Name if Any}/{import url}"; return
+            tryControl1, tryResult1 = 1, URLGLOBALS_GetMainPath() + fmt.Sprint(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH) + "{Store Name if Any}/{import url}"; return
             return
         }(); tryControl1 == 1 {
             return tryResult1

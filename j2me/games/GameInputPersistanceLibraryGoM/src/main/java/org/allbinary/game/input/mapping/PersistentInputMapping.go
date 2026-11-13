@@ -91,7 +91,7 @@ func PersistentInputMapping_GetNullInstance() IPersistentInputMapping {
         if PersistentInputMapping_Instance == NullUtil_GetInstance().NULL_OBJECT {
             PersistentInputMapping_Instance = NewPersistentInputMapping(GamePersistanceStrings_GetInstance().SAVED_INPUT_CONFIGURATION_RECORD_ID)
         }
-        return any(PersistentInputMapping_Instance).(IPersistentInputMapping)
+        return func() IPersistentInputMapping { value := any(PersistentInputMapping_Instance); if value == nil { var zero IPersistentInputMapping; return zero }; return value.(IPersistentInputMapping) }()
 }
 
 
@@ -170,11 +170,11 @@ func (this *PersistentInputMapping) Init(abeClientInformation AbeClientInformati
         var mappedToInput IInput; _ = mappedToInput
         var gameActionInput IInput; _ = gameActionInput
         for index := int(0); index < size; index++ {
-            hashtable = any(list.BasicArrayList_().ObjectArray[index]).(*ABHashtable[any, any])
+            hashtable = func() *ABHashtable[any, any] { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero *ABHashtable[any, any]; return zero }; return value.(*ABHashtable[any, any]) }()
             enumeration = hashtable.Keys()
             for this.EnumerationUtil.HasMoreElements(enumeration) {
-                mappedToInput = any(this.EnumerationUtil.NextElement(enumeration)).(IInput)
-                gameActionInput = any(hashtable.Get(mappedToInput)).(IInput)
+                mappedToInput = func() IInput { value := any(this.EnumerationUtil.NextElement(enumeration)); if value == nil { var zero IInput; return zero }; return value.(IInput) }()
+                gameActionInput = func() IInput { value := any(hashtable.Get(mappedToInput)); if value == nil { var zero IInput; return zero }; return value.(IInput) }()
                 totalMappedTo++
                 this.GetInputMapping().Add(gameActionInput, mappedToInput)
             }

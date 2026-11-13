@@ -136,7 +136,7 @@ func (this *GameSkill) GetProperties() IBasicArrayList {
 
 
 func GameSkill_GetInstance(gameSkillType *GameSkillType, extra string) IGameSkill {
-        return any(GameSkill_HashMap.Get(fmt.Sprint(NewStringMaker().Append(gameSkillType.GetName()).Append(CommonSeps_GetInstance().SPACE).Append(extra)))).(IGameSkill)
+        return func() IGameSkill { value := any(GameSkill_HashMap.Get(fmt.Sprint(NewStringMaker().Append(gameSkillType.GetName()).Append(CommonSeps_GetInstance().SPACE).Append(extra)))); if value == nil { var zero IGameSkill; return zero }; return value.(IGameSkill) }()
 }
 
 

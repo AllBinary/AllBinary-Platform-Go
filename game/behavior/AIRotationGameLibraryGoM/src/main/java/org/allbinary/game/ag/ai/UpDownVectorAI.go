@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type UpDownVectorAI struct {
     BasicAI
@@ -61,7 +61,7 @@ func NewUpDownVectorAI(ownerLayerInterface IAllBinaryLayer, gameInput IGameInput
     this := &UpDownVectorAI{}
         this.BasicAI = *NewBasicAI(ownerLayerInterface, gameInput)
         this.initFields()
-        var velocityInterfaceCompositeInterface VelocityInterfaceCompositeInterface = any(this.GetOwnerLayerInterface()).(VelocityInterfaceCompositeInterface); _ = velocityInterfaceCompositeInterface
+        var velocityInterfaceCompositeInterface VelocityInterfaceCompositeInterface = func() VelocityInterfaceCompositeInterface { value := any(this.GetOwnerLayerInterface()); if value == nil { var zero VelocityInterfaceCompositeInterface; return zero }; return value.(VelocityInterfaceCompositeInterface) }(); _ = velocityInterfaceCompositeInterface
         this.VelocityInterface = velocityInterfaceCompositeInterface.GetVelocityProperties()
         this.VelocityInterface.GetVelocityYBasicDecimalP().Setint(0)
     return this

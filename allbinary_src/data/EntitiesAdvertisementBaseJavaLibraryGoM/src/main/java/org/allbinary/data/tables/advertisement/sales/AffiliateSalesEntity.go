@@ -99,18 +99,23 @@ func (this *AffiliateSalesEntity) CreateTableStatement() string {
 }
 
 
-func (this *AffiliateSalesEntity) CreateTable() string {
+func (this *AffiliateSalesEntity) CreateTable_Java() string {
         var returnStr string = this.AbSqlBean.CreateTable(this.CreateTableStatement()); _ = returnStr
         return returnStr
 }
 
 
 func (this *AffiliateSalesEntity) Update(updatedValues *HashMap) {
-        this.AbSqlBean.UpdateWhere(EntryData_GetInstance().ID, any(updatedValues.Get(EntryData_GetInstance().ID)).(string), updatedValues)
+        this.AbSqlBean.UpdateWhere(EntryData_GetInstance().ID, func() string { value := any(updatedValues.Get(EntryData_GetInstance().ID)); if value == nil { var zero string; return zero }; return value.(string) }(), updatedValues)
 }
 
 
 func (this *AffiliateSalesEntity) DropTable() string {
         return this.AbSqlBean.DropTable()
+}
+
+
+func (this *AffiliateSalesEntity) Insert(values IBasicArrayList) {
+        this.AbSqlBean.Insert(values)
 }
 

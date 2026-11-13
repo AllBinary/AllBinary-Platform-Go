@@ -55,7 +55,7 @@ func NewRequestWorkFlowFactory() *RequestWorkFlowFactory {
 
 // throws Exception, LicensingException
 func RequestWorkFlowFactory_GetInstance_1(request *ServletRequest, response *ServletResponse, servletConfig *ServletConfig, servletContext *ServletContext) WorkFlowInterface {
-        var httpRequest *HttpServletRequest = any(request).(*HttpServletRequest); _ = httpRequest
+        var httpRequest *HttpServletRequest = func() *HttpServletRequest { value := any(request); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }(); _ = httpRequest
         var requestCommand string = httpRequest.GetPathInfo(); _ = requestCommand
         var index int = strings.Index(requestCommand, string(AbPathData_GetInstance().SEPARATOR)); _ = index
         var storeName string = requestCommand[0:index]; _ = storeName
@@ -79,7 +79,7 @@ func RequestWorkFlowFactory_GetInstance(args ...any) WorkFlowInterface {
 
 // throws Exception, LicensingException
 func RequestWorkFlowFactory_GetInstance_2(hashMap *HashMap, pageContext *PageContext) WorkFlowInterface {
-        var workFlowName string = any(pageContext.GetRequest().GetParameter(WorkFlowData_GetInstance().NAME)).(string); _ = workFlowName
+        var workFlowName string = func() string { value := any(pageContext.GetRequest().GetParameter(WorkFlowData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = workFlowName
         var weblisketSession *WeblisketSession = NewWeblisketSession(hashMap, pageContext); _ = weblisketSession
         var storeName string = weblisketSession.GetStoreName(); _ = storeName
         return WorkFlowEntityFactory_GetInstance().Create2().Get(workFlowName, storeName).(WorkFlowInterface)

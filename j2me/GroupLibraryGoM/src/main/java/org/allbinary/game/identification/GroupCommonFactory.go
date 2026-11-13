@@ -71,6 +71,6 @@ func GroupCommonFactory_GetInstance() *GroupCommonFactory {
         if GroupCommonFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
             GroupCommonFactory_Instance = NewGroupCommonFactory()
         }
-        return any(GroupCommonFactory_Instance).(*GroupCommonFactory)
+        return func() *GroupCommonFactory { value := any(GroupCommonFactory_Instance); if value == nil { var zero *GroupCommonFactory; return zero }; return value.(*GroupCommonFactory) }()
 }
 

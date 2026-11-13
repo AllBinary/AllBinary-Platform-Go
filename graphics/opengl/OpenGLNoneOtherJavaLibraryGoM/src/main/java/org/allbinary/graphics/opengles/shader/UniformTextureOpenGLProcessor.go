@@ -55,6 +55,17 @@ func NewUniformTextureOpenGLProcessor(shaderComposite IShaderComposite, handleIn
 }
 
 
-func (this *UniformTextureOpenGLProcessor) Process(gl GL10, unused any, index int) {
+func (this *UniformTextureOpenGLProcessor) Process_1(gl GL10, unused any, index int) {
+}
+
+// Java overloads of UniformTextureOpenGLProcessor.process
+func (this *UniformTextureOpenGLProcessor) Process(args ...any) {
+    for pass := 0; pass < 2; pass++ {
+        if len(args) == 3 && Java_IsArg[GL10](args[0], pass) && Java_IsArg[any](args[1], pass) && Java_IsArg[int](args[2], pass) {
+            this.Process_1(Java_Arg[GL10](args[0]), Java_Arg[any](args[1]), Java_Arg[int](args[2]))
+            return
+        }
+    }
+    this.OpenGLObject3dProcessor.Process(args...)
 }
 

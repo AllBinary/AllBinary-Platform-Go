@@ -82,7 +82,7 @@ func (this *GameOptionsForm) AddTextFieldsIfSimulated() {
         if hashtable != nil {
             var listCanBeNull any = hashtable.Get(key); _ = listCanBeNull
             if listCanBeNull != nil {
-                var list IBasicArrayList = any(listCanBeNull).(IBasicArrayList); _ = list
+                var list IBasicArrayList = func() IBasicArrayList { value := any(listCanBeNull); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(); _ = list
                 if list.Contains(SensorFeatureFactory_GetInstance().SIMULATED_ORIENTATION_SENSORS) {
                     this.AddTextFields()
                 }
@@ -98,7 +98,7 @@ func (this *GameOptionsForm) AddTextFields() {
         var gameConfigurationTextInput *GameConfigurationTextInput; _ = gameConfigurationTextInput
         var textField ITextField; _ = textField
         for index := int(0); index < size; index++ {
-            gameConfigurationTextInput = any(hashtable.Get(any(objectArray[index]).(any))).(*GameConfigurationTextInput)
+            gameConfigurationTextInput = func() *GameConfigurationTextInput { value := any(hashtable.Get(func() any { value := any(objectArray[index]); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero *GameConfigurationTextInput; return zero }; return value.(*GameConfigurationTextInput) }()
             textField = NewTextField(gameConfigurationTextInput.GetLabel(), gameConfigurationTextInput.GetText(), 30, TextField_ANY)
             this.MeUtil.AppendItem(this, textField)
         }
@@ -115,7 +115,7 @@ func (this *GameOptionsForm) AddConfiguration() {
         var gameConfiguration IGameConfiguration; _ = gameConfiguration
         var gauge *GameConfigurationGauge; _ = gauge
         for index := int(0); index < size; index++ {
-            gameConfiguration = any(list.BasicArrayList_().ObjectArray[index]).(IGameConfiguration)
+            gameConfiguration = func() IGameConfiguration { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IGameConfiguration; return zero }; return value.(IGameConfiguration) }()
             stringMaker.Delete(0, stringMaker.Length())
             this.LogUtil.PutF(fmt.Sprint(stringMaker.Append(NAME).Append(fmt.Sprint(gameConfiguration))), this, METHOD_NAME)
             gauge = NewGameConfigurationGauge(gameConfiguration)
@@ -138,19 +138,19 @@ func (this *GameOptionsForm) InitCommands(cmdListener CommandListener) {
 // throws Exception
 func (this *GameOptionsForm) Save(abeClientInformation AbeClientInformationInterface) {
         var size int = this.Size(); _ = size
-        var item IItem; _ = item
+        var item ILcduiItem; _ = item
         for index := int(0); index < size; index++ {
             item = this.Get(index)
             if func() bool { _, ok := any(item).(*GameConfigurationGauge); return ok }() {
-                GameConfigurationUtil_GetInstance().Update(any(item).(*GameConfigurationGauge))
+                GameConfigurationUtil_GetInstance().Update(func() *GameConfigurationGauge { value := any(item); if value == nil { var zero *GameConfigurationGauge; return zero }; return value.(*GameConfigurationGauge) }())
             } else if func() bool { _, ok := any(item).(ITextField); return ok }() {
-                GameConfigurationTextInput_Update(any(item).(ITextField))
+                GameConfigurationTextInput_Update(func() ITextField { value := any(item); if value == nil { var zero ITextField; return zero }; return value.(ITextField) }())
             }
         }
         GameConfigurationUtil_GetInstance().UpdateCompetitionValue()
         var hashtable *ABHashtable[any, any] = StdUtil_GetInstance().CreateHashtable(); _ = hashtable
         var SCALE IGameConfiguration = GameConfigurationCentral_GetInstance().SCALE; _ = SCALE
-        hashtable.Put(SCALE.GetName(), fmt.Sprint(SCALE.GetValue()))
+        hashtable.Put(SCALE.GetName(), fmt.Sprint(int(SCALE.GetValue())))
         var keyValuePersistance IKeyValuePersistance = GameConfigurationPersistanceSingleton_GetInstance(); _ = keyValuePersistance
         keyValuePersistance.Clear()
         keyValuePersistance.LoadAll(abeClientInformation)
@@ -159,7 +159,7 @@ func (this *GameOptionsForm) Save(abeClientInformation AbeClientInformationInter
         var size2 int = list.Size(); _ = size2
         var integer int; _ = integer
         for index := int(0); index < size2; index++ {
-            integer = any(list.BasicArrayList_().ObjectArray[index]).(int)
+            integer = func() int { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero int; return zero }; return value.(int) }()
             keyValuePersistance.Delete(abeClientInformation, int(integer))
         }
 }

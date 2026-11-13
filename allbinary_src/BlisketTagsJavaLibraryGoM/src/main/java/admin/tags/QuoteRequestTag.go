@@ -83,7 +83,7 @@ func (this *QuoteRequestTag) Email() string {
             var anyType any = NewQuoteHelperFactory().GetInstance(this.GetPropertiesHashMap(), this.PageContext); _ = anyType
             var helperClass reflect.Type = reflect.TypeOf(anyType); _ = helperClass
             var method *Method = helperClass.GetMethod("email", nil); _ = method
-            var result string = any(method.Invoke(anyType, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(anyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -104,7 +104,7 @@ func (this *QuoteRequestTag) DoStartTag() int {
             tryControl1, tryResult1 = 1, TableTag_SKIP_BODY; return
                 }
             }()
-            if this.GetCommand() != nil {
+            if this.GetCommand() != "" {
                 this.GetPropertiesHashMap().Put(StoreFrontData_GetInstance().NAME, this.StoreName)
                 if strings.Compare(this.GetCommand(), "EMAIL") == 0 {
                     this.Email()

@@ -131,8 +131,8 @@ func (this *Initializer) initFields() {
 // Java overloads of new Initializer
 func NewInitializer(args ...any) *Initializer {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 1 && Java_IsArg[Map](args[0], pass) {
-            return NewInitializer_1(Java_Arg[Map](args[0]))
+        if len(args) == 1 && Java_IsArg[interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] }](args[0], pass) {
+            return NewInitializer_1(Java_Arg[interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] }](args[0]))
         }
         if len(args) == 1 && Java_IsArg[*HashMap](args[0], pass) {
             return NewInitializer_2(Java_Arg[*HashMap](args[0]))
@@ -140,7 +140,7 @@ func NewInitializer(args ...any) *Initializer {
     }
     panic("No Java overload of new Initializer for the arguments")
 }
-func NewInitializer_1(map_ Map) *Initializer {
+func NewInitializer_1(map_ interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] }) *Initializer {
     this := &Initializer{}
     this.initFields()
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
@@ -149,8 +149,8 @@ func NewInitializer_1(map_ Map) *Initializer {
         var keyArray []any = keys.ToArray(); _ = keyArray
         var size int = len(keyArray); _ = size
         for index := int(0); index < size; index++ {
-            var key string = any(keyArray[index]).(string); _ = key
-            var values []string = any(map_.Get(key)).([]string); _ = values
+            var key string = func() string { value := any(keyArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = key
+            var values []string = func() []string { value := any(map_.Get(key)); if value == nil { var zero []string; return zero }; return value.([]string) }(); _ = values
             hashMap.Put(key, values[0])
             stringBuffer.Delete(0, stringBuffer.Length())
             stringBuffer.Append("key: ")
@@ -182,41 +182,41 @@ func (this *Initializer) GetFormData(hashMap *HashMap) {
                 }
             }()
             var initializerData *InitializerData = InitializerData_GetInstance(); _ = initializerData
-            this.UserJdbcDriver = any(hashMap.Get(initializerData.CUSTOMERJDBCDRIVER)).(string)
-            this.UserName = any(hashMap.Get(initializerData.CUSTOMERNAME)).(string)
-            this.UserUserName = any(hashMap.Get(initializerData.CUSTOMERUSERNAME)).(string)
-            this.UserPassword = any(hashMap.Get(initializerData.CUSTOMERPASSWORD)).(string)
-            this.UserSchema = any(hashMap.Get(initializerData.CUSTOMERSCHEMA)).(string)
-            this.UserServer = any(hashMap.Get(initializerData.CUSTOMERSERVER)).(string)
-            this.UserPort = any(hashMap.Get(initializerData.CUSTOMERPORT)).(string)
-            this.HistoryJdbcDriver = any(hashMap.Get(initializerData.HISTORYJDBCDRIVER)).(string)
-            this.HistoryName = any(hashMap.Get(initializerData.HISTORYNAME)).(string)
-            this.HistoryUserName = any(hashMap.Get(initializerData.HISTORYUSERNAME)).(string)
-            this.HistoryPassword = any(hashMap.Get(initializerData.HISTORYPASSWORD)).(string)
-            this.HistorySchema = any(hashMap.Get(initializerData.HISTORYSCHEMA)).(string)
-            this.HistoryServer = any(hashMap.Get(initializerData.HISTORYSERVER)).(string)
-            this.HistoryPort = any(hashMap.Get(initializerData.HISTORYPORT)).(string)
-            this.LogJdbcDriver = any(hashMap.Get(initializerData.LOGJDBCDRIVER)).(string)
-            this.LogName = any(hashMap.Get(initializerData.LOGNAME)).(string)
-            this.LogUserName = any(hashMap.Get(initializerData.LOGUSERNAME)).(string)
-            this.LogPassword = any(hashMap.Get(initializerData.LOGPASSWORD)).(string)
-            this.LogSchema = any(hashMap.Get(initializerData.LOGSCHEMA)).(string)
-            this.LogServer = any(hashMap.Get(initializerData.LOGSERVER)).(string)
-            this.LogPort = any(hashMap.Get(initializerData.LOGPORT)).(string)
-            this.InventoryJdbcDriver = any(hashMap.Get(initializerData.INVENTORYJDBCDRIVER)).(string)
-            this.InventoryName = any(hashMap.Get(initializerData.INVENTORYNAME)).(string)
-            this.InventoryUserName = any(hashMap.Get(initializerData.INVENTORYUSERNAME)).(string)
-            this.InventoryPassword = any(hashMap.Get(initializerData.INVENTORYPASSWORD)).(string)
-            this.InventorySchema = any(hashMap.Get(initializerData.INVENTORYSCHEMA)).(string)
-            this.InventoryServer = any(hashMap.Get(initializerData.INVENTORYSERVER)).(string)
-            this.InventoryPort = any(hashMap.Get(initializerData.INVENTORYPORT)).(string)
-            this.StaticPagesJdbcDriver = any(hashMap.Get(initializerData.STATICPAGESJDBCDRIVER)).(string)
-            this.StaticPagesName = any(hashMap.Get(initializerData.STATICPAGESNAME)).(string)
-            this.StaticPagesUserName = any(hashMap.Get(initializerData.STATICPAGESUSERNAME)).(string)
-            this.StaticPagesPassword = any(hashMap.Get(initializerData.STATICPAGESPASSWORD)).(string)
-            this.StaticPagesSchema = any(hashMap.Get(initializerData.STATICPAGESSCHEMA)).(string)
-            this.StaticPagesServer = any(hashMap.Get(initializerData.STATICPAGESSERVER)).(string)
-            this.StaticPagesPort = any(hashMap.Get(initializerData.STATICPAGESPORT)).(string)
+            this.UserJdbcDriver = func() string { value := any(hashMap.Get(initializerData.CUSTOMERJDBCDRIVER)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.UserName = func() string { value := any(hashMap.Get(initializerData.CUSTOMERNAME)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.UserUserName = func() string { value := any(hashMap.Get(initializerData.CUSTOMERUSERNAME)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.UserPassword = func() string { value := any(hashMap.Get(initializerData.CUSTOMERPASSWORD)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.UserSchema = func() string { value := any(hashMap.Get(initializerData.CUSTOMERSCHEMA)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.UserServer = func() string { value := any(hashMap.Get(initializerData.CUSTOMERSERVER)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.UserPort = func() string { value := any(hashMap.Get(initializerData.CUSTOMERPORT)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.HistoryJdbcDriver = func() string { value := any(hashMap.Get(initializerData.HISTORYJDBCDRIVER)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.HistoryName = func() string { value := any(hashMap.Get(initializerData.HISTORYNAME)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.HistoryUserName = func() string { value := any(hashMap.Get(initializerData.HISTORYUSERNAME)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.HistoryPassword = func() string { value := any(hashMap.Get(initializerData.HISTORYPASSWORD)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.HistorySchema = func() string { value := any(hashMap.Get(initializerData.HISTORYSCHEMA)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.HistoryServer = func() string { value := any(hashMap.Get(initializerData.HISTORYSERVER)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.HistoryPort = func() string { value := any(hashMap.Get(initializerData.HISTORYPORT)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.LogJdbcDriver = func() string { value := any(hashMap.Get(initializerData.LOGJDBCDRIVER)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.LogName = func() string { value := any(hashMap.Get(initializerData.LOGNAME)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.LogUserName = func() string { value := any(hashMap.Get(initializerData.LOGUSERNAME)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.LogPassword = func() string { value := any(hashMap.Get(initializerData.LOGPASSWORD)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.LogSchema = func() string { value := any(hashMap.Get(initializerData.LOGSCHEMA)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.LogServer = func() string { value := any(hashMap.Get(initializerData.LOGSERVER)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.LogPort = func() string { value := any(hashMap.Get(initializerData.LOGPORT)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.InventoryJdbcDriver = func() string { value := any(hashMap.Get(initializerData.INVENTORYJDBCDRIVER)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.InventoryName = func() string { value := any(hashMap.Get(initializerData.INVENTORYNAME)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.InventoryUserName = func() string { value := any(hashMap.Get(initializerData.INVENTORYUSERNAME)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.InventoryPassword = func() string { value := any(hashMap.Get(initializerData.INVENTORYPASSWORD)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.InventorySchema = func() string { value := any(hashMap.Get(initializerData.INVENTORYSCHEMA)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.InventoryServer = func() string { value := any(hashMap.Get(initializerData.INVENTORYSERVER)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.InventoryPort = func() string { value := any(hashMap.Get(initializerData.INVENTORYPORT)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.StaticPagesJdbcDriver = func() string { value := any(hashMap.Get(initializerData.STATICPAGESJDBCDRIVER)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.StaticPagesName = func() string { value := any(hashMap.Get(initializerData.STATICPAGESNAME)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.StaticPagesUserName = func() string { value := any(hashMap.Get(initializerData.STATICPAGESUSERNAME)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.StaticPagesPassword = func() string { value := any(hashMap.Get(initializerData.STATICPAGESPASSWORD)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.StaticPagesSchema = func() string { value := any(hashMap.Get(initializerData.STATICPAGESSCHEMA)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.StaticPagesServer = func() string { value := any(hashMap.Get(initializerData.STATICPAGESSERVER)); if value == nil { var zero string; return zero }; return value.(string) }()
+            this.StaticPagesPort = func() string { value := any(hashMap.Get(initializerData.STATICPAGESPORT)); if value == nil { var zero string; return zero }; return value.(string) }()
             return
         }(); tryControl1 == 1 {
             return

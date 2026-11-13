@@ -129,20 +129,20 @@ func (this *GameDifficultyOptions) GetChoiceGroup(list IBasicArrayList, name str
 
 
 func (this *GameDifficultyOptions) SetSelectedId(id int) {
-        var choiceGroup IChoiceGroup = any(this.Get(0)).(IChoiceGroup); _ = choiceGroup
+        var choiceGroup IChoiceGroup = func() IChoiceGroup { value := any(this.Get(0)); if value == nil { var zero IChoiceGroup; return zero }; return value.(IChoiceGroup) }(); _ = choiceGroup
         choiceGroup.SetSelectedIndex(id, true)
 }
 
 
 func (this *GameDifficultyOptions) GetSelectedId() int {
-        var choiceGroup IChoiceGroup = any(this.Get(0)).(IChoiceGroup); _ = choiceGroup
+        var choiceGroup IChoiceGroup = func() IChoiceGroup { value := any(this.Get(0)); if value == nil { var zero IChoiceGroup; return zero }; return value.(IChoiceGroup) }(); _ = choiceGroup
         return choiceGroup.GetSelectedIndex()
 }
 
 
 func (this *GameDifficultyOptions) GetSelectedText() int {
-        var choiceGroup IChoiceGroup = any(this.Get(0)).(IChoiceGroup); _ = choiceGroup
-        var value int = int(fmt.Sprint(choiceGroup.GetString(choiceGroup.GetSelectedIndex()))); _ = value
+        var choiceGroup IChoiceGroup = func() IChoiceGroup { value := any(this.Get(0)); if value == nil { var zero IChoiceGroup; return zero }; return value.(IChoiceGroup) }(); _ = choiceGroup
+        var value int = int(Java_ParseInt(choiceGroup.GetString(choiceGroup.GetSelectedIndex()))); _ = value
         return value
 }
 

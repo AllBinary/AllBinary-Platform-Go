@@ -88,7 +88,7 @@ func (this *InsertTitleBodyValidationView) IsValid() bool {
             }
             var isValid bool = this.TitleBody.IsValid(); _ = isValid
             if isValid == true {
-                CustomizerUtil_GetInstance().Insert(this.GetTransformInfoInterface(), any(this.TitleBody).(DomNodeInterface))
+                CustomizerUtil_GetInstance().Insert(this.GetTransformInfoInterface(), func() DomNodeInterface { value := any(this.TitleBody); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
             }
             tryControl1, tryResult1 = 1, isValid; return
             return
@@ -151,5 +151,11 @@ func (this *InsertTitleBodyValidationView) View() string {
             return tryResult1
         }
         panic("unreachable")
+}
+
+
+// throws Exception
+func (this *InsertTitleBodyValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.TitleBodyCustomizerView.GetTransformInfoInterface()
 }
 

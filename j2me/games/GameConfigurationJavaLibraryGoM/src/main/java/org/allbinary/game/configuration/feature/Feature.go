@@ -75,7 +75,7 @@ func NewFeature(name string) *Feature {
 
 
 func Feature_GetInstance(name string) IFeature {
-        return any(Feature_Hashtable.Get(name)).(IFeature)
+        return func() IFeature { value := any(Feature_Hashtable.Get(name)); if value == nil { var zero IFeature; return zero }; return value.(IFeature) }()
 }
 
 

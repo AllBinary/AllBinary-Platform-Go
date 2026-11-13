@@ -57,7 +57,7 @@ type CanvasJPanel struct {
     Grid *Grid
 }
 
-// Implements MouseListener, *MouseMotionListener, KeyListener, MyGraphicItemEventListener
+// Implements *MouseListener, *MouseMotionListener, *KeyListener, MyGraphicItemEventListener
 
 var CanvasJPanel_Frame int = 0
 var CanvasJPanel_GridColor *Color = NewColor(BasicColorFactory_GetInstance().WHITE.IntValue())
@@ -102,7 +102,7 @@ func NewCanvasJPanel_1(workAreaJTreeJPanel *WorkAreaJTreeJPanel, dimension *Dime
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if JPanel_LOGGING.Contains(JPanel_LOGGING.GRAPHICSCREATION) {
+            if LOGGING_Contains(LOGGING_GRAPHICSCREATION) {
                 this.GuiLog.Put("Constructor Error", this, "contructor", e)
             }
                 }
@@ -114,7 +114,7 @@ func NewCanvasJPanel_1(workAreaJTreeJPanel *WorkAreaJTreeJPanel, dimension *Dime
             this.SetCanvasSize(x, y)
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }
@@ -130,7 +130,7 @@ func NewCanvasJPanel_2(workAreaJTreeJPanel *WorkAreaJTreeJPanel, dimension *Dime
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if JPanel_LOGGING.Contains(JPanel_LOGGING.GRAPHICSCREATION) {
+            if LOGGING_Contains(LOGGING_GRAPHICSCREATION) {
                 this.GuiLog.Put("Constructor Error", this, "contructor", e)
             }
                 }
@@ -144,7 +144,7 @@ func NewCanvasJPanel_2(workAreaJTreeJPanel *WorkAreaJTreeJPanel, dimension *Dime
             var graphicItemArray []any = this.GraphicItemHashMap.KeySet().ToArray(); _ = graphicItemArray
             var size int = len(graphicItemArray); _ = size
             for index := int(0); index < size; index++ {
-                var graphicItemTreeNode *MutableTreeNode = any(graphicItemArray[index]).(*MutableTreeNode); _ = graphicItemTreeNode
+                var graphicItemTreeNode *MutableTreeNode = func() *MutableTreeNode { value := any(graphicItemArray[index]); if value == nil { var zero *MutableTreeNode; return zero }; return value.(*MutableTreeNode) }(); _ = graphicItemTreeNode
                 this.CanvasTreeNode.Add(graphicItemTreeNode)
             }
             this.Repaint()
@@ -154,7 +154,7 @@ func NewCanvasJPanel_2(workAreaJTreeJPanel *WorkAreaJTreeJPanel, dimension *Dime
             this.WorkAreaJTreeJPanel.Repaint()
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }
@@ -281,8 +281,8 @@ func (this *CanvasJPanel) ExplodeAll() {
         var graphicItemArray []any = this.GetGraphicItemHashMap().KeySet().ToArray(); _ = graphicItemArray
         var size int = len(graphicItemArray); _ = size
         for index := int(0); index < size; index++ {
-            var graphicItemNode *MutableTreeNode = any(graphicItemArray[index]).(*MutableTreeNode); _ = graphicItemNode
-            var graphicItem GraphicItemInterface = any(this.GetGraphicItemHashMap().Get(graphicItemNode)).(GraphicItemInterface); _ = graphicItem
+            var graphicItemNode *MutableTreeNode = func() *MutableTreeNode { value := any(graphicItemArray[index]); if value == nil { var zero *MutableTreeNode; return zero }; return value.(*MutableTreeNode) }(); _ = graphicItemNode
+            var graphicItem GraphicItemInterface = func() GraphicItemInterface { value := any(this.GetGraphicItemHashMap().Get(graphicItemNode)); if value == nil { var zero GraphicItemInterface; return zero }; return value.(GraphicItemInterface) }(); _ = graphicItem
             if graphicItem.GetName() == LinesGraphicItem_GetStaticName() {
                 for graphicItem.GetPointsInterface().GetSize() > 2 {
                     var newGraphicItem GraphicItemInterface = GraphicItemFactory_GetInstance().GetInstance(graphicItem.GetName()).(GraphicsItemInterfaceFactoryInterface).GetInstance(this); _ = newGraphicItem
@@ -298,7 +298,7 @@ func (this *CanvasJPanel) ExplodeAll() {
         }
         var size2 int = newPoints.Size(); _ = size2
         for index := int(0); index < size2; index++ {
-            var newGraphicItem GraphicItemInterface = any(newPoints.Get(index)).(GraphicItemInterface); _ = newGraphicItem
+            var newGraphicItem GraphicItemInterface = func() GraphicItemInterface { value := any(newPoints.Get(index)); if value == nil { var zero GraphicItemInterface; return zero }; return value.(GraphicItemInterface) }(); _ = newGraphicItem
             this.CanvasTreeNode.Add(newGraphicItem.GetTreeNode())
             this.GetGraphicItemHashMap().Put(newGraphicItem.GetTreeNode(), newGraphicItem)
         }
@@ -313,7 +313,7 @@ func (this *CanvasJPanel) Explode(howMuch int, explosionType int) {
         var graphicItemArray []any = this.GetGraphicItemHashMap().KeySet().ToArray(); _ = graphicItemArray
         var size int = len(graphicItemArray); _ = size
         for index := int(0); index < size; index++ {
-            var item GraphicItemInterface = any(this.GetGraphicItemHashMap().Get(graphicItemArray[index])).(GraphicItemInterface); _ = item
+            var item GraphicItemInterface = func() GraphicItemInterface { value := any(this.GetGraphicItemHashMap().Get(graphicItemArray[index])); if value == nil { var zero GraphicItemInterface; return zero }; return value.(GraphicItemInterface) }(); _ = item
             var basicArrayList IBasicArrayList = VectorExplosionGenerator_GetInstance().CreateList(item.GetPointsInterface().GetPoints(), howMuch, VectorExplosionGenerator_GetInstance().RANDOM); _ = basicArrayList
             var newPoints *Points = NewPoints(); _ = newPoints
             newPoints.AddPoints(basicArrayList)
@@ -331,7 +331,7 @@ func (this *CanvasJPanel) Mirror() {
         var graphicItemArray []any = this.GetGraphicItemHashMap().KeySet().ToArray(); _ = graphicItemArray
         var size int = len(graphicItemArray); _ = size
         for index := int(0); index < size; index++ {
-            var item GraphicItemInterface = any(this.GetGraphicItemHashMap().Get(graphicItemArray[index])).(GraphicItemInterface); _ = item
+            var item GraphicItemInterface = func() GraphicItemInterface { value := any(this.GetGraphicItemHashMap().Get(graphicItemArray[index])); if value == nil { var zero GraphicItemInterface; return zero }; return value.(GraphicItemInterface) }(); _ = item
             var basicArrayList IBasicArrayList = VectorMirrorGenerator_GetInstance().GetInstance(item.GetPointsInterface().GetPoints(), width); _ = basicArrayList
             var newPoints *Points = NewPoints(); _ = newPoints
             newPoints.AddPoints(basicArrayList)
@@ -384,8 +384,8 @@ func (this *CanvasJPanel) DuplicateGraphicItemHashMap(hashMap *HashMap) {
         var mutableTreeNodeArray []any = hashMap.KeySet().ToArray(); _ = mutableTreeNodeArray
         var size int = len(mutableTreeNodeArray); _ = size
         for index := int(0); index < size; index++ {
-            var treeNode *MutableTreeNode = any(mutableTreeNodeArray[index]).(*MutableTreeNode); _ = treeNode
-            var graphicItem GraphicItemInterface = any(hashMap.Get(treeNode)).(GraphicItemInterface); _ = graphicItem
+            var treeNode *MutableTreeNode = func() *MutableTreeNode { value := any(mutableTreeNodeArray[index]); if value == nil { var zero *MutableTreeNode; return zero }; return value.(*MutableTreeNode) }(); _ = treeNode
+            var graphicItem GraphicItemInterface = func() GraphicItemInterface { value := any(hashMap.Get(treeNode)); if value == nil { var zero GraphicItemInterface; return zero }; return value.(GraphicItemInterface) }(); _ = graphicItem
             this.DuplicateGraphicItem(graphicItem)
         }
 }
@@ -426,7 +426,7 @@ func (this *CanvasJPanel) DrawItems(graphics IGraphics) {
         var graphicItemArray []any = this.GetGraphicItemHashMap().KeySet().ToArray(); _ = graphicItemArray
         var size int = len(graphicItemArray); _ = size
         for index := int(0); index < size; index++ {
-            var item GraphicItemInterface = any(this.GetGraphicItemHashMap().Get(graphicItemArray[index])).(GraphicItemInterface); _ = item
+            var item GraphicItemInterface = func() GraphicItemInterface { value := any(this.GetGraphicItemHashMap().Get(graphicItemArray[index])); if value == nil { var zero GraphicItemInterface; return zero }; return value.(GraphicItemInterface) }(); _ = item
             item.Paint(graphics, angleDouble, this.GetCanvasDimension(), this.GetXPixelsPerWorkAreaPixel(), this.GetYPixelsPerWorkAreaPixel())
         }
 }
@@ -494,8 +494,8 @@ func (this *CanvasJPanel) Changed() {
 }
 
 
-func (this *CanvasJPanel) MouseClicked(mouseEvent IMouseEvent) {
-        StatusFactory_GetInstance().SetStatusNoLog(MouseStrings_GetInstance().MOUSE_CLICKED_LABEL + this.LogMouseEvent(mouseEvent))
+func (this *CanvasJPanel) MouseClicked(mouseEvent *MouseEvent) {
+        StatusFactory_GetInstance().SetStatusNoLog(fmt.Sprint(MouseStrings_GetInstance().MOUSE_CLICKED_LABEL) + this.LogMouseEvent(mouseEvent))
         if this.GetSelectedTool() != nil && this.GetSelectedTool().IsActive() {
             var graphicItem GraphicItemInterface = this.GetSelectedTool(); _ = graphicItem
             graphicItem.MouseClicked(mouseEvent, this.GetXPixelsPerWorkAreaPixel(), this.GetYPixelsPerWorkAreaPixel())
@@ -514,18 +514,18 @@ func (this *CanvasJPanel) MouseClicked(mouseEvent IMouseEvent) {
 }
 
 
-func (this *CanvasJPanel) MouseEntered(mouseEvent IMouseEvent) {
+func (this *CanvasJPanel) MouseEntered(mouseEvent *MouseEvent) {
         StatusFactory_GetInstance().SetStatusNoLog(this.LogMouseEvent(mouseEvent))
 }
 
 
-func (this *CanvasJPanel) MouseExited(mouseEvent IMouseEvent) {
+func (this *CanvasJPanel) MouseExited(mouseEvent *MouseEvent) {
         StatusFactory_GetInstance().SetStatusNoLog(this.LogMouseEvent(mouseEvent))
 }
 
 
-func (this *CanvasJPanel) MousePressed(mouseEvent IMouseEvent) {
-        StatusFactory_GetInstance().SetStatusNoLog(MouseStrings_GetInstance().MOUSE_PRESSED_LABEL + this.LogMouseEvent(mouseEvent))
+func (this *CanvasJPanel) MousePressed(mouseEvent *MouseEvent) {
+        StatusFactory_GetInstance().SetStatusNoLog(fmt.Sprint(MouseStrings_GetInstance().MOUSE_PRESSED_LABEL) + this.LogMouseEvent(mouseEvent))
         if this.GetSelectedTool() != nil {
             var graphicItem GraphicItemInterface = this.GetSelectedTool(); _ = graphicItem
             graphicItem.MousePressed(mouseEvent, this.GetXPixelsPerWorkAreaPixel(), this.GetYPixelsPerWorkAreaPixel())
@@ -536,8 +536,8 @@ func (this *CanvasJPanel) MousePressed(mouseEvent IMouseEvent) {
 }
 
 
-func (this *CanvasJPanel) MouseReleased(mouseEvent IMouseEvent) {
-        StatusFactory_GetInstance().SetStatusNoLog(MouseStrings_GetInstance().MOUSE_RELEASED_LABEL + this.LogMouseEvent(mouseEvent))
+func (this *CanvasJPanel) MouseReleased(mouseEvent *MouseEvent) {
+        StatusFactory_GetInstance().SetStatusNoLog(fmt.Sprint(MouseStrings_GetInstance().MOUSE_RELEASED_LABEL) + this.LogMouseEvent(mouseEvent))
         var graphicItem GraphicItemInterface = this.GetSelectedTool(); _ = graphicItem
         if graphicItem != nil {
             graphicItem.MouseReleased(mouseEvent, this.GetXPixelsPerWorkAreaPixel(), this.GetYPixelsPerWorkAreaPixel())
@@ -548,8 +548,8 @@ func (this *CanvasJPanel) MouseReleased(mouseEvent IMouseEvent) {
 }
 
 
-func (this *CanvasJPanel) MouseDragged(mouseEvent IMouseEvent) {
-        StatusFactory_GetInstance().SetStatusNoLog(MouseStrings_GetInstance().MOUSE_DRAGGED_LABEL + this.LogMouseEvent(mouseEvent))
+func (this *CanvasJPanel) MouseDragged(mouseEvent *MouseEvent) {
+        StatusFactory_GetInstance().SetStatusNoLog(fmt.Sprint(MouseStrings_GetInstance().MOUSE_DRAGGED_LABEL) + this.LogMouseEvent(mouseEvent))
         var graphicItem GraphicItemInterface = this.GetSelectedTool(); _ = graphicItem
         if graphicItem != nil {
             graphicItem.MouseDragged(mouseEvent, this.GetXPixelsPerWorkAreaPixel(), this.GetYPixelsPerWorkAreaPixel())
@@ -560,8 +560,8 @@ func (this *CanvasJPanel) MouseDragged(mouseEvent IMouseEvent) {
 }
 
 
-func (this *CanvasJPanel) MouseMoved(mouseEvent IMouseEvent) {
-        StatusFactory_GetInstance().SetStatusNoLog(MouseStrings_GetInstance().MOUSE_MOVED_LABEL + this.LogMouseEvent(mouseEvent))
+func (this *CanvasJPanel) MouseMoved(mouseEvent *MouseEvent) {
+        StatusFactory_GetInstance().SetStatusNoLog(fmt.Sprint(MouseStrings_GetInstance().MOUSE_MOVED_LABEL) + this.LogMouseEvent(mouseEvent))
         if this.GetSelectedTool() != nil && this.GetSelectedTool().IsActive() {
             var graphicItem GraphicItemInterface = this.GetSelectedTool(); _ = graphicItem
             graphicItem.MouseMoved(mouseEvent, this.GetXPixelsPerWorkAreaPixel(), this.GetYPixelsPerWorkAreaPixel())
@@ -572,7 +572,7 @@ func (this *CanvasJPanel) MouseMoved(mouseEvent IMouseEvent) {
 }
 
 
-func (this *CanvasJPanel) LogMouseEvent(mouseEvent IMouseEvent) string {
+func (this *CanvasJPanel) LogMouseEvent(mouseEvent *MouseEvent) string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         stringBuffer.Append(PositionStrings_GetInstance().X_LABEL)
         stringBuffer.Appendint(int(mouseEvent.GetX() / this.GetXPixelsPerWorkAreaPixel()))
@@ -583,7 +583,7 @@ func (this *CanvasJPanel) LogMouseEvent(mouseEvent IMouseEvent) string {
 }
 
 
-func (this *CanvasJPanel) KeyPressed(keyEvent IKeyEvent) {
+func (this *CanvasJPanel) KeyPressed(keyEvent *KeyEvent) {
         StatusFactory_GetInstance().SetStatus("Key Pressed")
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -597,16 +597,16 @@ func (this *CanvasJPanel) KeyPressed(keyEvent IKeyEvent) {
             var graphicItemArray []any = this.GraphicItemHashMap.KeySet().ToArray(); _ = graphicItemArray
             var size int = len(graphicItemArray); _ = size
             for index := int(0); index < size; index++ {
-                var graphicItemInterface GraphicItemInterface = any(this.GraphicItemHashMap.Get(graphicItemArray[index])).(GraphicItemInterface); _ = graphicItemInterface
+                var graphicItemInterface GraphicItemInterface = func() GraphicItemInterface { value := any(this.GraphicItemHashMap.Get(graphicItemArray[index])); if value == nil { var zero GraphicItemInterface; return zero }; return value.(GraphicItemInterface) }(); _ = graphicItemInterface
                 var keyCode int = keyEvent.GetKeyCode(); _ = keyCode
                 if graphicItemInterface.IsActive() {
-                    if keyCode == keyEvent.KeyEvent_().VK_UP {
+                    if keyCode == keyEvent.VK_UP {
                         graphicItemInterface.Translate(0, -1)
-                    } else if keyCode == keyEvent.KeyEvent_().VK_DOWN {
+                    } else if keyCode == keyEvent.VK_DOWN {
                         graphicItemInterface.Translate(0, 1)
-                    } else if keyCode == keyEvent.KeyEvent_().VK_LEFT {
+                    } else if keyCode == keyEvent.VK_LEFT {
                         graphicItemInterface.Translate(-1, 0)
-                    } else if keyCode == keyEvent.KeyEvent_().VK_RIGHT {
+                    } else if keyCode == keyEvent.VK_RIGHT {
                         graphicItemInterface.Translate(1, 0)
                     }
                 }
@@ -627,11 +627,11 @@ func (this *CanvasJPanel) KeyPressed(keyEvent IKeyEvent) {
 }
 
 
-func (this *CanvasJPanel) KeyReleased(keyEvent IKeyEvent) {
+func (this *CanvasJPanel) KeyReleased(keyEvent *KeyEvent) {
 }
 
 
-func (this *CanvasJPanel) KeyTyped(keyEvent IKeyEvent) {
+func (this *CanvasJPanel) KeyTyped(keyEvent *KeyEvent) {
 }
 
 
@@ -644,7 +644,7 @@ func (this *CanvasJPanel) Delete(evt *MyGraphicItemEvent) {
 
 
 func (this *CanvasJPanel) Deselect(evt *MyGraphicItemEvent) {
-        var graphicItemInterface GraphicItemInterface = any(this.GetGraphicItemHashMap().Get(evt.GetTreeNode())).(GraphicItemInterface); _ = graphicItemInterface
+        var graphicItemInterface GraphicItemInterface = func() GraphicItemInterface { value := any(this.GetGraphicItemHashMap().Get(evt.GetTreeNode())); if value == nil { var zero GraphicItemInterface; return zero }; return value.(GraphicItemInterface) }(); _ = graphicItemInterface
         if graphicItemInterface != nil {
             graphicItemInterface.SetColor(Color_WHITE)
             graphicItemInterface.Deactivate()
@@ -654,7 +654,7 @@ func (this *CanvasJPanel) Deselect(evt *MyGraphicItemEvent) {
 
 
 func (this *CanvasJPanel) Highlight(evt *MyGraphicItemEvent) {
-        var graphicItemInterface GraphicItemInterface = any(this.GetGraphicItemHashMap().Get(evt.GetTreeNode())).(GraphicItemInterface); _ = graphicItemInterface
+        var graphicItemInterface GraphicItemInterface = func() GraphicItemInterface { value := any(this.GetGraphicItemHashMap().Get(evt.GetTreeNode())); if value == nil { var zero GraphicItemInterface; return zero }; return value.(GraphicItemInterface) }(); _ = graphicItemInterface
         if graphicItemInterface != nil {
             graphicItemInterface.SetColor(Color_YELLOW)
             graphicItemInterface.Activate()
@@ -682,7 +682,8 @@ func (this *CanvasJPanel) Duplicate(args ...any) any {
             return this.Duplicate_1()
         }
         if len(args) == 1 && Java_IsArg[*MyGraphicItemEvent](args[0], pass) {
-            return this.Duplicate_2(Java_Arg[*MyGraphicItemEvent](args[0]))
+            this.Duplicate_2(Java_Arg[*MyGraphicItemEvent](args[0]))
+            return nil
         }
     }
     panic("No Java overload of CanvasJPanel.duplicate for the arguments")
@@ -692,7 +693,7 @@ func (this *CanvasJPanel) Duplicate(args ...any) any {
 // throws Exception
 func (this *CanvasJPanel) Duplicate_2(event *MyGraphicItemEvent) {
         var treeNode *MutableTreeNode = event.GetTreeNode(); _ = treeNode
-        var graphicItem GraphicItemInterface = any(this.GetGraphicItemHashMap().Get(treeNode)).(GraphicItemInterface); _ = graphicItem
+        var graphicItem GraphicItemInterface = func() GraphicItemInterface { value := any(this.GetGraphicItemHashMap().Get(treeNode)); if value == nil { var zero GraphicItemInterface; return zero }; return value.(GraphicItemInterface) }(); _ = graphicItem
         if graphicItem != nil {
             this.DuplicateGraphicItem(graphicItem)
             this.WorkAreaJTreeJPanel.UpdateTree()
@@ -704,7 +705,7 @@ func (this *CanvasJPanel) Duplicate_2(event *MyGraphicItemEvent) {
 
 func (this *CanvasJPanel) Rotate(event *MyGraphicItemEvent) {
         var treeNode *MutableTreeNode = event.GetTreeNode(); _ = treeNode
-        var graphicItem GraphicItemInterface = any(this.GetGraphicItemHashMap().Get(treeNode)).(GraphicItemInterface); _ = graphicItem
+        var graphicItem GraphicItemInterface = func() GraphicItemInterface { value := any(this.GetGraphicItemHashMap().Get(treeNode)); if value == nil { var zero GraphicItemInterface; return zero }; return value.(GraphicItemInterface) }(); _ = graphicItem
         if graphicItem != nil {
             graphicItem.AddAngle(event.GetAngle())
         }

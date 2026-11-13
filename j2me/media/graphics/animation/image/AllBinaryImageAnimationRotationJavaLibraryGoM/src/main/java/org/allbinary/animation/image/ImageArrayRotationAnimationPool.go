@@ -64,8 +64,8 @@ func ImageArrayRotationAnimationPool_GetInstance() PoolInterface {
 // throws Exception
 func (this *ImageArrayRotationAnimationPool) Remove(key any) CacheableInterface {
         var cacheableInterface CacheableInterface = this.BasicArrayListResetablePool.Remove(key); _ = cacheableInterface
-        var allBinaryImageRotationAnimationInfo *ImageArrayRotationAnimationInfo = any(key).(*ImageArrayRotationAnimationInfo); _ = allBinaryImageRotationAnimationInfo
-        var imageArrayRotationAnimationCacheable *ImageArrayRotationAnimationCacheable = (any(cacheableInterface).(*ImageArrayRotationAnimationCacheable)); _ = imageArrayRotationAnimationCacheable
+        var allBinaryImageRotationAnimationInfo *ImageArrayRotationAnimationInfo = func() *ImageArrayRotationAnimationInfo { value := any(key); if value == nil { var zero *ImageArrayRotationAnimationInfo; return zero }; return value.(*ImageArrayRotationAnimationInfo) }(); _ = allBinaryImageRotationAnimationInfo
+        var imageArrayRotationAnimationCacheable *ImageArrayRotationAnimationCacheable = (func() *ImageArrayRotationAnimationCacheable { value := any(cacheableInterface); if value == nil { var zero *ImageArrayRotationAnimationCacheable; return zero }; return value.(*ImageArrayRotationAnimationCacheable) }()); _ = imageArrayRotationAnimationCacheable
         imageArrayRotationAnimationCacheable.SetImageArray(allBinaryImageRotationAnimationInfo.GetImageArray())
         return cacheableInterface
 }

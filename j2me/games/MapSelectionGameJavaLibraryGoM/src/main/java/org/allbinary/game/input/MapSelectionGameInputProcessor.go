@@ -65,35 +65,7 @@ func (this *MapSelectionGameInputProcessor) initFields() {
     this.InputTimeHelper = NewTimeDelayHelper(650)
     
     
-    this.AbRunnable = /* Java anonymous class body: implement it as a named type
-        
-
-    func (this *MapSelectionGameInputProcessor) Run() {
-            if tryControl1 := func() (tryControl1 int) {
-                defer func() {
-                    if recovered := recover(); recovered != nil {
-                        e := Java_ToError(recovered)
-                        _ = e
-                this.SetRunning(false)
-                var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
-                var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-                logUtil.Put(commonStrings.EXCEPTION, this, commonStrings.RUN, e)
-                    }
-                }()
-                this.SetRunning(true)
-                SecondaryPlayerQueueFactory_GetInstance().Add(SelectSound_GetInstance())
-                var track int = this.PreGameSelectorPaintable.GetPreGameSelectionForm().GetSelectedIndex() + 1; _ = track
-                var wave int = this.RaceTrackGeographicMapInterfaceFactoryInterface.GetFirstWaveWithTrack(track); _ = wave
-                this.GameCanvas.GetLayerManager().GetGameInfo().SetCurrentLevel(wave)
-                this.GameCanvas.BuildGameInit(false)
-                GameKeyEventHandler_GetInstance().RemoveListener(this.GetPlayerGameInput())
-                this.SetRunning(false)
-                return
-            }(); tryControl1 == 1 {
-                return
-            }
-    }
-*/ NewABRunnable()
+    this.AbRunnable = NewMapSelectionRunnable(this, this)
 }
 
 
@@ -162,4 +134,52 @@ func (this *MapSelectionGameInputProcessor) GetName() string {
 func (this *MapSelectionGameInputProcessor) GetPlayerGameInput() IPlayerGameInput {
         return this.PlayerGameInput
 }
+
+type MapSelectionRunnable struct {
+    Outer *MapSelectionGameInputProcessor
+    ABRunnable
+    InputProcessor *MapSelectionGameInputProcessor
+}
+
+
+func (this *MapSelectionRunnable) initFields() {
+        
+}
+    
+
+    func NewMapSelectionRunnable(outer *MapSelectionGameInputProcessor, inputProcessor *MapSelectionGameInputProcessor) *MapSelectionRunnable {
+        this := &MapSelectionRunnable{}
+        this.Outer = outer
+        this.ABRunnable = *NewABRunnable()
+        this.initFields()
+            this.InputProcessor = inputProcessor
+        return this
+    }
+    
+
+    func (this *MapSelectionRunnable) Run() {
+            if tryControl1 := func() (tryControl1 int) {
+                defer func() {
+                    if recovered := recover(); recovered != nil {
+                        e := Java_ToError(recovered)
+                        _ = e
+                this.SetRunning(false)
+                var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
+                var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
+                logUtil.Put(commonStrings.EXCEPTION, this, commonStrings.RUN, e)
+                    }
+                }()
+                this.SetRunning(true)
+                SecondaryPlayerQueueFactory_GetInstance().Add(SelectSound_GetInstance())
+                var track int = this.InputProcessor.PreGameSelectorPaintable.GetPreGameSelectionForm().GetSelectedIndex() + 1; _ = track
+                var wave int = this.InputProcessor.RaceTrackGeographicMapInterfaceFactoryInterface.GetFirstWaveWithTrack(track); _ = wave
+                this.InputProcessor.GameCanvas.GetLayerManager().GetGameInfo().SetCurrentLevel(wave)
+                this.InputProcessor.GameCanvas.BuildGameInit(false)
+                GameKeyEventHandler_GetInstance().RemoveListener(this.InputProcessor.GetPlayerGameInput())
+                this.SetRunning(false)
+                return
+            }(); tryControl1 == 1 {
+                return
+            }
+    }
 

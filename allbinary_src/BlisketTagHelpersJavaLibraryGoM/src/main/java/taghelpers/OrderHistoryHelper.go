@@ -79,9 +79,9 @@ func NewOrderHistoryHelper(propertiesHashMap *HashMap, pageContext *PageContext)
     this.initFields()
         this.PropertiesHashMap = propertiesHashMap
         this.PageContext = pageContext
-        this.Request = any(pageContext.GetRequest()).(*HttpServletRequest)
-        var storeName string = any(propertiesHashMap.Get(StoreFrontData_GetInstance().NAME)).(string); _ = storeName
-        this.NewStatus = any(propertiesHashMap.Get(OrderHistoryData_STATUS)).(string)
+        this.Request = func() *HttpServletRequest { value := any(pageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()
+        var storeName string = func() string { value := any(propertiesHashMap.Get(StoreFrontData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = storeName
+        this.NewStatus = func() string { value := any(propertiesHashMap.Get(OrderHistoryData_STATUS)); if value == nil { var zero string; return zero }; return value.(string) }()
         if storeName != "" {
             this.StoreFrontInterface = StoreFrontFactory_GetInstance(storeName)
         }

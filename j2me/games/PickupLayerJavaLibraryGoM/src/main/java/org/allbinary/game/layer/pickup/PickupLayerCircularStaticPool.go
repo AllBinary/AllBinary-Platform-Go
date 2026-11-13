@@ -63,7 +63,7 @@ func PickupLayerCircularStaticPool_GetInstance() *PickupLayerCircularStaticPool 
 
 // throws Exception
 func (this *PickupLayerCircularStaticPool) GetInstanceXYZ(pickedUpLayerInterfaceFactoryInterface PickedUpLayerInterfaceFactoryInterface, x int, y int, z int) PickedUpLayerInterface {
-        var pickupLayer IPickupLayer = any(this.GetNextInstance()).(IPickupLayer); _ = pickupLayer
+        var pickupLayer IPickupLayer = func() IPickupLayer { value := any(this.GetNextInstance()); if value == nil { var zero IPickupLayer; return zero }; return value.(IPickupLayer) }(); _ = pickupLayer
         pickupLayer.InitXYZ(x, y, z)
         pickupLayer.Init(pickedUpLayerInterfaceFactoryInterface, pickedUpLayerInterfaceFactoryInterface.GetAnimationInterface())
         return pickupLayer

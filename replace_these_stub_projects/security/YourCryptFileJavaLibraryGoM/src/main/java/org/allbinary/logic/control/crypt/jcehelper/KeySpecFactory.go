@@ -55,7 +55,7 @@ func NewKeySpecFactory() *KeySpecFactory {
 }
 
 
-func KeySpecFactory_GetInstance(algorithm string, keyData []int8) *KeySpec {
+func KeySpecFactory_GetInstance(algorithm string, keyData []int8) KeySpec {
         return nil
 }
 

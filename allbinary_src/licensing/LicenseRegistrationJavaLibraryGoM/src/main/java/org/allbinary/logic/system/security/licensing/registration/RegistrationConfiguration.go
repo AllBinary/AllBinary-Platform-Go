@@ -78,7 +78,7 @@ func NewRegistrationConfiguration() *RegistrationConfiguration {
             }
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }

@@ -77,7 +77,7 @@ func NewAndroidBasicTitleProgressBar(title string, backgroundBasicColor *BasicCo
     this := &AndroidBasicTitleProgressBar{}
         this.ProgressCanvas = *NewProgressCanvas(title, backgroundBasicColor, foregroundBasicColor)
         this.initFields()
-        this.Init()
+        this.Init_Java()
         DisplayChangeEventHandler_GetInstance().AddListenerInterface(this)
         var size int = len(this.IMAGE); _ = size
         for index := int(0); index < size; index++ {
@@ -87,7 +87,7 @@ func NewAndroidBasicTitleProgressBar(title string, backgroundBasicColor *BasicCo
 }
 
 
-func (this *AndroidBasicTitleProgressBar) Init() {
+func (this *AndroidBasicTitleProgressBar) Init_Java() {
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -176,7 +176,7 @@ func (this *AndroidBasicTitleProgressBar) OnDisplayChangeEvent(displayChangeEven
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            this.LogUtil.PutF(this.CommonStrings.EXCEPTION_LABEL + ExceptionUtil_GetInstance().GetStackTrace(e), this, this.CanvasStrings.ON_DISPLAY_CHANGE_EVENT)
+            this.LogUtil.PutF(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + ExceptionUtil_GetInstance().GetStackTrace(e), this, this.CanvasStrings.ON_DISPLAY_CHANGE_EVENT)
             this.Animation = NullAnimationFactory_GetFactoryInstance().GetInstance(0)
                 }
             }()
@@ -195,7 +195,7 @@ func (this *AndroidBasicTitleProgressBar) LoadProgressImages() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            this.LogUtil.PutF("IllegalArgumentException " + fmt.Sprint(ExceptionUtil_GetInstance().GetStackTrace(e)), this, "loadProgressImages")
+            this.LogUtil.PutF("IllegalArgumentException " + ExceptionUtil_GetInstance().GetStackTrace(e), this, "loadProgressImages")
             this.Animation = NullAnimationFactory_GetFactoryInstance().GetInstance(0)
                 }
             }()

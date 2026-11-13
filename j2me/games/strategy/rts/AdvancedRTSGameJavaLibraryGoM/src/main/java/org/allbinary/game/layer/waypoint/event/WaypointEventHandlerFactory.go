@@ -54,7 +54,8 @@ func NewWaypointEventHandlerFactory() *WaypointEventHandlerFactory {
 
 
 func WaypointEventHandlerFactory_GetInstance(groupInterface *Group) *WaypointEventHandler {
-        return WaypointEventHandlerFactory_EventHandlerArray[int(groupInterface.GetGroupId())]
+        var groupId int = int(groupInterface.GetGroupId()); _ = groupId
+        return WaypointEventHandlerFactory_EventHandlerArray[groupId]
 }
 
 

@@ -58,7 +58,7 @@ func DisposalUtil_GetInstance() *DisposalUtil {
 }
 
 
-func (this *DisposalUtil) Dispose(resource IResource) {
+func (this *DisposalUtil) Dispose(resource *EclipseResource) {
         if !resource.IsDisposed() {
             resource.Dispose()
         }

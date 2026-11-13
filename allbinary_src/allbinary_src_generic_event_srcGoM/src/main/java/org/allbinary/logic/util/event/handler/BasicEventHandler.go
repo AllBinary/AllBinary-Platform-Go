@@ -100,7 +100,7 @@ func (this *BasicEventHandler) ToString() string {
                 this.LogUtil.Put(commonStrings.EXCEPTION, this, commonStrings.TOSTRING, e)
                     }
                 }()
-                eventListenerInterface = any(this.EventListenerInterfaceList.BasicArrayList_().ObjectArray[index]).(EventListenerInterface)
+                eventListenerInterface = func() EventListenerInterface { value := any(this.EventListenerInterfaceList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero EventListenerInterface; return zero }; return value.(EventListenerInterface) }()
                 stringBuffer.Append(LISTENER)
                 stringBuffer.Append(StringUtil_GetInstance().ToString(eventListenerInterface))
                 return
@@ -164,7 +164,7 @@ func (this *BasicEventHandler) FireEvent(eventObject IAllBinaryEventObject) {
                 this.LogUtil.Put(commonStrings.EXCEPTION, this, EventStrings_GetInstance().FIRE_EVENT, e)
                     }
                 }()
-                eventListenerInterface = any(this.EventListenerInterfaceList.BasicArrayList_().ObjectArray[index]).(EventListenerInterface)
+                eventListenerInterface = func() EventListenerInterface { value := any(this.EventListenerInterfaceList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero EventListenerInterface; return zero }; return value.(EventListenerInterface) }()
                 this.Process(eventObject, eventListenerInterface)
                 return
             }(); tryControl1 == 1 {

@@ -105,7 +105,7 @@ func NewThemeValidation_2(transformInfoInterface TransformInfoInterface, hashMap
     this := &ThemeValidation{}
     this.initFields()
         this.TransformInfoInterface = transformInfoInterface
-        var categoryThemeAbPath IAbPath = NewAbPath(any(hashMap.Get(ThemeData_GetInstance().PATH)).(string), StringUtil_GetInstance().EMPTY_STRING); _ = categoryThemeAbPath
+        var categoryThemeAbPath IAbPath = NewAbPath(func() string { value := any(hashMap.Get(ThemeData_GetInstance().PATH)); if value == nil { var zero string; return zero }; return value.(string) }(), StringUtil_GetInstance().EMPTY_STRING); _ = categoryThemeAbPath
         var pathData *AbPathData = AbPathData_GetInstance(); _ = pathData
         var pathUtil *PathUtil = PathUtil_GetInstance(); _ = pathUtil
         this.CategoryAbPath = pathUtil.RemoveNameFromPath(fmt.Sprint(categoryThemeAbPath))
@@ -146,7 +146,7 @@ func NewThemeValidation_3(storeThemeCategoryInterface StoreThemeCategoryInterfac
 func (this *ThemeValidation) Init_1() {
         var categoryFactoryInterface CategoryFactoryInterface = NewStoreThemeCategoryFactory(this.GetTransformInfoInterface()); _ = categoryFactoryInterface
         var categoryLoaderInterface CategoryLoaderInterface = CategoryLoaderFactory_GetInstance(categoryFactoryInterface); _ = categoryLoaderInterface
-        var rootStoreThemeCategoryInterface StoreThemeCategoryInterface = any(categoryFactoryInterface.GetRootInstance()).(StoreThemeCategoryInterface); _ = rootStoreThemeCategoryInterface
+        var rootStoreThemeCategoryInterface StoreThemeCategoryInterface = func() StoreThemeCategoryInterface { value := any(categoryFactoryInterface.GetRootInstance()); if value == nil { var zero StoreThemeCategoryInterface; return zero }; return value.(StoreThemeCategoryInterface) }(); _ = rootStoreThemeCategoryInterface
         this.Init(rootStoreThemeCategoryInterface)
 }
 
@@ -207,7 +207,7 @@ func (this *ThemeValidation) GetCssStyleValidation() ICssStyleValidation {
             var document *Document = DomDocumentHelper_Create(cryptFileReader.Get(cssStyleFileAbPath)); _ = document
             this.StyleValidationInterface = NewCssStyleValidation(document)
         }
-        return any(this.StyleValidationInterface).(ICssStyleValidation)
+        return func() ICssStyleValidation { value := any(this.StyleValidationInterface); if value == nil { var zero ICssStyleValidation; return zero }; return value.(ICssStyleValidation) }()
 }
 
 
@@ -282,7 +282,7 @@ func (this *ThemeValidation) ToValidationInfoNode(document *Document) *Node {
 
 
 func (this *ThemeValidation) GetKey() any {
-        return any(this.GetName()).(any)
+        return func() any { value := any(this.GetName()); if value == nil { var zero any; return zero }; return value.(any) }()
 }
 
 
@@ -310,7 +310,7 @@ func (this *ThemeValidation) ToHashMap() *HashMap {
 // throws Exception
 func (this *ThemeValidation) ToXmlNode(document *Document) *Node {
         var node *Node = ModDomHelper_CreateNameValueNodes(document, ThemeData_GetInstance().NAME, this.ToHashMap()); _ = node
-        var domNodeInterface DomNodeInterface = any(this.GetCssStyleValidation()).(DomNodeInterface); _ = domNodeInterface
+        var domNodeInterface DomNodeInterface = func() DomNodeInterface { value := any(this.GetCssStyleValidation()); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }(); _ = domNodeInterface
         node.AppendChild(domNodeInterface.ToXmlNode(document))
         return node
 }

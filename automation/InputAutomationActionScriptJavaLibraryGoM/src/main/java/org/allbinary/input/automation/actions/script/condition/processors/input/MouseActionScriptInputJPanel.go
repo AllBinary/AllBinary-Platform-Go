@@ -131,7 +131,7 @@ func (this *MouseActionScriptInputJPanel) Set() {
 // throws Exception
 func (this *MouseActionScriptInputJPanel) UpdateInputType() {
         var comboBoxModel *ComboBoxModel = this.InputAutomationTypeJComboBox.GetModel(); _ = comboBoxModel
-        var selectedItem string = any(comboBoxModel.GetSelectedItem()).(string); _ = selectedItem
+        var selectedItem string = func() string { value := any(comboBoxModel.GetSelectedItem()); if value == nil { var zero string; return zero }; return value.(string) }(); _ = selectedItem
         if !StringValidationUtil_GetInstance().IsEmpty(selectedItem) {
             this.MouseActionScriptInputInterface.SetInputRobotInterface(InputRobotFactory_GetInstance().Get(selectedItem).(InputRobotInterface))
         }
@@ -141,7 +141,7 @@ func (this *MouseActionScriptInputJPanel) UpdateInputType() {
 // throws Exception
 func (this *MouseActionScriptInputJPanel) Update() {
         this.UpdateInputType()
-        this.MouseActionScriptInputInterface.SetTime(fmt.Sprint(this.MouseDelayJTextField.GetText()))
+        this.MouseActionScriptInputInterface.SetTime(Java_ParseInt(this.MouseDelayJTextField.GetText()))
         this.LogUtil.PutF("Button State: " + fmt.Sprint(this.MouseActionScriptInputInterface.GetButtonClicks()), this, "update")
         if this.Button1JCheckBox.IsSelected() {
             if (this.MouseActionScriptInputInterface.GetButtonClicks() & InputEvent_BUTTON1_MASK) == 0 {
@@ -167,11 +167,11 @@ func (this *MouseActionScriptInputJPanel) Update() {
         }
         var mouseXString string = this.MouseXJTextField.GetText(); _ = mouseXString
         if !StringValidationUtil_GetInstance().IsEmpty(mouseXString) && StringValidationUtil_GetInstance().IsNumber(mouseXString) {
-            this.MouseActionScriptInputInterface.GetPoint().X = func() int { value, _ := strconv.Atoi(mouseXString); return value }()
+            this.MouseActionScriptInputInterface.GetPoint().X = Java_ParseInt(mouseXString)
         }
         var mouseYString string = this.MouseYJTextField.GetText(); _ = mouseYString
         if !StringValidationUtil_GetInstance().IsEmpty(mouseYString) && StringValidationUtil_GetInstance().IsNumber(mouseYString) {
-            this.MouseActionScriptInputInterface.GetPoint().Y = func() int { value, _ := strconv.Atoi(mouseYString); return value }()
+            this.MouseActionScriptInputInterface.GetPoint().Y = Java_ParseInt(mouseYString)
         }
         this.MouseActionScriptInputInterface.Log()
 }

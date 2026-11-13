@@ -68,7 +68,7 @@ func NewInputAutomationModuleFactoryFactory(inputAutomationModuleConfigurations 
         var iterator Iterator = collection.Iterator(); _ = iterator
         var inputAutomationModuleConfiguration *InputAutomationModuleConfiguration; _ = inputAutomationModuleConfiguration
         for iterator.HasNext() {
-            inputAutomationModuleConfiguration = any(iterator.Next()).(*InputAutomationModuleConfiguration)
+            inputAutomationModuleConfiguration = func() *InputAutomationModuleConfiguration { value := any(iterator.Next()); if value == nil { var zero *InputAutomationModuleConfiguration; return zero }; return value.(*InputAutomationModuleConfiguration) }()
             this.Add(inputAutomationModuleConfiguration)
         }
         this.DefaultListModelHelper.InitDefaultModelList()
@@ -90,14 +90,14 @@ func (this *InputAutomationModuleFactoryFactory) Add(inputAutomationModuleConfig
 
 
 func (this *InputAutomationModuleFactoryFactory) GetListModel() *ListModel {
-        return any(this.DefaultListModelHelper.GetListModel()).(*ListModel)
+        return func() *ListModel { value := any(this.DefaultListModelHelper.GetListModel()); if value == nil { var zero *ListModel; return zero }; return value.(*ListModel) }()
 }
 
 
 func (this *InputAutomationModuleFactoryFactory) GetInstance(moduleName string) IInputAutomationModuleFactoryInterface {
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
         this.LogUtil.PutF("Getting Module: " + moduleName, this, commonStrings.GET_INSTANCE)
-        var inputAutomationModuleFactoryInterface IInputAutomationModuleFactoryInterface = any(this.HashMap.Get(moduleName)).(IInputAutomationModuleFactoryInterface); _ = inputAutomationModuleFactoryInterface
+        var inputAutomationModuleFactoryInterface IInputAutomationModuleFactoryInterface = func() IInputAutomationModuleFactoryInterface { value := any(this.HashMap.Get(moduleName)); if value == nil { var zero IInputAutomationModuleFactoryInterface; return zero }; return value.(IInputAutomationModuleFactoryInterface) }(); _ = inputAutomationModuleFactoryInterface
         if inputAutomationModuleFactoryInterface == nil {
             this.LogUtil.PutF("Module: " + moduleName + " was null", this, commonStrings.GET_INSTANCE)
         }

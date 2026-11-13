@@ -145,7 +145,7 @@ func (this *ClientInformation) GetLicenseServers() IBasicArrayList {
 
 
 func (this *ClientInformation) GetLicenseServer(index int) string {
-        return any(this.LicenseServers.BasicArrayList_().ObjectArray[index]).(string)
+        return func() string { value := any(this.LicenseServers.BasicArrayList_().ObjectArray[index]); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
@@ -189,9 +189,9 @@ func (this *ClientInformation) IsLargerOrDifferentServerList(list IBasicArrayLis
             return true
         }
         for index := int(size); index >= 0; index-- {
-            var newServerName string = any(list.BasicArrayList_().ObjectArray[index]).(string); _ = newServerName
+            var newServerName string = func() string { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = newServerName
             for index2 := int(currentSize); index2 >= 0; index2-- {
-                var nextOldServerName string = any(this.LicenseServers.BasicArrayList_().ObjectArray[index]).(string); _ = nextOldServerName
+                var nextOldServerName string = func() string { value := any(this.LicenseServers.BasicArrayList_().ObjectArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = nextOldServerName
                 if this.TsUtil.CompareTo(newServerName, nextOldServerName) != 0 {
                     return true
                 }

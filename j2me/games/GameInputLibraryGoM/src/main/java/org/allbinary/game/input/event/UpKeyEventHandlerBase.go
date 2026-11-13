@@ -117,7 +117,7 @@ func (this *UpKeyEventHandlerBase) FireEventForInteger(eventObject int) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, EventStrings_GetInstance().FIRE_EVENT, e)
                     }
                 }()
-                var playerGameInput IPlayerGameInput = any(this.List.BasicArrayList_().ObjectArray[index]).(IPlayerGameInput); _ = playerGameInput
+                var playerGameInput IPlayerGameInput = func() IPlayerGameInput { value := any(this.List.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IPlayerGameInput; return zero }; return value.(IPlayerGameInput) }(); _ = playerGameInput
                 playerGameInput.OnUpKeyEvent(eventObject)
                 return
             }(); tryControl1 == 1 {
@@ -135,7 +135,7 @@ func (this *UpKeyEventHandlerBase) FireEventForInteger(eventObject int) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, EventStrings_GetInstance().FIRE_EVENT, e)
                     }
                 }()
-                eventListenerInterface = any(this.EventListenerInterfaceList.Get(index)).(EventListenerInterface)
+                eventListenerInterface = func() EventListenerInterface { value := any(this.EventListenerInterfaceList.Get(index)); if value == nil { var zero EventListenerInterface; return zero }; return value.(EventListenerInterface) }()
                 this.ProcessForInteger(eventObject, eventListenerInterface)
                 return
             }(); tryControl1 == 1 {
@@ -148,7 +148,7 @@ func (this *UpKeyEventHandlerBase) FireEventForInteger(eventObject int) {
 
 // throws Exception
 func (this *UpKeyEventHandlerBase) ProcessForInteger(eventObject int, eventListenerInterface EventListenerInterface) {
-        var upKeyEventListenerInterface UpKeyEventListenerInterface = any(eventListenerInterface).(UpKeyEventListenerInterface); _ = upKeyEventListenerInterface
+        var upKeyEventListenerInterface UpKeyEventListenerInterface = func() UpKeyEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero UpKeyEventListenerInterface; return zero }; return value.(UpKeyEventListenerInterface) }(); _ = upKeyEventListenerInterface
         upKeyEventListenerInterface.OnUpKeyEvent(eventObject)
 }
 
@@ -167,7 +167,7 @@ func (this *UpKeyEventHandlerBase) ToString() string {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.TOSTRING, e)
                     }
                 }()
-                var eventListenerInterface EventListenerInterface = any(this.List.Get(index)).(EventListenerInterface); _ = eventListenerInterface
+                var eventListenerInterface EventListenerInterface = func() EventListenerInterface { value := any(this.List.Get(index)); if value == nil { var zero EventListenerInterface; return zero }; return value.(EventListenerInterface) }(); _ = eventListenerInterface
                 stringBuffer.Append(UpKeyEventHandlerBase_LISTENER_LABEL)
                 stringBuffer.Append(fmt.Sprint(eventListenerInterface))
                 return

@@ -56,7 +56,7 @@ func (this *SetLicenseInitInfo) initFields() {
 func NewSetLicenseInitInfo(options []string) *SetLicenseInitInfo {
     this := &SetLicenseInitInfo{}
     this.initFields()
-        LicenseInitInfoUtil_GetInstance().SetFilePath(PrintLicenseInitInfo_PATH + PATH_GLOBALS.GetInstance().INIT_PATH)
+        LicenseInitInfoUtil_GetInstance().SetFilePath(PrintLicenseInitInfo_PATH + PATH_GLOBALS_GetInstance().INIT_PATH)
         for index := int(1); index < len(options); index++ {
             this.Vector.Add(options[index])
         }
@@ -94,13 +94,8 @@ func (this *SetLicenseInitInfo) CreateNewLicenseInitInfo(licenceServerVector IBa
             var file *File = NewFile(fmt.Sprint(PrintLicenseInitInfo_PATH) + "licenseservers.txt"); _ = file
             var reader *FileReader = NewFileReader(file); _ = reader
             var lineNumberReader *LineNumberReader = NewLineNumberReader(reader); _ = lineNumberReader
-            for true {
-                var line string = lineNumberReader.ReadLine(); _ = line
-                if line != "" {
-                    licenseInitInfo.AddServer(line)
-                } else {
-                    break
-                }
+            for lineNumberReader.Ready() {
+                licenseInitInfo.AddServer(lineNumberReader.ReadLine())
             }
             LicenseInitInfoUtil_GetInstance().Write(licenseInitInfo)
             LicenseInitInfoUtil_GetInstance().Read()

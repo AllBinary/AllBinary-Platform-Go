@@ -87,7 +87,7 @@ func (this *GameInputProcessorComposite) Update() {
 
 
 func (this *GameInputProcessorComposite) ToString() string {
-        return fmt.Sprint(NewStringMaker().Append(this.PlayerGameInput.ToString()).Append(this.NAME_LABEL).Append(this.Name))
+        return fmt.Sprint(NewStringMaker().Append(Java_ObjectToString(this)).Append(this.NAME_LABEL).Append(this.Name))
 }
 
 func (this *GameInputProcessorComposite) String() string {

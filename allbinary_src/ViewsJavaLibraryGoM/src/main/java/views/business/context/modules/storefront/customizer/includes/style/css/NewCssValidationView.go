@@ -83,7 +83,7 @@ func (this *NewCssValidationView) IsValid() bool {
                 }
             }()
             {
-                CustomizerUtil_GetInstance().Insert(this.GetTransformInfoInterface(), any(this.StyleValidationInterface).(DomNodeInterface))
+                CustomizerUtil_GetInstance().Insert(this.GetTransformInfoInterface(), func() DomNodeInterface { value := any(this.StyleValidationInterface); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
             }
             tryControl1, tryResult1 = 1, true; return
             return
@@ -130,5 +130,11 @@ func (this *NewCssValidationView) ToValidationInfoNode(document *Document) *Node
 // throws Exception
 func (this *NewCssValidationView) View() string {
         return this.Views.ValidationOnlyTempUtil.GetInstance().View(this)
+}
+
+
+// throws Exception
+func (this *NewCssValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.CssCustomizerView.GetTransformInfoInterface()
 }
 

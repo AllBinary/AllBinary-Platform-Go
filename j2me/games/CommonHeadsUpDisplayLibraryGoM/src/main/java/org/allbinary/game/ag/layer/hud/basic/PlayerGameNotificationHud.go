@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type PlayerGameNotificationHud struct {
     GameNotificationHud
@@ -58,7 +58,7 @@ type PlayerGameNotificationHud struct {
     Processor IProcessor
     PERMANENT_GAME_NOTIFICATION string
     LastString string
-    String string
+    String_ string
     Point *CustomGPoint
     Width int
 }
@@ -74,12 +74,12 @@ func (this *PlayerGameNotificationHud) initFields() {
     
     this.GameNotification = NewGameNotification()
     this.PermanentGameNotification = NewGameNotification()
-    this.SetAndRemoveProcessor = NewSetAndRemoveProcessor(this)
-    this.NextUnremoveableProcessor = NewNextUnremoveableProcessor(this)
+    this.SetAndRemoveProcessor = NewSetAndRemoveProcessor(this, this)
+    this.NextUnremoveableProcessor = NewNextUnremoveableProcessor(this, this)
     this.Processor = Processor_GetInstance()
     this.PERMANENT_GAME_NOTIFICATION = "Permanent Game Notification: "
     this.LastString = StringUtil_GetInstance().EMPTY_STRING
-    this.String = this.EMPTY_STRING
+    this.String_ = this.EMPTY_STRING
     this.Point = CustomGPoint_NULL_CUSTOM_POINT
     
 }
@@ -109,8 +109,8 @@ func (this *PlayerGameNotificationHud) UpdateMeasurement(graphics IGraphics) {
                 }
             }()
             this.GameNotificationHud.UpdateMeasurement(graphics)
-            var font Font = graphics.GetFont(); _ = font
-            this.Width = font.StringWidth(this.String)
+            var font *Font = graphics.GetFont(); _ = font
+            this.Width = font.StringWidth(this.String_)
             this.Processor.Process()
             this.Processor = Processor_GetInstance()
             return
@@ -156,7 +156,7 @@ func (this *PlayerGameNotificationHud) ProcessTick() {
             } else if this.PermanentGameNotification.GetSize() > 0 {
                 this.SetNextUnremoveable()
             } else {
-                this.String = this.EMPTY_STRING
+                this.String_ = this.EMPTY_STRING
             }
         }
 }
@@ -164,7 +164,7 @@ func (this *PlayerGameNotificationHud) ProcessTick() {
 
 // throws Exception
 func (this *PlayerGameNotificationHud) SetAndRemove() {
-        this.String = any(this.GameNotification.StringList.RemoveAt(0)).(string)
+        this.String_ = func() string { value := any(this.GameNotification.StringList.RemoveAt(0)); if value == nil { var zero string; return zero }; return value.(string) }()
         this.Processor = this.SetAndRemoveProcessor
 }
 
@@ -174,20 +174,20 @@ func (this *PlayerGameNotificationHud) SetAndRemoveProcess() {
         this.SetX((this.DisplayInfo.GetLastWidth() - this.Width) >> 1)
         this.Point.SetX(this.GetX())
         this.Point.SetY(this.GetY())
-        var time int = any(this.GameNotification.TimeList.RemoveAt(0)).(int); _ = time
+        var time int = func() int { value := any(this.GameNotification.TimeList.RemoveAt(0)); if value == nil { var zero int; return zero }; return value.(int) }(); _ = time
         var iTime int = int(time) * 1000; _ = iTime
         if iTime == 0 {
             iTime = 500
         }
         this.TimeDelayHelper.TimeDelayHelper_().Delay = iTime
-        this.SetBasicColorP(any(this.GameNotification.ColorList.RemoveAt(0)).(*BasicColor))
+        this.SetBasicColorP(func() *BasicColor { value := any(this.GameNotification.ColorList.RemoveAt(0)); if value == nil { var zero *BasicColor; return zero }; return value.(*BasicColor) }())
 }
 
 
 // throws Exception
 func (this *PlayerGameNotificationHud) SetNextUnremoveable() {
         var index int = this.CircularIndexUtil.GetIndex(); _ = index
-        this.String = any(this.PermanentGameNotification.StringList.BasicArrayList_().ObjectArray[index]).(string)
+        this.String_ = func() string { value := any(this.PermanentGameNotification.StringList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero string; return zero }; return value.(string) }()
         this.Processor = this.NextUnremoveableProcessor
 }
 
@@ -198,9 +198,9 @@ func (this *PlayerGameNotificationHud) SetNextUnremoveableProcess() {
         this.SetX((this.DisplayInfo.GetLastWidth() - this.Width) >> 1)
         this.Point.SetX(this.GetX())
         this.Point.SetY(this.GetY())
-        var time int = any(this.PermanentGameNotification.TimeList.BasicArrayList_().ObjectArray[index]).(int); _ = time
+        var time int = func() int { value := any(this.PermanentGameNotification.TimeList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero int; return zero }; return value.(int) }(); _ = time
         this.TimeDelayHelper.TimeDelayHelper_().Delay = int(time) * 1000
-        this.SetBasicColorP(any(this.PermanentGameNotification.ColorList.BasicArrayList_().ObjectArray[index]).(*BasicColor))
+        this.SetBasicColorP(func() *BasicColor { value := any(this.PermanentGameNotification.ColorList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero *BasicColor; return zero }; return value.(*BasicColor) }())
         this.CircularIndexUtil.Next()
 }
 
@@ -213,10 +213,11 @@ func (this *PlayerGameNotificationHud) Clear() {
 
 func (this *PlayerGameNotificationHud) Paint(graphics IGraphics) {
         this.MyFontProcessor.Process(graphics)
-        this.GameNotificationHud.PaintString(graphics, this.String)
+        this.GameNotificationHud.PaintString(graphics, this.String_)
 }
 
 type SetAndRemoveProcessor struct {
+    Outer *PlayerGameNotificationHud
     Processor
     UpdateMeasurementProcessor *PlayerGameNotificationHud
 }
@@ -227,8 +228,9 @@ func (this *SetAndRemoveProcessor) initFields() {
 }
     
 
-    func NewPlayerGameNotificationHud(updateMeasurementProcessor *PlayerGameNotificationHud) *PlayerGameNotificationHud {
-        this := &PlayerGameNotificationHud{}
+    func NewSetAndRemoveProcessor(outer *PlayerGameNotificationHud, updateMeasurementProcessor *PlayerGameNotificationHud) *SetAndRemoveProcessor {
+        this := &SetAndRemoveProcessor{}
+        this.Outer = outer
         this.Processor = *NewProcessor()
         this.initFields()
             this.UpdateMeasurementProcessor = updateMeasurementProcessor
@@ -237,11 +239,12 @@ func (this *SetAndRemoveProcessor) initFields() {
     
 
     // throws Exception
-    func (this *PlayerGameNotificationHud) Process() {
+    func (this *SetAndRemoveProcessor) Process() {
             this.UpdateMeasurementProcessor.SetAndRemoveProcess()
     }
 
 type NextUnremoveableProcessor struct {
+    Outer *PlayerGameNotificationHud
     Processor
     UpdateMeasurementProcessor *PlayerGameNotificationHud
 }
@@ -252,8 +255,9 @@ func (this *NextUnremoveableProcessor) initFields() {
 }
     
 
-    func NewPlayerGameNotificationHud(updateMeasurementProcessor *PlayerGameNotificationHud) *PlayerGameNotificationHud {
-        this := &PlayerGameNotificationHud{}
+    func NewNextUnremoveableProcessor(outer *PlayerGameNotificationHud, updateMeasurementProcessor *PlayerGameNotificationHud) *NextUnremoveableProcessor {
+        this := &NextUnremoveableProcessor{}
+        this.Outer = outer
         this.Processor = *NewProcessor()
         this.initFields()
             this.UpdateMeasurementProcessor = updateMeasurementProcessor
@@ -262,7 +266,7 @@ func (this *NextUnremoveableProcessor) initFields() {
     
 
     // throws Exception
-    func (this *PlayerGameNotificationHud) Process() {
+    func (this *NextUnremoveableProcessor) Process() {
             this.UpdateMeasurementProcessor.SetNextUnremoveableProcess()
     }
 

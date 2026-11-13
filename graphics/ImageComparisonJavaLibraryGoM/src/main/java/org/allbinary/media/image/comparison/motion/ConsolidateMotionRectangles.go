@@ -61,7 +61,7 @@ func NewConsolidateMotionRectangles(motionRectangles IMotionRectangles) *Consoli
         var vector IBasicArrayList = motionRectangles.GetVector(); _ = vector
         var size int = vector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var motionRectangle *MotionRectangle = any(vector.Get(index)).(*MotionRectangle); _ = motionRectangle
+            var motionRectangle *MotionRectangle = func() *MotionRectangle { value := any(vector.Get(index)); if value == nil { var zero *MotionRectangle; return zero }; return value.(*MotionRectangle) }(); _ = motionRectangle
             vector.Add(motionRectangle.Clone())
         }
         this.ConsolidateMotionRectangles()
@@ -75,9 +75,9 @@ func (this *ConsolidateMotionRectangles) ConsolidateMotionRectangles() {
         var removeVector IBasicArrayList = NewBasicArrayListD(); _ = removeVector
         var size int = vector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var motionRectangle *MotionRectangle = any(vector.Get(index)).(*MotionRectangle); _ = motionRectangle
+            var motionRectangle *MotionRectangle = func() *MotionRectangle { value := any(vector.Get(index)); if value == nil { var zero *MotionRectangle; return zero }; return value.(*MotionRectangle) }(); _ = motionRectangle
             for i := int(index + 1); i < vector.Size(); i++ {
-                var motionRectangle2 *MotionRectangle = any(vector.Get(i)).(*MotionRectangle); _ = motionRectangle2
+                var motionRectangle2 *MotionRectangle = func() *MotionRectangle { value := any(vector.Get(i)); if value == nil { var zero *MotionRectangle; return zero }; return value.(*MotionRectangle) }(); _ = motionRectangle2
                 var rectangle *Rectangle = motionRectangle.GetRectangle(); _ = rectangle
                 var rectangle2 *Rectangle = motionRectangle2.GetRectangle(); _ = rectangle2
                 var x2 int = rectangle.X + rectangle.Width; _ = x2

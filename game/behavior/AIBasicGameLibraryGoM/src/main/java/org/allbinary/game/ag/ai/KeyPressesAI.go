@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type KeyPressesAI struct {
     BasicAI
@@ -81,7 +81,7 @@ func NewKeyPressesAI(hashtable *ABHashtable[any, any], ownerLayerInterface IAllB
         var objectArray []any = HashtableUtil_GetInstance().GetKeysAsArray(hashtable); _ = objectArray
         var size int = len(objectArray); _ = size
         for index := int(0); index < size; index++ {
-            this.Keys[index] = any(hashtable.Get(any(objectArray[index]).(any))).(int)
+            this.Keys[index] = func() int { value := any(hashtable.Get(func() any { value := any(objectArray[index]); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero int; return zero }; return value.(int) }()
         }
     return this
 }

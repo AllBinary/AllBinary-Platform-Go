@@ -77,8 +77,8 @@ func NewBillingAddressesView(transformInfoInterface TransformInfoInterface) *Bil
     this := &BillingAddressesView{}
         this.HttpStoreComponentView = *NewHttpStoreComponentView(transformInfoInterface)
         this.initFields()
-        var httpTransformInfoInterface TransformInfoHttpInterface = any(this.GetTransformInfoInterface()).(TransformInfoHttpInterface); _ = httpTransformInfoInterface
-        this.Request = any(httpTransformInfoInterface.GetPageContext().GetRequest()).(*HttpServletRequest)
+        var httpTransformInfoInterface TransformInfoHttpInterface = func() TransformInfoHttpInterface { value := any(this.GetTransformInfoInterface()); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }(); _ = httpTransformInfoInterface
+        this.Request = func() *HttpServletRequest { value := any(httpTransformInfoInterface.GetPageContext().GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()
     return this
 }
 
@@ -103,7 +103,7 @@ func (this *BillingAddressesView) ToXmlNode(document *Document) *Node {
             var billingAddressesNode *Node = document.CreateElement(BillingAddressData_MULTIPLE); _ = billingAddressesNode
             var size int = this.StreetAddresses.Size(); _ = size
             for index := int(0); index < size; index++ {
-                var streetAddress *StreetAddress = any(this.StreetAddresses.Get(index)).(*StreetAddress); _ = streetAddress
+                var streetAddress *StreetAddress = func() *StreetAddress { value := any(this.StreetAddresses.Get(index)); if value == nil { var zero *StreetAddress; return zero }; return value.(*StreetAddress) }(); _ = streetAddress
                 billingAddressesNode.AppendChild(streetAddress.ToXmlNode(document))
             }
             billingAddressesNode.AppendChild(ModDomHelper_CreateNameValueNodes(document, StreetAddressData_NUMBEROFADDRESSES, fmt.Sprint(int(this.StreetAddresses.Size()))))
@@ -117,7 +117,7 @@ func (this *BillingAddressesView) ToXmlNode(document *Document) *Node {
 
 
 func (this *BillingAddressesView) AddDomNodeInterfaces() {
-        this.AddDomNodeInterface(any(this).(DomNodeInterface))
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(this); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
 }
 
 

@@ -210,7 +210,7 @@ func (this *TransformInfoObjectConfig) ContainsView(transformInfoInterface Trans
         for index := int(0); index < numberOfViews; index++ {
             var viewNode *Node = viewNodeList.Item(index); _ = viewNode
             var viewAttributes *NamedNodeMap = viewNode.GetAttributes(); _ = viewAttributes
-            var attrNode *Attr = any(viewAttributes.GetNamedItem(TransformInfoData_GetInstance().NAME)).(*Attr); _ = attrNode
+            var attrNode *Attr = func() *Attr { value := any(viewAttributes.GetNamedItem(TransformInfoData_GetInstance().NAME)); if value == nil { var zero *Attr; return zero }; return value.(*Attr) }(); _ = attrNode
             if strings.Compare(transformInfoInterface.GetName(), attrNode.GetValue()) == 0 {
                 return true
             }
@@ -228,14 +228,14 @@ func (this *TransformInfoObjectConfig) GetTemplateAttributes() *NamedNodeMap {
 
 // throws Exception
 func (this *TransformInfoObjectConfig) GetName() string {
-        var attrNode *Attr = any(this.GetTemplateAttributes().GetNamedItem(TransformInfoObjectConfigData_GetInstance().NAME)).(*Attr); _ = attrNode
+        var attrNode *Attr = func() *Attr { value := any(this.GetTemplateAttributes().GetNamedItem(TransformInfoObjectConfigData_GetInstance().NAME)); if value == nil { var zero *Attr; return zero }; return value.(*Attr) }(); _ = attrNode
         return attrNode.GetValue()
 }
 
 
 // throws Exception
 func (this *TransformInfoObjectConfig) SetName(name string) {
-        var attrNode *Attr = any(this.GetTemplateAttributes().GetNamedItem(TransformInfoObjectConfigData_GetInstance().NAME)).(*Attr); _ = attrNode
+        var attrNode *Attr = func() *Attr { value := any(this.GetTemplateAttributes().GetNamedItem(TransformInfoObjectConfigData_GetInstance().NAME)); if value == nil { var zero *Attr; return zero }; return value.(*Attr) }(); _ = attrNode
         attrNode.SetValue(name)
 }
 
@@ -266,7 +266,7 @@ func (this *TransformInfoObjectConfig) GetTransformDomNodes_1(nodeName string) I
         var viewNodeVector IBasicArrayList = this.GetNodeVector(nodeName); _ = viewNodeVector
         var size int = viewNodeVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var viewNode *Node = any(viewNodeVector.Get(index)).(*Node); _ = viewNode
+            var viewNode *Node = func() *Node { value := any(viewNodeVector.Get(index)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = viewNode
             viewVector.Add(NewTransformInfoDomNode(viewNode))
         }
         return viewVector
@@ -292,7 +292,7 @@ func (this *TransformInfoObjectConfig) GetTransforms_1(nodeName string) IBasicAr
         var viewNodeVector IBasicArrayList = this.GetNodeVector(nodeName); _ = viewNodeVector
         var size int = viewNodeVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var viewNode *Node = any(viewNodeVector.Get(index)).(*Node); _ = viewNode
+            var viewNode *Node = func() *Node { value := any(viewNodeVector.Get(index)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = viewNode
             viewVector.Add(NewTransformInfoDomNode(viewNode).GetTransformInfoInterface())
         }
         return viewVector
@@ -326,7 +326,7 @@ func (this *TransformInfoObjectConfig) GetTransformsGroup(group string) IBasicAr
             for index := int(0); index < length; index++ {
                 var node *Node = componentsNodeList.Item(index); _ = node
                 var attributes *NamedNodeMap = node.GetAttributes(); _ = attributes
-                var attrNode *Attr = any(attributes.GetNamedItem(GROUP)).(*Attr); _ = attrNode
+                var attrNode *Attr = func() *Attr { value := any(attributes.GetNamedItem(GROUP)); if value == nil { var zero *Attr; return zero }; return value.(*Attr) }(); _ = attrNode
                 var value string = attrNode.GetValue(); _ = value
                 if strings.Compare(value, group) == 0 {
                     componentsNode = node
@@ -340,7 +340,7 @@ func (this *TransformInfoObjectConfig) GetTransformsGroup(group string) IBasicAr
             }
             var size int = viewNodeVector.Size(); _ = size
             for index := int(0); index < size; index++ {
-                var viewNode *Node = any(viewNodeVector.Get(index)).(*Node); _ = viewNode
+                var viewNode *Node = func() *Node { value := any(viewNodeVector.Get(index)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = viewNode
                 viewVector.Add(NewTransformInfoDomNode(viewNode))
             }
         } else {

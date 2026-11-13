@@ -73,7 +73,7 @@ func (this *StoreTagWorkFlowFactory) GetInstance(abeClientInformation AbeClientI
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORYERROR) {
-                var workFlowClassName string = any(propertiesHashMap.Get(DynamicObjectData_NAME)).(string); _ = workFlowClassName
+                var workFlowClassName string = func() string { value := any(propertiesHashMap.Get(DynamicObjectData_NAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = workFlowClassName
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Error Creating WorkFlow: ")
                 stringBuffer.Append(workFlowClassName)
@@ -85,7 +85,7 @@ func (this *StoreTagWorkFlowFactory) GetInstance(abeClientInformation AbeClientI
             panic(e)
                 }
             }()
-            var workFlowClassName string = any(propertiesHashMap.Get(DynamicObjectData_NAME)).(string); _ = workFlowClassName
+            var workFlowClassName string = func() string { value := any(propertiesHashMap.Get(DynamicObjectData_NAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = workFlowClassName
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORY) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Creating WorkFlow: ")
@@ -99,9 +99,9 @@ func (this *StoreTagWorkFlowFactory) GetInstance(abeClientInformation AbeClientI
             var classes []reflect.Type = make([]reflect.Type, 2); _ = classes
             classes[0] = reflect.TypeOf(propertiesHashMap)
             classes[1] = AbeFactory_GetInstance().GetClass(abeClientInformation, "javax.servlet.jsp.PageContext")
-            params[0] = any(propertiesHashMap).(any)
-            params[1] = any(pageContext).(any)
-            tryControl1, tryResult1 = 1, any(AbeFactory_GetInstance().GetInstance(abeClientInformation, workFlowClassName, classes, params)).(StoreWorkFlowInterface); return
+            params[0] = func() any { value := any(propertiesHashMap); if value == nil { var zero any; return zero }; return value.(any) }()
+            params[1] = func() any { value := any(pageContext); if value == nil { var zero any; return zero }; return value.(any) }()
+            tryControl1, tryResult1 = 1, func() StoreWorkFlowInterface { value := any(AbeFactory_GetInstance().GetInstance(abeClientInformation, workFlowClassName, classes, params)); if value == nil { var zero StoreWorkFlowInterface; return zero }; return value.(StoreWorkFlowInterface) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1

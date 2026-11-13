@@ -81,7 +81,7 @@ func (this *TransformTemplateFactory) GetInstance(abeClientInformation AbeClient
             }()
             var transformInfoEntity *TransformInfoEntity = TransformInfoEntityBuilder_GetInstance(); _ = transformInfoEntity
             var transformInfoInterface TransformInfoInterface = transformInfoEntity.Get(templateName, propertiesHashMap, pageContext); _ = transformInfoInterface
-            tryControl1, tryResult1 = 1, any(TransformInfoObjectFactory_GetInstance().GetInstance(abeClientInformation, transformInfoInterface)).(TransformTemplateInterface); return
+            tryControl1, tryResult1 = 1, func() TransformTemplateInterface { value := any(TransformInfoObjectFactory_GetInstance().GetInstance(abeClientInformation, transformInfoInterface)); if value == nil { var zero TransformTemplateInterface; return zero }; return value.(TransformTemplateInterface) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1

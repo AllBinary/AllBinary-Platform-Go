@@ -62,7 +62,7 @@ func NewAdminConfigurationRequestHelper(hashMap *HashMap, pageContext *PageConte
         if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
             this.LogUtil.PutF(this.CommonStrings.CONSTRUCTOR, this, this.CommonStrings.CONSTRUCTOR)
         }
-        this.Request = any(pageContext.GetRequest()).(*HttpServletRequest)
+        this.Request = func() *HttpServletRequest { value := any(pageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()
     return this
 }
 
@@ -84,7 +84,7 @@ func (this *AdminConfigurationRequestHelper) Insert() string {
                 this.LogUtil.PutF(this.CommonStrings.START, this, "insert()")
             }
             var success string = "Successfully inserted AdminConfiguration"; _ = success
-            var adminConfigurationInterface AdminConfigurationInterface = any(NewAdminConfiguration(this.Request)).(AdminConfigurationInterface); _ = adminConfigurationInterface
+            var adminConfigurationInterface AdminConfigurationInterface = func() AdminConfigurationInterface { value := any(NewAdminConfiguration(this.Request)); if value == nil { var zero AdminConfigurationInterface; return zero }; return value.(AdminConfigurationInterface) }(); _ = adminConfigurationInterface
             adminConfigurationInterface.Write()
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "insert()")
@@ -138,7 +138,7 @@ func (this *AdminConfigurationRequestHelper) Update() string {
                 }
             }()
             var success string = "Updated AdminConfiguration Successful"; _ = success
-            var adminConfigurationInterface AdminConfigurationInterface = any(NewAdminConfiguration(this.Request)).(AdminConfigurationInterface); _ = adminConfigurationInterface
+            var adminConfigurationInterface AdminConfigurationInterface = func() AdminConfigurationInterface { value := any(NewAdminConfiguration(this.Request)); if value == nil { var zero AdminConfigurationInterface; return zero }; return value.(AdminConfigurationInterface) }(); _ = adminConfigurationInterface
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "update()")
             }

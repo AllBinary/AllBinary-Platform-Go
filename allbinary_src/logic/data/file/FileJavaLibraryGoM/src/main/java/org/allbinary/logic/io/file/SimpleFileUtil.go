@@ -75,117 +75,17 @@ func SimpleFileUtil_GetInstance() *SimpleFileUtil {
 
 
 func SimpleFileUtil_NullOutputStream() IOutputStream {
-        return /* Java anonymous class body: implement it as a named type
-            
-
-        // throws IOException
-        func (this *SimpleFileUtil) Write(b int) {
-        }
-            
-
-        // throws IOException
-        func (this *SimpleFileUtil) Write(b []int8, off int, len_ int) {
-        }
-            
-
-        func (this *SimpleFileUtil) Close() {
-        }
-*/ NewOutputStream()
+        return NullOutputStream_NULL_OUTPUT_STREAM
 }
 
 
 func SimpleFileUtil_NullWriter() IWriter {
-        return /* Java anonymous class body: implement it as a named type
-            
-            
-
-        // throws IOException
-        func (this *SimpleFileUtil) Append(c rune) IWriter {
-                return this
-        }
-            
-
-        // throws IOException
-        func (this *SimpleFileUtil) Append(csq CharSequence) IWriter {
-                return this
-        }
-            
-
-        // throws IOException
-        func (this *SimpleFileUtil) Append(csq CharSequence, start int, end int) IWriter {
-                return this
-        }
-            
-
-        // throws IOException
-        func (this *SimpleFileUtil) Write(c int) {
-        }
-            
-
-        // throws IOException
-        func (this *SimpleFileUtil) Write(cbuf []rune, off int, len_ int) {
-        }
-            
-
-        // throws IOException
-        func (this *SimpleFileUtil) Write(str string) {
-        }
-            
-
-        // throws IOException
-        func (this *SimpleFileUtil) Write(str string, off int, len_ int) {
-        }
-            
-
-        // throws IOException
-        func (this *SimpleFileUtil) Flush() {
-        }
-            
-
-        // throws IOException
-        func (this *SimpleFileUtil) Close() {
-        }
-*/ NewWriter()
+        return NullWriter_NULL_WRITER
 }
 
 
 func SimpleFileUtil_NullReader() IReader {
-        return /* Java anonymous class body: implement it as a named type
-            
-
-        // throws IOException
-        func (this *SimpleFileUtil) Read() int {
-                return -1
-        }
-            
-
-        // throws IOException
-        func (this *SimpleFileUtil) Read(cbuf []rune, off int, len_ int) int {
-                return -1
-        }
-            
-
-        // throws IOException
-        func (this *SimpleFileUtil) Read(target *CharBuffer) int {
-                return -1
-        }
-            
-
-        // throws IOException
-        func (this *SimpleFileUtil) Ready() bool {
-                return false
-        }
-            
-
-        // throws IOException
-        func (this *SimpleFileUtil) Skip(n int64) int64 {
-                return 0
-        }
-            
-
-        func (this *SimpleFileUtil) Close() {
-        }
-*/ NewReader()
+        return NullReader_NULL_READER
 }
 
 
@@ -209,7 +109,7 @@ func (this *SimpleFileUtil) LoadFileAsListReturnLine(inputStream IInputStream, m
             this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.ADD, e)
                 }
             }()
-            var outputStream2 *strings.Builder = &strings.Builder{}; _ = outputStream2
+            var outputStream2 *ByteArrayOutputStream = NewByteArrayOutputStream(max_); _ = outputStream2
             byteArray = this.StreamUtil.GetByteArray(inputStream, outputStream2, byteArray1)
             this.StreamUtil.Close(inputStream)
             return
@@ -235,7 +135,7 @@ func (this *SimpleFileUtil) LoadFileAsListReturnLine(inputStream IInputStream, m
                     returnLine = 0
                 }
             }
-            var s string = string(byteArray[startIndex:startIndex + (index + includeReturnLine - returnLine - startIndex)]); _ = s
+            var s string = Java_StringFromBytes(byteArray[startIndex:startIndex + (index + includeReturnLine - returnLine - startIndex)]); _ = s
             stringList.Add(s)
             index++
         }

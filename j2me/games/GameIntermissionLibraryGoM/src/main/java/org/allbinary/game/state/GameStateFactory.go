@@ -65,7 +65,7 @@ func GameStateFactory_GetInstance() *GameStateFactory {
         if GameStateFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
             GameStateFactory_Instance = NewGameStateFactory()
         }
-        return any(GameStateFactory_Instance).(*GameStateFactory)
+        return func() *GameStateFactory { value := any(GameStateFactory_Instance); if value == nil { var zero *GameStateFactory; return zero }; return value.(*GameStateFactory) }()
 }
 
 

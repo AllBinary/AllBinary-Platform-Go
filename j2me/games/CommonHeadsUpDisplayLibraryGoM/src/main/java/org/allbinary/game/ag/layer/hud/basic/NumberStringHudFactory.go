@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type NumberStringHudFactory struct {
     NULL_NUMBER_STRING_HUD INumberStringHud
@@ -65,7 +65,7 @@ func NumberStringHudFactory_GetInstance() *NumberStringHudFactory {
         if NumberStringHudFactory_Instance == NullUtil_GetInstance() {
             NumberStringHudFactory_Instance = NewNumberStringHudFactory()
         }
-        return any(NumberStringHudFactory_Instance).(*NumberStringHudFactory)
+        return func() *NumberStringHudFactory { value := any(NumberStringHudFactory_Instance); if value == nil { var zero *NumberStringHudFactory; return zero }; return value.(*NumberStringHudFactory) }()
 }
 
 

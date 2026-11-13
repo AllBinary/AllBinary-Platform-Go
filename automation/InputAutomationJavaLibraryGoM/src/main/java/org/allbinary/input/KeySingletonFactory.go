@@ -90,7 +90,7 @@ func KeySingletonFactory_GetHashtable() *ABHashtable[any, any] {
 
 
 func KeySingletonFactory_GetInstance(index int) int {
-        return fmt.Sprint(index)
+        return int(index)
 }
 
 

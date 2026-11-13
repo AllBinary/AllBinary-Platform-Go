@@ -106,10 +106,10 @@ func NewWorkAreaJPanel_1(name string, dimension *Dimension, x int, y int) *WorkA
             this.CanvasJPanelList.Add(canvasJPanel)
             this.SelectedFrame = 0
             this.PropertiesJPanel.Set(this.WorkAreaJTreeJPanel)
-            this.CanvasHolderJPanel.Add(any(canvasJPanel).(*Component))
+            this.CanvasHolderJPanel.Add(func() *Component { value := any(canvasJPanel); if value == nil { var zero *Component; return zero }; return value.(*Component) }())
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }
@@ -124,7 +124,7 @@ func NewWorkAreaJPanel_2(workAreaDom *WorkAreaDom, dimension *Dimension) *WorkAr
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if JPanel_LOGGING.Contains(JPanel_LOGGING.LOADINGERROR) {
+            if LOGGING_Contains(LOGGING_LOADINGERROR) {
                 this.LogUtil.Put("Constructor Error", this, "WorkAreaJPanel", e)
             }
             panic(e)
@@ -136,16 +136,16 @@ func NewWorkAreaJPanel_2(workAreaDom *WorkAreaDom, dimension *Dimension) *WorkAr
             var canvasNodeList IBasicArrayList = workAreaDom.GetCanvasNodes(); _ = canvasNodeList
             var numberOfFrames int = canvasNodeList.Size(); _ = numberOfFrames
             for index := int(0); index < numberOfFrames; index++ {
-                var node *Node = any(canvasNodeList.Get(index)).(*Node); _ = node
+                var node *Node = func() *Node { value := any(canvasNodeList.Get(index)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = node
                 var canvasJPanel *CanvasJPanel = NewCanvasJPanel(this.WorkAreaJTreeJPanel, this.GetSize(), NewCanvasDom(node)); _ = canvasJPanel
                 this.CanvasJPanelList.Add(canvasJPanel)
             }
             this.SelectedFrame = 0
-            this.CanvasHolderJPanel.Add(any(this.GetCurrentFrame()).(*Component))
+            this.CanvasHolderJPanel.Add(func() *Component { value := any(this.GetCurrentFrame()); if value == nil { var zero *Component; return zero }; return value.(*Component) }())
             this.PropertiesJPanel.Set(this.WorkAreaJTreeJPanel)
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }
@@ -189,7 +189,7 @@ func (this *WorkAreaJPanel) InitMyComponents(dimension *Dimension) {
         this.PropertiesJPanel = NewPropertiesJPanel()
         gridBagLayout.SetConstraints(this.PropertiesJPanel, gridBagConstraints)
         this.InnerJPanel.Add(this.PropertiesJPanel)
-        MyCanvasEventService_AddListener(any(this).(MyCanvasEventListener))
+        MyCanvasEventService_AddListener(func() MyCanvasEventListener { value := any(this); if value == nil { var zero MyCanvasEventListener; return zero }; return value.(MyCanvasEventListener) }())
 }
 
 
@@ -197,7 +197,7 @@ func (this *WorkAreaJPanel) GetCanvasHashMap() *HashMap {
         var canvasJPanelHashMap *HashMap = StdUtil_GetInstance().CreateHashMap(); _ = canvasJPanelHashMap
         var size int = this.CanvasJPanelList.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var canvasJPanel *CanvasJPanel = any(this.CanvasJPanelList.Get(index)).(*CanvasJPanel); _ = canvasJPanel
+            var canvasJPanel *CanvasJPanel = func() *CanvasJPanel { value := any(this.CanvasJPanelList.Get(index)); if value == nil { var zero *CanvasJPanel; return zero }; return value.(*CanvasJPanel) }(); _ = canvasJPanel
             canvasJPanelHashMap.Put(canvasJPanel.GetTreeNode(), int(index))
         }
         return canvasJPanelHashMap
@@ -238,7 +238,7 @@ func (this *WorkAreaJPanel) DisableCanvas() {
 
 
 func (this *WorkAreaJPanel) EnableCanvas() {
-        this.CanvasHolderJPanel.Add(any(this.GetCurrentFrame()).(*Component))
+        this.CanvasHolderJPanel.Add(func() *Component { value := any(this.GetCurrentFrame()); if value == nil { var zero *Component; return zero }; return value.(*Component) }())
 }
 
 
@@ -284,14 +284,14 @@ func (this *WorkAreaJPanel) Select(args ...any) {
 func (this *WorkAreaJPanel) ChangeZoom(factor int) {
         var size int = this.CanvasJPanelList.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var canvasJPanel *CanvasJPanel = any(this.CanvasJPanelList.Get(index)).(*CanvasJPanel); _ = canvasJPanel
+            var canvasJPanel *CanvasJPanel = func() *CanvasJPanel { value := any(this.CanvasJPanelList.Get(index)); if value == nil { var zero *CanvasJPanel; return zero }; return value.(*CanvasJPanel) }(); _ = canvasJPanel
             canvasJPanel.GetGrid().SetZoom(canvasJPanel.GetGrid().GetZoom() + factor)
         }
 }
 
 
 func (this *WorkAreaJPanel) GetCurrentFrame() *CanvasJPanel {
-        return any(this.CanvasJPanelList.Get(this.SelectedFrame)).(*CanvasJPanel)
+        return func() *CanvasJPanel { value := any(this.CanvasJPanelList.Get(this.SelectedFrame)); if value == nil { var zero *CanvasJPanel; return zero }; return value.(*CanvasJPanel) }()
 }
 
 
@@ -307,8 +307,8 @@ func (this *WorkAreaJPanel) InitDuplicate(newCanvasJPanel *CanvasJPanel) {
 func (this *WorkAreaJPanel) Duplicate_1(treeNode *MutableTreeNode) {
         var canvasJPanelHashMap *HashMap = this.GetCanvasHashMap(); _ = canvasJPanelHashMap
         if canvasJPanelHashMap.ContainsKey(treeNode) {
-            var frameInteger int = any(canvasJPanelHashMap.Get(treeNode)).(int); _ = frameInteger
-            var canvasJPanel *CanvasJPanel = any(this.CanvasJPanelList.Get(int(frameInteger))).(*CanvasJPanel); _ = canvasJPanel
+            var frameInteger int = func() int { value := any(canvasJPanelHashMap.Get(treeNode)); if value == nil { var zero int; return zero }; return value.(int) }(); _ = frameInteger
+            var canvasJPanel *CanvasJPanel = func() *CanvasJPanel { value := any(this.CanvasJPanelList.Get(int(frameInteger))); if value == nil { var zero *CanvasJPanel; return zero }; return value.(*CanvasJPanel) }(); _ = canvasJPanel
             this.InitDuplicate(canvasJPanel.Duplicate().(*CanvasJPanel))
         }
 }
@@ -333,7 +333,7 @@ func (this *WorkAreaJPanel) Duplicate(args ...any) {
 func (this *WorkAreaJPanel) AutoRotate(increments int, totalAngle int) {
         var incrementAngle int = (totalAngle / increments); _ = incrementAngle
         for index := int(1); index < increments; index++ {
-            var canvasJPanel *CanvasJPanel = any(this.GetCurrentFrame()).(*CanvasJPanel); _ = canvasJPanel
+            var canvasJPanel *CanvasJPanel = func() *CanvasJPanel { value := any(this.GetCurrentFrame()); if value == nil { var zero *CanvasJPanel; return zero }; return value.(*CanvasJPanel) }(); _ = canvasJPanel
             var newCanvasJPanel *CanvasJPanel = canvasJPanel.Duplicate().(*CanvasJPanel); _ = newCanvasJPanel
             newCanvasJPanel.SetAngle(incrementAngle * index)
             this.InitDuplicate(newCanvasJPanel)
@@ -342,7 +342,7 @@ func (this *WorkAreaJPanel) AutoRotate(increments int, totalAngle int) {
 
 
 func (this *WorkAreaJPanel) ExplodeAll() {
-        var canvasJPanel *CanvasJPanel = any(this.GetCurrentFrame()).(*CanvasJPanel); _ = canvasJPanel
+        var canvasJPanel *CanvasJPanel = func() *CanvasJPanel { value := any(this.GetCurrentFrame()); if value == nil { var zero *CanvasJPanel; return zero }; return value.(*CanvasJPanel) }(); _ = canvasJPanel
         canvasJPanel.ExplodeAll()
 }
 
@@ -350,7 +350,7 @@ func (this *WorkAreaJPanel) ExplodeAll() {
 // throws Exception
 func (this *WorkAreaJPanel) AutoExplode_1(numberOfFrames int, explodeType int) {
         for index := int(1); index < numberOfFrames; index++ {
-            var canvasJPanel *CanvasJPanel = any(this.GetCurrentFrame()).(*CanvasJPanel); _ = canvasJPanel
+            var canvasJPanel *CanvasJPanel = func() *CanvasJPanel { value := any(this.GetCurrentFrame()); if value == nil { var zero *CanvasJPanel; return zero }; return value.(*CanvasJPanel) }(); _ = canvasJPanel
             var newCanvasJPanel *CanvasJPanel = canvasJPanel.Duplicate().(*CanvasJPanel); _ = newCanvasJPanel
             newCanvasJPanel.Explode(index + 1, explodeType)
             this.InitDuplicate(newCanvasJPanel)
@@ -375,7 +375,7 @@ func (this *WorkAreaJPanel) AutoExplode(args ...any) {
 
 // throws Exception
 func (this *WorkAreaJPanel) AutoMirror() {
-        var canvasJPanel *CanvasJPanel = any(this.GetCurrentFrame()).(*CanvasJPanel); _ = canvasJPanel
+        var canvasJPanel *CanvasJPanel = func() *CanvasJPanel { value := any(this.GetCurrentFrame()); if value == nil { var zero *CanvasJPanel; return zero }; return value.(*CanvasJPanel) }(); _ = canvasJPanel
         var newCanvasJPanel *CanvasJPanel = canvasJPanel.Duplicate().(*CanvasJPanel); _ = newCanvasJPanel
         newCanvasJPanel.Mirror()
         this.InitDuplicate(newCanvasJPanel)
@@ -385,7 +385,7 @@ func (this *WorkAreaJPanel) AutoMirror() {
 // synchronized
 func (this *WorkAreaJPanel) Select_2(index int) {
         if index < this.CanvasJPanelList.Size() {
-            var canvasJPanel *CanvasJPanel = any(this.CanvasJPanelList.Get(index)).(*CanvasJPanel); _ = canvasJPanel
+            var canvasJPanel *CanvasJPanel = func() *CanvasJPanel { value := any(this.CanvasJPanelList.Get(index)); if value == nil { var zero *CanvasJPanel; return zero }; return value.(*CanvasJPanel) }(); _ = canvasJPanel
             if canvasJPanel != nil {
                 this.CanvasHolderJPanel.RemoveAll()
                 this.CanvasHolderJPanel.Add(canvasJPanel)
@@ -400,7 +400,7 @@ func (this *WorkAreaJPanel) Select_2(index int) {
 
 func (this *WorkAreaJPanel) Select_3(treeNode *MutableTreeNode) {
         var canvasJPanelHashMap *HashMap = this.GetCanvasHashMap(); _ = canvasJPanelHashMap
-        var frameInteger int = any(canvasJPanelHashMap.Get(treeNode)).(int); _ = frameInteger
+        var frameInteger int = func() int { value := any(canvasJPanelHashMap.Get(treeNode)); if value == nil { var zero int; return zero }; return value.(int) }(); _ = frameInteger
         if frameInteger != 0 {
             this.Select(int(frameInteger))
         }
@@ -422,7 +422,7 @@ func (this *WorkAreaJPanel) ToDocument() *Document {
         var framesNode *Node = WorkAreaJPanel_Document.CreateElement(WorkAreaDom_FRAMES); _ = framesNode
         var size int = this.CanvasJPanelList.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var canvasJPanel *CanvasJPanel = any(this.CanvasJPanelList.Get(index)).(*CanvasJPanel); _ = canvasJPanel
+            var canvasJPanel *CanvasJPanel = func() *CanvasJPanel { value := any(this.CanvasJPanelList.Get(index)); if value == nil { var zero *CanvasJPanel; return zero }; return value.(*CanvasJPanel) }(); _ = canvasJPanel
             framesNode.AppendChild(canvasJPanel.ToDom())
         }
         workAreaNode.AppendChild(nameNode)
@@ -438,17 +438,17 @@ func (this *WorkAreaJPanel) InitComponents() {
         this.InnerJPanel.AddKeyListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *WorkAreaJPanel) KeyTyped(evt IKeyEvent) {
+        func (this *WorkAreaJPanel) KeyTyped(evt *KeyEvent) {
                 this.InnerJPanelKeyTyped(evt)
         }
             
 
-        func (this *WorkAreaJPanel) KeyPressed(evt IKeyEvent) {
+        func (this *WorkAreaJPanel) KeyPressed(evt *KeyEvent) {
                 this.InnerJPanelKeyPressed(evt)
         }
             
 
-        func (this *WorkAreaJPanel) KeyReleased(evt IKeyEvent) {
+        func (this *WorkAreaJPanel) KeyReleased(evt *KeyEvent) {
                 this.InnerJPanelKeyReleased(evt)
         }
 */ NewKeyAdapter())
@@ -456,31 +456,31 @@ func (this *WorkAreaJPanel) InitComponents() {
 }
 
 
-func (this *WorkAreaJPanel) InnerJPanelKeyReleased(evt IKeyEvent) {
+func (this *WorkAreaJPanel) InnerJPanelKeyReleased(evt *KeyEvent) {
         StatusFactory_GetInstance().SetStatus("Key Pressed1")
 }
 
 
-func (this *WorkAreaJPanel) InnerJPanelKeyPressed(evt IKeyEvent) {
+func (this *WorkAreaJPanel) InnerJPanelKeyPressed(evt *KeyEvent) {
         StatusFactory_GetInstance().SetStatus("Key Pressed2")
 }
 
 
-func (this *WorkAreaJPanel) InnerJPanelKeyTyped(evt IKeyEvent) {
+func (this *WorkAreaJPanel) InnerJPanelKeyTyped(evt *KeyEvent) {
         StatusFactory_GetInstance().SetStatus("Key Pressed3")
 }
 
 
-func (this *WorkAreaJPanel) KeyPressed(keyEvent IKeyEvent) {
+func (this *WorkAreaJPanel) KeyPressed(keyEvent *KeyEvent) {
         this.GetCurrentFrame().KeyPressed(keyEvent)
 }
 
 
-func (this *WorkAreaJPanel) KeyReleased(keyEvent IKeyEvent) {
+func (this *WorkAreaJPanel) KeyReleased(keyEvent *KeyEvent) {
 }
 
 
-func (this *WorkAreaJPanel) KeyTyped(keyEvent IKeyEvent) {
+func (this *WorkAreaJPanel) KeyTyped(keyEvent *KeyEvent) {
 }
 
 
@@ -488,7 +488,7 @@ func (this *WorkAreaJPanel) Delete(evt *MyCanvasEvent) {
         var canvasJPanelHashMap *HashMap = this.GetCanvasHashMap(); _ = canvasJPanelHashMap
         if canvasJPanelHashMap.ContainsKey(evt.GetTreeNode()) {
             this.CanvasHolderJPanel.RemoveAll()
-            var frameInt int = any(canvasJPanelHashMap.Get(evt.GetTreeNode())).(int); _ = frameInt
+            var frameInt int = func() int { value := any(canvasJPanelHashMap.Get(evt.GetTreeNode())); if value == nil { var zero int; return zero }; return value.(int) }(); _ = frameInt
             this.CanvasJPanelList.Remove(int(frameInt))
             this.Select(int(frameInt))
         }
@@ -510,8 +510,8 @@ func (this *WorkAreaJPanel) Select_4(evt *MyCanvasEvent) {
 func (this *WorkAreaJPanel) Rotate(evt *MyCanvasEvent) {
         var canvasJPanelHashMap *HashMap = this.GetCanvasHashMap(); _ = canvasJPanelHashMap
         var treeNode *MutableTreeNode = evt.GetTreeNode(); _ = treeNode
-        var frameInt int = any(canvasJPanelHashMap.Get(evt.GetTreeNode())).(int); _ = frameInt
-        var canvasJPanel *CanvasJPanel = any(this.CanvasJPanelList.Get(int(frameInt))).(*CanvasJPanel); _ = canvasJPanel
+        var frameInt int = func() int { value := any(canvasJPanelHashMap.Get(evt.GetTreeNode())); if value == nil { var zero int; return zero }; return value.(int) }(); _ = frameInt
+        var canvasJPanel *CanvasJPanel = func() *CanvasJPanel { value := any(this.CanvasJPanelList.Get(int(frameInt))); if value == nil { var zero *CanvasJPanel; return zero }; return value.(*CanvasJPanel) }(); _ = canvasJPanel
         if canvasJPanel != nil {
             canvasJPanel.AddAngle(evt.GetAngle())
             this.Select(int(frameInt))
@@ -533,7 +533,7 @@ func (this *WorkAreaJPanel) AutoExplode_2(evt *MyCanvasEvent) {
 
 // throws Exception
 func (this *WorkAreaJPanel) Center_1() {
-        var canvasJPanel *CanvasJPanel = any(this.GetCurrentFrame()).(*CanvasJPanel); _ = canvasJPanel
+        var canvasJPanel *CanvasJPanel = func() *CanvasJPanel { value := any(this.GetCurrentFrame()); if value == nil { var zero *CanvasJPanel; return zero }; return value.(*CanvasJPanel) }(); _ = canvasJPanel
         canvasJPanel.Center()
 }
 

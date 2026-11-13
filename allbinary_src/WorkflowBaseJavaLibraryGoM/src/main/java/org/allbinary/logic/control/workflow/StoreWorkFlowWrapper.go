@@ -78,7 +78,7 @@ func (this *StoreWorkFlowWrapper) GetStoreName() string {
             }()
             var helperClass reflect.Type = reflect.TypeOf(this.GetWorkFlowObject()); _ = helperClass
             var method *Method = helperClass.GetMethod("getStoreName", nil); _ = method
-            var result string = any(method.Invoke(this.GetWorkFlowObject(), nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(this.GetWorkFlowObject(), nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {

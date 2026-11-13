@@ -67,6 +67,6 @@ func RaceGameStateFactory_GetInstance() *RaceGameStateFactory {
         if RaceGameStateFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
             RaceGameStateFactory_Instance = NewRaceGameStateFactory()
         }
-        return any(RaceGameStateFactory_Instance).(*RaceGameStateFactory)
+        return func() *RaceGameStateFactory { value := any(RaceGameStateFactory_Instance); if value == nil { var zero *RaceGameStateFactory; return zero }; return value.(*RaceGameStateFactory) }()
 }
 

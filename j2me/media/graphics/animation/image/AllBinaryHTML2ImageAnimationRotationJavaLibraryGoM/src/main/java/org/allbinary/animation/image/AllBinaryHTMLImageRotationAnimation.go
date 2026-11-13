@@ -48,7 +48,7 @@ type AllBinaryHTMLImageRotationAnimation struct {
     ImageModifierUtil *ImageModifierUtil
     OriginalImage IImage
     TwoImages []IImage
-    CanvasSurfaceArray []ICanvas
+    CanvasSurfaceArray []*Canvas
     ImageToShow IImage
     BufferedImageIndex int
     AlphaProcessor IAlphaBaseProcessor
@@ -58,7 +58,7 @@ type AllBinaryHTMLImageRotationAnimation struct {
 type IAllBinaryHTMLImageRotationAnimation interface {
     IImageBaseRotationAnimation
     AllBinaryHTMLImageRotationAnimation_() *AllBinaryHTMLImageRotationAnimation
-    GetCanvasSurface(image IImage) ICanvas
+    GetCanvasSurface(image IImage) *Canvas
     SetBasicColorP(basicColor *BasicColor)
     SetAlpha(alpha int)
     NextRotation()
@@ -79,7 +79,7 @@ func (this *AllBinaryHTMLImageRotationAnimation) initFields() {
     this.ImageModifierUtil = ImageModifierUtil_GetInstanceOrCreate()
     
     this.TwoImages = make([]IImage, 2)
-    this.CanvasSurfaceArray = make([]ICanvas, 2)
+    this.CanvasSurfaceArray = make([]*Canvas, 2)
     
     
     this.AlphaProcessor = AlphaBaseProcessor_GetInstance()
@@ -100,11 +100,12 @@ func NewAllBinaryHTMLImageRotationAnimation(originalImage IImage, image IImage, 
 }
 
 
-func (this *AllBinaryHTMLImageRotationAnimation) GetCanvasSurface(image IImage) ICanvas {
-        var htmlImage *PlaynMutableImage = any(image).(*PlaynMutableImage); _ = htmlImage
-        var canvasImage *ImageImpl = any(htmlImage.GetImage()).(*ImageImpl); _ = canvasImage
+func (this *AllBinaryHTMLImageRotationAnimation) GetCanvasSurface(image IImage) *Canvas {
+        var htmlImage *PlaynMutableImage = func() *PlaynMutableImage { value := any(image); if value == nil { var zero *PlaynMutableImage; return zero }; return value.(*PlaynMutableImage) }(); _ = htmlImage
+        var canvasImage *ImageImpl = func() *ImageImpl { value := any(htmlImage.GetImage()); if value == nil { var zero *ImageImpl; return zero }; return value.(*ImageImpl) }(); _ = canvasImage
         var playN *PlayN = PlayN_GetInstance(); _ = playN
-        var canvas ICanvas = (any(playN.Graphics()).(*HtmlGraphics)).Get(any(canvasImage).(*HtmlImage)); _ = canvas
+        var htmlGraphics *HtmlGraphics = func() *HtmlGraphics { value := any(playN.Graphics()); if value == nil { var zero *HtmlGraphics; return zero }; return value.(*HtmlGraphics) }(); _ = htmlGraphics
+        var canvas *Canvas = htmlGraphics.Get(func() *HtmlImage { value := any(canvasImage); if value == nil { var zero *HtmlImage; return zero }; return value.(*HtmlImage) }()); _ = canvas
         canvas.Translate(this.OriginalImage.GetWidth() / 2, this.OriginalImage.GetHeight() / 2)
         return canvas
 }
@@ -148,7 +149,7 @@ func (this *AllBinaryHTMLImageRotationAnimation) PreviousRotation() {
 
 
 func (this *AllBinaryHTMLImageRotationAnimation) UpdateImage() {
-        var canvasSurface ICanvas = this.CanvasSurfaceArray[this.BufferedImageIndex]; _ = canvasSurface
+        var canvasSurface *Canvas = this.CanvasSurfaceArray[this.BufferedImageIndex]; _ = canvasSurface
         canvasSurface.Save()
         this.ImageRotationUtil.RotateImageCanvasSurfaceClear(this.OriginalImage, this.TwoImages[this.BufferedImageIndex], canvasSurface, int(this.AngleInfo.GetAngle()) + 90)
         this.AlphaProcessor.SetAlpha(this.ImageModifierUtil, this.OriginalImage, this.TwoImages[this.BufferedImageIndex], this.AlphaP)

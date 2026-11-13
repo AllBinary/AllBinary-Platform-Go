@@ -77,8 +77,8 @@ func NewShippingAddressView(transformInfoInterface TransformInfoInterface) *Ship
     this := &ShippingAddressView{}
         this.HttpStoreComponentView = *NewHttpStoreComponentView(transformInfoInterface)
         this.initFields()
-        var httpTransformInfoInterface TransformInfoHttpInterface = any(this.GetTransformInfoInterface()).(TransformInfoHttpInterface); _ = httpTransformInfoInterface
-        this.Request = any(httpTransformInfoInterface.GetPageContext().GetRequest()).(*HttpServletRequest)
+        var httpTransformInfoInterface TransformInfoHttpInterface = func() TransformInfoHttpInterface { value := any(this.GetTransformInfoInterface()); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }(); _ = httpTransformInfoInterface
+        this.Request = func() *HttpServletRequest { value := any(httpTransformInfoInterface.GetPageContext().GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()
     return this
 }
 
@@ -113,8 +113,8 @@ func (this *ShippingAddressView) ToXmlNode(document *Document) *Node {
 
 
 func (this *ShippingAddressView) AddDomNodeInterfaces() {
-        this.AddDomNodeInterface(any(this).(DomNodeInterface))
-        this.AddDomNodeInterface(any(NewStatesView()).(DomNodeInterface))
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(this); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(NewStatesView()); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
 }
 
 

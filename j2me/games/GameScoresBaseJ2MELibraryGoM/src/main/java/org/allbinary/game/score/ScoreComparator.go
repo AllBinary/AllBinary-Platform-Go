@@ -65,7 +65,7 @@ func NewScoreComparator(isHighestBest bool) *ScoreComparator {
 
 
 func (this *ScoreComparator) GetBestScore() int64 {
-        return func() any { if this.IsHighestBest { return Long_MAX_VALUE }; return 0 }()
+        return func() int64 { if this.IsHighestBest { return Long_MAX_VALUE }; return 0 }()
 }
 
 

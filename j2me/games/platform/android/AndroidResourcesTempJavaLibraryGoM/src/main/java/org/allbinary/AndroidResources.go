@@ -33,7 +33,7 @@ type AndroidResources struct {
     Id *id
     Layout *layout
     Raw *raw
-    String *string
+    String_ *string
 }
 
 var AndroidResources_Instance *AndroidResources = NewAndroidResources()
@@ -43,7 +43,7 @@ func (this *AndroidResources) initFields() {
     this.Id = Newid()
     this.Layout = Newlayout()
     this.Raw = Newraw()
-    this.String = Newstring()
+    this.String_ = Newstring()
 }
 
 func NewAndroidResources() *AndroidResources {

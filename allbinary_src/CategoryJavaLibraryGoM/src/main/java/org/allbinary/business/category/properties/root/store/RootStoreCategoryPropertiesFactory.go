@@ -79,7 +79,7 @@ func NewRootStoreCategoryPropertiesFactory(args ...any) *RootStoreCategoryProper
 func NewRootStoreCategoryPropertiesFactory_1(transformInfoInterface TransformInfoInterface) *RootStoreCategoryPropertiesFactory {
     this := &RootStoreCategoryPropertiesFactory{}
     this.initFields()
-        this.CategoryPropertiesInterface = any(NewRootStoreCategoryProperties(transformInfoInterface)).(CategoryPropertiesInterface)
+        this.CategoryPropertiesInterface = func() CategoryPropertiesInterface { value := any(NewRootStoreCategoryProperties(transformInfoInterface)); if value == nil { var zero CategoryPropertiesInterface; return zero }; return value.(CategoryPropertiesInterface) }()
     return this
 }
 
@@ -87,7 +87,7 @@ func NewRootStoreCategoryPropertiesFactory_1(transformInfoInterface TransformInf
 func NewRootStoreCategoryPropertiesFactory_2(transformInfoInterface TransformInfoInterface, abPath IAbPath) *RootStoreCategoryPropertiesFactory {
     this := &RootStoreCategoryPropertiesFactory{}
     this.initFields()
-        this.CategoryPropertiesInterface = any(NewRootStoreCategoryProperties(transformInfoInterface, abPath)).(CategoryPropertiesInterface)
+        this.CategoryPropertiesInterface = func() CategoryPropertiesInterface { value := any(NewRootStoreCategoryProperties(transformInfoInterface, abPath)); if value == nil { var zero CategoryPropertiesInterface; return zero }; return value.(CategoryPropertiesInterface) }()
     return this
 }
 
@@ -95,7 +95,7 @@ func NewRootStoreCategoryPropertiesFactory_2(transformInfoInterface TransformInf
 func NewRootStoreCategoryPropertiesFactory_3(transformInfoInterface TransformInfoInterface, node *Node) *RootStoreCategoryPropertiesFactory {
     this := &RootStoreCategoryPropertiesFactory{}
     this.initFields()
-        this.CategoryPropertiesInterface = any(NewRootStoreCategoryProperties(transformInfoInterface, node)).(CategoryPropertiesInterface)
+        this.CategoryPropertiesInterface = func() CategoryPropertiesInterface { value := any(NewRootStoreCategoryProperties(transformInfoInterface, node)); if value == nil { var zero CategoryPropertiesInterface; return zero }; return value.(CategoryPropertiesInterface) }()
     return this
 }
 
@@ -103,7 +103,7 @@ func NewRootStoreCategoryPropertiesFactory_3(transformInfoInterface TransformInf
 func NewRootStoreCategoryPropertiesFactory_4(transformInfoInterface TransformInfoInterface, categoryPropertiesHashMap *HashMap) *RootStoreCategoryPropertiesFactory {
     this := &RootStoreCategoryPropertiesFactory{}
     this.initFields()
-        this.CategoryPropertiesInterface = any(NewRootStoreCategoryProperties(transformInfoInterface, categoryPropertiesHashMap)).(CategoryPropertiesInterface)
+        this.CategoryPropertiesInterface = func() CategoryPropertiesInterface { value := any(NewRootStoreCategoryProperties(transformInfoInterface, categoryPropertiesHashMap)); if value == nil { var zero CategoryPropertiesInterface; return zero }; return value.(CategoryPropertiesInterface) }()
     return this
 }
 
@@ -121,7 +121,7 @@ func (this *RootStoreCategoryPropertiesFactory) GetInstance() CategoryProperties
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            tryControl1, tryResult1 = 1, any(this.CategoryPropertiesInterface).(CategoryPropertiesInterface); return
+            tryControl1, tryResult1 = 1, func() CategoryPropertiesInterface { value := any(this.CategoryPropertiesInterface); if value == nil { var zero CategoryPropertiesInterface; return zero }; return value.(CategoryPropertiesInterface) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1

@@ -87,10 +87,10 @@ func NewUserEmailEventConfiguration_1() *UserEmailEventConfiguration {
 func NewUserEmailEventConfiguration_2(hashMap *HashMap) *UserEmailEventConfiguration {
     this := &UserEmailEventConfiguration{}
     this.initFields()
-        this.SetName(any(hashMap.Get(UserEmailEventConfigurationData_NAME)).(string))
-        this.SetEventListenerClassPath(any(hashMap.Get(UserEmailEventConfigurationData_LISTENER_CLASSPATH)).(string))
+        this.SetName(func() string { value := any(hashMap.Get(UserEmailEventConfigurationData_NAME)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.SetEventListenerClassPath(func() string { value := any(hashMap.Get(UserEmailEventConfigurationData_LISTENER_CLASSPATH)); if value == nil { var zero string; return zero }; return value.(string) }())
         if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
-            this.LogUtil.PutF("Log: " + fmt.Sprint(this.Log()), this, " Constructor")
+            this.LogUtil.PutF("Log: " + this.Log(), this, " Constructor")
         }
     return this
 }
@@ -117,6 +117,6 @@ func (this *UserEmailEventConfiguration) SetEventListenerClassPath(eventListener
 
 
 func (this *UserEmailEventConfiguration) Log() string {
-        return "\nUser Email Event Log Info:" + "\nName: " + this.GetName() + "\nEventListenerClassPath: " + fmt.Sprint(this.GetEventListenerClassPath())
+        return "\nUser Email Event Log Info:" + "\nName: " + this.GetName() + "\nEventListenerClassPath: " + this.GetEventListenerClassPath()
 }
 

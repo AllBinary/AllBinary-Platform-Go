@@ -54,10 +54,10 @@ type AndroidTitleProgressBar struct {
 
 
 func (this *AndroidTitleProgressBar) initFields() {
-    this.ShowTitleProgressBarRunnable = NewShowTitleProgressBarRunnable(this)
-    this.DismissTitleProgressBarRunnable = NewDismissTitleProgressBarRunnable(this)
-    this.ProgressDialogPortionSetProgressRunnable = NewTitleProgressBarPortionSetProgressRunnable(this)
-    this.ProgressDialogSetProgressRunnable = NewTitleProgressBarSetProgressRunnable(this)
+    this.ShowTitleProgressBarRunnable = NewShowTitleProgressBarRunnable(this, this)
+    this.DismissTitleProgressBarRunnable = NewDismissTitleProgressBarRunnable(this, this)
+    this.ProgressDialogPortionSetProgressRunnable = NewTitleProgressBarPortionSetProgressRunnable(this, this)
+    this.ProgressDialogSetProgressRunnable = NewTitleProgressBarSetProgressRunnable(this, this)
     this.ProgressActivity = NullProgressActivity_NULL_PROGRESS_ACTIVITY
     this.Portion = 0
 }
@@ -71,7 +71,7 @@ func NewAndroidTitleProgressBar(title string, backgroundBasicColor *BasicColor, 
 }
 
 
-func (this *AndroidTitleProgressBar) Init(activity ProgressActivityInterface) {
+func (this *AndroidTitleProgressBar) Init_Java(activity ProgressActivityInterface) {
         this.ProgressActivity = activity
 }
 
@@ -187,6 +187,7 @@ func (this *AndroidTitleProgressBar) Paint(graphics IGraphics) {
 }
 
 type TitleProgressBarSetProgressRunnable struct {
+    Outer *AndroidTitleProgressBar
     AndroidTitleProgressBar *AndroidTitleProgressBar
 }
 
@@ -198,15 +199,16 @@ func (this *TitleProgressBarSetProgressRunnable) initFields() {
 }
     
 
-    func NewAndroidTitleProgressBar(androidTitleProgressBar *AndroidTitleProgressBar) *AndroidTitleProgressBar {
-        this := &AndroidTitleProgressBar{}
+    func NewTitleProgressBarSetProgressRunnable(outer *AndroidTitleProgressBar, androidTitleProgressBar *AndroidTitleProgressBar) *TitleProgressBarSetProgressRunnable {
+        this := &TitleProgressBarSetProgressRunnable{}
+        this.Outer = outer
         this.initFields()
             this.AndroidTitleProgressBar = androidTitleProgressBar
         return this
     }
     
 
-    func (this *AndroidTitleProgressBar) Run() {
+    func (this *TitleProgressBarSetProgressRunnable) Run() {
             var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
             if tryControl1 := func() (tryControl1 int) {
@@ -226,6 +228,7 @@ func (this *TitleProgressBarSetProgressRunnable) initFields() {
     }
 
 type TitleProgressBarPortionSetProgressRunnable struct {
+    Outer *AndroidTitleProgressBar
     AndroidTitleProgressBar *AndroidTitleProgressBar
 }
 
@@ -237,15 +240,16 @@ func (this *TitleProgressBarPortionSetProgressRunnable) initFields() {
 }
     
 
-    func NewAndroidTitleProgressBar(androidTitleProgressBar *AndroidTitleProgressBar) *AndroidTitleProgressBar {
-        this := &AndroidTitleProgressBar{}
+    func NewTitleProgressBarPortionSetProgressRunnable(outer *AndroidTitleProgressBar, androidTitleProgressBar *AndroidTitleProgressBar) *TitleProgressBarPortionSetProgressRunnable {
+        this := &TitleProgressBarPortionSetProgressRunnable{}
+        this.Outer = outer
         this.initFields()
             this.AndroidTitleProgressBar = androidTitleProgressBar
         return this
     }
     
 
-    func (this *AndroidTitleProgressBar) Run() {
+    func (this *TitleProgressBarPortionSetProgressRunnable) Run() {
             var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
             if tryControl1 := func() (tryControl1 int) {
@@ -256,7 +260,7 @@ func (this *TitleProgressBarPortionSetProgressRunnable) initFields() {
                 logUtil.Put(commonStrings.EXCEPTION, this, commonStrings.RUN, e)
                     }
                 }()
-                var value int = int((this.AndroidTitleProgressBar.GetValue() + this.AndroidTitleProgressBar.GetMaxValue() / this.AndroidTitleProgressBar.Portion)); _ = value
+                var value int = int((this.AndroidTitleProgressBar.GetValue() + this.AndroidTitleProgressBar.GetMaxValue() / float32(this.AndroidTitleProgressBar.Portion))); _ = value
                 this.AndroidTitleProgressBar.ProgressActivity.OnTitleProgressBarSetProgress(value)
                 return
             }(); tryControl1 == 1 {
@@ -265,6 +269,7 @@ func (this *TitleProgressBarPortionSetProgressRunnable) initFields() {
     }
 
 type ShowTitleProgressBarRunnable struct {
+    Outer *AndroidTitleProgressBar
     AndroidTitleProgressBar *AndroidTitleProgressBar
 }
 
@@ -276,15 +281,16 @@ func (this *ShowTitleProgressBarRunnable) initFields() {
 }
     
 
-    func NewAndroidTitleProgressBar(androidTitleProgressBar *AndroidTitleProgressBar) *AndroidTitleProgressBar {
-        this := &AndroidTitleProgressBar{}
+    func NewShowTitleProgressBarRunnable(outer *AndroidTitleProgressBar, androidTitleProgressBar *AndroidTitleProgressBar) *ShowTitleProgressBarRunnable {
+        this := &ShowTitleProgressBarRunnable{}
+        this.Outer = outer
         this.initFields()
             this.AndroidTitleProgressBar = androidTitleProgressBar
         return this
     }
     
 
-    func (this *AndroidTitleProgressBar) Run() {
+    func (this *ShowTitleProgressBarRunnable) Run() {
             var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
             if tryControl1 := func() (tryControl1 int) {
@@ -304,6 +310,7 @@ func (this *ShowTitleProgressBarRunnable) initFields() {
     }
 
 type DismissTitleProgressBarRunnable struct {
+    Outer *AndroidTitleProgressBar
     AndroidTitleProgressBar *AndroidTitleProgressBar
 }
 
@@ -315,15 +322,16 @@ func (this *DismissTitleProgressBarRunnable) initFields() {
 }
     
 
-    func NewAndroidTitleProgressBar(androidTitleProgressBar *AndroidTitleProgressBar) *AndroidTitleProgressBar {
-        this := &AndroidTitleProgressBar{}
+    func NewDismissTitleProgressBarRunnable(outer *AndroidTitleProgressBar, androidTitleProgressBar *AndroidTitleProgressBar) *DismissTitleProgressBarRunnable {
+        this := &DismissTitleProgressBarRunnable{}
+        this.Outer = outer
         this.initFields()
             this.AndroidTitleProgressBar = androidTitleProgressBar
         return this
     }
     
 
-    func (this *AndroidTitleProgressBar) Run() {
+    func (this *DismissTitleProgressBarRunnable) Run() {
             var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
             if tryControl1 := func() (tryControl1 int) {

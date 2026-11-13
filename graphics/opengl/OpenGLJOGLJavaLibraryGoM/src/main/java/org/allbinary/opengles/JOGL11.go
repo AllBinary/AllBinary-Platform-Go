@@ -48,7 +48,7 @@ type JOGL11 struct {
     Gl11 *GL2
 }
 
-// Implements GL11
+// Implements *GL11
 
 
 func (this *JOGL11) initFields() {
@@ -61,23 +61,23 @@ func (this *JOGL11) initFields() {
 // Java overloads of new JOGL11
 func NewJOGL11(args ...any) *JOGL11 {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 1 && Java_IsArg[GL](args[0], pass) {
-            return NewJOGL11_1(Java_Arg[GL](args[0]))
+        if len(args) == 1 && Java_IsArg[*GL](args[0], pass) {
+            return NewJOGL11_1(Java_Arg[*GL](args[0]))
         }
-        if len(args) == 2 && Java_IsArg[GL](args[0], pass) && Java_IsArg[*GL2](args[1], pass) {
-            return NewJOGL11_2(Java_Arg[GL](args[0]), Java_Arg[*GL2](args[1]))
+        if len(args) == 2 && Java_IsArg[*GL](args[0], pass) && Java_IsArg[*GL2](args[1], pass) {
+            return NewJOGL11_2(Java_Arg[*GL](args[0]), Java_Arg[*GL2](args[1]))
         }
     }
     panic("No Java overload of new JOGL11 for the arguments")
 }
-func NewJOGL11_1(gl GL) *JOGL11 {
+func NewJOGL11_1(gl *GL) *JOGL11 {
     this := &JOGL11{}
-        *this = *NewJOGL11(gl, any(gl).(*GL2))
+        *this = *NewJOGL11(gl, func() *GL2 { value := any(gl); if value == nil { var zero *GL2; return zero }; return value.(*GL2) }())
     return this
 }
 
 
-func NewJOGL11_2(gl GL, gl2 *GL2) *JOGL11 {
+func NewJOGL11_2(gl *GL, gl2 *GL2) *JOGL11 {
     this := &JOGL11{}
         this.JOGL10 = *NewJOGL10(gl, gl2)
         this.initFields()

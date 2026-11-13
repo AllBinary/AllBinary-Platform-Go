@@ -45,7 +45,9 @@ var _ = unicode.IsDigit
 type WeaponLayerArrayLayerCircularStaticPool struct {
     MAX int
     CircularIndexUtil *CircularIndexUtil
-    ALL_WEAPONLAYER_ARRAY [][][]any
+    WEAPONLAYER_ARRAY [][]IWeaponLayer
+    TWO_WEAPONLAYER_ARRAY [][]IWeaponLayer
+    THREE_WEAPONLAYER_ARRAY [][]IWeaponLayer
 }
 
 var WeaponLayerArrayLayerCircularStaticPool_Instance *WeaponLayerArrayLayerCircularStaticPool = NewWeaponLayerArrayLayerCircularStaticPool()
@@ -53,7 +55,9 @@ var WeaponLayerArrayLayerCircularStaticPool_Instance *WeaponLayerArrayLayerCircu
 func (this *WeaponLayerArrayLayerCircularStaticPool) initFields() {
     this.MAX = 5
     this.CircularIndexUtil = CircularIndexUtil_CreateInstance(this.MAX)
-    this.ALL_WEAPONLAYER_ARRAY = make([][][]any, 4)
+    
+    
+    
 }
 
 func NewWeaponLayerArrayLayerCircularStaticPool() *WeaponLayerArrayLayerCircularStaticPool {
@@ -69,24 +73,35 @@ func WeaponLayerArrayLayerCircularStaticPool_GetInstance() *WeaponLayerArrayLaye
 
 
 func (this *WeaponLayerArrayLayerCircularStaticPool) Init() {
-        var WEAPONLAYER_ARRAY [][]any = make([][]any, this.MAX * 2); _ = WEAPONLAYER_ARRAY
-        var TWO_WEAPONLAYER_ARRAY [][]any = make([][]any, this.MAX); _ = TWO_WEAPONLAYER_ARRAY
-        var THREE_WEAPONLAYER_ARRAY [][]any = make([][]any, this.MAX); _ = THREE_WEAPONLAYER_ARRAY
+        var WEAPONLAYER_ARRAY [][]IWeaponLayer = make([][]IWeaponLayer, this.MAX * 2); _ = WEAPONLAYER_ARRAY
+        var TWO_WEAPONLAYER_ARRAY [][]IWeaponLayer = make([][]IWeaponLayer, this.MAX); _ = TWO_WEAPONLAYER_ARRAY
+        var THREE_WEAPONLAYER_ARRAY [][]IWeaponLayer = make([][]IWeaponLayer, this.MAX); _ = THREE_WEAPONLAYER_ARRAY
         for index := int(0); index < this.MAX; index++ {
-            WEAPONLAYER_ARRAY[index] = make([]any, 1)
-            TWO_WEAPONLAYER_ARRAY[index] = make([]any, 2)
-            THREE_WEAPONLAYER_ARRAY[index] = make([]any, 3)
+            WEAPONLAYER_ARRAY[index] = make([]IWeaponLayer, 1)
+            TWO_WEAPONLAYER_ARRAY[index] = make([]IWeaponLayer, 2)
+            THREE_WEAPONLAYER_ARRAY[index] = make([]IWeaponLayer, 3)
         }
-        this.ALL_WEAPONLAYER_ARRAY[1] = WEAPONLAYER_ARRAY
-        this.ALL_WEAPONLAYER_ARRAY[2] = TWO_WEAPONLAYER_ARRAY
-        this.ALL_WEAPONLAYER_ARRAY[3] = THREE_WEAPONLAYER_ARRAY
+        this.WEAPONLAYER_ARRAY = WEAPONLAYER_ARRAY
+        this.TWO_WEAPONLAYER_ARRAY = TWO_WEAPONLAYER_ARRAY
+        this.THREE_WEAPONLAYER_ARRAY = THREE_WEAPONLAYER_ARRAY
+}
+
+
+func (this *WeaponLayerArrayLayerCircularStaticPool) GetWeaponLayerArrays(size int) [][]IWeaponLayer {
+        if size == 1 {
+            return this.WEAPONLAYER_ARRAY
+        } else if size == 2 {
+            return this.TWO_WEAPONLAYER_ARRAY
+        } else if size == 3 {
+            return this.THREE_WEAPONLAYER_ARRAY
+        }
+        panic(errors.New(fmt.Sprint()))
 }
 
 
 // throws Exception
-// synchronized
 func (this *WeaponLayerArrayLayerCircularStaticPool) GetInstanceArray(size int) []IWeaponLayer {
-        var weaponLayerArray []IWeaponLayer = any(this.ALL_WEAPONLAYER_ARRAY[size][this.CircularIndexUtil.GetIndex()]).([]IWeaponLayer); _ = weaponLayerArray
+        var weaponLayerArray []IWeaponLayer = this.GetWeaponLayerArrays(size)[this.CircularIndexUtil.GetIndex()]; _ = weaponLayerArray
         this.CircularIndexUtil.Next()
         return weaponLayerArray
 }

@@ -82,7 +82,7 @@ func (this *NewHeaderValidationView) IsValid() bool {
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
-            CustomizerUtil_GetInstance().Insert(this.GetTransformInfoInterface(), any(this).(DomNodeInterface))
+            CustomizerUtil_GetInstance().Insert(this.GetTransformInfoInterface(), func() DomNodeInterface { value := any(this); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
             tryControl1, tryResult1 = 1, true; return
             return
         }(); tryControl1 == 1 {
@@ -122,5 +122,11 @@ func (this *NewHeaderValidationView) ToValidationInfoDoc() *Document {
 
 func (this *NewHeaderValidationView) ToValidationInfoNode(document *Document) *Node {
         return nil
+}
+
+
+// throws Exception
+func (this *NewHeaderValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.TopBarView.GetTransformInfoInterface()
 }
 

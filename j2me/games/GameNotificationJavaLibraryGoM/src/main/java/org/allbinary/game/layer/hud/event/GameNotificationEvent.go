@@ -44,7 +44,7 @@ var _ = unicode.IsDigit
 
 type GameNotificationEvent struct {
     AllBinaryEventObject
-    String string
+    String_ string
     Seconds int
     BasicColor *BasicColor
     Removeable bool
@@ -52,7 +52,7 @@ type GameNotificationEvent struct {
 
 
 func (this *GameNotificationEvent) initFields() {
-    this.String = StringUtil_GetInstance().EMPTY_STRING
+    this.String_ = StringUtil_GetInstance().EMPTY_STRING
     
     this.BasicColor = BasicColorFactory_GetInstance().BLACK
     
@@ -72,7 +72,7 @@ func NewGameNotificationEvent(anyType any, string_ string, seconds int, basicCol
 
 
 func (this *GameNotificationEvent) GetString() string {
-        return this.String
+        return this.String_
 }
 
 
@@ -92,7 +92,7 @@ func (this *GameNotificationEvent) GetPermanent() bool {
 
 
 func (this *GameNotificationEvent) SetString(string_ string) {
-        this.String = string_
+        this.String_ = string_
 }
 
 

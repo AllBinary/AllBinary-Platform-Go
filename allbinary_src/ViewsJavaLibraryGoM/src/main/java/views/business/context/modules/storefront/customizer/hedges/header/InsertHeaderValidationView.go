@@ -63,7 +63,7 @@ func NewInsertHeaderValidationView(transformInfoInterface TransformInfoInterface
         this.initFields()
         var multipartRequestHashMap *HashMap = NewMultipartRequestParams(this.GetPageContext()).ToHashMap(); _ = multipartRequestHashMap
         var storeFrontInterface StoreFrontInterface = StoreFrontFactory_GetInstance(this.GetWeblisketSession().GetStoreName()); _ = storeFrontInterface
-        var fullPath string = fmt.Sprint(TopBarView_URLGLOBALS.GetWebappPath() + storeFrontInterface.GetCurrentHostNamePath()) + this.LOGOPATH; _ = fullPath
+        var fullPath string = URLGLOBALS_GetWebappPath() + storeFrontInterface.GetCurrentHostNamePath() + this.LOGOPATH; _ = fullPath
         multipartRequestHashMap.Put(LogoData_GetInstance().IMAGEPATH, fullPath)
         this.Heading = NewHeadingValidation(multipartRequestHashMap)
     return this
@@ -93,7 +93,7 @@ func (this *InsertHeaderValidationView) IsValid() bool {
             }
             var isValid bool = this.Heading.IsValid(); _ = isValid
             if isValid == true {
-                CustomizerUtil_GetInstance().Insert(this.GetTransformInfoInterface(), any(this).(DomNodeInterface))
+                CustomizerUtil_GetInstance().Insert(this.GetTransformInfoInterface(), func() DomNodeInterface { value := any(this); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
             }
             tryControl1, tryResult1 = 1, isValid; return
             return
@@ -134,5 +134,11 @@ func (this *InsertHeaderValidationView) ToValidationInfoDoc() *Document {
 
 func (this *InsertHeaderValidationView) ToValidationInfoNode(document *Document) *Node {
         return nil
+}
+
+
+// throws Exception
+func (this *InsertHeaderValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.TopBarView.GetTransformInfoInterface()
 }
 

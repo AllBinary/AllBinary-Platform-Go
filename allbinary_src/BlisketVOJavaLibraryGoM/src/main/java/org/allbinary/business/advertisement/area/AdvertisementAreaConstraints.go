@@ -79,7 +79,8 @@ func (this *AdvertisementAreaConstraints) GetTwoDimensionContraints_1(twoDimensi
 func (this *AdvertisementAreaConstraints) GetTwoDimensionContraints(args ...any) any {
     for pass := 0; pass < 2; pass++ {
         if len(args) == 1 && Java_IsArg[TwoDimensionalConstraintInterface](args[0], pass) {
-            return this.GetTwoDimensionContraints_1(Java_Arg[TwoDimensionalConstraintInterface](args[0]))
+            this.GetTwoDimensionContraints_1(Java_Arg[TwoDimensionalConstraintInterface](args[0]))
+            return nil
         }
         if len(args) == 0 {
             return this.GetTwoDimensionContraints_2()

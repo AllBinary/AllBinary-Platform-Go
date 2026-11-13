@@ -46,7 +46,7 @@ type SmallInsert struct {
     LogUtil *LogUtil
     CommonStrings *CommonStrings
     FileName string
-    String string
+    String_ string
 }
 
 
@@ -62,7 +62,7 @@ func NewSmallInsert(fileName string) *SmallInsert {
     this := &SmallInsert{}
     this.initFields()
         this.FileName = fileName
-        this.String = AbFileSystem_GetInstance().ReadAsString(fileName)
+        this.String_ = AbFileSystem_GetInstance().ReadAsString(fileName)
     return this
 }
 
@@ -81,7 +81,7 @@ func (this *SmallInsert) AtBeginning(text string) bool {
             }()
             var idFile *FileOutputStream = NewFileOutputStream(this.FileName); _ = idFile
             var idOutData IDataOutputStream = NewDataOutputStream(idFile); _ = idOutData
-            idOutData.WriteBytes(text + this.String)
+            idOutData.WriteBytes(text + this.String_)
             tryControl1, tryResult1 = 1, true; return
             return
         }(); tryControl1 == 1 {
@@ -103,14 +103,14 @@ func (this *SmallInsert) After(text string, after string) bool {
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
-            var index int = strings.Index(this.String, string(after)); _ = index
+            var index int = strings.Index(this.String_, string(after)); _ = index
             if index < 0 {
-                fmt.Println("No such start: " + after + " in: " + this.String)
+                fmt.Println("No such start: " + after + " in: " + this.String_)
                 tryControl1, tryResult1 = 1, false; return
             }
             index = index + len(after)
-            var start string = this.String[0:index]; _ = start
-            var end string = this.String[index + 1:len(this.String)]; _ = end
+            var start string = this.String_[0:index]; _ = start
+            var end string = this.String_[index + 1:len(this.String_)]; _ = end
             var idFile *FileOutputStream = NewFileOutputStream(this.FileName); _ = idFile
             var idOutData IDataOutputStream = NewDataOutputStream(idFile); _ = idOutData
             idOutData.WriteBytes(start + text + end)
@@ -139,7 +139,7 @@ func (this *SmallInsert) AtEnd(text string) bool {
             }()
             var idFile *FileOutputStream = NewFileOutputStream(this.FileName); _ = idFile
             var idOutData IDataOutputStream = NewDataOutputStream(idFile); _ = idOutData
-            idOutData.WriteBytes(this.String + text)
+            idOutData.WriteBytes(this.String_ + text)
             tryControl1, tryResult1 = 1, true; return
             return
         }(); tryControl1 == 1 {

@@ -59,7 +59,7 @@ func NewDownloadItemsRequestHelper(hashMap *HashMap, pageContext *PageContext) *
     this := &DownloadItemsRequestHelper{}
     this.ModifyTable = *NewModifyTable()
     this.initFields()
-        var inventoryTag IHelperTag = any(hashMap.Get(AbTagData_PARENT)).(IHelperTag); _ = inventoryTag
+        var inventoryTag IHelperTag = func() IHelperTag { value := any(hashMap.Get(AbTagData_PARENT)); if value == nil { var zero IHelperTag; return zero }; return value.(IHelperTag) }(); _ = inventoryTag
         var inventoryItemViewParentTagHelper *InventoryItemViewParentTagHelper = InventoryItemViewParentTagHelper_GetInstance(); _ = inventoryItemViewParentTagHelper
         var downloadableInventoryItemView IDownloadableInventoryItemView = inventoryItemViewParentTagHelper.GetDownloadableInventoryItemView(inventoryTag); _ = downloadableInventoryItemView
         this.DownloadableItem = downloadableInventoryItemView.GetDownloadableItem()
@@ -73,7 +73,7 @@ func (this *DownloadItemsRequestHelper) Insert() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            var error_ string = "Failed to insert " + fmt.Sprint(this.DownloadableItem.GetId()) + " into downloaditems table"; _ = error_
+            var error_ string = "Failed to insert " + this.DownloadableItem.GetId() + " into downloaditems table"; _ = error_
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "inserts()", e)
             }
@@ -82,7 +82,7 @@ func (this *DownloadItemsRequestHelper) Insert() string {
             }()
             var vector IBasicArrayList = this.DownloadableItem.ToVector(); _ = vector
             DownloadItemsEntityFactory_GetInstance().GetDownloadItemsEntityInstance().Insert(vector)
-            var success string = "Successfully inserted " + fmt.Sprint(this.DownloadableItem.GetId()) + " into downloaditems table"; _ = success
+            var success string = "Successfully inserted " + this.DownloadableItem.GetId() + " into downloaditems table"; _ = success
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "insert()")
             }
@@ -128,7 +128,7 @@ func (this *DownloadItemsRequestHelper) Update() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            var error_ string = "Failed to update: " + fmt.Sprint(this.DownloadableItem.GetId()); _ = error_
+            var error_ string = "Failed to update: " + this.DownloadableItem.GetId(); _ = error_
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "update()", e)
             }
@@ -139,7 +139,7 @@ func (this *DownloadItemsRequestHelper) Update() string {
             var values *HashMap = this.DownloadableItem.ToHashMap(); _ = values
             DownloadItemsEntityFactory_GetInstance().GetDownloadItemsEntityInstance().Update(values)
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
-                this.LogUtil.PutF(fmt.Sprint(this.DownloadableItem.GetId() + CommonSeps_GetInstance().SPACE) + success, this, "update()")
+                this.LogUtil.PutF(this.DownloadableItem.GetId() + fmt.Sprint(CommonSeps_GetInstance().SPACE) + success, this, "update()")
             }
             tryControl1, tryResult1 = 1, success; return
             return

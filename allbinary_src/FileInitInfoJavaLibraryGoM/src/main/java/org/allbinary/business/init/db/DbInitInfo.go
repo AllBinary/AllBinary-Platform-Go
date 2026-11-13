@@ -80,7 +80,7 @@ func (this *DbInitInfo) initFields() {
     this.Directory = Directory_GetInstance()
     this.HttpData = HttpData_GetInstance()
     this.GET_URL = "getUrl"
-    this.PACKAGE = DbConnectionInfo_FREEBLISKET_PATH_GLOBALS.GetInstance().DBINITPATH
+    this.PACKAGE = FREEBLISKET_PATH_GLOBALS_GetInstance().DBINITPATH
     
     this.HasRead = false
 }
@@ -111,9 +111,9 @@ func (this *DbInitInfo) GetUrl() string {
 
 // throws Exception
 func (this *DbInitInfo) Write() {
-        var PATH IAbPath = NewAbPath(fmt.Sprint(DbConnectionInfo_URLGLOBALS.GetWebappPath()) + this.PACKAGE, StringUtil_GetInstance().EMPTY_STRING); _ = PATH
+        var PATH IAbPath = NewAbPath(URLGLOBALS_GetWebappPath() + this.PACKAGE, StringUtil_GetInstance().EMPTY_STRING); _ = PATH
         this.Directory.Create(PATH)
-        var FILEABPATH IAbPath = NewAbPath(fmt.Sprint(DbConnectionInfo_URLGLOBALS.GetWebappPath()) + this.PACKAGE, this.InitFileName); _ = FILEABPATH
+        var FILEABPATH IAbPath = NewAbPath(URLGLOBALS_GetWebappPath() + this.PACKAGE, this.InitFileName); _ = FILEABPATH
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -159,7 +159,7 @@ func (this *DbInitInfo) Write() {
 
 // throws Exception
 func (this *DbInitInfo) Load() {
-        var FILEABPATH IAbPath = NewAbPath(fmt.Sprint(DbConnectionInfo_URLGLOBALS.GetWebappPath()) + this.PACKAGE, this.InitFileName); _ = FILEABPATH
+        var FILEABPATH IAbPath = NewAbPath(URLGLOBALS_GetWebappPath() + this.PACKAGE, this.InitFileName); _ = FILEABPATH
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -172,7 +172,7 @@ func (this *DbInitInfo) Load() {
             }()
             var file *AbFile = AbFile_CreateAbFileFromAbPath(FILEABPATH); _ = file
             if file.IsFile() {
-                var iFile IAbFileInputStream = NewAbFileInputStream(file); _ = iFile
+                var iFile IAbFileInputStream = AbFileInputStream_CreateFromAbFile(file); _ = iFile
                 var iData *AbDataInputStream = NewAbDataInputStream(iFile); _ = iData
                 if tryControl2 := func() (tryControl2 int) {
                     defer func() {
@@ -249,7 +249,7 @@ func (this *DbInitInfo) GetName() string {
 func (this *DbInitInfo) GetUserName() string {
         this.UpdateIfNeeded()
         if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PRELOADER) {
-            PreLogUtil_Put("Name: " + fmt.Sprint(this.DbConnectionInfo.GetUserName()), this, "getUserName")
+            PreLogUtil_Put("Name: " + this.DbConnectionInfo.GetUserName(), this, "getUserName")
         }
         return this.DbConnectionInfo.GetUserName()
 }

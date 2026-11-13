@@ -60,27 +60,27 @@ func AndroidImageUtil_GetInstance() *AndroidImageUtil {
 
 func (this *AndroidImageUtil) PaintBitmap(bitmap *Bitmap, originalBitmap *Bitmap, paint *Paint) {
         bitmap.EraseColor(Color_TRANSPARENT)
-        var canvas ICanvas = NewCanvas(); _ = canvas
+        var canvas *Canvas = NewCanvas(); _ = canvas
         canvas.SetBitmap(bitmap)
         canvas.DrawBitmap(originalBitmap, 0.0, 0.0, paint)
 }
 
 
 func (this *AndroidImageUtil) Paint(image IImage, originalImage IImage, paint *Paint) {
-        var androidImage AndroidImageInterface = any(image).(AndroidImageInterface); _ = androidImage
+        var androidImage AndroidImageInterface = func() AndroidImageInterface { value := any(image); if value == nil { var zero AndroidImageInterface; return zero }; return value.(AndroidImageInterface) }(); _ = androidImage
         androidImage.GetBitmap().EraseColor(Color_TRANSPARENT)
-        var canvas ICanvas = androidImage.GetCanvas(); _ = canvas
-        var originalAndroidImage AndroidImageInterface = any(originalImage).(AndroidImageInterface); _ = originalAndroidImage
+        var canvas *Canvas = androidImage.GetCanvas(); _ = canvas
+        var originalAndroidImage AndroidImageInterface = func() AndroidImageInterface { value := any(originalImage); if value == nil { var zero AndroidImageInterface; return zero }; return value.(AndroidImageInterface) }(); _ = originalAndroidImage
         canvas.DrawBitmap(originalAndroidImage.GetBitmap(), 0.0, 0.0, paint)
 }
 
 
 func (this *AndroidImageUtil) Rotate(image IImage, originalImage IImage, matrix *Matrix, paint *Paint) {
-        var androidImage AndroidImageInterface = any(image).(AndroidImageInterface); _ = androidImage
+        var androidImage AndroidImageInterface = func() AndroidImageInterface { value := any(image); if value == nil { var zero AndroidImageInterface; return zero }; return value.(AndroidImageInterface) }(); _ = androidImage
         androidImage.GetBitmap().EraseColor(Color_TRANSPARENT)
-        var canvas ICanvas = androidImage.GetCanvas(); _ = canvas
+        var canvas *Canvas = androidImage.GetCanvas(); _ = canvas
         canvas.Concat(matrix)
-        var originalAndroidImage AndroidImageInterface = any(originalImage).(AndroidImageInterface); _ = originalAndroidImage
+        var originalAndroidImage AndroidImageInterface = func() AndroidImageInterface { value := any(originalImage); if value == nil { var zero AndroidImageInterface; return zero }; return value.(AndroidImageInterface) }(); _ = originalAndroidImage
         canvas.DrawBitmap(originalAndroidImage.GetBitmap(), 0.0, 0.0, paint)
 }
 

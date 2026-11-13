@@ -57,6 +57,8 @@ type ITransformInfoHttpStore interface {
     GetTemplateFilePath() IAbPath
     GetObjectConfigFilePath() IAbPath
     GetDataFilePath() IAbPath
+    SetStoreName(value string)
+    GetStoreName() string
 }
 
 func (this *TransformInfoHttpStore) TransformInfoHttpStore_() *TransformInfoHttpStore {
@@ -109,7 +111,7 @@ func NewTransformInfoHttpStore_2(databaseHashMap *HashMap, propertiesHashMap *Ha
             stringBuffer.Append(fmt.Sprint(propertiesHashMap))
             this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "Constructor(HashMap, HashMap , PageContext)")
         }
-        this.SetStoreName(any(databaseHashMap.Get(StoreFrontData_GetInstance().NAME)).(string))
+        this.SetStoreName(func() string { value := any(databaseHashMap.Get(StoreFrontData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }())
     return this
 }
 
@@ -129,8 +131,8 @@ func NewTransformInfoHttpStore_3(storeFrontInterface StoreFrontInterface, proper
 // throws Exception
 func (this *TransformInfoHttpStore) GetPath() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-        stringBuffer.Append(TransformInfoHttp_URLGLOBALS.GetMainPath())
-        stringBuffer.Append(TransformInfoHttp_FREEBLISKET_PATH_GLOBALS.GetInstance().XSLPATH)
+        stringBuffer.Append(URLGLOBALS_GetMainPath())
+        stringBuffer.Append(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH)
         stringBuffer.Append(this.GetStoreName())
         stringBuffer.Append(AbPathData_GetInstance().SEPARATOR)
         return fmt.Sprint(stringBuffer)
@@ -152,5 +154,15 @@ func (this *TransformInfoHttpStore) GetObjectConfigFilePath() IAbPath {
 // throws Exception
 func (this *TransformInfoHttpStore) GetDataFilePath() IAbPath {
         return NewAbPath(this.GetPath(), this.GetDataFile())
+}
+
+
+func (this *TransformInfoHttpStore) SetStoreName(value string) {
+        this.TransformInfoHttp.SetStoreName(value)
+}
+
+
+func (this *TransformInfoHttpStore) GetStoreName() string {
+        return this.TransformInfoHttp.GetStoreName()
 }
 

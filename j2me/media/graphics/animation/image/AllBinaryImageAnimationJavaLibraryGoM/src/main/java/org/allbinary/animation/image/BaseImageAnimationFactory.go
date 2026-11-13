@@ -141,9 +141,9 @@ func (this *BaseImageAnimationFactory) ToString() string {
         var commonSeps *CommonSeps = CommonSeps_GetInstance(); _ = commonSeps
         var commonLabels *CommonLabels = CommonLabels_GetInstance(); _ = commonLabels
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-        stringBuffer.Append(this..ToString())
+        stringBuffer.Append(Java_ObjectToString(this))
         stringBuffer.Append(commonLabels.HEIGHT_LABEL)
-        stringBuffer.Appendint(int(this.Image.GetHeight()))
+        stringBuffer.Appendint(this.Image.GetHeight())
         stringBuffer.Append(commonSeps.SPACE)
         stringBuffer.Append(fmt.Sprint(this.AnimationFactoryInitializationVisitor))
         return fmt.Sprint(stringBuffer)

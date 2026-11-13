@@ -73,14 +73,14 @@ func NewStoreFrontStatisticsComponent(transformInfoInterface TransformInfoInterf
     this := &StoreFrontStatisticsComponent{}
         this.HttpStoreComponentView = *NewHttpStoreComponentView(transformInfoInterface)
         this.initFields()
-        this.NewStoreFrontInterface = any(StoreFrontFactory_GetInstance(transformInfoInterface.GetStoreName())).(StoreFrontInterface)
+        this.NewStoreFrontInterface = func() StoreFrontInterface { value := any(StoreFrontFactory_GetInstance(transformInfoInterface.GetStoreName())); if value == nil { var zero StoreFrontInterface; return zero }; return value.(StoreFrontInterface) }()
         this.DomNodeInterface = NewRealTimeStoreFrontStatisticsView(NewRealTimeStoreFrontStatistics(this.NewStoreFrontInterface), this.GetWeblisketSession().GetRole())
     return this
 }
 
 
 func (this *StoreFrontStatisticsComponent) AddDomNodeInterfaces() {
-        this.AddDomNodeInterface(any(this.DomNodeInterface).(DomNodeInterface))
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(this.DomNodeInterface); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
 }
 
 

@@ -78,8 +78,8 @@ func (this *InputAutomationConfigurationFactory) Init(abeClientInformation AbeCl
             var jaxbContext *JAXBContext = JAXBContext_NewInstance(reflect.TypeOf((*InputAutomationConfiguration)(nil)).Elem()); _ = jaxbContext
             var unmarshaller *Unmarshaller = jaxbContext.CreateUnmarshaller(); _ = unmarshaller
             var root *JAXBElement[*InputAutomationConfiguration] = unmarshaller.Unmarshal(NewStreamSource(NewFileInputStream(file)), reflect.TypeOf((*InputAutomationConfiguration)(nil)).Elem()); _ = root
-            this.InputAutomationConfiguration = any(root.GetValue()).(*InputAutomationConfiguration)
-            var inputAutomationModuleConfigurationList IList[*InputAutomationModuleConfiguration] = this.InputAutomationConfiguration.GetInputAutomationModuleConfigurationList(); _ = inputAutomationModuleConfigurationList
+            this.InputAutomationConfiguration = func() *InputAutomationConfiguration { value := any(root.GetValue()); if value == nil { var zero *InputAutomationConfiguration; return zero }; return value.(*InputAutomationConfiguration) }()
+            var inputAutomationModuleConfigurationList List[*InputAutomationModuleConfiguration] = this.InputAutomationConfiguration.GetInputAutomationModuleConfigurationList(); _ = inputAutomationModuleConfigurationList
             logUtil.PutF("isInstalled: " + fmt.Sprint(this.InputAutomationConfiguration.IsInstalled()) + " inputAutomationModuleConfigurationList: " + fmt.Sprint(inputAutomationModuleConfigurationList), INPUT_AUTOMATION_CONFIGURATION, commonStrings.INIT)
             if inputAutomationModuleConfigurationList != nil {
                 var size int = inputAutomationModuleConfigurationList.Size(); _ = size

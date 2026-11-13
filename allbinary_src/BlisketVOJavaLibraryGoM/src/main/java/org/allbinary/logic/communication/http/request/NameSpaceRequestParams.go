@@ -111,8 +111,8 @@ func (this *NameSpaceRequestParams) CreatePackageNode(document *Document, packag
         var propertyKeySetArray []any = propertyKeySet.ToArray(); _ = propertyKeySetArray
         var size int = len(propertyKeySetArray); _ = size
         for index := int(0); index < size; index++ {
-            var propertyName string = any(propertyKeySetArray[index]).(string); _ = propertyName
-            var propertyValue string = any(packagePropertiesHashMap.Get(propertyName)).(string); _ = propertyValue
+            var propertyName string = func() string { value := any(propertyKeySetArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = propertyName
+            var propertyValue string = func() string { value := any(packagePropertiesHashMap.Get(propertyName)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = propertyValue
             var propertyNode *Node = ModDomHelper_CreateTextNode(document, propertyName, propertyValue); _ = propertyNode
             node.AppendChild(propertyNode)
         }
@@ -126,7 +126,7 @@ func (this *NameSpaceRequestParams) CreatePackageMultiNode(document *Document, n
         var indexValue string = packageName[beginIndex + 1:len(packageName) - 1]; _ = indexValue
         var multiElementPackage string = packageName[0:beginIndex]; _ = multiElementPackage
         var selectedValue string = nameSpaceRequestParam.GetValue(); _ = selectedValue
-        var propertyValue string = any(packagePropertiesHashMap.Get(DomData_VALUE)).(string); _ = propertyValue
+        var propertyValue string = func() string { value := any(packagePropertiesHashMap.Get(DomData_VALUE)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = propertyValue
         if strings.Compare(propertyValue, NameSpaceRequestParamData_VALUE) != 0 {
             selectedValue = propertyValue
         }
@@ -171,8 +171,8 @@ func (this *NameSpaceRequestParams) AddNewProperties(document *Document, node *N
         var propertyNameSetArray []any = propertyNameSet.ToArray(); _ = propertyNameSetArray
         var size int = len(propertyNameSetArray); _ = size
         for index := int(0); index < size; index++ {
-            var nextPropertyName string = any(propertyNameSetArray[index]).(string); _ = nextPropertyName
-            var propertyValue string = StringUtil_GetInstance().GetNonNull(any(nextPackagePropertiesHashMap.Get(nextPropertyName)).(string)); _ = propertyValue
+            var nextPropertyName string = func() string { value := any(propertyNameSetArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = nextPropertyName
+            var propertyValue string = StringUtil_GetInstance().GetNonNull(func() string { value := any(nextPackagePropertiesHashMap.Get(nextPropertyName)); if value == nil { var zero string; return zero }; return value.(string) }()); _ = propertyValue
             var valueNode *Node = DomSearchHelper_GetNodeNoThrow(nextPropertyName, node.GetChildNodes()); _ = valueNode
             if valueNode != nil {
                 var existingElementNodeTextNodeValue string = DomNodeHelper_GetTextNodeValue(valueNode); _ = existingElementNodeTextNodeValue
@@ -202,7 +202,7 @@ func (this *NameSpaceRequestParams) IsElementValueTextNodeEqual(nextPackagePrope
         if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTPREQUEST) {
             this.LogUtil.PutF("\nComparing the value property in: " + fmt.Sprint(nextPackagePropertiesHashMap) + "\nto node child leaves of node: " + fmt.Sprint(node.GetNodeName()), this, "isElementValueTextNodeEqual")
         }
-        var propertyValue string = any(nextPackagePropertiesHashMap.Get(DomData_VALUE)).(string); _ = propertyValue
+        var propertyValue string = func() string { value := any(nextPackagePropertiesHashMap.Get(DomData_VALUE)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = propertyValue
         var valueNode *Node = DomSearchHelper_GetNodeNoThrow(DomData_VALUE, node.GetChildNodes()); _ = valueNode
         if valueNode != nil {
             var existingElementNodeTextNodeValue string = DomNodeHelper_GetTextNodeValue(valueNode); _ = existingElementNodeTextNodeValue
@@ -226,7 +226,7 @@ func (this *NameSpaceRequestParams) IsElementValueTextNodeUnique(nextPackageProp
         }
         var size int = elementNodeVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var existingElementNode *Node = any(elementNodeVector.Get(index)).(*Node); _ = existingElementNode
+            var existingElementNode *Node = func() *Node { value := any(elementNodeVector.Get(index)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = existingElementNode
             if this.IsElementValueTextNodeEqual(nextPackagePropertiesHashMap, existingElementNode) {
                 return index
             }
@@ -241,7 +241,7 @@ func (this *NameSpaceRequestParams) AddChildren(document *Document, rootNode *No
         var packageVector IBasicArrayList = nameSpaceRequestParam.GetPackages(); _ = packageVector
         var size int = packageVector.Size(); _ = size
         for index := int(1); index < size; index++ {
-            var nextPackageName string = any(packageVector.Get(index)).(string); _ = nextPackageName
+            var nextPackageName string = func() string { value := any(packageVector.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = nextPackageName
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTPREQUEST) {
                 this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("\nTrying to Add Child to Node: ").Append(node.GetNodeName()).Append("\nwith new PackageName: ").Append(nextPackageName)), this, "addChildren")
             }
@@ -273,7 +273,7 @@ func (this *NameSpaceRequestParams) AddChildren(document *Document, rootNode *No
                 if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTPREQUEST) {
                     this.LogUtil.PutF("Value Node already exists: Now compare (properties to leaf nodes)", this, "addChildren")
                 }
-                var nodeNameDuplicateNode *Node = any(elementNodeVector.Get(isElementValueTextNodeUniqueIndex)).(*Node); _ = nodeNameDuplicateNode
+                var nodeNameDuplicateNode *Node = func() *Node { value := any(elementNodeVector.Get(isElementValueTextNodeUniqueIndex)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = nodeNameDuplicateNode
                 node = this.AddNewProperties(document, nodeNameDuplicateNode, nextPackagePropertiesHashMap)
                 if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTPREQUEST) {
                     this.LogUtil.PutF("\nDuplicate Node Found: Moving to next child ^", this, "addChildre")
@@ -293,11 +293,11 @@ func (this *NameSpaceRequestParams) AddNameSpace(key string, value string, docum
         var packageVector IBasicArrayList = nameSpaceRequestParam.GetPackages(); _ = packageVector
         var size int = packageVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var packageName string = any(packageVector.Get(index)).(string); _ = packageName
+            var packageName string = func() string { value := any(packageVector.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = packageName
             var packagePropertiesHashMap *HashMap = nameSpaceRequestParam.GetPackageProperties(packageVector.IndexOf(packageName)); _ = packagePropertiesHashMap
             var rootNode *Node = this.GetRootNode(packageName, packagePropertiesHashMap, document); _ = rootNode
             if index < size - 1 {
-                return this.AddChildren(document, any(rootNode).(*Node), nameSpaceRequestParam)
+                return this.AddChildren(document, func() *Node { value := any(rootNode); if value == nil { var zero *Node; return zero }; return value.(*Node) }(), nameSpaceRequestParam)
             }
         }
         return document
@@ -315,14 +315,14 @@ func (this *NameSpaceRequestParams) ToHashMap() *HashMap {
             this.LogUtil.PutF("NameSpace Request Size: " + fmt.Sprint(keys.Size()), this, "toHashMap")
         }
         for i := int(0); i < keySize; i++ {
-            var key string = any(keyArray[i]).(string); _ = key
+            var key string = func() string { value := any(keyArray[i]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = key
             var anyType any = this.GetMap().Get(key); _ = anyType
-            var className string = any(reflect.TypeOf(anyType).String()).(string); _ = className
+            var className string = func() string { value := any(reflect.TypeOf(anyType).String()); if value == nil { var zero string; return zero }; return value.(string) }(); _ = className
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTPREQUEST) {
                 this.LogUtil.PutF("Request Param Class: " + className, this, "toHashMap")
             }
             if func() bool { _, ok := any(this.GetMap().Get(key)).(string); return ok }() {
-                var value string = any(this.GetMap().Get(key)).(string); _ = value
+                var value string = func() string { value := any(this.GetMap().Get(key)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = value
                 if strings.Index(key, string(NameSpaceRequestParamData_NAME)) < 0 {
                     if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTPREQUEST) {
                         this.LogUtil.PutF("Not NameSpace key: " + key + " Value: " + value, this, "toHashMap()")
@@ -332,7 +332,7 @@ func (this *NameSpaceRequestParams) ToHashMap() *HashMap {
                     document = this.AddNameSpace(key, value, document)
                 }
             } else if func() bool { _, ok := any(this.GetMap().Get(key)).([]string); return ok }() {
-                var values []string = any(this.GetMap().Get(key)).([]string); _ = values
+                var values []string = func() []string { value := any(this.GetMap().Get(key)); if value == nil { var zero []string; return zero }; return value.([]string) }(); _ = values
                 if strings.Index(key, string(NameSpaceRequestParamData_NAME)) < 0 {
                     if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTPREQUEST) {
                         this.LogUtil.PutF("Not NameSpace key: " + key + " Value: " + values[0], this, "toHashMap()")

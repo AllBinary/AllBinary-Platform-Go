@@ -66,8 +66,8 @@ func NewAbFileUploadFactory() *AbFileUploadFactory {
 
 
 // throws Exception
-func (this *AbFileUploadFactory) GetFileItemStreamList(httpServletRequest *HttpServletRequest) IList {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 IList) {
+func (this *AbFileUploadFactory) GetFileItemStreamList(httpServletRequest *HttpServletRequest) List {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 List) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
@@ -81,7 +81,7 @@ func (this *AbFileUploadFactory) GetFileItemStreamList(httpServletRequest *HttpS
             }()
             var fileUpload *AbFileUpload = NewAbFileUpload(NewAbFileItemFactory()); _ = fileUpload
             var iterator *FileItemIterator = fileUpload.GetItemIterator(httpServletRequest); _ = iterator
-            var items IList = NewArrayList(); _ = items
+            var items List = NewArrayList(); _ = items
             for iterator.HasNext() {
                 var fileItemStream *FileItemStream = iterator.Next(); _ = fileItemStream
                 HttpFileUploadUtil_Log(fileItemStream)
@@ -98,8 +98,8 @@ func (this *AbFileUploadFactory) GetFileItemStreamList(httpServletRequest *HttpS
 
 
 // throws Exception
-func (this *AbFileUploadFactory) GetFileItemList(httpServletRequest *HttpServletRequest) IList {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 IList) {
+func (this *AbFileUploadFactory) GetFileItemList(httpServletRequest *HttpServletRequest) List {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 List) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)

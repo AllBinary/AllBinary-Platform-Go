@@ -46,8 +46,8 @@ type Email struct {
     LogUtil *LogUtil
     CommonStrings *CommonStrings
     Msg *MimeMessage
-    Properties IProperties
-    Bs *strings.Builder
+    Properties *Properties
+    Bs *ByteArrayOutputStream
     IsDebug bool
 }
 
@@ -128,7 +128,7 @@ func (this *Email) Init_1(from string, to string, subject string, server string,
                 }
                 mimeBodyParts[1] = NewMimeBodyPart(internetHeaders, Java_GetBytes(htmlAttachment))
             }
-            this.Init(server, any(nil).(Authenticator), []*InternetAddress{NewInternetAddress(from)}, []*InternetAddress{NewInternetAddress(to)}, any(nil).([]*InternetAddress), any(nil).([]*InternetAddress), subject, mimeBodyParts)
+            this.Init(server, func() *Authenticator { value := any(nil); if value == nil { var zero *Authenticator; return zero }; return value.(*Authenticator) }(), []*InternetAddress{NewInternetAddress(from)}, []*InternetAddress{NewInternetAddress(to)}, func() []*InternetAddress { value := any(nil); if value == nil { var zero []*InternetAddress; return zero }; return value.([]*InternetAddress) }(), func() []*InternetAddress { value := any(nil); if value == nil { var zero []*InternetAddress; return zero }; return value.([]*InternetAddress) }(), subject, mimeBodyParts)
             return
         }(); tryControl1 == 1 {
             return
@@ -142,8 +142,8 @@ func (this *Email) Init(args ...any) {
             this.Init_1(Java_Arg[string](args[0]), Java_Arg[string](args[1]), Java_Arg[string](args[2]), Java_Arg[string](args[3]), Java_Arg[string](args[4]), Java_Arg[string](args[5]), Java_Arg[string](args[6]))
             return
         }
-        if len(args) == 8 && Java_IsArg[string](args[0], pass) && Java_IsArg[Authenticator](args[1], pass) && Java_IsArg[[]*InternetAddress](args[2], pass) && Java_IsArg[[]*InternetAddress](args[3], pass) && Java_IsArg[[]*InternetAddress](args[4], pass) && Java_IsArg[[]*InternetAddress](args[5], pass) && Java_IsArg[string](args[6], pass) && Java_IsArg[[]*MimeBodyPart](args[7], pass) {
-            this.Init_2(Java_Arg[string](args[0]), Java_Arg[Authenticator](args[1]), Java_Arg[[]*InternetAddress](args[2]), Java_Arg[[]*InternetAddress](args[3]), Java_Arg[[]*InternetAddress](args[4]), Java_Arg[[]*InternetAddress](args[5]), Java_Arg[string](args[6]), Java_Arg[[]*MimeBodyPart](args[7]))
+        if len(args) == 8 && Java_IsArg[string](args[0], pass) && Java_IsArg[*Authenticator](args[1], pass) && Java_IsArg[[]*InternetAddress](args[2], pass) && Java_IsArg[[]*InternetAddress](args[3], pass) && Java_IsArg[[]*InternetAddress](args[4], pass) && Java_IsArg[[]*InternetAddress](args[5], pass) && Java_IsArg[string](args[6], pass) && Java_IsArg[[]*MimeBodyPart](args[7], pass) {
+            this.Init_2(Java_Arg[string](args[0]), Java_Arg[*Authenticator](args[1]), Java_Arg[[]*InternetAddress](args[2]), Java_Arg[[]*InternetAddress](args[3]), Java_Arg[[]*InternetAddress](args[4]), Java_Arg[[]*InternetAddress](args[5]), Java_Arg[string](args[6]), Java_Arg[[]*MimeBodyPart](args[7]))
             return
         }
     }
@@ -152,7 +152,7 @@ func (this *Email) Init(args ...any) {
 
 
 // throws MessagingException
-func (this *Email) Init_2(server string, authenticator Authenticator, addresses_from []*InternetAddress, addresses_to []*InternetAddress, addresses_cc []*InternetAddress, addresses_bcc []*InternetAddress, subject string, mimeBodyParts []*MimeBodyPart) {
+func (this *Email) Init_2(server string, authenticator *Authenticator, addresses_from []*InternetAddress, addresses_to []*InternetAddress, addresses_cc []*InternetAddress, addresses_bcc []*InternetAddress, subject string, mimeBodyParts []*MimeBodyPart) {
         this.Properties = NewProperties()
         this.Properties.Put(Email_SMTP_HOST, server)
         if tryControl1 := func() (tryControl1 int) {
@@ -183,8 +183,8 @@ func (this *Email) Init_2(server string, authenticator Authenticator, addresses_
         var session *Session = Session_GetInstance(this.Properties, authenticator); _ = session
         if this.IsDebug {
             session.SetDebug(true)
-            this.Bs = &strings.Builder{}
-            var printStream *PrintStream = this.Bs; _ = printStream
+            this.Bs = NewByteArrayOutputStream()
+            var printStream *PrintStream = NewPrintStream(this.Bs); _ = printStream
             session.SetDebugOut(printStream)
         }
         this.Msg = NewMimeMessage(session)
@@ -208,7 +208,7 @@ func (this *Email) GetMimeMessage() *MimeMessage {
 
 func (this *Email) GetDebugInfo() string {
         if this.IsDebug {
-            return "More Logging Before This To Standard Out: " + fmt.Sprint(this.Bs.String())
+            return "More Logging Before This To Standard Out: " + fmt.Sprint(fmt.Sprint(this.Bs))
         } else {
             return "Debugging Is Off"
         }
@@ -235,7 +235,7 @@ func (this *Email) ToHashMap() *HashMap {
                 }
             }()
             var hashMap *HashMap = StdUtil_GetInstance().CreateHashMap(); _ = hashMap
-            hashMap.Put(EmailData_SERVER, any(this.Properties.Get(Email_SMTP_HOST)).(string))
+            hashMap.Put(EmailData_SERVER, func() string { value := any(this.Properties.Get(Email_SMTP_HOST)); if value == nil { var zero string; return zero }; return value.(string) }())
             var addresses []*Address = this.Msg.GetFrom(); _ = addresses
             if addresses != nil {
                 for index := int(0); index < len(addresses); index++ {
@@ -261,10 +261,10 @@ func (this *Email) ToHashMap() *HashMap {
                 }
             }
             hashMap.Put(EmailData_SUBJECT, this.Msg.GetSubject())
-            var mimeMultipart *MimeMultipart = any(this.Msg.GetContent()).(*MimeMultipart); _ = mimeMultipart
+            var mimeMultipart *MimeMultipart = func() *MimeMultipart { value := any(this.Msg.GetContent()); if value == nil { var zero *MimeMultipart; return zero }; return value.(*MimeMultipart) }(); _ = mimeMultipart
             if mimeMultipart != nil {
                 for index := int(0); index < mimeMultipart.GetCount(); index++ {
-                    var content string = any(mimeMultipart.GetBodyPart(index).GetContent()).(string); _ = content
+                    var content string = func() string { value := any(mimeMultipart.GetBodyPart(index).GetContent()); if value == nil { var zero string; return zero }; return value.(string) }(); _ = content
                     hashMap.Put(EmailData_CONTENT, content)
                 }
             }

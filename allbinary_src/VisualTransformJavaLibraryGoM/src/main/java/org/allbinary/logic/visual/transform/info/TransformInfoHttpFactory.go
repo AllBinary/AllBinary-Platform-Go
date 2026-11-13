@@ -72,12 +72,12 @@ func TransformInfoHttpFactory_GetInstance(propertiesHashMap *HashMap, pageContex
             if !StringValidationUtil_GetInstance().IsEmpty(weblisketSession.GetStoreName()) {
                 var storeFrontInterface StoreFrontInterface = StoreFrontFactory_GetInstance(weblisketSession.GetStoreName()); _ = storeFrontInterface
                 if storeFrontInterface != nil {
-                    tryControl1, tryResult1 = 1, any(NewTransformInfoHttpStore(storeFrontInterface, propertiesHashMap, pageContext)).(TransformInfoInterface); return
+                    tryControl1, tryResult1 = 1, func() TransformInfoInterface { value := any(NewTransformInfoHttpStore(storeFrontInterface, propertiesHashMap, pageContext)); if value == nil { var zero TransformInfoInterface; return zero }; return value.(TransformInfoInterface) }(); return
                 } else {
-                    panic(errors.New(fmt.Sprint("No StoreFront with: " + fmt.Sprint(weblisketSession.GetStoreName()))))
+                    panic(errors.New(fmt.Sprint("No StoreFront with: " + weblisketSession.GetStoreName())))
                 }
             } else {
-                tryControl1, tryResult1 = 1, any(NewTransformInfoHttpContext(propertiesHashMap, pageContext)).(TransformInfoInterface); return
+                tryControl1, tryResult1 = 1, func() TransformInfoInterface { value := any(NewTransformInfoHttpContext(propertiesHashMap, pageContext)); if value == nil { var zero TransformInfoInterface; return zero }; return value.(TransformInfoInterface) }(); return
             }
             return
         }(); tryControl1 == 1 {

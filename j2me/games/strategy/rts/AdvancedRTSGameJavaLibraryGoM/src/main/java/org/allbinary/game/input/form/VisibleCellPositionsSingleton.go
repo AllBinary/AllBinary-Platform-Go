@@ -112,7 +112,7 @@ func (this *VisibleCellPositionsSingleton) OnMoveEvent(scrollMapEvent *ScrollMap
 
 func (this *VisibleCellPositionsSingleton) AddStationaryCellPositions(list IBasicArrayList) {
         for index := int(list.Size() - 1); index >= 0; index-- {
-            var cellPosition ICellPosition = any(list.Get(index)).(ICellPosition); _ = cellPosition
+            var cellPosition ICellPosition = func() ICellPosition { value := any(list.Get(index)); if value == nil { var zero ICellPosition; return zero }; return value.(ICellPosition) }(); _ = cellPosition
             this.StationaryVisibleCellPositions[cellPosition.GetRow()][cellPosition.GetColumn()]++
         }
 }
@@ -120,7 +120,7 @@ func (this *VisibleCellPositionsSingleton) AddStationaryCellPositions(list IBasi
 
 func (this *VisibleCellPositionsSingleton) RemoveStationaryCellPositions(list IBasicArrayList) {
         for index := int(list.Size() - 1); index >= 0; index-- {
-            var cellPosition ICellPosition = any(list.Get(index)).(ICellPosition); _ = cellPosition
+            var cellPosition ICellPosition = func() ICellPosition { value := any(list.Get(index)); if value == nil { var zero ICellPosition; return zero }; return value.(ICellPosition) }(); _ = cellPosition
             this.StationaryVisibleCellPositions[cellPosition.GetRow()][cellPosition.GetColumn()]--
         }
 }
@@ -155,7 +155,7 @@ func (this *VisibleCellPositionsSingleton) ShouldProcess() bool {
 
 func (this *VisibleCellPositionsSingleton) AddCellPositions(list IBasicArrayList) {
         for index := int(list.Size() - 1); index >= 0; index-- {
-            var cellPosition ICellPosition = any(list.Get(index)).(ICellPosition); _ = cellPosition
+            var cellPosition ICellPosition = func() ICellPosition { value := any(list.Get(index)); if value == nil { var zero ICellPosition; return zero }; return value.(ICellPosition) }(); _ = cellPosition
             this.VisibleCellPositions[cellPosition.GetRow()][cellPosition.GetColumn()]++
         }
 }
@@ -176,7 +176,7 @@ func (this *VisibleCellPositionsSingleton) Move(dx int, dy int) {
 
 
 func (this *VisibleCellPositionsSingleton) Paint(graphics IGraphics) {
-        this.PaintSimpleTiledLayer.Paint(graphics, this.CurrentlyVisibleCellPositions)
+        this.PaintSimpleTiledLayer.Paint_Java(graphics, this.CurrentlyVisibleCellPositions)
 }
 
 

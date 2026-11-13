@@ -89,14 +89,14 @@ func (this *UploadFileServlet) ProcessRequest(request *HttpServletRequest, respo
             }()
             BlisketServletUtil_GetInstance().Init(request)
             this.RequestHashMap = NewMultipartRequestParams(request).ToHashMap()
-            var filePath string = any(this.RequestHashMap.Get(FileUploadData_GetInstance().UPLOAD_TO_FILE_PATH)).(string); _ = filePath
+            var filePath string = func() string { value := any(this.RequestHashMap.Get(FileUploadData_GetInstance().UPLOAD_TO_FILE_PATH)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = filePath
             if filePath == "" {
                 isError = true
                 response.SendError(HttpServletResponse_SC_NOT_FOUND)
                 tryControl1 = 1; return
             }
             var hashMap *HashMap = StdUtil_GetInstance().CreateHashMap(); _ = hashMap
-            var authenticationHelper *AuthenticationHelper = any(NewAuthenticationHelperFactory().GetInstance(hashMap, request)).(*AuthenticationHelper); _ = authenticationHelper
+            var authenticationHelper *AuthenticationHelper = func() *AuthenticationHelper { value := any(NewAuthenticationHelperFactory().GetInstance(hashMap, request)); if value == nil { var zero *AuthenticationHelper; return zero }; return value.(*AuthenticationHelper) }(); _ = authenticationHelper
             if authenticationHelper.IsAuthenticated() {
                 if AuthenticationHelperUtil_GetInstance().IsAuthorized(authenticationHelper, filePath) {
                     this.SaveFile(filePath)
@@ -126,13 +126,13 @@ func (this *UploadFileServlet) SaveFile(filePath string) {
                 fileOutputStream.Close()
             }
             }()
-            var fileItem *FileItem = any(this.RequestHashMap.Get(FileUploadData_GetInstance().FILE_DATA)).(*FileItem); _ = fileItem
+            var fileItem *FileItem = func() *FileItem { value := any(this.RequestHashMap.Get(FileUploadData_GetInstance().FILE_DATA)); if value == nil { var zero *FileItem; return zero }; return value.(*FileItem) }(); _ = fileItem
             if fileItem != nil && fileItem.GetSize() > 1 {
                 this.FileName = HttpRequestUtil_GetInstance().GenerateFileName(fileItem.GetName())
                 if strings.HasSuffix(filePath, "/") || strings.HasSuffix(filePath, "\\") {
                     filePath = filePath + this.FileName
                 }
-                var file *AbFile = AbFile_CreateAbFile(fmt.Sprint(HttpServlet_URLGLOBALS.GetWebappPath()) + filePath); _ = file
+                var file *AbFile = AbFile_CreateAbFile(URLGLOBALS_GetWebappPath() + filePath); _ = file
                 if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTPREQUEST) {
                     var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                     stringBuffer.Append("Uploaded File: ")

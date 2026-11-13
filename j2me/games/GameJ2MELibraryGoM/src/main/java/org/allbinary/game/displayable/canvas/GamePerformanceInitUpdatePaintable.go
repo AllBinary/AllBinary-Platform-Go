@@ -73,7 +73,7 @@ func NewGamePerformanceInitUpdatePaintable() *GamePerformanceInitUpdatePaintable
 
 
 func (this *GamePerformanceInitUpdatePaintable) UpdateMeasurement(graphics IGraphics) {
-        var font Font = graphics.GetFont(); _ = font
+        var font *Font = graphics.GetFont(); _ = font
         this.DefaultStringWidth = MyFontProcessor_DefaultStringWidth(font, 2)
         this.MyFontProcessor = MyFontProcessor_GetInstance()
 }

@@ -72,7 +72,7 @@ func (this *TrackingEventCircularStaticPool) Init() {
 // throws Exception
 // synchronized
 func (this *TrackingEventCircularStaticPool) GetNextInstance(layerInterface IAllBinaryLayer) *TrackingEvent {
-        var trackingEvent *TrackingEvent = any(this.EVENT_POOL.GetNextInstance()).(*TrackingEvent); _ = trackingEvent
+        var trackingEvent *TrackingEvent = func() *TrackingEvent { value := any(this.EVENT_POOL.GetNextInstance()); if value == nil { var zero *TrackingEvent; return zero }; return value.(*TrackingEvent) }(); _ = trackingEvent
         trackingEvent.SetLayerInterfaceForCircularStaticPool(layerInterface)
         return trackingEvent
 }

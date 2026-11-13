@@ -161,7 +161,7 @@ func (this *InputMapping) GetMappedInput(id IInput) IBasicArrayList {
             this.Hashtable.Put(id, list)
             return list
         }
-        return any(mappingInputCanBeNullList).(IBasicArrayList)
+        return func() IBasicArrayList { value := any(mappingInputCanBeNullList); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }()
 }
 
 

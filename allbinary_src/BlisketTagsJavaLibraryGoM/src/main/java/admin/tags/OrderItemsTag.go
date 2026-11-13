@@ -84,14 +84,14 @@ func (this *OrderItemsTag) SetOrderStatus() string {
             if this.Status == "" {
                 var helperClass reflect.Type = reflect.TypeOf(anyType); _ = helperClass
                 var method *Method = helperClass.GetMethod("setOrderStatus", nil); _ = method
-                var result string = any(method.Invoke(anyType, nil)).(string); _ = result
+                var result string = func() string { value := any(method.Invoke(anyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
                 tryControl1, tryResult1 = 1, result; return
             } else {
                 var helperClass reflect.Type = reflect.TypeOf(anyType); _ = helperClass
                 var methodParams []reflect.Type = []reflect.Type{reflect.TypeOf(this.Status)}; _ = methodParams
                 var method *Method = helperClass.GetMethod("setOrderStatus", methodParams); _ = method
                 var methodArgs []any = []any{this.Status}; _ = methodArgs
-                var result string = any(method.Invoke(anyType, methodArgs)).(string); _ = result
+                var result string = func() string { value := any(method.Invoke(anyType, methodArgs)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
                 tryControl1, tryResult1 = 1, result; return
             }
             return
@@ -114,7 +114,7 @@ func (this *OrderItemsTag) DoStartTag() int {
                 }
             }()
             if this.IsEnabled() {
-                if this.GetCommand() != nil {
+                if this.GetCommand() != "" {
                     this.GetPropertiesHashMap().Put(OrderHistoryData_STATUS, this.Status)
                     if strings.Compare(this.GetCommand(), OrderHistoryData_SETSTATUS) == 0 {
                         this.PageContext.GetOut().Print(this.SetOrderStatus())

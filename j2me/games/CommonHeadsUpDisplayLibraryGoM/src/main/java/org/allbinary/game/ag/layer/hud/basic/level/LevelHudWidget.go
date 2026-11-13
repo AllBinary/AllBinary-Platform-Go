@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type LevelHudWidget struct {
     BasicHud
@@ -91,7 +91,7 @@ func NewLevelHudWidget(maxlevel int, location int, direction int) *LevelHudWidge
 
 
 func (this *LevelHudWidget) UpdateMeasurement(graphics IGraphics) {
-        var font Font = graphics.GetFont(); _ = font
+        var font *Font = graphics.GetFont(); _ = font
         this.UpdateMaxWidth = font.GetSize() * 4
         this.Offset = font.CharsWidth(this.LevelString, 0, len(this.LevelString)) + font.GetSize()
         this.BasicHud.UpdateMeasurement(graphics)

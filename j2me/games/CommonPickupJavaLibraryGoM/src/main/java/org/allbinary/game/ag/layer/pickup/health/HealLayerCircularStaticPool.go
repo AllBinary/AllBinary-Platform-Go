@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type HealLayerCircularStaticPool struct {
     AllBinaryLayerCircularPool
@@ -60,8 +60,8 @@ func NewHealLayerCircularStaticPool(allbinaryLayerFactoryInterface AllBinaryLaye
 
 // throws Exception
 func (this *HealLayerCircularStaticPool) Visit(sourceLayerInterface IAllBinaryLayer) {
-        var healLayer *HealLayer = any(this.GetNextInstance()).(*HealLayer); _ = healLayer
-        var healthInterfaceCompositeInterface HealthInterfaceCompositeInterface = any(sourceLayerInterface).(HealthInterfaceCompositeInterface); _ = healthInterfaceCompositeInterface
+        var healLayer *HealLayer = func() *HealLayer { value := any(this.GetNextInstance()); if value == nil { var zero *HealLayer; return zero }; return value.(*HealLayer) }(); _ = healLayer
+        var healthInterfaceCompositeInterface HealthInterfaceCompositeInterface = func() HealthInterfaceCompositeInterface { value := any(sourceLayerInterface); if value == nil { var zero HealthInterfaceCompositeInterface; return zero }; return value.(HealthInterfaceCompositeInterface) }(); _ = healthInterfaceCompositeInterface
         var healthInterface HealthInterface = healthInterfaceCompositeInterface.GetHealthInterface(); _ = healthInterface
         healLayer.Visit(healthInterface)
 }

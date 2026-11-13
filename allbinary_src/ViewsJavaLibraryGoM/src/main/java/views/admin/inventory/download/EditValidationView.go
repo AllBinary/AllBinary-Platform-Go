@@ -70,28 +70,28 @@ func (this *EditValidationView) GetFormData() {
         if hashMap == nil {
             panic(errors.New(fmt.Sprint("No Request Params Found")))
         }
-        this.Id = any(hashMap.Get(this.BasicItemData.ID)).(string)
-        this.DownloadItemId = any(hashMap.Get(DownloadItemData_ID)).(string)
+        this.Id = func() string { value := any(hashMap.Get(this.BasicItemData.ID)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.DownloadItemId = func() string { value := any(hashMap.Get(DownloadItemData_ID)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 // throws Exception
 func (this *EditValidationView) IsValid() bool {
-        if this.Id == nil || !StringValidationUtil_GetInstance().IsNumber(this.Id) {
+        if this.Id == "" || !StringValidationUtil_GetInstance().IsNumber(this.Id) {
             return false
         }
         this.ItemInterface = InventoryEntityFactory_GetInstance().GetInventoryEntityInstance().GetItem(this.Id)
         if this.ItemInterface == nil {
             return false
         }
-        var downloadable int = func() int { value, _ := strconv.Atoi(this.ItemInterface.GetDownloads()); return value }(); _ = downloadable
+        var downloadable int = Java_ParseInt(this.ItemInterface.GetDownloads()); _ = downloadable
         if downloadable != 0 {
             var downloadItemsEntity *DownloadItemsEntity = DownloadItemsEntityFactory_GetInstance().GetDownloadItemsEntityInstance(); _ = downloadItemsEntity
             var vector IBasicArrayList = downloadItemsEntity.GetForItem(this.Id, this.DownloadItemId); _ = vector
             if vector.Size() != 1 {
                 return false
             }
-            this.DownloadableItem = any(vector.Get(0)).(*DownloadableItem)
+            this.DownloadableItem = func() *DownloadableItem { value := any(vector.Get(0)); if value == nil { var zero *DownloadableItem; return zero }; return value.(*DownloadableItem) }()
         } else {
             return false
         }
@@ -112,13 +112,13 @@ func (this *EditValidationView) ToValidationInfoNode(document *Document) *Node {
 // throws MoneyException
 func (this *EditValidationView) ValidationInfo() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-        if this.Id == nil || !StringValidationUtil_GetInstance().IsNumber(this.Id) {
+        if this.Id == "" || !StringValidationUtil_GetInstance().IsNumber(this.Id) {
             stringBuffer.Append("Id is not valid.<br />")
         }
         if InventoryEntityFactory_GetInstance().GetInventoryEntityInstance().GetItem(this.Id) == nil {
             stringBuffer.Append("Item does not exist.<br />")
         }
-        var downloadable int = func() int { value, _ := strconv.Atoi(this.ItemInterface.GetDownloads()); return value }(); _ = downloadable
+        var downloadable int = Java_ParseInt(this.ItemInterface.GetDownloads()); _ = downloadable
         if downloadable != 0 {
             if this.DownloadableItem == nil {
                 stringBuffer.Append("DownloadableItem does not exist for item.<br />")
@@ -127,5 +127,11 @@ func (this *EditValidationView) ValidationInfo() string {
             stringBuffer.Append("Item should not have DownloadableItem.<br />")
         }
         return fmt.Sprint(stringBuffer)
+}
+
+
+// throws Exception
+func (this *EditValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.DownloadableInventoryItemView.GetTransformInfoInterface()
 }
 

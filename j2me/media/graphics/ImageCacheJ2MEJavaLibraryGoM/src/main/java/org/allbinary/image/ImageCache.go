@@ -131,7 +131,7 @@ func (this *ImageCache) GetWithKey(key any) IImage {
         var image IImage = this.GetImage(key); _ = image
         if image == NullImage_NULL_IMAGE {
             var resourceUtil *ResourceUtil = ResourceUtil_GetInstance(); _ = resourceUtil
-            var resourceInputStream IInputStream = resourceUtil.GetResourceAsStream(any(key).(string)); _ = resourceInputStream
+            var resourceInputStream IInputStream = resourceUtil.GetResourceAsStream(func() string { value := any(key); if value == nil { var zero string; return zero }; return value.(string) }()); _ = resourceInputStream
             if resourceInputStream == nil {
                 panic(errors.New(fmt.Sprint(fmt.Sprint(NewStringMaker().Append("Image resource is not available for key: ").Append(StringUtil_GetInstance().ToString(key))))))
             }

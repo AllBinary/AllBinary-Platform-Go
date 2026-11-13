@@ -101,7 +101,7 @@ func NewHumanRTSPlayerGameInput(gameCanvas IAllBinaryGameCanvas, inputList IBasi
 
 // throws Exception
 func (this *HumanRTSPlayerGameInput) SetAllBinaryGameLayerManager(allBinaryGameLayerManager IAllBinaryGameLayerManager) {
-        var geographicMapCompositeInterface GeographicMapCompositeInterface = any(allBinaryGameLayerManager).(GeographicMapCompositeInterface); _ = geographicMapCompositeInterface
+        var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(allBinaryGameLayerManager); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
         var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
         this.NotYoursGameNotificationEvent.SetBasicColorP(geographicMapInterface.GetForegroundBasicColor())
 }
@@ -109,7 +109,7 @@ func (this *HumanRTSPlayerGameInput) SetAllBinaryGameLayerManager(allBinaryGameL
 
 // throws Exception
 func (this *HumanRTSPlayerGameInput) ProcessDraggingMotionInput(layerManager IAllBinaryLayerManager) bool {
-        var motionGestureEvent *MotionGestureEvent = any(this.GetMotionGestureInputList().Get(this.GetMotionGestureInputList().Size() - 1)).(*MotionGestureEvent); _ = motionGestureEvent
+        var motionGestureEvent *MotionGestureEvent = func() *MotionGestureEvent { value := any(this.GetMotionGestureInputList().Get(this.GetMotionGestureInputList().Size() - 1)); if value == nil { var zero *MotionGestureEvent; return zero }; return value.(*MotionGestureEvent) }(); _ = motionGestureEvent
         var motionGestureInput *MotionGestureInput = motionGestureEvent.GetMotionGesture(); _ = motionGestureInput
         var rtsFormInput IRTSFormInput = this.GetSelectedRtsFormInput(); _ = rtsFormInput
         if motionGestureInput == this.PRESSED {
@@ -165,7 +165,7 @@ func (this *HumanRTSPlayerGameInput) MakeSelection() {
         this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, this.METHOD)
         var rtsLayer IRTSLayer; _ = rtsLayer
         for index := int(rtsLayerList.Size() - 1); index >= 0; index-- {
-            rtsLayer = any(rtsLayerList.Get(index)).(IRTSLayer)
+            rtsLayer = func() IRTSLayer { value := any(rtsLayerList.Get(index)); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }()
             stringBuffer.Delete(0, stringBuffer.Length())
             var viewPosition IViewPositionBase = rtsLayer.GetViewPosition(); _ = viewPosition
             stringBuffer.Append(this.POSSIBLE)
@@ -184,7 +184,7 @@ func (this *HumanRTSPlayerGameInput) MakeSelection() {
         }
         var gameLayer ICollidableDestroyableDamageableLayer = this.GetSelectedBuildingPlayerGameInput().GetLastSelectedRtsLayer(); _ = gameLayer
         if gameLayer != CollidableDestroyableDamageableLayer_GetNullInstance() {
-            var lastRTSLayer IRTSLayer = any(gameLayer).(IRTSLayer); _ = lastRTSLayer
+            var lastRTSLayer IRTSLayer = func() IRTSLayer { value := any(gameLayer); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = lastRTSLayer
             if lastRTSLayer.GetScrollSelectionForm() != ScrollSelectionForm_GetNullScrollSelectionForm() {
                 this.UpdateForm(lastRTSLayer.GetScrollSelectionForm(), lastRTSLayer.GetRTSFormInput())
                 this.SetSelectedRtsLayer(lastRTSLayer)
@@ -197,7 +197,7 @@ func (this *HumanRTSPlayerGameInput) MakeSelection() {
 // throws Exception
 func (this *HumanRTSPlayerGameInput) ProcessSelectionBoxMotionInput(layerManager IAllBinaryLayerManager) {
         for index := int(this.GetMotionGestureInputList().Size() - 1); index >= 0; index-- {
-            var motionGestureEvent *MotionGestureEvent = any(this.GetMotionGestureInputList().Get(index)).(*MotionGestureEvent); _ = motionGestureEvent
+            var motionGestureEvent *MotionGestureEvent = func() *MotionGestureEvent { value := any(this.GetMotionGestureInputList().Get(index)); if value == nil { var zero *MotionGestureEvent; return zero }; return value.(*MotionGestureEvent) }(); _ = motionGestureEvent
             var motionGestureInput *MotionGestureInput = motionGestureEvent.GetMotionGesture(); _ = motionGestureInput
             var point IGPoint = motionGestureEvent.GetCurrentPoint(); _ = point
             if motionGestureInput == this.TouchMotionGestureFactory.PRESSED {
@@ -268,7 +268,7 @@ func (this *HumanRTSPlayerGameInput) SetSelectedRTSLayer(rtSLayer ICollidableDes
         var gameCanvas IAllBinaryGameCanvas = this.GetGameCanvas(); _ = gameCanvas
         if rtSLayer != CollidableDestroyableDamageableLayer_GetNullInstance() {
             this.GetRtsPlayerLayerInterface().Add(SelectBuildingSound_GetInstance())
-            var rtsLayer IRTSLayer = any(rtSLayer).(IRTSLayer); _ = rtsLayer
+            var rtsLayer IRTSLayer = func() IRTSLayer { value := any(rtSLayer); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = rtsLayer
             rtsLayer.Select()
             this.UpdateFormForLayer(rtsLayer)
             if gameCanvas.GetGameState() == this.GameStateFactory.PLAYING_GAME_STATE {
@@ -308,13 +308,13 @@ func (this *HumanRTSPlayerGameInput) SetSelectedRTSLayer(rtSLayer ICollidableDes
 func (this *HumanRTSPlayerGameInput) UpdatePaintable() {
         var list IBasicArrayList = this.GetSelectedBuildingPlayerGameInput().GetSelectedBasicArrayList(); _ = list
         if list.Size() > 1 {
-            var geographicMapCompositeInterface GeographicMapCompositeInterface = any(this.GetGameCanvas()).(GeographicMapCompositeInterface); _ = geographicMapCompositeInterface
+            var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(this.GetGameCanvas()); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
             var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
             this.MultiSelectPaintable.SetBasicColorP(geographicMapInterface.GetForegroundBasicColor())
             this.MultiSelectPaintable.Update(list)
             this.GetRTSLayerInfoPaintable().UpdateRTSLayerInfoSelection(this.MultiSelectPaintable)
         } else if list.Size() == 1 {
-            var rtsLayer IRTSLayer = any(list.Get(0)).(IRTSLayer); _ = rtsLayer
+            var rtsLayer IRTSLayer = func() IRTSLayer { value := any(list.Get(0)); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = rtsLayer
             this.GetRTSLayerInfoPaintable().UpdateRTSLayerInfoSelection(rtsLayer.CreateHudPaintable())
         } else {
             this.GetRTSLayerInfoPaintable().UpdateRTSLayerInfoInit(NullInitUpdatePaintable_GetInstance())

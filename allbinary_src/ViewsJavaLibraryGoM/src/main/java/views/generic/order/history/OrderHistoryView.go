@@ -84,7 +84,7 @@ func NewOrderHistoryView(transformInfoInterface TransformInfoInterface) *OrderHi
     this := &OrderHistoryView{}
         this.HttpStoreComponentView = *NewHttpStoreComponentView(transformInfoInterface)
         this.initFields()
-        this.Request = any(this.GetPageContext().GetRequest()).(*HttpServletRequest)
+        this.Request = func() *HttpServletRequest { value := any(this.GetPageContext().GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()
         this.Preprocessing = this.Request.GetParameter(OrderHistoryData_PREPROCESSINGNAME)
         this.Shipped = this.Request.GetParameter(OrderHistoryData_SHIPPEDNAME)
         this.PartiallyShipped = this.Request.GetParameter(OrderHistoryData_PARTIALLYSHIPPEDNAME)
@@ -112,7 +112,7 @@ func (this *OrderHistoryView) ToXmlNode(document *Document) *Node {
             var orderReviewVector IBasicArrayList = orderHistoryEntity.GetOrders(this.GetWeblisketSession().GetUserName()); _ = orderReviewVector
             var size int = orderReviewVector.Size(); _ = size
             for index := int(0); index < size; index++ {
-                var orderHistory *OrderHistory = any(orderReviewVector.Get(index)).(*OrderHistory); _ = orderHistory
+                var orderHistory *OrderHistory = func() *OrderHistory { value := any(orderReviewVector.Get(index)); if value == nil { var zero *OrderHistory; return zero }; return value.(*OrderHistory) }(); _ = orderHistory
                 var orderHistoryNode *Node = orderHistory.ToXmlNode(document); _ = orderHistoryNode
                 var orderNode *Node = document.CreateElement(orderHistory.GetPaymentMethod()); _ = orderNode
                 node.AppendChild(orderHistory.ToXmlNode(document))
@@ -125,7 +125,7 @@ func (this *OrderHistoryView) ToXmlNode(document *Document) *Node {
             node.AppendChild(ModDomHelper_CreateNameValueNodes(document, OrderHistoryData_CANCELLEDNAME, OrderHistoryData_CANCELLED))
             node.AppendChild(ModDomHelper_CreateNameValueNodes(document, OrderHistoryData_PARTIALLYSHIPPEDNAME, OrderHistoryData_PARTIALLYSHIPPED))
             node.AppendChild(ModDomHelper_CreateNameValueNodes(document, OrderHistoryData_SHIPPEDNAME, OrderHistoryData_SHIPPED))
-            node.AppendChild(ModDomHelper_CreateNameValueNodes(document, HttpStoreComponentView_GLOBALS2.VIEWNAME, HttpStoreComponentView_GLOBALS2.VIEW))
+            node.AppendChild(ModDomHelper_CreateNameValueNodes(document, GLOBALS2_VIEWNAME, GLOBALS2_VIEW))
             tryControl1, tryResult1 = 1, node; return
             return
         }(); tryControl1 == 1 {
@@ -136,7 +136,7 @@ func (this *OrderHistoryView) ToXmlNode(document *Document) *Node {
 
 
 func (this *OrderHistoryView) AddDomNodeInterfaces() {
-        this.AddDomNodeInterface(any(this).(DomNodeInterface))
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(this); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
 }
 
 

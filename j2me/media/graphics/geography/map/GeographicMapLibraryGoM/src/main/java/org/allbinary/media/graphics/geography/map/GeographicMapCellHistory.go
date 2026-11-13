@@ -86,7 +86,7 @@ func NewGeographicMapCellHistory() *GeographicMapCellHistory {
 
 
 func (this *GeographicMapCellHistory) UpdateMeasurement(graphics IGraphics) {
-        var font Font = graphics.GetFont(); _ = font
+        var font *Font = graphics.GetFont(); _ = font
         this.FontHeight = font.GetHeight()
         this.MyFontProcessor = MyFontProcessor_GetInstance()
 }
@@ -113,7 +113,7 @@ func (this *GeographicMapCellHistory) TrackAll(list IBasicArrayList) {
         this.VisitedList.EnsureCapacity(size)
         var geographicMapCellPosition IGeographicMapCellPosition; _ = geographicMapCellPosition
         for index := int(0); index < size; index++ {
-            geographicMapCellPosition = any(list.Get(index)).(IGeographicMapCellPosition)
+            geographicMapCellPosition = func() IGeographicMapCellPosition { value := any(list.Get(index)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }()
             this.Track(geographicMapCellPosition)
         }
 }
@@ -141,7 +141,7 @@ func (this *GeographicMapCellHistory) GetAfterIfNotLast(geographicMapCellPositio
         var localList IBasicArrayList = this.List; _ = localList
         var index int = localList.IndexOf(geographicMapCellPosition); _ = index
         if localList.Size() > index + 1 {
-            return any(localList.Get(index + 1)).(IGeographicMapCellPosition)
+            return func() IGeographicMapCellPosition { value := any(localList.Get(index + 1)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }()
         }
         return geographicMapCellPosition
 }
@@ -153,12 +153,12 @@ func (this *GeographicMapCellHistory) GetFirstUnvisited() IGeographicMapCellPosi
         var size int = localVisitedList.Size(); _ = size
         var value bool; _ = value
         for index := int(0); index < size; index++ {
-            value = any(this.VisitedList.Get(index)).(bool)
+            value = func() bool { value := any(this.VisitedList.Get(index)); if value == nil { var zero bool; return zero }; return value.(bool) }()
             if value == this.BooleanFactory.FALSE {
-                return any(localList.Get(index)).(IGeographicMapCellPosition)
+                return func() IGeographicMapCellPosition { value := any(localList.Get(index)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }()
             }
         }
-        return any(localList.Get(0)).(IGeographicMapCellPosition)
+        return func() IGeographicMapCellPosition { value := any(localList.Get(0)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }()
 }
 
 
@@ -167,7 +167,7 @@ func (this *GeographicMapCellHistory) GetFirstUnvisitedIndex() int {
         var size int = localVisitedList.Size(); _ = size
         var value bool; _ = value
         for index := int(0); index < size; index++ {
-            value = any(this.VisitedList.Get(index)).(bool)
+            value = func() bool { value := any(this.VisitedList.Get(index)); if value == nil { var zero bool; return zero }; return value.(bool) }()
             if value == this.BooleanFactory.FALSE {
                 return index
             }
@@ -182,7 +182,7 @@ func (this *GeographicMapCellHistory) GetInPathButNotTracked(pathList IBasicArra
         var size int = pathList.Size(); _ = size
         var geographicMapCellPosition IGeographicMapCellPosition; _ = geographicMapCellPosition
         for index := int(0); index < size; index++ {
-            geographicMapCellPosition = any(pathList.Get(index)).(IGeographicMapCellPosition)
+            geographicMapCellPosition = func() IGeographicMapCellPosition { value := any(pathList.Get(index)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }()
             if !localList.Contains(geographicMapCellPosition) {
                 inPathButNotTrackedList.Add(geographicMapCellPosition)
             }
@@ -194,7 +194,7 @@ func (this *GeographicMapCellHistory) GetInPathButNotTracked(pathList IBasicArra
 func (this *GeographicMapCellHistory) IsVisited(geographicMapCellPosition IGeographicMapCellPosition) bool {
         var index int = this.List.IndexOf(geographicMapCellPosition); _ = index
         if index != -1 {
-            var value bool = any(this.VisitedList.Get(index)).(bool); _ = value
+            var value bool = func() bool { value := any(this.VisitedList.Get(index)); if value == nil { var zero bool; return zero }; return value.(bool) }(); _ = value
             if value == this.BooleanFactory.TRUE {
                 return true
             }
@@ -208,7 +208,7 @@ func (this *GeographicMapCellHistory) Visit(geographicMapCellPosition IGeographi
         var index int = this.List.IndexOf(geographicMapCellPosition); _ = index
         var value bool; _ = value
         if index != -1 {
-            value = any(this.VisitedList.Get(index)).(bool)
+            value = func() bool { value := any(this.VisitedList.Get(index)); if value == nil { var zero bool; return zero }; return value.(bool) }()
             var TRUE bool = this.BooleanFactory.TRUE; _ = TRUE
             if value != TRUE {
                 this.VisitedList.Set(index, TRUE)
@@ -294,8 +294,8 @@ func (this *GeographicMapCellHistory) PaintNotVisited(graphics IGraphics, geogra
             var geographicMapCellPosition IGeographicMapCellPosition; _ = geographicMapCellPosition
             var isCellVisitedBoolean bool; _ = isCellVisitedBoolean
             for index := int(size); Java_PreDecrement(&index) >= 0;  {
-                geographicMapCellPosition = any(this.List.Get(index)).(IGeographicMapCellPosition)
-                isCellVisitedBoolean = any(localVisitedList.Get(index)).(bool)
+                geographicMapCellPosition = func() IGeographicMapCellPosition { value := any(this.List.Get(index)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }()
+                isCellVisitedBoolean = func() bool { value := any(localVisitedList.Get(index)); if value == nil { var zero bool; return zero }; return value.(bool) }()
                 if !isCellVisitedBoolean {
                     this.PaintNotVisitedRelativeToPoint(graphics, geographicMapInterface.GetAllBinaryTiledLayer(), geographicMapCellPosition.GetPoint())
                 }

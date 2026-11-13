@@ -96,7 +96,7 @@ func (this *WorkAreaJTreeJPanel) UpdateTree() {
         this.WorkAreaJTree.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *WorkAreaJTreeJPanel) MousePressed(evt IMouseEvent) {
+        func (this *WorkAreaJTreeJPanel) MousePressed(evt *MouseEvent) {
                 this.WorkAreaJTreeMousePressed(evt)
         }
 */ NewMouseAdapter())
@@ -133,7 +133,7 @@ func (this *WorkAreaJTreeJPanel) GetNode_2(treePath *TreePath) *DefaultMutableTr
         if treePath != nil {
             var obj []any = treePath.GetPath(); _ = obj
             if obj != nil {
-                var node *DefaultMutableTreeNode = any(obj[len(obj) - 1]).(*DefaultMutableTreeNode); _ = node
+                var node *DefaultMutableTreeNode = func() *DefaultMutableTreeNode { value := any(obj[len(obj) - 1]); if value == nil { var zero *DefaultMutableTreeNode; return zero }; return value.(*DefaultMutableTreeNode) }(); _ = node
                 return node
             }
         }
@@ -146,8 +146,8 @@ func (this *WorkAreaJTreeJPanel) DeselectAll() {
         var size int = this.HighlightedBasicArrayList.Size(); _ = size
         this.LogUtil.PutF("size: " + fmt.Sprint(size), this, "deselectAll")
         for index := int(0); index < size; index++ {
-            var node *DefaultMutableTreeNode = any(this.HighlightedBasicArrayList.Get(index)).(*DefaultMutableTreeNode); _ = node
-            MyGraphicItemEventService_Fire(NewMyGraphicItemEvent(any(NewMyGraphicItemEventSource(MyGraphicItemEventService_DESELECT, node)).(any)))
+            var node *DefaultMutableTreeNode = func() *DefaultMutableTreeNode { value := any(this.HighlightedBasicArrayList.Get(index)); if value == nil { var zero *DefaultMutableTreeNode; return zero }; return value.(*DefaultMutableTreeNode) }(); _ = node
+            MyGraphicItemEventService_Fire(NewMyGraphicItemEvent(func() any { value := any(NewMyGraphicItemEventSource(MyGraphicItemEventService_DESELECT, node)); if value == nil { var zero any; return zero }; return value.(any) }()))
         }
         this.HighlightedBasicArrayList.Clear()
 }
@@ -156,19 +156,19 @@ func (this *WorkAreaJTreeJPanel) DeselectAll() {
 // throws Exception
 func (this *WorkAreaJTreeJPanel) SelectGraphicItem(node *DefaultMutableTreeNode) {
         this.HighlightedBasicArrayList.Add(node)
-        MyGraphicItemEventService_Fire(NewMyGraphicItemEvent(any(NewMyGraphicItemEventSource(MyGraphicItemEventService_SELECT, node)).(any)))
+        MyGraphicItemEventService_Fire(NewMyGraphicItemEvent(func() any { value := any(NewMyGraphicItemEventSource(MyGraphicItemEventService_SELECT, node)); if value == nil { var zero any; return zero }; return value.(any) }()))
 }
 
 
 // throws Exception
 func (this *WorkAreaJTreeJPanel) RemoveGraphicItem(node *DefaultMutableTreeNode) {
-        MyGraphicItemEventService_Fire(NewMyGraphicItemEvent(any(NewMyGraphicItemEventSource(MyGraphicItemEventService_DELETE, node)).(any)))
+        MyGraphicItemEventService_Fire(NewMyGraphicItemEvent(func() any { value := any(NewMyGraphicItemEventSource(MyGraphicItemEventService_DELETE, node)); if value == nil { var zero any; return zero }; return value.(any) }()))
 }
 
 
 // throws Exception
 func (this *WorkAreaJTreeJPanel) RemoveCanvas(node *DefaultMutableTreeNode) {
-        MyCanvasEventService_Fire(NewMyCanvasEvent(any(NewMyCanvasEventSource(MyCanvasEventService_DELETE, node)).(any)))
+        MyCanvasEventService_Fire(NewMyCanvasEvent(func() any { value := any(NewMyCanvasEventSource(MyCanvasEventService_DELETE, node)); if value == nil { var zero any; return zero }; return value.(any) }()))
 }
 
 
@@ -182,7 +182,7 @@ func (this *WorkAreaJTreeJPanel) Remove(treePath *TreePath) {
                 this.RemoveGraphicItem(node)
             }
         }
-        var parent *DefaultMutableTreeNode = any(node.GetParent()).(*DefaultMutableTreeNode); _ = parent
+        var parent *DefaultMutableTreeNode = func() *DefaultMutableTreeNode { value := any(node.GetParent()); if value == nil { var zero *DefaultMutableTreeNode; return zero }; return value.(*DefaultMutableTreeNode) }(); _ = parent
         parent.Remove(node)
 }
 
@@ -217,9 +217,9 @@ func (this *WorkAreaJTreeJPanel) Copy_2(treePath *TreePath) {
         var node *DefaultMutableTreeNode = this.GetNode(treePath).(IBasicArrayList); _ = node
         if node != nil {
             if func() bool { _, ok := any(node.GetUserObject()).(*CanvasTreeLabel); return ok }() {
-                MyCanvasEventService_Fire(NewMyCanvasEvent(any(NewMyCanvasEventSource(MyCanvasEventService_DUPLICATE, node)).(any)))
+                MyCanvasEventService_Fire(NewMyCanvasEvent(func() any { value := any(NewMyCanvasEventSource(MyCanvasEventService_DUPLICATE, node)); if value == nil { var zero any; return zero }; return value.(any) }()))
             } else {
-                MyGraphicItemEventService_Fire(NewMyGraphicItemEvent(any(NewMyGraphicItemEventSource(MyGraphicItemEventService_DUPLICATE, node)).(any)))
+                MyGraphicItemEventService_Fire(NewMyGraphicItemEvent(func() any { value := any(NewMyGraphicItemEventSource(MyGraphicItemEventService_DUPLICATE, node)); if value == nil { var zero any; return zero }; return value.(any) }()))
             }
         }
 }
@@ -230,9 +230,9 @@ func (this *WorkAreaJTreeJPanel) Rotate(treePath *TreePath, angle float64) {
         var node *DefaultMutableTreeNode = this.GetNode(treePath).(IBasicArrayList); _ = node
         if node != nil {
             if func() bool { _, ok := any(node.GetUserObject()).(*CanvasTreeLabel); return ok }() {
-                MyCanvasEventService_Fire(NewMyCanvasEvent(any(NewMyCanvasEventSource(MyCanvasEventService_ROTATE, angle, node)).(any)))
+                MyCanvasEventService_Fire(NewMyCanvasEvent(func() any { value := any(NewMyCanvasEventSource(MyCanvasEventService_ROTATE, angle, node)); if value == nil { var zero any; return zero }; return value.(any) }()))
             } else {
-                MyGraphicItemEventService_Fire(NewMyGraphicItemEvent(any(NewMyGraphicItemEventSource(MyGraphicItemEventService_ROTATE, angle, node)).(any)))
+                MyGraphicItemEventService_Fire(NewMyGraphicItemEvent(func() any { value := any(NewMyGraphicItemEventSource(MyGraphicItemEventService_ROTATE, angle, node)); if value == nil { var zero any; return zero }; return value.(any) }()))
             }
         }
 }
@@ -296,7 +296,7 @@ func (this *WorkAreaJTreeJPanel) InitComponents() {
         this.DeleteJMenuItem.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *WorkAreaJTreeJPanel) MousePressed(evt IMouseEvent) {
+        func (this *WorkAreaJTreeJPanel) MousePressed(evt *MouseEvent) {
                 this.DeleteJMenuItemMousePressed(evt)
         }
 */ NewMouseAdapter())
@@ -305,7 +305,7 @@ func (this *WorkAreaJTreeJPanel) InitComponents() {
         this.CopyJMenuItem.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *WorkAreaJTreeJPanel) MousePressed(evt IMouseEvent) {
+        func (this *WorkAreaJTreeJPanel) MousePressed(evt *MouseEvent) {
                 this.CopyJMenuItemMousePressed(evt)
         }
 */ NewMouseAdapter())
@@ -314,7 +314,7 @@ func (this *WorkAreaJTreeJPanel) InitComponents() {
         this.RotateJMenuItem.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *WorkAreaJTreeJPanel) MousePressed(evt IMouseEvent) {
+        func (this *WorkAreaJTreeJPanel) MousePressed(evt *MouseEvent) {
                 this.RotateJMenuItemMousePressed(evt)
         }
 */ NewMouseAdapter())
@@ -323,7 +323,7 @@ func (this *WorkAreaJTreeJPanel) InitComponents() {
         this.WorkAreaPropertiesJPanel.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *WorkAreaJTreeJPanel) MousePressed(evt IMouseEvent) {
+        func (this *WorkAreaJTreeJPanel) MousePressed(evt *MouseEvent) {
                 this.WorkAreaPropertiesJPanelMousePressed(evt)
         }
 */ NewMouseAdapter())
@@ -333,7 +333,7 @@ func (this *WorkAreaJTreeJPanel) InitComponents() {
 }
 
 
-func (this *WorkAreaJTreeJPanel) RotateJMenuItemMousePressed(evt IMouseEvent) {
+func (this *WorkAreaJTreeJPanel) RotateJMenuItemMousePressed(evt *MouseEvent) {
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -354,7 +354,7 @@ func (this *WorkAreaJTreeJPanel) RotateJMenuItemMousePressed(evt IMouseEvent) {
 }
 
 
-func (this *WorkAreaJTreeJPanel) WorkAreaJTreeMousePressed(evt IMouseEvent) {
+func (this *WorkAreaJTreeJPanel) WorkAreaJTreeMousePressed(evt *MouseEvent) {
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -366,9 +366,9 @@ func (this *WorkAreaJTreeJPanel) WorkAreaJTreeMousePressed(evt IMouseEvent) {
             var selectedTreePathArray []*TreePath = this.WorkAreaJTree.GetSelectionPaths(); _ = selectedTreePathArray
             var list IBasicArrayList = this.GetNode(selectedTreePathArray).(IBasicArrayList); _ = list
             if list.Size() > 0 {
-                if (evt.GetModifiers() & evt.MouseEvent_().BUTTON3_MASK) == evt.MouseEvent_().BUTTON3_MASK {
+                if (evt.GetModifiers() & evt.BUTTON3_MASK) == evt.BUTTON3_MASK {
                     for index := int(0); index < len(selectedTreePathArray); index++ {
-                        var defaultMutableTreeNode *DefaultMutableTreeNode = any(list.Get(index)).(*DefaultMutableTreeNode); _ = defaultMutableTreeNode
+                        var defaultMutableTreeNode *DefaultMutableTreeNode = func() *DefaultMutableTreeNode { value := any(list.Get(index)); if value == nil { var zero *DefaultMutableTreeNode; return zero }; return value.(*DefaultMutableTreeNode) }(); _ = defaultMutableTreeNode
                         if func() bool { _, ok := any(defaultMutableTreeNode.GetUserObject()).(*CanvasTreeLabel); return ok }() {
                             this.ItemJPopupMenu.Show(this, evt.GetX(), evt.GetY())
                         } else {
@@ -376,12 +376,12 @@ func (this *WorkAreaJTreeJPanel) WorkAreaJTreeMousePressed(evt IMouseEvent) {
                         }
                     }
                 }
-                if (evt.GetModifiers() & evt.MouseEvent_().BUTTON1_MASK) == evt.MouseEvent_().BUTTON1_MASK {
+                if (evt.GetModifiers() & evt.BUTTON1_MASK) == evt.BUTTON1_MASK {
                     this.DeselectAll()
                     for index := int(0); index < len(selectedTreePathArray); index++ {
-                        var defaultMutableTreeNode *DefaultMutableTreeNode = any(list.Get(index)).(*DefaultMutableTreeNode); _ = defaultMutableTreeNode
+                        var defaultMutableTreeNode *DefaultMutableTreeNode = func() *DefaultMutableTreeNode { value := any(list.Get(index)); if value == nil { var zero *DefaultMutableTreeNode; return zero }; return value.(*DefaultMutableTreeNode) }(); _ = defaultMutableTreeNode
                         if func() bool { _, ok := any(defaultMutableTreeNode.GetUserObject()).(*CanvasTreeLabel); return ok }() {
-                            MyCanvasEventService_Fire(NewMyCanvasEvent(any(NewMyCanvasEventSource(MyCanvasEventService_SELECT, defaultMutableTreeNode)).(any)))
+                            MyCanvasEventService_Fire(NewMyCanvasEvent(func() any { value := any(NewMyCanvasEventSource(MyCanvasEventService_SELECT, defaultMutableTreeNode)); if value == nil { var zero any; return zero }; return value.(any) }()))
                         } else {
                             this.SelectGraphicItem(defaultMutableTreeNode)
                         }
@@ -403,7 +403,7 @@ func (this *WorkAreaJTreeJPanel) ItemJPopupMenuPopupMenuWillBecomeVisible(evt *P
 }
 
 
-func (this *WorkAreaJTreeJPanel) CopyJMenuItemMousePressed(evt IMouseEvent) {
+func (this *WorkAreaJTreeJPanel) CopyJMenuItemMousePressed(evt *MouseEvent) {
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -420,7 +420,7 @@ func (this *WorkAreaJTreeJPanel) CopyJMenuItemMousePressed(evt IMouseEvent) {
 }
 
 
-func (this *WorkAreaJTreeJPanel) DeleteJMenuItemMousePressed(evt IMouseEvent) {
+func (this *WorkAreaJTreeJPanel) DeleteJMenuItemMousePressed(evt *MouseEvent) {
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -444,6 +444,6 @@ func (this *WorkAreaJTreeJPanel) DeleteJMenuItemMousePressed(evt IMouseEvent) {
 }
 
 
-func (this *WorkAreaJTreeJPanel) WorkAreaPropertiesJPanelMousePressed(evt IMouseEvent) {
+func (this *WorkAreaJTreeJPanel) WorkAreaPropertiesJPanelMousePressed(evt *MouseEvent) {
 }
 

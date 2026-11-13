@@ -63,7 +63,7 @@ func ScrollMapEventHandler_GetInstance() *ScrollMapEventHandler {
 
 // throws Exception
 func (this *ScrollMapEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
-        var scrollMapEventListenerInterface ScrollMapEventListenerInterface = (any(eventListenerInterface).(ScrollMapEventListenerInterface)); _ = scrollMapEventListenerInterface
-        scrollMapEventListenerInterface.OnMoveEvent(any(eventObject).(*ScrollMapEvent))
+        var scrollMapEventListenerInterface ScrollMapEventListenerInterface = (func() ScrollMapEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero ScrollMapEventListenerInterface; return zero }; return value.(ScrollMapEventListenerInterface) }()); _ = scrollMapEventListenerInterface
+        scrollMapEventListenerInterface.OnMoveEvent(func() *ScrollMapEvent { value := any(eventObject); if value == nil { var zero *ScrollMapEvent; return zero }; return value.(*ScrollMapEvent) }())
 }
 

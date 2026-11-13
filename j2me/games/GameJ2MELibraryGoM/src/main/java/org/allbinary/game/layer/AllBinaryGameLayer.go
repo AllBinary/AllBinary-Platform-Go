@@ -80,16 +80,16 @@ func (this *AllBinaryGameLayer) initFields() {
     this.CommonStrings = CommonStrings_GetInstance()
     this.BasicSetColorUtil = BasicColorSetUtil_GetInstance()
     this.RED = BasicColorFactory_GetInstance().RED
-    this.Paintable = func() any { if SWTUtil_IsSWT { return /* Java anonymous class body: implement it as a named type
-        this.BasicSetColorUtil = BasicColorSetUtil_GetInstance()
-        this.BLACK = BasicColorFactory_GetInstance().BLACK
-        
-
-    func (this *AllBinaryGameLayer) Paint(graphics IGraphics) {
-            this.BasicSetColorUtil.SetBasicColorP(graphics, this.BLACK)
-    }
-*/ NewPaintable() }; return NullPaintable_GetInstance() }()
+    this.Paintable = AllBinaryGameLayer_CreatePaintable()
     this.GameKeyEventList = NewBasicArrayListD()
+}
+
+
+func AllBinaryGameLayer_CreatePaintable() IPaintable {
+        if SWTUtil_IsSWT {
+            return NewSWTBlackPaintable()
+        }
+        return NullPaintable_GetInstance()
 }
 
 
@@ -173,4 +173,29 @@ func (this *AllBinaryGameLayer) SetHeight(height int) {
         this.AllBinaryLayer.SetLayerHeight(height)
         this.SetHalfHeight(height >> 1)
 }
+
+//Named instead of anonymous so the languages generated from this Java can convert it
+type SWTBlackPaintable struct {
+    Paintable
+    BasicSetColorUtil IBasicColorSetUtil
+    BLACK *BasicColor
+}
+
+
+func (this *SWTBlackPaintable) initFields() {
+        this.BasicSetColorUtil = BasicColorSetUtil_GetInstance()
+        this.BLACK = BasicColorFactory_GetInstance().BLACK
+}
+
+func NewSWTBlackPaintable() *SWTBlackPaintable {
+    this := &SWTBlackPaintable{}
+    this.Paintable = *NewPaintable()
+    this.initFields()
+    return this
+}
+    
+
+    func (this *SWTBlackPaintable) Paint(graphics IGraphics) {
+            this.BasicSetColorUtil.SetBasicColorP(graphics, this.BLACK)
+    }
 

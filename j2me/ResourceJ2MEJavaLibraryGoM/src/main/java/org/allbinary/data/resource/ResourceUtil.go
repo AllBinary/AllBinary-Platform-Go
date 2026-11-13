@@ -73,7 +73,7 @@ func (this *ResourceUtil) SetLoadingPaths(path string, ext string) {
 
 // throws Exception
 func (this *ResourceUtil) GetResourceAsStream(resource string) IInputStream {
-        var inputStream IInputStream = reflect.TypeOf(resource).GetResourceAsStream(resource); _ = inputStream
+        var inputStream IInputStream = Java_GetClassLoader(reflect.TypeOf(resource)).GetResourceAsStream(resource); _ = inputStream
         if inputStream == nil {
             inputStream = this.GetResourceAsStreamAtStart(resource, 2)
             if inputStream == nil {
@@ -82,36 +82,36 @@ func (this *ResourceUtil) GetResourceAsStream(resource string) IInputStream {
                     var stringMaker *StringMaker = NewStringMaker(); _ = stringMaker
                     var index int = strings.LastIndex(resource, string('/')); _ = index
                     var resourcePath string = resource[index + 1:]; _ = resourcePath
-                    inputStream = reflect.TypeOf(resource).GetResourceAsStream(resourcePath)
+                    inputStream = Java_GetClassLoader(reflect.TypeOf(resource)).GetResourceAsStream(resourcePath)
                     if inputStream == nil {
                         resourcePath = resource[index:]
-                        inputStream = reflect.TypeOf(resource).GetResourceAsStream(resourcePath)
+                        inputStream = Java_GetClassLoader(reflect.TypeOf(resource)).GetResourceAsStream(resourcePath)
                         if inputStream == nil {
                             var RES string = "res"; _ = RES
                             resourcePath = fmt.Sprint(stringMaker.Append(RES).Append(resource[index:]))
-                            inputStream = reflect.TypeOf(resource).GetResourceAsStream(resourcePath)
+                            inputStream = Java_GetClassLoader(reflect.TypeOf(resource)).GetResourceAsStream(resourcePath)
                             if inputStream == nil {
                                 stringMaker.Delete(0, stringMaker.Length())
                                 resourcePath = fmt.Sprint(stringMaker.Append("/").Append(RES).Append(resource[index:]))
-                                inputStream = reflect.TypeOf(resource).GetResourceAsStream(resourcePath)
+                                inputStream = Java_GetClassLoader(reflect.TypeOf(resource)).GetResourceAsStream(resourcePath)
                                 var COLON string = CommonSeps_GetInstance().COLON; _ = COLON
                                 if inputStream == nil {
                                     stringMaker.Delete(0, stringMaker.Length())
                                     resourcePath = fmt.Sprint(stringMaker.Append(RES).Append(COLON).Append(resource[index:]))
-                                    inputStream = reflect.TypeOf(resource).GetResourceAsStream(resourcePath)
+                                    inputStream = Java_GetClassLoader(reflect.TypeOf(resource)).GetResourceAsStream(resourcePath)
                                     if inputStream == nil {
                                         stringMaker.Delete(0, stringMaker.Length())
                                         resourcePath = fmt.Sprint(stringMaker.Append(RES).Append(COLON).Append(resource[index + 1:]))
-                                        inputStream = reflect.TypeOf(resource).GetResourceAsStream(resourcePath)
+                                        inputStream = Java_GetClassLoader(reflect.TypeOf(resource)).GetResourceAsStream(resourcePath)
                                         if inputStream == nil {
                                             var RESOURCE_STRING string = "resource"; _ = RESOURCE_STRING
                                             stringMaker.Delete(0, stringMaker.Length())
                                             resourcePath = fmt.Sprint(stringMaker.Append(RESOURCE_STRING).Append(COLON).Append(resource[index:]))
-                                            inputStream = reflect.TypeOf(resource).GetResourceAsStream(resourcePath)
+                                            inputStream = Java_GetClassLoader(reflect.TypeOf(resource)).GetResourceAsStream(resourcePath)
                                             if inputStream == nil {
                                                 stringMaker.Delete(0, stringMaker.Length())
                                                 resourcePath = fmt.Sprint(stringMaker.Append(RESOURCE_STRING).Append(COLON).Append(resource[index + 1:]))
-                                                inputStream = reflect.TypeOf(resource).GetResourceAsStream(resourcePath)
+                                                inputStream = Java_GetClassLoader(reflect.TypeOf(resource)).GetResourceAsStream(resourcePath)
                                                 if inputStream == nil {
                                                     stringMaker.Delete(0, stringMaker.Length())
                                                     panic(errors.New(fmt.Sprint(fmt.Sprint(stringMaker.Append("Unable to obtain: ").Append(resource)))))
@@ -135,7 +135,7 @@ func (this *ResourceUtil) GetResourceAsStreamAtStart(resource string, startIndex
         var stringMaker *StringMaker = NewStringMaker(); _ = stringMaker
         var index int = strings.Index(resource, string(CommonSeps_GetInstance().COLON)); _ = index
         var resourcePath string = resource[index + startIndex:]; _ = resourcePath
-        var inputStream IInputStream = reflect.TypeOf(resource).GetResourceAsStream(resourcePath); _ = inputStream
+        var inputStream IInputStream = Java_GetClassLoader(reflect.TypeOf(resource)).GetResourceAsStream(resourcePath); _ = inputStream
         if inputStream != nil {
             return inputStream
         }

@@ -130,14 +130,14 @@ func (this *AbSqlTable) DropTable() string {
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
-                this.LogUtil.Put(fmt.Sprint(this.FAILED_SQL_STATEMENT) + sqlStatement, this, this.METHOD_DROP_TABLE, e)
+                this.LogUtil.Put(this.FAILED_SQL_STATEMENT + sqlStatement, this, this.METHOD_DROP_TABLE, e)
             }
             tryControl1, tryResult1 = 1, "Failed to Drop " + this.TableName + " table."; return
                 }
             }()
             this.ExecuteSQLStatement(sqlStatement)
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.PutF(fmt.Sprint(this.SUCCESS_SQL_STATEMENT) + sqlStatement, this, this.METHOD_DROP_TABLE)
+                this.LogUtil.PutF(this.SUCCESS_SQL_STATEMENT + sqlStatement, this, this.METHOD_DROP_TABLE)
             }
             tryControl1, tryResult1 = 1, this.TableName + this.DROPPED_SUCCESS; return
             return

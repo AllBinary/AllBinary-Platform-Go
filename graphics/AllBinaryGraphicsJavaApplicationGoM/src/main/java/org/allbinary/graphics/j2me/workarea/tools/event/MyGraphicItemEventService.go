@@ -61,13 +61,13 @@ func NewMyGraphicItemEventService() *MyGraphicItemEventService {
 
 // synchronized
 func MyGraphicItemEventService_AddListener(listener MyGraphicItemEventListener) {
-        MyGraphicItemEventService_ListenerList.Add(any(reflect.TypeOf(listener)).(reflect.Type), any(listener).(*EventListener))
+        MyGraphicItemEventService_ListenerList.Add(func() reflect.Type { value := any(reflect.TypeOf(listener)); if value == nil { var zero reflect.Type; return zero }; return value.(reflect.Type) }(), func() *EventListener { value := any(listener); if value == nil { var zero *EventListener; return zero }; return value.(*EventListener) }())
 }
 
 
 // synchronized
 func MyGraphicItemEventService_RemoveListener(listener MyGraphicItemEventListener) {
-        MyGraphicItemEventService_ListenerList.Remove(any(reflect.TypeOf(listener)).(reflect.Type), any(listener).(*EventListener))
+        MyGraphicItemEventService_ListenerList.Remove(func() reflect.Type { value := any(reflect.TypeOf(listener)); if value == nil { var zero reflect.Type; return zero }; return value.(reflect.Type) }(), func() *EventListener { value := any(listener); if value == nil { var zero *EventListener; return zero }; return value.(*EventListener) }())
 }
 
 
@@ -78,15 +78,15 @@ func MyGraphicItemEventService_Fire(evt *MyGraphicItemEvent) {
         for i := int(0); i < len(listeners); i += 2 {
             if listeners[i] == reflect.TypeOf(listeners[i + 1]) {
                 if strings.Compare(evt.GetCommand(), MyGraphicItemEventService_SELECT) == 0 {
-                    (any(listeners[i + 1]).(MyGraphicItemEventListener)).Highlight(evt)
+                    (func() MyGraphicItemEventListener { value := any(listeners[i + 1]); if value == nil { var zero MyGraphicItemEventListener; return zero }; return value.(MyGraphicItemEventListener) }()).Highlight(evt)
                 } else if strings.Compare(evt.GetCommand(), MyGraphicItemEventService_DESELECT) == 0 {
-                    (any(listeners[i + 1]).(MyGraphicItemEventListener)).Deselect(evt)
+                    (func() MyGraphicItemEventListener { value := any(listeners[i + 1]); if value == nil { var zero MyGraphicItemEventListener; return zero }; return value.(MyGraphicItemEventListener) }()).Deselect(evt)
                 } else if strings.Compare(evt.GetCommand(), MyGraphicItemEventService_DELETE) == 0 {
-                    (any(listeners[i + 1]).(MyGraphicItemEventListener)).Delete(evt)
+                    (func() MyGraphicItemEventListener { value := any(listeners[i + 1]); if value == nil { var zero MyGraphicItemEventListener; return zero }; return value.(MyGraphicItemEventListener) }()).Delete(evt)
                 } else if strings.Compare(evt.GetCommand(), MyGraphicItemEventService_DUPLICATE) == 0 {
-                    (any(listeners[i + 1]).(MyGraphicItemEventListener)).Duplicate(evt)
+                    (func() MyGraphicItemEventListener { value := any(listeners[i + 1]); if value == nil { var zero MyGraphicItemEventListener; return zero }; return value.(MyGraphicItemEventListener) }()).Duplicate(evt)
                 } else if strings.Compare(evt.GetCommand(), MyGraphicItemEventService_ROTATE) == 0 {
-                    (any(listeners[i + 1]).(MyGraphicItemEventListener)).Rotate(evt)
+                    (func() MyGraphicItemEventListener { value := any(listeners[i + 1]); if value == nil { var zero MyGraphicItemEventListener; return zero }; return value.(MyGraphicItemEventListener) }()).Rotate(evt)
                 }
             }
         }

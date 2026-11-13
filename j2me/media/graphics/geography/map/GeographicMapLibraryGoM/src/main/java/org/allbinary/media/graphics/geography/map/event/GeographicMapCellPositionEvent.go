@@ -73,7 +73,7 @@ func (this *GeographicMapCellPositionEvent) SetGeographicMapCellPosition(geograp
 
 
 func (this *GeographicMapCellPositionEvent) GetGeographicMapCellPosition() IGeographicMapCellPosition {
-        return any(this.GeographicMapCellPosition).(IGeographicMapCellPosition)
+        return func() IGeographicMapCellPosition { value := any(this.GeographicMapCellPosition); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }()
 }
 
 

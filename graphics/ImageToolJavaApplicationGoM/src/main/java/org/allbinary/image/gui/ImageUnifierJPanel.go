@@ -169,7 +169,7 @@ func (this *ImageUnifierJPanel) UpdateImage_1() {
             var bufferedImageArray []*BufferedImage = this.GetImageProcessorInput().GetBufferedImageArray(); _ = bufferedImageArray
             var tempBufferedImageArray []*BufferedImage = make([]*BufferedImage, len(bufferedImageArray)); _ = tempBufferedImageArray
             for index := int(0); index < len(bufferedImageArray); index++ {
-                var indexedImageIcon *ImageIconUnique = any(this.ImageJList.GetModel().GetElementAt(index)).(*ImageIconUnique); _ = indexedImageIcon
+                var indexedImageIcon *ImageIconUnique = func() *ImageIconUnique { value := any(this.ImageJList.GetModel().GetElementAt(index)); if value == nil { var zero *ImageIconUnique; return zero }; return value.(*ImageIconUnique) }(); _ = indexedImageIcon
                 var bufferedImage *BufferedImage = ImageUtil_GetInstance().CreateBufferedImage(bufferedImageArray[indexedImageIcon.GetId()], this.ImageUnifierProperties.GetImageUnifierCell().GetWidth(), this.ImageUnifierProperties.GetImageUnifierCell().GetHeight(), false); _ = bufferedImage
                 tempBufferedImageArray[index] = bufferedImage
             }
@@ -221,7 +221,7 @@ func (this *ImageUnifierJPanel) UpdateImageWithFudgedImages() {
             var bufferedImageArray []*BufferedImage = this.GetImageProcessorInput().GetBufferedImageArray(); _ = bufferedImageArray
             var tempBufferedImageArray []*BufferedImage = make([]*BufferedImage, len(bufferedImageArray)); _ = tempBufferedImageArray
             for index := int(0); index < len(bufferedImageArray); index++ {
-                var indexedImageIcon *ImageIconUnique = any(this.ImageJList.GetModel().GetElementAt(index)).(*ImageIconUnique); _ = indexedImageIcon
+                var indexedImageIcon *ImageIconUnique = func() *ImageIconUnique { value := any(this.ImageJList.GetModel().GetElementAt(index)); if value == nil { var zero *ImageIconUnique; return zero }; return value.(*ImageIconUnique) }(); _ = indexedImageIcon
                 var bufferedImage *BufferedImage = ImageUtil_GetInstance().CreateBufferedImage(bufferedImageArray[indexedImageIcon.GetId()], this.ImageUnifierProperties.GetImageUnifierCell().GetWidth(), this.ImageUnifierProperties.GetImageUnifierCell().GetHeight(), false); _ = bufferedImage
                 tempBufferedImageArray[index] = bufferedImage
             }
@@ -342,12 +342,12 @@ func (this *ImageUnifierJPanel) InitComponents() {
         this.ColumnsJTextField.AddKeyListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *ImageUnifierJPanel) KeyPressed(evt IKeyEvent) {
+        func (this *ImageUnifierJPanel) KeyPressed(evt *KeyEvent) {
                 this.ColumnsJTextFieldKeyPressed(evt)
         }
             
 
-        func (this *ImageUnifierJPanel) KeyTyped(evt IKeyEvent) {
+        func (this *ImageUnifierJPanel) KeyTyped(evt *KeyEvent) {
                 this.ColumnsJTextFieldKeyTyped(evt)
         }
 */ NewKeyAdapter())
@@ -414,11 +414,11 @@ func (this *ImageUnifierJPanel) JButton2ActionPerformed(evt *ActionEvent) {
 }
 
 
-func (this *ImageUnifierJPanel) ColumnsJTextFieldKeyPressed(evt IKeyEvent) {
+func (this *ImageUnifierJPanel) ColumnsJTextFieldKeyPressed(evt *KeyEvent) {
 }
 
 
-func (this *ImageUnifierJPanel) ColumnsJTextFieldKeyTyped(evt IKeyEvent) {
+func (this *ImageUnifierJPanel) ColumnsJTextFieldKeyTyped(evt *KeyEvent) {
 }
 
 
@@ -477,9 +477,9 @@ func (this *ImageUnifierJPanel) JButton1ActionPerformed(evt *ActionEvent) {
 
 func (this *ImageUnifierJPanel) DownJButtonActionPerformed(evt *ActionEvent) {
         var index int = this.ImageJList.GetSelectedIndex(); _ = index
-        var defaultListModel *DefaultListModel = any(this.ImageJList.GetModel()).(*DefaultListModel); _ = defaultListModel
+        var defaultListModel *DefaultListModel = func() *DefaultListModel { value := any(this.ImageJList.GetModel()); if value == nil { var zero *DefaultListModel; return zero }; return value.(*DefaultListModel) }(); _ = defaultListModel
         if index >= 0 && index + 1 < defaultListModel.Size() {
-            var indexedImageIcon *ImageIconUnique = any(defaultListModel.Remove(index)).(*ImageIconUnique); _ = indexedImageIcon
+            var indexedImageIcon *ImageIconUnique = func() *ImageIconUnique { value := any(defaultListModel.Remove(index)); if value == nil { var zero *ImageIconUnique; return zero }; return value.(*ImageIconUnique) }(); _ = indexedImageIcon
             defaultListModel.InsertElementAt(indexedImageIcon, index + 1)
             this.ImageJList.SetSelectedIndex(index + 1)
             this.UpdateImage()
@@ -490,8 +490,8 @@ func (this *ImageUnifierJPanel) DownJButtonActionPerformed(evt *ActionEvent) {
 func (this *ImageUnifierJPanel) UpJButtonActionPerformed(evt *ActionEvent) {
         var index int = this.ImageJList.GetSelectedIndex(); _ = index
         if index > 0 {
-            var defaultListModel *DefaultListModel = any(this.ImageJList.GetModel()).(*DefaultListModel); _ = defaultListModel
-            var indexedImageIcon *ImageIconUnique = any(defaultListModel.Remove(index)).(*ImageIconUnique); _ = indexedImageIcon
+            var defaultListModel *DefaultListModel = func() *DefaultListModel { value := any(this.ImageJList.GetModel()); if value == nil { var zero *DefaultListModel; return zero }; return value.(*DefaultListModel) }(); _ = defaultListModel
+            var indexedImageIcon *ImageIconUnique = func() *ImageIconUnique { value := any(defaultListModel.Remove(index)); if value == nil { var zero *ImageIconUnique; return zero }; return value.(*ImageIconUnique) }(); _ = indexedImageIcon
             defaultListModel.InsertElementAt(indexedImageIcon, index - 1)
             this.ImageJList.SetSelectedIndex(index - 1)
             this.UpdateImage()
@@ -500,11 +500,11 @@ func (this *ImageUnifierJPanel) UpJButtonActionPerformed(evt *ActionEvent) {
 
 
 func (this *ImageUnifierJPanel) JButtonOrderActionPerformed(evt *ActionEvent) {
-        var defaultListModel *DefaultListModel = any(this.ImageJList.GetModel()).(*DefaultListModel); _ = defaultListModel
+        var defaultListModel *DefaultListModel = func() *DefaultListModel { value := any(this.ImageJList.GetModel()); if value == nil { var zero *DefaultListModel; return zero }; return value.(*DefaultListModel) }(); _ = defaultListModel
         var size int = defaultListModel.Size(); _ = size
         var last int = size - 1; _ = last
         for index := int(last); index >= 0; index-- {
-            var indexedImageIcon *ImageIconUnique = any(defaultListModel.Remove(last)).(*ImageIconUnique); _ = indexedImageIcon
+            var indexedImageIcon *ImageIconUnique = func() *ImageIconUnique { value := any(defaultListModel.Remove(last)); if value == nil { var zero *ImageIconUnique; return zero }; return value.(*ImageIconUnique) }(); _ = indexedImageIcon
             defaultListModel.InsertElementAt(indexedImageIcon, last - index)
         }
         if size > 0 {

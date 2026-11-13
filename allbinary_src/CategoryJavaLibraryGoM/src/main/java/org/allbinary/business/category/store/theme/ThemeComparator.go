@@ -56,8 +56,8 @@ func NewThemeComparator() *ThemeComparator {
 
 
 func (this *ThemeComparator) Compare(anyType any, object2 any) int {
-        var string_ string = any(anyType).(string); _ = string_
-        var string2 string = any(object2).(string); _ = string2
+        var string_ string = func() string { value := any(anyType); if value == nil { var zero string; return zero }; return value.(string) }(); _ = string_
+        var string2 string = func() string { value := any(object2); if value == nil { var zero string; return zero }; return value.(string) }(); _ = string2
         return strings.Compare(string_, string2)
 }
 

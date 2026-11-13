@@ -96,7 +96,7 @@ func (this *AbXslHelper) Translate_3(xsltFilePath string, xmlFilePath string) st
             panic(e)
                 }
             }()
-            var outputStream *strings.Builder = &strings.Builder{}; _ = outputStream
+            var outputStream *ByteArrayOutputStream = NewByteArrayOutputStream(); _ = outputStream
             tryControl1, tryResult1 = 1, fmt.Sprint(XslHelper_GetInstance().Translate(NewStreamSource(xsltFilePath), NewStreamSource(xmlFilePath), NewStreamResult(outputStream)).(IOutputStream)); return
             return
         }(); tryControl1 == 1 {

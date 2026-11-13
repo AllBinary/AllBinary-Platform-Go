@@ -80,20 +80,20 @@ func NewNameSpaceRequestParam(nameSpace string, value string) *NameSpaceRequestP
         var index int = 0; _ = index
         var size int = nameSpaceWithPropertiesVector.Size(); _ = size
         for index < size {
-            var nameSpaceWithProperties string = any(nameSpaceWithPropertiesVector.Get(Java_PostIncrement(&index))).(string); _ = nameSpaceWithProperties
+            var nameSpaceWithProperties string = func() string { value := any(nameSpaceWithPropertiesVector.Get(Java_PostIncrement(&index))); if value == nil { var zero string; return zero }; return value.(string) }(); _ = nameSpaceWithProperties
             list.Clear()
             var nameSpaceAndPropertiesVector IBasicArrayList = nameSpaceAndPropertiesTokenizer.GetTokensFromString(nameSpaceWithProperties, list); _ = nameSpaceAndPropertiesVector
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTPREQUEST) {
                 this.LogUtil.PutF("\nPackageName and PackageName Properties Tokens: " + fmt.Sprint(nameSpaceAndPropertiesVector), this, "NameSpaceRequestParam()")
             }
             if nameSpaceAndPropertiesVector.Size() > 0 {
-                var packageName string = any(nameSpaceAndPropertiesVector.Get(0)).(string); _ = packageName
+                var packageName string = func() string { value := any(nameSpaceAndPropertiesVector.Get(0)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = packageName
                 if packageName == "" {
                     panic(errors.New(fmt.Sprint("Package Name Is Null")))
                 }
                 this.NameSpaceVector.Add(packageName)
                 if nameSpaceAndPropertiesVector.Size() > 1 {
-                    var properties string = any(nameSpaceAndPropertiesVector.Get(1)).(string); _ = properties
+                    var properties string = func() string { value := any(nameSpaceAndPropertiesVector.Get(1)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = properties
                     var packagePropertiesHashMap *HashMap = this.GeneratePackagePropertiesHashMap(properties); _ = packagePropertiesHashMap
                     this.NameSpacePropertiesHashMap.Put(fmt.Sprint(packageIndex), packagePropertiesHashMap)
                 }
@@ -116,7 +116,7 @@ func (this *NameSpaceRequestParam) GetPackages() IBasicArrayList {
 
 
 func (this *NameSpaceRequestParam) GetPackageProperties(packageIndex int) *HashMap {
-        var packagePropertiesHashMap *HashMap = any(this.NameSpacePropertiesHashMap.Get(fmt.Sprint(packageIndex))).(*HashMap); _ = packagePropertiesHashMap
+        var packagePropertiesHashMap *HashMap = func() *HashMap { value := any(this.NameSpacePropertiesHashMap.Get(fmt.Sprint(packageIndex))); if value == nil { var zero *HashMap; return zero }; return value.(*HashMap) }(); _ = packagePropertiesHashMap
         if packagePropertiesHashMap == nil {
             packagePropertiesHashMap = StdUtil_GetInstance().CreateHashMap()
         }
@@ -145,14 +145,14 @@ func (this *NameSpaceRequestParam) GeneratePackagePropertiesHashMap(properties s
         var index int = 0; _ = index
         var size int = propertyVector.Size(); _ = size
         for index < size {
-            var property string = any(propertyVector.Get(index)).(string); _ = property
+            var property string = func() string { value := any(propertyVector.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = property
             list.Clear()
             var propertyNameValueVector IBasicArrayList = propertyTokenizer.GetTokensFromString(property, list); _ = propertyNameValueVector
             var index2 int = 0; _ = index2
             for index2 < propertyNameValueVector.Size() {
-                var propertyName string = any(propertyNameValueVector.Get(Java_PostIncrement(&index2))).(string); _ = propertyName
+                var propertyName string = func() string { value := any(propertyNameValueVector.Get(Java_PostIncrement(&index2))); if value == nil { var zero string; return zero }; return value.(string) }(); _ = propertyName
                 if propertyNameValueVector.Size() > 1 {
-                    var propertyValue string = any(propertyNameValueVector.Get(Java_PostIncrement(&index2))).(string); _ = propertyValue
+                    var propertyValue string = func() string { value := any(propertyNameValueVector.Get(Java_PostIncrement(&index2))); if value == nil { var zero string; return zero }; return value.(string) }(); _ = propertyValue
                     if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTPREQUEST) {
                         this.LogUtil.PutF("\nProperty Name: " + propertyName + "\nProperty Value: " + propertyValue, this, "generatePackagePropertiesHashMap()")
                     }

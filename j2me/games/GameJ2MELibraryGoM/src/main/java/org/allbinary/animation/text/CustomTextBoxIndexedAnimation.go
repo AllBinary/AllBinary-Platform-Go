@@ -87,7 +87,7 @@ func (this *CustomTextBoxIndexedAnimation) SetTextWithOnMeasure(text string, tex
 
 
 func (this *CustomTextBoxIndexedAnimation) UpdateMeasurement(graphics IGraphics) {
-        var font Font = graphics.GetFont(); _ = font
+        var font *Font = graphics.GetFont(); _ = font
         this.TextChangeListener.OnMeasure()
         this.TextChangeListener = TextChangeListener_GetInstance()
 }
@@ -123,5 +123,10 @@ func (this *CustomTextBoxIndexedAnimation) PaintXY(graphics IGraphics, x int, y 
 
 
 func (this *CustomTextBoxIndexedAnimation) PaintThreedXYZ(graphics IGraphics, x int, y int, z int) {
+}
+
+
+func (this *CustomTextBoxIndexedAnimation) GetWidth() int {
+        return this.IndexedAnimation.GetWidth()
 }
 

@@ -70,8 +70,8 @@ func (this *DeleteFileValidationView) GetFormData() {
         if hashMap == nil {
             panic(errors.New(fmt.Sprint("No Request Params Found")))
         }
-        this.Id = any(hashMap.Get(this.BasicItemData.ID)).(string)
-        this.DownloadItemId = any(hashMap.Get(DownloadItemData_ID)).(string)
+        this.Id = func() string { value := any(hashMap.Get(this.BasicItemData.ID)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.DownloadItemId = func() string { value := any(hashMap.Get(DownloadItemData_ID)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
@@ -84,7 +84,7 @@ func (this *DeleteFileValidationView) IsValid() bool {
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
-            if this.Id == nil || !StringValidationUtil_GetInstance().IsNumber(this.Id) {
+            if this.Id == "" || !StringValidationUtil_GetInstance().IsNumber(this.Id) {
                 tryControl1, tryResult1 = 1, false; return
             }
             var inventoryEntity *InventoryEntity = InventoryEntityFactory_GetInstance().GetInventoryEntityInstance(); _ = inventoryEntity
@@ -126,7 +126,7 @@ func (this *DeleteFileValidationView) ValidationInfo() string {
                 }
             }()
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-            if this.Id == nil || !StringValidationUtil_GetInstance().IsNumber(this.Id) {
+            if this.Id == "" || !StringValidationUtil_GetInstance().IsNumber(this.Id) {
                 stringBuffer.Append("Id is not valid.<br />")
             }
             if InventoryEntityFactory_GetInstance().GetInventoryEntityInstance().GetItem(this.Id) == nil {
@@ -146,5 +146,11 @@ func (this *DeleteFileValidationView) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+}
+
+
+// throws Exception
+func (this *DeleteFileValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.DownloadableInventoryItemView.GetTransformInfoInterface()
 }
 

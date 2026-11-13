@@ -45,7 +45,7 @@ var _ = unicode.IsDigit
 type CapitalEventHandlerFactory struct {
 }
 
-var CapitalEventHandlerFactory_CapitalEventHandlerArray []*CapitalEventHandler
+var CapitalEventHandlerFactory_CapitalEventHandlerArray []*CapitalEventHandler = make([]*CapitalEventHandler, 10)
 
 func NewCapitalEventHandlerFactory() *CapitalEventHandlerFactory {
     this := &CapitalEventHandlerFactory{}
@@ -54,7 +54,6 @@ func NewCapitalEventHandlerFactory() *CapitalEventHandlerFactory {
 
 
 func init() {
-        CapitalEventHandlerFactory_CapitalEventHandlerArray = make([]*CapitalEventHandler, 10)
         for index := int(len(CapitalEventHandlerFactory_CapitalEventHandlerArray) - 1); index >= 0; index-- {
             CapitalEventHandlerFactory_CapitalEventHandlerArray[index] = NewCapitalEventHandler()
         }
@@ -62,7 +61,8 @@ func init() {
 
 
 func CapitalEventHandlerFactory_GetInstance(groupInterface *Group) *CapitalEventHandler {
-        return CapitalEventHandlerFactory_CapitalEventHandlerArray[int(groupInterface.GetGroupId())]
+        var groupId int = int(groupInterface.GetGroupId()); _ = groupId
+        return CapitalEventHandlerFactory_CapitalEventHandlerArray[groupId]
 }
 
 

@@ -101,7 +101,7 @@ func (this *AbeLicenseInterfaceFactory) Get(abeClientInformation AbeClientInform
             var licenseClient *AbeLicenseClient = NewAbeLicenseClient(); _ = licenseClient
             this.AbeLicenseInterface = licenseClient.Get(abeClientInformation)
             if this.AbeLicenseInterface != nil {
-                this.LogUtil.PutF("Default Key: " + fmt.Sprint(this.AbeLicenseInterface.GetKey(AbeClientInformationData_GetInstance().KEY)), this, this.CommonStrings.GET)
+                this.LogUtil.PutF("Default Key: " + this.AbeLicenseInterface.GetKey(AbeClientInformationData_GetInstance().KEY), this, this.CommonStrings.GET)
             }
             tryControl1, tryResult1 = 1, this.AbeLicenseInterface; return
             return

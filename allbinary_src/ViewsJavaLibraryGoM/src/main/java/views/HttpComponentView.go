@@ -64,6 +64,7 @@ type IHttpComponentView interface {
     ToXmlDoc() *Document
     GetDoc() *Document
     View() string
+    GetTransformInfoInterface() TransformInfoInterface
 }
 
 func (this *HttpComponentView) HttpComponentView_() *HttpComponentView {
@@ -128,7 +129,7 @@ func (this *HttpComponentView) ToXmlDoc() *Document {
             }()
             var size int = this.DomNodeInterfaceVector.Size(); _ = size
             for index := int(0); index < size; index++ {
-                var domNodeInterface DomNodeInterface = any(this.DomNodeInterfaceVector.Get(index)).(DomNodeInterface); _ = domNodeInterface
+                var domNodeInterface DomNodeInterface = func() DomNodeInterface { value := any(this.DomNodeInterfaceVector.Get(index)); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }(); _ = domNodeInterface
                 this.TransformDocumentInterface.GetBaseNode().AppendChild(domNodeInterface.ToXmlNode(this.TransformDocumentInterface.GetDoc()))
             }
             tryControl1, tryResult1 = 1, this.GetTransformDocumentInterface().GetDoc(); return
@@ -176,5 +177,11 @@ func (this *HttpComponentView) View() string {
             return tryResult1
         }
         panic("unreachable")
+}
+
+
+// throws Exception
+func (this *HttpComponentView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.TransformInfoHttpComposite.GetTransformInfoInterface()
 }
 

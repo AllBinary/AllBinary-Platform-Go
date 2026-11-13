@@ -77,7 +77,7 @@ func (this *PaymentProcessTag) Process() string {
             var anyType any = NewPaymentProcessHelperFactory().GetInstance(this.GetPropertiesHashMap(), this.PageContext); _ = anyType
             var helperClass reflect.Type = reflect.TypeOf(anyType); _ = helperClass
             var method *Method = helperClass.GetMethod(this.CommonStrings.PROCESS, nil); _ = method
-            var result string = any(method.Invoke(anyType, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(anyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -99,7 +99,7 @@ func (this *PaymentProcessTag) DoStartTag() int {
                 }
             }()
             if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0 || strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.AUTHORIZEORDERANDEVALBODY) == 0 || strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0 {
-                this.PageContext.GetOut().Print(fmt.Sprint(this.Process()) + "<br />")
+                this.PageContext.GetOut().Print(this.Process() + "<br />")
                 if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0 {
                     tryControl1, tryResult1 = 1, this.SKIP_BODY; return
                 } else {

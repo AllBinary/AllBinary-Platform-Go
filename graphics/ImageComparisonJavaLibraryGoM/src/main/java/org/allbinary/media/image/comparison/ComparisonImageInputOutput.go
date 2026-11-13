@@ -66,7 +66,7 @@ func NewComparisonImageInputOutput() *ComparisonImageInputOutput {
 func (this *ComparisonImageInputOutput) Save_1(frame int64) {
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
         if frame > 0 {
-            var imageComparisonResultFrameCacheable *ImageComparisonResultFrameCacheable = any((any(ImageComparisonResultCacheSingleton_GetInstance()).(AutomaticCacheInterface)).Get(frame)).(*ImageComparisonResultFrameCacheable); _ = imageComparisonResultFrameCacheable
+            var imageComparisonResultFrameCacheable *ImageComparisonResultFrameCacheable = func() *ImageComparisonResultFrameCacheable { value := any((func() AutomaticCacheInterface { value := any(ImageComparisonResultCacheSingleton_GetInstance()); if value == nil { var zero AutomaticCacheInterface; return zero }; return value.(AutomaticCacheInterface) }()).Get(frame)); if value == nil { var zero *ImageComparisonResultFrameCacheable; return zero }; return value.(*ImageComparisonResultFrameCacheable) }(); _ = imageComparisonResultFrameCacheable
             if imageComparisonResultFrameCacheable != nil {
                 var imageComparisonResult *ImageComparisonResult = imageComparisonResultFrameCacheable.GetImageComparisonResult(); _ = imageComparisonResult
                 this.Save(imageComparisonResult, imageComparisonResultFrameCacheable.GetFrame())

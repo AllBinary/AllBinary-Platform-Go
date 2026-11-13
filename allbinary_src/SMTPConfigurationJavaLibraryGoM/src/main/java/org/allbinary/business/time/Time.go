@@ -81,7 +81,7 @@ func NewTime(args ...any) *Time {
 func NewTime_1(time string) *Time {
     this := &Time{}
     this.initFields()
-        this.TimeLong = int64(time)
+        this.TimeLong = Java_ParseLong(time)
     return this
 }
 

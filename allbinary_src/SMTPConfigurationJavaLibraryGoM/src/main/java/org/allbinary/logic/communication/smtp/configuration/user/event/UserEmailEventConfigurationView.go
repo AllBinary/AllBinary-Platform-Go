@@ -77,7 +77,7 @@ func NewUserEmailEventConfigurationView_1(node *Node) *UserEmailEventConfigurati
         hashMap.Put(UserEmailEventConfigurationData_NAME, name)
         var eventListenerClassPath string = DomNodeHelper_GetTextNodeValue(UserEmailEventConfigurationData_LISTENER_CLASSPATH, childNodeList); _ = eventListenerClassPath
         hashMap.Put(UserEmailEventConfigurationData_LISTENER_CLASSPATH, eventListenerClassPath)
-        this.SetUserEmailEventConfigurationInterface(any(NewUserEmailEventConfiguration(hashMap)).(UserEmailEventConfigurationInterface))
+        this.SetUserEmailEventConfigurationInterface(func() UserEmailEventConfigurationInterface { value := any(NewUserEmailEventConfiguration(hashMap)); if value == nil { var zero UserEmailEventConfigurationInterface; return zero }; return value.(UserEmailEventConfigurationInterface) }())
     return this
 }
 

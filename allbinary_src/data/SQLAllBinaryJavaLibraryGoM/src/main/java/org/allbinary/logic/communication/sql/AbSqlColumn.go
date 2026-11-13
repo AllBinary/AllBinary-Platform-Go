@@ -102,7 +102,7 @@ func (this *AbSqlColumn) GetLargestIntegerInColumnWhere(columnName string, key s
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
-                this.LogUtil.Put(fmt.Sprint(this.FAILED_SQL_STATEMENT) + sqlStatement, this, this.METHOD_GET_LARGETS_INTEGER_IN_COLUMN, e)
+                this.LogUtil.Put(this.FAILED_SQL_STATEMENT + sqlStatement, this, this.METHOD_GET_LARGETS_INTEGER_IN_COLUMN, e)
             }
             tryControl1, tryResult1 = 1, this.INVALID_RESULT; return
                 }
@@ -147,7 +147,7 @@ func (this *AbSqlColumn) GetColumn(columnName string) IBasicArrayList {
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
-                this.LogUtil.Put(fmt.Sprint(this.FAILED_SQL_STATEMENT) + sqlStatement, this, this.METHOD_GET_COLUMN, e)
+                this.LogUtil.Put(this.FAILED_SQL_STATEMENT + sqlStatement, this, this.METHOD_GET_COLUMN, e)
             }
             tryControl1, tryResult1 = 1, column; return
                 }
@@ -195,7 +195,7 @@ func (this *AbSqlColumn) GetColumnWhere(columnName string, key string, value str
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
-                this.LogUtil.Put(fmt.Sprint(this.FAILED_SQL_STATEMENT) + sqlStatement, this, this.METHOD_GET_COLUMN_WHERE, e)
+                this.LogUtil.Put(this.FAILED_SQL_STATEMENT + sqlStatement, this, this.METHOD_GET_COLUMN_WHERE, e)
             }
             tryControl1, tryResult1 = 1, column; return
                 }

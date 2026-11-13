@@ -75,11 +75,11 @@ func (this *CommandTextItemArrayFactory) GetInstance(vector any, backgroundBasic
         }
         var command ICommand; _ = command
         for index := int(0); index < size; index++ {
-            command = any(vectorUtil.ElementAt(vector, index)).(ICommand)
+            command = func() ICommand { value := any(vectorUtil.ElementAt(vector, index)); if value == nil { var zero ICommand; return zero }; return value.(ICommand) }()
             if command.GetPriority() < priorityLimit {
-                var aBoolean bool = any(this.VisitorInterface.Visit(command)).(bool); _ = aBoolean
+                var aBoolean bool = func() bool { value := any(this.VisitorInterface.Visit(command)); if value == nil { var zero bool; return zero }; return value.(bool) }(); _ = aBoolean
                 if aBoolean {
-                    textItem = NewCommandTextItem(command, ImageItem_LAYOUT_DEFAULT, StringUtil_GetInstance().EMPTY_STRING, backgroundBasicColor, foregroundBasicColor)
+                    textItem = NewCommandTextItem(command, LcduiImageItem_LAYOUT_DEFAULT, StringUtil_GetInstance().EMPTY_STRING, backgroundBasicColor, foregroundBasicColor)
                     this.List.Add(textItem)
                 }
             }
@@ -87,7 +87,7 @@ func (this *CommandTextItemArrayFactory) GetInstance(vector any, backgroundBasic
         var textItemArray []IABCustomItem = make([]IABCustomItem, this.List.Size()); _ = textItemArray
         var size2 int = len(textItemArray); _ = size2
         for index := int(0); index < size2; index++ {
-            textItemArray[index] = any(this.List.BasicArrayList_().ObjectArray[index]).(IABCustomItem)
+            textItemArray[index] = func() IABCustomItem { value := any(this.List.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IABCustomItem; return zero }; return value.(IABCustomItem) }()
         }
         return textItemArray
 }

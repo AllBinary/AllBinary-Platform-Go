@@ -81,7 +81,7 @@ func (this *OrderHistoryTag) SetOrderStatus() string {
             var anyType any = NewOrderHistoryHelperFactory().GetInstance(this.GetPropertiesHashMap(), this.PageContext); _ = anyType
             var helperClass reflect.Type = reflect.TypeOf(anyType); _ = helperClass
             var method *Method = helperClass.GetMethod("setOrderStatus", nil); _ = method
-            var result string = any(method.Invoke(anyType, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(anyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -104,13 +104,13 @@ func (this *OrderHistoryTag) DoStartTag() int {
             }()
             this.SetName("Basic Order History View")
             this.SetObjectFile("views.generic.order.history.ValidationView")
-            if this.GetCommand() != nil {
+            if this.GetCommand() != "" {
                 if strings.Compare(this.GetCommand(), OrderHistoryData_SETSTATUS) == 0 {
                     this.GetPropertiesHashMap().Put(OrderHistoryData_STATUS, this.Status)
                     this.PageContext.GetOut().Print(this.SetOrderStatus())
                 } else if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.VIEW) == 0 {
                 } else {
-                    panic(errors.New(fmt.Sprint("No Such View Command: " + fmt.Sprint(this.GetCommand()))))
+                    panic(errors.New(fmt.Sprint("No Such View Command: " + this.GetCommand())))
                 }
                 tryControl1, tryResult1 = 1, this.StoreValidationTransformTag.DoStartTag(); return
             }

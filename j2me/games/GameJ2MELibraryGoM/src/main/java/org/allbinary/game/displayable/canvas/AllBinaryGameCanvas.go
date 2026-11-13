@@ -168,7 +168,7 @@ type IAllBinaryGameCanvas interface {
     PostInitTouch()
     InitCommands(cmdListener CommandListener)
     AddCommands()
-    ItemStateChanged(item IItem)
+    ItemStateChanged(item ILcduiItem)
     UpdateScreenButtonPaintable()
     UpdateScreenButtonPaintable2()
     GetLayerManager() IAllBinaryGameLayerManager
@@ -290,6 +290,8 @@ type IAllBinaryGameCanvas interface {
     IsSingleThread() bool
     IsRunningInAnotherThread() bool
     GetType() int
+    GetTitle() string
+    IsPaused() bool
 }
 
 func (this *AllBinaryGameCanvas) AllBinaryGameCanvas_() *AllBinaryGameCanvas {
@@ -414,15 +416,15 @@ func (this *AllBinaryGameCanvas) UpdateMeasurement(graphics IGraphics) {
             this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CanvasStrings.ON_DISPLAY_CHANGE_EVENT, e)
                 }
             }()
-            var font Font = graphics.GetFont(); _ = font
+            var font *Font = graphics.GetFont(); _ = font
             this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.CommonStrings.START).Append(this.CanvasStrings.FD_WIDTH).Appendint(MyFontProcessor_DefaultCharWidth(font)).Append(this.CanvasStrings.FD_HEIGHT).Appendint(font.GetHeight())), this, this.CanvasStrings.UPDATE_MEASUREMENT)
             this.FontHeightP = font.GetHeight()
             this.MyFormUtil.UpdateMeasurement(graphics)
             var popupMenuRectangle *Rectangle = this.MyFormUtil.GetPopupMenuRectangle(); _ = popupMenuRectangle
-            var basicPopupMenuPaintable *BasicPopupMenuPaintable = (any(this.GetOpenMenuPaintable()).(*BasicPopupMenuPaintable)); _ = basicPopupMenuPaintable
+            var basicPopupMenuPaintable *BasicPopupMenuPaintable = (func() *BasicPopupMenuPaintable { value := any(this.GetOpenMenuPaintable()); if value == nil { var zero *BasicPopupMenuPaintable; return zero }; return value.(*BasicPopupMenuPaintable) }()); _ = basicPopupMenuPaintable
             basicPopupMenuPaintable.Init(popupMenuRectangle)
             if this.GetPopupMenuInputProcessor() != NoMenuInputProcessor_GetInstance() {
-                var popupMenuInputProcessor *PopupMenuInputProcessor = (any(this.GetPopupMenuInputProcessor()).(*PopupMenuInputProcessor)); _ = popupMenuInputProcessor
+                var popupMenuInputProcessor *PopupMenuInputProcessor = (func() *PopupMenuInputProcessor { value := any(this.GetPopupMenuInputProcessor()); if value == nil { var zero *PopupMenuInputProcessor; return zero }; return value.(*PopupMenuInputProcessor) }()); _ = popupMenuInputProcessor
                 popupMenuInputProcessor.Init(popupMenuRectangle)
             }
             this.MyFontProcessor = MyFontProcessor_GetInstance()
@@ -540,7 +542,7 @@ func (this *AllBinaryGameCanvas) InitMenu2() {
         var scrollSelectionForm IScrollSelectionForm = this.GetMenuForm(); _ = scrollSelectionForm
         var features *Features = Features_GetInstance(); _ = features
         if features.IsFeature(this.TouchFeatureFactory.TOUCH_ENABLED) {
-            this.MainMenuInputProcessor = NewPopupCommandFormInputProcessor(NewBasicArrayListD(), -1, this, scrollSelectionForm, any(this.GetPopupMenuInputProcessor()).(*PopupMenuInputProcessor))
+            this.MainMenuInputProcessor = NewPopupCommandFormInputProcessor(NewBasicArrayListD(), -1, this, scrollSelectionForm, func() *PopupMenuInputProcessor { value := any(this.GetPopupMenuInputProcessor()); if value == nil { var zero *PopupMenuInputProcessor; return zero }; return value.(*PopupMenuInputProcessor) }())
         } else {
         }
         this.SetMenuInputProcessor(this.GetPopupMenuInputProcessor())
@@ -852,7 +854,7 @@ func (this *AllBinaryGameCanvas) AddCommands() {
 }
 
 
-func (this *AllBinaryGameCanvas) ItemStateChanged(item IItem) {
+func (this *AllBinaryGameCanvas) ItemStateChanged(item ILcduiItem) {
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -866,9 +868,9 @@ func (this *AllBinaryGameCanvas) ItemStateChanged(item IItem) {
             if func() bool { _, ok := any(item).(IChoiceGroup); return ok }() {
                 var gameFeatureUtil *GameFeatureUtil = GameFeatureUtil_GetInstance(); _ = gameFeatureUtil
                 if gameFeatureUtil.IsExclusive(itemLabel) {
-                    gameFeatureUtil.UpdateExclusiveForChoiceGroup(any(item).(IChoiceGroup))
+                    gameFeatureUtil.UpdateExclusiveForChoiceGroup(func() IChoiceGroup { value := any(item); if value == nil { var zero IChoiceGroup; return zero }; return value.(IChoiceGroup) }())
                 } else {
-                    gameFeatureUtil.UpdateMultiple(any(item).(IChoiceGroup))
+                    gameFeatureUtil.UpdateMultiple(func() IChoiceGroup { value := any(item); if value == nil { var zero IChoiceGroup; return zero }; return value.(IChoiceGroup) }())
                 }
             }
             this.SensorGameUpdateProcessor.Process(this.GameLayerManager)
@@ -996,7 +998,7 @@ func (this *AllBinaryGameCanvas) RemoveAllGameKeyInputListeners() {
 func (this *AllBinaryGameCanvas) RemoveAllGameKeyInputListeners2() {
         this.LogUtil.PutF("Remove PlayerInput Listeners", this, "removeAllGameKeyInputListeners")
         for index := int(this.LocalPlayerGameInputList.Size() - 1); index >= 0; index-- {
-            var playerGameInput IPlayerGameInput = any(this.LocalPlayerGameInputList.Get(index)).(IPlayerGameInput); _ = playerGameInput
+            var playerGameInput IPlayerGameInput = func() IPlayerGameInput { value := any(this.LocalPlayerGameInputList.Get(index)); if value == nil { var zero IPlayerGameInput; return zero }; return value.(IPlayerGameInput) }(); _ = playerGameInput
             this.RemoveKeyInputListener(playerGameInput)
             playerGameInput.RemoveNonAIInputGameKeyEvents()
         }
@@ -1109,7 +1111,7 @@ func (this *AllBinaryGameCanvas) BuildGame2() {
         PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append(this.GameInputStrings.ENABLE_PLAYER_GAME_INPUTS).Appendint(this.LocalPlayerGameInputList.Size())), this, this.BUILD_GAME)
         var playerGameInput IPlayerGameInput; _ = playerGameInput
         for index := int(this.LocalPlayerGameInputList.Size() - 1); index >= 0; index-- {
-            playerGameInput = any(this.LocalPlayerGameInputList.Get(index)).(IPlayerGameInput)
+            playerGameInput = func() IPlayerGameInput { value := any(this.LocalPlayerGameInputList.Get(index)); if value == nil { var zero IPlayerGameInput; return zero }; return value.(IPlayerGameInput) }()
             PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append(this.GameInputStrings.ENABLE_PLAYER_GAME_INPUT).Append(fmt.Sprint(playerGameInput))), this, this.BUILD_GAME)
             playerGameInput.RemoveNonAIInputGameKeyEvents()
             this.AddKeyInputListener(playerGameInput)
@@ -1132,8 +1134,8 @@ func (this *AllBinaryGameCanvas) LoadState() {
         this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.LOAD)
         var hashtable *ABHashtable[any, any] = this.GetLoadStateHashtable(); _ = hashtable
         if hashtable != nil && hashtable.Size() > 0 {
-            var levelAsString string = any(hashtable.Get(any(GameInfo_LEVEL_NAME).(any))).(string); _ = levelAsString
-            var level int = int(fmt.Sprint(levelAsString)); _ = level
+            var levelAsString string = func() string { value := any(hashtable.Get(func() any { value := any(GameInfo_LEVEL_NAME); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero string; return zero }; return value.(string) }(); _ = levelAsString
+            var level int = int(Java_ParseInt(levelAsString)); _ = level
             var gameInfo *GameInfo = this.GameLayerManager.GetGameInfo(); _ = gameInfo
             gameInfo.SetCurrentLevel(level)
         }
@@ -1456,49 +1458,7 @@ func (this *AllBinaryGameCanvas) SetHighScore2(abeClientInformation AbeClientInf
             this.GetCustomCommandListener().CommandAction(GameCommandsFactory_GetInstance().SET_MENU_DISPLAYABLE, textBox)
         }
         if autoSubmit {
-            /* Java local class: move it out of the function
-type SaveHighScoreRunnable struct {
-    ProgressCanvas IProgressCanvas
-}
-
-// Implements Runnable
-
-
-func (this *SaveHighScoreRunnable) initFields() {
-                this.ProgressCanvas = ProgressCanvasFactory_GetInstance()
-}
-
-func NewSaveHighScoreRunnable() *SaveHighScoreRunnable {
-    this := &SaveHighScoreRunnable{}
-    this.initFields()
-    return this
-}
-            
-
-            func (this *AllBinaryGameCanvas) Run() {
-                    var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
-                    if tryControl1 := func() (tryControl1 int) {
-                        defer func() {
-                            if recovered := recover(); recovered != nil {
-                                e := Java_ToError(recovered)
-                                _ = e
-                        var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-                        logUtil.Put(commonStrings.EXCEPTION, this, "run", e)
-                        this.ProgressCanvas.End()
-                            }
-                        }()
-                        if this.IsLast {
-                            this.TextBox.Submit()
-                        } else {
-                            this.TextBox.SaveHighScore()
-                        }
-                        return
-                    }(); tryControl1 == 1 {
-                        return
-                    }
-            }
-*/
-            SecondaryThreadPool_GetInstance().RunTask(NewSaveHighScoreRunnable())
+            SecondaryThreadPool_GetInstance().RunTask(NewSaveHighScoreRunnable(this, isLast, textBox))
         }
 }
 
@@ -1591,7 +1551,7 @@ func (this *AllBinaryGameCanvas) GetRealHighScoresPaintable() *HighScoresPaintab
 func (this *AllBinaryGameCanvas) ClearPlayerGameInputList() {
         var playerGameInput IPlayerGameInput; _ = playerGameInput
         for index := int(this.LocalPlayerGameInputList.Size() - 1); index >= 0; index-- {
-            playerGameInput = any(this.LocalPlayerGameInputList.Get(index)).(IPlayerGameInput)
+            playerGameInput = func() IPlayerGameInput { value := any(this.LocalPlayerGameInputList.Get(index)); if value == nil { var zero IPlayerGameInput; return zero }; return value.(IPlayerGameInput) }()
             this.GameKeyEventHandler.RemoveListener(playerGameInput)
         }
         this.LocalPlayerGameInputList.Clear()
@@ -1807,4 +1767,64 @@ func (this *AllBinaryGameCanvas) IsRunningInAnotherThread() bool {
 func (this *AllBinaryGameCanvas) GetType() int {
         return AllBinaryGameCanvas_TYPE
 }
+
+
+func (this *AllBinaryGameCanvas) GetTitle() string {
+        return this.RunnableCanvas.GetTitle()
+}
+
+
+func (this *AllBinaryGameCanvas) IsPaused() bool {
+        return this.RunnableCanvas.IsPaused()
+}
+
+type SaveHighScoreRunnable struct {
+    Outer *AllBinaryGameCanvas
+    ProgressCanvas IProgressCanvas
+    IsLast bool
+    TextBox *HighScoreTextBox
+}
+
+// Implements Runnable
+
+
+func (this *SaveHighScoreRunnable) initFields() {
+        this.ProgressCanvas = ProgressCanvasFactory_GetInstance()
+        
+        
+}
+    
+
+    func NewSaveHighScoreRunnable(outer *AllBinaryGameCanvas, isLast bool, textBox *HighScoreTextBox) *SaveHighScoreRunnable {
+        this := &SaveHighScoreRunnable{}
+        this.Outer = outer
+        this.initFields()
+            this.IsLast = isLast
+            this.TextBox = textBox
+        return this
+    }
+    
+
+    func (this *SaveHighScoreRunnable) Run() {
+            var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
+            if tryControl1 := func() (tryControl1 int) {
+                defer func() {
+                    if recovered := recover(); recovered != nil {
+                        e := Java_ToError(recovered)
+                        _ = e
+                var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
+                logUtil.Put(commonStrings.EXCEPTION, this, "run", e)
+                this.ProgressCanvas.End()
+                    }
+                }()
+                if this.IsLast {
+                    this.TextBox.Submit()
+                } else {
+                    this.TextBox.SaveHighScore()
+                }
+                return
+            }(); tryControl1 == 1 {
+                return
+            }
+    }
 

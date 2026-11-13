@@ -101,8 +101,8 @@ func (this *LayerManagerEventHandler) FireEvent(eventObject IAllBinaryEventObjec
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, EventStrings_GetInstance().FIRE_EVENT, e)
                     }
                 }()
-                var layerManagerEventListener ILayerManagerEventListener = any(this.List.BasicArrayList_().ObjectArray[index]).(ILayerManagerEventListener); _ = layerManagerEventListener
-                layerManagerEventListener.OnCreateLayerManagerEvent(any(eventObject).(*LayerManagerEvent))
+                var layerManagerEventListener ILayerManagerEventListener = func() ILayerManagerEventListener { value := any(this.List.BasicArrayList_().ObjectArray[index]); if value == nil { var zero ILayerManagerEventListener; return zero }; return value.(ILayerManagerEventListener) }(); _ = layerManagerEventListener
+                layerManagerEventListener.OnCreateLayerManagerEvent(func() *LayerManagerEvent { value := any(eventObject); if value == nil { var zero *LayerManagerEvent; return zero }; return value.(*LayerManagerEvent) }())
                 return
             }(); tryControl1 == 1 {
                 return
@@ -124,8 +124,8 @@ func (this *LayerManagerEventHandler) FireDeleteEvent(eventObject IAllBinaryEven
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, EventStrings_GetInstance().FIRE_EVENT, e)
                     }
                 }()
-                var layerManagerEventListener ILayerManagerEventListener = any(this.List.BasicArrayList_().ObjectArray[index]).(ILayerManagerEventListener); _ = layerManagerEventListener
-                layerManagerEventListener.OnDeleteLayerManagerEvent(any(eventObject).(*LayerManagerEvent))
+                var layerManagerEventListener ILayerManagerEventListener = func() ILayerManagerEventListener { value := any(this.List.BasicArrayList_().ObjectArray[index]); if value == nil { var zero ILayerManagerEventListener; return zero }; return value.(ILayerManagerEventListener) }(); _ = layerManagerEventListener
+                layerManagerEventListener.OnDeleteLayerManagerEvent(func() *LayerManagerEvent { value := any(eventObject); if value == nil { var zero *LayerManagerEvent; return zero }; return value.(*LayerManagerEvent) }())
                 return
             }(); tryControl1 == 1 {
                 return
@@ -134,8 +134,8 @@ func (this *LayerManagerEventHandler) FireDeleteEvent(eventObject IAllBinaryEven
         var eventListenerInterfaceList IBasicArrayList = this.EventListenerInterfaceList; _ = eventListenerInterfaceList
         var eventListenerInterface EventListenerInterface; _ = eventListenerInterface
         var layerManagerEventListenerInterface LayerManagerEventListenerInterface; _ = layerManagerEventListenerInterface
-        var index int = 0; _ = index
-        for index < eventListenerInterfaceList.Size() {
+        var listenerIndex int = 0; _ = listenerIndex
+        for listenerIndex < eventListenerInterfaceList.Size() {
             if tryControl1 := func() (tryControl1 int) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
@@ -144,21 +144,21 @@ func (this *LayerManagerEventHandler) FireDeleteEvent(eventObject IAllBinaryEven
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, EventStrings_GetInstance().FIRE_EVENT, e)
                     }
                 }()
-                eventListenerInterface = any(eventListenerInterfaceList.BasicArrayList_().ObjectArray[index]).(EventListenerInterface)
-                layerManagerEventListenerInterface = (any(eventListenerInterface).(LayerManagerEventListenerInterface))
-                layerManagerEventListenerInterface.OnDeleteLayerManagerEvent(any(eventObject).(*LayerManagerEvent))
+                eventListenerInterface = func() EventListenerInterface { value := any(eventListenerInterfaceList.BasicArrayList_().ObjectArray[listenerIndex]); if value == nil { var zero EventListenerInterface; return zero }; return value.(EventListenerInterface) }()
+                layerManagerEventListenerInterface = (func() LayerManagerEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero LayerManagerEventListenerInterface; return zero }; return value.(LayerManagerEventListenerInterface) }())
+                layerManagerEventListenerInterface.OnDeleteLayerManagerEvent(func() *LayerManagerEvent { value := any(eventObject); if value == nil { var zero *LayerManagerEvent; return zero }; return value.(*LayerManagerEvent) }())
                 return
             }(); tryControl1 == 1 {
                 return
             }
-            index++
+            listenerIndex++
         }
 }
 
 
 // throws Exception
 func (this *LayerManagerEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
-        var layerManagerEventListenerInterface LayerManagerEventListenerInterface = (any(eventListenerInterface).(LayerManagerEventListenerInterface)); _ = layerManagerEventListenerInterface
-        layerManagerEventListenerInterface.OnCreateLayerManagerEvent(any(eventObject).(*LayerManagerEvent))
+        var layerManagerEventListenerInterface LayerManagerEventListenerInterface = (func() LayerManagerEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero LayerManagerEventListenerInterface; return zero }; return value.(LayerManagerEventListenerInterface) }()); _ = layerManagerEventListenerInterface
+        layerManagerEventListenerInterface.OnCreateLayerManagerEvent(func() *LayerManagerEvent { value := any(eventObject); if value == nil { var zero *LayerManagerEvent; return zero }; return value.(*LayerManagerEvent) }())
 }
 

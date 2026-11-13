@@ -63,13 +63,13 @@ func NewMyCanvasEventService() *MyCanvasEventService {
 
 // synchronized
 func MyCanvasEventService_AddListener(listener MyCanvasEventListener) {
-        MyCanvasEventService_ListenerList.Add(any(reflect.TypeOf(listener)).(reflect.Type), any(listener).(*EventListener))
+        MyCanvasEventService_ListenerList.Add(func() reflect.Type { value := any(reflect.TypeOf(listener)); if value == nil { var zero reflect.Type; return zero }; return value.(reflect.Type) }(), func() *EventListener { value := any(listener); if value == nil { var zero *EventListener; return zero }; return value.(*EventListener) }())
 }
 
 
 // synchronized
 func MyCanvasEventService_RemoveListener(listener MyCanvasEventListener) {
-        MyCanvasEventService_ListenerList.Remove(any(reflect.TypeOf(listener)).(reflect.Type), any(listener).(*EventListener))
+        MyCanvasEventService_ListenerList.Remove(func() reflect.Type { value := any(reflect.TypeOf(listener)); if value == nil { var zero reflect.Type; return zero }; return value.(reflect.Type) }(), func() *EventListener { value := any(listener); if value == nil { var zero *EventListener; return zero }; return value.(*EventListener) }())
 }
 
 
@@ -80,19 +80,19 @@ func MyCanvasEventService_Fire(evt *MyCanvasEvent) {
         for i := int(0); i < len(listeners); i += 2 {
             if listeners[i] == reflect.TypeOf(listeners[i + 1]) {
                 if strings.Compare(evt.GetCommand(), MyCanvasEventService_DELETE) == 0 {
-                    (any(listeners[i + 1]).(MyCanvasEventListener)).Delete(evt)
+                    (func() MyCanvasEventListener { value := any(listeners[i + 1]); if value == nil { var zero MyCanvasEventListener; return zero }; return value.(MyCanvasEventListener) }()).Delete(evt)
                 } else if strings.Compare(evt.GetCommand(), MyCanvasEventService_DUPLICATE) == 0 {
-                    (any(listeners[i + 1]).(MyCanvasEventListener)).Duplicate(evt)
+                    (func() MyCanvasEventListener { value := any(listeners[i + 1]); if value == nil { var zero MyCanvasEventListener; return zero }; return value.(MyCanvasEventListener) }()).Duplicate(evt)
                 } else if strings.Compare(evt.GetCommand(), MyCanvasEventService_SELECT) == 0 {
-                    (any(listeners[i + 1]).(MyCanvasEventListener)).Select(evt)
+                    (func() MyCanvasEventListener { value := any(listeners[i + 1]); if value == nil { var zero MyCanvasEventListener; return zero }; return value.(MyCanvasEventListener) }()).Select(evt)
                 } else if strings.Compare(evt.GetCommand(), MyCanvasEventService_ROTATE) == 0 {
-                    (any(listeners[i + 1]).(MyCanvasEventListener)).Rotate(evt)
+                    (func() MyCanvasEventListener { value := any(listeners[i + 1]); if value == nil { var zero MyCanvasEventListener; return zero }; return value.(MyCanvasEventListener) }()).Rotate(evt)
                 } else if strings.Compare(evt.GetCommand(), MyCanvasEventService_EXPLODE) == 0 {
-                    (any(listeners[i + 1]).(MyCanvasEventListener)).Explode(evt)
+                    (func() MyCanvasEventListener { value := any(listeners[i + 1]); if value == nil { var zero MyCanvasEventListener; return zero }; return value.(MyCanvasEventListener) }()).Explode(evt)
                 } else if strings.Compare(evt.GetCommand(), MyCanvasEventService_AUTOEXPLODE) == 0 {
-                    (any(listeners[i + 1]).(MyCanvasEventListener)).AutoExplode(evt)
+                    (func() MyCanvasEventListener { value := any(listeners[i + 1]); if value == nil { var zero MyCanvasEventListener; return zero }; return value.(MyCanvasEventListener) }()).AutoExplode(evt)
                 } else if strings.Compare(evt.GetCommand(), MyCanvasEventService_CENTER) == 0 {
-                    (any(listeners[i + 1]).(MyCanvasEventListener)).Center(evt)
+                    (func() MyCanvasEventListener { value := any(listeners[i + 1]); if value == nil { var zero MyCanvasEventListener; return zero }; return value.(MyCanvasEventListener) }()).Center(evt)
                 }
             }
         }

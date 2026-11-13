@@ -70,19 +70,19 @@ func (this *MyCanvasEvent) String() string {
 
 
 func (this *MyCanvasEvent) GetCommand() string {
-        var myEventSource *MyCanvasEventSource = any(this.GetSource()).(*MyCanvasEventSource); _ = myEventSource
+        var myEventSource *MyCanvasEventSource = func() *MyCanvasEventSource { value := any(this.GetSource()); if value == nil { var zero *MyCanvasEventSource; return zero }; return value.(*MyCanvasEventSource) }(); _ = myEventSource
         return myEventSource.GetCommand()
 }
 
 
 func (this *MyCanvasEvent) GetTreeNode() *MutableTreeNode {
-        var myEventSource *MyCanvasEventSource = any(this.GetSource()).(*MyCanvasEventSource); _ = myEventSource
+        var myEventSource *MyCanvasEventSource = func() *MyCanvasEventSource { value := any(this.GetSource()); if value == nil { var zero *MyCanvasEventSource; return zero }; return value.(*MyCanvasEventSource) }(); _ = myEventSource
         return myEventSource.GetTreeNode()
 }
 
 
 func (this *MyCanvasEvent) GetAngle() float64 {
-        var myEventSource *MyCanvasEventSource = any(this.GetSource()).(*MyCanvasEventSource); _ = myEventSource
+        var myEventSource *MyCanvasEventSource = func() *MyCanvasEventSource { value := any(this.GetSource()); if value == nil { var zero *MyCanvasEventSource; return zero }; return value.(*MyCanvasEventSource) }(); _ = myEventSource
         return myEventSource.GetAngle()
 }
 

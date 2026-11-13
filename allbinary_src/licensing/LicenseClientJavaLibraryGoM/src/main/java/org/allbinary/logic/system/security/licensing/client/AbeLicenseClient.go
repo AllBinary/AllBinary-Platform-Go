@@ -76,7 +76,7 @@ func (this *AbeLicenseClient) Get(abeClientInformation AbeClientInformationInter
             }()
             this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.GET)
             var xmlRpcAbeLicenseClient IXmlRpcAbeClient = NewXmlRpcAbeLicenseRetrievalClient(abeClientInformation); _ = xmlRpcAbeLicenseClient
-            var abeLicenseInterface AbeLicenseInterface = any(xmlRpcAbeLicenseClient.Get(nil)).(AbeLicenseInterface); _ = abeLicenseInterface
+            var abeLicenseInterface AbeLicenseInterface = func() AbeLicenseInterface { value := any(xmlRpcAbeLicenseClient.Get(nil)); if value == nil { var zero AbeLicenseInterface; return zero }; return value.(AbeLicenseInterface) }(); _ = abeLicenseInterface
             var licenseId string = abeLicenseInterface.GetLicenseId(); _ = licenseId
             var servers IBasicArrayList = abeLicenseInterface.GetServers(); _ = servers
             var isNewLicenseId bool = false; _ = isNewLicenseId

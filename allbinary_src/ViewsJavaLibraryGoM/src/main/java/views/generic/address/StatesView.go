@@ -76,7 +76,7 @@ func (this *StatesView) ToXmlNode(document *Document) *Node {
                 }
             }()
             var node *Node = document.CreateElement(StreetAddressData_STATES); _ = node
-            var statesFile string = fmt.Sprint(URLGLOBALS.GetMainPath() + FREEBLISKET_PATH_GLOBALS.GetInstance().LINEDATAPATH) + "states.txt"; _ = statesFile
+            var statesFile string = URLGLOBALS_GetMainPath() + fmt.Sprint(FREEBLISKET_PATH_GLOBALS_GetInstance().LINEDATAPATH) + "states.txt"; _ = statesFile
             var lineReader *LineReader = NewLineReader(statesFile); _ = lineReader
             for lineReader.HasNext() {
                 var option string = lineReader.Next(); _ = option

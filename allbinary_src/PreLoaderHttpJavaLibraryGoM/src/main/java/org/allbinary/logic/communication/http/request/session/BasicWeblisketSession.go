@@ -58,7 +58,7 @@ func NewBasicWeblisketSession(pageContext *PageContext) *BasicWeblisketSession {
     this := &BasicWeblisketSession{}
     this.initFields()
         this.PageContext = pageContext
-        var request *HttpServletRequest = any(pageContext.GetRequest()).(*HttpServletRequest); _ = request
+        var request *HttpServletRequest = func() *HttpServletRequest { value := any(pageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }(); _ = request
         this.Session = request.GetSession(true)
     return this
 }
@@ -70,7 +70,7 @@ func (this *BasicWeblisketSession) SetRole(aRole *BasicUserRole) {
 
 
 func (this *BasicWeblisketSession) GetRole() *BasicUserRole {
-        return any(this.Session.GetAttribute(BasicUserRoleData_NAME)).(*BasicUserRole)
+        return func() *BasicUserRole { value := any(this.Session.GetAttribute(BasicUserRoleData_NAME)); if value == nil { var zero *BasicUserRole; return zero }; return value.(*BasicUserRole) }()
 }
 
 
@@ -125,42 +125,42 @@ func (this *BasicWeblisketSession) SetStoreName(value string) {
 
 
 func (this *BasicWeblisketSession) GetWebAppPath() string {
-        return any(this.Session.GetAttribute(org_Allbinary.Globals.GLOBALS2.WEBAPPPATH)).(string)
+        return func() string { value := any(this.Session.GetAttribute(org_Allbinary.Globals.GLOBALS2.WEBAPPPATH)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *BasicWeblisketSession) GetUserName() string {
-        return any(this.Session.GetAttribute(UserData_USERNAME)).(string)
+        return func() string { value := any(this.Session.GetAttribute(UserData_USERNAME)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *BasicWeblisketSession) GetPassword() string {
-        return any(this.Session.GetAttribute(UserData_PASSWORD)).(string)
+        return func() string { value := any(this.Session.GetAttribute(UserData_PASSWORD)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *BasicWeblisketSession) GetPaymentMethod() string {
-        return any(this.Session.GetAttribute(fmt.Sprint(PaymentGatewayData_NAME))).(string)
+        return func() string { value := any(this.Session.GetAttribute(fmt.Sprint(PaymentGatewayData_NAME))); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *BasicWeblisketSession) GetAuthentication() string {
-        return any(this.Session.GetAttribute(WeblisketSessionData_AUTHENTICATED)).(string)
+        return func() string { value := any(this.Session.GetAttribute(WeblisketSessionData_AUTHENTICATED)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *BasicWeblisketSession) GetAttempts() int {
-        return any(this.Session.GetAttribute(WeblisketSessionData_ATTEMPTS)).(int)
+        return func() int { value := any(this.Session.GetAttribute(WeblisketSessionData_ATTEMPTS)); if value == nil { var zero int; return zero }; return value.(int) }()
 }
 
 
 func (this *BasicWeblisketSession) GetTimeout() string {
-        return any(this.Session.GetAttribute(WeblisketSessionData_TIMEOUT)).(string)
+        return func() string { value := any(this.Session.GetAttribute(WeblisketSessionData_TIMEOUT)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *BasicWeblisketSession) GetStoreName() string {
-        return any(this.Session.GetAttribute(StoreFrontData_GetInstance().NAME)).(string)
+        return func() string { value := any(this.Session.GetAttribute(StoreFrontData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 

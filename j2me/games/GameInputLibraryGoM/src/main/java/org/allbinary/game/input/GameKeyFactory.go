@@ -109,6 +109,6 @@ func GameKeyFactory_GetInstance() *GameKeyFactory {
         if GameKeyFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
             GameKeyFactory_Instance = NewGameKeyFactory()
         }
-        return any(GameKeyFactory_Instance).(*GameKeyFactory)
+        return func() *GameKeyFactory { value := any(GameKeyFactory_Instance); if value == nil { var zero *GameKeyFactory; return zero }; return value.(*GameKeyFactory) }()
 }
 

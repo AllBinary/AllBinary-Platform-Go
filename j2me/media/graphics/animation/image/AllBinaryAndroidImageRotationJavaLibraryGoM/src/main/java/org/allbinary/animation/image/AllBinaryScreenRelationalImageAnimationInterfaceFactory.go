@@ -58,7 +58,7 @@ func NewAllBinaryScreenRelationalImageAnimationInterfaceFactory(image IImage, an
         this.BaseImageAnimationFactory = *NewBaseImageAnimationFactory(image, PrimitiveIntUtil_GetArrayInstance(), 0, 0, 0, 0, animationBehaviorFactory)
         this.initFields()
         if this.LastImage != NullImage_NULL_IMAGE {
-            var androidImageInterface AndroidImageInterface = any(this.LastImage).(AndroidImageInterface); _ = androidImageInterface
+            var androidImageInterface AndroidImageInterface = func() AndroidImageInterface { value := any(this.LastImage); if value == nil { var zero AndroidImageInterface; return zero }; return value.(AndroidImageInterface) }(); _ = androidImageInterface
             androidImageInterface.GetBitmap().Recycle()
         }
         var scale float32 = ScreenRelationalUtil_GetInstance().GetScaleImage(image); _ = scale

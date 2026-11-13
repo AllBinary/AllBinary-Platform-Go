@@ -84,7 +84,7 @@ func (this *LicenseInitInfoUtil) SetFilePath(filePath string) {
 // synchronized
 func (this *LicenseInitInfoUtil) Write(initData *LicenseInitInfo) {
         if this.FilePath == this.StringUtil.EMPTY_STRING {
-            this.FilePath = URLGLOBALS.GetMainPath() + PATH_GLOBALS.GetInstance().INIT_PATH
+            this.FilePath = URLGLOBALS_GetMainPath() + fmt.Sprint(PATH_GLOBALS_GetInstance().INIT_PATH)
         }
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -126,7 +126,7 @@ func (this *LicenseInitInfoUtil) Read() *LicenseInitInfo {
 func (this *LicenseInitInfoUtil) ReadAgain(initializeCounter int) *LicenseInitInfo {
         var METHOD_NAME string = "readAgain"; _ = METHOD_NAME
         if this.FilePath == this.StringUtil.EMPTY_STRING {
-            this.FilePath = URLGLOBALS.GetMainPath() + PATH_GLOBALS.GetInstance().INIT_PATH
+            this.FilePath = URLGLOBALS_GetMainPath() + fmt.Sprint(PATH_GLOBALS_GetInstance().INIT_PATH)
         }
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *LicenseInitInfo) {
             defer func() {
@@ -156,16 +156,16 @@ func (this *LicenseInitInfoUtil) ReadAgain(initializeCounter int) *LicenseInitIn
                 var iData *AbDataInputStream = NewAbDataInputStream(iFile); _ = iData
                 var initInfo *LicenseInitInfo = NewLicenseInitInfo(); _ = initInfo
                 var decodedByteArray []int8 = DatabaseEncoder_Decode(iData.ReadUTF()); _ = decodedByteArray
-                var licenseIdDecoded string = string(decodedByteArray); _ = licenseIdDecoded
+                var licenseIdDecoded string = Java_StringFromBytes(decodedByteArray); _ = licenseIdDecoded
                 initInfo.SetLicenseId(NewWeakCrypt(1).Decrypt(licenseIdDecoded))
                 var numberOfLicenseServers int = iData.ReadInt(); _ = numberOfLicenseServers
                 var NEXT_FILE string = fmt.Sprint(NewStringMaker().Append(CommonLabels_GetInstance().NEXT).Append(" License Server From File: ")); _ = NEXT_FILE
                 var licenseServerDecoded string; _ = licenseServerDecoded
                 for index := int(0); index < numberOfLicenseServers; index++ {
                     decodedByteArray = DatabaseEncoder_Decode(iData.ReadUTF())
-                    licenseServerDecoded = string(decodedByteArray)
+                    licenseServerDecoded = Java_StringFromBytes(decodedByteArray)
                     initInfo.SetServer(NewWeakCrypt(3).Decrypt(licenseServerDecoded), index)
-                    this.LogUtil.PutF(NEXT_FILE + fmt.Sprint(initInfo.GetServer(index)), this, METHOD_NAME)
+                    this.LogUtil.PutF(NEXT_FILE + initInfo.GetServer(index), this, METHOD_NAME)
                 }
                 tryControl1, tryResult1 = 1, initInfo; return
             } else {

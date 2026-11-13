@@ -167,7 +167,7 @@ func (this *GameFeatureUtil) IsExclusive(itemLabel string) bool {
         var enumeration Enumeration = GameFeatureChoiceGroups_GetExclusiveInstance().Get().Keys(); _ = enumeration
         var name string; _ = name
         for this.EnumerationUtil.HasMoreElements(enumeration) {
-            name = any(this.EnumerationUtil.NextElement(enumeration)).(string)
+            name = func() string { value := any(this.EnumerationUtil.NextElement(enumeration)); if value == nil { var zero string; return zero }; return value.(string) }()
             if this.TsUtil.CompareTo(itemLabel, name) == 0 {
                 return true
             }
@@ -186,8 +186,8 @@ func (this *GameFeatureUtil) UpdateExclusive(selectedChoiceLabel string) {
         var anyType any; _ = anyType
         var size int = len(objectArray); _ = size
         for index := int(0); index < size; index++ {
-            anyType = any(objectArray[index]).(any)
-            basicArrayList = any(hashtable.Get(anyType)).(IBasicArrayList)
+            anyType = func() any { value := any(objectArray[index]); if value == nil { var zero any; return zero }; return value.(any) }()
+            basicArrayList = func() IBasicArrayList { value := any(hashtable.Get(anyType)); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }()
             this.UpdateExclusiveList(gameFeature, basicArrayList)
         }
 }
@@ -201,9 +201,9 @@ func (this *GameFeatureUtil) UpdateExclusiveList(gameFeature IFeature, list IBas
             var size int = list.Size(); _ = size
             for index := int(0); index < size; index++ {
                 if addIndex != index {
-                    features.Remove(any(list.BasicArrayList_().ObjectArray[index]).(IFeature))
+                    features.Remove(func() IFeature { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IFeature; return zero }; return value.(IFeature) }())
                 } else {
-                    features.Add(any(list.BasicArrayList_().ObjectArray[index]).(IFeature))
+                    features.Add(func() IFeature { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IFeature; return zero }; return value.(IFeature) }())
                 }
             }
         }

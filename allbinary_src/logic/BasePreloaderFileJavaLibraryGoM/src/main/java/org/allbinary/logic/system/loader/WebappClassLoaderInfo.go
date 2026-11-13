@@ -62,6 +62,6 @@ func WebappClassLoaderInfo_SetLoader(classLoader *ClassLoader) {
 
 // synchronized
 func WebappClassLoaderInfo_GetLoader() *ClassLoader {
-        return any(WebappClassLoaderInfo_ClassLoader).(*ClassLoader)
+        return func() *ClassLoader { value := any(WebappClassLoaderInfo_ClassLoader); if value == nil { var zero *ClassLoader; return zero }; return value.(*ClassLoader) }()
 }
 

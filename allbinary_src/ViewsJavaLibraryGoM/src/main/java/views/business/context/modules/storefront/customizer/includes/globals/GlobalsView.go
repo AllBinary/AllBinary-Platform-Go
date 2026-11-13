@@ -80,7 +80,7 @@ func NewGlobalsView(transformInfoInterface TransformInfoInterface) *GlobalsView 
 
 
 func (this *GlobalsView) AddDomNodeInterfaces() {
-        this.AddDomNodeInterface(any(this.GlobalsValidation).(DomNodeInterface))
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(this.GlobalsValidation); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
 }
 
 

@@ -57,7 +57,7 @@ func PlatformKeyFactory_GetInstance() *PlatformKeyFactory {
         if PlatformKeyFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
             PlatformKeyFactory_Instance = NewPlatformKeyFactory()
         }
-        return any(PlatformKeyFactory_Instance).(*PlatformKeyFactory)
+        return func() *PlatformKeyFactory { value := any(PlatformKeyFactory_Instance); if value == nil { var zero *PlatformKeyFactory; return zero }; return value.(*PlatformKeyFactory) }()
 }
 
 

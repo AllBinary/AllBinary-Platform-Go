@@ -53,7 +53,7 @@ func NewScreenRepaintUtil() *ScreenRepaintUtil {
 
 
 func ScreenRepaintUtil_Repaint(displayable IDisplayable) {
-        var canvas ICanvas = any(displayable).(ICanvas); _ = canvas
+        var canvas ICanvas = func() ICanvas { value := any(displayable); if value == nil { var zero ICanvas; return zero }; return value.(ICanvas) }(); _ = canvas
         canvas.Repaint()
 }
 

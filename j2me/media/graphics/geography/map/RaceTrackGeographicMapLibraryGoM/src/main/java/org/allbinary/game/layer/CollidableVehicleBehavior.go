@@ -70,12 +70,12 @@ func (this *CollidableVehicleBehavior) Collide(ownerLayer ICollidableCompositeLa
         var collisionTypeFactory *CollisionTypeFactory = CollisionTypeFactory_GetInstance(); _ = collisionTypeFactory
         var collisionType *CollisionType = collidableInterfaceCompositeInterface.GetCollidableInferface().GetCollisionTypeWith(ownerLayer); _ = collisionType
         if collisionType == collisionTypeFactory.PICKUP {
-            var collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer = (any(ownerLayer).(ICollidableDestroyableDamageableLayer)); _ = collidableDestroyableDamageableLayer
-            collidableDestroyableDamageableLayer.GetPickupBehavior().DoPickupLayer(any(collidableInterfaceCompositeInterface).(PickedUpLayerInterface))
+            var collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer = (func() ICollidableDestroyableDamageableLayer { value := any(ownerLayer); if value == nil { var zero ICollidableDestroyableDamageableLayer; return zero }; return value.(ICollidableDestroyableDamageableLayer) }()); _ = collidableDestroyableDamageableLayer
+            collidableDestroyableDamageableLayer.GetPickupBehavior().DoPickupLayer(func() PickedUpLayerInterface { value := any(collidableInterfaceCompositeInterface); if value == nil { var zero PickedUpLayerInterface; return zero }; return value.(PickedUpLayerInterface) }())
         } else if collisionType == collisionTypeFactory.COLLISION {
             this.CollidableDestroyableDamageableBehavior.Collide(ownerLayer, collidableInterfaceCompositeInterface)
         } else {
-            this.CollideVehicle(ownerLayer, any(collidableInterfaceCompositeInterface).(VehiclePropertiesCompositeInterface))
+            this.CollideVehicle(ownerLayer, func() VehiclePropertiesCompositeInterface { value := any(collidableInterfaceCompositeInterface); if value == nil { var zero VehiclePropertiesCompositeInterface; return zero }; return value.(VehiclePropertiesCompositeInterface) }())
         }
 }
 
@@ -86,7 +86,7 @@ func (this *CollidableVehicleBehavior) CollideInterface(ownerLayer ICollidableCo
 
 
 func (this *CollidableVehicleBehavior) CollideVehicle(ownerLayer ICollidableCompositeLayer, vehiclePropertiesCompositeInterface VehiclePropertiesCompositeInterface) {
-        var ownerVehicleLayerInterface VehiclePropertiesCompositeInterface = (any(ownerLayer).(VehiclePropertiesCompositeInterface)); _ = ownerVehicleLayerInterface
+        var ownerVehicleLayerInterface VehiclePropertiesCompositeInterface = (func() VehiclePropertiesCompositeInterface { value := any(ownerLayer); if value == nil { var zero VehiclePropertiesCompositeInterface; return zero }; return value.(VehiclePropertiesCompositeInterface) }()); _ = ownerVehicleLayerInterface
         var ownerVehicleProperties *VehicleProperties = ownerVehicleLayerInterface.GetVehicleProperties(); _ = ownerVehicleProperties
         var vehicleProperties *VehicleProperties = vehiclePropertiesCompositeInterface.GetVehicleProperties(); _ = vehicleProperties
         var impactVelocityX int64 = ownerVehicleProperties.GetVelocityProperties().GetVelocityXBasicDecimalP().GetUnscaled() - vehicleProperties.GetVelocityProperties().GetVelocityXBasicDecimalP().GetUnscaled(); _ = impactVelocityX

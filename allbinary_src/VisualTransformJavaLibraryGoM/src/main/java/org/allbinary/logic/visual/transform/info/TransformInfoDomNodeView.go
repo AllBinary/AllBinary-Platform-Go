@@ -106,7 +106,7 @@ func (this *TransformInfoDomNodeView) ToXmlNode(document *Document) *Node {
         viewNameAttr.SetValue(this.GetTransformInfoInterface().GetName())
         var componentNodeAttributes *NamedNodeMap = subViewNode.GetAttributes(); _ = componentNodeAttributes
         componentNodeAttributes.SetNamedItem(viewNameAttr)
-        if this.GetMappedName() != nil {
+        if this.GetMappedName() != "" {
             var mappedNameAttr *Attr = document.CreateAttribute(transformInfoData.MAPPED); _ = mappedNameAttr
             mappedNameAttr.SetValue(this.GetMappedName())
             componentNodeAttributes.SetNamedItem(mappedNameAttr)

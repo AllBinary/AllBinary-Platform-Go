@@ -61,7 +61,7 @@ func NewValidationViewHelper(hashMap *HashMap, pageContext *PageContext) *Valida
     this := &ValidationViewHelper{}
         this.ViewHelper = *NewViewHelper(hashMap, pageContext)
         this.initFields()
-        this.ViewInterface = any(this.GetViewObject()).(ValidationComponentInterface)
+        this.ViewInterface = func() ValidationComponentInterface { value := any(this.GetViewObject()); if value == nil { var zero ValidationComponentInterface; return zero }; return value.(ValidationComponentInterface) }()
         if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPER) {
             this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
         }

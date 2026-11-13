@@ -87,13 +87,13 @@ func (this *UserEntity) Insert(values IBasicArrayList) {
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.Put(this.CommonStrings.FAILURE, this, AbSqlBean_INSERT, e)
+                this.LogUtil.Put(this.CommonStrings.FAILURE, this, this.INSERT, e)
             }
                 }
             }()
             this.AbSqlBean.Insert(values)
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, AbSqlBean_INSERT)
+                this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, this.INSERT)
             }
             return
         }(); tryControl1 == 1 {
@@ -117,7 +117,7 @@ func (this *UserEntity) GetStoreManagers(storeFrontInterface StoreFrontInterface
         var usersHashMapVector IBasicArrayList = this.AbSqlBean.GetRows(keysAndValues); _ = usersHashMapVector
         var size int = usersHashMapVector.Size(); _ = size
         for i := int(0); i < size; i++ {
-            var userHashMap *HashMap = any(usersHashMapVector.Get(i)).(*HashMap); _ = userHashMap
+            var userHashMap *HashMap = func() *HashMap { value := any(usersHashMapVector.Get(i)); if value == nil { var zero *HashMap; return zero }; return value.(*HashMap) }(); _ = userHashMap
             if userHashMap != nil {
                 usersVector.Add(NewUser(userHashMap))
             }
@@ -140,7 +140,7 @@ func (this *UserEntity) GetUsersWithRole(userRole IUserRole) IBasicArrayList {
         var usersHashMapVector IBasicArrayList = this.AbSqlBean.GetRows(keysAndValues); _ = usersHashMapVector
         var size int = usersHashMapVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var userHashMap *HashMap = any(usersHashMapVector.Get(index)).(*HashMap); _ = userHashMap
+            var userHashMap *HashMap = func() *HashMap { value := any(usersHashMapVector.Get(index)); if value == nil { var zero *HashMap; return zero }; return value.(*HashMap) }(); _ = userHashMap
             if userHashMap != nil {
                 usersVector.Add(NewUser(userHashMap))
             }
@@ -157,7 +157,7 @@ func (this *UserEntity) GetUsers(storeFrontInterface StoreFrontInterface) IBasic
         var usersHashMapVector IBasicArrayList = this.AbSqlBean.GetRows(keysAndValues); _ = usersHashMapVector
         var size int = usersHashMapVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var userHashMap *HashMap = any(usersHashMapVector.Get(index)).(*HashMap); _ = userHashMap
+            var userHashMap *HashMap = func() *HashMap { value := any(usersHashMapVector.Get(index)); if value == nil { var zero *HashMap; return zero }; return value.(*HashMap) }(); _ = userHashMap
             if userHashMap != nil {
                 usersVector.Add(NewUser(userHashMap))
             }
@@ -179,7 +179,7 @@ func (this *UserEntity) GetUser(userName string) UserInterface {
 }
 
 
-func (this *UserEntity) DeleteWhere(key string, value string) {
+func (this *UserEntity) DeleteWhere_1(key string, value string) {
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -200,6 +200,17 @@ func (this *UserEntity) DeleteWhere(key string, value string) {
         }
 }
 
+// Java overloads of UserEntity.deleteWhere
+func (this *UserEntity) DeleteWhere(args ...any) {
+    for pass := 0; pass < 2; pass++ {
+        if len(args) == 2 && Java_IsArg[string](args[0], pass) && Java_IsArg[string](args[1], pass) {
+            this.DeleteWhere_1(Java_Arg[string](args[0]), Java_Arg[string](args[1]))
+            return
+        }
+    }
+    this.AbSqlBean.DeleteWhere(args...)
+}
+
 
 func (this *UserEntity) Login(userName string, password string) string {
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 string) {
@@ -217,12 +228,12 @@ func (this *UserEntity) Login(userName string, password string) string {
             var result string = this.AbSqlBean.GetField(UserData_USERNAME, userName, UserData_PASSWORD); _ = result
             var encryption string = this.AbSqlBean.GetField(UserData_USERNAME, userName, EntryData_GetInstance().ENCRYPTION); _ = encryption
             if encryption != "" && strings.Compare(encryption, this.StringUtil.EMPTY_STRING) != 0 {
-                isUserNameAndPasswordCorrect = strings.Compare(result, NewSuperCrypt(int(int(encryption))).Encrypt(password))
+                isUserNameAndPasswordCorrect = strings.Compare(result, NewSuperCrypt(int(Java_ParseInt(encryption))).Encrypt(password))
             } else {
                 if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
                     this.LogUtil.PutF("Command Success but login failed for user: " + userName + " because user did not exist", this, "login")
                 }
-                tryControl1, tryResult1 = 1, AbSqlBean_GLOBALS2.LOGINFAILED; return
+                tryControl1, tryResult1 = 1, GLOBALS2_LOGINFAILED; return
             }
             if isUserNameAndPasswordCorrect == 0 {
                 if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
@@ -235,20 +246,20 @@ func (this *UserEntity) Login(userName string, password string) string {
                     stringBuffer.Append(result)
                     this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "login")
                 }
-                tryControl1, tryResult1 = 1, AbSqlBean_GLOBALS2.LOGINSUCCESS; return
+                tryControl1, tryResult1 = 1, GLOBALS2_LOGINSUCCESS; return
             } else {
                 if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
                     var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                     stringBuffer.Append(this.COMMAND_SUCCESS_BUT_LOGIN_FAILED)
                     stringBuffer.Append(userName)
                     stringBuffer.Append(this.INVALID_PASSWORD_LABEL)
-                    stringBuffer.Append(NewSuperCrypt(int(int(encryption))).Encrypt(password))
+                    stringBuffer.Append(NewSuperCrypt(int(Java_ParseInt(encryption))).Encrypt(password))
                     stringBuffer.Append(this.NOT_EQUAL)
                     stringBuffer.Append(result)
                     stringBuffer.Append(this.END_QUOTES)
                     this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "login")
                 }
-                tryControl1, tryResult1 = 1, AbSqlBean_GLOBALS2.LOGINFAILED; return
+                tryControl1, tryResult1 = 1, GLOBALS2_LOGINFAILED; return
             }
             return
         }(); tryControl1 == 1 {
@@ -276,7 +287,12 @@ func (this *UserEntity) CreateTableStatement() string {
 }
 
 
-func (this *UserEntity) CreateTable() string {
+func (this *UserEntity) CreateTable_Java() string {
         return this.AbSqlBean.CreateTable(this.CreateTableStatement())
+}
+
+
+func (this *UserEntity) DropTable() string {
+        return this.AbSqlBean.DropTable()
 }
 

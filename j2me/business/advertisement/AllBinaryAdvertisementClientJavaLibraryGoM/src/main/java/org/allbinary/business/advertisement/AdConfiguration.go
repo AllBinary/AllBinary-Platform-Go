@@ -74,9 +74,9 @@ func (this *AdConfiguration) initFields() {
 func NewAdConfiguration(advertIdArray []any) *AdConfiguration {
     this := &AdConfiguration{}
     this.initFields()
-        this.INNERACTIVE = any(advertIdArray[0]).(string)
-        this.ADMOB = any(advertIdArray[1]).(string)
-        this.LEADBOLT = any(advertIdArray[2]).(string)
+        this.INNERACTIVE = func() string { value := any(advertIdArray[0]); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.ADMOB = func() string { value := any(advertIdArray[1]); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.LEADBOLT = func() string { value := any(advertIdArray[2]); if value == nil { var zero string; return zero }; return value.(string) }()
     return this
 }
 

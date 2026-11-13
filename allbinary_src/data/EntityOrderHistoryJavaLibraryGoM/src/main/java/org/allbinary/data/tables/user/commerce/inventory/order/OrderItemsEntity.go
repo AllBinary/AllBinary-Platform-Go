@@ -68,7 +68,7 @@ func NewOrderItemsEntity() *OrderItemsEntity {
 }
 
 
-func (this *OrderItemsEntity) Insert(userName string, order OrderInterface) {
+func (this *OrderItemsEntity) Insert_Java(userName string, order OrderInterface) {
         var vector IBasicArrayList = NewBasicArrayListD(); _ = vector
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -76,7 +76,7 @@ func (this *OrderItemsEntity) Insert(userName string, order OrderInterface) {
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.Put("Command Failed: " + fmt.Sprint(vector), this, AbSqlBean_INSERT, e)
+                this.LogUtil.Put("Command Failed: " + fmt.Sprint(vector), this, this.INSERT, e)
             }
                 }
             }()
@@ -88,7 +88,7 @@ func (this *OrderItemsEntity) Insert(userName string, order OrderInterface) {
             var itemsArray []any = items.ToArray(); _ = itemsArray
             var itemsSize int = len(itemsArray); _ = itemsSize
             for i := int(0); i < itemsSize; i++ {
-                var item string = any(itemsArray[i]).(string); _ = item
+                var item string = func() string { value := any(itemsArray[i]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = item
                 var itemInterface ItemInterface = inventoryEntity.GetItem(item); _ = itemInterface
                 vector = NewBasicArrayListD()
                 vector.Add(NewOrderItemIdGenerator().GetNext())
@@ -137,7 +137,7 @@ func (this *OrderItemsEntity) Insert(userName string, order OrderInterface) {
                 this.Insert(vector)
             }
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.PutF("Command Success Added: " + fmt.Sprint(items.Size()), this, AbSqlBean_INSERT)
+                this.LogUtil.PutF("Command Success Added: " + fmt.Sprint(items.Size()), this, this.INSERT)
             }
             return
         }(); tryControl1 == 1 {
@@ -185,7 +185,7 @@ func (this *OrderItemsEntity) IsEverythingShipped(orderId string) bool {
             var itemStatusVector IBasicArrayList = this.AbSqlBean.GetColumnWhere(OrderHistoryData_STATUS, OrderData_ID, orderId); _ = itemStatusVector
             var size int = itemStatusVector.Size(); _ = size
             for index := int(0); index < size; index++ {
-                var status string = any(itemStatusVector.Get(index)).(string); _ = status
+                var status string = func() string { value := any(itemStatusVector.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = status
                 if strings.Compare(status, OrderHistoryData_SHIPPED) != 0 {
                     tryControl1, tryResult1 = 1, false; return
                 }
@@ -221,7 +221,7 @@ func (this *OrderItemsEntity) GetBasketReview(orderId string) *BasketReview {
                 var itemsArray []any = items.ToArray(); _ = itemsArray
                 var itemsSize int = len(itemsArray); _ = itemsSize
                 for i := int(0); i < itemsSize; i++ {
-                    var itemHashMap *HashMap = any(itemsArray[i]).(*HashMap); _ = itemHashMap
+                    var itemHashMap *HashMap = func() *HashMap { value := any(itemsArray[i]); if value == nil { var zero *HashMap; return zero }; return value.(*HashMap) }(); _ = itemHashMap
                     itemHashMap.Put(this.BasicItemData.INBASKETS, EMPTY_STRING)
                     itemHashMap.Put(entryData.ENABLE, EMPTY_STRING)
                     itemHashMap.Put(entryData.TIMECREATED, EMPTY_STRING)
@@ -344,12 +344,17 @@ func (this *OrderItemsEntity) CreateTableStatement() string {
 }
 
 
-func (this *OrderItemsEntity) CreateTable() string {
+func (this *OrderItemsEntity) CreateTable_Java() string {
         return this.AbSqlBean.CreateTable(this.CreateTableStatement())
 }
 
 
 func (this *OrderItemsEntity) DropTable() string {
         return this.AbSqlBean.DropTable()
+}
+
+
+func (this *OrderItemsEntity) Insert(values IBasicArrayList) {
+        this.AbSqlBean.Insert(values)
 }
 

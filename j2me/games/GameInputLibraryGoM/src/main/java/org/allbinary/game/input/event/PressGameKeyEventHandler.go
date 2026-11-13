@@ -97,8 +97,8 @@ func (this *PressGameKeyEventHandler) FireEvent(eventObject IAllBinaryEventObjec
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, EventStrings_GetInstance().FIRE_EVENT, e)
                     }
                 }()
-                var playerGameInput IPlayerGameInput = any(this.List.BasicArrayList_().ObjectArray[index]).(IPlayerGameInput); _ = playerGameInput
-                playerGameInput.OnPressGameKeyEvent(any(eventObject).(*GameKeyEvent))
+                var playerGameInput IPlayerGameInput = func() IPlayerGameInput { value := any(this.List.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IPlayerGameInput; return zero }; return value.(IPlayerGameInput) }(); _ = playerGameInput
+                playerGameInput.OnPressGameKeyEvent(func() *GameKeyEvent { value := any(eventObject); if value == nil { var zero *GameKeyEvent; return zero }; return value.(*GameKeyEvent) }())
                 return
             }(); tryControl1 == 1 {
                 return
@@ -110,7 +110,7 @@ func (this *PressGameKeyEventHandler) FireEvent(eventObject IAllBinaryEventObjec
 
 // throws Exception
 func (this *PressGameKeyEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
-        var pressGameKeyEventListenerInterface PressGameKeyEventListenerInterface = (any(eventListenerInterface).(PressGameKeyEventListenerInterface)); _ = pressGameKeyEventListenerInterface
-        pressGameKeyEventListenerInterface.OnPressGameKeyEvent(any(eventObject).(*GameKeyEvent))
+        var pressGameKeyEventListenerInterface PressGameKeyEventListenerInterface = (func() PressGameKeyEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero PressGameKeyEventListenerInterface; return zero }; return value.(PressGameKeyEventListenerInterface) }()); _ = pressGameKeyEventListenerInterface
+        pressGameKeyEventListenerInterface.OnPressGameKeyEvent(func() *GameKeyEvent { value := any(eventObject); if value == nil { var zero *GameKeyEvent; return zero }; return value.(*GameKeyEvent) }())
 }
 

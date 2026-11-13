@@ -39,7 +39,7 @@ func AndroidAPI12KeyFactory_GetAPI12Instance() *AndroidAPI12KeyFactory {
         if AndroidAPI12KeyFactory_Instance12 == NullUtil_GetInstance().NULL_OBJECT {
             AndroidAPI12KeyFactory_Instance12 = NewAndroidAPI12KeyFactory()
         }
-        return any(AndroidAPI12KeyFactory_Instance12).(*AndroidAPI12KeyFactory)
+        return func() *AndroidAPI12KeyFactory { value := any(AndroidAPI12KeyFactory_Instance12); if value == nil { var zero *AndroidAPI12KeyFactory; return zero }; return value.(*AndroidAPI12KeyFactory) }()
 }
 
 

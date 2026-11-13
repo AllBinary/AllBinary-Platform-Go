@@ -93,7 +93,7 @@ func NewImageTypes_2(node *Node) *ImageTypes {
 func ImageTypes_ValueOf(anyType []any) *ImageTypes {
         var imageTypes *ImageTypes = NewImageTypes(); _ = imageTypes
         for index := int(0); index < len(anyType); index++ {
-            var imageType *InputImageType = InputImageType_GetInstance(any(anyType[index]).(string)); _ = imageType
+            var imageType *InputImageType = InputImageType_GetInstance(func() string { value := any(anyType[index]); if value == nil { var zero string; return zero }; return value.(string) }()); _ = imageType
             imageTypes.GetVector().Add(imageType)
         }
         return imageTypes
@@ -110,7 +110,7 @@ func (this *ImageTypes) ToXmlNode(document *Document) *Node {
         var newNode *Node = document.CreateElement(ImageActionScriptOutputData_TYPES); _ = newNode
         var size int = this.Vector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var imageType *InputImageType = any(this.Vector.Get(index)).(*InputImageType); _ = imageType
+            var imageType *InputImageType = func() *InputImageType { value := any(this.Vector.Get(index)); if value == nil { var zero *InputImageType; return zero }; return value.(*InputImageType) }(); _ = imageType
             newNode.AppendChild(ModDomHelper_CreateTextNode(document, ImageActionScriptOutputData_TYPE, imageType.GetName()))
         }
         return newNode
@@ -122,7 +122,7 @@ func (this *ImageTypes) ToString() string {
         stringBuffer.Append("ImageTypes: ")
         var size int = this.Vector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var imageType *InputImageType = any(this.Vector.Get(index)).(*InputImageType); _ = imageType
+            var imageType *InputImageType = func() *InputImageType { value := any(this.Vector.Get(index)); if value == nil { var zero *InputImageType; return zero }; return value.(*InputImageType) }(); _ = imageType
             stringBuffer.Append(imageType.GetName())
             if index < size - 1 {
                 stringBuffer.Append(", ")

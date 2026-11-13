@@ -63,7 +63,7 @@ func BuildingEventHandler_GetInstance() *BuildingEventHandler {
 
 // throws Exception
 func (this *BuildingEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
-        var buildingEventListenerInterface BuildingEventListenerInterface = (any(eventListenerInterface).(BuildingEventListenerInterface)); _ = buildingEventListenerInterface
-        buildingEventListenerInterface.OnBuildingEvent(any(eventObject).(*RTSLayerEvent))
+        var buildingEventListenerInterface BuildingEventListenerInterface = (func() BuildingEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero BuildingEventListenerInterface; return zero }; return value.(BuildingEventListenerInterface) }()); _ = buildingEventListenerInterface
+        buildingEventListenerInterface.OnBuildingEvent(func() *RTSLayerEvent { value := any(eventObject); if value == nil { var zero *RTSLayerEvent; return zero }; return value.(*RTSLayerEvent) }())
 }
 

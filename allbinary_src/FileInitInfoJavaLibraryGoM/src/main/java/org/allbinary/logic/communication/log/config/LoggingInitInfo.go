@@ -46,7 +46,7 @@ type LoggingInitInfo struct {
 }
 
 var LoggingInitInfo_INITFILENAME string = "logConfig.xml"
-var LoggingInitInfo_PACKAGE string = PATH_GLOBALS.GetInstance().INIT_PATH
+var LoggingInitInfo_PACKAGE string = PATH_GLOBALS_GetInstance().INIT_PATH
 var LoggingInitInfo_LogConfigInfoList IBasicArrayList = nil
 var LoggingInitInfo_HasRead bool = false
 
@@ -60,7 +60,7 @@ func NewLoggingInitInfo() *LoggingInitInfo {
 // throws Exception
 // synchronized
 func LoggingInitInfo_GetDoc() *Document {
-        var path string = URLGLOBALS.GetWebappPath() + LoggingInitInfo_PACKAGE; _ = path
+        var path string = URLGLOBALS_GetWebappPath() + fmt.Sprint(LoggingInitInfo_PACKAGE); _ = path
         var FILEABPATH IAbPath = NewAbPath(path, LoggingInitInfo_INITFILENAME); _ = FILEABPATH
         var file *AbFile = AbFile_CreateAbFileFromAbPath(FILEABPATH); _ = file
         var document *Document = DomDocumentHelper_Create(NewAbFileLocalInputStream(file)); _ = document
@@ -105,7 +105,7 @@ func LoggingInitInfo_Read() {
             LoggingInitInfo_LogConfigInfoList = NewBasicArrayListD()
             var size int = logConfigNodeVector.Size(); _ = size
             for i := int(0); i < size; i++ {
-                var node *Node = any(logConfigNodeVector.Get(i)).(*Node); _ = node
+                var node *Node = func() *Node { value := any(logConfigNodeVector.Get(i)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = node
                 var logConfigInfo *LogConfig = NewLogConfig(node); _ = logConfigInfo
                 LoggingInitInfo_LogConfigInfoList.Add(logConfigInfo)
             }
@@ -172,7 +172,7 @@ func LoggingInitInfo_GetTypeNameList() IBasicArrayList {
         var allLogTypeVector IBasicArrayList = NewBasicArrayListD(); _ = allLogTypeVector
         var size int = LoggingInitInfo_LogConfigInfoList.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var logConfigInfo *LogConfig = any(LoggingInitInfo_LogConfigInfoList.BasicArrayList_().ObjectArray[index]).(*LogConfig); _ = logConfigInfo
+            var logConfigInfo *LogConfig = func() *LogConfig { value := any(LoggingInitInfo_LogConfigInfoList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero *LogConfig; return zero }; return value.(*LogConfig) }(); _ = logConfigInfo
             var logTypeVector IBasicArrayList = logConfigInfo.GetTypeVector(); _ = logTypeVector
             if logConfigInfo.IsEnabled() {
                 allLogTypeVector.AddAllList(logTypeVector)
@@ -188,7 +188,7 @@ func LoggingInitInfo_GetTypeList() IBasicArrayList {
         var allLogTypeVector IBasicArrayList = NewBasicArrayListD(); _ = allLogTypeVector
         var size int = LoggingInitInfo_LogConfigInfoList.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var logConfigInfo *LogConfig = any(LoggingInitInfo_LogConfigInfoList.BasicArrayList_().ObjectArray[index]).(*LogConfig); _ = logConfigInfo
+            var logConfigInfo *LogConfig = func() *LogConfig { value := any(LoggingInitInfo_LogConfigInfoList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero *LogConfig; return zero }; return value.(*LogConfig) }(); _ = logConfigInfo
             var logTypeVector IBasicArrayList = logConfigInfo.GetTypeVector(); _ = logTypeVector
             if logConfigInfo.IsEnabled() {
                 allLogTypeVector.AddAllList(logTypeVector)

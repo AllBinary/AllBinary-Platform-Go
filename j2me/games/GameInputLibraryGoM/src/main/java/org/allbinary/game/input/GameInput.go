@@ -123,7 +123,7 @@ func (this *GameInput) RemoveNonAIInputGameKeyEvents() {
         var list IBasicArrayList = this.GameKeyEventList; _ = list
         var gameKeyEvent *GameKeyEvent; _ = gameKeyEvent
         for index := int(list.Size()); Java_PreDecrement(&index) >= 0;  {
-            gameKeyEvent = any(list.BasicArrayList_().ObjectArray[index]).(*GameKeyEvent)
+            gameKeyEvent = func() *GameKeyEvent { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero *GameKeyEvent; return zero }; return value.(*GameKeyEvent) }()
             if gameKeyEvent.GetSourceId() != 1 {
                 list.RemoveAt(index)
             }

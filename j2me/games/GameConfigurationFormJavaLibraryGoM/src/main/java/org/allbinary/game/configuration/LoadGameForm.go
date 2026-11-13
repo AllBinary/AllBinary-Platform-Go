@@ -84,7 +84,7 @@ func (this *LoadGameForm) Update() {
             this.Add(list, "Select A Saved Game", Choice_EXCLUSIVE)
             this.AreChoices = true
         } else {
-            this.MeUtil.AppendItem(this, NewStringItem("No Saved Games", StringUtil_GetInstance().EMPTY_STRING, Item_PLAIN))
+            this.MeUtil.AppendItem(this, NewStringItem("No Saved Games", StringUtil_GetInstance().EMPTY_STRING, LcduiItem_PLAIN))
             this.AreChoices = false
         }
         this.CommandForm.Update()
@@ -116,7 +116,7 @@ func (this *LoadGameForm) GetChoiceGroup(list IBasicArrayList, name string, opti
 
 func (this *LoadGameForm) GetSelectedId() int {
         if this.AreChoices {
-            var choiceGroup IChoiceGroup = any(this.Get(0)).(IChoiceGroup); _ = choiceGroup
+            var choiceGroup IChoiceGroup = func() IChoiceGroup { value := any(this.Get(0)); if value == nil { var zero IChoiceGroup; return zero }; return value.(IChoiceGroup) }(); _ = choiceGroup
             return choiceGroup.GetSelectedIndex()
         } else {
             return -1
@@ -126,8 +126,8 @@ func (this *LoadGameForm) GetSelectedId() int {
 
 func (this *LoadGameForm) GetSelectedText() int {
         if this.AreChoices {
-            var choiceGroup IChoiceGroup = any(this.Get(0)).(IChoiceGroup); _ = choiceGroup
-            var value int = int(fmt.Sprint(choiceGroup.GetString(choiceGroup.GetSelectedIndex()))); _ = value
+            var choiceGroup IChoiceGroup = func() IChoiceGroup { value := any(this.Get(0)); if value == nil { var zero IChoiceGroup; return zero }; return value.(IChoiceGroup) }(); _ = choiceGroup
+            var value int = int(Java_ParseInt(choiceGroup.GetString(choiceGroup.GetSelectedIndex()))); _ = value
             return value
         } else {
             return -1

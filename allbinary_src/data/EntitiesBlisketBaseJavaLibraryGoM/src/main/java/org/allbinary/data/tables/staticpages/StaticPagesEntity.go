@@ -75,13 +75,13 @@ func (this *StaticPagesEntity) Insert(values IBasicArrayList) {
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.Put(this.CommonStrings.FAILURE, this, AbSqlBean_INSERT, e)
+                this.LogUtil.Put(this.CommonStrings.FAILURE, this, this.INSERT, e)
             }
                 }
             }()
             this.AbSqlBean.Insert(values)
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, AbSqlBean_INSERT)
+                this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, this.INSERT)
             }
             return
         }(); tryControl1 == 1 {
@@ -111,7 +111,7 @@ func (this *StaticPagesEntity) DropTable() string {
 
 
 func (this *StaticPagesEntity) Update(updatedValues *HashMap) {
-        this.AbSqlBean.UpdateWhere(this.BasicItemData.KEYWORDS, any(updatedValues.Get(this.BasicItemData.KEYWORDS)).(string), updatedValues)
+        this.AbSqlBean.UpdateWhere(this.BasicItemData.KEYWORDS, func() string { value := any(updatedValues.Get(this.BasicItemData.KEYWORDS)); if value == nil { var zero string; return zero }; return value.(string) }(), updatedValues)
 }
 
 
@@ -122,7 +122,7 @@ func (this *StaticPagesEntity) CreateTableStatement() string {
 }
 
 
-func (this *StaticPagesEntity) CreateTable() string {
+func (this *StaticPagesEntity) CreateTable_Java() string {
         return this.AbSqlBean.CreateTable(this.CreateTableStatement())
 }
 

@@ -128,9 +128,9 @@ func (this *GameConfigurationUtil) UpdateChallange(gameOptionsForm *GameOptionsF
             gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.SetValue(gameConfiguration.GetValue())
             var size int = gameOptionsForm.Size(); _ = size
             for index := int(0); index < size; index++ {
-                var item IItem = gameOptionsForm.Get(index); _ = item
+                var item ILcduiItem = gameOptionsForm.Get(index); _ = item
                 if func() bool { _, ok := any(item).(*GameConfigurationGauge); return ok }() {
-                    var gauge *GameConfigurationGauge = any(item).(*GameConfigurationGauge); _ = gauge
+                    var gauge *GameConfigurationGauge = func() *GameConfigurationGauge { value := any(item); if value == nil { var zero *GameConfigurationGauge; return zero }; return value.(*GameConfigurationGauge) }(); _ = gauge
                     var name string = item.GetLabel(); _ = name
                     var nextGameConfiguration IGameConfiguration = gameConfigurationSingleton.GetInstanceByName(name); _ = nextGameConfiguration
                     if nextGameConfiguration == gameConfigurationCentral.COLLIDE_DAMAGE {

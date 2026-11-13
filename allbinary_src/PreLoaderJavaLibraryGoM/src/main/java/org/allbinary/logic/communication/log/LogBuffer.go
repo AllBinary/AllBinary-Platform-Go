@@ -70,7 +70,7 @@ func (this *LogBuffer) Add(log *Log) {
 func (this *LogBuffer) LogAll() {
         var size int = this.LogEntryVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var log *Log = any(this.LogEntryVector.Get(index)).(*Log); _ = log
+            var log *Log = func() *Log { value := any(this.LogEntryVector.Get(index)); if value == nil { var zero *Log; return zero }; return value.(*Log) }(); _ = log
             this.LogUtil.PutL(log)
         }
 }

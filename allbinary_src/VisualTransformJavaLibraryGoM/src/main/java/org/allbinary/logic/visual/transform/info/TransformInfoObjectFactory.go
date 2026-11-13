@@ -90,8 +90,8 @@ func (this *TransformInfoObjectFactory) GetInstance(abeClientInformation AbeClie
             var params []any = make([]any, 1); _ = params
             var classes []reflect.Type = make([]reflect.Type, 1); _ = classes
             classes[0] = reflect.TypeOf((*TransformInfoInterface)(nil)).Elem()
-            params[0] = any(transformInfoInterface).(any)
-            var anyType TransformInterface = any(AbeFactory_GetInstance().GetInstance(abeClientInformation, transformInfoInterface.GetObjectFile(), classes, params)).(TransformInterface); _ = anyType
+            params[0] = func() any { value := any(transformInfoInterface); if value == nil { var zero any; return zero }; return value.(any) }()
+            var anyType TransformInterface = func() TransformInterface { value := any(AbeFactory_GetInstance().GetInstance(abeClientInformation, transformInfoInterface.GetObjectFile(), classes, params)); if value == nil { var zero TransformInterface; return zero }; return value.(TransformInterface) }(); _ = anyType
             if anyType == nil {
                 if transformInfoInterface != nil {
                     var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer

@@ -73,7 +73,7 @@ func (this *Advertisements) StartRandomPage() {
         var size int = this.PageList.Size(); _ = size
         if size > 0 {
             var random int = this.MyRandomFactory.GetAbsoluteNextInt(size); _ = random
-            var advertisementProcessorInterface IAdvertisementProcessorInterface = any(this.PageList.BasicArrayList_().ObjectArray[random]).(IAdvertisementProcessorInterface); _ = advertisementProcessorInterface
+            var advertisementProcessorInterface IAdvertisementProcessorInterface = func() IAdvertisementProcessorInterface { value := any(this.PageList.BasicArrayList_().ObjectArray[random]); if value == nil { var zero IAdvertisementProcessorInterface; return zero }; return value.(IAdvertisementProcessorInterface) }(); _ = advertisementProcessorInterface
             advertisementProcessorInterface.Start()
         }
 }
@@ -84,7 +84,7 @@ func (this *Advertisements) ProcessRandomPage() {
             var size int = this.PageList.Size(); _ = size
             if size > 0 {
                 var random int = this.MyRandomFactory.GetAbsoluteNextInt(size); _ = random
-                var advertisementProcessorInterface IAdvertisementProcessorInterface = any(this.PageList.BasicArrayList_().ObjectArray[random]).(IAdvertisementProcessorInterface); _ = advertisementProcessorInterface
+                var advertisementProcessorInterface IAdvertisementProcessorInterface = func() IAdvertisementProcessorInterface { value := any(this.PageList.BasicArrayList_().ObjectArray[random]); if value == nil { var zero IAdvertisementProcessorInterface; return zero }; return value.(IAdvertisementProcessorInterface) }(); _ = advertisementProcessorInterface
                 advertisementProcessorInterface.Process()
             }
         }
@@ -93,7 +93,7 @@ func (this *Advertisements) ProcessRandomPage() {
 
 func (this *Advertisements) StopAllPage() {
         for index := int(this.PageList.Size()); Java_PreDecrement(&index) >= 0;  {
-            var advertisementProcessorInterface IAdvertisementProcessorInterface = any(this.PageList.BasicArrayList_().ObjectArray[index]).(IAdvertisementProcessorInterface); _ = advertisementProcessorInterface
+            var advertisementProcessorInterface IAdvertisementProcessorInterface = func() IAdvertisementProcessorInterface { value := any(this.PageList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IAdvertisementProcessorInterface; return zero }; return value.(IAdvertisementProcessorInterface) }(); _ = advertisementProcessorInterface
             advertisementProcessorInterface.Stop()
         }
 }
@@ -108,7 +108,7 @@ func (this *Advertisements) AddBanner(advertisementProcessorInterface IAdvertise
 
 func (this *Advertisements) StartAll() {
         for index := int(this.BannerList.Size()); Java_PreDecrement(&index) >= 0;  {
-            var advertisementProcessorInterface IAdvertisementProcessorInterface = any(this.BannerList.BasicArrayList_().ObjectArray[index]).(IAdvertisementProcessorInterface); _ = advertisementProcessorInterface
+            var advertisementProcessorInterface IAdvertisementProcessorInterface = func() IAdvertisementProcessorInterface { value := any(this.BannerList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IAdvertisementProcessorInterface; return zero }; return value.(IAdvertisementProcessorInterface) }(); _ = advertisementProcessorInterface
             advertisementProcessorInterface.Start()
         }
 }
@@ -116,14 +116,14 @@ func (this *Advertisements) StartAll() {
 
 func (this *Advertisements) StopAllBanner() {
         for index := int(this.BannerList.Size()); Java_PreDecrement(&index) >= 0;  {
-            var advertisementProcessorInterface IAdvertisementProcessorInterface = any(this.BannerList.BasicArrayList_().ObjectArray[index]).(IAdvertisementProcessorInterface); _ = advertisementProcessorInterface
+            var advertisementProcessorInterface IAdvertisementProcessorInterface = func() IAdvertisementProcessorInterface { value := any(this.BannerList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IAdvertisementProcessorInterface; return zero }; return value.(IAdvertisementProcessorInterface) }(); _ = advertisementProcessorInterface
             advertisementProcessorInterface.Stop()
         }
 }
 
 
 func (this *Advertisements) GetBanner(index int) IAdvertisementProcessorInterface {
-        var advertisementProcessorInterface IAdvertisementProcessorInterface = any(this.BannerList.BasicArrayList_().ObjectArray[index]).(IAdvertisementProcessorInterface); _ = advertisementProcessorInterface
+        var advertisementProcessorInterface IAdvertisementProcessorInterface = func() IAdvertisementProcessorInterface { value := any(this.BannerList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IAdvertisementProcessorInterface; return zero }; return value.(IAdvertisementProcessorInterface) }(); _ = advertisementProcessorInterface
         return advertisementProcessorInterface
 }
 

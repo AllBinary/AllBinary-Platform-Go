@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type LastKeyAIVisitor struct {
     Visitor
@@ -75,7 +75,7 @@ func (this *LastKeyAIVisitor) Visit(anyType any) any {
             this.LogUtil.Put(commonStrings.EXCEPTION, this, commonStrings.VISIT, e)
                 }
             }()
-            var basicAI IBasicAI = any(anyType).(IBasicAI); _ = basicAI
+            var basicAI IBasicAI = func() IBasicAI { value := any(anyType); if value == nil { var zero IBasicAI; return zero }; return value.(IBasicAI) }(); _ = basicAI
             var key int = basicAI.GetLastKey(); _ = key
             if key != -1 {
                 basicAI.ProcessKeyAI(key)

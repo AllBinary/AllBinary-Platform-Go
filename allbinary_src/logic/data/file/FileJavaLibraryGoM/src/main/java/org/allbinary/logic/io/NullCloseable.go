@@ -45,7 +45,7 @@ var _ = unicode.IsDigit
 type NullCloseable struct {
 }
 
-// Implements *Closeable
+// Implements Closeable
 
 var NullCloseable_NULL_CLOSEABLE *NullCloseable = NewNullCloseable()
 

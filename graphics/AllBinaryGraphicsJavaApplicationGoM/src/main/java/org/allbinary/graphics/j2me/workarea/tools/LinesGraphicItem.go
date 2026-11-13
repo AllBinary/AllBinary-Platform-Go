@@ -111,7 +111,7 @@ func NewLinesGraphicItem_1() *LinesGraphicItem {
             this.Active = true
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }
@@ -126,7 +126,7 @@ func NewLinesGraphicItem_2(linesNode *Node) *LinesGraphicItem {
         var lineNodes IBasicArrayList = DomHelper_GetInstance().GetWithoutTextNodes(linesNode.GetChildNodes()); _ = lineNodes
         var numberOfLines int = lineNodes.Size(); _ = numberOfLines
         for index := int(0); index < numberOfLines; index++ {
-            var lineNode *Node = any(lineNodes.Get(index)).(*Node); _ = lineNode
+            var lineNode *Node = func() *Node { value := any(lineNodes.Get(index)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = lineNode
             var pointNodes IBasicArrayList = DomHelper_GetInstance().GetWithoutTextNodes(lineNode.GetChildNodes()); _ = pointNodes
             var pointOneNode *Node = DomHelper_GetInstance().SearchNodeList(PointsDomUtil_GetInstance().POINTONE, pointNodes); _ = pointOneNode
             this.AddPoint(pointOneNode.GetChildNodes())
@@ -189,7 +189,7 @@ func (this *LinesGraphicItem) AddAngle(angle float64) {
 
 
 func (this *LinesGraphicItem) GetTreeNode() *MutableTreeNode {
-        return any(this.TreeNode).(*MutableTreeNode)
+        return func() *MutableTreeNode { value := any(this.TreeNode); if value == nil { var zero *MutableTreeNode; return zero }; return value.(*MutableTreeNode) }()
 }
 
 
@@ -238,7 +238,7 @@ func (this *LinesGraphicItem) AddPoint_2(point IGPoint) {
         this.Points.GetPoints().Add(point)
         this.LogUtil.PutF(fmt.Sprint(point), this, "addPoint")
         this.PointTreeNodeVector.Add(NewDefaultMutableTreeNode(fmt.Sprint(point)))
-        this.TreeNode.Add(any(this.PointTreeNodeVector.Get(this.PointTreeNodeVector.Size() - 1)).(*DefaultMutableTreeNode))
+        this.TreeNode.Add(func() *DefaultMutableTreeNode { value := any(this.PointTreeNodeVector.Get(this.PointTreeNodeVector.Size() - 1)); if value == nil { var zero *DefaultMutableTreeNode; return zero }; return value.(*DefaultMutableTreeNode) }())
 }
 
 
@@ -247,10 +247,10 @@ func (this *LinesGraphicItem) RemovePoint() IGPoint {
         var point IGPoint = nil; _ = point
         if this.Points.GetSize() > 0 {
             var lastPoint int = this.Points.GetSize() - 1; _ = lastPoint
-            point = any(this.Points.GetPoints().RemoveAt(lastPoint)).(IGPoint)
+            point = func() IGPoint { value := any(this.Points.GetPoints().RemoveAt(lastPoint)); if value == nil { var zero IGPoint; return zero }; return value.(IGPoint) }()
             var index int = this.PointTreeNodeVector.Size() - 1; _ = index
             if index > 0 {
-                this.TreeNode.Remove(any(this.PointTreeNodeVector.Get(index)).(*DefaultMutableTreeNode))
+                this.TreeNode.Remove(func() *DefaultMutableTreeNode { value := any(this.PointTreeNodeVector.Get(index)); if value == nil { var zero *DefaultMutableTreeNode; return zero }; return value.(*DefaultMutableTreeNode) }())
                 this.PointTreeNodeVector.Remove(index)
             }
         }
@@ -277,11 +277,11 @@ func (this *LinesGraphicItem) Activate() {
 func (this *LinesGraphicItem) DuplicatePoints(list IBasicArrayList) {
         var size int = list.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var point IGPoint = any(list.Get(index)).(IGPoint); _ = point
+            var point IGPoint = func() IGPoint { value := any(list.Get(index)); if value == nil { var zero IGPoint; return zero }; return value.(IGPoint) }(); _ = point
             if point != nil {
                 this.Points.GetPoints().Add(PointFactory_GetInstance().CreateXY(point.GetX(), point.GetY()))
                 this.PointTreeNodeVector.Add(NewDefaultMutableTreeNode(fmt.Sprint(point)))
-                this.TreeNode.Add(any(this.PointTreeNodeVector.Get(this.PointTreeNodeVector.Size() - 1)).(*DefaultMutableTreeNode))
+                this.TreeNode.Add(func() *DefaultMutableTreeNode { value := any(this.PointTreeNodeVector.Get(this.PointTreeNodeVector.Size() - 1)); if value == nil { var zero *DefaultMutableTreeNode; return zero }; return value.(*DefaultMutableTreeNode) }())
             }
         }
 }
@@ -315,7 +315,7 @@ func (this *LinesGraphicItem) Paint(g IGraphics, canvasAngle float64, dimension 
             this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "mouseMoved", e)
                 }
             }()
-            var graphics *Graphics2D = any(g).(*Graphics2D); _ = graphics
+            var graphics *Graphics2D = func() *Graphics2D { value := any(g); if value == nil { var zero *Graphics2D; return zero }; return value.(*Graphics2D) }(); _ = graphics
             graphics.SetColor(this.GetColor())
             graphics.SetStroke(NewBasicStroke(x))
             if this.IsActive() && this.CurrentMousePoint != nil {
@@ -323,15 +323,15 @@ func (this *LinesGraphicItem) Paint(g IGraphics, canvasAngle float64, dimension 
             }
             var tempPointVector IBasicArrayList = PointsUtil_GetInstance().DoTransforms(this.Points.GetPoints(), canvasAngle, PointFactory_GetInstance().CreateXY(dimension.GetWidth(), dimension.GetHeight())); _ = tempPointVector
             if this.IsActive() && this.CurrentMousePoint != nil {
-                this.CurrentMousePoint = any(this.Points.GetPoints().RemoveAt(this.Points.GetSize() - 1)).(IGPoint)
+                this.CurrentMousePoint = func() IGPoint { value := any(this.Points.GetPoints().RemoveAt(this.Points.GetSize() - 1)); if value == nil { var zero IGPoint; return zero }; return value.(IGPoint) }()
             }
             var size int = tempPointVector.Size(); _ = size
             var firstPoint IGPoint = nil; _ = firstPoint
             if size > 0 {
-                firstPoint = any(tempPointVector.Get(0)).(IGPoint)
+                firstPoint = func() IGPoint { value := any(tempPointVector.Get(0)); if value == nil { var zero IGPoint; return zero }; return value.(IGPoint) }()
             }
             for index := int(1); index < size; index++ {
-                var secondPoint IGPoint = any(tempPointVector.Get(index)).(IGPoint); _ = secondPoint
+                var secondPoint IGPoint = func() IGPoint { value := any(tempPointVector.Get(index)); if value == nil { var zero IGPoint; return zero }; return value.(IGPoint) }(); _ = secondPoint
                 graphics.DrawLine((firstPoint.GetX() * x) - (x / 4), (firstPoint.GetY() * y) - (y / 4), (secondPoint.GetX() * x) - (x / 4), (secondPoint.GetY() * y) - (y / 4))
                 firstPoint = secondPoint
             }
@@ -373,7 +373,7 @@ func (this *LinesGraphicItem) SetColor(color *Color) {
 }
 
 
-func (this *LinesGraphicItem) MouseClicked(mouseEvent IMouseEvent, x int, y int) {
+func (this *LinesGraphicItem) MouseClicked(mouseEvent *MouseEvent, x int, y int) {
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -383,11 +383,11 @@ func (this *LinesGraphicItem) MouseClicked(mouseEvent IMouseEvent, x int, y int)
                 }
             }()
             var mousePoint IGPoint = PointFactory_GetInstance().CreateXY(mouseEvent.GetPoint().X, mouseEvent.GetPoint().Y); _ = mousePoint
-            if (mouseEvent.GetModifiers() & mouseEvent.MouseEvent_().BUTTON1_MASK) == mouseEvent.MouseEvent_().BUTTON1_MASK {
+            if (mouseEvent.GetModifiers() & mouseEvent.BUTTON1_MASK) == mouseEvent.BUTTON1_MASK {
                 var point IGPoint = PointFactory_GetInstance().CreateXY(mousePoint.GetX() / x, mousePoint.GetY() / y); _ = point
                 StatusFactory_GetInstance().SetStatus("Line Point Added: " + fmt.Sprint(point))
                 this.AddPoint(point)
-            } else if (mouseEvent.GetModifiers() & mouseEvent.MouseEvent_().BUTTON3_MASK) == mouseEvent.MouseEvent_().BUTTON3_MASK {
+            } else if (mouseEvent.GetModifiers() & mouseEvent.BUTTON3_MASK) == mouseEvent.BUTTON3_MASK {
                 StatusFactory_GetInstance().SetStatus("Line Point Removed")
                 this.RemovePoint()
             }
@@ -399,27 +399,27 @@ func (this *LinesGraphicItem) MouseClicked(mouseEvent IMouseEvent, x int, y int)
 }
 
 
-func (this *LinesGraphicItem) MouseEntered(mouseEvent IMouseEvent) {
+func (this *LinesGraphicItem) MouseEntered(mouseEvent *MouseEvent) {
 }
 
 
-func (this *LinesGraphicItem) MouseExited(mouseEvent IMouseEvent) {
+func (this *LinesGraphicItem) MouseExited(mouseEvent *MouseEvent) {
 }
 
 
-func (this *LinesGraphicItem) MousePressed(mouseEvent IMouseEvent, xPixelsPerCell int, yPixelsPerCell int) {
+func (this *LinesGraphicItem) MousePressed(mouseEvent *MouseEvent, xPixelsPerCell int, yPixelsPerCell int) {
 }
 
 
-func (this *LinesGraphicItem) MouseReleased(mouseEvent IMouseEvent, xPixelsPerCell int, yPixelsPerCell int) {
+func (this *LinesGraphicItem) MouseReleased(mouseEvent *MouseEvent, xPixelsPerCell int, yPixelsPerCell int) {
 }
 
 
-func (this *LinesGraphicItem) MouseDragged(mouseEvent IMouseEvent, xPixelsPerCell int, yPixelsPerCell int) {
+func (this *LinesGraphicItem) MouseDragged(mouseEvent *MouseEvent, xPixelsPerCell int, yPixelsPerCell int) {
 }
 
 
-func (this *LinesGraphicItem) MouseMoved(mouseEvent IMouseEvent, x int, y int) {
+func (this *LinesGraphicItem) MouseMoved(mouseEvent *MouseEvent, x int, y int) {
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -438,7 +438,7 @@ func (this *LinesGraphicItem) MouseMoved(mouseEvent IMouseEvent, x int, y int) {
 }
 
 
-func (this *LinesGraphicItem) KeyPressed(keyEvent IKeyEvent) {
+func (this *LinesGraphicItem) KeyPressed(keyEvent *KeyEvent) {
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -448,16 +448,16 @@ func (this *LinesGraphicItem) KeyPressed(keyEvent IKeyEvent) {
                 }
             }()
             var keyCode int = keyEvent.GetKeyCode(); _ = keyCode
-            if keyCode == keyEvent.KeyEvent_().VK_ESCAPE {
+            if keyCode == keyEvent.VK_ESCAPE {
                 StatusFactory_GetInstance().SetStatus("Deactivated")
                 this.Deactivate()
-            } else if keyCode == keyEvent.KeyEvent_().VK_UP {
+            } else if keyCode == keyEvent.VK_UP {
                 this.Translate(0, -1)
-            } else if keyCode == keyEvent.KeyEvent_().VK_DOWN {
+            } else if keyCode == keyEvent.VK_DOWN {
                 this.Translate(0, 1)
-            } else if keyCode == keyEvent.KeyEvent_().VK_LEFT {
+            } else if keyCode == keyEvent.VK_LEFT {
                 this.Translate(-1, 0)
-            } else if keyCode == keyEvent.KeyEvent_().VK_RIGHT {
+            } else if keyCode == keyEvent.VK_RIGHT {
                 this.Translate(1, 0)
             }
             return
@@ -467,10 +467,10 @@ func (this *LinesGraphicItem) KeyPressed(keyEvent IKeyEvent) {
 }
 
 
-func (this *LinesGraphicItem) KeyReleased(keyEvent IKeyEvent) {
+func (this *LinesGraphicItem) KeyReleased(keyEvent *KeyEvent) {
 }
 
 
-func (this *LinesGraphicItem) KeyTyped(keyEvent IKeyEvent) {
+func (this *LinesGraphicItem) KeyTyped(keyEvent *KeyEvent) {
 }
 

@@ -45,7 +45,7 @@ var _ = unicode.IsDigit
 type EmailQueueFactory struct {
 }
 
-var EmailQueueFactory_EmailQueueInterface EmailQueueInterface = any(BasicEmailQueue_GetInstance()).(EmailQueueInterface)
+var EmailQueueFactory_EmailQueueInterface EmailQueueInterface = func() EmailQueueInterface { value := any(BasicEmailQueue_GetInstance()); if value == nil { var zero EmailQueueInterface; return zero }; return value.(EmailQueueInterface) }()
 
 
 func NewEmailQueueFactory() *EmailQueueFactory {

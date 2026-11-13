@@ -138,7 +138,7 @@ func (this *TestingInputSingleton) ProcessInputList(allbinaryLayerManager IAllBi
         var gameKeyEvent *GameKeyEvent; _ = gameKeyEvent
         var size int = list.Size(); _ = size
         for index := int(0); index < size; index++ {
-            gameKeyEvent = (any(list.BasicArrayList_().ObjectArray[index]).(*GameKeyEvent))
+            gameKeyEvent = (func() *GameKeyEvent { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero *GameKeyEvent; return zero }; return value.(*GameKeyEvent) }())
             key = gameKeyEvent.GetKey()
             this.InputProcessorArray[key].ProcessEvent(allbinaryLayerManager, GameKeyEvent_NONE)
         }

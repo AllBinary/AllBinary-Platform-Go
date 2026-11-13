@@ -122,10 +122,10 @@ func NewKeyboardActionScriptInput_1(node *Node) *KeyboardActionScriptInput {
                 var childNode *Node = nodeList.Item(index); _ = childNode
                 if childNode.GetNodeName().StartsWith(KeyboardActionScriptInputData_KEY) {
                     var keyString string = DomNodeHelper_GetTextNodeValue(childNode); _ = keyString
-                    vector.Add(fmt.Sprint(keyString))
+                    vector.Add(Java_ParseInt(keyString))
                 } else if childNode.GetNodeName().CompareTo(KeyboardActionScriptInputData_DELAY_BETWEEN_KEYS) == 0 {
                     var time string = DomNodeHelper_GetTextNodeValue(childNode); _ = time
-                    this.SetDelayBetweenKeys(int(fmt.Sprint(time)))
+                    this.SetDelayBetweenKeys(int(Java_ParseInt(time)))
                 } else if childNode.GetNodeName().CompareTo(KeyboardActionScriptInputData_PRESS) == 0 {
                     var value string = DomNodeHelper_GetTextNodeValue(childNode); _ = value
                     this.SetPress(fmt.Sprint(value))
@@ -136,7 +136,7 @@ func NewKeyboardActionScriptInput_1(node *Node) *KeyboardActionScriptInput {
                     panic(errors.New(fmt.Sprint("Action Script Input Unknown Node")))
                 }
             }
-            this.SetKeyArray(any(vector.ToArrayType(make([]int, vector.Size()))).([]int))
+            this.SetKeyArray(func() []int { value := any(vector.ToArrayType(make([]int, vector.Size()))); if value == nil { var zero []int; return zero }; return value.([]int) }())
         } else {
             panic(errors.New(fmt.Sprint("Action Script Input Node Null")))
         }
@@ -258,11 +258,11 @@ func (this *KeyboardActionScriptInput) IntegerArrayValue(text string) []int {
             var aChar rune = rune(text[index]); _ = aChar
             if aChar == '&' {
                 if rune(text[index + 1]) == '#' {
-                    var endIndex int = text.IndexOf(';', index + 1); _ = endIndex
+                    var endIndex int = Java_StringIndexOf(text, string(';'), index + 1); _ = endIndex
                     if endIndex != -1 {
                         var nextCharString string = text[index + 2:endIndex]; _ = nextCharString
                         this.LogUtil.PutF(fmt.Sprint(CommonLabels_GetInstance().NEXT) + " Char String: " + nextCharString, this, "integerArrayValue")
-                        vector.Add(fmt.Sprint(nextCharString[index:len(nextCharString)]))
+                        vector.Add(Java_ParseInt(nextCharString[index:len(nextCharString)]))
                         index = index + len(nextCharString) + 3
                         continue
                     }
@@ -271,7 +271,7 @@ func (this *KeyboardActionScriptInput) IntegerArrayValue(text string) []int {
             vector.Add(KeySingletonFactory_GetHashtable().Get(fmt.Sprint(aChar)))
             index++
         }
-        var integerArray []int = any(vector.ToArrayType(make([]int, vector.Size()))).([]int); _ = integerArray
+        var integerArray []int = func() []int { value := any(vector.ToArrayType(make([]int, vector.Size()))); if value == nil { var zero []int; return zero }; return value.([]int) }(); _ = integerArray
         return integerArray
 }
 

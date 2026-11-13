@@ -54,9 +54,9 @@ type ImageCache struct {
 type IImageCache interface {
     IImageCacheBase
     ImageCache_() *ImageCache
-    Get(args ...any) IImage
+    Get_Java(key any) IImage
     GetIndex(key any) int
-    CreateImage(key any, inputStream IInputStream) IImage
+    CreateImage_Java(key any, inputStream IInputStream) IImage
     IsLazy() bool
 }
 
@@ -83,7 +83,7 @@ func NewImageCache() *ImageCache {
 
 
 // throws Exception
-func (this *ImageCache) Get_1(caller string, width int, height int) IImage {
+func (this *ImageCache) Get(caller string, width int, height int) IImage {
         var foundIndex int = this.GetIndexWH(width, height); _ = foundIndex
         var image IImage = this.GetFromAvailable(foundIndex, width, height); _ = image
         if image == NullImage_NULL_IMAGE {
@@ -104,24 +104,11 @@ func (this *ImageCache) Get_1(caller string, width int, height int) IImage {
         return image
 }
 
-// Java overloads of ImageCache.get
-func (this *ImageCache) Get(args ...any) IImage {
-    for pass := 0; pass < 2; pass++ {
-        if len(args) == 3 && Java_IsArg[string](args[0], pass) && Java_IsArg[int](args[1], pass) && Java_IsArg[int](args[2], pass) {
-            return this.Get_1(Java_Arg[string](args[0]), Java_Arg[int](args[1]), Java_Arg[int](args[2]))
-        }
-        if len(args) == 1 && Java_IsArg[any](args[0], pass) {
-            return this.Get_2(Java_Arg[any](args[0]))
-        }
-    }
-    panic("No Java overload of ImageCache.get for the arguments")
-}
-
 
 // throws Exception
-func (this *ImageCache) Get_2(key any) IImage {
+func (this *ImageCache) Get_Java(key any) IImage {
         var resourceUtil *ResourceUtil = ResourceUtil_GetInstance(); _ = resourceUtil
-        var resourceId int = resourceUtil.GetResourceId(any(key).(string)); _ = resourceId
+        var resourceId int = resourceUtil.GetResourceId(func() string { value := any(key); if value == nil { var zero string; return zero }; return value.(string) }()); _ = resourceId
         var image IImage = this.GetImage(resourceId); _ = image
         if image == NullImage_NULL_IMAGE {
             var inputStream IInputStream = nil; _ = inputStream
@@ -136,11 +123,11 @@ func (this *ImageCache) Get_2(key any) IImage {
                 this.TsUtil.Gc()
                 this.LogUtil.PutF(Memory_GetInfo(), this, this.CommonStrings.GET)
                 time.Sleep(time.Duration(100) * time.Millisecond)
-                image = this.CreateImage(key, inputStream)
+                image = this.CreateImage_Java(key, inputStream)
                     }
                 }()
                 this.LogUtil.PutF(Memory_GetInfo(), this, this.CommonStrings.GET)
-                image = this.CreateImage(key, inputStream)
+                image = this.CreateImage_Java(key, inputStream)
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -166,8 +153,8 @@ func (this *ImageCache) GetIndex(key any) int {
 
 
 // throws Exception
-func (this *ImageCache) CreateImage(key any, inputStream IInputStream) IImage {
-        return Image_CreateImageLater(any(key).(string), -1, -1)
+func (this *ImageCache) CreateImage_Java(key any, inputStream IInputStream) IImage {
+        return Image_CreateImageLater(func() string { value := any(key); if value == nil { var zero string; return zero }; return value.(string) }(), -1, -1)
 }
 
 

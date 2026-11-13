@@ -92,7 +92,7 @@ func NewBasicPopupMenuPaintable(rectangle *Rectangle, backgroundBasicColor *Basi
 
 
 func (this *BasicPopupMenuPaintable) UpdateMeasurement(graphics IGraphics) {
-        var font Font = graphics.GetFont(); _ = font
+        var font *Font = graphics.GetFont(); _ = font
         var features *Features = Features_GetInstance(); _ = features
         var isOpenGL bool = features.IsDefault(OpenGLFeatureFactory_GetInstance().OPENGL); _ = isOpenGL
         this.DrawStringUtil.UpdateMeasurement(graphics, this.Label)
@@ -126,7 +126,7 @@ func (this *BasicPopupMenuPaintable) Init(rectangle *Rectangle) {
         var height int = this.Rectangle.GetHeight(); _ = height
         if J2MEUtil_IsJ2ME() || J2MEUtil_IsHTML() {
         } else {
-            var rectangleFilledAnimation IRectangleFilledAnimation = any(this.AnimationInterface).(IRectangleFilledAnimation); _ = rectangleFilledAnimation
+            var rectangleFilledAnimation IRectangleFilledAnimation = func() IRectangleFilledAnimation { value := any(this.AnimationInterface); if value == nil { var zero IRectangleFilledAnimation; return zero }; return value.(IRectangleFilledAnimation) }(); _ = rectangleFilledAnimation
             rectangleFilledAnimation.SetWidth(width)
             rectangleFilledAnimation.SetHeight(height)
         }

@@ -71,11 +71,11 @@ func NewUserConfigurationView(args ...any) *UserConfigurationView {
 func NewUserConfigurationView_1(node *Node) *UserConfigurationView {
     this := &UserConfigurationView{}
     this.initFields()
-        this.UserConfigurationInterface = any(NewUserConfiguration()).(UserConfigurationInterface)
+        this.UserConfigurationInterface = func() UserConfigurationInterface { value := any(NewUserConfiguration()); if value == nil { var zero UserConfigurationInterface; return zero }; return value.(UserConfigurationInterface) }()
         var childNodeList *NodeList = node.GetChildNodes(); _ = childNodeList
         var emailConfigurationNode *Node = DomSearchHelper_GetNode(UserEmailConfigurationData_NAME, childNodeList); _ = emailConfigurationNode
         var userEmailConfigurationView *UserEmailConfigurationView = NewUserEmailConfigurationView(emailConfigurationNode); _ = userEmailConfigurationView
-        var userEmailConfigurationInterface UserEmailConfigurationInterface = any(userEmailConfigurationView.GetEmailConfigurationInterface()).(UserEmailConfigurationInterface); _ = userEmailConfigurationInterface
+        var userEmailConfigurationInterface UserEmailConfigurationInterface = func() UserEmailConfigurationInterface { value := any(userEmailConfigurationView.GetEmailConfigurationInterface()); if value == nil { var zero UserEmailConfigurationInterface; return zero }; return value.(UserEmailConfigurationInterface) }(); _ = userEmailConfigurationInterface
         this.UserConfigurationInterface.SetUserEmailConfigurationInterface(userEmailConfigurationInterface)
         var timeCreatedNode *Node = DomSearchHelper_GetNode(EntryData_GetInstance().TIMECREATED, childNodeList); _ = timeCreatedNode
         var timeCreatedView *TimeCreatedView = NewTimeCreatedView(timeCreatedNode); _ = timeCreatedView

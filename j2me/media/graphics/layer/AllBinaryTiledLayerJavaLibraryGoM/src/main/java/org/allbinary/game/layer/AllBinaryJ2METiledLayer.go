@@ -46,7 +46,7 @@ type AllBinaryJ2METiledLayer struct {
     AllBinaryTiledLayer
     TiledLayerP *TiledLayer
     DebugColor int
-    Font2 Font
+    Font2 *Font
 }
 
 
@@ -74,7 +74,7 @@ func (this *AllBinaryJ2METiledLayer) Paint(graphics IGraphics) {
 
 
 func (this *AllBinaryJ2METiledLayer) PaintDebug(graphics IGraphics) {
-        var font Font = graphics.GetFont(); _ = font
+        var font *Font = graphics.GetFont(); _ = font
         graphics.SetFont(this.Font2)
         graphics.SetColor(this.DebugColor)
         var x int = this.TiledLayerP.GetX(); _ = x
@@ -89,9 +89,9 @@ func (this *AllBinaryJ2METiledLayer) PaintDebug(graphics IGraphics) {
         var tileWidth int = this.TiledLayerP.GetCellWidth(); _ = tileWidth
         var commonSeps *CommonSeps = CommonSeps_GetInstance(); _ = commonSeps
         var stringMaker *StringMaker = NewStringMaker(); _ = stringMaker
-        for rowIndex := int(firstRow); rowIndex < totalRows; rowIndex++, y += tileHeight {
+        for rowIndex := int(firstRow); rowIndex < totalRows; func() { rowIndex++; y += tileHeight }() {
             x = x0
-            for columnIndex := int(firstColumn); columnIndex < totalColumns; columnIndex++, x += tileWidth {
+            for columnIndex := int(firstColumn); columnIndex < totalColumns; func() { columnIndex++; x += tileWidth }() {
                 tile = this.TiledLayerP.GetCell(columnIndex, rowIndex)
                 if tile < 0 {
                     tile = this.TiledLayerP.GetAnimatedTile(tile)

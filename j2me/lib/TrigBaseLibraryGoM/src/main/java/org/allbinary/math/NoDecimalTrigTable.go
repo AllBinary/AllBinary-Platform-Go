@@ -1179,7 +1179,7 @@ func (this *NoDecimalTrigTable) AntiTan(dx int, dy int) int16 {
         var MAX_VALUE int64 = (int64(Integer_MAX_VALUE)); _ = MAX_VALUE
         var MIN_VALUE int64 = (int64(Integer_MIN_VALUE)); _ = MIN_VALUE
         var ratio int64 = (MAX_VALUE - 1); _ = ratio
-        if dy != 0 {
+        if !Java_SameArray(dy, 0) {
             var dxl int64 = (int64(dx)); _ = dxl
             ratio = int64(this.SCALE) * dxl / int64(dy)
             if dx <= 0 && dy < 0 {

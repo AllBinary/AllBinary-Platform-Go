@@ -94,7 +94,7 @@ func (this *ModifyTag) Insert() string {
             }()
             var helperClass reflect.Type = reflect.TypeOf(this.GetHelper()); _ = helperClass
             var method *Method = helperClass.GetMethod("insert", nil); _ = method
-            var result string = any(method.Invoke(this.GetHelper(), nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(this.GetHelper(), nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -120,7 +120,7 @@ func (this *ModifyTag) Delete() string {
             }()
             var helperClass reflect.Type = reflect.TypeOf(this.GetHelper()); _ = helperClass
             var method *Method = helperClass.GetMethod(this.CommonStrings.Delete, nil); _ = method
-            var result string = any(method.Invoke(this.GetHelper(), nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(this.GetHelper(), nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -146,7 +146,7 @@ func (this *ModifyTag) Update() string {
             }()
             var helperClass reflect.Type = reflect.TypeOf(this.GetHelper()); _ = helperClass
             var method *Method = helperClass.GetMethod("update", nil); _ = method
-            var result string = any(method.Invoke(this.GetHelper(), nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(this.GetHelper(), nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -168,7 +168,7 @@ func (this *ModifyTag) DoStartTag() int {
                 }
             }()
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
-                var request *HttpServletRequest = any(this.PageContext.GetRequest()).(*HttpServletRequest); _ = request
+                var request *HttpServletRequest = func() *HttpServletRequest { value := any(this.PageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }(); _ = request
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Command: ")
                 stringBuffer.Append(this.GetCommand())
@@ -178,7 +178,7 @@ func (this *ModifyTag) DoStartTag() int {
             }
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
             }
-            if this.GetCommand() != nil {
+            if this.GetCommand() != "" {
                 this.SetHelper()
                 var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
                 if strings.Compare(this.GetCommand(), commonStrings.INSERT) == 0 {

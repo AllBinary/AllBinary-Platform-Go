@@ -103,7 +103,7 @@ func (this *LogUtil) Put(specialMessage string, anyType any, functionName string
         }
         var message string = this.LogFormatUtil.Get(className, functionName, specialMessage, exception); _ = message
         if exception != nil {
-            PlayN_Log().Error(this.LOG_SUCCESS + message, any(exception).(error))
+            PlayN_Log().Error(this.LOG_SUCCESS + message, func() error { value := any(exception); if value == nil { var zero error; return zero }; return value.(error) }())
         } else {
             PlayN_Log().Debug(this.LOG_SUCCESS + message)
         }

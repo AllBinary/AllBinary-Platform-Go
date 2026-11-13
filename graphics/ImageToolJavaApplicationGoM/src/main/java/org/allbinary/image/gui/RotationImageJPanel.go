@@ -105,7 +105,7 @@ func (this *RotationImageJPanel) Process() {
                     logUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.RUN, e)
                         }
                     }()
-                    var angleAsString string = any(this.TotalAngleJComboBox.GetSelectedItem()).(string); _ = angleAsString
+                    var angleAsString string = func() string { value := any(this.TotalAngleJComboBox.GetSelectedItem()); if value == nil { var zero string; return zero }; return value.(string) }(); _ = angleAsString
                     ImageArrayRotationUtil_GetInstance().Process(this.GetImageProcessorInput(), angleAsString, this)
                     return
                 }(); tryControl1 == 1 {
@@ -202,7 +202,7 @@ func (this *RotationImageJPanel) Visit(generatedBufferedImage *BufferedImage, na
             filePath = fmt.Sprint(NewStringMaker().Append(filePath[0:extensionIndex]).Append(CommonSeps_GetInstance().UNDERSCORE).Append(name).Append(this.ImageStrings.PNG_EXTENSION))
             file = NewFile(filePath)
         }
-        var isWritten bool = ImageIO_Write(any(this.Result).(*RenderedImage), this.ImageStrings.PNG, file); _ = isWritten
+        var isWritten bool = ImageIO_Write(func() *RenderedImage { value := any(this.Result); if value == nil { var zero *RenderedImage; return zero }; return value.(*RenderedImage) }(), this.ImageStrings.PNG, file); _ = isWritten
         this.LogUtil.PutF("File: " + fmt.Sprint(file) + " Wrote: " + fmt.Sprint(isWritten), this, this.CommonStrings.RUN)
 }
 

@@ -70,7 +70,7 @@ func (this *LayerPlacer) ProcessList(list IBasicArrayList) {
         var size int = list.Size(); _ = size
         var layerPlacementInterface LayerPlacementInterface; _ = layerPlacementInterface
         for index := int(0); index < size; index++ {
-            layerPlacementInterface = any(list.BasicArrayList_().ObjectArray[index]).(LayerPlacementInterface)
+            layerPlacementInterface = func() LayerPlacementInterface { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero LayerPlacementInterface; return zero }; return value.(LayerPlacementInterface) }()
             this.Process(layerPlacementInterface)
         }
 }
@@ -89,8 +89,8 @@ func (this *LayerPlacer) Process(layerPlacementInterface LayerPlacementInterface
         var z int; _ = z
         var layerInterface IAllBinaryLayer; _ = layerInterface
         for this.EnumerationUtil.HasMoreElements(enumeration) {
-            point = any(this.EnumerationUtil.NextElement(enumeration)).(IGPoint)
-            layerHashtable = any(hashtable.Get(point)).(*ABHashtable[any, any])
+            point = func() IGPoint { value := any(this.EnumerationUtil.NextElement(enumeration)); if value == nil { var zero IGPoint; return zero }; return value.(IGPoint) }()
+            layerHashtable = func() *ABHashtable[any, any] { value := any(hashtable.Get(point)); if value == nil { var zero *ABHashtable[any, any]; return zero }; return value.(*ABHashtable[any, any]) }()
             x = point.GetX() + relativePoint.GetX()
             y = point.GetY() + relativePoint.GetY()
             z = point.GetZ() + relativePoint.GetZ()

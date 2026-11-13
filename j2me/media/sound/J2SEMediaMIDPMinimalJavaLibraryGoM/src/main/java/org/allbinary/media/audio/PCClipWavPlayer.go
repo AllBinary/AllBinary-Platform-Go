@@ -81,7 +81,7 @@ func NewPCClipWavPlayer(inputStream IInputStream) *PCClipWavPlayer {
             }
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
         this.AudioInputStream = audioInputStream
         this.Clip = clip
@@ -216,7 +216,7 @@ func (this *PCClipWavPlayer) SetVolume(leftVolume int, rightVolume int) {
 
 
 func (this *PCClipWavPlayer) GetVolume() float32 {
-        var masterGainFloatControl *FloatControl = any(this.Clip.GetControl(FloatControl_Type.MASTER_GAIN)).(*FloatControl); _ = masterGainFloatControl
+        var masterGainFloatControl *FloatControl = func() *FloatControl { value := any(this.Clip.GetControl(FloatControl_Type.MASTER_GAIN)); if value == nil { var zero *FloatControl; return zero }; return value.(*FloatControl) }(); _ = masterGainFloatControl
         return float32(math.Pow(10, masterGainFloatControl.GetValue() / 20))
 }
 
@@ -225,7 +225,7 @@ func (this *PCClipWavPlayer) SetVolumeF(volume float32) {
         if volume < 0 || volume > 1 {
             panic(errors.New(fmt.Sprint("Volume: " + fmt.Sprint(volume))))
         }
-        var masterGainFloatControl *FloatControl = any(this.Clip.GetControl(FloatControl_Type.MASTER_GAIN)).(*FloatControl); _ = masterGainFloatControl
+        var masterGainFloatControl *FloatControl = func() *FloatControl { value := any(this.Clip.GetControl(FloatControl_Type.MASTER_GAIN)); if value == nil { var zero *FloatControl; return zero }; return value.(*FloatControl) }(); _ = masterGainFloatControl
         masterGainFloatControl.SetValue(20 * float32(math.Log10(volume)))
 }
 
@@ -239,7 +239,7 @@ func (this *PCClipWavPlayer) Update(event *LineEvent) {
         if Java_Equals(event.GetType(), LineEvent_Type.STOP) {
             var size int = this.ListenersList.Size(); _ = size
             for index := int(0); index < size; index++ {
-                var listener PlayerListener = any(this.ListenersList.Get(size)).(PlayerListener); _ = listener
+                var listener PlayerListener = func() PlayerListener { value := any(this.ListenersList.Get(size)); if value == nil { var zero PlayerListener; return zero }; return value.(PlayerListener) }(); _ = listener
                 listener.PlayerUpdate(this, PlayerListener_END_OF_MEDIA, nil)
             }
         }

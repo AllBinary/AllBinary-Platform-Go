@@ -42,14 +42,16 @@ var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
 
+type TouchButtonAndroidResources_Init = Init
+
 type TouchButtonAndroidResources struct {
-    Init
+    TouchButtonAndroidResources_Init
 }
 
 
 func NewTouchButtonAndroidResources() *TouchButtonAndroidResources {
     this := &TouchButtonAndroidResources{}
-    this.Init = *NewInit()
+    this.TouchButtonAndroidResources_Init = *NewInit()
     return this
 }
 
@@ -70,7 +72,7 @@ func (this *TouchButtonAndroidResources) Init() {
             RESOURCE_ARRAY[7] = androidResources.Raw.Touch_button_strafe_left_arrow_128_by_128
             RESOURCE_ARRAY[8] = androidResources.Raw.Touch_button_strafe_right_arrow_128_by_128
             if OperatingSystemFactory_GetInstance().GetOperatingSystemInstance().IsOverScan() {
-                resourceUtil.AddResource(RESOURCE_STRING_ARRAY[2].HINT, fmt.Sprint(androidResources.Raw.Ouya_o))
+                resourceUtil.AddResource(RESOURCE_STRING_ARRAY[2].TouchButtonResource_().HINT, int(androidResources.Raw.Ouya_o))
             }
         } else {
             RESOURCE_ARRAY[0] = androidResources.Raw.Touch_button_64_by_64
@@ -84,7 +86,7 @@ func (this *TouchButtonAndroidResources) Init() {
             RESOURCE_ARRAY[8] = androidResources.Raw.Touch_button_strafe_right_arrow_64_by_64
         }
         for index := int(0); index < len(RESOURCE_ARRAY); index++ {
-            resourceUtil.AddResource(RESOURCE_STRING_ARRAY[index].RESOURCE, fmt.Sprint(RESOURCE_ARRAY[index]))
+            resourceUtil.AddResource(RESOURCE_STRING_ARRAY[index].TouchButtonResource_().RESOURCE, int(RESOURCE_ARRAY[index]))
         }
 }
 

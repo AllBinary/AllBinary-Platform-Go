@@ -209,7 +209,7 @@ func (this *AbPath) ToFileSystemString() string {
             stringBuffer.Append(this.NameP)
             return fmt.Sprint(stringBuffer)
         } else {
-            return fmt.Sprint(FilePathUtil_Adjust(this.GetPath())) + this.NameP
+            return FilePathUtil_Adjust(this.GetPath()) + this.NameP
         }
 }
 

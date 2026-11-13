@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type StopAtEdgeAI struct {
     BasicAI
@@ -60,7 +60,7 @@ func NewStopAtEdgeAI(ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) 
 // throws Exception
 func (this *StopAtEdgeAI) ProcessAI(allBinaryLayerManager IAllBinaryLayerManager) {
         var ownerLayerInterface IAllBinaryLayer = this.GetOwnerLayerInterface(); _ = ownerLayerInterface
-        var velocityInterfaceCompositeInterface VelocityInterfaceCompositeInterface = (any(ownerLayerInterface).(VelocityInterfaceCompositeInterface)); _ = velocityInterfaceCompositeInterface
+        var velocityInterfaceCompositeInterface VelocityInterfaceCompositeInterface = (func() VelocityInterfaceCompositeInterface { value := any(ownerLayerInterface); if value == nil { var zero VelocityInterfaceCompositeInterface; return zero }; return value.(VelocityInterfaceCompositeInterface) }()); _ = velocityInterfaceCompositeInterface
         var velocityProperties IBasicVelocityProperties = velocityInterfaceCompositeInterface.GetVelocityProperties(); _ = velocityProperties
         var x int = ownerLayerInterface.GetXP(); _ = x
         var y int = ownerLayerInterface.GetYP(); _ = y

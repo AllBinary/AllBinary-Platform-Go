@@ -76,7 +76,7 @@ func (this *StaticPathGenerator) GetGeographicMapCellPositionListFromBasicGeogra
         var basicGeographicMapCellPosition ICellPosition; _ = basicGeographicMapCellPosition
         var geographicMapCellPosition IGeographicMapCellPosition; _ = geographicMapCellPosition
         for index := int(0); index < size; index++ {
-            basicGeographicMapCellPosition = any(pathList.Get(index)).(ICellPosition)
+            basicGeographicMapCellPosition = func() ICellPosition { value := any(pathList.Get(index)); if value == nil { var zero ICellPosition; return zero }; return value.(ICellPosition) }()
             geographicMapCellPosition = geographicMapCellPositionFactory.GetAt(basicGeographicMapCellPosition.GetColumn(), basicGeographicMapCellPosition.GetRow())
             list.Add(geographicMapCellPosition)
         }
@@ -108,7 +108,7 @@ func (this *StaticPathGenerator) CreateList(geographicMapInterface IBasicGeograp
                 var size int = basicList.Size(); _ = size
                 var pathList IBasicArrayList; _ = pathList
                 for index := int(0); index < size; index++ {
-                    pathList = this.GetGeographicMapCellPositionListFromBasicGeographicMapCellPositionList(geographicMapCellPositionFactory, any(basicList.Get(index)).(IBasicArrayList))
+                    pathList = this.GetGeographicMapCellPositionListFromBasicGeographicMapCellPositionList(geographicMapCellPositionFactory, func() IBasicArrayList { value := any(basicList.Get(index)); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }())
                     list.Add(pathList)
                 }
                 pathCacheFactory.Add(mapIdInteger, list)

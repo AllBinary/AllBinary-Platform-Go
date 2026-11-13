@@ -72,7 +72,7 @@ func NewBasicCrypt(keyAsString string) *BasicCrypt {
             key = TsUtil_GetInstance().GetByteArray(keyAsString)
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
         this.Key = key
     return this

@@ -69,15 +69,15 @@ func (this *GameScrollMenuPaintable) OnEvent(eventObject IAllBinaryEventObject) 
 
 
 func (this *GameScrollMenuPaintable) SetColor(basicColor *BasicColor) {
-        var mainGameDemoStatePaintable *MainGameDemoStatePaintable = any(this.GetMainDemoStatePaintable()).(*MainGameDemoStatePaintable); _ = mainGameDemoStatePaintable
-        var formPaintable *FormPaintable = any(mainGameDemoStatePaintable.GetMenuPaintableInterface()).(*FormPaintable); _ = formPaintable
-        var scrollSelectionForm IScrollSelectionForm = any(formPaintable.GetForm()).(IScrollSelectionForm); _ = scrollSelectionForm
+        var mainGameDemoStatePaintable *MainGameDemoStatePaintable = func() *MainGameDemoStatePaintable { value := any(this.GetMainDemoStatePaintable()); if value == nil { var zero *MainGameDemoStatePaintable; return zero }; return value.(*MainGameDemoStatePaintable) }(); _ = mainGameDemoStatePaintable
+        var formPaintable *FormPaintable = func() *FormPaintable { value := any(mainGameDemoStatePaintable.GetMenuPaintableInterface()); if value == nil { var zero *FormPaintable; return zero }; return value.(*FormPaintable) }(); _ = formPaintable
+        var scrollSelectionForm IScrollSelectionForm = func() IScrollSelectionForm { value := any(formPaintable.GetForm()); if value == nil { var zero IScrollSelectionForm; return zero }; return value.(IScrollSelectionForm) }(); _ = scrollSelectionForm
         mainGameDemoStatePaintable.GetOwnershipPaintableInterface().SetBasicColorP(basicColor)
         scrollSelectionForm.SetButtonBasicColor(basicColor)
         var item IABTextItem; _ = item
         var stringComponent *ABStringComponent; _ = stringComponent
         for index := int(scrollSelectionForm.Size() - 1); index >= 0; index-- {
-            item = any(scrollSelectionForm.Get(index)).(IABTextItem)
+            item = func() IABTextItem { value := any(scrollSelectionForm.Get(index)); if value == nil { var zero IABTextItem; return zero }; return value.(IABTextItem) }()
             stringComponent = item.GetLabelStringComponent()
             if stringComponent != nil {
                 stringComponent.SetForegroundBasicColor(basicColor)

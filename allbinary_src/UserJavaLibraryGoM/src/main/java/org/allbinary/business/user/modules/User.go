@@ -216,38 +216,38 @@ func NewUser_3(userHashMap *HashMap) *User {
 func (this *User) GetFormData(userHashMap *HashMap) {
         this.UserName = NewUserName(userHashMap).Get()
         var stringUtil *StringUtil = StringUtil_GetInstance(); _ = stringUtil
-        var passwordString string = stringUtil.GetNonNull(any(userHashMap.Get(UserData_PASSWORD)).(string)); _ = passwordString
+        var passwordString string = stringUtil.GetNonNull(func() string { value := any(userHashMap.Get(UserData_PASSWORD)); if value == nil { var zero string; return zero }; return value.(string) }()); _ = passwordString
         var stringValidationUtil *StringValidationUtil = StringValidationUtil_GetInstance(); _ = stringValidationUtil
         if stringValidationUtil.IsEmpty(this.UserName) && stringValidationUtil.IsEmpty(passwordString) {
-            this.UserName = stringUtil.GetNonNull(any(userHashMap.Get(WeblisketSessionData_REMOVABLEUSERNAME)).(string))
-            passwordString = stringUtil.GetNonNull(any(userHashMap.Get(WeblisketSessionData_REMOVABLEPASSWORD)).(string))
+            this.UserName = stringUtil.GetNonNull(func() string { value := any(userHashMap.Get(WeblisketSessionData_REMOVABLEUSERNAME)); if value == nil { var zero string; return zero }; return value.(string) }())
+            passwordString = stringUtil.GetNonNull(func() string { value := any(userHashMap.Get(WeblisketSessionData_REMOVABLEPASSWORD)); if value == nil { var zero string; return zero }; return value.(string) }())
         }
-        var encryption string = stringUtil.GetNonNull(any(userHashMap.Get(EntryData_GetInstance().ENCRYPTION)).(string)); _ = encryption
-        var secret string = stringUtil.GetNonNull(any(userHashMap.Get(UserData_SECRET)).(string)); _ = secret
+        var encryption string = stringUtil.GetNonNull(func() string { value := any(userHashMap.Get(EntryData_GetInstance().ENCRYPTION)); if value == nil { var zero string; return zero }; return value.(string) }()); _ = encryption
+        var secret string = stringUtil.GetNonNull(func() string { value := any(userHashMap.Get(UserData_SECRET)); if value == nil { var zero string; return zero }; return value.(string) }()); _ = secret
         this.Password = NewPassword(passwordString)
-        this.PrefixName = stringUtil.GetNonNull(any(userHashMap.Get(UserData_PREFIXNAME)).(string))
-        this.FirstName = stringUtil.GetNonNull(any(userHashMap.Get(UserData_FIRSTNAME)).(string))
-        this.LastName = stringUtil.GetNonNull(any(userHashMap.Get(UserData_LASTNAME)).(string))
-        this.MiddleName = stringUtil.GetNonNull(any(userHashMap.Get(UserData_MIDDLENAME)).(string))
-        this.SuffixName = stringUtil.GetNonNull(any(userHashMap.Get(UserData_SUFFIXNAME)).(string))
-        this.Company = stringUtil.GetNonNull(any(userHashMap.Get(UserData_COMPANY)).(string))
-        this.PositionAtCompany = stringUtil.GetNonNull(any(userHashMap.Get(UserData_POSITIONATCOMPANY)).(string))
-        this.MainEmail = stringUtil.GetNonNull(any(userHashMap.Get(UserData_MAINEMAIL)).(string))
-        this.SecondaryEmail = stringUtil.GetNonNull(any(userHashMap.Get(UserData_SECONDARYEMAIL)).(string))
-        this.HomePhone = stringUtil.GetNonNull(any(userHashMap.Get(UserData_HOMEPHONE)).(string))
-        this.CellPhone = stringUtil.GetNonNull(any(userHashMap.Get(UserData_CELLPHONE)).(string))
-        this.WorkPhone = stringUtil.GetNonNull(any(userHashMap.Get(UserData_WORKPHONE)).(string))
-        this.OtherContact = stringUtil.GetNonNull(any(userHashMap.Get(UserData_OTHERCONTACT)).(string))
-        this.ElectronicDevice = stringUtil.GetNonNull(any(userHashMap.Get(UserData_ELECTRONICDEVICE)).(string))
-        this.Fax = stringUtil.GetNonNull(any(userHashMap.Get(UserData_FAX)).(string))
-        this.Role = UserRoleB_GetRole(any(userHashMap.Get(UserRoleData_NAME)).(string))
-        this.Permissions = stringUtil.GetNonNull(any(userHashMap.Get(UserData_PERMISSIONS)).(string))
+        this.PrefixName = stringUtil.GetNonNull(func() string { value := any(userHashMap.Get(UserData_PREFIXNAME)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.FirstName = stringUtil.GetNonNull(func() string { value := any(userHashMap.Get(UserData_FIRSTNAME)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.LastName = stringUtil.GetNonNull(func() string { value := any(userHashMap.Get(UserData_LASTNAME)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.MiddleName = stringUtil.GetNonNull(func() string { value := any(userHashMap.Get(UserData_MIDDLENAME)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.SuffixName = stringUtil.GetNonNull(func() string { value := any(userHashMap.Get(UserData_SUFFIXNAME)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.Company = stringUtil.GetNonNull(func() string { value := any(userHashMap.Get(UserData_COMPANY)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.PositionAtCompany = stringUtil.GetNonNull(func() string { value := any(userHashMap.Get(UserData_POSITIONATCOMPANY)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.MainEmail = stringUtil.GetNonNull(func() string { value := any(userHashMap.Get(UserData_MAINEMAIL)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.SecondaryEmail = stringUtil.GetNonNull(func() string { value := any(userHashMap.Get(UserData_SECONDARYEMAIL)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.HomePhone = stringUtil.GetNonNull(func() string { value := any(userHashMap.Get(UserData_HOMEPHONE)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.CellPhone = stringUtil.GetNonNull(func() string { value := any(userHashMap.Get(UserData_CELLPHONE)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.WorkPhone = stringUtil.GetNonNull(func() string { value := any(userHashMap.Get(UserData_WORKPHONE)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.OtherContact = stringUtil.GetNonNull(func() string { value := any(userHashMap.Get(UserData_OTHERCONTACT)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.ElectronicDevice = stringUtil.GetNonNull(func() string { value := any(userHashMap.Get(UserData_ELECTRONICDEVICE)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.Fax = stringUtil.GetNonNull(func() string { value := any(userHashMap.Get(UserData_FAX)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.Role = UserRoleB_GetRole(func() string { value := any(userHashMap.Get(UserRoleData_NAME)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.Permissions = stringUtil.GetNonNull(func() string { value := any(userHashMap.Get(UserData_PERMISSIONS)); if value == nil { var zero string; return zero }; return value.(string) }())
         if !stringValidationUtil.IsEmpty(this.Permissions) && strings.Compare(this.Permissions, StoreFrontData_GetInstance().NAME) == 0 {
-            this.Permissions = stringUtil.GetNonNull(any(userHashMap.Get(StoreFrontData_GetInstance().NAME)).(string))
+            this.Permissions = stringUtil.GetNonNull(func() string { value := any(userHashMap.Get(StoreFrontData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }())
         } else if this.Permissions == "" {
             this.Permissions = "No Permissions"
         }
-        this.Enable = stringUtil.GetNonNull(any(userHashMap.Get(EntryData_GetInstance().ENABLE)).(string))
+        this.Enable = stringUtil.GetNonNull(func() string { value := any(userHashMap.Get(EntryData_GetInstance().ENABLE)); if value == nil { var zero string; return zero }; return value.(string) }())
 }
 
 
@@ -639,7 +639,7 @@ func (this *User) IsSessionValid() bool {
 
 // throws Exception
 func (this *User) GetKey() any {
-        return any(this.UserName).(any)
+        return func() any { value := any(this.UserName); if value == nil { var zero any; return zero }; return value.(any) }()
 }
 
 

@@ -170,7 +170,7 @@ func NewStoreFront_3(hashMap *HashMap) *StoreFront {
     this := &StoreFront{}
     this.initFields()
         this.GetFormData(hashMap)
-        var domDocumentString string = any(hashMap.Get(StoreFrontData_GetInstance().CONFIGURATION)).(string); _ = domDocumentString
+        var domDocumentString string = func() string { value := any(hashMap.Get(StoreFrontData_GetInstance().CONFIGURATION)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = domDocumentString
         if domDocumentString == "" {
             var document *Document = DomDocumentHelper_Create(domDocumentString); _ = document
             this.SetContextConfigurationInterface(ContextConfigurationInterfaceFactory_GetInstance().GetInstance(document))
@@ -219,12 +219,12 @@ func (this *StoreFront) Get(key string, hashMap *HashMap) string {
 
 
 func (this *StoreFront) Create(append_ string, key string, hashMap *HashMap) string {
-        var path string = any(hashMap.Get(key)).(string); _ = path
+        var path string = func() string { value := any(hashMap.Get(key)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = path
         if StringValidationUtil_GetInstance().IsEmpty(path) {
             return this.EMPTY_STRING
         } else {
             if this.IsColumn(path) {
-                return fmt.Sprint(any(hashMap.Get(path)).(string)) + append_
+                return fmt.Sprint(func() string { value := any(hashMap.Get(path)); if value == nil { var zero string; return zero }; return value.(string) }()) + append_
             } else {
                 return path
             }
@@ -235,33 +235,33 @@ func (this *StoreFront) Create(append_ string, key string, hashMap *HashMap) str
 // throws Exception
 func (this *StoreFront) GetFormData(storeHashMap *HashMap) {
         var storeFrontData *StoreFrontData = StoreFrontData_GetInstance(); _ = storeFrontData
-        this.Name = any(storeHashMap.Get(storeFrontData.NAME)).(string)
-        this.BasketName = any(storeHashMap.Get(storeFrontData.NAME)).(string)
-        this.HomeHostName = any(storeHashMap.Get(storeFrontData.HOMEHOSTNAME)).(string)
+        this.Name = func() string { value := any(storeHashMap.Get(storeFrontData.NAME)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.BasketName = func() string { value := any(storeHashMap.Get(storeFrontData.NAME)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.HomeHostName = func() string { value := any(storeHashMap.Get(storeFrontData.HOMEHOSTNAME)); if value == nil { var zero string; return zero }; return value.(string) }()
         this.HomeHostNamePath = this.CreatePath(storeFrontData.HOMEHOSTNAMEPATH, storeHashMap)
-        this.HostName = any(storeHashMap.Get(storeFrontData.HOSTNAME)).(string)
+        this.HostName = func() string { value := any(storeHashMap.Get(storeFrontData.HOSTNAME)); if value == nil { var zero string; return zero }; return value.(string) }()
         this.HostNamePath = this.CreatePath(storeFrontData.HOSTNAMEPATH, storeHashMap)
-        this.TestHomeHostName = any(storeHashMap.Get(storeFrontData.TESTHOMEHOSTNAME)).(string)
+        this.TestHomeHostName = func() string { value := any(storeHashMap.Get(storeFrontData.TESTHOMEHOSTNAME)); if value == nil { var zero string; return zero }; return value.(string) }()
         this.TestHomeHostNamePath = this.CreatePath(storeFrontData.TESTHOMEHOSTNAMEPATH, storeHashMap)
-        this.TestHostName = any(storeHashMap.Get(storeFrontData.TESTHOSTNAME)).(string)
+        this.TestHostName = func() string { value := any(storeHashMap.Get(storeFrontData.TESTHOSTNAME)); if value == nil { var zero string; return zero }; return value.(string) }()
         this.TestHostNamePath = this.CreatePath(storeFrontData.TESTHOSTNAMEPATH, storeHashMap)
         this.ImagePath = this.CreatePath(StoreFront_RESOURCES, storeFrontData.IMAGEPATH, storeHashMap)
         this.StaticPath = this.CreatePath(" Products" + fmt.Sprint(AbPathData_GetInstance().SEPARATOR), storeFrontData.STATICPATH, storeHashMap)
         this.CategoryPath = this.CreatePath(StoreFront_RESOURCES, storeFrontData.CATEGORYPATH, storeHashMap)
-        this.InventoryControl = any(storeHashMap.Get(storeFrontData.INVENTORYCONTROL)).(string)
-        this.SubStores = any(storeHashMap.Get(storeFrontData.SUBSTORES)).(string)
-        this.TagLocation = any(storeHashMap.Get(storeFrontData.TAGLOCATION)).(string)
-        this.PackageLocation = any(storeHashMap.Get(storeFrontData.PACKAGELOCATION)).(string)
-        this.Ftp = any(storeHashMap.Get(storeFrontData.FTP)).(string)
+        this.InventoryControl = func() string { value := any(storeHashMap.Get(storeFrontData.INVENTORYCONTROL)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.SubStores = func() string { value := any(storeHashMap.Get(storeFrontData.SUBSTORES)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.TagLocation = func() string { value := any(storeHashMap.Get(storeFrontData.TAGLOCATION)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.PackageLocation = func() string { value := any(storeHashMap.Get(storeFrontData.PACKAGELOCATION)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Ftp = func() string { value := any(storeHashMap.Get(storeFrontData.FTP)); if value == nil { var zero string; return zero }; return value.(string) }()
         this.FtpPath = this.CreatePath(storeFrontData.FTPPATH, storeHashMap)
-        this.FtpUserName = any(storeHashMap.Get(storeFrontData.FTPUSERNAME)).(string)
-        this.FtpPassword = any(storeHashMap.Get(storeFrontData.FTPPASSWORD)).(string)
-        this.TestFtp = any(storeHashMap.Get(storeFrontData.TESTFTP)).(string)
+        this.FtpUserName = func() string { value := any(storeHashMap.Get(storeFrontData.FTPUSERNAME)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.FtpPassword = func() string { value := any(storeHashMap.Get(storeFrontData.FTPPASSWORD)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.TestFtp = func() string { value := any(storeHashMap.Get(storeFrontData.TESTFTP)); if value == nil { var zero string; return zero }; return value.(string) }()
         this.TestFtpPath = this.CreatePath(storeFrontData.TESTFTPPATH, storeHashMap)
-        this.TestFtpUserName = any(storeHashMap.Get(storeFrontData.TESTFTPUSERNAME)).(string)
-        this.TestFtpPassword = any(storeHashMap.Get(storeFrontData.TESTFTPPASSWORD)).(string)
-        this.TimeCreated = any(storeHashMap.Get(EntryData_GetInstance().TIMECREATED)).(string)
-        this.LastModified = any(storeHashMap.Get(EntryData_GetInstance().LASTMODIFIED)).(string)
+        this.TestFtpUserName = func() string { value := any(storeHashMap.Get(storeFrontData.TESTFTPUSERNAME)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.TestFtpPassword = func() string { value := any(storeHashMap.Get(storeFrontData.TESTFTPPASSWORD)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.TimeCreated = func() string { value := any(storeHashMap.Get(EntryData_GetInstance().TIMECREATED)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.LastModified = func() string { value := any(storeHashMap.Get(EntryData_GetInstance().LASTMODIFIED)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
@@ -493,7 +493,7 @@ func (this *StoreFront) ValidationInfo() string {
 
 
 func (this *StoreFront) GetTestHtmlPath() string {
-        return org_Allbinary.Globals.URLGLOBALS.GetTestHtmlPath() + this.GetCurrentHostNamePath()
+        return fmt.Sprint(org_Allbinary.Globals.URLGLOBALS.GetTestHtmlPath()) + this.GetCurrentHostNamePath()
 }
 
 
@@ -643,7 +643,8 @@ func (this *StoreFront) GetPackageLocation(args ...any) any {
             return this.GetPackageLocation_1()
         }
         if len(args) == 1 && Java_IsArg[string](args[0], pass) {
-            return this.GetPackageLocation_2(Java_Arg[string](args[0]))
+            this.GetPackageLocation_2(Java_Arg[string](args[0]))
+            return nil
         }
     }
     panic("No Java overload of StoreFront.getPackageLocation for the arguments")
@@ -851,14 +852,14 @@ func (this *StoreFront) SetTestFtpPath(value string) {
 
 // throws Exception
 func (this *StoreFront) CreateDirectories() bool {
-        var storeAbPath IAbPath = NewAbPath(URLGLOBALS.GetWebappPath() + this.GetCurrentHomeHostNamePath(), StringUtil_GetInstance().EMPTY_STRING); _ = storeAbPath
+        var storeAbPath IAbPath = NewAbPath(URLGLOBALS_GetWebappPath() + this.GetCurrentHomeHostNamePath(), StringUtil_GetInstance().EMPTY_STRING); _ = storeAbPath
         if !this.Directory.Create(storeAbPath) {
             return false
         }
-        if !this.Directory.Create(NewAbPath(storeAbPath + this.GetCategoryPath(), StringUtil_GetInstance().EMPTY_STRING)) {
+        if !this.Directory.Create(NewAbPath(fmt.Sprint(storeAbPath) + this.GetCategoryPath(), StringUtil_GetInstance().EMPTY_STRING)) {
             return false
         }
-        if !this.Directory.Create(NewAbPath(storeAbPath + this.GetStaticPath(), StringUtil_GetInstance().EMPTY_STRING)) {
+        if !this.Directory.Create(NewAbPath(fmt.Sprint(storeAbPath) + this.GetStaticPath(), StringUtil_GetInstance().EMPTY_STRING)) {
             return false
         }
         return true
@@ -883,12 +884,12 @@ func (this *StoreFront) Install(current int, total int) {
             }
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             stringBuffer.Delete(0, stringBuffer.Length())
-            stringBuffer.Append(URLGLOBALS.GetMainPath())
-            stringBuffer.Append(FREEBLISKET_PATH_GLOBALS.GetInstance().XSLPATH)
+            stringBuffer.Append(URLGLOBALS_GetMainPath())
+            stringBuffer.Append(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH)
             var viewPath string = fmt.Sprint(stringBuffer); _ = viewPath
             stringBuffer.Delete(0, stringBuffer.Length())
             stringBuffer.Append(viewPath)
-            stringBuffer.Append(FREEBLISKET_PATH_GLOBALS.GetInstance().INSTALLPATH)
+            stringBuffer.Append(FREEBLISKET_PATH_GLOBALS_GetInstance().INSTALLPATH)
             var fromDirectoryAbPath IAbPath = NewAbPath(fmt.Sprint(stringBuffer), StringUtil_GetInstance().EMPTY_STRING); _ = fromDirectoryAbPath
             stringBuffer.Delete(0, stringBuffer.Length())
             stringBuffer.Append(viewPath)
@@ -946,7 +947,7 @@ func (this *StoreFront) InstallResources(fromDirectoryAbPath IAbPath, current in
         stringBuffer.Append(AbPathData_GetInstance().SEPARATOR)
         var installCategoryAbPath IAbPath = NewAbPath(fmt.Sprint(stringBuffer), StringUtil_GetInstance().EMPTY_STRING); _ = installCategoryAbPath
         stringBuffer.Delete(0, stringBuffer.Length())
-        stringBuffer.Append(URLGLOBALS.GetMainPath())
+        stringBuffer.Append(URLGLOBALS_GetMainPath())
         stringBuffer.Append(this.GetCurrentHomeHostNamePath())
         stringBuffer.Append(AbPathData_GetInstance().SEPARATOR)
         stringBuffer.Append(this.GetCategoryPath())
@@ -960,11 +961,11 @@ func (this *StoreFront) InstallMedia(fromDirectoryAbPath IAbPath, current int, t
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         stringBuffer.Append(fmt.Sprint(fromDirectoryAbPath))
         stringBuffer.Append(AbPathData_GetInstance().SEPARATOR)
-        stringBuffer.Append(FREEBLISKET_PATH_GLOBALS.GetInstance().TEMPLATEPATH)
+        stringBuffer.Append(FREEBLISKET_PATH_GLOBALS_GetInstance().TEMPLATEPATH)
         stringBuffer.Append("images")
         stringBuffer.Append(AbPathData_GetInstance().SEPARATOR)
         var viewStoreImagesDirectoryAbPath IAbPath = NewAbPath(fmt.Sprint(stringBuffer), StringUtil_GetInstance().EMPTY_STRING); _ = viewStoreImagesDirectoryAbPath
-        var storeAbPath IAbPath = NewAbPath(URLGLOBALS.GetWebappPath() + this.GetCurrentHomeHostNamePath(), StringUtil_GetInstance().EMPTY_STRING); _ = storeAbPath
+        var storeAbPath IAbPath = NewAbPath(URLGLOBALS_GetWebappPath() + this.GetCurrentHomeHostNamePath(), StringUtil_GetInstance().EMPTY_STRING); _ = storeAbPath
         FileUtil_GetInstance().CopyDirectoryPortion(viewStoreImagesDirectoryAbPath, storeAbPath, true, false, current, total)
 }
 
@@ -1044,7 +1045,7 @@ func (this *StoreFront) ToHashMap() *HashMap {
 
 
 func (this *StoreFront) GetKey() any {
-        return any(this.GetName()).(any)
+        return func() any { value := any(this.GetName()); if value == nil { var zero any; return zero }; return value.(any) }()
 }
 
 

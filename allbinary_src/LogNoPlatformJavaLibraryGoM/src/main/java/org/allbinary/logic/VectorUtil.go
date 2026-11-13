@@ -59,13 +59,13 @@ func VectorUtil_GetInstance() *VectorUtil {
 
 
 func (this *VectorUtil) GetSize(anyType any) int {
-        var vector IVector = any(anyType).(IVector); _ = vector
+        var vector IVector = func() IVector { value := any(anyType); if value == nil { var zero IVector; return zero }; return value.(IVector) }(); _ = vector
         return vector.Size()
 }
 
 
 func (this *VectorUtil) ElementAt(anyType any, index int) any {
-        var vector IVector = any(anyType).(IVector); _ = vector
+        var vector IVector = func() IVector { value := any(anyType); if value == nil { var zero IVector; return zero }; return value.(IVector) }(); _ = vector
         return vector.ElementAt(index)
 }
 

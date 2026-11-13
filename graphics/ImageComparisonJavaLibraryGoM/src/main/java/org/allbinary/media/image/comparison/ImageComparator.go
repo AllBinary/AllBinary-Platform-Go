@@ -67,11 +67,11 @@ func (this *ImageComparator) Process(imageComparisonInfo *ImageComparisonResult,
             var rgb1 int = imageComparisonInfo.GetBufferedImages()[0].GetRGB(point.GetX(), point.GetY()); _ = rgb1
             var rgb2 int = imageComparisonInfo.GetBufferedImages()[1].GetRGB(point.GetX(), point.GetY()); _ = rgb2
             var automaticCacheInterface AutomaticCacheInterface = ColorCacheFactory_GetInstance(); _ = automaticCacheInterface
-            var colorInteger int = fmt.Sprint(rgb1); _ = colorInteger
-            var colorCacheable *ColorCacheable = any(automaticCacheInterface.Get(colorInteger)).(*ColorCacheable); _ = colorCacheable
+            var colorInteger int = int(rgb1); _ = colorInteger
+            var colorCacheable *ColorCacheable = func() *ColorCacheable { value := any(automaticCacheInterface.Get(colorInteger)); if value == nil { var zero *ColorCacheable; return zero }; return value.(*ColorCacheable) }(); _ = colorCacheable
             var color *Color = colorCacheable.GetColor(); _ = color
-            var colorInteger2 int = fmt.Sprint(rgb2); _ = colorInteger2
-            var colorCacheable2 *ColorCacheable = any(automaticCacheInterface.Get(colorInteger)).(*ColorCacheable); _ = colorCacheable2
+            var colorInteger2 int = int(rgb2); _ = colorInteger2
+            var colorCacheable2 *ColorCacheable = func() *ColorCacheable { value := any(automaticCacheInterface.Get(colorInteger)); if value == nil { var zero *ColorCacheable; return zero }; return value.(*ColorCacheable) }(); _ = colorCacheable2
             var color2 *Color = colorCacheable.GetColor(); _ = color2
             if this.ImageComparatorConstraintsInterface.IsColorAllowed(0, point, color) || this.ImageComparatorConstraintsInterface.IsColorAllowed(1, point, color2) {
                 if max(rgb1 - rgb2, -(rgb1 - rgb2)) <= imageComparisonInfo.GetTolerance() {

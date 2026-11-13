@@ -86,7 +86,7 @@ func AllBinaryGameLayerManager_GetNullInstance() IAllBinaryGameLayerManager {
         if AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGER == NullUtil_GetInstance().NULL_OBJECT {
             AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGER = NewAllBinaryGameLayerManager(BasicColorFactory_GetInstance().BLACK, BasicColorFactory_GetInstance().WHITE, GameInfo_NONE)
         }
-        return any(AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGER).(IAllBinaryGameLayerManager)
+        return func() IAllBinaryGameLayerManager { value := any(AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGER); if value == nil { var zero IAllBinaryGameLayerManager; return zero }; return value.(IAllBinaryGameLayerManager) }()
 }
 
 
@@ -149,7 +149,7 @@ func (this *AllBinaryGameLayerManager) SetLayerProcessorList(list IBasicArrayLis
         var layerProcessorInterfaceArray []ILayerProcessor = make([]ILayerProcessor, list.Size()); _ = layerProcessorInterfaceArray
         var size int = len(layerProcessorInterfaceArray); _ = size
         for index := int(0); index < size; index++ {
-            layerProcessorInterfaceArray[index] = any(list.BasicArrayList_().ObjectArray[index]).(ILayerProcessor)
+            layerProcessorInterfaceArray[index] = func() ILayerProcessor { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero ILayerProcessor; return zero }; return value.(ILayerProcessor) }()
         }
         this.SetLayerProcessorArray(layerProcessorInterfaceArray)
 }

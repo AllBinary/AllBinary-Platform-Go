@@ -68,8 +68,8 @@ func NewGameConfigurationTextInput(label string, text string) *GameConfiguration
 
 
 func GameConfigurationTextInput_Update(textField ITextField) {
-        var anyType any = any(textField.GetLabel()).(any); _ = anyType
-        var gameConfigurationTextInput *GameConfigurationTextInput = any(GameConfigurationTextInput_Hashtable.Get(anyType)).(*GameConfigurationTextInput); _ = gameConfigurationTextInput
+        var anyType any = func() any { value := any(textField.GetLabel()); if value == nil { var zero any; return zero }; return value.(any) }(); _ = anyType
+        var gameConfigurationTextInput *GameConfigurationTextInput = func() *GameConfigurationTextInput { value := any(GameConfigurationTextInput_Hashtable.Get(anyType)); if value == nil { var zero *GameConfigurationTextInput; return zero }; return value.(*GameConfigurationTextInput) }(); _ = gameConfigurationTextInput
         gameConfigurationTextInput.SetText(textField.GetString())
 }
 

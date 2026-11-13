@@ -79,13 +79,13 @@ func (this *WorkFlowEntity) Insert(values IBasicArrayList) {
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.Put(this.CommonStrings.FAILURE, this, AbSqlBean_INSERT, e)
+                this.LogUtil.Put(this.CommonStrings.FAILURE, this, this.INSERT, e)
             }
                 }
             }()
             this.AbSqlBean.Insert(values)
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, AbSqlBean_INSERT)
+                this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, this.INSERT)
             }
             return
         }(); tryControl1 == 1 {
@@ -136,7 +136,7 @@ func (this *WorkFlowEntity) Get_1(name string, storeName string) WorkFlowInterfa
             keysAndValues.Put(WorkFlowData_GetInstance().NAME, name)
             keysAndValues.Put(StoreFrontData_GetInstance().NAME, storeName)
             var hashMap *HashMap = this.AbSqlBean.GetRow(keysAndValues); _ = hashMap
-            tryControl1, tryResult1 = 1, any(DbWorkFlowFactory_GetInstance().GetInstance(this.AbeClientInformation, hashMap)).(WorkFlowInterface); return
+            tryControl1, tryResult1 = 1, func() WorkFlowInterface { value := any(DbWorkFlowFactory_GetInstance().GetInstance(this.AbeClientInformation, hashMap)); if value == nil { var zero WorkFlowInterface; return zero }; return value.(WorkFlowInterface) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1
@@ -176,7 +176,7 @@ func (this *WorkFlowEntity) Get_2(storeName string) IBasicArrayList {
             var hashMapVector IBasicArrayList = this.AbSqlBean.GetRows(keysAndValues); _ = hashMapVector
             var size int = hashMapVector.Size(); _ = size
             for i := int(0); i < size; i++ {
-                var workFlowHashMap *HashMap = any(hashMapVector.Get(i)).(*HashMap); _ = workFlowHashMap
+                var workFlowHashMap *HashMap = func() *HashMap { value := any(hashMapVector.Get(i)); if value == nil { var zero *HashMap; return zero }; return value.(*HashMap) }(); _ = workFlowHashMap
                 if workFlowHashMap != nil {
                     workFlowsVector.Add(DbWorkFlowFactory_GetInstance().GetInstance(this.AbeClientInformation, workFlowHashMap))
                 }
@@ -202,8 +202,8 @@ func (this *WorkFlowEntity) Update(updatedValues *HashMap) {
                 }
             }()
             var wherekeysAndValues *HashMap = StdUtil_GetInstance().CreateHashMap(); _ = wherekeysAndValues
-            wherekeysAndValues.Put(WorkFlowData_GetInstance().NAME, any(updatedValues.Get(WorkFlowData_GetInstance().NAME)).(string))
-            wherekeysAndValues.Put(StoreFrontData_GetInstance().NAME, any(updatedValues.Get(StoreFrontData_GetInstance().NAME)).(string))
+            wherekeysAndValues.Put(WorkFlowData_GetInstance().NAME, func() string { value := any(updatedValues.Get(WorkFlowData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }())
+            wherekeysAndValues.Put(StoreFrontData_GetInstance().NAME, func() string { value := any(updatedValues.Get(StoreFrontData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }())
             this.AbSqlBean.UpdateWhere(wherekeysAndValues, updatedValues)
             return
         }(); tryControl1 == 1 {
@@ -220,7 +220,7 @@ func (this *WorkFlowEntity) CreateTableStatement() string {
 }
 
 
-func (this *WorkFlowEntity) CreateTable() string {
+func (this *WorkFlowEntity) CreateTable_Java() string {
         return this.AbSqlBean.CreateTable(this.CreateTableStatement())
 }
 

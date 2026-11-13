@@ -77,7 +77,7 @@ func (this *TopViewCharacterBehavior) HasSolidBlock(geographicMapInterfaceArray 
         var size int = len(geographicMapInterfaceArray); _ = size
         var basicTopViewGeographicMapCellTypeFactory *BasicTopViewGeographicMapCellTypeFactory; _ = basicTopViewGeographicMapCellTypeFactory
         for index := int(0); index < size; index++ {
-            basicTopViewGeographicMapCellTypeFactory = any(geographicMapInterfaceArray[index].GetGeographicMapCellTypeFactory()).(*BasicTopViewGeographicMapCellTypeFactory)
+            basicTopViewGeographicMapCellTypeFactory = func() *BasicTopViewGeographicMapCellTypeFactory { value := any(geographicMapInterfaceArray[index].GetGeographicMapCellTypeFactory()); if value == nil { var zero *BasicTopViewGeographicMapCellTypeFactory; return zero }; return value.(*BasicTopViewGeographicMapCellTypeFactory) }()
             if basicTopViewGeographicMapCellTypeFactory.BLOCK_CELL_TYPE.IsType(geographicMapCellTypeArray[index]) {
                 return true
             }

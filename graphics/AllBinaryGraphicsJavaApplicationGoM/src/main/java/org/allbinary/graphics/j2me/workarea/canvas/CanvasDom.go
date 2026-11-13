@@ -176,12 +176,12 @@ func (this *CanvasDom) SetGrid(gridX int, gridY int) {
 
 func (this *CanvasDom) GetPointNode(point IGPoint, pointName string) *Node {
         var document *Document = WorkAreaJPanel_GetDocument(); _ = document
-        var pointNode *Node = any(document.CreateElement(pointName)).(*Node); _ = pointNode
-        var xNode *Node = any(document.CreateElement(CanvasDom_X)).(*Node); _ = xNode
-        var xTextNode *Node = any(document.CreateTextNode(fmt.Sprint(point.GetX()))).(*Node); _ = xTextNode
+        var pointNode *Node = func() *Node { value := any(document.CreateElement(pointName)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = pointNode
+        var xNode *Node = func() *Node { value := any(document.CreateElement(CanvasDom_X)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = xNode
+        var xTextNode *Node = func() *Node { value := any(document.CreateTextNode(fmt.Sprint(point.GetX()))); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = xTextNode
         xNode.AppendChild(xTextNode)
-        var yNode *Node = any(document.CreateElement(CanvasDom_Y)).(*Node); _ = yNode
-        var yTextNode *Node = any(document.CreateTextNode(fmt.Sprint(point.GetY()))).(*Node); _ = yTextNode
+        var yNode *Node = func() *Node { value := any(document.CreateElement(CanvasDom_Y)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = yNode
+        var yTextNode *Node = func() *Node { value := any(document.CreateTextNode(fmt.Sprint(point.GetY()))); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = yTextNode
         yNode.AppendChild(yTextNode)
         pointNode.AppendChild(xNode)
         pointNode.AppendChild(yNode)
@@ -192,34 +192,34 @@ func (this *CanvasDom) GetPointNode(point IGPoint, pointName string) *Node {
 // throws Exception
 func (this *CanvasDom) ToDom() *Node {
         var document *Document = WorkAreaJPanel_GetDocument(); _ = document
-        var frameNode *Node = any(document.CreateElement(CanvasDom_FRAME)).(*Node); _ = frameNode
-        var angleNode *Node = any(document.CreateElement(CanvasDom_ROTATE)).(*Node); _ = angleNode
-        var angleTextNode *Node = any(document.CreateTextNode(fmt.Sprint(float64(this.GetAngle())))).(*Node); _ = angleTextNode
+        var frameNode *Node = func() *Node { value := any(document.CreateElement(CanvasDom_FRAME)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = frameNode
+        var angleNode *Node = func() *Node { value := any(document.CreateElement(CanvasDom_ROTATE)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = angleNode
+        var angleTextNode *Node = func() *Node { value := any(document.CreateTextNode(fmt.Sprint(float64(this.GetAngle())))); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = angleTextNode
         angleNode.AppendChild(angleTextNode)
-        var sizeNode *Node = any(this.GetPointNode(PointFactory_GetInstance().CreateXY(this.GetDimension().GetWidth(), this.GetDimension().GetHeight()), CanvasDom_SIZE)).(*Node); _ = sizeNode
-        var zoomNode *Node = any(document.CreateElement(CanvasDom_ZOOM)).(*Node); _ = zoomNode
-        var zoomTextNode *Node = any(document.CreateTextNode(fmt.Sprint(int(this.GetGrid().GetZoom())))).(*Node); _ = zoomTextNode
+        var sizeNode *Node = func() *Node { value := any(this.GetPointNode(PointFactory_GetInstance().CreateXY(this.GetDimension().GetWidth(), this.GetDimension().GetHeight()), CanvasDom_SIZE)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = sizeNode
+        var zoomNode *Node = func() *Node { value := any(document.CreateElement(CanvasDom_ZOOM)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = zoomNode
+        var zoomTextNode *Node = func() *Node { value := any(document.CreateTextNode(fmt.Sprint(int(this.GetGrid().GetZoom())))); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = zoomTextNode
         zoomNode.AppendChild(zoomTextNode)
-        var gridNode *Node = any(document.CreateElement(CanvasDom_GRID)).(*Node); _ = gridNode
-        var gridSizeNode *Node = any(this.GetPointNode(this.GetGrid().Grid, CanvasDom_SIZE)).(*Node); _ = gridSizeNode
+        var gridNode *Node = func() *Node { value := any(document.CreateElement(CanvasDom_GRID)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = gridNode
+        var gridSizeNode *Node = func() *Node { value := any(this.GetPointNode(this.GetGrid().Grid, CanvasDom_SIZE)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = gridSizeNode
         gridNode.AppendChild(gridSizeNode)
-        var enableNode *Node = any(document.CreateElement(CanvasDom_ENABLED)).(*Node); _ = enableNode
-        var enableTextNode *Node = any(document.CreateTextNode(fmt.Sprint(this.GetGrid().IsGridOn()))).(*Node); _ = enableTextNode
+        var enableNode *Node = func() *Node { value := any(document.CreateElement(CanvasDom_ENABLED)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = enableNode
+        var enableTextNode *Node = func() *Node { value := any(document.CreateTextNode(fmt.Sprint(this.GetGrid().IsGridOn()))); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = enableTextNode
         enableNode.AppendChild(enableTextNode)
         gridNode.AppendChild(enableNode)
-        var possibleNode *Node = any(document.CreateElement(CanvasDom_POSSIBLE)).(*Node); _ = possibleNode
-        var possibleTextNode *Node = any(document.CreateTextNode(fmt.Sprint(this.GetGrid().IsGridPossible()))).(*Node); _ = possibleTextNode
+        var possibleNode *Node = func() *Node { value := any(document.CreateElement(CanvasDom_POSSIBLE)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = possibleNode
+        var possibleTextNode *Node = func() *Node { value := any(document.CreateTextNode(fmt.Sprint(this.GetGrid().IsGridPossible()))); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = possibleTextNode
         possibleNode.AppendChild(possibleTextNode)
         gridNode.AppendChild(possibleNode)
-        var realSizeNode *Node = any(document.CreateElement(CanvasDom_REAL_SIZE)).(*Node); _ = realSizeNode
+        var realSizeNode *Node = func() *Node { value := any(document.CreateElement(CanvasDom_REAL_SIZE)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = realSizeNode
         var vectorCenterGenerator *VectorCenterGenerator = NewVectorCenterGenerator(); _ = vectorCenterGenerator
         vectorCenterGenerator.Calculate(this.GetGraphicItemHashMap())
-        var widthNode *Node = any(document.CreateElement(this.GraphicsStrings.WIDTH)).(*Node); _ = widthNode
-        var widthTextNode *Node = any(document.CreateTextNode(fmt.Sprint(vectorCenterGenerator.GetWidth()))).(*Node); _ = widthTextNode
+        var widthNode *Node = func() *Node { value := any(document.CreateElement(this.GraphicsStrings.WIDTH)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = widthNode
+        var widthTextNode *Node = func() *Node { value := any(document.CreateTextNode(fmt.Sprint(vectorCenterGenerator.GetWidth()))); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = widthTextNode
         widthNode.AppendChild(widthTextNode)
         realSizeNode.AppendChild(widthNode)
-        var heightNode *Node = any(document.CreateElement(this.GraphicsStrings.HEIGHT)).(*Node); _ = heightNode
-        var heightTextNode *Node = any(document.CreateTextNode(fmt.Sprint(vectorCenterGenerator.GetHeight()))).(*Node); _ = heightTextNode
+        var heightNode *Node = func() *Node { value := any(document.CreateElement(this.GraphicsStrings.HEIGHT)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = heightNode
+        var heightTextNode *Node = func() *Node { value := any(document.CreateTextNode(fmt.Sprint(vectorCenterGenerator.GetHeight()))); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = heightTextNode
         heightNode.AppendChild(heightTextNode)
         realSizeNode.AppendChild(heightNode)
         frameNode.AppendChild(angleNode)
@@ -227,11 +227,11 @@ func (this *CanvasDom) ToDom() *Node {
         frameNode.AppendChild(zoomNode)
         frameNode.AppendChild(gridNode)
         frameNode.AppendChild(realSizeNode)
-        var graphicItemNode *Node = any(document.CreateElement(CanvasDom_GRAPHICITEMS)).(*Node); _ = graphicItemNode
+        var graphicItemNode *Node = func() *Node { value := any(document.CreateElement(CanvasDom_GRAPHICITEMS)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = graphicItemNode
         var graphicItemArray []any = this.GetGraphicItemHashMap().KeySet().ToArray(); _ = graphicItemArray
         var size int = len(graphicItemArray); _ = size
         for index := int(0); index < size; index++ {
-            var item GraphicItemInterface = any(this.GraphicItemHashMap.Get(graphicItemArray[index])).(GraphicItemInterface); _ = item
+            var item GraphicItemInterface = func() GraphicItemInterface { value := any(this.GraphicItemHashMap.Get(graphicItemArray[index])); if value == nil { var zero GraphicItemInterface; return zero }; return value.(GraphicItemInterface) }(); _ = item
             if item.GetName() == LinesGraphicItem_GetStaticName() {
                 if item.IsValid() {
                     graphicItemNode.AppendChild(item.ToDom(this))

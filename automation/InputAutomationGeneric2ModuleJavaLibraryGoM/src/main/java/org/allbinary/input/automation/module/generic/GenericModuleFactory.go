@@ -59,8 +59,8 @@ func NewGenericModuleFactory() *GenericModuleFactory {
 // throws Exception
 // synchronized
 func (this *GenericModuleFactory) GetInstance() RunnableInterface {
-        var genericProfile *GenericProfile = (any(this.GetConfigurationJPanel()).(*GenericModuleConfigurationJPanel)).GetSelectedGenericProfile(); _ = genericProfile
-        var inputAutomationActionInterface InputAutomationActionInterface = any(NewGenericInputAutomationAction()).(InputAutomationActionInterface); _ = inputAutomationActionInterface
-        return any(NewGenericInputAutomationWorker(inputAutomationActionInterface, genericProfile, NewNoMotionRectangleConstraints(), NewNoImageComparatorConstraints())).(RunnableInterface)
+        var genericProfile *GenericProfile = (func() *GenericModuleConfigurationJPanel { value := any(this.GetConfigurationJPanel()); if value == nil { var zero *GenericModuleConfigurationJPanel; return zero }; return value.(*GenericModuleConfigurationJPanel) }()).GetSelectedGenericProfile(); _ = genericProfile
+        var inputAutomationActionInterface InputAutomationActionInterface = func() InputAutomationActionInterface { value := any(NewGenericInputAutomationAction()); if value == nil { var zero InputAutomationActionInterface; return zero }; return value.(InputAutomationActionInterface) }(); _ = inputAutomationActionInterface
+        return func() RunnableInterface { value := any(NewGenericInputAutomationWorker(inputAutomationActionInterface, genericProfile, NewNoMotionRectangleConstraints(), NewNoImageComparatorConstraints())); if value == nil { var zero RunnableInterface; return zero }; return value.(RunnableInterface) }()
 }
 

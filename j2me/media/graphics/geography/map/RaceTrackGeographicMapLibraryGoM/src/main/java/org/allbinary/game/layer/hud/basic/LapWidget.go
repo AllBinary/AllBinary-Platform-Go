@@ -46,14 +46,14 @@ type LapWidget struct {
     BasicHud
     LAP_STR string
     OF_STR string
-    String string
+    String_ string
 }
 
 
 func (this *LapWidget) initFields() {
     this.LAP_STR = "Lap "
     this.OF_STR = " of "
-    this.String = StringUtil_GetInstance().EMPTY_STRING
+    this.String_ = StringUtil_GetInstance().EMPTY_STRING
 }
 
 
@@ -74,11 +74,11 @@ func (this *LapWidget) Update(lapInfo *LapInfo) {
         stringBuffer.Appendint(lapInfo.GetCurrentLap())
         stringBuffer.Append(this.OF_STR)
         stringBuffer.Appendint(lapInfo.GetTotalLaps())
-        this.String = fmt.Sprint(stringBuffer)
+        this.String_ = fmt.Sprint(stringBuffer)
 }
 
 
 func (this *LapWidget) Paint(graphics IGraphics) {
-        this.BasicHud.PaintString(graphics, this.String)
+        this.BasicHud.PaintString(graphics, this.String_)
 }
 

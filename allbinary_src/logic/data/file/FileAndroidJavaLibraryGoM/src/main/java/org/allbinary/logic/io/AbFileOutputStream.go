@@ -118,7 +118,7 @@ func (this *AbFileOutputStream) Write(args ...any) {
             return
         }
     }
-    panic("No Java overload of AbFileOutputStream.write for the arguments")
+    this.OutputStream.Write(args...)
 }
 
 

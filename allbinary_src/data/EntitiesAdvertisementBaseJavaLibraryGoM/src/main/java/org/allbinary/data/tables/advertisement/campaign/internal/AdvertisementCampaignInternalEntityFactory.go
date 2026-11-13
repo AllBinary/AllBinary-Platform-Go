@@ -68,7 +68,7 @@ func AdvertisementCampaignInternalEntityFactory_GetInstance() AdvertisementCampa
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            tryControl1, tryResult1 = 1, any(NewAdvertisementCampaignInternalEntity()).(AdvertisementCampaignInternalEntityInterface); return
+            tryControl1, tryResult1 = 1, func() AdvertisementCampaignInternalEntityInterface { value := any(NewAdvertisementCampaignInternalEntity()); if value == nil { var zero AdvertisementCampaignInternalEntityInterface; return zero }; return value.(AdvertisementCampaignInternalEntityInterface) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1

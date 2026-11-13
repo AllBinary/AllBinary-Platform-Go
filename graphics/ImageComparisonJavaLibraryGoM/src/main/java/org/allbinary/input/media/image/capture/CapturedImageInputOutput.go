@@ -63,7 +63,7 @@ func NewCapturedImageInputOutput() *CapturedImageInputOutput {
 // throws Exception
 func (this *CapturedImageInputOutput) Save_1(frame int64) {
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-        var capturedBufferedImageCacheable *BufferedImageFrameCacheable = (any((any(CapturedBufferedImagesCacheSingleton_GetInstance()).(AutomaticCacheInterface)).Get(frame)).(*BufferedImageFrameCacheable)); _ = capturedBufferedImageCacheable
+        var capturedBufferedImageCacheable *BufferedImageFrameCacheable = (func() *BufferedImageFrameCacheable { value := any((func() AutomaticCacheInterface { value := any(CapturedBufferedImagesCacheSingleton_GetInstance()); if value == nil { var zero AutomaticCacheInterface; return zero }; return value.(AutomaticCacheInterface) }()).Get(frame)); if value == nil { var zero *BufferedImageFrameCacheable; return zero }; return value.(*BufferedImageFrameCacheable) }()); _ = capturedBufferedImageCacheable
         this.LogUtil.PutF(("Saving: " + fmt.Sprint(capturedBufferedImageCacheable)), this, commonStrings.SAVE)
         this.Save(capturedBufferedImageCacheable.GetBufferedImage(), frame)
 }

@@ -122,7 +122,7 @@ func (this *ThemesValidation) ToXmlNode(document *Document) *Node {
         var node *Node = document.CreateElement(ThemesData_GetInstance().NAME); _ = node
         var size int = this.ThemeVector.Size(); _ = size
         for i := int(0); i < size; i++ {
-            var themeDomNodeInterface DomNodeInterface = any(this.ThemeVector.Get(i)).(DomNodeInterface); _ = themeDomNodeInterface
+            var themeDomNodeInterface DomNodeInterface = func() DomNodeInterface { value := any(this.ThemeVector.Get(i)); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }(); _ = themeDomNodeInterface
             node.AppendChild(themeDomNodeInterface.ToXmlNode(document))
         }
         return node

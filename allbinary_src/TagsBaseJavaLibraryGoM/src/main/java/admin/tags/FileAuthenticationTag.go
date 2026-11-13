@@ -355,7 +355,7 @@ func (this *FileAuthenticationTag) IsAuthenticationSessionValid() bool {
             if BooleanUtil_GetInstance().GetFromString(this.Authenticated) {
                 var size int = this.Roles.Size(); _ = size
                 for index := int(0); index < size; index++ {
-                    var mustBeOfRole *BasicUserRole = any(this.Roles.Get(index)).(*BasicUserRole); _ = mustBeOfRole
+                    var mustBeOfRole *BasicUserRole = func() *BasicUserRole { value := any(this.Roles.Get(index)); if value == nil { var zero *BasicUserRole; return zero }; return value.(*BasicUserRole) }(); _ = mustBeOfRole
                     if this.SessionUserName != "" && Java_Equals(this.Role, mustBeOfRole) {
                         tryControl1, tryResult1 = 1, true; return
                     }
@@ -453,7 +453,7 @@ func (this *FileAuthenticationTag) DoStartTag() int {
                 }
             }()
             var stringUtil *StringUtil = StringUtil_GetInstance(); _ = stringUtil
-            this.Request = any(this.PageContext.GetRequest()).(*HttpServletRequest)
+            this.Request = func() *HttpServletRequest { value := any(this.PageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()
             this.WeblisketSession = NewBasicWeblisketSession(this.PageContext)
             this.GetFormData()
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {

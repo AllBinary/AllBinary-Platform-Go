@@ -100,7 +100,7 @@ func NewBasicProfileActionScriptInput_1(label string, node *Node) *BasicProfileA
         var timeNode *Node = DomSearchHelper_GetNodeNoThrow(GenericProfileActionScriptInputData_DELAY, node.GetChildNodes()); _ = timeNode
         if timeNode != nil {
             var delayString string = DomNodeHelper_GetTextNodeValue(timeNode); _ = delayString
-            this.SetTime(int(fmt.Sprint(delayString)))
+            this.SetTime(int(Java_ParseInt(delayString)))
         } else {
             this.SetTime(0)
         }
@@ -115,10 +115,10 @@ func NewBasicProfileActionScriptInput_2(label string) *BasicProfileActionScriptI
         this.initFields()
         this.LogUtil.PutF(fmt.Sprint(this.CommonStrings.START) + label, this, this.CommonStrings.CONSTRUCTOR)
         var inputRobotFactory *InputRobotFactory = InputRobotFactory_GetInstance(); _ = inputRobotFactory
-        var hashtable *ABHashtable[any, any] = any(inputRobotFactory.Get().(*ABHashtable)).(*ABHashtable[any, any]); _ = hashtable
+        var hashtable *ABHashtable[any, any] = func() *ABHashtable[any, any] { value := any(inputRobotFactory.Get().(*ABHashtable)); if value == nil { var zero *ABHashtable[any, any]; return zero }; return value.(*ABHashtable[any, any]) }(); _ = hashtable
         var set Set = hashtable.KeySet(); _ = set
         var iterator Iterator = set.Iterator(); _ = iterator
-        this.SetInputRobotInterface(inputRobotFactory.Get(any(iterator.Next()).(string)).(InputRobotInterface))
+        this.SetInputRobotInterface(inputRobotFactory.Get(func() string { value := any(iterator.Next()); if value == nil { var zero string; return zero }; return value.(string) }()).(InputRobotInterface))
         this.SetTime(0)
     return this
 }
@@ -162,7 +162,7 @@ func (this *BasicProfileActionScriptInput) GetInputRobotInterface() InputRobotIn
 
 func (this *BasicProfileActionScriptInput) ToString() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-        stringBuffer.Append(this.BasicProfileActionScriptProcessor.ToString())
+        stringBuffer.Append(Java_ObjectToString(this))
         stringBuffer.Append(" Input Type: ")
         if this.GetInputRobotInterface() != nil {
             stringBuffer.Append(this.GetInputRobotInterface().GetName())

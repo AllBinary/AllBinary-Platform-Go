@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type BasePatrolAI struct {
     BasicAI
@@ -86,7 +86,7 @@ func NewBasePatrolAI(hashtable *ABHashtable[any, any], ownerLayerInterface IAllB
     this := &BasePatrolAI{}
         this.BasicAI = *NewBasicAI(ownerLayerInterface, gameInput)
         this.initFields()
-        this.MaxDistance = any(hashtable.Get(BasePatrolAI_MAX_DISTANCE)).(int)
+        this.MaxDistance = func() int { value := any(hashtable.Get(BasePatrolAI_MAX_DISTANCE)); if value == nil { var zero int; return zero }; return value.(int) }()
         this.CurrentDistance = int(this.MaxDistance)
     return this
 }
@@ -99,7 +99,7 @@ func (this *BasePatrolAI) Update() {
 
 
 func (this *BasePatrolAI) UpdateTotalDistance() {
-        var velocityInterfaceCompositeInterface VelocityInterfaceCompositeInterface = any(this.GetOwnerLayerInterface()).(VelocityInterfaceCompositeInterface); _ = velocityInterfaceCompositeInterface
+        var velocityInterfaceCompositeInterface VelocityInterfaceCompositeInterface = func() VelocityInterfaceCompositeInterface { value := any(this.GetOwnerLayerInterface()); if value == nil { var zero VelocityInterfaceCompositeInterface; return zero }; return value.(VelocityInterfaceCompositeInterface) }(); _ = velocityInterfaceCompositeInterface
         var velocityProperties IBasicVelocityProperties = velocityInterfaceCompositeInterface.GetVelocityProperties(); _ = velocityProperties
         this.XTotalDistance += velocityProperties.GetVelocityXBasicDecimalP().GetScaled()
 }

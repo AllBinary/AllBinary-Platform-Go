@@ -105,7 +105,7 @@ func (this *UserEmailEventNameData) IsEvent(userEmailEventNameString string) boo
 // throws Exception
 // synchronized
 func UserEmailEventNameData_GetInstance(userEmailEventNameString string) *UserEmailEventNameData {
-        var userEmailEventNameData *UserEmailEventNameData = any(UserEmailEventNameData_UserNameEvenNameHashMap.Get(userEmailEventNameString)).(*UserEmailEventNameData); _ = userEmailEventNameData
+        var userEmailEventNameData *UserEmailEventNameData = func() *UserEmailEventNameData { value := any(UserEmailEventNameData_UserNameEvenNameHashMap.Get(userEmailEventNameString)); if value == nil { var zero *UserEmailEventNameData; return zero }; return value.(*UserEmailEventNameData) }(); _ = userEmailEventNameData
         if userEmailEventNameData == nil {
             panic(errors.New(fmt.Sprint()))
         } else {

@@ -53,7 +53,7 @@ func ToastUtil_GetInstance() *ToastUtil {
 func (this *ToastUtil) MakeToast(view *View, context *Context, message string, time int) {
         /* Java local class: move it out of the function
 type MakeToast struct {
-    String string
+    String_ string
 }
 
 // Implements Runnable
@@ -64,15 +64,15 @@ func (this *MakeToast) initFields() {
 }
         
 
-        func NewToastUtil(string_ string) *ToastUtil {
-            this := &ToastUtil{}
+        func NewMakeToast(string_ string) *MakeToast {
+            this := &MakeToast{}
             this.initFields()
-                this.String = string_
+                this.String_ = string_
             return this
         }
         
 
-        func (this *ToastUtil) Run() {
+        func (this *MakeToast) Run() {
                 var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
                 if tryControl1 := func() (tryControl1 int) {
                     defer func() {
@@ -83,7 +83,7 @@ func (this *MakeToast) initFields() {
                     logUtil.Put(commonStrings.EXCEPTION, this, commonStrings.RUN, e)
                         }
                     }()
-                    Toast_MakeText(this.Context, this.String, this.Time).Show()
+                    Toast_MakeText(this.Context, this.String_, this.Time).Show()
                     return
                 }(); tryControl1 == 1 {
                     return

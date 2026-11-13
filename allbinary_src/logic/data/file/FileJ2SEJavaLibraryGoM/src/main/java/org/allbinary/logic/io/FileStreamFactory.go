@@ -52,7 +52,7 @@ func FileStreamFactory_GetInstance() *FileStreamFactory {
         if FileStreamFactory_SINGLETON == NullUtil_GetInstance().NULL_OBJECT {
             FileStreamFactory_SINGLETON = NewFileStreamFactory()
         }
-        return any(FileStreamFactory_SINGLETON).(*FileStreamFactory)
+        return func() *FileStreamFactory { value := any(FileStreamFactory_SINGLETON); if value == nil { var zero *FileStreamFactory; return zero }; return value.(*FileStreamFactory) }()
 }
 
 
@@ -66,7 +66,7 @@ func NewFileStreamFactory() *FileStreamFactory {
 func (this *FileStreamFactory) GetFileInputStreamInstance(path string, fileName string) IAbFileInputStream {
         var FILEABPATH IAbPath = NewAbPath(path, fileName); _ = FILEABPATH
         var file *AbFile = AbFile_CreateAbFileFromAbPath(FILEABPATH); _ = file
-        return NewAbFileInputStream(file)
+        return AbFileInputStream_CreateFromAbFile(file)
 }
 
 

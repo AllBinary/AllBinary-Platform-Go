@@ -57,8 +57,8 @@ func NewCollidableInterfaceLayerProcessor() *CollidableInterfaceLayerProcessor {
 
 // throws Exception
 func (this *CollidableInterfaceLayerProcessor) ProcessAt(allBinaryLayerManager IAllBinaryLayerManager, layerInterface IAllBinaryLayer, index int) {
-        var collidableInterfaceCompositeInterface CollidableInterfaceCompositeInterface = any(layerInterface).(CollidableInterfaceCompositeInterface); _ = collidableInterfaceCompositeInterface
-        if collidableInterfaceCompositeInterface.GetCollidableInferface().IsCollidable(any(collidableInterfaceCompositeInterface).(ICollidableCompositeLayer)) {
+        var collidableInterfaceCompositeInterface CollidableInterfaceCompositeInterface = func() CollidableInterfaceCompositeInterface { value := any(layerInterface); if value == nil { var zero CollidableInterfaceCompositeInterface; return zero }; return value.(CollidableInterfaceCompositeInterface) }(); _ = collidableInterfaceCompositeInterface
+        if collidableInterfaceCompositeInterface.GetCollidableInferface().IsCollidable(func() ICollidableCompositeLayer { value := any(collidableInterfaceCompositeInterface); if value == nil { var zero ICollidableCompositeLayer; return zero }; return value.(ICollidableCompositeLayer) }()) {
             AllBinaryCollisionManager_GetInstance().Process(this.GetLayerManager(), collidableInterfaceCompositeInterface, index)
         }
 }

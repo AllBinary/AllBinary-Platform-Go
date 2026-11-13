@@ -82,7 +82,7 @@ func (this *VectorCenterGenerator) Calculate(hashMap *HashMap) {
         var graphicItemArray []any = hashMap.KeySet().ToArray(); _ = graphicItemArray
         var size int = len(graphicItemArray); _ = size
         for index := int(0); index < size; index++ {
-            var item GraphicItemInterface = any(hashMap.Get(graphicItemArray[index])).(GraphicItemInterface); _ = item
+            var item GraphicItemInterface = func() GraphicItemInterface { value := any(hashMap.Get(graphicItemArray[index])); if value == nil { var zero GraphicItemInterface; return zero }; return value.(GraphicItemInterface) }(); _ = item
             if item.GetName() == LinesGraphicItem_GetStaticName() {
                 this.GetInstance(item.GetPointsInterface().GetPoints())
             }
@@ -112,7 +112,7 @@ func (this *VectorCenterGenerator) Transform(hashMap *HashMap) {
         var graphicItemArray []any = hashMap.KeySet().ToArray(); _ = graphicItemArray
         var size int = len(graphicItemArray); _ = size
         for index := int(0); index < size; index++ {
-            var item GraphicItemInterface = any(hashMap.Get(graphicItemArray[index])).(GraphicItemInterface); _ = item
+            var item GraphicItemInterface = func() GraphicItemInterface { value := any(hashMap.Get(graphicItemArray[index])); if value == nil { var zero GraphicItemInterface; return zero }; return value.(GraphicItemInterface) }(); _ = item
             var list IBasicArrayList = VectorCenterGenerator_Translate(item.GetPointsInterface().GetPoints(), this.Dx, this.Dy); _ = list
             var newPoints *Points = NewPoints(); _ = newPoints
             newPoints.AddPoints(list)
@@ -134,7 +134,7 @@ func (this *VectorCenterGenerator) GetInstance(pointVector IBasicArrayList) {
             }()
             var size int = pointVector.Size(); _ = size
             for index := int(0); index < size; index++ {
-                var point IGPoint = any(pointVector.Get(index)).(IGPoint); _ = point
+                var point IGPoint = func() IGPoint { value := any(pointVector.Get(index)); if value == nil { var zero IGPoint; return zero }; return value.(IGPoint) }(); _ = point
                 if point.GetX() < this.MinX {
                     this.MinX = point.GetX()
                 }

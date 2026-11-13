@@ -57,7 +57,7 @@ func NewPaymentProcessHelper(propertiesHashMap *HashMap, pageContext *PageContex
     this := &PaymentProcessHelper{}
     this.TagHelper = *NewTagHelper()
     this.initFields()
-        var transformInfoInterface TransformInfoHttpInterface = any(TransformInfoHttpFactory_GetInstance(propertiesHashMap, pageContext)).(TransformInfoHttpInterface); _ = transformInfoInterface
+        var transformInfoInterface TransformInfoHttpInterface = func() TransformInfoHttpInterface { value := any(TransformInfoHttpFactory_GetInstance(propertiesHashMap, pageContext)); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }(); _ = transformInfoInterface
         this.PaymentProcessorComponent = NewPaymentProcessorComponent(transformInfoInterface)
     return this
 }

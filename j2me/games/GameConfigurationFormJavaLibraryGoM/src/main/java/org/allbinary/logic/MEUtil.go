@@ -59,7 +59,7 @@ func MEUtil_GetInstance() *MEUtil {
 }
 
 
-func (this *MEUtil) AppendItem(form ICommandForm, item IItem) {
-        form.Append(item)
+func (this *MEUtil) AppendItem(form ICommandForm, item ILcduiItem) {
+        MIDPUtil_GetInstance().AppendItem(form, item)
 }
 

@@ -103,7 +103,7 @@ func (this *CategoryHelper) Create() string {
             tryControl1, tryResult1 = 1, error_; return
                 }
             }()
-            var success string = CategoryEntityFactory_GetInstance().GetCategoryEntityInstance().CreateTable(); _ = success
+            var success string = CategoryEntityFactory_GetInstance().GetCategoryEntityInstance().CreateTable_Java(); _ = success
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "create()")
             }

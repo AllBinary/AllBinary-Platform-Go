@@ -79,15 +79,15 @@ func (this *NewWorkFlowFactory) GetInstance_1(abeClientInformation AbeClientInfo
             panic(e)
                 }
             }()
-            var className string = any(hashMap.Get(DynamicObjectData_NAME)).(string); _ = className
+            var className string = func() string { value := any(hashMap.Get(DynamicObjectData_NAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = className
             var params []any = make([]any, 2); _ = params
             var classes []reflect.Type = make([]reflect.Type, 2); _ = classes
             classes[0] = reflect.TypeOf(hashMap)
             classes[1] = AbeFactory_GetInstance().GetClass(abeClientInformation, "javax.servlet.jsp.PageContext")
-            params[0] = any(hashMap).(any)
-            params[1] = any(pageContext).(any)
+            params[0] = func() any { value := any(hashMap); if value == nil { var zero any; return zero }; return value.(any) }()
+            params[1] = func() any { value := any(pageContext); if value == nil { var zero any; return zero }; return value.(any) }()
             var anyType any = AbeFactory_GetInstance().GetInstance(abeClientInformation, className, classes, params); _ = anyType
-            tryControl1, tryResult1 = 1, any(NewWorkFlowWrapper(anyType)).(WorkFlowInterface); return
+            tryControl1, tryResult1 = 1, func() WorkFlowInterface { value := any(NewWorkFlowWrapper(anyType)); if value == nil { var zero WorkFlowInterface; return zero }; return value.(WorkFlowInterface) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1
@@ -126,7 +126,7 @@ func (this *NewWorkFlowFactory) GetInstance_2(abeClientInformation AbeClientInfo
             var stringUtil *StringUtil = StringUtil_GetInstance(); _ = stringUtil
             if className != "" && strings.Compare(className, stringUtil.EMPTY_STRING) != 0 {
                 var anyType any = AbeFactory_GetInstance().GetInstance(abeClientInformation, className, nil, nil); _ = anyType
-                tryControl1, tryResult1 = 1, any(NewWorkFlowWrapper(anyType)).(WorkFlowInterface); return
+                tryControl1, tryResult1 = 1, func() WorkFlowInterface { value := any(NewWorkFlowWrapper(anyType)); if value == nil { var zero WorkFlowInterface; return zero }; return value.(WorkFlowInterface) }(); return
             } else {
                 panic(errors.New(fmt.Sprint("No WorkFlow ClassName")))
             }

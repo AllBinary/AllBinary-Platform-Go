@@ -81,7 +81,7 @@ func (this *MotionRectanglesWorker) OnImageComparisonResultsEvent(imageCompariso
 
 
 func (this *MotionRectanglesWorker) OnEvent(allBinaryEventObject IAllBinaryEventObject) {
-        this.OnImageComparisonResultsEvent(any(allBinaryEventObject).(*ImageComparisonResultsEvent))
+        this.OnImageComparisonResultsEvent(func() *ImageComparisonResultsEvent { value := any(allBinaryEventObject); if value == nil { var zero *ImageComparisonResultsEvent; return zero }; return value.(*ImageComparisonResultsEvent) }())
 }
 
 
@@ -110,8 +110,8 @@ func (this *MotionRectanglesWorker) Run() {
             this.SetRunning(true)
             var timeHelper ITimeDelayHelper = NewTimeDelayHelper(1000); _ = timeHelper
             timeHelper.SetStartTimeTNT()
-            var imageComparisonResultsEvent *ImageComparisonResultsEvent = any(this.ImageComparisonInfoVector.Get(0)).(*ImageComparisonResultsEvent); _ = imageComparisonResultsEvent
-            var imageComparisonInfo *ImageComparisonResult = any(imageComparisonResultsEvent.GetImageComparisonResult()).(*ImageComparisonResult); _ = imageComparisonInfo
+            var imageComparisonResultsEvent *ImageComparisonResultsEvent = func() *ImageComparisonResultsEvent { value := any(this.ImageComparisonInfoVector.Get(0)); if value == nil { var zero *ImageComparisonResultsEvent; return zero }; return value.(*ImageComparisonResultsEvent) }(); _ = imageComparisonResultsEvent
+            var imageComparisonInfo *ImageComparisonResult = func() *ImageComparisonResult { value := any(imageComparisonResultsEvent.GetImageComparisonResult()); if value == nil { var zero *ImageComparisonResult; return zero }; return value.(*ImageComparisonResult) }(); _ = imageComparisonInfo
             this.LogUtil.PutF(fmt.Sprint(imageComparisonInfo), this, this.CommonStrings.RUN)
             var allMotionRectangles *AllMotionRectangles = NewAllMotionRectangles(imageComparisonInfo); _ = allMotionRectangles
             AllMotionRectanglesResultsCacheSingleton_GetInstance().Add(NewMotionRectanglesResultsFrameCacheable(allMotionRectangles, imageComparisonInfo.GetFrameTwo()))
@@ -120,7 +120,7 @@ func (this *MotionRectanglesWorker) Run() {
             var constrainedMotionRectangles *ConstrainedMotionRectangles = NewConstrainedMotionRectangles(this.MotionRectangleConstraintsInterface, consolidatedMotionRectangles); _ = constrainedMotionRectangles
             constrainedMotionRectangles.ApplyMotionRectangleConstraints(consolidatedMotionRectangles)
             ConstrainedMotionRectanglesResultsCacheSingleton_GetInstance().Add(NewMotionRectanglesResultsFrameCacheable(constrainedMotionRectangles, imageComparisonInfo.GetFrameTwo()))
-            this.FireEvent(NewMotionRectanglesResultsEvent(this, imageComparisonInfo.GetFrameTwo(), any(constrainedMotionRectangles).(IMotionRectangles)))
+            this.FireEvent(NewMotionRectanglesResultsEvent(this, imageComparisonInfo.GetFrameTwo(), func() IMotionRectangles { value := any(constrainedMotionRectangles); if value == nil { var zero IMotionRectangles; return zero }; return value.(IMotionRectangles) }()))
             this.ImageComparisonInfoVector.Remove(imageComparisonResultsEvent)
             this.Index++
             this.LogUtil.PutF(CommonLabels_GetInstance().ELAPSED + timeHelper.GetElapsedTNT(), this, this.CommonStrings.RUN)

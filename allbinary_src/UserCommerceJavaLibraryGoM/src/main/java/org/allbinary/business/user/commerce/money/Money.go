@@ -201,8 +201,8 @@ func (this *Money) ConvertUsdToUnits(usDollarStr string) int64 {
             dollarStr = usDollarStr[0:index]
             centsStr = usDollarStr[index + 1:]
         }
-        localUnit = int64(int64(int64(int64(dollarStr)) * 100))
-        localUnit += int64(int64(centsStr))
+        localUnit = int64(int64(int64(Java_ParseLong(dollarStr)) * 100))
+        localUnit += int64(Java_ParseLong(centsStr))
         return localUnit
 }
 

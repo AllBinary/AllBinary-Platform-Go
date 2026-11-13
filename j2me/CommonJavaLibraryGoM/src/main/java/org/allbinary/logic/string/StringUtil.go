@@ -47,16 +47,18 @@ type StringUtil struct {
     NULL_STRING string
     EMPTY_STRING string
     ONE_EMPTY_STRING_ARRAY []string
+    ONE_EMPTY_STRING_ARRAY_OF_ARRAYS [][]string
     StringArray []string
 }
 
 var StringUtil_Instance *StringUtil = NewStringUtil()
 
 func (this *StringUtil) initFields() {
-    this.INIT_STRING = ""
+    this.INIT_STRING = Java_InitString
     this.NULL_STRING = "null"
     this.EMPTY_STRING = ""
     this.ONE_EMPTY_STRING_ARRAY = []string{this.EMPTY_STRING}
+    this.ONE_EMPTY_STRING_ARRAY_OF_ARRAYS = func() [][]string { array := make([][]string, 0); for index := range array { array[index] = make([]string, 0) }; return array }()
     this.StringArray = make([]string, 0)
 }
 
@@ -74,11 +76,7 @@ func NewStringUtil() *StringUtil {
 
 
 func (this *StringUtil) GetNonNull(string_ string) string {
-        if string_ == "" {
-            return this.EMPTY_STRING
-        } else {
-            return string_
-        }
+        return string_
 }
 
 

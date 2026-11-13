@@ -84,7 +84,7 @@ func (this *NativeLibraryHelperWrapper) Load() {
         params[0] = this.GetLibraryName()
         var classes []reflect.Type = make([]reflect.Type, 1); _ = classes
         classes[0] = reflect.TypeOf(this.GetLibraryName())
-        this.Loader = NewNativeLibraryClassLoader(reflect.TypeOf(this).GetClassLoader())
+        this.Loader = NewNativeLibraryClassLoader(Java_GetClassLoader(reflect.TypeOf(this)))
         var myClass reflect.Type = this.Loader.LoadClass("dynamic.NativeLibraryHelper"); _ = myClass
         var constructor *Constructor = myClass.GetConstructor(classes); _ = constructor
         this.AnyType = constructor.NewInstance(params)
@@ -103,7 +103,7 @@ func (this *NativeLibraryHelperWrapper) Unload() {
 
 
 func (this *NativeLibraryHelperWrapper) ToString() string {
-        return "Library: " + fmt.Sprint(this.GetLibraryName())
+        return "Library: " + this.GetLibraryName()
 }
 
 func (this *NativeLibraryHelperWrapper) String() string {

@@ -109,6 +109,6 @@ func (this *GenericProfileDataWorkerType) String() string {
 
 func GenericProfileDataWorkerType_GetInstance(node *Node) IGenericProfileDataWorkerType {
         var name string = DomNodeHelper_GetTextNodeValue(node); _ = name
-        return any(GenericProfileDataWorkerType_HashMap.Get(name)).(IGenericProfileDataWorkerType)
+        return func() IGenericProfileDataWorkerType { value := any(GenericProfileDataWorkerType_HashMap.Get(name)); if value == nil { var zero IGenericProfileDataWorkerType; return zero }; return value.(IGenericProfileDataWorkerType) }()
 }
 

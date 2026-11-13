@@ -78,7 +78,7 @@ func (this *RaceTrackAdjacentDropLayerFactory) GetSize() int {
 
 
 func (this *RaceTrackAdjacentDropLayerFactory) GetRandomInstance() LayerInterfaceFactoryInterface {
-        return any(this.BasicArrayListUtil.GetRandom(this.List)).(LayerInterfaceFactoryInterface)
+        return func() LayerInterfaceFactoryInterface { value := any(this.BasicArrayListUtil.GetRandom(this.List)); if value == nil { var zero LayerInterfaceFactoryInterface; return zero }; return value.(LayerInterfaceFactoryInterface) }()
 }
 
 

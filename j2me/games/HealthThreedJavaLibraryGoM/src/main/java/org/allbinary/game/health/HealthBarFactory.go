@@ -56,7 +56,7 @@ func NewHealthBarFactory() *HealthBarFactory {
 func (this *HealthBarFactory) GetInstance(layerInterface IAllBinaryLayer, healthInterface *Health, location int, direction int) *HealthBar {
         if OpenGLFeatureUtil_GetInstance().IsAnyThreed() {
             var featuredAnimationInterfaceFactoryInterfaceFactory *FeaturedAnimationInterfaceFactoryInterfaceFactory = FeaturedAnimationInterfaceFactoryInterfaceFactory_GetInstance(); _ = featuredAnimationInterfaceFactoryInterfaceFactory
-            var healthBarAnimationInterfaceFactory *HealthBarAnimationInterfaceFactory = any(featuredAnimationInterfaceFactoryInterfaceFactory.Get(Health_NAME)).(*HealthBarAnimationInterfaceFactory); _ = healthBarAnimationInterfaceFactory
+            var healthBarAnimationInterfaceFactory *HealthBarAnimationInterfaceFactory = func() *HealthBarAnimationInterfaceFactory { value := any(featuredAnimationInterfaceFactoryInterfaceFactory.Get(Health_NAME)); if value == nil { var zero *HealthBarAnimationInterfaceFactory; return zero }; return value.(*HealthBarAnimationInterfaceFactory) }(); _ = healthBarAnimationInterfaceFactory
             return NewHealthBar(layerInterface, healthInterface, healthBarAnimationInterfaceFactory.GetInstanceByLocation(layerInterface, location), direction)
         } else {
             return NewHealthBar(layerInterface, healthInterface, NewHealthBarTwodAnimation(layerInterface, location), direction)

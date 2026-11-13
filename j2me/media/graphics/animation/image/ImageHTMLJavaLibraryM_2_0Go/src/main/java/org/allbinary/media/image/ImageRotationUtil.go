@@ -67,9 +67,9 @@ func NewImageRotationUtil() *ImageRotationUtil {
 
 func (this *ImageRotationUtil) RotateImage(originalImage IImage, image IImage, totalAngle int) IImage {
         if image.IsMutable() {
-            var htmlImage *PlaynMutableImage = any(image).(*PlaynMutableImage); _ = htmlImage
-            var canvasImage *ImageImpl = any(htmlImage.GetImage()).(*ImageImpl); _ = canvasImage
-            var canvas ICanvas = this.PlaynUtil.GetCanvas(canvasImage); _ = canvas
+            var htmlImage *PlaynMutableImage = func() *PlaynMutableImage { value := any(image); if value == nil { var zero *PlaynMutableImage; return zero }; return value.(*PlaynMutableImage) }(); _ = htmlImage
+            var canvasImage *ImageImpl = func() *ImageImpl { value := any(htmlImage.GetImage()); if value == nil { var zero *ImageImpl; return zero }; return value.(*ImageImpl) }(); _ = canvasImage
+            var canvas *Canvas = this.PlaynUtil.GetCanvas(canvasImage); _ = canvas
             canvas.Save()
             canvas.Clear()
             canvas.Translate(originalImage.GetWidth() / 2, originalImage.GetHeight() / 2)
@@ -83,7 +83,7 @@ func (this *ImageRotationUtil) RotateImage(originalImage IImage, image IImage, t
 }
 
 
-func (this *ImageRotationUtil) RotateImageCanvasSurfaceClear(originalImage IImage, image IImage, canvasSurface ICanvas, totalAngle int) IImage {
+func (this *ImageRotationUtil) RotateImageCanvasSurfaceClear(originalImage IImage, image IImage, canvasSurface *Canvas, totalAngle int) IImage {
         if image.IsMutable() {
             canvasSurface.Translate(-originalImage.GetWidth() / 2, -originalImage.GetHeight() / 2)
             canvasSurface.Clear()
@@ -95,7 +95,7 @@ func (this *ImageRotationUtil) RotateImageCanvasSurfaceClear(originalImage IImag
 }
 
 
-func (this *ImageRotationUtil) RotateImageCanvasSurface(originalImage IImage, image IImage, canvasSurface ICanvas, totalAngle int) IImage {
+func (this *ImageRotationUtil) RotateImageCanvasSurface(originalImage IImage, image IImage, canvasSurface *Canvas, totalAngle int) IImage {
         if image.IsMutable() {
             canvasSurface.Rotate(float32((float64(totalAngle) * math.Pi / 180)))
             return image
@@ -105,14 +105,14 @@ func (this *ImageRotationUtil) RotateImageCanvasSurface(originalImage IImage, im
 }
 
 
-func (this *ImageRotationUtil) DrawImage(originalImage IImage, image IImage, canvasSurface ICanvas) {
+func (this *ImageRotationUtil) DrawImage(originalImage IImage, image IImage, canvasSurface *Canvas) {
         var originalPlayNImage *CoreImage = nil; _ = originalPlayNImage
         if originalImage.IsMutable() {
-            var originalHTMLImage *PlaynMutableImage = any(originalImage).(*PlaynMutableImage); _ = originalHTMLImage
-            originalPlayNImage = any(originalHTMLImage.GetImage()).(*CoreImage)
+            var originalHTMLImage *PlaynMutableImage = func() *PlaynMutableImage { value := any(originalImage); if value == nil { var zero *PlaynMutableImage; return zero }; return value.(*PlaynMutableImage) }(); _ = originalHTMLImage
+            originalPlayNImage = func() *CoreImage { value := any(originalHTMLImage.GetImage()); if value == nil { var zero *CoreImage; return zero }; return value.(*CoreImage) }()
         } else {
-            var originalHTMLImage *PlaynImmutableImage = any(originalImage).(*PlaynImmutableImage); _ = originalHTMLImage
-            originalPlayNImage = any(originalHTMLImage.GetImage()).(*CoreImage)
+            var originalHTMLImage *PlaynImmutableImage = func() *PlaynImmutableImage { value := any(originalImage); if value == nil { var zero *PlaynImmutableImage; return zero }; return value.(*PlaynImmutableImage) }(); _ = originalHTMLImage
+            originalPlayNImage = func() *CoreImage { value := any(originalHTMLImage.GetImage()); if value == nil { var zero *CoreImage; return zero }; return value.(*CoreImage) }()
         }
         canvasSurface.Draw(originalPlayNImage, -originalImage.GetWidth() / 2, -originalImage.GetHeight() / 2)
 }

@@ -50,7 +50,7 @@ type CustomTextAnimationFactory struct {
     InitScaleHeight int
     Dx int
     Dy int
-    Font Font
+    Font *Font
     ScaleProperties *ScaleProperties
 }
 

@@ -44,7 +44,7 @@ var _ = unicode.IsDigit
 
 type SoundInterface interface {
     GetResource() string
-    GetPlayerP() *Player
+    GetPlayerP() Player
     Init()
 }
 

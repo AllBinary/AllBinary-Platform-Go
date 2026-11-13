@@ -63,7 +63,7 @@ func BoundsChangeEventHandler_GetInstance() IBasicEventHandler {
 
 // throws Exception
 func (this *BoundsChangeEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
-        var boundsChangeEventListener BoundsChangeEventListener = any(eventListenerInterface).(BoundsChangeEventListener); _ = boundsChangeEventListener
-        boundsChangeEventListener.OnBoundsChangeEvent(any(eventObject).(*BoundsChangeEvent))
+        var boundsChangeEventListener BoundsChangeEventListener = func() BoundsChangeEventListener { value := any(eventListenerInterface); if value == nil { var zero BoundsChangeEventListener; return zero }; return value.(BoundsChangeEventListener) }(); _ = boundsChangeEventListener
+        boundsChangeEventListener.OnBoundsChangeEvent(func() *BoundsChangeEvent { value := any(eventObject); if value == nil { var zero *BoundsChangeEvent; return zero }; return value.(*BoundsChangeEvent) }())
 }
 

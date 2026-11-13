@@ -77,7 +77,7 @@ func (this *DestroyedLayerProcessor) Process(allBinaryLayerManager IAllBinaryLay
         for index := int(0); index < size; index++ {
             var layerInterfaceCanBeNull any = list.BasicArrayList_().ObjectArray[index]; _ = layerInterfaceCanBeNull
             if layerInterfaceCanBeNull != nil {
-                layerInterface = any(layerInterfaceCanBeNull).(IAllBinaryLayer)
+                layerInterface = func() IAllBinaryLayer { value := any(layerInterfaceCanBeNull); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }()
                 allBinaryLayerManager.Remove(layerInterface)
                 destroyedEvent = destroyEventCircularStaticPool.GetInstanceForLayer(layerInterface)
                 destroyedEventHandler.FireEvent(destroyedEvent)

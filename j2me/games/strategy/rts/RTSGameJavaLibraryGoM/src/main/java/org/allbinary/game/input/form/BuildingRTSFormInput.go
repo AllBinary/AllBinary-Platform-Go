@@ -115,7 +115,7 @@ func NewBuildingRTSFormInput(groupInterface []*Group, isUnitProducer bool) *Buil
 // throws Exception
 func (this *BuildingRTSFormInput) SetAllBinaryGameLayerManager(allBinaryGameLayerManager IAllBinaryGameLayerManager) {
         this.RTSFormInput.SetAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        var geographicMapCompositeInterface GeographicMapCompositeInterface = any(allBinaryGameLayerManager).(GeographicMapCompositeInterface); _ = geographicMapCompositeInterface
+        var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(allBinaryGameLayerManager); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
         var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
         this.BuildOnPathGameNotificationEvent.SetBasicColorP(geographicMapInterface.GetForegroundBasicColor())
         this.SpotTakenGameNotificationEvent.SetBasicColorP(geographicMapInterface.GetForegroundBasicColor())
@@ -142,8 +142,8 @@ func (this *BuildingRTSFormInput) IsPositionBlocked() bool {
 
 
 func (this *BuildingRTSFormInput) IsDemoLocked(item IABCustomItem) bool {
-        var factoryItem *LayerInterfaceFactoryImageItem = any(item).(*LayerInterfaceFactoryImageItem); _ = factoryItem
-        var layerInterfaceFactoryInterface DemoLockedWithCostLayerInterfaceFactoryInterface = any(factoryItem.GetLayerInterfaceFactoryInterface()).(DemoLockedWithCostLayerInterfaceFactoryInterface); _ = layerInterfaceFactoryInterface
+        var factoryItem *LayerInterfaceFactoryImageItem = func() *LayerInterfaceFactoryImageItem { value := any(item); if value == nil { var zero *LayerInterfaceFactoryImageItem; return zero }; return value.(*LayerInterfaceFactoryImageItem) }(); _ = factoryItem
+        var layerInterfaceFactoryInterface DemoLockedWithCostLayerInterfaceFactoryInterface = func() DemoLockedWithCostLayerInterfaceFactoryInterface { value := any(factoryItem.GetLayerInterfaceFactoryInterface()); if value == nil { var zero DemoLockedWithCostLayerInterfaceFactoryInterface; return zero }; return value.(DemoLockedWithCostLayerInterfaceFactoryInterface) }(); _ = layerInterfaceFactoryInterface
         if LockedUtil_GetInstance().IsLocked() && layerInterfaceFactoryInterface.IsDemoLocked() {
             return true
         } else {
@@ -159,7 +159,7 @@ func (this *BuildingRTSFormInput) BuildFromMotionInput(rtsPlayerLayerInterface R
         if layerManager == nil {
             panic(errors.New(fmt.Sprint()))
         }
-        var geographicMapCompositeInterface GeographicMapCompositeInterface = any(layerManager).(GeographicMapCompositeInterface); _ = geographicMapCompositeInterface
+        var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(layerManager); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
         var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
         if this.IsDemoLocked(item) {
             rtsPlayerLayerInterface.Add(ErrorSound_GetInstance())
@@ -170,17 +170,17 @@ func (this *BuildingRTSFormInput) BuildFromMotionInput(rtsPlayerLayerInterface R
         if geographicMapCellPosition != SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION {
             if !this.IsPositionBlocked() {
                 var geographicMapCellType IGeographicMapCellType = geographicMapInterface.GetCellTypeAt(geographicMapCellPosition); _ = geographicMapCellType
-                var raceTrackGeographicMapCellTypeFactory IRaceTrackGeographicMapCellTypeFactory = any(geographicMapInterface.GetGeographicMapCellTypeFactory()).(IRaceTrackGeographicMapCellTypeFactory); _ = raceTrackGeographicMapCellTypeFactory
+                var raceTrackGeographicMapCellTypeFactory IRaceTrackGeographicMapCellTypeFactory = func() IRaceTrackGeographicMapCellTypeFactory { value := any(geographicMapInterface.GetGeographicMapCellTypeFactory()); if value == nil { var zero IRaceTrackGeographicMapCellTypeFactory; return zero }; return value.(IRaceTrackGeographicMapCellTypeFactory) }(); _ = raceTrackGeographicMapCellTypeFactory
                 if !raceTrackGeographicMapCellTypeFactory.IsPath(geographicMapCellType) {
                     if this.NewUnconstructedRTSLayerInterfaceArray[itemIndex] == CollidableDestroyableDamageableLayer_GetNullInstance() {
                         this.NewUnconstructedRTSLayerInterfaceArray[itemIndex] = this.GetInstance(layerManager, item, geographicMapCellPosition)
                     } else {
-                        var rtsLayer IRTSLayer = any(this.NewUnconstructedRTSLayerInterfaceArray[itemIndex]).(IRTSLayer); _ = rtsLayer
+                        var rtsLayer IRTSLayer = func() IRTSLayer { value := any(this.NewUnconstructedRTSLayerInterfaceArray[itemIndex]); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = rtsLayer
                         var cellPoint IGPoint = geographicMapCellPosition.GetPoint(); _ = cellPoint
                         rtsLayer.SetPosition(cellPoint.GetX(), cellPoint.GetY(), cellPoint.GetZ())
                         rtsLayer.RTSLayer_().GeographicMapCellPositionAreaBase.Update(geographicMapInterface)
                     }
-                    var rtsLayer IRTSLayer = any(this.NewUnconstructedRTSLayerInterfaceArray[itemIndex]).(IRTSLayer); _ = rtsLayer
+                    var rtsLayer IRTSLayer = func() IRTSLayer { value := any(this.NewUnconstructedRTSLayerInterfaceArray[itemIndex]); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = rtsLayer
                     this.AttemptBuild(rtsPlayerLayerInterface, layerManager, rtsLayer, itemIndex)
                 } else {
                     rtsPlayerLayerInterface.Add(ErrorSound_GetInstance())
@@ -213,10 +213,10 @@ func (this *BuildingRTSFormInput) AttemptBuild(rtsPlayerLayerInterface RTSPlayer
         }
         var geographicMapCellType IGeographicMapCellType; _ = geographicMapCellType
         for index := int(occupyList.Size() - 1); index >= 0; index-- {
-            var geographicMapCompositeInterface GeographicMapCompositeInterface = any(layerManager).(GeographicMapCompositeInterface); _ = geographicMapCompositeInterface
+            var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(layerManager); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
             var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
-            geographicMapCellType = geographicMapInterface.GetCellTypeAt(any(occupyList.Get(index)).(IGeographicMapCellPosition))
-            var raceTrackGeographicMapCellTypeFactory IRaceTrackGeographicMapCellTypeFactory = any(geographicMapInterface.GetGeographicMapCellTypeFactory()).(IRaceTrackGeographicMapCellTypeFactory); _ = raceTrackGeographicMapCellTypeFactory
+            geographicMapCellType = geographicMapInterface.GetCellTypeAt(func() IGeographicMapCellPosition { value := any(occupyList.Get(index)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }())
+            var raceTrackGeographicMapCellTypeFactory IRaceTrackGeographicMapCellTypeFactory = func() IRaceTrackGeographicMapCellTypeFactory { value := any(geographicMapInterface.GetGeographicMapCellTypeFactory()); if value == nil { var zero IRaceTrackGeographicMapCellTypeFactory; return zero }; return value.(IRaceTrackGeographicMapCellTypeFactory) }(); _ = raceTrackGeographicMapCellTypeFactory
             if raceTrackGeographicMapCellTypeFactory.IsPath(geographicMapCellType) {
                 rtsPlayerLayerInterface.Add(ErrorSound_GetInstance())
                 if !rtsPlayerLayerInterface.ImplmentsArtificialIntelligenceCompositeInterface() {
@@ -286,7 +286,7 @@ func (this *BuildingRTSFormInput) Add(rtsPlayerLayerInterface RTSPlayerLayerInte
         var geographicMapCellPositionArea IGeographicMapCellPositionAreaBase = layerInterface.RTSLayer_().GeographicMapCellPositionAreaBase; _ = geographicMapCellPositionArea
         var occupyList IBasicArrayList = geographicMapCellPositionArea.GetOccupyingGeographicMapCellPositionList(); _ = occupyList
         this.DropCellPositionHistory.AddAll(occupyList, layerInterface)
-        var rtsPlayerGameInput IRTSPlayerGameInput = any(rtsPlayerLayerInterface.GetPlayerGameInput()).(IRTSPlayerGameInput); _ = rtsPlayerGameInput
+        var rtsPlayerGameInput IRTSPlayerGameInput = func() IRTSPlayerGameInput { value := any(rtsPlayerLayerInterface.GetPlayerGameInput()); if value == nil { var zero IRTSPlayerGameInput; return zero }; return value.(IRTSPlayerGameInput) }(); _ = rtsPlayerGameInput
         rtsPlayerGameInput.SetSelectedRTSLayer(layerInterface, this.GetSelectedGeographicCellPosition())
         layerManager.Append(layerInterface)
         rtsPlayerLayerInterface.Add(BuildingSound_GetInstance())

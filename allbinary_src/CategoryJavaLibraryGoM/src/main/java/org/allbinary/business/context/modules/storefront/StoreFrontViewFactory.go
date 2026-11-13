@@ -74,7 +74,7 @@ func StoreFrontViewFactory_GetInstance(storeName string) DomNodeInterface {
                 }
             }()
             var storeFronts *StoreFrontsEntity = StoreFrontsEntityFactory_GetInstance().GetStoreFrontsEntityInstance(); _ = storeFronts
-            tryControl1, tryResult1 = 1, any(NewStoreFrontView(storeFronts.GetStoreFrontInterface(storeName))).(DomNodeInterface); return
+            tryControl1, tryResult1 = 1, func() DomNodeInterface { value := any(NewStoreFrontView(storeFronts.GetStoreFrontInterface(storeName))); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1

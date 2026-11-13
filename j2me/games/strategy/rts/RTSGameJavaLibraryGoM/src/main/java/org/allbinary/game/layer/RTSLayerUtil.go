@@ -86,7 +86,7 @@ func (this *RTSLayerUtil) Downgrade(rtsLayer IRTSLayer) {
         var size int = len(partInterfaceArray); _ = size
         var partInterface IBasicWeaponPart; _ = partInterface
         for index := int(size); Java_PreDecrement(&index) >= 0;  {
-            partInterface = any(partInterfaceArray[index]).(IBasicWeaponPart)
+            partInterface = func() IBasicWeaponPart { value := any(partInterfaceArray[index]); if value == nil { var zero IBasicWeaponPart; return zero }; return value.(IBasicWeaponPart) }()
             partInterface.SetWeaponProperties(this.CreateWeaponProperties(partInterface.GetWeaponProperties(), rtsLayer.GetLevel(), rtsLayer.GetLevel() + 1))
         }
         rtsLayer.Select()
@@ -99,7 +99,7 @@ func (this *RTSLayerUtil) Upgrade(rtsLayer IRTSLayer) {
         var size int = len(partInterfaceArray); _ = size
         var partInterface IBasicWeaponPart; _ = partInterface
         for index := int(size); Java_PreDecrement(&index) >= 0;  {
-            partInterface = any(partInterfaceArray[index]).(IBasicWeaponPart)
+            partInterface = func() IBasicWeaponPart { value := any(partInterfaceArray[index]); if value == nil { var zero IBasicWeaponPart; return zero }; return value.(IBasicWeaponPart) }()
             partInterface.SetWeaponProperties(this.CreateWeaponProperties(partInterface.GetWeaponProperties(), rtsLayer.GetLevel(), rtsLayer.GetLevel() - 1))
         }
         rtsLayer.Select()
@@ -125,7 +125,7 @@ func (this *RTSLayerUtil) GetCost(rtsLayer IRTSLayer) int {
         var partInterface IBasicWeaponPart; _ = partInterface
         var weaponProperties *WeaponProperties; _ = weaponProperties
         for index := int(size - 1); index >= 0; index-- {
-            partInterface = any(partInterfaceArray[index]).(IBasicWeaponPart)
+            partInterface = func() IBasicWeaponPart { value := any(partInterfaceArray[index]); if value == nil { var zero IBasicWeaponPart; return zero }; return value.(IBasicWeaponPart) }()
             weaponProperties = partInterface.GetWeaponProperties()
             total += this.GetWeaponPropertiesCost(weaponProperties)
         }
@@ -142,7 +142,7 @@ func (this *RTSLayerUtil) GetDowngradeCost(rtsLayer IRTSLayer) int {
         var downgradeWeaponCost int; _ = downgradeWeaponCost
         var currentWeaponCost int; _ = currentWeaponCost
         for index := int(size - 1); index >= 0; index-- {
-            partInterface = any(partInterfaceArray[index]).(IBasicWeaponPart)
+            partInterface = func() IBasicWeaponPart { value := any(partInterfaceArray[index]); if value == nil { var zero IBasicWeaponPart; return zero }; return value.(IBasicWeaponPart) }()
             weaponProperties = partInterface.GetWeaponProperties()
             downgradeWeaponCost = this.GetWeaponPropertiesCost(this.CreateWeaponProperties(weaponProperties, rtsLayer.GetLevel() - 1, rtsLayer.GetLevel()))
             currentWeaponCost = this.GetWeaponPropertiesCost(weaponProperties)
@@ -163,7 +163,7 @@ func (this *RTSLayerUtil) GetUpgradeCost(rtsLayer IRTSLayer) int {
         var upgradedWeaponCost int; _ = upgradedWeaponCost
         var currentWeaponCost int; _ = currentWeaponCost
         for index := int(size - 1); index >= 0; index-- {
-            partInterface = any(partInterfaceArray[index]).(IBasicWeaponPart)
+            partInterface = func() IBasicWeaponPart { value := any(partInterfaceArray[index]); if value == nil { var zero IBasicWeaponPart; return zero }; return value.(IBasicWeaponPart) }()
             weaponProperties = partInterface.GetWeaponProperties()
             upgradedWeaponCost = this.GetWeaponPropertiesCost(this.CreateWeaponProperties(weaponProperties, rtsLayer.GetLevel() + 1, rtsLayer.GetLevel()))
             currentWeaponCost = this.GetWeaponPropertiesCost(weaponProperties)
@@ -178,7 +178,7 @@ func (this *RTSLayerUtil) GetUpgradeCost(rtsLayer IRTSLayer) int {
 func (this *RTSLayerUtil) DestroyAndClear(list IBasicArrayList) {
         var rtsLayer IRTSLayer; _ = rtsLayer
         for index := int(list.Size() - 1); index >= 0; index-- {
-            rtsLayer = any(list.Get(index)).(IRTSLayer)
+            rtsLayer = func() IRTSLayer { value := any(list.Get(index)); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }()
             rtsLayer.SetDestroyed(true)
         }
         list.Clear()

@@ -71,11 +71,11 @@ func NewImageRotationUtil() *ImageRotationUtil {
 func (this *ImageRotationUtil) CreateRotatedImage(originalImage IImage, rotationInDegrees int) IImage {
         var image IImage = ImageCreationUtil_GetInstance().CreateImageWH(originalImage.GetWidth(), originalImage.GetHeight()); _ = image
         if image.IsMutable() {
-            var bitmap *Bitmap = (any(image).(AndroidImageInterface)).GetBitmap(); _ = bitmap
+            var bitmap *Bitmap = (func() AndroidImageInterface { value := any(image); if value == nil { var zero AndroidImageInterface; return zero }; return value.(AndroidImageInterface) }()).GetBitmap(); _ = bitmap
             var width int = bitmap.GetWidth(); _ = width
             var height int = bitmap.GetHeight(); _ = height
             this.Matrix.SetRotate(float32(rotationInDegrees), float32((width >> 1)), float32((height >> 1)))
-            var canvas ICanvas = (any(image).(AndroidImageInterface)).GetCanvas(); _ = canvas
+            var canvas *Canvas = (func() AndroidImageInterface { value := any(image); if value == nil { var zero AndroidImageInterface; return zero }; return value.(AndroidImageInterface) }()).GetCanvas(); _ = canvas
             canvas.Concat(this.Matrix)
             image.GetGraphics().DrawImage(originalImage, 0, 0, this.Anchor)
             return image

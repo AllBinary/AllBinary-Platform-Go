@@ -98,7 +98,7 @@ func (this *InventorySearch) SearchSingleStaticPage() string {
             var storeFront StoreFrontInterface = this.SearchRequest.GetStoreFront(); _ = storeFront
             var searchParams *SearchParams = this.SearchRequest.GetParams(); _ = searchParams
             var columnValueHashMap *HashMap = searchParams.Get(); _ = columnValueHashMap
-            var file string = NewStaticPagesEntity().GetFile(storeFront.GetName(), NewReplace("-", CommonSeps_GetInstance().SPACE).All(any(columnValueHashMap.Get(this.BasicItemData.KEYWORDS)).(string))); _ = file
+            var file string = NewStaticPagesEntity().GetFile(storeFront.GetName(), NewReplace("-", CommonSeps_GetInstance().SPACE).All(func() string { value := any(columnValueHashMap.Get(this.BasicItemData.KEYWORDS)); if value == nil { var zero string; return zero }; return value.(string) }())); _ = file
             if StringValidationUtil_GetInstance().IsEmpty(file) {
                 tryControl1, tryResult1 = 1, nil; return
             } else {

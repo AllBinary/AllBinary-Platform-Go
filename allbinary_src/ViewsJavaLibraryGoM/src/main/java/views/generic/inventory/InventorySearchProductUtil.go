@@ -87,7 +87,7 @@ func (this *InventorySearchProductUtil) GetProduct(abeClientInformation AbeClien
                 var viewDocumentInterface TransformDocumentInterface = TransformStoreDocumentFactory_GetInstance(searchRequest); _ = viewDocumentInterface
                 viewDocumentInterface.GetBaseNode().AppendChild(NewBasicItemView(itemInterface, NewBasicArrayListD()).ToXmlNode(viewDocumentInterface.GetDoc()))
                 var success string = XmlDocumentHelper_ToString(viewDocumentInterface.GetDoc()); _ = success
-                var outputStr string = NewStoreTransformer(abeClientInformation, any(NewTransformInfoHttpSearch(searchRequest)).(TransformInfoInterface)).Translate(success); _ = outputStr
+                var outputStr string = NewStoreTransformer(abeClientInformation, func() TransformInfoInterface { value := any(NewTransformInfoHttpSearch(searchRequest)); if value == nil { var zero TransformInfoInterface; return zero }; return value.(TransformInfoInterface) }()).Translate(success); _ = outputStr
                 tryControl1, tryResult1 = 1, outputStr; return
             } else {
                 tryControl1, tryResult1 = 1, this.ITEM_NOT_FOUND; return

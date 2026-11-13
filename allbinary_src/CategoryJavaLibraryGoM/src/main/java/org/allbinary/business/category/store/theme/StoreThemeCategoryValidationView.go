@@ -52,7 +52,7 @@ type StoreThemeCategoryValidationView struct {
 
 func NewStoreThemeCategoryValidationView(categoryInterface StoreThemeCategoryInterface) *StoreThemeCategoryValidationView {
     this := &StoreThemeCategoryValidationView{}
-        this.StoreThemeCategoryView = *NewStoreThemeCategoryView(any(categoryInterface).(StoreThemeCategoryInterface))
+        this.StoreThemeCategoryView = *NewStoreThemeCategoryView(func() StoreThemeCategoryInterface { value := any(categoryInterface); if value == nil { var zero StoreThemeCategoryInterface; return zero }; return value.(StoreThemeCategoryInterface) }())
     return this
 }
 

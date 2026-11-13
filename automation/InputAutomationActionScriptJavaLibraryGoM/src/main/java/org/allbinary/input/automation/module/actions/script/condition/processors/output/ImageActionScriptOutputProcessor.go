@@ -68,7 +68,7 @@ func ImageActionScriptOutputProcessor_Process(imageActionScriptOutputInterface I
         var vector IBasicArrayList = imageTypes.GetVector(); _ = vector
         var size int = vector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var imageType *InputImageType = any(vector.Get(index)).(*InputImageType); _ = imageType
+            var imageType *InputImageType = func() *InputImageType { value := any(vector.Get(index)); if value == nil { var zero *InputImageType; return zero }; return value.(*InputImageType) }(); _ = imageType
             var imageIOInterface ImageIOInterface = InputImageIOInterfaceFactory_GetInstance(imageType); _ = imageIOInterface
             imageIOInterface.Save(frame)
         }

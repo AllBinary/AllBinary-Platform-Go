@@ -92,7 +92,7 @@ func NewSelectedRTSLayersPlayerGameInput(towerInfoPaintable *RTSLayerInfoPaintab
 
 // throws Exception
 func (this *SelectedRTSLayersPlayerGameInput) SetAllBinaryGameLayerManager(allBinaryGameLayerManager IAllBinaryGameLayerManager) {
-        var geographicMapCompositeInterface GeographicMapCompositeInterface = any(allBinaryGameLayerManager).(GeographicMapCompositeInterface); _ = geographicMapCompositeInterface
+        var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(allBinaryGameLayerManager); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
         var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
         this.UpgradeGameNotificationEvent.SetBasicColorP(geographicMapInterface.GetForegroundBasicColor())
         this.NoMoneyGameNotificationEvent.SetBasicColorP(geographicMapInterface.GetForegroundBasicColor())
@@ -113,7 +113,7 @@ func (this *SelectedRTSLayersPlayerGameInput) IsSelected(rtsLayer IRTSLayer) boo
 func (this *SelectedRTSLayersPlayerGameInput) Upgrade() {
         var anyChanged bool = false; _ = anyChanged
         for index := int(this.SelectedRTSLayersList.Size() - 1); index >= 0; index-- {
-            var rtsLayer IRTSLayer = any(this.SelectedRTSLayersList.Get(index)).(IRTSLayer); _ = rtsLayer
+            var rtsLayer IRTSLayer = func() IRTSLayer { value := any(this.SelectedRTSLayersList.Get(index)); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = rtsLayer
             if rtsLayer.IsUpgradeable() {
                 var capital ICapital = this.RtsPlayerLayerInterface.GetCapital(); _ = capital
                 var upgradeCost int = rtsLayer.GetUpgradeCost(); _ = upgradeCost
@@ -134,7 +134,7 @@ func (this *SelectedRTSLayersPlayerGameInput) Upgrade() {
             }
         }
         if anyChanged {
-            var rtsPlayerGameInput IRTSPlayerGameInput = (any(this.RtsPlayerLayerInterface.GetPlayerGameInput()).(IRTSPlayerGameInput)); _ = rtsPlayerGameInput
+            var rtsPlayerGameInput IRTSPlayerGameInput = (func() IRTSPlayerGameInput { value := any(this.RtsPlayerLayerInterface.GetPlayerGameInput()); if value == nil { var zero IRTSPlayerGameInput; return zero }; return value.(IRTSPlayerGameInput) }()); _ = rtsPlayerGameInput
             rtsPlayerGameInput.UpdatePaintable()
         }
 }
@@ -144,7 +144,7 @@ func (this *SelectedRTSLayersPlayerGameInput) Upgrade() {
 func (this *SelectedRTSLayersPlayerGameInput) Downgrade() {
         var anyChanged bool = false; _ = anyChanged
         for index := int(this.SelectedRTSLayersList.Size()); Java_PreDecrement(&index) >= 0;  {
-            var rtsLayer IRTSLayer = any(this.SelectedRTSLayersList.Get(index)).(IRTSLayer); _ = rtsLayer
+            var rtsLayer IRTSLayer = func() IRTSLayer { value := any(this.SelectedRTSLayersList.Get(index)); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = rtsLayer
             if rtsLayer.IsDowngradeable() {
                 anyChanged = true
                 this.RtsPlayerLayerInterface.Add(DowngradeSound_GetInstance())
@@ -158,7 +158,7 @@ func (this *SelectedRTSLayersPlayerGameInput) Downgrade() {
             }
         }
         if anyChanged {
-            var rtsPlayerGameInput IRTSPlayerGameInput = (any(this.RtsPlayerLayerInterface.GetPlayerGameInput()).(IRTSPlayerGameInput)); _ = rtsPlayerGameInput
+            var rtsPlayerGameInput IRTSPlayerGameInput = (func() IRTSPlayerGameInput { value := any(this.RtsPlayerLayerInterface.GetPlayerGameInput()); if value == nil { var zero IRTSPlayerGameInput; return zero }; return value.(IRTSPlayerGameInput) }()); _ = rtsPlayerGameInput
             rtsPlayerGameInput.UpdatePaintable()
         }
 }
@@ -192,7 +192,7 @@ func (this *SelectedRTSLayersPlayerGameInput) ProcessInput(layerManager IAllBina
             var size int = this.List.Size(); _ = size
             var key int = 0; _ = key
             for index := int(0); index < size; index++ {
-                var gameKeyEvent *GameKeyEvent = any(this.List.Get(index)).(*GameKeyEvent); _ = gameKeyEvent
+                var gameKeyEvent *GameKeyEvent = func() *GameKeyEvent { value := any(this.List.Get(index)); if value == nil { var zero *GameKeyEvent; return zero }; return value.(*GameKeyEvent) }(); _ = gameKeyEvent
                 key = gameKeyEvent.GetKey()
                 this.ProcessInputKey(key)
             }
@@ -253,7 +253,7 @@ func (this *SelectedRTSLayersPlayerGameInput) SetSelectedRTSLayer(selectedLayer 
 
 func (this *SelectedRTSLayersPlayerGameInput) GetLastSelectedRtsLayer() ICollidableDestroyableDamageableLayer {
         if this.IsAnyRTSLayerSelected() {
-            return any(this.SelectedRTSLayersList.Get(this.SelectedRTSLayersList.Size() - 1)).(ICollidableDestroyableDamageableLayer)
+            return func() ICollidableDestroyableDamageableLayer { value := any(this.SelectedRTSLayersList.Get(this.SelectedRTSLayersList.Size() - 1)); if value == nil { var zero ICollidableDestroyableDamageableLayer; return zero }; return value.(ICollidableDestroyableDamageableLayer) }()
         } else {
             return CollidableDestroyableDamageableLayer_GetNullInstance()
         }
@@ -266,7 +266,7 @@ func (this *SelectedRTSLayersPlayerGameInput) SelectAllPreselected() {
         stringBuffer.Append(fmt.Sprint(this.PreSelectedRTSLayersList))
         this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "selectAllPreselected")
         for index := int(this.PreSelectedRTSLayersList.Size() - 1); index >= 0; index-- {
-            var rtsLayer IRTSLayer = any(this.PreSelectedRTSLayersList.Get(index)).(IRTSLayer); _ = rtsLayer
+            var rtsLayer IRTSLayer = func() IRTSLayer { value := any(this.PreSelectedRTSLayersList.Get(index)); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = rtsLayer
             rtsLayer.Select()
         }
 }
@@ -278,7 +278,7 @@ func (this *SelectedRTSLayersPlayerGameInput) DeselectAllPreselected() {
         stringBuffer.Append(fmt.Sprint(this.PreSelectedRTSLayersList))
         this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "deselectAllPreselected")
         for index := int(this.PreSelectedRTSLayersList.Size() - 1); index >= 0; index-- {
-            var rtsLayer IRTSLayer = any(this.PreSelectedRTSLayersList.Get(index)).(IRTSLayer); _ = rtsLayer
+            var rtsLayer IRTSLayer = func() IRTSLayer { value := any(this.PreSelectedRTSLayersList.Get(index)); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = rtsLayer
             rtsLayer.Deselect()
         }
         this.PreSelectedRTSLayersList.Clear()
@@ -287,7 +287,7 @@ func (this *SelectedRTSLayersPlayerGameInput) DeselectAllPreselected() {
 
 func (this *SelectedRTSLayersPlayerGameInput) DeselectAll() {
         for index := int(this.SelectedRTSLayersList.Size() - 1); index >= 0; index-- {
-            var rtsLayer IRTSLayer = any(this.SelectedRTSLayersList.Get(index)).(IRTSLayer); _ = rtsLayer
+            var rtsLayer IRTSLayer = func() IRTSLayer { value := any(this.SelectedRTSLayersList.Get(index)); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = rtsLayer
             rtsLayer.Deselect()
         }
 }

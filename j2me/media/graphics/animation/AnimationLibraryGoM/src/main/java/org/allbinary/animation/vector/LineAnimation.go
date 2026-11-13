@@ -100,3 +100,13 @@ func (this *LineAnimation) PaintXY(graphics IGraphics, x int, y int) {
 func (this *LineAnimation) NextFrame() {
 }
 
+
+func (this *LineAnimation) GetBasicColorP() *BasicColor {
+        return this.Animation.GetBasicColorP()
+}
+
+
+func (this *LineAnimation) SetBasicColorP(basicColor *BasicColor) {
+        this.Animation.SetBasicColorP(basicColor)
+}
+

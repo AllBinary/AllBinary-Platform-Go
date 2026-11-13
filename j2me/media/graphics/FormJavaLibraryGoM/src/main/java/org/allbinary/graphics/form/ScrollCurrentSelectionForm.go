@@ -105,14 +105,14 @@ func (this *ScrollCurrentSelectionForm) Init(rectangle *Rectangle, formType *For
         this.ScrollSelectionForm.Init(rectangle, formType)
         var formTypeFactory *FormTypeFactory = FormTypeFactory_GetInstance(); _ = formTypeFactory
         if formType == formTypeFactory.TEMP_HORIZONTAL_FORM {
-            this.Processor = NewTempHorizontalFormProcessor(this)
-            this.PreItemIndexDx = NewTempHorizontalItemIndexDx(this)
+            this.Processor = NewTempHorizontalFormProcessor(this, this)
+            this.PreItemIndexDx = NewTempHorizontalItemIndexDx(this, this)
         } else if formType == formTypeFactory.HORIZONTAL_FORM {
-            this.Processor = NewHorizontalFormProcessor(this)
-            this.PreItemIndexDx = NewHorizontalItemIndexDx(this)
+            this.Processor = NewHorizontalFormProcessor(this, this)
+            this.PreItemIndexDx = NewHorizontalItemIndexDx(this, this)
         } else if formType == formTypeFactory.VERTICAL_CENTER_FORM {
-            this.Processor = NewVerticalFormProcessor(this)
-            this.PreItemIndexDx = NewVerticalItemIndexDx(this)
+            this.Processor = NewVerticalFormProcessor(this, this)
+            this.PreItemIndexDx = NewVerticalItemIndexDx(this, this)
         } else if formType == formTypeFactory.NULL_FORM_TYPE {
         } else {
             this.LogUtil.PutF(formTypeFactory.UNK, this, this.CommonStrings.INIT)
@@ -249,6 +249,7 @@ func (this *ScrollCurrentSelectionForm) Paint(graphics IGraphics) {
 }
 
 type TempHorizontalFormProcessor struct {
+    Outer *ScrollCurrentSelectionForm
     Processor
     ScrollCurrentSelectionForm IScrollCurrentSelectionForm
 }
@@ -259,8 +260,9 @@ func (this *TempHorizontalFormProcessor) initFields() {
 }
     
 
-    func NewScrollCurrentSelectionForm(scrollCurrentSelectionForm IScrollCurrentSelectionForm) *ScrollCurrentSelectionForm {
-        this := &ScrollCurrentSelectionForm{}
+    func NewTempHorizontalFormProcessor(outer *ScrollCurrentSelectionForm, scrollCurrentSelectionForm IScrollCurrentSelectionForm) *TempHorizontalFormProcessor {
+        this := &TempHorizontalFormProcessor{}
+        this.Outer = outer
         this.Processor = *NewProcessor()
         this.initFields()
             this.ScrollCurrentSelectionForm = scrollCurrentSelectionForm
@@ -269,12 +271,13 @@ func (this *TempHorizontalFormProcessor) initFields() {
     
 
     // throws Exception
-    func (this *ScrollCurrentSelectionForm) Process() {
+    func (this *TempHorizontalFormProcessor) Process() {
             this.ScrollCurrentSelectionForm.ProcessTempHorizontalForm()
-            this.ScrollCurrentSelectionForm.Processor = Processor_GetInstance()
+            this.ScrollCurrentSelectionForm.ScrollCurrentSelectionForm_().Processor = Processor_GetInstance()
     }
 
 type HorizontalFormProcessor struct {
+    Outer *ScrollCurrentSelectionForm
     Processor
     ScrollCurrentSelectionForm IScrollCurrentSelectionForm
 }
@@ -285,8 +288,9 @@ func (this *HorizontalFormProcessor) initFields() {
 }
     
 
-    func NewScrollCurrentSelectionForm(scrollCurrentSelectionForm IScrollCurrentSelectionForm) *ScrollCurrentSelectionForm {
-        this := &ScrollCurrentSelectionForm{}
+    func NewHorizontalFormProcessor(outer *ScrollCurrentSelectionForm, scrollCurrentSelectionForm IScrollCurrentSelectionForm) *HorizontalFormProcessor {
+        this := &HorizontalFormProcessor{}
+        this.Outer = outer
         this.Processor = *NewProcessor()
         this.initFields()
             this.ScrollCurrentSelectionForm = scrollCurrentSelectionForm
@@ -295,12 +299,13 @@ func (this *HorizontalFormProcessor) initFields() {
     
 
     // throws Exception
-    func (this *ScrollCurrentSelectionForm) Process() {
+    func (this *HorizontalFormProcessor) Process() {
             this.ScrollCurrentSelectionForm.ProcessHorizontalForm()
-            this.ScrollCurrentSelectionForm.Processor = Processor_GetInstance()
+            this.ScrollCurrentSelectionForm.ScrollCurrentSelectionForm_().Processor = Processor_GetInstance()
     }
 
 type VerticalFormProcessor struct {
+    Outer *ScrollCurrentSelectionForm
     Processor
     ScrollCurrentSelectionForm IScrollCurrentSelectionForm
 }
@@ -311,8 +316,9 @@ func (this *VerticalFormProcessor) initFields() {
 }
     
 
-    func NewScrollCurrentSelectionForm(scrollCurrentSelectionForm IScrollCurrentSelectionForm) *ScrollCurrentSelectionForm {
-        this := &ScrollCurrentSelectionForm{}
+    func NewVerticalFormProcessor(outer *ScrollCurrentSelectionForm, scrollCurrentSelectionForm IScrollCurrentSelectionForm) *VerticalFormProcessor {
+        this := &VerticalFormProcessor{}
+        this.Outer = outer
         this.Processor = *NewProcessor()
         this.initFields()
             this.ScrollCurrentSelectionForm = scrollCurrentSelectionForm
@@ -321,12 +327,13 @@ func (this *VerticalFormProcessor) initFields() {
     
 
     // throws Exception
-    func (this *ScrollCurrentSelectionForm) Process() {
+    func (this *VerticalFormProcessor) Process() {
             this.ScrollCurrentSelectionForm.ProcessVerticalForm()
-            this.ScrollCurrentSelectionForm.Processor = Processor_GetInstance()
+            this.ScrollCurrentSelectionForm.ScrollCurrentSelectionForm_().Processor = Processor_GetInstance()
     }
 
 type TempHorizontalItemIndexDx struct {
+    Outer *ScrollCurrentSelectionForm
     ItemIndexDx
     ScrollCurrentSelectionForm IScrollCurrentSelectionForm
 }
@@ -337,8 +344,9 @@ func (this *TempHorizontalItemIndexDx) initFields() {
 }
     
 
-    func NewScrollCurrentSelectionForm(scrollCurrentSelectionForm IScrollCurrentSelectionForm) *ScrollCurrentSelectionForm {
-        this := &ScrollCurrentSelectionForm{}
+    func NewTempHorizontalItemIndexDx(outer *ScrollCurrentSelectionForm, scrollCurrentSelectionForm IScrollCurrentSelectionForm) *TempHorizontalItemIndexDx {
+        this := &TempHorizontalItemIndexDx{}
+        this.Outer = outer
         this.ItemIndexDx = *NewItemIndexDx()
         this.initFields()
             this.ScrollCurrentSelectionForm = scrollCurrentSelectionForm
@@ -347,11 +355,12 @@ func (this *TempHorizontalItemIndexDx) initFields() {
     
 
     // throws Exception
-    func (this *ScrollCurrentSelectionForm) GetDx(index int, item IABCustomItem, dx int, dy int) int {
+    func (this *TempHorizontalItemIndexDx) GetDx(index int, item IABCustomItem, dx int, dy int) int {
             return this.ScrollCurrentSelectionForm.GetXTempHorizontalForm(index, item, dx, dy)
     }
 
 type HorizontalItemIndexDx struct {
+    Outer *ScrollCurrentSelectionForm
     ItemIndexDx
     ScrollCurrentSelectionForm IScrollCurrentSelectionForm
 }
@@ -362,8 +371,9 @@ func (this *HorizontalItemIndexDx) initFields() {
 }
     
 
-    func NewScrollCurrentSelectionForm(scrollCurrentSelectionForm IScrollCurrentSelectionForm) *ScrollCurrentSelectionForm {
-        this := &ScrollCurrentSelectionForm{}
+    func NewHorizontalItemIndexDx(outer *ScrollCurrentSelectionForm, scrollCurrentSelectionForm IScrollCurrentSelectionForm) *HorizontalItemIndexDx {
+        this := &HorizontalItemIndexDx{}
+        this.Outer = outer
         this.ItemIndexDx = *NewItemIndexDx()
         this.initFields()
             this.ScrollCurrentSelectionForm = scrollCurrentSelectionForm
@@ -372,11 +382,12 @@ func (this *HorizontalItemIndexDx) initFields() {
     
 
     // throws Exception
-    func (this *ScrollCurrentSelectionForm) GetDx(index int, item IABCustomItem, dx int, dy int) int {
+    func (this *HorizontalItemIndexDx) GetDx(index int, item IABCustomItem, dx int, dy int) int {
             return this.ScrollCurrentSelectionForm.GetXHorizontalForm(index, item, dx, dy)
     }
 
 type VerticalItemIndexDx struct {
+    Outer *ScrollCurrentSelectionForm
     ItemIndexDx
     ScrollCurrentSelectionForm IScrollCurrentSelectionForm
 }
@@ -387,8 +398,9 @@ func (this *VerticalItemIndexDx) initFields() {
 }
     
 
-    func NewScrollCurrentSelectionForm(scrollCurrentSelectionForm IScrollCurrentSelectionForm) *ScrollCurrentSelectionForm {
-        this := &ScrollCurrentSelectionForm{}
+    func NewVerticalItemIndexDx(outer *ScrollCurrentSelectionForm, scrollCurrentSelectionForm IScrollCurrentSelectionForm) *VerticalItemIndexDx {
+        this := &VerticalItemIndexDx{}
+        this.Outer = outer
         this.ItemIndexDx = *NewItemIndexDx()
         this.initFields()
             this.ScrollCurrentSelectionForm = scrollCurrentSelectionForm
@@ -397,7 +409,7 @@ func (this *VerticalItemIndexDx) initFields() {
     
 
     // throws Exception
-    func (this *ScrollCurrentSelectionForm) GetDx(index int, item IABCustomItem, dx int, dy int) int {
+    func (this *VerticalItemIndexDx) GetDx(index int, item IABCustomItem, dx int, dy int) int {
             return this.ScrollCurrentSelectionForm.GetXVerticalForm(index, item, dx, dy)
     }
 

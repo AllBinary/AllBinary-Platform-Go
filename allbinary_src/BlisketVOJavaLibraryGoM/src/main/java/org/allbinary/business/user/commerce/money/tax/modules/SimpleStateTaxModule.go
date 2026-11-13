@@ -79,7 +79,7 @@ func NewSimpleStateTaxModule() *SimpleStateTaxModule {
 func (this *SimpleStateTaxModule) GetTaxRate(streetAddress *StreetAddress, storeFrontInterface StoreFrontInterface) float32 {
         this.StreetAddress = streetAddress
         this.StoreFrontInterface = storeFrontInterface
-        var fileAbPath IAbPath = NewAbPath(fmt.Sprint(URLGLOBALS.GetMainPath() + FREEBLISKET_PATH_GLOBALS.GetInstance().XSLPATH) + this.StoreFrontInterface.GetName() + this.STATETAXPATH, this.STATETAXFILE); _ = fileAbPath
+        var fileAbPath IAbPath = NewAbPath(URLGLOBALS_GetMainPath() + fmt.Sprint(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH) + this.StoreFrontInterface.GetName() + this.STATETAXPATH, this.STATETAXFILE); _ = fileAbPath
         var data string = NewCryptFileReader(TransformInfoObjectConfigData_GetInstance().UNCRYPTED_EXTENSION, TransformInfoObjectConfigData_GetInstance().ENCRYPTED_EXTENSION).Get(fileAbPath); _ = data
         this.Document = DomDocumentHelper_Create(data)
         if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAX) {
@@ -96,10 +96,10 @@ func (this *SimpleStateTaxModule) GetTaxRate(streetAddress *StreetAddress, store
             var taxableStreetAddress *StreetAddress = NewStreetAddress(streetAddressNode); _ = taxableStreetAddress
             var stringValidationUtil *StringValidationUtil = StringValidationUtil_GetInstance(); _ = stringValidationUtil
             if !stringValidationUtil.IsEmpty(country) && !stringValidationUtil.IsEmpty(taxableStreetAddress.GetCountry()) && strings.Compare(country, taxableStreetAddress.GetCountry()) == 0 {
-                if state != "" && taxableStreetAddress.GetState() != nil && strings.Compare(state, taxableStreetAddress.GetState()) == 0 {
+                if state != "" && taxableStreetAddress.GetState() != "" && strings.Compare(state, taxableStreetAddress.GetState()) == 0 {
                     var rateNode *Node = DomSearchHelper_GetNode(TaxData_RATE, taxNodeChildren); _ = rateNode
                     var taxRate string = DomNodeHelper_GetTextNodeValue(rateNode); _ = taxRate
-                    var taxRateFloat float32 = float32(float64(float32(float32(taxRate))) * .01); _ = taxRateFloat
+                    var taxRateFloat float32 = float32(float64(float32(Java_ParseFloat(taxRate))) * .01); _ = taxRateFloat
                     return taxRateFloat
                 }
             }
@@ -122,7 +122,7 @@ func (this *SimpleStateTaxModule) IsValid(streetAddress *StreetAddress, storeFro
             }()
             this.StreetAddress = streetAddress
             this.StoreFrontInterface = storeFrontInterface
-            var fileAbPath IAbPath = NewAbPath(fmt.Sprint(URLGLOBALS.GetMainPath() + FREEBLISKET_PATH_GLOBALS.GetInstance().XSLPATH) + this.StoreFrontInterface.GetName() + this.STATETAXPATH, this.STATETAXFILE); _ = fileAbPath
+            var fileAbPath IAbPath = NewAbPath(URLGLOBALS_GetMainPath() + fmt.Sprint(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH) + this.StoreFrontInterface.GetName() + this.STATETAXPATH, this.STATETAXFILE); _ = fileAbPath
             var data string = NewCryptFileReader(TransformInfoObjectConfigData_GetInstance().UNCRYPTED_EXTENSION, TransformInfoObjectConfigData_GetInstance().ENCRYPTED_EXTENSION).Get(fileAbPath); _ = data
             this.Document = DomDocumentHelper_Create(data)
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAX) {

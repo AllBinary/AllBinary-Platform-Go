@@ -53,7 +53,7 @@ type CaptionIndexedAnimation struct {
     Time int
     END_EVENT IAllBinaryEventObject
     TimeDelayHelper ITimeDelayHelper
-    Player *Player
+    Player Player
 }
 
 
@@ -71,7 +71,7 @@ func (this *CaptionIndexedAnimation) initFields() {
 }
 
 
-func NewCaptionIndexedAnimation(animationInterface IAnimation, movieIndexedAnimationInterface IIndexedAnimation, player *Player, captionDx int, captionDy int, dx int, dy int, time int, animationBehavior IAnimationBehavior) *CaptionIndexedAnimation {
+func NewCaptionIndexedAnimation(animationInterface IAnimation, movieIndexedAnimationInterface IIndexedAnimation, player Player, captionDx int, captionDy int, dx int, dy int, time int, animationBehavior IAnimationBehavior) *CaptionIndexedAnimation {
     this := &CaptionIndexedAnimation{}
         this.IndexedAnimation = *NewIndexedAnimation(animationBehavior)
         this.initFields()

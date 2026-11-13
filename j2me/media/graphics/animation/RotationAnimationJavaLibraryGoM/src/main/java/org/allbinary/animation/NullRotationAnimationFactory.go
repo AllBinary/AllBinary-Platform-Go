@@ -53,7 +53,7 @@ var NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORY *NullRotationAn
 
 func (this *NullRotationAnimationFactory) initFields() {
     this.NULL_ROTATION_ANIMATION_ARRAY = make([]IRotationAnimation, 0)
-    this.NULL_ANIMATION = NewNullRotationAnimation2()
+    this.NULL_ANIMATION = NewNullRotationAnimation2(this)
 }
 
 
@@ -84,18 +84,20 @@ func (this *NullRotationAnimationFactory) SetInitialScale(scaleProperties *Scale
 }
 
 type NullRotationAnimation2 struct {
+    Outer *NullRotationAnimationFactory
     NullRotationAnimation
 }
 
     
 
-    func NewNullRotationAnimationFactory() *NullRotationAnimationFactory {
-        this := &NullRotationAnimationFactory{}
-            
+    func NewNullRotationAnimation2(outer *NullRotationAnimationFactory) *NullRotationAnimation2 {
+        this := &NullRotationAnimation2{}
+        this.Outer = outer
+            this.NullRotationAnimation = *NewNullRotationAnimation(AngleInfo_GetInstance(AngleFactory_GetInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil_CreateInstance(4), NewIndexedAnimationBehavior(1, 250))
         return this
     }
     
 
-    func (this *NullRotationAnimationFactory) PaintXY(graphics IGraphics, x int, y int) {
+    func (this *NullRotationAnimation2) PaintXY(graphics IGraphics, x int, y int) {
     }
 

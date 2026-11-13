@@ -114,8 +114,8 @@ func NewBasicWorkFlow_2(hashMap *HashMap, pageContext *PageContext) *BasicWorkFl
         var weblisketSession *WeblisketSession = NewWeblisketSession(hashMap, pageContext); _ = weblisketSession
         this.StoreName = weblisketSession.GetStoreName()
         var requestHashMap *HashMap = NewRequestParams(pageContext).ToHashMap(); _ = requestHashMap
-        this.WorkFlowName = any(requestHashMap.Get(WorkFlowData_GetInstance().NAME)).(string)
-        this.WorkFlowDoc = DomDocumentHelper_Create(any(requestHashMap.Get(WorkFlowData_GetInstance().DATA)).(string))
+        this.WorkFlowName = func() string { value := any(requestHashMap.Get(WorkFlowData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.WorkFlowDoc = DomDocumentHelper_Create(func() string { value := any(requestHashMap.Get(WorkFlowData_GetInstance().DATA)); if value == nil { var zero string; return zero }; return value.(string) }())
     return this
 }
 
@@ -123,9 +123,9 @@ func NewBasicWorkFlow_2(hashMap *HashMap, pageContext *PageContext) *BasicWorkFl
 func NewBasicWorkFlow_3(hashMap *HashMap) *BasicWorkFlow {
     this := &BasicWorkFlow{}
     this.initFields()
-        this.WorkFlowName = any(hashMap.Get(WorkFlowData_GetInstance().NAME)).(string)
-        this.StoreName = any(hashMap.Get(StoreFrontData_GetInstance().NAME)).(string)
-        this.WorkFlowDoc = DomDocumentHelper_Create(any(hashMap.Get(WorkFlowData_GetInstance().DATA)).(string))
+        this.WorkFlowName = func() string { value := any(hashMap.Get(WorkFlowData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.StoreName = func() string { value := any(hashMap.Get(StoreFrontData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.WorkFlowDoc = DomDocumentHelper_Create(func() string { value := any(hashMap.Get(WorkFlowData_GetInstance().DATA)); if value == nil { var zero string; return zero }; return value.(string) }())
     return this
 }
 
@@ -141,7 +141,7 @@ func (this *BasicWorkFlow) GetStoreName() string {
 
 
 func (this *BasicWorkFlow) GetKey() any {
-        return any(this.GetName()).(any)
+        return func() any { value := any(this.GetName()); if value == nil { var zero any; return zero }; return value.(any) }()
 }
 
 
@@ -190,8 +190,8 @@ func (this *BasicWorkFlow) ToXmlNode(document *Document) *Node {
             var nameArray []any = keySet.ToArray(); _ = nameArray
             var size int = len(nameArray); _ = size
             for index := int(0); index < size; index++ {
-                var name string = any(nameArray[index]).(string); _ = name
-                var value string = any(hashMap.Get(name)).(string); _ = value
+                var name string = func() string { value := any(nameArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = name
+                var value string = func() string { value := any(hashMap.Get(name)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = value
                 node.AppendChild(ModDomHelper_CreateNameValueNodes(document, name, value))
             }
             tryControl1, tryResult1 = 1, node; return

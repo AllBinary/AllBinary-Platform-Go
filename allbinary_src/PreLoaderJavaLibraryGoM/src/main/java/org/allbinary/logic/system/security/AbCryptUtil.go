@@ -67,13 +67,13 @@ func NewAbCryptUtil() *AbCryptUtil {
 
 // throws Exception
 func (this *AbCryptUtil) Decrypt(inputStream IInputStream, key string) []int8 {
-        var outputStream *strings.Builder = nil; _ = outputStream
+        var outputStream *ByteArrayOutputStream = nil; _ = outputStream
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 []int8) {
             defer func() {
             this.StreamUtil.Close(outputStream)
             this.StreamUtil.Close(inputStream)
             }()
-            outputStream = any(this.StreamUtil.Get(inputStream, &strings.Builder{}, make([]int8, 16384))).(*strings.Builder)
+            outputStream = func() *ByteArrayOutputStream { value := any(this.StreamUtil.Get(inputStream, NewByteArrayOutputStream(), make([]int8, 16384))); if value == nil { var zero *ByteArrayOutputStream; return zero }; return value.(*ByteArrayOutputStream) }()
             var abCrypt *AbCrypt = NewAbCrypt(KeySpecFactory_GetInstance().DESEDE); _ = abCrypt
             abCrypt.Init(key)
             tryControl1, tryResult1 = 1, abCrypt.Decrypt(outputStream.ToByteArray()); return

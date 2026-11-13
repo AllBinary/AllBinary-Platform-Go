@@ -70,7 +70,7 @@ func NewGraphicItemFactory() *GraphicItemFactory {
 
 
 func (this *GraphicItemFactory) GetInstance_1(itemName string) GraphicsItemInterfaceFactoryInterface {
-        var graphicsItemInterfaceFactoryInterface GraphicsItemInterfaceFactoryInterface = any(this.GraphicItems.Get(itemName)).(GraphicsItemInterfaceFactoryInterface); _ = graphicsItemInterfaceFactoryInterface
+        var graphicsItemInterfaceFactoryInterface GraphicsItemInterfaceFactoryInterface = func() GraphicsItemInterfaceFactoryInterface { value := any(this.GraphicItems.Get(itemName)); if value == nil { var zero GraphicsItemInterfaceFactoryInterface; return zero }; return value.(GraphicsItemInterfaceFactoryInterface) }(); _ = graphicsItemInterfaceFactoryInterface
         if graphicsItemInterfaceFactoryInterface == nil {
             graphicsItemInterfaceFactoryInterface = this.DEFAULT
         }
@@ -95,10 +95,10 @@ func (this *GraphicItemFactory) GetInstance(args ...any) any {
 func (this *GraphicItemFactory) GetInstance_2(graphicItemNodeList IBasicArrayList) *HashMap {
         var numberOfItems int = graphicItemNodeList.Size(); _ = numberOfItems
         var graphicItemHashMap *HashMap = StdUtil_GetInstance().CreateHashMap(); _ = graphicItemHashMap
-        if LOGGING.Contains(LOGGING.MENUEVENT) {
+        if LOGGING_Contains(LOGGING_MENUEVENT) {
         }
         for index := int(0); index < numberOfItems; index++ {
-            var graphicItem GraphicItemInterface = GraphicItemBuilder_GetInstance(any(graphicItemNodeList.Get(index)).(*Node)); _ = graphicItem
+            var graphicItem GraphicItemInterface = GraphicItemBuilder_GetInstance(func() *Node { value := any(graphicItemNodeList.Get(index)); if value == nil { var zero *Node; return zero }; return value.(*Node) }()); _ = graphicItem
             graphicItemHashMap.Put(graphicItem.GetTreeNode(), graphicItem)
         }
         return graphicItemHashMap

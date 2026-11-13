@@ -158,7 +158,7 @@ func (this *InputAutomationModuleConfiguration) Init_2(abeClientInformation AbeC
             }()
             this.LogUtil.PutF("Name: " + this.GetName(), this, this.CommonStrings.INIT)
             this.LogUtil.PutF("ClassName: " + this.ClassName, this, this.CommonStrings.INIT)
-            this.SetInputAutomationModuleInterface(any(AbeFactory_GetInstance().GetInstance(abeClientInformation, this.GetClassName())).(IInputAutomationModuleFactoryInterface))
+            this.SetInputAutomationModuleInterface(func() IInputAutomationModuleFactoryInterface { value := any(AbeFactory_GetInstance().GetInstance(abeClientInformation, this.GetClassName())); if value == nil { var zero IInputAutomationModuleFactoryInterface; return zero }; return value.(IInputAutomationModuleFactoryInterface) }())
             return
         }(); tryControl1 == 1 {
             return

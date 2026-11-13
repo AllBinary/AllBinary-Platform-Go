@@ -63,7 +63,7 @@ func NewTrackingEventHandler() *TrackingEventHandler {
 
 // throws Exception
 func (this *TrackingEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
-        var trackingEventListenerInterface TrackingEventListenerInterface = any(eventListenerInterface).(TrackingEventListenerInterface); _ = trackingEventListenerInterface
-        trackingEventListenerInterface.OnMovement(any(eventObject).(*TrackingEvent))
+        var trackingEventListenerInterface TrackingEventListenerInterface = func() TrackingEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero TrackingEventListenerInterface; return zero }; return value.(TrackingEventListenerInterface) }(); _ = trackingEventListenerInterface
+        trackingEventListenerInterface.OnMovement(func() *TrackingEvent { value := any(eventObject); if value == nil { var zero *TrackingEvent; return zero }; return value.(*TrackingEvent) }())
 }
 

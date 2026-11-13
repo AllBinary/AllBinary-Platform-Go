@@ -70,8 +70,8 @@ func NewShippingHelper(hashMap *HashMap, pageContext *PageContext) *ShippingHelp
     this.TagHelper = *NewTagHelper()
     this.initFields()
         this.PageContext = pageContext
-        this.Request = any(pageContext.GetRequest()).(*HttpServletRequest)
-        var storeName string = any(hashMap.Get(StoreFrontData_GetInstance().NAME)).(string); _ = storeName
+        this.Request = func() *HttpServletRequest { value := any(pageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()
+        var storeName string = func() string { value := any(hashMap.Get(StoreFrontData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = storeName
         if storeName != "" {
             this.StoreFrontInterface = StoreFrontFactory_GetInstance(storeName)
         }

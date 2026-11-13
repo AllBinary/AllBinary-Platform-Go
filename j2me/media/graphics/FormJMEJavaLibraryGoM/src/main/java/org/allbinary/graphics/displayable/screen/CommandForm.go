@@ -83,7 +83,7 @@ func CommandForm_GetNullCommandForm() ICommandForm {
         if CommandForm_NULL_COMMAND_FORM == NullUtil_GetInstance().NULL_OBJECT {
             CommandForm_NULL_COMMAND_FORM = NewCommandForm(NullCommandListener_NULL_COMMAND_LISTENER, StringUtil_GetInstance().EMPTY_STRING, BasicColorFactory_GetInstance().BLACK, BasicColorFactory_GetInstance().WHITE)
         }
-        return any(CommandForm_NULL_COMMAND_FORM).(ICommandForm)
+        return func() ICommandForm { value := any(CommandForm_NULL_COMMAND_FORM); if value == nil { var zero ICommandForm; return zero }; return value.(ICommandForm) }()
 }
 
 
@@ -103,7 +103,7 @@ func NewCommandForm(commandListener CommandListener, formTitle string, backgroun
             this.RepaintProcessor.Process()
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }
@@ -144,7 +144,7 @@ func (this *CommandForm) AddCommand(command ICommand) {
 func (this *CommandForm) RemoveAllCommands() {
         var size int = this.CommandStack.Size(); _ = size
         for index := int(0); index < size; index++ {
-            this.Form.RemoveCommand(any(this.CommandStack.Pop()).(ICommand))
+            this.Form.RemoveCommand(func() ICommand { value := any(this.CommandStack.Pop()); if value == nil { var zero ICommand; return zero }; return value.(ICommand) }())
         }
 }
 

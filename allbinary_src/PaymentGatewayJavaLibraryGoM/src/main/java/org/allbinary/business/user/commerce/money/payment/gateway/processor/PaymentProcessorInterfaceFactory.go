@@ -85,7 +85,7 @@ func (this *PaymentProcessorInterfaceFactory) GetInstance(transformInfoInterface
             if !StringValidationUtil_GetInstance().IsEmpty(gatewayName) {
                 var paymentType *PaymentType = PaymentTypeUtil_GetInstance().Get(gatewayName); _ = paymentType
                 var paymentProcessorInterfaceFactoryInterface PaymentProcessorInterfaceFactoryInterface = paymentType.GetPaymentProcessorInterfaceFactoryInterface(); _ = paymentProcessorInterfaceFactoryInterface
-                tryControl1, tryResult1 = 1, any(paymentProcessorInterfaceFactoryInterface.GetInstance(transformInfoInterface, paymentTransactionInterface)).(PaymentProcessorInterface); return
+                tryControl1, tryResult1 = 1, func() PaymentProcessorInterface { value := any(paymentProcessorInterfaceFactoryInterface.GetInstance(transformInfoInterface, paymentTransactionInterface)); if value == nil { var zero PaymentProcessorInterface; return zero }; return value.(PaymentProcessorInterface) }(); return
             }
             panic(errors.New(fmt.Sprint("Error Getting PaymentProcessorInterface")))
             return

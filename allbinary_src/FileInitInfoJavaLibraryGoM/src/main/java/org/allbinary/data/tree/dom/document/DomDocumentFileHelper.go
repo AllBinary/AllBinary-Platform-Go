@@ -63,7 +63,7 @@ func DomDocumentFileHelper_CreateDocument(xmlFile *AbFile) *Document {
             panic(e)
                 }
             }()
-            tryControl1, tryResult1 = 1, DomDocumentHelper_Create(NewAbFileInputStream(xmlFile)); return
+            tryControl1, tryResult1 = 1, DomDocumentHelper_Create(AbFileInputStream_CreateFromAbFile(xmlFile)); return
             return
         }(); tryControl1 == 1 {
             return tryResult1

@@ -44,7 +44,7 @@ var _ = unicode.IsDigit
 
 type OSGIServiceVisitorInterface interface {
     VisitorInterface
-    Visit(osgiServiceInterface OSGIServiceInterface) bool
+    Visit_Java(osgiServiceInterface OSGIServiceInterface) bool
 }
 
 

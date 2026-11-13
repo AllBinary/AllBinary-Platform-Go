@@ -53,7 +53,7 @@ type NewValidationView struct {
 func NewNewValidationView(transformInfoInterface TransformInfoInterface) *NewValidationView {
     this := &NewValidationView{}
         this.DownloadableInventoryItemView = *NewDownloadableInventoryItemView(transformInfoInterface, StringUtil_GetInstance().EMPTY_STRING)
-        this.ItemInterface = any(NewBasicItem()).(ItemInterface)
+        this.ItemInterface = func() ItemInterface { value := any(NewBasicItem()); if value == nil { var zero ItemInterface; return zero }; return value.(ItemInterface) }()
         this.DownloadableItem = NewDownloadableItem(this.ItemInterface.GetId())
     return this
 }
@@ -89,5 +89,11 @@ func (this *NewValidationView) ToValidationInfoNode(document *Document) *Node {
 
 func (this *NewValidationView) ValidationInfo() string {
         return "Error Creating New Downloadable Item"
+}
+
+
+// throws Exception
+func (this *NewValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.DownloadableInventoryItemView.GetTransformInfoInterface()
 }
 

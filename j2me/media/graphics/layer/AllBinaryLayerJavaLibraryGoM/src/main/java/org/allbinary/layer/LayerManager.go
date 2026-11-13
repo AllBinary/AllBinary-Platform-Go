@@ -90,7 +90,7 @@ func (this *LayerManager) Update(layerInterface IAllBinaryLayer) {
             var nextLayerInterface IAllBinaryLayer; _ = nextLayerInterface
             var size int = this.List.Size(); _ = size
             for index := int(0); index < size; index++ {
-                nextLayerInterface = any(this.List.Get(index)).(IAllBinaryLayer)
+                nextLayerInterface = func() IAllBinaryLayer { value := any(this.List.Get(index)); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }()
                 if layerInterface.GetZP() > nextLayerInterface.GetZP() {
                     this.List.AddAt(index, layerInterface)
                     return
@@ -106,7 +106,7 @@ func (this *LayerManager) Insert(layerInterface IAllBinaryLayer) {
         var nextLayerInterface IAllBinaryLayer; _ = nextLayerInterface
         var size int = this.List.Size(); _ = size
         for index := int(0); index < size; index++ {
-            nextLayerInterface = any(this.List.Get(index)).(IAllBinaryLayer)
+            nextLayerInterface = func() IAllBinaryLayer { value := any(this.List.Get(index)); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }()
             if layerInterface.GetZP() > nextLayerInterface.GetZP() {
                 this.AppendAt(layerInterface, index)
                 return
@@ -141,7 +141,7 @@ func (this *LayerManager) Remove(layerInterface IAllBinaryLayer) {
 
 
 func (this *LayerManager) GetLayerAt(index int) ILayer {
-        return any(this.List.BasicArrayList_().ObjectArray[index]).(ILayer)
+        return func() ILayer { value := any(this.List.BasicArrayList_().ObjectArray[index]); if value == nil { var zero ILayer; return zero }; return value.(ILayer) }()
 }
 
 
@@ -165,7 +165,7 @@ func (this *LayerManager) Paint(g IGraphics, x int, y int) {
         { // synchronized (this.AnyType)
             var comp ILayer; _ = comp
             for index := int(this.List.Size()); Java_PreDecrement(&index) >= 0;  {
-                comp = any(this.List.BasicArrayList_().ObjectArray[index]).(ILayer)
+                comp = func() ILayer { value := any(this.List.BasicArrayList_().ObjectArray[index]); if value == nil { var zero ILayer; return zero }; return value.(ILayer) }()
                 if comp != nil && comp.IsVisible() {
                     comp.Paint(g)
                 }

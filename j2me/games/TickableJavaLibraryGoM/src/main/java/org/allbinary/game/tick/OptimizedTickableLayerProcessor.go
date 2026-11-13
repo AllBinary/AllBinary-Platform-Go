@@ -57,7 +57,7 @@ func NewOptimizedTickableLayerProcessor() *OptimizedTickableLayerProcessor {
 
 // throws Exception
 func (this *OptimizedTickableLayerProcessor) ProcessAt(allBinaryLayerManager IAllBinaryLayerManager, layerInterface IAllBinaryLayer, index int) {
-        var tickableInterface IAllBinaryGameLayer = any(layerInterface).(IAllBinaryGameLayer); _ = tickableInterface
+        var tickableInterface IAllBinaryGameLayer = func() IAllBinaryGameLayer { value := any(layerInterface); if value == nil { var zero IAllBinaryGameLayer; return zero }; return value.(IAllBinaryGameLayer) }(); _ = tickableInterface
         tickableInterface.ProcessTick(allBinaryLayerManager)
 }
 

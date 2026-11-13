@@ -46,7 +46,15 @@ type Unit3DecalGameResources struct {
     BasicGameResources
 }
 
-var Unit3DecalGameResources_Instance *Unit3DecalGameResources = NewUnit3DecalGameResources()
+var Unit3DecalGameResources_Instance any = NullUtil_GetInstance().NULL_OBJECT
+
+
+func Unit3DecalGameResources_GetInstance() IBasicGameResources {
+        if Unit3DecalGameResources_Instance == NullUtil_GetInstance().NULL_OBJECT {
+            Unit3DecalGameResources_Instance = NewUnit3DecalGameResources()
+        }
+        return func() *Unit3DecalGameResources { value := any(Unit3DecalGameResources_Instance); if value == nil { var zero *Unit3DecalGameResources; return zero }; return value.(*Unit3DecalGameResources) }()
+}
 
 
 func NewUnit3DecalGameResources() *Unit3DecalGameResources {
@@ -77,10 +85,5 @@ func (this *Unit3DecalGameResources) GetString() string {
         } else {
             return this.BasicGameResources.GetString()
         }
-}
-
-
-func Unit3DecalGameResources_GetInstance() IBasicGameResources {
-        return Unit3DecalGameResources_Instance
 }
 

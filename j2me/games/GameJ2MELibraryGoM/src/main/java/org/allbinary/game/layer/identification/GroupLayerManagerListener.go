@@ -74,7 +74,7 @@ func (this *GroupLayerManagerListener) Clear() {
         var groupList IBasicArrayList; _ = groupList
         var size int = this.List.Size(); _ = size
         for index := int(size - 1); index >= 0; index-- {
-            groupList = any(this.List.BasicArrayList_().ObjectArray[index]).(IBasicArrayList)
+            groupList = func() IBasicArrayList { value := any(this.List.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }()
             groupList.Clear()
         }
 }
@@ -99,13 +99,13 @@ func (this *GroupLayerManagerListener) GetList(groupInterface *Group) IBasicArra
 
 
 func (this *GroupLayerManagerListener) GetListById(groupId int) IBasicArrayList {
-        var groupList IBasicArrayList = any(this.List.BasicArrayList_().ObjectArray[groupId]).(IBasicArrayList); _ = groupList
+        var groupList IBasicArrayList = func() IBasicArrayList { value := any(this.List.BasicArrayList_().ObjectArray[groupId]); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(); _ = groupList
         return groupList
 }
 
 
 func (this *GroupLayerManagerListener) GetGroupSizeById(groupId int) int {
-        var groupList IBasicArrayList = any(this.List.BasicArrayList_().ObjectArray[groupId]).(IBasicArrayList); _ = groupList
+        var groupList IBasicArrayList = func() IBasicArrayList { value := any(this.List.BasicArrayList_().ObjectArray[groupId]); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(); _ = groupList
         var size int = groupList.Size(); _ = size
         return size
 }
@@ -133,7 +133,7 @@ func (this *GroupLayerManagerListener) IsIdInList(id int, excludeGroupList IBasi
         var groupInterface *Group; _ = groupInterface
         var groupId int; _ = groupId
         for index := int(size - 1); index >= 0; index-- {
-            groupInterfaceArray = any(excludeGroupList.BasicArrayList_().ObjectArray[index]).([]*Group)
+            groupInterfaceArray = func() []*Group { value := any(excludeGroupList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero []*Group; return zero }; return value.([]*Group) }()
             var size2 int = len(groupInterfaceArray); _ = size2
             for index2 := int(0); index2 < size2; index2++ {
                 groupInterface = groupInterfaceArray[index2]
@@ -182,7 +182,7 @@ func (this *GroupLayerManagerListener) OnCreateLayerManagerEvent(layerManagerEve
         var groupList IBasicArrayList; _ = groupList
         for index := int(0); index < size; index++ {
             id = int(groupInterfaceArray[index].GetGroupId())
-            groupList = any(this.List.BasicArrayList_().ObjectArray[id]).(IBasicArrayList)
+            groupList = func() IBasicArrayList { value := any(this.List.BasicArrayList_().ObjectArray[id]); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }()
             if groupList == nil {
                 this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("id: ").Appendint(id)), this, "onCreateLayerManagerEvent")
             }
@@ -203,7 +203,7 @@ func (this *GroupLayerManagerListener) OnDeleteLayerManagerEvent(layerManagerEve
         var groupList IBasicArrayList; _ = groupList
         for index := int(0); index < size; index++ {
             id = int(groupInterfaceArray[index].GetGroupId())
-            groupList = any(this.List.BasicArrayList_().ObjectArray[id]).(IBasicArrayList)
+            groupList = func() IBasicArrayList { value := any(this.List.BasicArrayList_().ObjectArray[id]); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }()
             groupList.Remove(layerInterface)
         }
 }
@@ -216,7 +216,7 @@ func (this *GroupLayerManagerListener) Log() {
         var TOTAL_LABEL string = CommonLabels_GetInstance().TOTAL_LABEL; _ = TOTAL_LABEL
         var size int = this.List.Size(); _ = size
         for index := int(size - 1); index >= 0; index-- {
-            var groupList IBasicArrayList = any(this.List.BasicArrayList_().ObjectArray[index]).(IBasicArrayList); _ = groupList
+            var groupList IBasicArrayList = func() IBasicArrayList { value := any(this.List.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(); _ = groupList
             stringBuffer.Append(GROUP)
             stringBuffer.Appendint(index)
             stringBuffer.Append(SPACE)

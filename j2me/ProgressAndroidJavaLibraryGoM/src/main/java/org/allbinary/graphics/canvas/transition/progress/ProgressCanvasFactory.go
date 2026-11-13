@@ -57,7 +57,7 @@ func ProgressCanvasFactory_GetInstance() IProgressCanvas {
         if ProgressCanvasFactory_PROGRESS_FORM_SCREEN == NullUtil_GetInstance().NULL_OBJECT {
             ProgressCanvasFactory_PROGRESS_FORM_SCREEN = NewAndroidBasicTitleProgressBar(StringUtil_GetInstance().EMPTY_STRING, BasicColorFactory_GetInstance().BLACK, BasicColorFactory_GetInstance().WHITE)
         }
-        return any(ProgressCanvasFactory_PROGRESS_FORM_SCREEN).(IProgressCanvas)
+        return func() IProgressCanvas { value := any(ProgressCanvasFactory_PROGRESS_FORM_SCREEN); if value == nil { var zero IProgressCanvas; return zero }; return value.(IProgressCanvas) }()
 }
 
 

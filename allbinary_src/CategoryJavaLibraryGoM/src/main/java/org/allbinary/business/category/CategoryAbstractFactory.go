@@ -118,8 +118,8 @@ func (this *CategoryAbstractFactory) GetInstance_1(categoryName string) Category
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
                 this.LogUtil.PutF(this.CommonStrings.START, this, "getInstance(String)")
             }
-            var categoryPropertiesFactoryInterface CategoryPropertiesFactoryInterface = any(NewCategoryPropertiesFactory(categoryName)).(CategoryPropertiesFactoryInterface); _ = categoryPropertiesFactoryInterface
-            tryControl1, tryResult1 = 1, any(NewCategory(categoryPropertiesFactoryInterface)).(CategoryInterface); return
+            var categoryPropertiesFactoryInterface CategoryPropertiesFactoryInterface = func() CategoryPropertiesFactoryInterface { value := any(NewCategoryPropertiesFactory(categoryName)); if value == nil { var zero CategoryPropertiesFactoryInterface; return zero }; return value.(CategoryPropertiesFactoryInterface) }(); _ = categoryPropertiesFactoryInterface
+            tryControl1, tryResult1 = 1, func() CategoryInterface { value := any(NewCategory(categoryPropertiesFactoryInterface)); if value == nil { var zero CategoryInterface; return zero }; return value.(CategoryInterface) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1
@@ -165,8 +165,8 @@ func (this *CategoryAbstractFactory) GetInstance_2(rootCategoryInterface Categor
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
                 this.LogUtil.PutF(this.CommonStrings.START, this, "getInstance(CategoryInterface, CategoryInterface, String)")
             }
-            var categoryPropertiesFactoryInterface CategoryPropertiesFactoryInterface = any(NewCategoryPropertiesFactory(categoryName)).(CategoryPropertiesFactoryInterface); _ = categoryPropertiesFactoryInterface
-            tryControl1, tryResult1 = 1, any(NewCategory(rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface)).(CategoryInterface); return
+            var categoryPropertiesFactoryInterface CategoryPropertiesFactoryInterface = func() CategoryPropertiesFactoryInterface { value := any(NewCategoryPropertiesFactory(categoryName)); if value == nil { var zero CategoryPropertiesFactoryInterface; return zero }; return value.(CategoryPropertiesFactoryInterface) }(); _ = categoryPropertiesFactoryInterface
+            tryControl1, tryResult1 = 1, func() CategoryInterface { value := any(NewCategory(rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface)); if value == nil { var zero CategoryInterface; return zero }; return value.(CategoryInterface) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1
@@ -190,8 +190,8 @@ func (this *CategoryAbstractFactory) GetInstance_3(node *Node) CategoryInterface
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
                 this.LogUtil.PutF(this.CommonStrings.START, this, "getInstance(Node)")
             }
-            var categoryPropertiesFactoryInterface CategoryPropertiesFactoryInterface = any(NewCategoryPropertiesFactory(node)).(CategoryPropertiesFactoryInterface); _ = categoryPropertiesFactoryInterface
-            tryControl1, tryResult1 = 1, any(NewCategory(categoryPropertiesFactoryInterface)).(CategoryInterface); return
+            var categoryPropertiesFactoryInterface CategoryPropertiesFactoryInterface = func() CategoryPropertiesFactoryInterface { value := any(NewCategoryPropertiesFactory(node)); if value == nil { var zero CategoryPropertiesFactoryInterface; return zero }; return value.(CategoryPropertiesFactoryInterface) }(); _ = categoryPropertiesFactoryInterface
+            tryControl1, tryResult1 = 1, func() CategoryInterface { value := any(NewCategory(categoryPropertiesFactoryInterface)); if value == nil { var zero CategoryInterface; return zero }; return value.(CategoryInterface) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1
@@ -215,8 +215,8 @@ func (this *CategoryAbstractFactory) GetInstance_4(rootCategoryInterface Categor
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
                 this.LogUtil.PutF(this.CommonStrings.START, this, "getInstance(CategoryInterface, CategoryInterface, Node)")
             }
-            var categoryPropertiesFactoryInterface CategoryPropertiesFactoryInterface = any(NewCategoryPropertiesFactory(node)).(CategoryPropertiesFactoryInterface); _ = categoryPropertiesFactoryInterface
-            tryControl1, tryResult1 = 1, any(NewCategory(rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface)).(CategoryInterface); return
+            var categoryPropertiesFactoryInterface CategoryPropertiesFactoryInterface = func() CategoryPropertiesFactoryInterface { value := any(NewCategoryPropertiesFactory(node)); if value == nil { var zero CategoryPropertiesFactoryInterface; return zero }; return value.(CategoryPropertiesFactoryInterface) }(); _ = categoryPropertiesFactoryInterface
+            tryControl1, tryResult1 = 1, func() CategoryInterface { value := any(NewCategory(rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface)); if value == nil { var zero CategoryInterface; return zero }; return value.(CategoryInterface) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1
@@ -240,8 +240,8 @@ func (this *CategoryAbstractFactory) GetInstance_5(rootCategoryInterface Categor
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
                 this.LogUtil.PutF(this.CommonStrings.START, this, "getInstance(CategoryInterface, CategoryInterface, HashMap)")
             }
-            var categoryPropertiesFactoryInterface CategoryPropertiesFactoryInterface = any(NewCategoryPropertiesFactory(categoryPropertiesHashMap)).(CategoryPropertiesFactoryInterface); _ = categoryPropertiesFactoryInterface
-            tryControl1, tryResult1 = 1, any(NewCategory(rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface)).(CategoryInterface); return
+            var categoryPropertiesFactoryInterface CategoryPropertiesFactoryInterface = func() CategoryPropertiesFactoryInterface { value := any(NewCategoryPropertiesFactory(categoryPropertiesHashMap)); if value == nil { var zero CategoryPropertiesFactoryInterface; return zero }; return value.(CategoryPropertiesFactoryInterface) }(); _ = categoryPropertiesFactoryInterface
+            tryControl1, tryResult1 = 1, func() CategoryInterface { value := any(NewCategory(rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface)); if value == nil { var zero CategoryInterface; return zero }; return value.(CategoryInterface) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1

@@ -10,7 +10,7 @@
  * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
  * 
  * Created By: Travis Berthelot
- *  
+ *   
  */
 // Generated Code Do Not Modify
 
@@ -71,7 +71,7 @@ func GroupFactory_GetInstance() *GroupFactory {
 
 
 func (this *GroupFactory) GetNextGroup() *Group {
-        var group *Group = any(this.List.BasicArrayList_().ObjectArray[this.Index]).(*Group); _ = group
+        var group *Group = func() *Group { value := any(this.List.BasicArrayList_().ObjectArray[this.Index]); if value == nil { var zero *Group; return zero }; return value.(*Group) }(); _ = group
         this.Index++
         return group
 }
@@ -91,8 +91,9 @@ func (this *GroupFactory) Init(groups int16, nameArray []string) {
         this.List.Clear()
         this.Index = 0
         var size int = this.List.Size(); _ = size
+        var name string; _ = name
         for size < int(groups) {
-            var name string = stringUtil.EMPTY_STRING; _ = name
+            name = stringUtil.EMPTY_STRING
             if size < len(nameArray) {
                 name = nameArray[size]
             } else {

@@ -68,25 +68,25 @@ func NewCompoundIndexedAnimation(animationInterfaceArray []IAnimation, animation
 
 
 func (this *CompoundIndexedAnimation) SetFrame(index int) {
-        var indexedAnimation IIndexedAnimation = any(this.AnimationInterfaceArray[this.CircularIndexUtil.GetIndex()]).(IIndexedAnimation); _ = indexedAnimation
+        var indexedAnimation IIndexedAnimation = func() IIndexedAnimation { value := any(this.AnimationInterfaceArray[this.CircularIndexUtil.GetIndex()]); if value == nil { var zero IIndexedAnimation; return zero }; return value.(IIndexedAnimation) }(); _ = indexedAnimation
         indexedAnimation.SetFrame(index)
 }
 
 
 func (this *CompoundIndexedAnimation) GetFrame() int {
-        var indexedAnimation IIndexedAnimation = any(this.AnimationInterfaceArray[this.CircularIndexUtil.GetIndex()]).(IIndexedAnimation); _ = indexedAnimation
+        var indexedAnimation IIndexedAnimation = func() IIndexedAnimation { value := any(this.AnimationInterfaceArray[this.CircularIndexUtil.GetIndex()]); if value == nil { var zero IIndexedAnimation; return zero }; return value.(IIndexedAnimation) }(); _ = indexedAnimation
         return indexedAnimation.GetFrame()
 }
 
 
 func (this *CompoundIndexedAnimation) GetSize() int {
-        var indexedAnimation IIndexedAnimation = any(this.AnimationInterfaceArray[this.CircularIndexUtil.GetIndex()]).(IIndexedAnimation); _ = indexedAnimation
+        var indexedAnimation IIndexedAnimation = func() IIndexedAnimation { value := any(this.AnimationInterfaceArray[this.CircularIndexUtil.GetIndex()]); if value == nil { var zero IIndexedAnimation; return zero }; return value.(IIndexedAnimation) }(); _ = indexedAnimation
         return indexedAnimation.GetSize()
 }
 
 
 func (this *CompoundIndexedAnimation) PreviousFrame() {
-        var indexedAnimation IIndexedAnimation = any(this.AnimationInterfaceArray[this.CircularIndexUtil.GetIndex()]).(IIndexedAnimation); _ = indexedAnimation
+        var indexedAnimation IIndexedAnimation = func() IIndexedAnimation { value := any(this.AnimationInterfaceArray[this.CircularIndexUtil.GetIndex()]); if value == nil { var zero IIndexedAnimation; return zero }; return value.(IIndexedAnimation) }(); _ = indexedAnimation
         indexedAnimation.PreviousFrame()
 }
 
@@ -117,7 +117,7 @@ func (this *CompoundIndexedAnimation) PaintThreedXYZ(graphics IGraphics, x int, 
 
 
 func (this *CompoundIndexedAnimation) GetCurrentAnimation() IIndexedAnimation {
-        return any(this.AnimationInterfaceArray[this.CircularIndexUtil.GetIndex()]).(IIndexedAnimation)
+        return func() IIndexedAnimation { value := any(this.AnimationInterfaceArray[this.CircularIndexUtil.GetIndex()]); if value == nil { var zero IIndexedAnimation; return zero }; return value.(IIndexedAnimation) }()
 }
 
 

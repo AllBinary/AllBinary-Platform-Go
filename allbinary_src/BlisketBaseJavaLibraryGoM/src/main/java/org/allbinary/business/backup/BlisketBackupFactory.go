@@ -89,12 +89,12 @@ func (this *BlisketBackupFactory) Backup_1() {
             }()
             this.LogUtil.PutF(this.CommonStrings.START, this, "backup()")
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-            stringBuffer.Append(URLGLOBALS.GetWebappPath())
-            stringBuffer.Append(PATH_GLOBALS.GetInstance().BACKUP_PATH)
+            stringBuffer.Append(URLGLOBALS_GetWebappPath())
+            stringBuffer.Append(PATH_GLOBALS_GetInstance().BACKUP_PATH)
             var backupPath string = fmt.Sprint(stringBuffer); _ = backupPath
             var path IAbPath = NewAbPath(backupPath, this.StringUtil.EMPTY_STRING); _ = path
             var fileBasicArrayList IBasicArrayList = this.GetFileBasicArrayList(backupPath); _ = fileBasicArrayList
-            this.Backup(fileBasicArrayList, fmt.Sprint(path.ToFileSystemString()) + "backup.zip")
+            this.Backup(fileBasicArrayList, path.ToFileSystemString() + "backup.zip")
             return
         }(); tryControl1 == 1 {
             return
@@ -128,8 +128,8 @@ func (this *BlisketBackupFactory) BackupViews() {
             }()
             this.LogUtil.PutF(this.CommonStrings.START, this, "backupViews()")
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-            stringBuffer.Append(URLGLOBALS.GetWebappPath())
-            stringBuffer.Append(PATH_GLOBALS.GetInstance().BACKUP_PATH)
+            stringBuffer.Append(URLGLOBALS_GetWebappPath())
+            stringBuffer.Append(PATH_GLOBALS_GetInstance().BACKUP_PATH)
             var backupPath string = fmt.Sprint(stringBuffer); _ = backupPath
             var path IAbPath = NewAbPath(backupPath, this.StringUtil.EMPTY_STRING); _ = path
             var fileBasicArrayList IBasicArrayList = NewBasicArrayListD(); _ = fileBasicArrayList
@@ -139,10 +139,10 @@ func (this *BlisketBackupFactory) BackupViews() {
             var nextStore string; _ = nextStore
             var viewsPath string; _ = viewsPath
             for index := int(0); index < size; index++ {
-                nextStore = any(storeFrontNamesBasicArrayList.Get(index)).(string)
+                nextStore = func() string { value := any(storeFrontNamesBasicArrayList.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }()
                 stringBuffer.Delete(0, stringBuffer.Length())
-                stringBuffer.Append(URLGLOBALS.GetWebappPath())
-                stringBuffer.Append(PATH_GLOBALS.GetInstance().VIEWS_PATH)
+                stringBuffer.Append(URLGLOBALS_GetWebappPath())
+                stringBuffer.Append(PATH_GLOBALS_GetInstance().VIEWS_PATH)
                 stringBuffer.Append(nextStore)
                 viewsPath = fmt.Sprint(stringBuffer)
                 stringBuffer.Delete(0, stringBuffer.Length())
@@ -153,7 +153,7 @@ func (this *BlisketBackupFactory) BackupViews() {
                 PreLogUtil_Put(fmt.Sprint(stringBuffer), this, "backupViews()")
                 fileBasicArrayList.AddAllList(this.GetFileBasicArrayList(viewsPath))
             }
-            this.Backup(fileBasicArrayList, fmt.Sprint(path.ToFileSystemString()) + "backupViews.zip")
+            this.Backup(fileBasicArrayList, path.ToFileSystemString() + "backupViews.zip")
             return
         }(); tryControl1 == 1 {
             return
@@ -172,8 +172,8 @@ func (this *BlisketBackupFactory) BackupResources() {
             }()
             this.LogUtil.PutF(this.CommonStrings.START, this, "backupResources()")
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-            stringBuffer.Append(URLGLOBALS.GetWebappPath())
-            stringBuffer.Append(PATH_GLOBALS.GetInstance().BACKUP_PATH)
+            stringBuffer.Append(URLGLOBALS_GetWebappPath())
+            stringBuffer.Append(PATH_GLOBALS_GetInstance().BACKUP_PATH)
             var backupPath string = fmt.Sprint(stringBuffer); _ = backupPath
             var path IAbPath = NewAbPath(backupPath, this.StringUtil.EMPTY_STRING); _ = path
             var fileBasicArrayList IBasicArrayList = NewBasicArrayListD(); _ = fileBasicArrayList
@@ -184,10 +184,10 @@ func (this *BlisketBackupFactory) BackupResources() {
             var storeFrontInterface StoreFrontInterface; _ = storeFrontInterface
             var resourcesPath string; _ = resourcesPath
             for index := int(0); index < size; index++ {
-                nextStore = any(storeFrontNamesBasicArrayList.Get(index)).(string)
+                nextStore = func() string { value := any(storeFrontNamesBasicArrayList.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }()
                 storeFrontInterface = storeFrontsEntity.GetStoreFrontInterface(nextStore)
                 stringBuffer.Delete(0, stringBuffer.Length())
-                stringBuffer.Append(URLGLOBALS.GetWebappPath())
+                stringBuffer.Append(URLGLOBALS_GetWebappPath())
                 stringBuffer.Append(storeFrontInterface.GetCurrentHostNamePath())
                 stringBuffer.Append(storeFrontInterface.GetCategoryPath())
                 resourcesPath = fmt.Sprint(stringBuffer)
@@ -199,7 +199,7 @@ func (this *BlisketBackupFactory) BackupResources() {
                 PreLogUtil_Put(fmt.Sprint(stringBuffer), this, "backupResources()")
                 fileBasicArrayList.AddAllList(this.GetFileBasicArrayList(resourcesPath))
             }
-            this.Backup(fileBasicArrayList, fmt.Sprint(path.ToFileSystemString()) + "backupResources.zip")
+            this.Backup(fileBasicArrayList, path.ToFileSystemString() + "backupResources.zip")
             return
         }(); tryControl1 == 1 {
             return
@@ -218,8 +218,8 @@ func (this *BlisketBackupFactory) BackupJsps() {
             }()
             this.LogUtil.PutF(this.CommonStrings.START, this, "backupJsps()")
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-            stringBuffer.Append(URLGLOBALS.GetWebappPath())
-            stringBuffer.Append(PATH_GLOBALS.GetInstance().BACKUP_PATH)
+            stringBuffer.Append(URLGLOBALS_GetWebappPath())
+            stringBuffer.Append(PATH_GLOBALS_GetInstance().BACKUP_PATH)
             var backupPath string = fmt.Sprint(stringBuffer); _ = backupPath
             var path IAbPath = NewAbPath(backupPath, this.StringUtil.EMPTY_STRING); _ = path
             var fileBasicArrayList IBasicArrayList = NewBasicArrayListD(); _ = fileBasicArrayList
@@ -228,14 +228,14 @@ func (this *BlisketBackupFactory) BackupJsps() {
             var size int = storeFrontNamesBasicArrayList.Size(); _ = size
             var nextStore string; _ = nextStore
             for index := int(0); index < size; index++ {
-                nextStore = any(storeFrontNamesBasicArrayList.Get(index)).(string)
+                nextStore = func() string { value := any(storeFrontNamesBasicArrayList.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }()
                 PreLogUtil_Put("Backup Store Jsps: " + nextStore, this, "backupJsps()")
                 stringBuffer.Delete(0, stringBuffer.Length())
-                stringBuffer.Append(URLGLOBALS.GetWebappPath())
+                stringBuffer.Append(URLGLOBALS_GetWebappPath())
                 stringBuffer.Append(nextStore)
                 fileBasicArrayList.AddAllList(this.GetFileBasicArrayList(fmt.Sprint(stringBuffer)))
             }
-            this.Backup(fileBasicArrayList, fmt.Sprint(path.ToFileSystemString()) + "backupJsps.zip")
+            this.Backup(fileBasicArrayList, path.ToFileSystemString() + "backupJsps.zip")
             return
         }(); tryControl1 == 1 {
             return

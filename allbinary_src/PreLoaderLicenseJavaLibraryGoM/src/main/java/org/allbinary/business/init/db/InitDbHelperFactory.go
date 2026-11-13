@@ -59,7 +59,7 @@ func InitDbHelperFactory_GetInstance_1(abeClientInformation AbeClientInformation
         var params []any = make([]any, 1); _ = params
         var classes []reflect.Type = make([]reflect.Type, 1); _ = classes
         classes[0] = reflect.TypeOf((*DatabaseConnectionInfoInterface)(nil)).Elem()
-        params[0] = any(databaseConnectionInfoInterface).(any)
+        params[0] = func() any { value := any(databaseConnectionInfoInterface); if value == nil { var zero any; return zero }; return value.(any) }()
         var anyType any = AbeFactory_GetInstance().GetInstance(abeClientInformation, InitDbHelperFactory_CLASSNAME, classes, params); _ = anyType
         return anyType
 }

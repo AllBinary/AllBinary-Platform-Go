@@ -82,10 +82,10 @@ func (this *BasicUriResolver) Resolve(href string, base string) *Source {
                 }
             }()
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-            stringBuffer.Append(URLGLOBALS.GetMainPath())
-            stringBuffer.Append(FREEBLISKET_PATH_GLOBALS.GetInstance().XSLPATH)
+            stringBuffer.Append(URLGLOBALS_GetMainPath())
+            stringBuffer.Append(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH)
             stringBuffer.Append(href)
-            var abPath IAbPath = any(NewAbFilePath(fmt.Sprint(stringBuffer))).(IAbPath); _ = abPath
+            var abPath IAbPath = func() IAbPath { value := any(NewAbFilePath(fmt.Sprint(stringBuffer))); if value == nil { var zero IAbPath; return zero }; return value.(IAbPath) }(); _ = abPath
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().XMLLOGGING) {
                 stringBuffer.Delete(0, stringBuffer.Length())
                 stringBuffer.Append(this.UriResolverStrings.ATTEMPT)
@@ -95,7 +95,7 @@ func (this *BasicUriResolver) Resolve(href string, base string) *Source {
                 stringBuffer.Append(this.UriResolverStrings.NEW_PATH)
                 stringBuffer.Append(fmt.Sprint(abPath))
                 stringBuffer.Append(this.UriResolverStrings.NOTE)
-                stringBuffer.Append(FREEBLISKET_PATH_GLOBALS.GetInstance().XSLPATH)
+                stringBuffer.Append(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH)
                 stringBuffer.Append(this.UriResolverStrings.URL_GLOBAL)
                 stringBuffer.Append(this.UriResolverStrings.REQUIRED_EXTENSION)
                 stringBuffer.Append(this.Extension)
@@ -120,8 +120,8 @@ func (this *BasicUriResolver) ToString() string {
                 }
             }()
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-            stringBuffer.Append(URLGLOBALS.GetMainPath())
-            stringBuffer.Append(FREEBLISKET_PATH_GLOBALS.GetInstance().XSLPATH)
+            stringBuffer.Append(URLGLOBALS_GetMainPath())
+            stringBuffer.Append(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH)
             stringBuffer.Append(this.UriResolverStrings.IMPORT_URL)
             tryControl1, tryResult1 = 1, fmt.Sprint(stringBuffer); return
             return

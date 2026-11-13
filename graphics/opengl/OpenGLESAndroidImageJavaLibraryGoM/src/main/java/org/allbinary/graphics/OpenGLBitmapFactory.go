@@ -36,7 +36,7 @@ type OpenGLBitmapFactory struct {
 var OpenGLBitmapFactory_Instance *OpenGLBitmapFactory = NewOpenGLBitmapFactory()
 
 func (this *OpenGLBitmapFactory) initFields() {
-    this.ARGB_8888 = NewConfig(Bitmap_Config.ARGB_8888)
+    this.ARGB_8888 = NewConfig(this, Bitmap_Config.ARGB_8888)
 }
 
 func NewOpenGLBitmapFactory() *OpenGLBitmapFactory {
@@ -52,21 +52,8 @@ func OpenGLBitmapFactory_GetInstance() *OpenGLBitmapFactory {
 }
 
 
-func (this *OpenGLBitmapFactory) CreateBitmap_1(width int, height int, config *Config) *OpenGLBitmap {
+func (this *OpenGLBitmapFactory) CreateBitmap_Java(width int, height int, config *Config) *OpenGLBitmap {
         return NewOpenGLBitmap(Bitmap_CreateBitmap(width, height, config.BitmapConfig))
-}
-
-// Java overloads of OpenGLBitmapFactory.createBitmap
-func (this *OpenGLBitmapFactory) CreateBitmap(args ...any) any {
-    for pass := 0; pass < 2; pass++ {
-        if len(args) == 3 && Java_IsArg[int](args[0], pass) && Java_IsArg[int](args[1], pass) && Java_IsArg[*Config](args[2], pass) {
-            return this.CreateBitmap_1(Java_Arg[int](args[0]), Java_Arg[int](args[1]), Java_Arg[*Config](args[2]))
-        }
-        if len(args) == 1 && Java_IsArg[IImage](args[0], pass) {
-            return this.CreateBitmap_2(Java_Arg[IImage](args[0]))
-        }
-    }
-    panic("No Java overload of OpenGLBitmapFactory.createBitmap for the arguments")
 }
 
 
@@ -76,11 +63,12 @@ func (this *OpenGLBitmapFactory) DecodeStream(inputStream IInputStream) *OpenGLB
 }
 
 
-func (this *OpenGLBitmapFactory) CreateBitmap_2(image IImage) IPlatformBitmapBase {
-        return NewOpenGLBitmap((any(image).(AndroidImageInterface)).GetBitmap())
+func (this *OpenGLBitmapFactory) CreateBitmap(image IImage) IPlatformBitmapBase {
+        return NewOpenGLBitmap((func() AndroidImageInterface { value := any(image); if value == nil { var zero AndroidImageInterface; return zero }; return value.(AndroidImageInterface) }()).GetBitmap())
 }
 
 type Config struct {
+    Outer *OpenGLBitmapFactory
     BitmapConfig *Config
 }
 
@@ -90,8 +78,9 @@ func (this *Config) initFields() {
 }
     
 
-    func NewOpenGLBitmapFactory(bitmapConfig *Config) *OpenGLBitmapFactory {
-        this := &OpenGLBitmapFactory{}
+    func NewConfig(outer *OpenGLBitmapFactory, bitmapConfig *Config) *Config {
+        this := &Config{}
+        this.Outer = outer
         this.initFields()
             this.BitmapConfig = bitmapConfig
         return this

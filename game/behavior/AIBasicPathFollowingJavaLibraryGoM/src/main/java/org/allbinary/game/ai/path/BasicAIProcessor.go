@@ -85,8 +85,8 @@ func (this *BasicAIProcessor) SetNewPath(geographicMapCellHistory *GeographicMap
 
 func (this *BasicAIProcessor) Init() {
         this.GeographicMapCellPathHistoryInfo = NewGeographicMapCellPathHistoryInfo()
-        this.GeographicMapCellPathHistoryInfo.SetPreviousOnPathGeographicMapCellPosition(any(this.GeographicMapCellPositionBasicArrayList.Get(this.GeographicMapCellPositionBasicArrayList.Size() - 1)).(IGeographicMapCellPosition))
-        this.GeographicMapCellPathHistoryInfo.SetNextOnPathGeographicMapCellPosition(any(this.GeographicMapCellPositionBasicArrayList.Get(this.GeographicMapCellPositionBasicArrayList.Size() - 1)).(IGeographicMapCellPosition))
+        this.GeographicMapCellPathHistoryInfo.SetPreviousOnPathGeographicMapCellPosition(func() IGeographicMapCellPosition { value := any(this.GeographicMapCellPositionBasicArrayList.Get(this.GeographicMapCellPositionBasicArrayList.Size() - 1)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }())
+        this.GeographicMapCellPathHistoryInfo.SetNextOnPathGeographicMapCellPosition(func() IGeographicMapCellPosition { value := any(this.GeographicMapCellPositionBasicArrayList.Get(this.GeographicMapCellPositionBasicArrayList.Size() - 1)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }())
         this.Update()
 }
 

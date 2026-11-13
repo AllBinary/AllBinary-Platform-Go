@@ -80,7 +80,7 @@ func NewFullScreenPaintable() *FullScreenPaintable {
 
 
 func (this *FullScreenPaintable) UpdateMeasurement(graphics IGraphics) {
-        var font Font = graphics.GetFont(); _ = font
+        var font *Font = graphics.GetFont(); _ = font
         this.Y = 4 * font.GetHeight()
         this.BeginWidth = (font.StringWidth(this.FULLSCREEN_TEXT) >> 1)
         this.MyFontProcessor = MyFontProcessor_GetInstance()

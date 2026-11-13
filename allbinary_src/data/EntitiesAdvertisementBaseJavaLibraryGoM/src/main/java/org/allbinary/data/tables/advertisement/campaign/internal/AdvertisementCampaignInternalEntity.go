@@ -95,12 +95,12 @@ func (this *AdvertisementCampaignInternalEntity) GetCampaignsInStore(storeName s
         var vector IBasicArrayList = NewBasicArrayListD(); _ = vector
         var size int = hashMapVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var hashMap *HashMap = any(hashMapVector.Get(index)).(*HashMap); _ = hashMap
+            var hashMap *HashMap = func() *HashMap { value := any(hashMapVector.Get(index)); if value == nil { var zero *HashMap; return zero }; return value.(*HashMap) }(); _ = hashMap
             if hashMap != nil {
-                vector.Add(any(NewAdvertisementCampaign(hashMap)).(AdvertisementCampaignInterface))
+                vector.Add(func() AdvertisementCampaignInterface { value := any(NewAdvertisementCampaign(hashMap)); if value == nil { var zero AdvertisementCampaignInterface; return zero }; return value.(AdvertisementCampaignInterface) }())
             }
         }
-        return any(NewAdvertisementCampaigns(vector)).(AdvertisementCampaignsInterface)
+        return func() AdvertisementCampaignsInterface { value := any(NewAdvertisementCampaigns(vector)); if value == nil { var zero AdvertisementCampaignsInterface; return zero }; return value.(AdvertisementCampaignsInterface) }()
 }
 
 
@@ -110,7 +110,7 @@ func (this *AdvertisementCampaignInternalEntity) Get(storeName string, name stri
         keysAndValues.Put(AdvertisementCampaignData_GetInstance().NAME, name)
         var hashMap *HashMap = this.AbSqlBean.GetRow(keysAndValues); _ = hashMap
         if hashMap != nil {
-            return any(NewAdvertisementCampaign(hashMap)).(AdvertisementCampaignInterface)
+            return func() AdvertisementCampaignInterface { value := any(NewAdvertisementCampaign(hashMap)); if value == nil { var zero AdvertisementCampaignInterface; return zero }; return value.(AdvertisementCampaignInterface) }()
         } else {
             return nil
         }
@@ -118,7 +118,7 @@ func (this *AdvertisementCampaignInternalEntity) Get(storeName string, name stri
 
 
 func (this *AdvertisementCampaignInternalEntity) Update(updatedValues *HashMap) {
-        this.AbSqlBean.UpdateWhere(EntryData_GetInstance().ID, any(updatedValues.Get(EntryData_GetInstance().ID)).(string), updatedValues)
+        this.AbSqlBean.UpdateWhere(EntryData_GetInstance().ID, func() string { value := any(updatedValues.Get(EntryData_GetInstance().ID)); if value == nil { var zero string; return zero }; return value.(string) }(), updatedValues)
 }
 
 
@@ -134,7 +134,7 @@ func (this *AdvertisementCampaignInternalEntity) CreateTableStatement() string {
 }
 
 
-func (this *AdvertisementCampaignInternalEntity) CreateTable() string {
+func (this *AdvertisementCampaignInternalEntity) CreateTable_Java() string {
         var returnStr string = this.AbSqlBean.CreateTable(this.CreateTableStatement()); _ = returnStr
         return returnStr
 }
@@ -142,5 +142,10 @@ func (this *AdvertisementCampaignInternalEntity) CreateTable() string {
 
 func (this *AdvertisementCampaignInternalEntity) DropTable() string {
         return this.AbSqlBean.DropTable()
+}
+
+
+func (this *AdvertisementCampaignInternalEntity) Insert(values IBasicArrayList) {
+        this.AbSqlBean.Insert(values)
 }
 

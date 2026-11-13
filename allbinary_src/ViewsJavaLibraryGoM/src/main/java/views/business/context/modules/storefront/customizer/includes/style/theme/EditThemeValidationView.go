@@ -78,11 +78,11 @@ func (this *EditThemeValidationView) IsValid() bool {
             var isValid bool = true; _ = isValid
             var categoryFactoryInterface CategoryFactoryInterface = NewStoreThemeCategoryFactory(this.GetTransformInfoInterface()); _ = categoryFactoryInterface
             var categoryLoaderInterface CategoryLoaderInterface = CategoryLoaderFactory_GetInstance(categoryFactoryInterface); _ = categoryLoaderInterface
-            var rootStoreThemeCategoryInterface StoreThemeCategoryInterface = any(categoryFactoryInterface.GetRootInstance()).(StoreThemeCategoryInterface); _ = rootStoreThemeCategoryInterface
-            var storeThemeCategoryInterface StoreThemeCategoryInterface = any(categoryLoaderInterface.GetAll(any(rootStoreThemeCategoryInterface).(CategoryInterface))).(StoreThemeCategoryInterface); _ = storeThemeCategoryInterface
-            this.ValidationInterface = NewStoreThemeCategoryPathValidationView(any(storeThemeCategoryInterface).(StoreThemeCategoryInterface))
+            var rootStoreThemeCategoryInterface StoreThemeCategoryInterface = func() StoreThemeCategoryInterface { value := any(categoryFactoryInterface.GetRootInstance()); if value == nil { var zero StoreThemeCategoryInterface; return zero }; return value.(StoreThemeCategoryInterface) }(); _ = rootStoreThemeCategoryInterface
+            var storeThemeCategoryInterface StoreThemeCategoryInterface = func() StoreThemeCategoryInterface { value := any(categoryLoaderInterface.GetAll(func() CategoryInterface { value := any(rootStoreThemeCategoryInterface); if value == nil { var zero CategoryInterface; return zero }; return value.(CategoryInterface) }())); if value == nil { var zero StoreThemeCategoryInterface; return zero }; return value.(StoreThemeCategoryInterface) }(); _ = storeThemeCategoryInterface
+            this.ValidationInterface = NewStoreThemeCategoryPathValidationView(func() StoreThemeCategoryInterface { value := any(storeThemeCategoryInterface); if value == nil { var zero StoreThemeCategoryInterface; return zero }; return value.(StoreThemeCategoryInterface) }())
             isValid = this.ValidationInterface.IsValid()
-            var domNodeInterface DomNodeInterface = any(this.ValidationInterface).(DomNodeInterface); _ = domNodeInterface
+            var domNodeInterface DomNodeInterface = func() DomNodeInterface { value := any(this.ValidationInterface); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }(); _ = domNodeInterface
             var document *Document = DomDocumentHelper_Create(); _ = document
             document.AppendChild(domNodeInterface.ToXmlNode(document))
             var documentString string = XmlDocumentHelper_ToString(document); _ = documentString
@@ -129,5 +129,11 @@ func (this *EditThemeValidationView) ToValidationInfoDoc() *Document {
 
 func (this *EditThemeValidationView) ToValidationInfoNode(document *Document) *Node {
         return nil
+}
+
+
+// throws Exception
+func (this *EditThemeValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.ThemeCustomizerView.GetTransformInfoInterface()
 }
 

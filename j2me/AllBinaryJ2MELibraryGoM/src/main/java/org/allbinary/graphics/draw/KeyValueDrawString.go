@@ -86,8 +86,6 @@ func (this *KeyValueDrawString) Paint(graphics IGraphics, y int) {
 
 
 func (this *KeyValueDrawString) Update(value string) {
-        if value != "" {
-            this.Value = value
-        }
+        this.Value = value
 }
 

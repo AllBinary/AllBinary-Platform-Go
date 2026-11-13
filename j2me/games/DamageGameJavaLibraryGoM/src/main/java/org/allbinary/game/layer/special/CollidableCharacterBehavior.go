@@ -60,8 +60,8 @@ func (this *CollidableCharacterBehavior) Collide(ownerLayer ICollidableComposite
         var collisionTypeFactory *CollisionTypeFactory = CollisionTypeFactory_GetInstance(); _ = collisionTypeFactory
         var collisionType *CollisionType = collidableInterfaceCompositeInterface.GetCollidableInferface().GetCollisionTypeWith(ownerLayer); _ = collisionType
         if collisionType == collisionTypeFactory.PICKUP {
-            var collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer = any(ownerLayer).(ICollidableDestroyableDamageableLayer); _ = collidableDestroyableDamageableLayer
-            collidableDestroyableDamageableLayer.GetPickupBehavior().DoPickupLayer(any(collidableInterfaceCompositeInterface).(PickedUpLayerInterface))
+            var collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer = func() ICollidableDestroyableDamageableLayer { value := any(ownerLayer); if value == nil { var zero ICollidableDestroyableDamageableLayer; return zero }; return value.(ICollidableDestroyableDamageableLayer) }(); _ = collidableDestroyableDamageableLayer
+            collidableDestroyableDamageableLayer.GetPickupBehavior().DoPickupLayer(func() PickedUpLayerInterface { value := any(collidableInterfaceCompositeInterface); if value == nil { var zero PickedUpLayerInterface; return zero }; return value.(PickedUpLayerInterface) }())
         } else {
             this.CollidableDestroyableDamageableBehavior.Collide(ownerLayer, collidableInterfaceCompositeInterface)
         }

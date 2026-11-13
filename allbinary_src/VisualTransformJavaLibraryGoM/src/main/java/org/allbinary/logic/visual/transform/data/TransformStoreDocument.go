@@ -87,10 +87,10 @@ func NewTransformStoreDocument_1(pageContext *PageContext, weblisketSession *Web
                 this.LogUtil.PutF("Using Session StoreName: " + storeName, this, this.CommonStrings.CONSTRUCTOR)
             }
             this.GetBaseNode().AppendChild(StoreFrontViewFactory_GetInstance(storeName).ToXmlNode(this.GetDoc()))
-            this.GetBaseNode().AppendChild(NewRequestParams(any(pageContext.GetRequest()).(*HttpServletRequest)).ToXmlNode(this.GetDoc()))
+            this.GetBaseNode().AppendChild(NewRequestParams(func() *HttpServletRequest { value := any(pageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()).ToXmlNode(this.GetDoc()))
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }
@@ -115,7 +115,7 @@ func NewTransformStoreDocument_2(searchRequest *SearchRequest) *TransformStoreDo
             this.GetBaseNode().AppendChild(searchRequest.GetParams().GetParamsNode(this.GetDoc()))
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }

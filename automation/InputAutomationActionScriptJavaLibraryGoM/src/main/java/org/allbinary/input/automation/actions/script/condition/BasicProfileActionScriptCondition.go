@@ -228,13 +228,13 @@ func (this *BasicProfileActionScriptCondition) ToXmlNode(document *Document) *No
         var profileActionConditionInterfaceVector IBasicArrayList = this.GetProfileActionConditionInterfaceVector(); _ = profileActionConditionInterfaceVector
         var size int = profileActionConditionInterfaceVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var profileActionConditionInterface ProfileActionScriptConditionInterface = any(profileActionConditionInterfaceVector.Get(index)).(ProfileActionScriptConditionInterface); _ = profileActionConditionInterface
+            var profileActionConditionInterface ProfileActionScriptConditionInterface = func() ProfileActionScriptConditionInterface { value := any(profileActionConditionInterfaceVector.Get(index)); if value == nil { var zero ProfileActionScriptConditionInterface; return zero }; return value.(ProfileActionScriptConditionInterface) }(); _ = profileActionConditionInterface
             node.AppendChild(profileActionConditionInterface.ToXmlNode(document))
         }
         var profileActionProcessorInterfaceVector IBasicArrayList = this.GetProfileActionProcessorInterfaceVector(); _ = profileActionProcessorInterfaceVector
         var size2 int = profileActionProcessorInterfaceVector.Size(); _ = size2
         for index := int(0); index < size2; index++ {
-            var profileActionProcessorInterface ProfileActionScriptProcessorInterface = any(profileActionProcessorInterfaceVector.Get(index)).(ProfileActionScriptProcessorInterface); _ = profileActionProcessorInterface
+            var profileActionProcessorInterface ProfileActionScriptProcessorInterface = func() ProfileActionScriptProcessorInterface { value := any(profileActionProcessorInterfaceVector.Get(index)); if value == nil { var zero ProfileActionScriptProcessorInterface; return zero }; return value.(ProfileActionScriptProcessorInterface) }(); _ = profileActionProcessorInterface
             node.AppendChild(profileActionProcessorInterface.ToXmlNode(document))
         }
         return node
@@ -263,7 +263,7 @@ func (this *BasicProfileActionScriptCondition) ActionPerformed(actionEvent *Acti
             this.ProfileActionScriptItem.ActionPerformed(actionEvent)
             if actionEvent.GetActionCommand().CompareTo(ProfileActionScriptItem_DELETE) == 0 {
                 if func() bool { _, ok := any(this.GetParent()).(ProfileActionScriptNodeInterface); return ok }() {
-                    var profileActionScriptNodeInterface ProfileActionScriptNodeInterface = any(this.GetParent()).(ProfileActionScriptNodeInterface); _ = profileActionScriptNodeInterface
+                    var profileActionScriptNodeInterface ProfileActionScriptNodeInterface = func() ProfileActionScriptNodeInterface { value := any(this.GetParent()); if value == nil { var zero ProfileActionScriptNodeInterface; return zero }; return value.(ProfileActionScriptNodeInterface) }(); _ = profileActionScriptNodeInterface
                     profileActionScriptNodeInterface.RemoveCondition(this)
                     JTreeInterfaceFactory_GetInstance().GetJTreeInterface().UpdateJTree()
                 }
@@ -315,7 +315,7 @@ func (this *BasicProfileActionScriptCondition) ShouldProcess(frame int64) bool {
         var profileActionConditionInterfaceVector IBasicArrayList = this.GetProfileActionConditionInterfaceVector(); _ = profileActionConditionInterfaceVector
         var size int = profileActionConditionInterfaceVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var profileActionScriptConditionInterface ProfileActionScriptConditionInterface = any(profileActionConditionInterfaceVector.Get(index)).(ProfileActionScriptConditionInterface); _ = profileActionScriptConditionInterface
+            var profileActionScriptConditionInterface ProfileActionScriptConditionInterface = func() ProfileActionScriptConditionInterface { value := any(profileActionConditionInterfaceVector.Get(index)); if value == nil { var zero ProfileActionScriptConditionInterface; return zero }; return value.(ProfileActionScriptConditionInterface) }(); _ = profileActionScriptConditionInterface
             if !profileActionScriptConditionInterface.ShouldProcess(frame) {
                 return false
             }
@@ -330,7 +330,7 @@ func (this *BasicProfileActionScriptCondition) Process(frame int64) {
         var profileActionProcessorInterfaceVector IBasicArrayList = this.GetProfileActionProcessorInterfaceVector(); _ = profileActionProcessorInterfaceVector
         var size int = profileActionProcessorInterfaceVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var profileActionScriptProcessorInterface ProfileActionScriptProcessorInterface = any(profileActionProcessorInterfaceVector.Get(index)).(ProfileActionScriptProcessorInterface); _ = profileActionScriptProcessorInterface
+            var profileActionScriptProcessorInterface ProfileActionScriptProcessorInterface = func() ProfileActionScriptProcessorInterface { value := any(profileActionProcessorInterfaceVector.Get(index)); if value == nil { var zero ProfileActionScriptProcessorInterface; return zero }; return value.(ProfileActionScriptProcessorInterface) }(); _ = profileActionScriptProcessorInterface
             profileActionScriptProcessorInterface.Process(frame)
         }
 }

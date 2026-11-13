@@ -149,7 +149,7 @@ func NewCssElementView_2(node *Node) *CssElementView {
             this.CssPropertyVector = CssPropertiesValidationFactory_GetInstance(nodeList)
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }
@@ -178,12 +178,12 @@ func (this *CssElementView) ToXmlNode(document *Document) *Node {
         var node *Node = ModDomHelper_CreateNodeWithValueNodes(document, CssElementData_GetInstance().NAME, hashMap); _ = node
         var size int = this.CssPropertyVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var cssPropertyDomNodeInterface DomNodeInterface = any(this.CssPropertyVector.Get(index)).(DomNodeInterface); _ = cssPropertyDomNodeInterface
+            var cssPropertyDomNodeInterface DomNodeInterface = func() DomNodeInterface { value := any(this.CssPropertyVector.Get(index)); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }(); _ = cssPropertyDomNodeInterface
             node.AppendChild(cssPropertyDomNodeInterface.ToXmlNode(document))
         }
         var size2 int = this.CssElementVector.Size(); _ = size2
         for index := int(0); index < size2; index++ {
-            var cssElementDomNodeInterface DomNodeInterface = any(this.CssElementVector.Get(index)).(DomNodeInterface); _ = cssElementDomNodeInterface
+            var cssElementDomNodeInterface DomNodeInterface = func() DomNodeInterface { value := any(this.CssElementVector.Get(index)); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }(); _ = cssElementDomNodeInterface
             node.AppendChild(cssElementDomNodeInterface.ToXmlNode(document))
         }
         return node

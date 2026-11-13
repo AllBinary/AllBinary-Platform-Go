@@ -46,7 +46,15 @@ type GeologicalGameResources struct {
     BasicGameResources
 }
 
-var GeologicalGameResources_Instance *GeologicalGameResources = NewGeologicalGameResources()
+var GeologicalGameResources_Instance any = NullUtil_GetInstance().NULL_OBJECT
+
+
+func GeologicalGameResources_GetInstance() IBasicGameResources {
+        if GeologicalGameResources_Instance == NullUtil_GetInstance().NULL_OBJECT {
+            GeologicalGameResources_Instance = NewGeologicalGameResources()
+        }
+        return func() *GeologicalGameResources { value := any(GeologicalGameResources_Instance); if value == nil { var zero *GeologicalGameResources; return zero }; return value.(*GeologicalGameResources) }()
+}
 
 
 func NewGeologicalGameResources() *GeologicalGameResources {
@@ -77,10 +85,5 @@ func (this *GeologicalGameResources) GetString() string {
         } else {
             return this.BasicGameResources.GetString()
         }
-}
-
-
-func GeologicalGameResources_GetInstance() IBasicGameResources {
-        return GeologicalGameResources_Instance
 }
 

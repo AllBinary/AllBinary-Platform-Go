@@ -105,8 +105,8 @@ func (this *ImageCopyUtil) CreateImageScale(originalImage IImage, canvasScale fl
             this.LogUtil.Put(this.NO_COPY, this, this.CommonStrings.CONSTRUCTOR, errors.New(fmt.Sprint()))
             return originalImage
         }
-        var newWidth int = int((originalImage.GetWidth() * canvasScale)); _ = newWidth
-        var newHeight int = int((originalImage.GetHeight() * canvasScale)); _ = newHeight
+        var newWidth int = int((float32(originalImage.GetWidth()) * canvasScale)); _ = newWidth
+        var newHeight int = int((float32(originalImage.GetHeight()) * canvasScale)); _ = newHeight
         if resize {
             if newWidth < newHeight {
                 newWidth = newHeight

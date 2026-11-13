@@ -36,9 +36,9 @@ type FontDebugBase struct {
 // The Java class FontDebugBase has subclasses so its variables are this interface
 type IFontDebugBase interface {
     FontDebugBase_() *FontDebugBase
-    DebugMetrics(currentFont Font, convertedTextSize float32, displayMetrics any, stringBuffer *StringMaker)
+    DebugMetrics(currentFont *Font, convertedTextSize float32, displayMetrics any, stringBuffer *StringMaker)
     DebugDpi(densityDpi int, stringBuffer *StringMaker)
-    DebugDimension(currentFont Font, convertedTextSize float32, longestDimensionTotalPixels int, stringBuffer *StringMaker)
+    DebugDimension(currentFont *Font, convertedTextSize float32, longestDimensionTotalPixels int, stringBuffer *StringMaker)
 }
 
 func (this *FontDebugBase) FontDebugBase_() *FontDebugBase {
@@ -63,7 +63,7 @@ func FontDebugBase_GetInstance() IFontDebugBase {
 }
 
 
-func (this *FontDebugBase) DebugMetrics(currentFont Font, convertedTextSize float32, displayMetrics any, stringBuffer *StringMaker) {
+func (this *FontDebugBase) DebugMetrics(currentFont *Font, convertedTextSize float32, displayMetrics any, stringBuffer *StringMaker) {
 }
 
 
@@ -71,6 +71,6 @@ func (this *FontDebugBase) DebugDpi(densityDpi int, stringBuffer *StringMaker) {
 }
 
 
-func (this *FontDebugBase) DebugDimension(currentFont Font, convertedTextSize float32, longestDimensionTotalPixels int, stringBuffer *StringMaker) {
+func (this *FontDebugBase) DebugDimension(currentFont *Font, convertedTextSize float32, longestDimensionTotalPixels int, stringBuffer *StringMaker) {
 }
 

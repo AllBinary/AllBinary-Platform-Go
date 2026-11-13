@@ -67,13 +67,13 @@ func (this *ImageFactory) CreateImageUrl(url string) IImage {
 
 // throws Exception
 func (this *ImageFactory) CreateImage(caller string, width int, height int) IImage {
-        return Image_CreateImage(width, height)
+        return MIDPUtil_GetInstance().CreateImageWH(width, height)
 }
 
 
 // throws Exception
 func (this *ImageFactory) CreateImageFromInputStream_1(key any, inputStream IInputStream) IImage {
-        var image IImage = Image_CreateImage(inputStream); _ = image
+        var image IImage = MIDPUtil_GetInstance().CreateImageFromInputStream(inputStream); _ = image
         return image
 }
 
@@ -93,6 +93,6 @@ func (this *ImageFactory) CreateImageFromInputStream(args ...any) IImage {
 
 // throws Exception
 func (this *ImageFactory) CreateImageFromInputStream_2(inputStream IInputStream) IImage {
-        return Image_CreateImage(inputStream)
+        return MIDPUtil_GetInstance().CreateImageFromInputStream(inputStream)
 }
 

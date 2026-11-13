@@ -74,7 +74,7 @@ func (this *GameLevelDisplayChangeEventListenersFactory) Clear() {
         var displayChangeEventHandler IBasicEventHandler = DisplayChangeEventHandler_GetInstance(); _ = displayChangeEventHandler
         var displayChangeEventListener DisplayChangeEventListener; _ = displayChangeEventListener
         for index := int(this.List.Size()); Java_PreDecrement(&index) >= 0;  {
-            displayChangeEventListener = any(this.List.BasicArrayList_().ObjectArray[index]).(DisplayChangeEventListener)
+            displayChangeEventListener = func() DisplayChangeEventListener { value := any(this.List.BasicArrayList_().ObjectArray[index]); if value == nil { var zero DisplayChangeEventListener; return zero }; return value.(DisplayChangeEventListener) }()
             displayChangeEventHandler.RemoveListener(displayChangeEventListener)
         }
         this.List.Clear()

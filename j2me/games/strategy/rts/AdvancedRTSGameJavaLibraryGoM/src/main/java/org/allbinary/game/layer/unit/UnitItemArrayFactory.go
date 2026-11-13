@@ -82,7 +82,7 @@ func (this *UnitItemArrayFactory) CreateFlagItem(flagResources *FlagGameResource
 func (this *UnitItemArrayFactory) CreateNamedFlagItem(flagResources *FlagGameResources, name string, layerInterfaceFactoryInterface LayerInterfaceFactoryInterface) IABCustomItem {
         var IMAGE_CACHE IImageCache = GameFeatureImageCacheFactory_GetInstance(); _ = IMAGE_CACHE
         var image IImage = IMAGE_CACHE.GetWithKey(flagResources.RESOURCE_ICON); _ = image
-        var item IABCustomItem = NewLayerInterfaceFactoryImageItem(name, image, ImageItem_LAYOUT_DEFAULT, flagResources.NAME, this.BasicColor, []IAnimation{NewRTSLayerTextAnimation(RTSGameStrings_GetInstance().DRAGGABLE, image)}, layerInterfaceFactoryInterface); _ = item
+        var item IABCustomItem = NewLayerInterfaceFactoryImageItem(name, image, LcduiImageItem_LAYOUT_DEFAULT, flagResources.NAME, this.BasicColor, []IAnimation{NewRTSLayerTextAnimation(RTSGameStrings_GetInstance().DRAGGABLE, image)}, layerInterfaceFactoryInterface); _ = item
         return item
 }
 

@@ -66,9 +66,6 @@ func CamelCaseUtil_GetInstance() *CamelCaseUtil {
 
 // throws Exception
 func (this *CamelCaseUtil) GetAsCamelCase(string_ string, stringBuilder *StringMaker) string {
-        if string_ == "" {
-            return StringUtil_GetInstance().EMPTY_STRING
-        }
         var stringValidationUtil *StringValidationUtil = StringValidationUtil_GetInstance(); _ = stringValidationUtil
         stringBuilder.Delete(0, stringBuilder.Length())
         var list IBasicArrayList = NewBasicArrayListD(); _ = list
@@ -77,7 +74,7 @@ func (this *CamelCaseUtil) GetAsCamelCase(string_ string, stringBuilder *StringM
         var size int = list.Size(); _ = size
         var word string; _ = word
         for i := int(0); i < size; i++ {
-            word = any(list.Get(i)).(string)
+            word = func() string { value := any(list.Get(i)); if value == nil { var zero string; return zero }; return value.(string) }()
             word = func() string { if stringValidationUtil.IsEmpty(word) { return word }; return fmt.Sprint(NewStringMaker().Appendchar(unicode.ToUpper(rune(word[0]))).Append(strings.ToLower(word[1:]))) }()
             stringBuilder.Append(word)
         }

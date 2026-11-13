@@ -166,7 +166,7 @@ func (this *RotationAnimation) GetAngleInfoP() *AngleInfo {
 
 
 func (this *RotationAnimation) ToString() string {
-        return fmt.Sprint(NewStringMaker().Append(this.IndexedAnimation.ToString()).Append("circularIndexUtil: ").Append(fmt.Sprint(this.CircularIndexUtil)).Append("angleInfo: ").Append(fmt.Sprint(this.AngleInfo)))
+        return fmt.Sprint(NewStringMaker().Append(Java_ObjectToString(this)).Append("circularIndexUtil: ").Append(fmt.Sprint(this.CircularIndexUtil)).Append("angleInfo: ").Append(fmt.Sprint(this.AngleInfo)))
 }
 
 func (this *RotationAnimation) String() string {

@@ -58,6 +58,6 @@ func NewSingleLayerLayerProcessor() *SingleLayerLayerProcessor {
 // throws Exception
 func (this *SingleLayerLayerProcessor) Process(allBinaryLayerManager IAllBinaryLayerManager) {
         var layerManager ILayerManager = this.GetLayerManager(); _ = layerManager
-        this.ProcessAt(allBinaryLayerManager, any(layerManager.GetLayerAt(0)).(IAllBinaryLayer), 0)
+        this.ProcessAt(allBinaryLayerManager, func() IAllBinaryLayer { value := any(layerManager.GetLayerAt(0)); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }(), 0)
 }
 

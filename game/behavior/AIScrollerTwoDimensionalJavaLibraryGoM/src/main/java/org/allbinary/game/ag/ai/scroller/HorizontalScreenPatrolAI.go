@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type HorizontalScreenPatrolAI struct {
     BasicAI
@@ -74,7 +74,7 @@ func NewHorizontalScreenPatrolAI(hashtable *ABHashtable[any, any], ownerLayerInt
     this := &HorizontalScreenPatrolAI{}
         this.BasicAI = *NewBasicAI(ownerLayerInterface, gameInput)
         this.initFields()
-        this.Sound = any(hashtable.Get(HorizontalScreenPatrolAI_SOUND)).(ISound)
+        this.Sound = func() ISound { value := any(hashtable.Get(HorizontalScreenPatrolAI_SOUND)); if value == nil { var zero ISound; return zero }; return value.(ISound) }()
         if this.Sound == nil {
             panic(errors.New(fmt.Sprint("No Sound Provided!!")))
         }
@@ -97,7 +97,7 @@ func (this *HorizontalScreenPatrolAI) ProcessAI(allBinaryLayerManager IAllBinary
             }
             if currentOwnerLayerX < this.FiringX && currentOwnerLayerX > -layerInterface.GetWidth() {
                 this.BasicAI.ProcessKeyAI(Canvas_KEY_NUM1)
-                var gameLayerManager IAllBinaryGameLayerManager = any(allBinaryLayerManager).(IAllBinaryGameLayerManager); _ = gameLayerManager
+                var gameLayerManager IAllBinaryGameLayerManager = func() IAllBinaryGameLayerManager { value := any(allBinaryLayerManager); if value == nil { var zero IAllBinaryGameLayerManager; return zero }; return value.(IAllBinaryGameLayerManager) }(); _ = gameLayerManager
                 var FIRE int = (gameLayerManager.GetGameInfo().GetCurrentLevel() + 12) >> 2; _ = FIRE
                 if FIRE > this.MAX_FIRE {
                     FIRE = this.MAX_FIRE

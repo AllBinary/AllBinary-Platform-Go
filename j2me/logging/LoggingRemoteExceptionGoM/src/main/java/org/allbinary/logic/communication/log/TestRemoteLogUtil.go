@@ -50,7 +50,7 @@ var TestRemoteLogUtil_PATH string = "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\li
 
 func NewTestRemoteLogUtil() *TestRemoteLogUtil {
     this := &TestRemoteLogUtil{}
-        Globals_GetInstance().Init(reflect.TypeOf(this).GetClassLoader(), TestRemoteLogUtil_PATH)
+        Globals_GetInstance().Init(Java_GetClassLoader(reflect.TypeOf(this)), TestRemoteLogUtil_PATH)
         var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
         logUtil.Put(commonStrings.EXCEPTION, "Test", "TestClass", errors.New(fmt.Sprint("Pretend Exception")))

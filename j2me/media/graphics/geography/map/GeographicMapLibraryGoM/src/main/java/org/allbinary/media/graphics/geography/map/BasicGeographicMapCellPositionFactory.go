@@ -155,9 +155,9 @@ func (this *BasicGeographicMapCellPositionFactory) CreateInstance(i_column int, 
         var cellPositionCanBeNull any = this.GeographicMapCellPositionArray[i_row][i_column]; _ = cellPositionCanBeNull
         if cellPositionCanBeNull == nil {
             cellPositionCanBeNull = this.GeographicMapCellPositionFactoryInterface.GetInstance(this.GeographicMapInterface, i_column, i_row, this.Columns, this.Rows, width, height)
-            this.GeographicMapCellPositionArray[i_row][i_column] = any(cellPositionCanBeNull).(IGeographicMapCellPosition)
+            this.GeographicMapCellPositionArray[i_row][i_column] = func() IGeographicMapCellPosition { value := any(cellPositionCanBeNull); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }()
         }
-        return any(cellPositionCanBeNull).(IGeographicMapCellPosition)
+        return func() IGeographicMapCellPosition { value := any(cellPositionCanBeNull); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }()
 }
 
 

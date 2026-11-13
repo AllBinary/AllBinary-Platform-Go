@@ -111,12 +111,12 @@ func (this *GenericProfileActionScriptJPanel) InitComponents() {
         this.ActionScriptJTree.AddMouseListener(/* Java anonymous class body: implement it as a named type
             
 
-        func (this *GenericProfileActionScriptJPanel) MouseClicked(evt IMouseEvent) {
+        func (this *GenericProfileActionScriptJPanel) MouseClicked(evt *MouseEvent) {
                 this.ActionScriptJTreeMouseClicked(evt)
         }
             
 
-        func (this *GenericProfileActionScriptJPanel) MouseReleased(evt IMouseEvent) {
+        func (this *GenericProfileActionScriptJPanel) MouseReleased(evt *MouseEvent) {
                 this.ActionScriptJTreeMouseReleased(evt)
         }
 */ NewMouseAdapter())
@@ -125,22 +125,22 @@ func (this *GenericProfileActionScriptJPanel) InitComponents() {
 }
 
 
-func (this *GenericProfileActionScriptJPanel) ActionScriptJTreeMouseReleased(evt IMouseEvent) {
+func (this *GenericProfileActionScriptJPanel) ActionScriptJTreeMouseReleased(evt *MouseEvent) {
         var button int = evt.GetButton(); _ = button
         if button == MouseEvent_BUTTON3 {
             var treePath *TreePath = this.GetActionScriptJTree().GetSelectionPath(); _ = treePath
             if treePath != nil {
                 var anyType any = treePath.GetLastPathComponent(); _ = anyType
                 if func() bool { _, ok := any(anyType).(CustomTreeNodeInterface); return ok }() {
-                    var customTreeNodeInterface CustomTreeNodeInterface = any(anyType).(CustomTreeNodeInterface); _ = customTreeNodeInterface
+                    var customTreeNodeInterface CustomTreeNodeInterface = func() CustomTreeNodeInterface { value := any(anyType); if value == nil { var zero CustomTreeNodeInterface; return zero }; return value.(CustomTreeNodeInterface) }(); _ = customTreeNodeInterface
                     var jPopupMenu *JPopupMenu = customTreeNodeInterface.GetJPopupMenu(); _ = jPopupMenu
-                    jPopupMenu.Show(any(evt.GetSource()).(*JComponent), evt.GetX(), evt.GetY())
+                    jPopupMenu.Show(func() *JComponent { value := any(evt.GetSource()); if value == nil { var zero *JComponent; return zero }; return value.(*JComponent) }(), evt.GetX(), evt.GetY())
                 }
             }
         }
 }
 
 
-func (this *GenericProfileActionScriptJPanel) ActionScriptJTreeMouseClicked(evt IMouseEvent) {
+func (this *GenericProfileActionScriptJPanel) ActionScriptJTreeMouseClicked(evt *MouseEvent) {
 }
 

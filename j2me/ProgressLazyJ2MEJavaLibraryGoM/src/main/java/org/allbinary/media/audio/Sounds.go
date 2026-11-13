@@ -102,7 +102,7 @@ func (this *Sounds) StopAll() {
         this.LogUtil.PutF(this.CommonStrings.START, this, this.SoundStrings.STOP_ALL)
         var soundInterfaceArray []ISound = this.SoundsFactoryInterface.GetSoundInterfaceArray(); _ = soundInterfaceArray
         var progressCanvas IProgressCanvas = ProgressCanvasFactory_GetInstance(); _ = progressCanvas
-        var player *Player; _ = player
+        var player Player; _ = player
         for index := int(0); index < len(soundInterfaceArray); index++ {
             if soundInterfaceArray[index] != nil {
                 player = soundInterfaceArray[index].GetPlayerP()
@@ -120,7 +120,7 @@ func (this *Sounds) CloseAll() {
         this.LogUtil.PutF(this.CommonStrings.START, this, this.SoundStrings.CLOSE_ALL)
         var soundInterfaceArray []ISound = this.SoundsFactoryInterface.GetSoundInterfaceArray(); _ = soundInterfaceArray
         var progressCanvas IProgressCanvas = ProgressCanvasFactory_GetInstance(); _ = progressCanvas
-        var player *Player; _ = player
+        var player Player; _ = player
         for index := int(0); index < len(soundInterfaceArray); index++ {
             if soundInterfaceArray[index] != nil {
                 player = soundInterfaceArray[index].GetPlayerP()

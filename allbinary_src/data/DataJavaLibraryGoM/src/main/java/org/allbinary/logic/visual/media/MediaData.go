@@ -102,7 +102,7 @@ func (this *MediaData) String() string {
 
 // throws Exception
 func MediaData_Get(a_Name string) *MediaData {
-        var mediaData *MediaData = any(MediaData_HashMap.Get(a_Name)).(*MediaData); _ = mediaData
+        var mediaData *MediaData = func() *MediaData { value := any(MediaData_HashMap.Get(a_Name)); if value == nil { var zero *MediaData; return zero }; return value.(*MediaData) }(); _ = mediaData
         if mediaData != nil {
             return mediaData
         } else {

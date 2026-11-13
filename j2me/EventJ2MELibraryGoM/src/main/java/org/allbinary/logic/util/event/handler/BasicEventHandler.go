@@ -97,7 +97,7 @@ func (this *BasicEventHandler) AddListeners(vector IBasicArrayList) {
         var eventListenerInterface EventListenerInterface; _ = eventListenerInterface
         var size int = vector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            eventListenerInterface = any(vector.Get(index)).(EventListenerInterface)
+            eventListenerInterface = func() EventListenerInterface { value := any(vector.Get(index)); if value == nil { var zero EventListenerInterface; return zero }; return value.(EventListenerInterface) }()
             this.AddListenerInterface(eventListenerInterface)
         }
 }
@@ -107,7 +107,7 @@ func (this *BasicEventHandler) RemoveListeners(vector IBasicArrayList) {
         var eventListenerInterface EventListenerInterface; _ = eventListenerInterface
         var size int = vector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            eventListenerInterface = any(vector.Get(index)).(EventListenerInterface)
+            eventListenerInterface = func() EventListenerInterface { value := any(vector.Get(index)); if value == nil { var zero EventListenerInterface; return zero }; return value.(EventListenerInterface) }()
             this.RemoveListener(eventListenerInterface)
         }
 }
@@ -150,7 +150,7 @@ func (this *BasicEventHandler) FireEvent(eventObject IAllBinaryEventObject) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.EventStrings.FIRE_EVENT, e)
                     }
                 }()
-                eventListenerInterface = any(this.EventListenerInterfaceList.Get(index)).(EventListenerInterface)
+                eventListenerInterface = func() EventListenerInterface { value := any(this.EventListenerInterfaceList.Get(index)); if value == nil { var zero EventListenerInterface; return zero }; return value.(EventListenerInterface) }()
                 this.Process(eventObject, eventListenerInterface)
                 return
             }(); tryControl1 == 1 {
@@ -187,7 +187,7 @@ func (this *BasicEventHandler) ToString() string {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.TOSTRING, e)
                     }
                 }()
-                eventListenerInterface = any(this.EventListenerInterfaceList.Get(index)).(EventListenerInterface)
+                eventListenerInterface = func() EventListenerInterface { value := any(this.EventListenerInterfaceList.Get(index)); if value == nil { var zero EventListenerInterface; return zero }; return value.(EventListenerInterface) }()
                 stringBuffer.Append(this.EventStrings.LISTENER_LABEL)
                 stringBuffer.Append(fmt.Sprint(eventListenerInterface))
                 return

@@ -67,7 +67,7 @@ func init() {
                 }
             }()
             logUtil.PutF(commonStrings.START, instance, STATIC_BLOCK)
-            ColorDeltaFactory_CacheInterface = any(CacheInterfaceFactory_GetInstance(CacheTypeFactory_GetInstance().CACHE, CachePolicyFactory_GetInstance().THIRTY_MINUTES_TEN_THOUSAND_MAX)).(AutomaticCacheInterface)
+            ColorDeltaFactory_CacheInterface = func() AutomaticCacheInterface { value := any(CacheInterfaceFactory_GetInstance(CacheTypeFactory_GetInstance().CACHE, CachePolicyFactory_GetInstance().THIRTY_MINUTES_TEN_THOUSAND_MAX)); if value == nil { var zero AutomaticCacheInterface; return zero }; return value.(AutomaticCacheInterface) }()
             logUtil.PutF(commonStrings.END, instance, STATIC_BLOCK)
             return
         }(); tryControl1 == 1 {
@@ -85,7 +85,7 @@ func NewColorDeltaFactory() *ColorDeltaFactory {
 
 // throws Exception
 func ColorDeltaFactory_GetInstance(rgb1 int, rgb2 int) *ColorDelta {
-        var colorDelta *ColorDelta = any(ColorDeltaFactory_CacheInterface.Get(ColorDelta_GetKey(rgb1, rgb2))).(*ColorDelta); _ = colorDelta
+        var colorDelta *ColorDelta = func() *ColorDelta { value := any(ColorDeltaFactory_CacheInterface.Get(ColorDelta_GetKey(rgb1, rgb2))); if value == nil { var zero *ColorDelta; return zero }; return value.(*ColorDelta) }(); _ = colorDelta
         if colorDelta == nil {
             colorDelta = NewColorDelta(rgb1, rgb2)
         }

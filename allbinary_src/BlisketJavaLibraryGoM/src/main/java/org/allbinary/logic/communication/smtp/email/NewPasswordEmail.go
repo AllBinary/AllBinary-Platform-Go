@@ -92,9 +92,9 @@ func (this *NewPasswordEmail) NotifyStoreAdmin() {
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
                 this.LogUtil.PutF("notifyStoreAdmin", this, "notifyStoreAdmin")
             }
-            var emailSubject string = "New Password For User: " + fmt.Sprint(this.UserInterface.GetUserName()); _ = emailSubject
+            var emailSubject string = "New Password For User: " + this.UserInterface.GetUserName(); _ = emailSubject
             var emailBody string = "New Password: " + this.NewPassword; _ = emailBody
-            var basicEmailInfo IBasicEmailInfo = any(NewAdminEmailInfo(emailSubject, emailBody)).(IBasicEmailInfo); _ = basicEmailInfo
+            var basicEmailInfo IBasicEmailInfo = func() IBasicEmailInfo { value := any(NewAdminEmailInfo(emailSubject, emailBody)); if value == nil { var zero IBasicEmailInfo; return zero }; return value.(IBasicEmailInfo) }(); _ = basicEmailInfo
             var emailInfo *EmailInfo = NewEmailInfo(basicEmailInfo); _ = emailInfo
             var adminUserEmailEventHandler *UserEmailEventHandler = AdminUserEmailEventHandlerSingletons_GetInstance().GetInstance(this.AbeClientInformation, UserEmailEventNameData_NEWPASSWORD); _ = adminUserEmailEventHandler
             adminUserEmailEventHandler.ReceiveEmailInfo(UserEmailEventNameData_NEWPASSWORD, emailInfo)
@@ -123,7 +123,7 @@ func (this *NewPasswordEmail) NotifyUser() {
             }
             var subject string = "New Password"; _ = subject
             var body string = "New Password: " + this.NewPassword; _ = body
-            var basicEmailInfo IBasicEmailInfo = any(NewAdminEmailInfo(subject, body)).(IBasicEmailInfo); _ = basicEmailInfo
+            var basicEmailInfo IBasicEmailInfo = func() IBasicEmailInfo { value := any(NewAdminEmailInfo(subject, body)); if value == nil { var zero IBasicEmailInfo; return zero }; return value.(IBasicEmailInfo) }(); _ = basicEmailInfo
             var emailInfo *EmailInfo = NewEmailInfo(basicEmailInfo); _ = emailInfo
             var userEmailEventHandler *UserEmailEventHandler = UserEmailEventHandlerSingletons_GetInstance().GetInstance(this.AbeClientInformation, UserEmailEventNameData_NEWPASSWORD, this.UserInterface); _ = userEmailEventHandler
             userEmailEventHandler.ReceiveEmailInfo(UserEmailEventNameData_NEWPASSWORD, emailInfo)

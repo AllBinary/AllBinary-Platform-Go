@@ -60,7 +60,7 @@ func FullScreenUtil_GetInstance() *FullScreenUtil {
 
 // throws Exception
 func (this *FullScreenUtil) InitOnRun(fullScreenInterface ICanvas, commandListener CommandListener) {
-        (any(fullScreenInterface).(IRunnableCanvas)).WaitOnNotify(0)
+        (func() IRunnableCanvas { value := any(fullScreenInterface); if value == nil { var zero IRunnableCanvas; return zero }; return value.(IRunnableCanvas) }()).WaitOnNotify(0)
         if commandListener != nil {
             this.Init(fullScreenInterface)
         }

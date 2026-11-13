@@ -118,7 +118,7 @@ func (this *CollidableBaseBehavior) IsCollision(ownerLayer ICollidableCompositeL
 
 
 func (this *CollidableBaseBehavior) IsCollisionInterface(ownerLayer ICollidableCompositeLayer, collidableInterfaceCompositeInterface CollidableInterfaceCompositeInterface) bool {
-        return this.LayerCollisionUtil.IsCollision(ownerLayer, any(collidableInterfaceCompositeInterface).(IAllBinaryLayer))
+        return this.LayerCollisionUtil.IsCollision(ownerLayer, func() IAllBinaryLayer { value := any(collidableInterfaceCompositeInterface); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }())
 }
 
 

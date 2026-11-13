@@ -131,7 +131,7 @@ func NewWeaponLayer(name string, remoteInfo *RemoteInfo, multiPlayerType int, mo
 
 func (this *WeaponLayer) SetCollidableInferface(collidableInferface ICollidableBaseBehavior) {
         this.MultiPlayerGameLayer.SetCollidableInferface(collidableInferface)
-        this.CollidableWeaponBehavior = any(this.GetCollidableInferface()).(*CollidableWeaponBehavior)
+        this.CollidableWeaponBehavior = func() *CollidableWeaponBehavior { value := any(this.GetCollidableInferface()); if value == nil { var zero *CollidableWeaponBehavior; return zero }; return value.(*CollidableWeaponBehavior) }()
 }
 
 
@@ -175,7 +175,7 @@ func (this *WeaponLayer) SetGroupInterfaces() {
 func (this *WeaponLayer) ProcessTick(allBinaryLayerManager IAllBinaryLayerManager) {
         if this.IsExhausted() && !this.IsDestroyed() {
             if this.IsReadyForExplosion() {
-                var indexedAnimationInterface IIndexedAnimation = any(this.GetAnimationInterface()).(IIndexedAnimation); _ = indexedAnimationInterface
+                var indexedAnimationInterface IIndexedAnimation = func() IIndexedAnimation { value := any(this.GetAnimationInterface()); if value == nil { var zero IIndexedAnimation; return zero }; return value.(IIndexedAnimation) }(); _ = indexedAnimationInterface
                 var currentFrame int = indexedAnimationInterface.GetFrame(); _ = currentFrame
                 if currentFrame < indexedAnimationInterface.GetAnimationSize() - 1 {
                     indexedAnimationInterface.NextFrame()
@@ -183,7 +183,7 @@ func (this *WeaponLayer) ProcessTick(allBinaryLayerManager IAllBinaryLayerManage
                     this.SetDestroyed(true)
                 }
             } else {
-                var collidableWeaponBehavior *CollidableWeaponBehavior = any(this.GetCollidableInferface()).(*CollidableWeaponBehavior); _ = collidableWeaponBehavior
+                var collidableWeaponBehavior *CollidableWeaponBehavior = func() *CollidableWeaponBehavior { value := any(this.GetCollidableInferface()); if value == nil { var zero *CollidableWeaponBehavior; return zero }; return value.(*CollidableWeaponBehavior) }(); _ = collidableWeaponBehavior
                 if collidableWeaponBehavior.IsCollided() {
                     this.SetAnimationInterface(this.DestroyedAnimationInterface)
                     this.GetMovement().Stop()

@@ -85,8 +85,8 @@ func ImageAnalysis_Process(bufferedImage *BufferedImage, colorRangeInterface Col
         var blueTotal int64 = 0; _ = blueTotal
         for indexY := int(0); indexY < bufferedImage.GetHeight(); indexY++ {
             for indexX := int(0); indexX < bufferedImage.GetWidth(); indexX++ {
-                var keyInteger int = fmt.Sprint(bufferedImage.GetRGB(indexX, indexY)); _ = keyInteger
-                var colorCacheable *ColorCacheable = any(ColorCacheFactory_GetInstance().Get(keyInteger)).(*ColorCacheable); _ = colorCacheable
+                var keyInteger int = Java_ParseInt(bufferedImage.GetRGB(indexX, indexY)); _ = keyInteger
+                var colorCacheable *ColorCacheable = func() *ColorCacheable { value := any(ColorCacheFactory_GetInstance().Get(keyInteger)); if value == nil { var zero *ColorCacheable; return zero }; return value.(*ColorCacheable) }(); _ = colorCacheable
                 var color *Color = colorCacheable.GetColor(); _ = color
                 ImageAnalysis_ProcessColorRangeResults(imageAnalysisResults, colorRangeInterface, color)
                 ImageAnalysis_ProcessImageColorResults(imageAnalysisResults.GetImageColorResults(), colorRangeInterface, color)

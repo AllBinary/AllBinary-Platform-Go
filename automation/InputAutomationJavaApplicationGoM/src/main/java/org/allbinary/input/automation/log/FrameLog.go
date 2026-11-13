@@ -75,7 +75,7 @@ func (this *FrameLog) AddInfo(infoString string) {
 func (this *FrameLog) AddActions(vectorOfStrings IBasicArrayList) {
         var size int = vectorOfStrings.Size(); _ = size
         for index := int(0); index < size; index++ {
-            this.AddAction(any(vectorOfStrings.Get(index)).(string))
+            this.AddAction(func() string { value := any(vectorOfStrings.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }())
         }
 }
 

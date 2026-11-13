@@ -151,17 +151,17 @@ func (this *PaymentGatewayEntity) GetPaymentGatewayInterface(storeName string, p
             whereKeyAndValue.Put(fmt.Sprint(PaymentGatewayData_NAME), paymentType.GetName())
             paymentGatewayHashMap = this.AbSqlBean.GetRow(whereKeyAndValue)
             if paymentGatewayHashMap != nil {
-                var userName string = any(paymentGatewayHashMap.Get(UserData_USERNAME)).(string); _ = userName
-                var password string = any(paymentGatewayHashMap.Get(UserData_PASSWORD)).(string); _ = password
-                var special1 string = any(paymentGatewayHashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL1))).(string); _ = special1
-                var special2 string = any(paymentGatewayHashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL2))).(string); _ = special2
-                var special3 string = any(paymentGatewayHashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL3))).(string); _ = special3
-                var special4 string = any(paymentGatewayHashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL4))).(string); _ = special4
-                var special5 string = any(paymentGatewayHashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL5))).(string); _ = special5
-                var special6 string = any(paymentGatewayHashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL6))).(string); _ = special6
-                var special7 string = any(paymentGatewayHashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL7))).(string); _ = special7
-                var special8 string = any(paymentGatewayHashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL8))).(string); _ = special8
-                var special9 string = any(paymentGatewayHashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL9))).(string); _ = special9
+                var userName string = func() string { value := any(paymentGatewayHashMap.Get(UserData_USERNAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = userName
+                var password string = func() string { value := any(paymentGatewayHashMap.Get(UserData_PASSWORD)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = password
+                var special1 string = func() string { value := any(paymentGatewayHashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL1))); if value == nil { var zero string; return zero }; return value.(string) }(); _ = special1
+                var special2 string = func() string { value := any(paymentGatewayHashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL2))); if value == nil { var zero string; return zero }; return value.(string) }(); _ = special2
+                var special3 string = func() string { value := any(paymentGatewayHashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL3))); if value == nil { var zero string; return zero }; return value.(string) }(); _ = special3
+                var special4 string = func() string { value := any(paymentGatewayHashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL4))); if value == nil { var zero string; return zero }; return value.(string) }(); _ = special4
+                var special5 string = func() string { value := any(paymentGatewayHashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL5))); if value == nil { var zero string; return zero }; return value.(string) }(); _ = special5
+                var special6 string = func() string { value := any(paymentGatewayHashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL6))); if value == nil { var zero string; return zero }; return value.(string) }(); _ = special6
+                var special7 string = func() string { value := any(paymentGatewayHashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL7))); if value == nil { var zero string; return zero }; return value.(string) }(); _ = special7
+                var special8 string = func() string { value := any(paymentGatewayHashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL8))); if value == nil { var zero string; return zero }; return value.(string) }(); _ = special8
+                var special9 string = func() string { value := any(paymentGatewayHashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL9))); if value == nil { var zero string; return zero }; return value.(string) }(); _ = special9
                 var superCrypt *SuperCrypt = NewSuperCrypt(PaymentGatewayData_CRYPTNUM); _ = superCrypt
                 paymentGatewayHashMap.Put(UserData_USERNAME, superCrypt.Decrypt(userName))
                 paymentGatewayHashMap.Put(UserData_PASSWORD, superCrypt.Decrypt(password))
@@ -208,7 +208,7 @@ func (this *PaymentGatewayEntity) FindPaymentTypeVectorByStore(storeName string)
                 var paymentGatewayVector IBasicArrayList = NewBasicArrayListD(); _ = paymentGatewayVector
                 var size int = paymentGatewayNameVector.Size(); _ = size
                 for i := int(0); i < size; i++ {
-                    var paymentTypeString string = any(paymentGatewayNameVector.Get(i)).(string); _ = paymentTypeString
+                    var paymentTypeString string = func() string { value := any(paymentGatewayNameVector.Get(i)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = paymentTypeString
                     var paymentType *BasicPaymentType = BasicPaymentTypeUtil_GetInstance().Get(paymentTypeString); _ = paymentType
                     paymentGatewayVector.Add(paymentType)
                 }
@@ -334,7 +334,7 @@ func (this *PaymentGatewayEntity) CreateTableStatement() string {
 }
 
 
-func (this *PaymentGatewayEntity) CreateTable() string {
+func (this *PaymentGatewayEntity) CreateTable_Java() string {
         return this.AbSqlBean.CreateTable(this.CreateTableStatement())
 }
 

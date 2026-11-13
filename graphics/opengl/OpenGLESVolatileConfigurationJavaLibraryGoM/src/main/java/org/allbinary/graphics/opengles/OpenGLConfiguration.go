@@ -69,7 +69,7 @@ func OpenGLConfiguration_GetInstance() *OpenGLConfiguration {
         if OpenGLConfiguration_Instance == NullUtil_GetInstance().NULL_OBJECT {
             OpenGLConfiguration_Instance = NewOpenGLConfiguration()
         }
-        return any(OpenGLConfiguration_Instance).(*OpenGLConfiguration)
+        return func() *OpenGLConfiguration { value := any(OpenGLConfiguration_Instance); if value == nil { var zero *OpenGLConfiguration; return zero }; return value.(*OpenGLConfiguration) }()
 }
 
 
@@ -134,7 +134,7 @@ func (this *OpenGLConfiguration) Update(gameFeature IFeature, colorLocked bool) 
         if gameFeature == openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS || gameFeature == openGLFeatureFactory.OPENGL_AS_GAME_THREAD {
             if features.IsFeature(gameFeature) {
                 if gameFeature != this.GetType() {
-                    this.SetType(any(gameFeature).(*OpenGLFeature))
+                    this.SetType(func() *OpenGLFeature { value := any(gameFeature); if value == nil { var zero *OpenGLFeature; return zero }; return value.(*OpenGLFeature) }())
                     modified = true
                 }
             }
@@ -142,7 +142,7 @@ func (this *OpenGLConfiguration) Update(gameFeature IFeature, colorLocked bool) 
         if gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444 || gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_565 || gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888 {
             if features.IsFeature(gameFeature) {
                 if this.GetImageColor() != gameFeature {
-                    this.SetImageColor(any(gameFeature).(*OpenGLFeature))
+                    this.SetImageColor(func() *OpenGLFeature { value := any(gameFeature); if value == nil { var zero *OpenGLFeature; return zero }; return value.(*OpenGLFeature) }())
                     if colorLocked {
                         if gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444 {
                             this.SetColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444)
@@ -159,14 +159,14 @@ func (this *OpenGLConfiguration) Update(gameFeature IFeature, colorLocked bool) 
         if gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444 || gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_565 || gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888 {
             if features.IsFeature(gameFeature) {
                 if this.GetColor() != gameFeature {
-                    this.SetColor(any(gameFeature).(*OpenGLFeature))
+                    this.SetColor(func() *OpenGLFeature { value := any(gameFeature); if value == nil { var zero *OpenGLFeature; return zero }; return value.(*OpenGLFeature) }())
                     modified = true
                 }
             }
         }
         if gameFeature == openGLFeatureFactory.OPENGL_AUTO_SELECT || gameFeature == openGLFeatureFactory.OPENGL_MINIMUM {
             if features.IsFeature(gameFeature) {
-                this.SetVersionSelector(any(gameFeature).(*OpenGLFeature))
+                this.SetVersionSelector(func() *OpenGLFeature { value := any(gameFeature); if value == nil { var zero *OpenGLFeature; return zero }; return value.(*OpenGLFeature) }())
             }
             modified = true
         }

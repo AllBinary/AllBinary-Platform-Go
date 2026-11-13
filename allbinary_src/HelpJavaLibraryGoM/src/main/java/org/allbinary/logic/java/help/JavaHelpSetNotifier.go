@@ -65,7 +65,7 @@ func JavaHelpSetNotifier_IsNotified(helpSet *HelpSet) bool {
         var size int = JavaHelpSetNotifier_Vector.Size(); _ = size
         var urlArray []any = JavaHelpSetNotifier_Vector.ToArray(); _ = urlArray
         for i := int(0); i < size; i++ {
-            var nextURL *URL = any(urlArray[i]).(*URL); _ = nextURL
+            var nextURL *URL = func() *URL { value := any(urlArray[i]); if value == nil { var zero *URL; return zero }; return value.(*URL) }(); _ = nextURL
             if strings.Compare(fmt.Sprint(url), fmt.Sprint(nextURL)) == 0 {
                 isNotified = true
             }

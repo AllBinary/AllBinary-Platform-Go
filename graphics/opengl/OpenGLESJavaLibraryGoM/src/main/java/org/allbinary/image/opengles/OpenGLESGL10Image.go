@@ -91,18 +91,18 @@ func (this *OpenGLESGL10Image) initFields() {
             this.OpenGLESImageTranslate.Translate2(gl, this)
             this.RegionRectangleVertexFloatBuffer.Put(this.RegionRectangleFloatArray)
             this.GlUtil.Position(this.RegionRectangleVertexFloatBuffer, 0)
-            gl.GlVertexPointer(3, OpenGLESImage_GL10.GL_FLOAT, 0, this.RegionRectangleVertexFloatBuffer)
-            gl.GlEnableClientState(OpenGLESImage_GL10.GL_VERTEX_ARRAY)
-            gl.GlEnable(OpenGLESImage_GL10.GL_TEXTURE_2D)
-            gl.GlBindTexture(OpenGLESImage_GL10.GL_TEXTURE_2D, this.OpenGLESImageProperties.TextureID)
-            gl.GlEnableClientState(OpenGLESImage_GL10.GL_TEXTURE_COORD_ARRAY)
+            gl.GlVertexPointer(3, GL10_GL_FLOAT, 0, this.RegionRectangleVertexFloatBuffer)
+            gl.GlEnableClientState(GL10_GL_VERTEX_ARRAY)
+            gl.GlEnable(GL10_GL_TEXTURE_2D)
+            gl.GlBindTexture(GL10_GL_TEXTURE_2D, this.OpenGLESImageProperties.TextureID)
+            gl.GlEnableClientState(GL10_GL_TEXTURE_COORD_ARRAY)
             this.RegionTextureVertexFloatBuffer.Put(this.RegionTextureRectangleFloatArray)
             this.GlUtil.Position(this.RegionTextureVertexFloatBuffer, 0)
-            gl.GlTexCoordPointer(2, OpenGLESImage_GL10.GL_FLOAT, 0, this.RegionTextureVertexFloatBuffer)
-            gl.GlDrawArrays(OpenGLESImage_GL10.GL_TRIANGLE_STRIP, 0, 4)
-            gl.GlDisableClientState(OpenGLESImage_GL10.GL_VERTEX_ARRAY)
-            gl.GlDisableClientState(OpenGLESImage_GL10.GL_TEXTURE_COORD_ARRAY)
-            gl.GlDisable(OpenGLESImage_GL10.GL_TEXTURE_2D)
+            gl.GlTexCoordPointer(2, GL10_GL_FLOAT, 0, this.RegionTextureVertexFloatBuffer)
+            gl.GlDrawArrays(GL10_GL_TRIANGLE_STRIP, 0, 4)
+            gl.GlDisableClientState(GL10_GL_VERTEX_ARRAY)
+            gl.GlDisableClientState(GL10_GL_TEXTURE_COORD_ARRAY)
+            gl.GlDisable(GL10_GL_TEXTURE_2D)
             gl.GlPopMatrix()
     }
         
@@ -132,20 +132,20 @@ func (this *OpenGLESGL10Image) initFields() {
             this.OpenGLESImageTranslate.Translate2(gl, this)
             this.RegionRectangleVertexFloatBuffer.Put(this.RegionRectangleFloatArray)
             this.GlUtil.Position(this.RegionRectangleVertexFloatBuffer, 0)
-            gl.GlVertexPointer(3, OpenGLESImage_GL10.GL_FLOAT, 0, this.RegionRectangleVertexFloatBuffer)
-            gl.GlEnableClientState(OpenGLESImage_GL10.GL_VERTEX_ARRAY)
-            gl.GlEnable(OpenGLESImage_GL10.GL_TEXTURE_2D)
-            gl.GlBindTexture(OpenGLESImage_GL10.GL_TEXTURE_2D, this.OpenGLESImageProperties.TextureID)
-            gl.GlEnableClientState(OpenGLESImage_GL10.GL_TEXTURE_COORD_ARRAY)
+            gl.GlVertexPointer(3, GL10_GL_FLOAT, 0, this.RegionRectangleVertexFloatBuffer)
+            gl.GlEnableClientState(GL10_GL_VERTEX_ARRAY)
+            gl.GlEnable(GL10_GL_TEXTURE_2D)
+            gl.GlBindTexture(GL10_GL_TEXTURE_2D, this.OpenGLESImageProperties.TextureID)
+            gl.GlEnableClientState(GL10_GL_TEXTURE_COORD_ARRAY)
             this.GlUtil.RotateUVs(this.RegionTextureRectangleFloatArray, float32(-this.OpenGLESImageProperties.Angle), 0.5, 0.5)
             this.GlUtil.Position(this.TextureVertexFloatBuffer, 0)
             this.TextureVertexFloatBuffer.Put(this.RegionTextureRectangleFloatArray)
             this.GlUtil.Position(this.TextureVertexFloatBuffer, 0)
-            gl.GlTexCoordPointer(2, OpenGLESImage_GL10.GL_FLOAT, 0, this.TextureVertexFloatBuffer)
-            gl.GlDrawArrays(OpenGLESImage_GL10.GL_TRIANGLE_STRIP, 0, 4)
-            gl.GlDisableClientState(OpenGLESImage_GL10.GL_VERTEX_ARRAY)
-            gl.GlDisableClientState(OpenGLESImage_GL10.GL_TEXTURE_COORD_ARRAY)
-            gl.GlDisable(OpenGLESImage_GL10.GL_TEXTURE_2D)
+            gl.GlTexCoordPointer(2, GL10_GL_FLOAT, 0, this.TextureVertexFloatBuffer)
+            gl.GlDrawArrays(GL10_GL_TRIANGLE_STRIP, 0, 4)
+            gl.GlDisableClientState(GL10_GL_VERTEX_ARRAY)
+            gl.GlDisableClientState(GL10_GL_TEXTURE_COORD_ARRAY)
+            gl.GlDisable(GL10_GL_TEXTURE_2D)
             gl.GlPopMatrix()
     }
 */ NewOpenGLESImageDraw()
@@ -176,10 +176,10 @@ func (this *OpenGLESGL10Image) InitVertices() {
 
 
 func (this *OpenGLESGL10Image) Set(gl GL) {
-        var gl10 GL10 = any(gl).(GL10); _ = gl10
+        var gl10 GL10 = func() GL10 { value := any(gl); if value == nil { var zero GL10; return zero }; return value.(GL10) }(); _ = gl10
         if this.OpenGLESImage.InitTexture(gl10) {
-            this.TextureFactory.Load(gl10, OpenGLESImage_GL10.GL_TEXTURE_2D, 0, this, 0, true)
-            gl10.GlDisable(OpenGLESImage_GL10.GL_TEXTURE_2D)
+            this.TextureFactory.Load(gl10, GL10_GL_TEXTURE_2D, 0, this, 0, true)
+            gl10.GlDisable(GL10_GL_TEXTURE_2D)
             this.OpenGLESImageDraw = this.RealOpenGLESImageDraw
             OpenGLLogUtil_GetInstance().LogError(gl10, this)
         }

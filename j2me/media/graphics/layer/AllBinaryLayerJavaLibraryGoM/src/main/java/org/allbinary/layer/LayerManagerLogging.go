@@ -134,7 +134,7 @@ func (this *LayerManagerLogging) Log(layerManager ILayerManager) {
         this.StringBuilder.Appendint(size).Append(commonSeps.COLON_SEP)
         var allBinaryLayer IAllBinaryLayer; _ = allBinaryLayer
         for index := int(0); index < size; index++ {
-            allBinaryLayer = (any(layerManager.GetLayerAt(index)).(IAllBinaryLayer))
+            allBinaryLayer = (func() IAllBinaryLayer { value := any(layerManager.GetLayerAt(index)); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }())
             this.StringBuilder.Append(allBinaryLayer.GetName()).Append(commonSeps.COMMA)
         }
         this.LogUtil.PutF(fmt.Sprint(this.StringBuilder), this, this.REMOVE)

@@ -56,6 +56,6 @@ func NewIIOImageCacheableFactory() *IIOImageCacheableFactory {
 
 
 func (this *IIOImageCacheableFactory) GetInstance(key any) CacheableInterface {
-        return NewIIOImageCacheable(any(key).(string))
+        return NewIIOImageCacheable(func() string { value := any(key); if value == nil { var zero string; return zero }; return value.(string) }())
 }
 

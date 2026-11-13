@@ -74,7 +74,7 @@ func NewBasketView(transformInfoInterface TransformInfoInterface) *BasketView {
     this := &BasketView{}
         this.HttpStoreComponentView = *NewHttpStoreComponentView(transformInfoInterface)
         this.initFields()
-        this.Request = any(this.GetPageContext().GetRequest()).(*HttpServletRequest)
+        this.Request = func() *HttpServletRequest { value := any(this.GetPageContext().GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()
     return this
 }
 
@@ -101,7 +101,7 @@ func (this *BasketView) ToXmlNode(document *Document) *Node {
             var productArray []any = items.ToArray(); _ = productArray
             var size int = len(productArray); _ = size
             for index := int(0); index < size; index++ {
-                var product string = any(productArray[index]).(string); _ = product
+                var product string = func() string { value := any(productArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = product
                 var itemInterface ItemInterface = inventoryEntity.GetItem(product); _ = itemInterface
                 if itemInterface != nil {
                     var basicItemView *BasicItemView = NewBasicItemView(itemInterface, NewBasicArrayListD()); _ = basicItemView
@@ -140,7 +140,7 @@ func (this *BasketView) ToXmlNode(document *Document) *Node {
 
 
 func (this *BasketView) AddDomNodeInterfaces() {
-        this.AddDomNodeInterface(any(this).(DomNodeInterface))
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(this); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
 }
 
 

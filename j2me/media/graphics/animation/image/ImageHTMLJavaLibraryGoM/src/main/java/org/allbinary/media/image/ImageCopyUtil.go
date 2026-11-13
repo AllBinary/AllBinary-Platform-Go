@@ -89,8 +89,8 @@ func (this *ImageCopyUtil) CreateImage(originalImage IImage) IImage {
 
 // throws Exception
 func (this *ImageCopyUtil) CreateImageScale(originalImage IImage, canvasScale float32, resize bool) IImage {
-        var newWidth int = int((originalImage.GetWidth() * canvasScale)); _ = newWidth
-        var newHeight int = int((originalImage.GetHeight() * canvasScale)); _ = newHeight
+        var newWidth int = int((float32(originalImage.GetWidth()) * canvasScale)); _ = newWidth
+        var newHeight int = int((float32(originalImage.GetHeight()) * canvasScale)); _ = newHeight
         if resize {
             if newWidth < newHeight {
                 newWidth = newHeight

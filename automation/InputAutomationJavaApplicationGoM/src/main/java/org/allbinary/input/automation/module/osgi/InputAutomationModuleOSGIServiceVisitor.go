@@ -64,7 +64,7 @@ func NewInputAutomationModuleOSGIServiceVisitor() *InputAutomationModuleOSGIServ
 
 
 func (this *InputAutomationModuleOSGIServiceVisitor) Visit_1(anyType any) any {
-        return this.Visit(any(anyType).(OSGIServiceInterface)).(any)
+        return this.Visit(func() OSGIServiceInterface { value := any(anyType); if value == nil { var zero OSGIServiceInterface; return zero }; return value.(OSGIServiceInterface) }()).(any)
 }
 
 // Java overloads of InputAutomationModuleOSGIServiceVisitor.visit
@@ -91,7 +91,7 @@ func (this *InputAutomationModuleOSGIServiceVisitor) Visit_2(osgiServiceInterfac
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
-            var inputAutomationModuleService *InputAutomationModuleService = any(osgiServiceInterface).(*InputAutomationModuleService); _ = inputAutomationModuleService
+            var inputAutomationModuleService *InputAutomationModuleService = func() *InputAutomationModuleService { value := any(osgiServiceInterface); if value == nil { var zero *InputAutomationModuleService; return zero }; return value.(*InputAutomationModuleService) }(); _ = inputAutomationModuleService
             var inputAutomationModuleInterfaceArray []IInputAutomationModuleFactoryInterface = inputAutomationModuleService.GetInputAutomationModuleInterfaceArray(); _ = inputAutomationModuleInterfaceArray
             for index := int(0); index < len(inputAutomationModuleInterfaceArray); index++ {
                 InputAutomationJFrame_GetInstance().OnAdd(InputAutomationConfigurationUtil_GetChangeEvent(inputAutomationModuleInterfaceArray[index]))

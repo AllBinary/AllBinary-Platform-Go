@@ -82,7 +82,7 @@ func NewBasicTransformer(abeClientInformation AbeClientInformationInterface, tra
 
 // throws Exception
 func (this *BasicTransformer) SetEncryptedTemplateFileAsInputStream(file *AbFile) {
-        var outputStream *strings.Builder = nil; _ = outputStream
+        var outputStream *ByteArrayOutputStream = nil; _ = outputStream
         var inputStream IAbFileInputStream = nil; _ = inputStream
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -102,16 +102,16 @@ func (this *BasicTransformer) SetEncryptedTemplateFileAsInputStream(file *AbFile
             this.StreamUtil.Close(outputStream)
             this.StreamUtil.Close(inputStream)
             }()
-            outputStream = &strings.Builder{}
-            inputStream = NewAbFileInputStream(file)
-            outputStream = any(this.StreamUtil.Get(inputStream, outputStream, make([]int8, 16384))).(*strings.Builder)
+            outputStream = NewByteArrayOutputStream()
+            inputStream = AbFileInputStream_CreateFromAbFile(file)
+            outputStream = func() *ByteArrayOutputStream { value := any(this.StreamUtil.Get(inputStream, outputStream, make([]int8, 16384))); if value == nil { var zero *ByteArrayOutputStream; return zero }; return value.(*ByteArrayOutputStream) }()
             var abCrypt *AbCrypt = NewAbCrypt(KeySpecFactory_DESEDE, AbKeys_GetInstance().GetKey(this.AbeClientInformation, file.GetAbsolutePath())); _ = abCrypt
             var decrypted []int8 = abCrypt.Decrypt(outputStream.ToByteArray()); _ = decrypted
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORY) {
-                this.LogUtil.PutF("Decrypted Template: \n" + fmt.Sprint(string(decrypted)), this, "setEncryptedTemplateFileAsInputStream(file)")
+                this.LogUtil.PutF("Decrypted Template: \n" + fmt.Sprint(Java_StringFromBytes(decrypted)), this, "setEncryptedTemplateFileAsInputStream(file)")
             }
-            this.SetInputStream(any(NewByteArrayInputStream(decrypted)).(IInputStream))
-            this.SetURIResolver(any(NewBasicUriResolver(TransformInfoTemplateData_GetInstance().ENCRYPTED_EXTENSION)).(*URIResolver))
+            this.SetInputStream(func() IInputStream { value := any(NewByteArrayInputStream(decrypted)); if value == nil { var zero IInputStream; return zero }; return value.(IInputStream) }())
+            this.SetURIResolver(func() *URIResolver { value := any(NewBasicUriResolver(TransformInfoTemplateData_GetInstance().ENCRYPTED_EXTENSION)); if value == nil { var zero *URIResolver; return zero }; return value.(*URIResolver) }())
             return
         }(); tryControl1 == 1 {
             return
@@ -121,7 +121,7 @@ func (this *BasicTransformer) SetEncryptedTemplateFileAsInputStream(file *AbFile
 
 // throws Exception
 func (this *BasicTransformer) SetEncryptedTemplateAsInputStream() {
-        var outputStream *strings.Builder = nil; _ = outputStream
+        var outputStream *ByteArrayOutputStream = nil; _ = outputStream
         var inputStream *ByteArrayInputStream = nil; _ = inputStream
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -136,16 +136,16 @@ func (this *BasicTransformer) SetEncryptedTemplateAsInputStream() {
             this.StreamUtil.Close(outputStream)
             this.StreamUtil.Close(inputStream)
             }()
-            outputStream = &strings.Builder{}
+            outputStream = NewByteArrayOutputStream()
             inputStream = NewByteArrayInputStream(Java_GetBytes(this.GetTransformInfoInterface().GetTemplate()))
-            outputStream = any(this.StreamUtil.Get(inputStream, outputStream, make([]int8, 16384))).(*strings.Builder)
+            outputStream = func() *ByteArrayOutputStream { value := any(this.StreamUtil.Get(inputStream, outputStream, make([]int8, 16384))); if value == nil { var zero *ByteArrayOutputStream; return zero }; return value.(*ByteArrayOutputStream) }()
             var abCrypt *AbCrypt = NewAbCrypt(KeySpecFactory_DESEDE, AbKeys_GetInstance().GetKey(this.AbeClientInformation, this.GetTransformInfoInterface().GetName())); _ = abCrypt
             var decrypted []int8 = abCrypt.Decrypt(outputStream.ToByteArray()); _ = decrypted
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORY) {
                 this.LogUtil.PutF("Decrypted Template: \n" + fmt.Sprint(decrypted), this, "setEncryptedTemplateAsInputStream()")
             }
-            this.SetInputStream(any(NewByteArrayInputStream(decrypted)).(IInputStream))
-            this.SetURIResolver(any(NewBasicUriResolver(TransformInfoTemplateData_GetInstance().ENCRYPTED_EXTENSION)).(*URIResolver))
+            this.SetInputStream(func() IInputStream { value := any(NewByteArrayInputStream(decrypted)); if value == nil { var zero IInputStream; return zero }; return value.(IInputStream) }())
+            this.SetURIResolver(func() *URIResolver { value := any(NewBasicUriResolver(TransformInfoTemplateData_GetInstance().ENCRYPTED_EXTENSION)); if value == nil { var zero *URIResolver; return zero }; return value.(*URIResolver) }())
             return
         }(); tryControl1 == 1 {
             return
@@ -156,7 +156,7 @@ func (this *BasicTransformer) SetEncryptedTemplateAsInputStream() {
 // throws Exception
 func (this *BasicTransformer) SetTemplateAsInputStream() {
         var inputStream IAbFileInputStream = nil; _ = inputStream
-        var outputStream *strings.Builder = nil; _ = outputStream
+        var outputStream *ByteArrayOutputStream = nil; _ = outputStream
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -210,14 +210,14 @@ func (this *BasicTransformer) SetTemplateAsInputStream() {
                             this.LogUtil.PutF("Template File isFile=" + fmt.Sprint(file.IsFile()), this, "setTemplateAsInputStream()")
                         }
                         if file.IsFile() {
-                            inputStream = NewAbFileInputStream(file)
-                            outputStream = &strings.Builder{}
-                            outputStream = any(this.StreamUtil.Get(inputStream, outputStream, make([]int8, 16384))).(*strings.Builder)
+                            inputStream = AbFileInputStream_CreateFromAbFile(file)
+                            outputStream = NewByteArrayOutputStream()
+                            outputStream = func() *ByteArrayOutputStream { value := any(this.StreamUtil.Get(inputStream, outputStream, make([]int8, 16384))); if value == nil { var zero *ByteArrayOutputStream; return zero }; return value.(*ByteArrayOutputStream) }()
                             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORY) {
-                                this.LogUtil.PutF("Template: " + outputStream.String(), this, "getTemplateAsInputStream()")
+                                this.LogUtil.PutF("Template: " + fmt.Sprint(outputStream), this, "getTemplateAsInputStream()")
                             }
-                            this.SetInputStream(any(NewByteArrayInputStream(outputStream.ToByteArray())).(IInputStream))
-                            this.SetURIResolver(any(NewBasicUriResolver(transformInfoTemplateData.UNCRYPTED_EXTENSION)).(*URIResolver))
+                            this.SetInputStream(func() IInputStream { value := any(NewByteArrayInputStream(outputStream.ToByteArray())); if value == nil { var zero IInputStream; return zero }; return value.(IInputStream) }())
+                            this.SetURIResolver(func() *URIResolver { value := any(NewBasicUriResolver(transformInfoTemplateData.UNCRYPTED_EXTENSION)); if value == nil { var zero *URIResolver; return zero }; return value.(*URIResolver) }())
                             tryControl1 = 1; return
                         }
                     }

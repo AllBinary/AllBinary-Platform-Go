@@ -94,7 +94,7 @@ func (this *VectorMirrorGenerator) GetInstance_1(points [][][]int, width int) []
                 pointsBasicArrayList.Add(pointBasicArrayList)
             }
             for index := int(0); index < len(points); index++ {
-                pointsBasicArrayList.Add(this.GetInstance(any(pointsBasicArrayList.BasicArrayList_().ObjectArray[index]).(IBasicArrayList), width))
+                pointsBasicArrayList.Add(this.GetInstance(func() IBasicArrayList { value := any(pointsBasicArrayList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(), width))
             }
             var newPoints [][][]int = this.VectorAnimationUtil.ToAnimationArrayFromListOfPointList(pointsBasicArrayList); _ = newPoints
             tryControl1, tryResult1 = 1, newPoints; return

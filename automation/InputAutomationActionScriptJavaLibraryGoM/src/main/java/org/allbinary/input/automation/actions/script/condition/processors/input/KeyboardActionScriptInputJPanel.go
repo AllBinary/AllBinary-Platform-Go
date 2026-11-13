@@ -145,7 +145,7 @@ func (this *KeyboardActionScriptInputJPanel) Set() {
 // throws Exception
 func (this *KeyboardActionScriptInputJPanel) UpdateInputType() {
         var comboBoxModel *ComboBoxModel = this.InputAutomationTypeJComboBox.GetModel(); _ = comboBoxModel
-        var selectedItem string = any(comboBoxModel.GetSelectedItem()).(string); _ = selectedItem
+        var selectedItem string = func() string { value := any(comboBoxModel.GetSelectedItem()); if value == nil { var zero string; return zero }; return value.(string) }(); _ = selectedItem
         if !StringValidationUtil_GetInstance().IsEmpty(selectedItem) {
             this.KeyActionScriptInputInterface.SetInputRobotInterface(InputRobotFactory_GetInstance().Get(selectedItem).(InputRobotInterface))
         }
@@ -154,9 +154,9 @@ func (this *KeyboardActionScriptInputJPanel) UpdateInputType() {
 
 func (this *KeyboardActionScriptInputJPanel) GetSelectedKey() int {
         var comboBoxModel *ComboBoxModel = this.KeyNameJComboBox.GetModel(); _ = comboBoxModel
-        var selectedItem string = any(comboBoxModel.GetSelectedItem()).(string); _ = selectedItem
+        var selectedItem string = func() string { value := any(comboBoxModel.GetSelectedItem()); if value == nil { var zero string; return zero }; return value.(string) }(); _ = selectedItem
         if !StringValidationUtil_GetInstance().IsEmpty(selectedItem) {
-            return any(KeySingletonFactory_GetHashtable().Get(selectedItem)).(int)
+            return func() int { value := any(KeySingletonFactory_GetHashtable().Get(selectedItem)); if value == nil { var zero int; return zero }; return value.(int) }()
         }
         return nil
 }
@@ -172,7 +172,7 @@ func (this *KeyboardActionScriptInputJPanel) UpdateKeys() {
 func (this *KeyboardActionScriptInputJPanel) Update() {
         this.UpdateInputType()
         this.UpdateKeys()
-        this.KeyActionScriptInputInterface.SetTime(int(fmt.Sprint(this.TimeJTextField.GetText())))
+        this.KeyActionScriptInputInterface.SetTime(int(Java_ParseInt(this.TimeJTextField.GetText())))
         this.KeyActionScriptInputInterface.Log()
 }
 

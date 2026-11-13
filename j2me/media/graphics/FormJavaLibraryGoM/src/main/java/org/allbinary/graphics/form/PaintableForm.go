@@ -64,7 +64,7 @@ func PaintableForm_GetNullPaintableForm() IPaintableForm {
         if PaintableForm_NULL_PAINTABLE_FORM == NullUtil_GetInstance().NULL_OBJECT {
             PaintableForm_NULL_PAINTABLE_FORM = NewPaintableForm(StringUtil_GetInstance().EMPTY_STRING, make([]IABCustomItem, 0), BasicColorFactory_GetInstance().BLACK, BasicColorFactory_GetInstance().WHITE)
         }
-        return any(PaintableForm_NULL_PAINTABLE_FORM).(IPaintableForm)
+        return func() IPaintableForm { value := any(PaintableForm_NULL_PAINTABLE_FORM); if value == nil { var zero IPaintableForm; return zero }; return value.(IPaintableForm) }()
 }
 
 

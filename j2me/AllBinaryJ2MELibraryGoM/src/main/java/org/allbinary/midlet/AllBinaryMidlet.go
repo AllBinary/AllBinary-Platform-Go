@@ -97,7 +97,7 @@ func AllBinaryMidlet_GetNullInstance() IAllBinaryMidlet {
         if AllBinaryMidlet_NULL_ALLBINARY_MIDLET == NullUtil_GetInstance().NULL_OBJECT {
             AllBinaryMidlet_NULL_ALLBINARY_MIDLET = NewAllBinaryMidlet()
         }
-        return any(AllBinaryMidlet_NULL_ALLBINARY_MIDLET).(IAllBinaryMidlet)
+        return func() IAllBinaryMidlet { value := any(AllBinaryMidlet_NULL_ALLBINARY_MIDLET); if value == nil { var zero IAllBinaryMidlet; return zero }; return value.(IAllBinaryMidlet) }()
 }
 
 
@@ -114,11 +114,7 @@ func (this *AllBinaryMidlet) SetDisplay(newDisplay IDisplayable) {
         var title string = StringUtil_GetInstance().EMPTY_STRING; _ = title
         if newDisplay != NullCanvas_NULL_CANVAS {
             title = newDisplay.GetTitle()
-            if title != "" {
-                this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.SETTING_).Append(title).Append(this._DISPLAY_).Append(StringUtil_GetInstance().ToString(newDisplay))), this, this.SET_DISPLAY)
-            } else {
-                this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.SETTING_NO_TITLE).Append(StringUtil_GetInstance().ToString(newDisplay))), this, this.SET_DISPLAY)
-            }
+            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.SETTING_).Append(title).Append(this._DISPLAY_).Append(StringUtil_GetInstance().ToString(newDisplay))), this, this.SET_DISPLAY)
         }
         var display *Display = this.GetDisplay(); _ = display
         display.SetCurrent(newDisplay)

@@ -61,8 +61,8 @@ func NewImageRotationUtil() *ImageRotationUtil {
 
 func (this *ImageRotationUtil) RotateImage(originalImage IImage, image IImage, totalAngle int) IImage {
         if image.IsMutable() {
-            var htmlImage *PlaynMutableImage = any(image).(*PlaynMutableImage); _ = htmlImage
-            var canvasImage *CanvasImage = any(htmlImage.GetImage()).(*CanvasImage); _ = canvasImage
+            var htmlImage *PlaynMutableImage = func() *PlaynMutableImage { value := any(image); if value == nil { var zero *PlaynMutableImage; return zero }; return value.(*PlaynMutableImage) }(); _ = htmlImage
+            var canvasImage *CanvasImage = func() *CanvasImage { value := any(htmlImage.GetImage()); if value == nil { var zero *CanvasImage; return zero }; return value.(*CanvasImage) }(); _ = canvasImage
             var canvasSurface *CanvasSurface = htmlImage.GetCanvasSurface(canvasImage); _ = canvasSurface
             canvasSurface.Translate(originalImage.GetWidth() / 2, originalImage.GetHeight() / 2)
             var image2 IImage = this.RotateImageCanvasSurface(originalImage, image, canvasSurface, totalAngle); _ = image2
@@ -99,11 +99,11 @@ func (this *ImageRotationUtil) RotateImageCanvasSurface(originalImage IImage, im
 func (this *ImageRotationUtil) DrawImage(originalImage IImage, image IImage, canvasSurface *CanvasSurface) {
         var originalPlayNImage IImage = nil; _ = originalPlayNImage
         if originalImage.IsMutable() {
-            var originalHTMLImage *PlaynMutableImage = any(originalImage).(*PlaynMutableImage); _ = originalHTMLImage
-            originalPlayNImage = any(originalHTMLImage.GetImage()).(IImage)
+            var originalHTMLImage *PlaynMutableImage = func() *PlaynMutableImage { value := any(originalImage); if value == nil { var zero *PlaynMutableImage; return zero }; return value.(*PlaynMutableImage) }(); _ = originalHTMLImage
+            originalPlayNImage = func() IImage { value := any(originalHTMLImage.GetImage()); if value == nil { var zero IImage; return zero }; return value.(IImage) }()
         } else {
-            var originalHTMLImage *PlaynImmutableImage = any(originalImage).(*PlaynImmutableImage); _ = originalHTMLImage
-            originalPlayNImage = any(originalHTMLImage.GetImage()).(IImage)
+            var originalHTMLImage *PlaynImmutableImage = func() *PlaynImmutableImage { value := any(originalImage); if value == nil { var zero *PlaynImmutableImage; return zero }; return value.(*PlaynImmutableImage) }(); _ = originalHTMLImage
+            originalPlayNImage = func() IImage { value := any(originalHTMLImage.GetImage()); if value == nil { var zero IImage; return zero }; return value.(IImage) }()
         }
         canvasSurface.DrawImage(originalPlayNImage, -originalImage.GetWidth() / 2, -originalImage.GetHeight() / 2)
 }

@@ -52,7 +52,7 @@ var NotificationUtil_SINGLETON *NotificationUtil = NewNotificationUtil()
 
 func (this *NotificationUtil) initFields() {
     this.LogUtil = LogUtil_GetInstance()
-    this.NotificationManager = any(ResourceUtil_GetInstance().GetContext().GetSystemService(Context_NOTIFICATION_SERVICE)).(*NotificationManager)
+    this.NotificationManager = func() *NotificationManager { value := any(ResourceUtil_GetInstance().GetContext().GetSystemService(Context_NOTIFICATION_SERVICE)); if value == nil { var zero *NotificationManager; return zero }; return value.(*NotificationManager) }()
     
 }
 

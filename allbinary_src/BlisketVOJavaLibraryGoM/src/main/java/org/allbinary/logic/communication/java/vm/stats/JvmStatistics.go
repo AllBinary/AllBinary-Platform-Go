@@ -236,7 +236,7 @@ func (this *JvmStatistics) GetTotalMemoryMegabytesString() string {
 
 
 func (this *JvmStatistics) GetNumberOfThreads() int64 {
-        return Thread_ActiveCount()
+        return int64(Thread_ActiveCount())
 }
 
 

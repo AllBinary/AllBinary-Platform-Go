@@ -88,7 +88,7 @@ func AllBinaryMediaManager_Shutdown(soundsFactoryInterface SoundsFactoryInterfac
 
 
 // throws Exception
-func AllBinaryMediaManager_CreatePlayer(resource string) *Player {
+func AllBinaryMediaManager_CreatePlayer(resource string) Player {
         if Features_GetInstance().IsFeature(GameFeatureFactory_GetInstance().SOUND) {
             if TsUtil_GetInstance().CompareTo(resource, Manager_TONE_DEVICE_LOCATOR) == 0 {
                 return Manager_CreatePlayer(resource)

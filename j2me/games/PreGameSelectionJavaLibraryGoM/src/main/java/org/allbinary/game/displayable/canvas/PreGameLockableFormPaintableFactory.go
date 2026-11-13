@@ -64,6 +64,6 @@ func NewPreGameLockableFormPaintableFactory(lockedIndex int) *PreGameLockableFor
 
 // throws Exception
 func (this *PreGameLockableFormPaintableFactory) GetInstanceItemPaintable(paintableForm IPaintableForm) IItemPaintable {
-        return NewPreGameLockablePaintable(any(paintableForm).(IScrollCurrentSelectionForm), this.LockedIndex)
+        return NewPreGameLockablePaintable(func() IScrollCurrentSelectionForm { value := any(paintableForm); if value == nil { var zero IScrollCurrentSelectionForm; return zero }; return value.(IScrollCurrentSelectionForm) }(), this.LockedIndex)
 }
 

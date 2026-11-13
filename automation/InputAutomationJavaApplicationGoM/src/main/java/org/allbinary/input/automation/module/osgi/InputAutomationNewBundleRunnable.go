@@ -99,7 +99,7 @@ func (this *InputAutomationNewBundleRunnable) UpdateModules() {
         var size int = list.Size(); _ = size
         var bundle Bundle; _ = bundle
         for index := int(0); index < size; index++ {
-            bundle = this.Install(any(list.Get(index)).(*URL))
+            bundle = this.Install(func() *URL { value := any(list.Get(index)); if value == nil { var zero *URL; return zero }; return value.(*URL) }())
             if bundle != nil {
                 bundle.Start(InputAutomationNewBundleRunnable_MODULES_START_LEVEL)
             }
@@ -116,8 +116,8 @@ func (this *InputAutomationNewBundleRunnable) GetAllJarSymbolicNameHashMap() *Ha
         var size int = jarFileBasicArrayList.Size(); _ = size
         var file *File; _ = file
         for index := int(0); index < size; index++ {
-            file = any(jarFileBasicArrayList.Get(index)).(*File)
-            if !File_IsDirectory() {
+            file = func() *File { value := any(jarFileBasicArrayList.Get(index)); if value == nil { var zero *File; return zero }; return value.(*File) }()
+            if !file.IsDirectory() {
                 var fileInputStream *FileInputStream = NewFileInputStream(file); _ = fileInputStream
                 var jarInputStream *JarInputStream = NewJarInputStream(fileInputStream); _ = jarInputStream
                 var manifest *Manifest = jarInputStream.GetManifest(); _ = manifest
@@ -140,11 +140,11 @@ func (this *InputAutomationNewBundleRunnable) GetJarModuleFileBasicArrayList() I
         if strings.HasPrefix(baseJarPath, InputAutomationNewBundleRunnable_FILE) {
             baseJarPath = baseJarPath[len(InputAutomationNewBundleRunnable_FILE):]
         }
-        var jarFileFilter *FileFilter = BasicFileFilterUtil_GetInstance(".jar"); _ = jarFileFilter
+        var jarFileFilter FileFilter = BasicFileFilterUtil_GetInstance(".jar"); _ = jarFileFilter
         var path string = baseJarPath + fmt.Sprint(InputAutomationNewBundleRunnable_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH); _ = path
         this.LogUtil.PutF("Path: " + path, this, "getJarModuleFileBasicArrayList")
         var file *File = NewFile(path); _ = file
-        this.LogUtil.PutF("File: " + fmt.Sprint(file.GetAbsolutePath()) + " isDirectory: " + fmt.Sprint(File_IsDirectory()), this, "getJarModuleFileBasicArrayList")
+        this.LogUtil.PutF("File: " + fmt.Sprint(file.GetAbsolutePath()) + " isDirectory: " + fmt.Sprint(file.IsDirectory()), this, "getJarModuleFileBasicArrayList")
         return SubDirectory_GetInstance().Search(jarFileFilter, FileWrapperUtil_WrapFile(file))
 }
 
@@ -173,7 +173,7 @@ func (this *InputAutomationNewBundleRunnable) IsInstalled(symbolicName string) b
         var size int = list.Size(); _ = size
         var nextSymbolicName string; _ = nextSymbolicName
         for index := int(0); index < size; index++ {
-            nextSymbolicName = any(list.Get(index)).(string)
+            nextSymbolicName = func() string { value := any(list.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }()
             if strings.Compare(nextSymbolicName, symbolicName) == 0 {
                 return true
             }
@@ -192,7 +192,7 @@ func (this *InputAutomationNewBundleRunnable) FindNewModules() IBasicArrayList {
         var symbolicNameArray []any = set.ToArray(); _ = symbolicNameArray
         var size int = len(symbolicNameArray); _ = size
         for index := int(0); index < size; index++ {
-            var symbolicName string = any(symbolicNameArray[index]).(string); _ = symbolicName
+            var symbolicName string = func() string { value := any(symbolicNameArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = symbolicName
             if !this.IsInstalled(symbolicName) {
                 vector.Add(hashMap.Get(symbolicName))
             }

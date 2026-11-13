@@ -66,7 +66,7 @@ func NewInsertCustomizerValidationView(transformInfoInterface TransformInfoInter
             this.LogUtil.PutF("View Name: " + transformInfoInterface.GetName(), this, this.CommonStrings.CONSTRUCTOR)
         }
         var requestHashMap *HashMap = NewRequestParams(this.GetPageContext()).ToHashMap(); _ = requestHashMap
-        this.ViewName = any(requestHashMap.Get(TransformInfoData_GetInstance().NAME)).(string)
+        this.ViewName = func() string { value := any(requestHashMap.Get(TransformInfoData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }()
     return this
 }
 
@@ -101,7 +101,7 @@ func (this *InsertCustomizerValidationView) IsValid() bool {
                     this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, this.CommonStrings.IS_VALID)
                 }
                 for index := int(0); index < size; index++ {
-                    var transformInfo ITransformInfo = any(componentVector.Get(index)).(ITransformInfo); _ = transformInfo
+                    var transformInfo ITransformInfo = func() ITransformInfo { value := any(componentVector.Get(index)); if value == nil { var zero ITransformInfo; return zero }; return value.(ITransformInfo) }(); _ = transformInfo
                     var transformInfoName string = transformInfo.GetName(); _ = transformInfoName
                     if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
                         this.LogUtil.PutF("Setting Template Component with ViewName: " + transformInfoName, this, this.CommonStrings.IS_VALID)
@@ -197,5 +197,11 @@ func (this *InsertCustomizerValidationView) ToValidationInfoNode(document *Docum
 // throws Exception
 func (this *InsertCustomizerValidationView) View() string {
         return this.Views.ValidationOnlyTempUtil.GetInstance().View(this)
+}
+
+
+// throws Exception
+func (this *InsertCustomizerValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.HttpStoreComponentView.GetTransformInfoInterface()
 }
 

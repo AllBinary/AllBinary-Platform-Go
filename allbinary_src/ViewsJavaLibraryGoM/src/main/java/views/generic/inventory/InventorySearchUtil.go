@@ -82,7 +82,7 @@ func (this *InventorySearchUtil) GetBasicItemIdColumn(searchRequest *SearchReque
         var subStoreVector IBasicArrayList = storeFrontInterface.GetSubStores(); _ = subStoreVector
         var size int = subStoreVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var subStore string = any(subStoreVector.Get(index)).(string); _ = subStore
+            var subStore string = func() string { value := any(subStoreVector.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = subStore
             var substoreIdColumn IBasicArrayList = inventorySearchUtil.GetColumnWhereLike(inventoryEntityInterface, subStore, this.BasicItemData.ID); _ = substoreIdColumn
             column.AddAllList(substoreIdColumn)
         }
@@ -124,7 +124,7 @@ func (this *InventorySearchUtil) Search(abeClientInformation AbeClientInformatio
             var pageLength int = int(searchParams.GetLengthInt()); _ = pageLength
             var savedPagesInRange int = 0; _ = savedPagesInRange
             var columnValueHashMap *HashMap = searchParams.Get(); _ = columnValueHashMap
-            var keyword string = NewReplace("-", CommonSeps_GetInstance().SPACE).All(any(columnValueHashMap.Get(this.BasicItemData.KEYWORDS)).(string)); _ = keyword
+            var keyword string = NewReplace("-", CommonSeps_GetInstance().SPACE).All(func() string { value := any(columnValueHashMap.Get(this.BasicItemData.KEYWORDS)); if value == nil { var zero string; return zero }; return value.(string) }()); _ = keyword
             if StringValidationUtil_GetInstance().IsEmpty(keyword) {
                 tryControl1, tryResult1 = 1, nil; return
             }
@@ -145,13 +145,13 @@ func (this *InventorySearchUtil) Search(abeClientInformation AbeClientInformatio
                 var inventoryNode *Node = viewDocumentInterface.GetDoc().CreateElement(InventoryData_INVENTORY); _ = inventoryNode
                 viewDocumentInterface.GetBaseNode().AppendChild(inventoryNode)
                 inventoryNode.AppendChild(ModDomHelper_CreateNameValueNodes(viewDocumentInterface.GetDoc(), SearchData_PAGE, fmt.Sprint(int(startPage))))
-                if searchRequest.GetFileBaseName() != nil {
+                if searchRequest.GetFileBaseName() != "" {
                     inventoryNode.AppendChild(searchRequest.GetFileBaseNameNode(viewDocumentInterface.GetDoc()))
                 }
                 var currentPage int = -1; _ = currentPage
                 var size int = column.Size(); _ = size
                 for index := int(0); index < size; index++ {
-                    var product string = any(column.Get(index)).(string); _ = product
+                    var product string = func() string { value := any(column.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = product
                     var itemInterface ItemInterface = inventoryEntityInterface.GetItem(product); _ = itemInterface
                     var keywords string = itemInterface.GetKeywords(); _ = keywords
                     keywords = strings.ToUpper(keywords)
@@ -173,7 +173,7 @@ func (this *InventorySearchUtil) Search(abeClientInformation AbeClientInformatio
                                 inventoryNode = viewDocumentInterface.GetDoc().CreateElement(InventoryData_INVENTORY)
                                 viewDocumentInterface.GetBaseNode().AppendChild(inventoryNode)
                                 inventoryNode.AppendChild(ModDomHelper_CreateNameValueNodes(viewDocumentInterface.GetDoc(), SearchData_PAGE, fmt.Sprint(int(currentPage + 1))))
-                                if searchRequest.GetFileBaseName() != nil {
+                                if searchRequest.GetFileBaseName() != "" {
                                     inventoryNode.AppendChild(searchRequest.GetFileBaseNameNode(viewDocumentInterface.GetDoc()))
                                 }
                             }
@@ -216,7 +216,7 @@ func (this *InventorySearchUtil) Search(abeClientInformation AbeClientInformatio
                             }
                         }
                         var success string = XmlDocumentHelper_ToString(tempDocument); _ = success
-                        productListingPages[index] = NewStoreTransformer(abeClientInformation, any(NewTransformInfoHttpSearch(searchRequest)).(TransformInfoInterface)).Translate(success)
+                        productListingPages[index] = NewStoreTransformer(abeClientInformation, func() TransformInfoInterface { value := any(NewTransformInfoHttpSearch(searchRequest)); if value == nil { var zero TransformInfoInterface; return zero }; return value.(TransformInfoInterface) }()).Translate(success)
                     }
                 }
                 if savedPagesInRange == 0 {

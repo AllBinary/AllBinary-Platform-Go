@@ -65,24 +65,7 @@ func NewMultipleScrollSelectionHorizontalForm(title string, items []IABCustomIte
         this.initFields()
         if J2MEUtil_IsJ2ME() || J2MEUtil_IsHTML() {
         } else {
-            /* Java local class: move it out of the function
-type MPaintable struct {
-    Paintable
-}
-
-
-func NewMPaintable() *MPaintable {
-    this := &MPaintable{}
-    this.Paintable = *NewPaintable()
-    return this
-}
-            
-
-            func (this *MultipleScrollSelectionHorizontalForm) Paint(graphics IGraphics) {
-                    this.FillRect(graphics)
-            }
-*/
-            this.RectPaintable = NewMPaintable()
+            this.RectPaintable = NewMultipleScrollSelectionFormRectPaintable(this, this)
         }
     return this
 }
@@ -99,9 +82,9 @@ func (this *MultipleScrollSelectionHorizontalForm) Init(rectangle *Rectangle, fo
         this.ScrollSelectionForm.Init(rectangle, formType)
         var formTypeFactory *FormTypeFactory = FormTypeFactory_GetInstance(); _ = formTypeFactory
         if formType == formTypeFactory.HORIZONTAL_FORM {
-            this.MultipleScrollSelectionHorizontalFormTypeItemIndexPaintable = NewMultipleScrollSelectionFormHorizontalPaintable(this)
+            this.MultipleScrollSelectionHorizontalFormTypeItemIndexPaintable = NewMultipleScrollSelectionFormHorizontalPaintable(this, this)
         } else if formType == formTypeFactory.VERTICAL_CENTER_FORM {
-            this.MultipleScrollSelectionHorizontalFormTypeItemIndexPaintable = NewMultipleScrollSelectionFormVerticalPaintable(this)
+            this.MultipleScrollSelectionHorizontalFormTypeItemIndexPaintable = NewMultipleScrollSelectionFormVerticalPaintable(this, this)
         } else if formType == formTypeFactory.NULL_FORM_TYPE {
         } else {
             panic(errors.New(fmt.Sprint(formTypeFactory.UNK)))
@@ -110,7 +93,7 @@ func (this *MultipleScrollSelectionHorizontalForm) Init(rectangle *Rectangle, fo
 
 
 func (this *MultipleScrollSelectionHorizontalForm) UpdateMeasurement(graphics IGraphics) {
-        var font Font = graphics.GetFont(); _ = font
+        var font *Font = graphics.GetFont(); _ = font
         this.FontHeight = font.GetHeight()
         this.MyFontProcessor = MyFontProcessor_GetInstance()
 }
@@ -173,6 +156,7 @@ func (this *MultipleScrollSelectionHorizontalForm) Paint(graphics IGraphics) {
 }
 
 type MultipleScrollSelectionFormHorizontalPaintable struct {
+    Outer *MultipleScrollSelectionHorizontalForm
     ItemIndexPaintable
     MultipleScrollSelectionForm *MultipleScrollSelectionHorizontalForm
 }
@@ -183,8 +167,9 @@ func (this *MultipleScrollSelectionFormHorizontalPaintable) initFields() {
 }
     
 
-    func NewMultipleScrollSelectionHorizontalForm(multipleScrollSelectionForm *MultipleScrollSelectionHorizontalForm) *MultipleScrollSelectionHorizontalForm {
-        this := &MultipleScrollSelectionHorizontalForm{}
+    func NewMultipleScrollSelectionFormHorizontalPaintable(outer *MultipleScrollSelectionHorizontalForm, multipleScrollSelectionForm *MultipleScrollSelectionHorizontalForm) *MultipleScrollSelectionFormHorizontalPaintable {
+        this := &MultipleScrollSelectionFormHorizontalPaintable{}
+        this.Outer = outer
         this.ItemIndexPaintable = *NewItemIndexPaintable()
         this.initFields()
             this.MultipleScrollSelectionForm = multipleScrollSelectionForm
@@ -193,11 +178,12 @@ func (this *MultipleScrollSelectionFormHorizontalPaintable) initFields() {
     
 
     // throws Exception
-    func (this *MultipleScrollSelectionHorizontalForm) Paint(graphics IGraphics, index int, item IABCustomItem, dx int, dy int) int {
+    func (this *MultipleScrollSelectionFormHorizontalPaintable) Paint(graphics IGraphics, index int, item IABCustomItem, dx int, dy int) int {
             return this.MultipleScrollSelectionForm.PaintHorizontal(graphics, index, item, dx, dy)
     }
 
 type MultipleScrollSelectionFormVerticalPaintable struct {
+    Outer *MultipleScrollSelectionHorizontalForm
     ItemIndexPaintable
     MultipleScrollSelectionForm *MultipleScrollSelectionHorizontalForm
 }
@@ -208,8 +194,9 @@ func (this *MultipleScrollSelectionFormVerticalPaintable) initFields() {
 }
     
 
-    func NewMultipleScrollSelectionHorizontalForm(multipleScrollSelectionForm *MultipleScrollSelectionHorizontalForm) *MultipleScrollSelectionHorizontalForm {
-        this := &MultipleScrollSelectionHorizontalForm{}
+    func NewMultipleScrollSelectionFormVerticalPaintable(outer *MultipleScrollSelectionHorizontalForm, multipleScrollSelectionForm *MultipleScrollSelectionHorizontalForm) *MultipleScrollSelectionFormVerticalPaintable {
+        this := &MultipleScrollSelectionFormVerticalPaintable{}
+        this.Outer = outer
         this.ItemIndexPaintable = *NewItemIndexPaintable()
         this.initFields()
             this.MultipleScrollSelectionForm = multipleScrollSelectionForm
@@ -218,7 +205,33 @@ func (this *MultipleScrollSelectionFormVerticalPaintable) initFields() {
     
 
     // throws Exception
-    func (this *MultipleScrollSelectionHorizontalForm) Paint(graphics IGraphics, index int, item IABCustomItem, dx int, dy int) int {
+    func (this *MultipleScrollSelectionFormVerticalPaintable) Paint(graphics IGraphics, index int, item IABCustomItem, dx int, dy int) int {
             return this.MultipleScrollSelectionForm.PaintVertical(graphics, index, item, dx, dy)
+    }
+
+type MultipleScrollSelectionFormRectPaintable struct {
+    Outer *MultipleScrollSelectionHorizontalForm
+    Paintable
+    MultipleScrollSelectionForm *MultipleScrollSelectionHorizontalForm
+}
+
+
+func (this *MultipleScrollSelectionFormRectPaintable) initFields() {
+        
+}
+    
+
+    func NewMultipleScrollSelectionFormRectPaintable(outer *MultipleScrollSelectionHorizontalForm, multipleScrollSelectionForm *MultipleScrollSelectionHorizontalForm) *MultipleScrollSelectionFormRectPaintable {
+        this := &MultipleScrollSelectionFormRectPaintable{}
+        this.Outer = outer
+        this.Paintable = *NewPaintable()
+        this.initFields()
+            this.MultipleScrollSelectionForm = multipleScrollSelectionForm
+        return this
+    }
+    
+
+    func (this *MultipleScrollSelectionFormRectPaintable) Paint(graphics IGraphics) {
+            this.MultipleScrollSelectionForm.FillRect(graphics)
     }
 

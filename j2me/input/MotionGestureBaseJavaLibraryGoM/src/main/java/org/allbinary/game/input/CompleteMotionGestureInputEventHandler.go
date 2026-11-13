@@ -97,8 +97,8 @@ func (this *CompleteMotionGestureInputEventHandler) FireEvent(eventObject IAllBi
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, EventStrings_GetInstance().FIRE_EVENT, e)
                     }
                 }()
-                var completeMotionGestureInputEventListener ICompleteMotionGestureInputEventListener = any(this.List.BasicArrayList_().ObjectArray[index]).(ICompleteMotionGestureInputEventListener); _ = completeMotionGestureInputEventListener
-                completeMotionGestureInputEventListener.OnCompleteMotionGestureInputEvent(any(eventObject).(ICompleteMotionGestureInputEvent))
+                var completeMotionGestureInputEventListener ICompleteMotionGestureInputEventListener = func() ICompleteMotionGestureInputEventListener { value := any(this.List.BasicArrayList_().ObjectArray[index]); if value == nil { var zero ICompleteMotionGestureInputEventListener; return zero }; return value.(ICompleteMotionGestureInputEventListener) }(); _ = completeMotionGestureInputEventListener
+                completeMotionGestureInputEventListener.OnCompleteMotionGestureInputEvent(func() ICompleteMotionGestureInputEvent { value := any(eventObject); if value == nil { var zero ICompleteMotionGestureInputEvent; return zero }; return value.(ICompleteMotionGestureInputEvent) }())
                 return
             }(); tryControl1 == 1 {
                 return
@@ -110,7 +110,7 @@ func (this *CompleteMotionGestureInputEventHandler) FireEvent(eventObject IAllBi
 
 // throws Exception
 func (this *CompleteMotionGestureInputEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
-        var completeMotionGestureInputEventListenerInterface CompleteMotionGestureInputEventListenerInterface = any(eventListenerInterface).(CompleteMotionGestureInputEventListenerInterface); _ = completeMotionGestureInputEventListenerInterface
-        completeMotionGestureInputEventListenerInterface.OnCompleteMotionGestureInputEvent(any(eventObject).(ICompleteMotionGestureInputEvent))
+        var completeMotionGestureInputEventListenerInterface CompleteMotionGestureInputEventListenerInterface = func() CompleteMotionGestureInputEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero CompleteMotionGestureInputEventListenerInterface; return zero }; return value.(CompleteMotionGestureInputEventListenerInterface) }(); _ = completeMotionGestureInputEventListenerInterface
+        completeMotionGestureInputEventListenerInterface.OnCompleteMotionGestureInputEvent(func() ICompleteMotionGestureInputEvent { value := any(eventObject); if value == nil { var zero ICompleteMotionGestureInputEvent; return zero }; return value.(ICompleteMotionGestureInputEvent) }())
 }
 

@@ -56,7 +56,7 @@ type ICategoryModifierTree interface {
     ICategoryPrivateTree
     CategoryModifierTree_() *CategoryModifierTree
     Insert(parentCategoryInterface CategoryInterface, newChildCategoryInterface CategoryInterface)
-    Delete(parentCategoryInterface CategoryInterface, existingChildCategoryInterface CategoryInterface)
+    Delete_Java(parentCategoryInterface CategoryInterface, existingChildCategoryInterface CategoryInterface)
 }
 
 func (this *CategoryModifierTree) CategoryModifierTree_() *CategoryModifierTree {
@@ -117,7 +117,7 @@ func (this *CategoryModifierTree) Insert(parentCategoryInterface CategoryInterfa
 
 
 // synchronized
-func (this *CategoryModifierTree) Delete(parentCategoryInterface CategoryInterface, existingChildCategoryInterface CategoryInterface) {
+func (this *CategoryModifierTree) Delete_Java(parentCategoryInterface CategoryInterface, existingChildCategoryInterface CategoryInterface) {
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {

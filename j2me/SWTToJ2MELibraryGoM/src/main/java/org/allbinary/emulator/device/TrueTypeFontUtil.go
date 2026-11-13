@@ -98,17 +98,17 @@ func (this *TrueTypeFontUtil) GetFontBitmapGL(gl GL10, filename string, cellSize
                     var FONT_ATLAS_1024 string = "/font_1024.png"; _ = FONT_ATLAS_1024
                     var image IImage = Image_CreateImage(ResourceUtil_GetInstance().GetResourceAsStream(FONT_ATLAS_1024)); _ = image
                     image.SetName(canvasStrings.FONT_ATLAS)
-                    this.FontImage = any(this.PreResourceImageUtil.Encapsulate(image)).(IOpenGLESImage)
+                    this.FontImage = func() IOpenGLESImage { value := any(this.PreResourceImageUtil.Encapsulate(image)); if value == nil { var zero IOpenGLESImage; return zero }; return value.(IOpenGLESImage) }()
                 } else if openGLCapabilities.IsTextureSizeValid(512) {
                     var FONT_ATLAS_512 string = "/font_512.png"; _ = FONT_ATLAS_512
                     var image IImage = Image_CreateImage(ResourceUtil_GetInstance().GetResourceAsStream(FONT_ATLAS_512)); _ = image
                     image.SetName(canvasStrings.FONT_ATLAS)
-                    this.FontImage = any(this.PreResourceImageUtil.Encapsulate(image)).(IOpenGLESImage)
+                    this.FontImage = func() IOpenGLESImage { value := any(this.PreResourceImageUtil.Encapsulate(image)); if value == nil { var zero IOpenGLESImage; return zero }; return value.(IOpenGLESImage) }()
                 } else {
                     var FONT_ATLAS_512 string = "/font_512.png"; _ = FONT_ATLAS_512
                     var image IImage = Image_CreateImage(ResourceUtil_GetInstance().GetResourceAsStream(FONT_ATLAS_512)); _ = image
                     image.SetName(canvasStrings.FONT_ATLAS)
-                    this.FontImage = any(this.PreResourceImageUtil.Encapsulate(image)).(IOpenGLESImage)
+                    this.FontImage = func() IOpenGLESImage { value := any(this.PreResourceImageUtil.Encapsulate(image)); if value == nil { var zero IOpenGLESImage; return zero }; return value.(IOpenGLESImage) }()
                 }
                 tryControl1, tryResult1 = 1, this.FontImage; return
             } else {
@@ -124,11 +124,11 @@ func (this *TrueTypeFontUtil) GetFontBitmapGL(gl GL10, filename string, cellSize
 
 func (this *TrueTypeFontUtil) SaveFontAtlasAsFile() {
         var image IImage = this.GetFontBitmap(nil, this.CellSize, BasicColorFactory_GetInstance().WHITE); _ = image
-        var imageLoader *ImageLoader = NewImageLoader(); _ = imageLoader
-        var imageData *ImageData = (any(image).(*SwtMutableImage)).Image.GetImageData(); _ = imageData
+        var imageLoader *EclipseImageLoader = NewEclipseImageLoader(); _ = imageLoader
+        var imageData *EclipseImageData = (func() *SwtMutableImage { value := any(image); if value == nil { var zero *SwtMutableImage; return zero }; return value.(*SwtMutableImage) }()).Image.GetImageData(); _ = imageData
         imageData.TransparentPixel = imageData.GetPixel(0, 0)
-        imageLoader.Data = []*ImageData{imageData}
-        imageLoader.Save(CommonSeps_GetInstance().PERIOD + CanvasStrings_GetInstance().FONT_ATLAS, SWT_IMAGE_PNG)
+        imageLoader.Data = []*EclipseImageData{imageData}
+        imageLoader.Save(CommonSeps_GetInstance().PERIOD + CanvasStrings_GetInstance().FONT_ATLAS, EclipseSWT_IMAGE_PNG)
 }
 
 
@@ -147,7 +147,7 @@ func (this *TrueTypeFontUtil) GetFontBitmap(filename string, cellSize int, basic
         var x int; _ = x
         var y int; _ = y
         for index := int(0); index < this.Size; index++ {
-            this.CharacterArray[0] = this.Pattern.CharAt(index)
+            this.CharacterArray[0] = rune(this.Pattern[index])
             this._characterWidth[index] = bounds.GetMaxX()
             if bounds.GetMaxY() - bounds.GetPoint().GetX() > biggestHeight {
                 biggestHeight = bounds.GetMaxY() - bounds.GetPoint().GetX()
@@ -188,11 +188,11 @@ func (this *TrueTypeFontUtil) GetFontBitmap(filename string, cellSize int, basic
 func (this *TrueTypeFontUtil) GetFontWidths(filename string, fontSize int) []int {
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
         for index := int(0); index < this.Size; index++ {
-            this.CharacterArray[0] = this.Pattern.CharAt(index)
+            this.CharacterArray[0] = rune(this.Pattern[index])
             if this.CharacterArray[0] == ' ' {
                 this._characterWidth[index] = (fontSize / 4)
             } else {
-                var shortPatternIndex int = this.ShortPattern.IndexOf(this.CharacterArray[0]); _ = shortPatternIndex
+                var shortPatternIndex int = strings.Index(this.ShortPattern, string(this.CharacterArray[0])); _ = shortPatternIndex
                 var w int = int((this.WidthFloatArray[shortPatternIndex] / 75.0)) + 19; _ = w
                 this._characterWidth[index] = w
                 if this.CharacterArray[0] == '.' || this.CharacterArray[0] == '1' {

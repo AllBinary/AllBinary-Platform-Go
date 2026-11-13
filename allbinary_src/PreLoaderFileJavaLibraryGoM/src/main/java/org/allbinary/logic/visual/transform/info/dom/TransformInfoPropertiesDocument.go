@@ -87,7 +87,7 @@ func (this *TransformInfoPropertiesDocument) ToTransformInfoPropertiesHashMap() 
             var node *Node; _ = node
             var transformInfoProperties *TransformInfoProperties; _ = transformInfoProperties
             for index := int(0); index < size; index++ {
-                node = any(transformInfoNodeVector.Get(index)).(*Node)
+                node = func() *Node { value := any(transformInfoNodeVector.Get(index)); if value == nil { var zero *Node; return zero }; return value.(*Node) }()
                 transformInfoProperties = TransformInfoPropertiesFactory_GetInstance().GetInstance(node)
                 transformInfoPropertiesHashMap.Put(transformInfoProperties.GetName(), transformInfoProperties)
             }

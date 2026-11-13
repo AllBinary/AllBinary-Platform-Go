@@ -59,8 +59,8 @@ func (this *CryptService) initFields() {
 func NewCryptService() *CryptService {
     this := &CryptService{}
     this.initFields()
-        Globals_GetInstance().Init(reflect.TypeOf(this).GetClassLoader(), "./")
-        this.LogUtil.PutF("Set Globals: " + fmt.Sprint(URLGLOBALS.GetWebappPath()), this, this.CommonStrings.CONSTRUCTOR)
+        Globals_GetInstance().Init(Java_GetClassLoader(reflect.TypeOf(this)), "./")
+        this.LogUtil.PutF("Set Globals: " + URLGLOBALS_GetWebappPath(), this, this.CommonStrings.CONSTRUCTOR)
     return this
 }
 

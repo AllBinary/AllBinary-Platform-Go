@@ -71,8 +71,8 @@ func NewCustomTextBoxIndexedAnimationFactory(fontSize int, maxLength int) *Custo
 // throws Exception
 func (this *CustomTextBoxIndexedAnimationFactory) GetInstance(instanceId int) IAnimation {
         var abToGBUtil *ABToGBUtil = ABToGBUtil_GetInstance(); _ = abToGBUtil
-        var abCanvas IAllBinaryGameCanvas = any(abToGBUtil.AbCanvas).(IAllBinaryGameCanvas); _ = abCanvas
-        var font Font = Font_GetFont(Font_FACE_SYSTEM, Font_STYLE_PLAIN, this.ScaleProperties.ScaleHeight); _ = font
+        var abCanvas IAllBinaryGameCanvas = func() IAllBinaryGameCanvas { value := any(abToGBUtil.AbCanvas); if value == nil { var zero IAllBinaryGameCanvas; return zero }; return value.(IAllBinaryGameCanvas) }(); _ = abCanvas
+        var font *Font = Font_GetFont(Font_FACE_SYSTEM, Font_STYLE_PLAIN, this.ScaleProperties.ScaleHeight); _ = font
         var customTextBox ICustomTextBox = NewCustomTextBox2(abCanvas.GetCustomCommandListener(), StringUtil_GetInstance().EMPTY_STRING, StringUtil_GetInstance().EMPTY_STRING, this.MaxLength, TextField_ANY, font, abCanvas.GetLayerManager().GetBackgroundBasicColor(), abCanvas.GetLayerManager().GetForegroundBasicColor()); _ = customTextBox
         return NewCustomTextBoxIndexedAnimation(customTextBox)
 }

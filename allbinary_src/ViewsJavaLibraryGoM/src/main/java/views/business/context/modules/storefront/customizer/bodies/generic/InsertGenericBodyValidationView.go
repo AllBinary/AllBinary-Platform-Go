@@ -88,7 +88,7 @@ func (this *InsertGenericBodyValidationView) IsValid() bool {
             }
             var isValid bool = this.Body.IsValid(); _ = isValid
             if isValid == true {
-                CustomizerUtil_GetInstance().Insert(this.GetTransformInfoInterface(), any(this.Body).(DomNodeInterface))
+                CustomizerUtil_GetInstance().Insert(this.GetTransformInfoInterface(), func() DomNodeInterface { value := any(this.Body); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
             }
             tryControl1, tryResult1 = 1, isValid; return
             return
@@ -151,5 +151,11 @@ func (this *InsertGenericBodyValidationView) View() string {
             return tryResult1
         }
         panic("unreachable")
+}
+
+
+// throws Exception
+func (this *InsertGenericBodyValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.GenericBodyCustomizerView.GetTransformInfoInterface()
 }
 

@@ -78,11 +78,11 @@ func (this *IdGeneratorEntity) Get(name string) int64 {
         var keysAndValues *HashMap = StdUtil_GetInstance().CreateHashMap(); _ = keysAndValues
         keysAndValues.Put(this.NAME, name)
         var hashMap *HashMap = this.AbSqlBean.GetRow(keysAndValues); _ = hashMap
-        if strings.Compare((any(hashMap.Get(this.NAME)).(string)), name) != 0 {
+        if strings.Compare((func() string { value := any(hashMap.Get(this.NAME)); if value == nil { var zero string; return zero }; return value.(string) }()), name) != 0 {
             panic(errors.New(fmt.Sprint("results do not match")))
         }
-        var value string = any(hashMap.Get(this.VALUE)).(string); _ = value
-        return func() int64 { value, _ := strconv.ParseInt(value, 10, 64); return value }()
+        var value string = func() string { value := any(hashMap.Get(this.VALUE)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = value
+        return Java_ParseLong(value)
 }
 
 
@@ -92,11 +92,11 @@ func (this *IdGeneratorEntity) Insert(values IBasicArrayList) {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            this.LogUtil.Put(this.CommonStrings.FAILURE, this, AbSqlBean_INSERT, e)
+            this.LogUtil.Put(this.CommonStrings.FAILURE, this, this.INSERT, e)
                 }
             }()
             this.AbSqlBean.Insert(values)
-            this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, AbSqlBean_INSERT)
+            this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, this.INSERT)
             return
         }(); tryControl1 == 1 {
             return
@@ -125,7 +125,7 @@ func (this *IdGeneratorEntity) Delete(value string) {
 func (this *IdGeneratorEntity) Update_1(name string, value int64) {
         var map_ *HashMap = StdUtil_GetInstance().CreateHashMap(); _ = map_
         map_.Put(this.NAME, name)
-        map_.Put(this.VALUE, value)
+        map_.Put(this.VALUE, fmt.Sprint(value))
         this.Update(map_)
 }
 
@@ -146,11 +146,11 @@ func (this *IdGeneratorEntity) Update(args ...any) {
 
 
 func (this *IdGeneratorEntity) Update_2(hashMap *HashMap) {
-        this.AbSqlBean.UpdateWhere(this.NAME, any(hashMap.Get(this.NAME)).(string), hashMap)
+        this.AbSqlBean.UpdateWhere(this.NAME, func() string { value := any(hashMap.Get(this.NAME)); if value == nil { var zero string; return zero }; return value.(string) }(), hashMap)
 }
 
 
-func (this *IdGeneratorEntity) CreateTable() string {
+func (this *IdGeneratorEntity) CreateTable_Java() string {
         var returnStr string = this.AbSqlBean.CreateTable(this.TableData); _ = returnStr
         return returnStr
 }
@@ -158,5 +158,21 @@ func (this *IdGeneratorEntity) CreateTable() string {
 
 func (this *IdGeneratorEntity) DropTable() string {
         return this.AbSqlBean.DropTable()
+}
+
+
+func (this *IdGeneratorEntity) DeleteWhere_1(key string, value string) {
+        this.AbSqlBean.DeleteWhere(key, value)
+}
+
+// Java overloads of IdGeneratorEntity.deleteWhere
+func (this *IdGeneratorEntity) DeleteWhere(args ...any) {
+    for pass := 0; pass < 2; pass++ {
+        if len(args) == 2 && Java_IsArg[string](args[0], pass) && Java_IsArg[string](args[1], pass) {
+            this.DeleteWhere_1(Java_Arg[string](args[0]), Java_Arg[string](args[1]))
+            return
+        }
+    }
+    this.AbSqlBean.DeleteWhere(args...)
 }
 

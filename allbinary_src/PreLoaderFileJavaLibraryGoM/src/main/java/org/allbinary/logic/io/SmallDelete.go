@@ -46,7 +46,7 @@ type SmallDelete struct {
     LogUtil *LogUtil
     CommonStrings *CommonStrings
     FileName string
-    String string
+    String_ string
 }
 
 
@@ -62,7 +62,7 @@ func NewSmallDelete(fileName string) *SmallDelete {
     this := &SmallDelete{}
     this.initFields()
         this.FileName = fileName
-        this.String = AbFileSystem_GetInstance().ReadAsString(fileName)
+        this.String_ = AbFileSystem_GetInstance().ReadAsString(fileName)
     return this
 }
 
@@ -81,10 +81,10 @@ func (this *SmallDelete) DeleteAtStart(start string, end string) bool {
             }()
             var beginIndex int; _ = beginIndex
             var endIndex int; _ = endIndex
-            beginIndex = strings.Index(this.String, string(start))
-            endIndex = strings.Index(this.String, string(end))
+            beginIndex = strings.Index(this.String_, string(start))
+            endIndex = strings.Index(this.String_, string(end))
             if endIndex > beginIndex && beginIndex >= 0 && endIndex >= 0 && beginIndex < 10 && endIndex < 525 {
-                var text string = this.String[endIndex:len(this.String)]; _ = text
+                var text string = this.String_[endIndex:len(this.String_)]; _ = text
                 var idFile *FileOutputStream = NewFileOutputStream(this.FileName); _ = idFile
                 var idOutData IDataOutputStream = NewDataOutputStream(idFile); _ = idOutData
                 idOutData.WriteBytes(text)
@@ -113,11 +113,11 @@ func (this *SmallDelete) DeleteBetween(start string, end string, newText string)
             }()
             var beginIndex int; _ = beginIndex
             var endIndex int; _ = endIndex
-            beginIndex = strings.Index(this.String, string(start))
-            endIndex = strings.Index(this.String, string(end))
+            beginIndex = strings.Index(this.String_, string(start))
+            endIndex = strings.Index(this.String_, string(end))
             if endIndex > beginIndex && beginIndex >= 0 && endIndex >= 0 && beginIndex < 50 && endIndex < 425 {
-                var newStart string = this.String[0:beginIndex]; _ = newStart
-                var text string = this.String[endIndex + len(end):len(this.String)]; _ = text
+                var newStart string = this.String_[0:beginIndex]; _ = newStart
+                var text string = this.String_[endIndex + len(end):len(this.String_)]; _ = text
                 var idFile *FileOutputStream = NewFileOutputStream(this.FileName); _ = idFile
                 var idOutData IDataOutputStream = NewDataOutputStream(idFile); _ = idOutData
                 idOutData.WriteBytes(newStart + newText + text)

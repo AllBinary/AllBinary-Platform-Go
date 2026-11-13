@@ -57,7 +57,7 @@ func (this *Tokenizer) initFields() {
 func NewTokenizer(sep string) *Tokenizer {
     this := &Tokenizer{}
     this.initFields()
-        if sep == "" || TsUtil_GetInstance().CompareTo(sep, StringUtil_GetInstance().EMPTY_STRING) == 0 {
+        if TsUtil_GetInstance().CompareTo(sep, StringUtil_GetInstance().EMPTY_STRING) == 0 {
             panic(errors.New(fmt.Sprint("Sep provided is not valid")))
         }
         this.Sep = sep
@@ -80,9 +80,9 @@ func (this *Tokenizer) GetInsideSep(string_ string) IBasicArrayList {
         var index int = 0; _ = index
         var size int = len(string_); _ = size
         for index < size {
-            index = string_.IndexOf(this.Sep, index)
+            index = Java_StringIndexOf(string_, string(this.Sep), index)
             if index != -1 {
-                var end int = string_.IndexOf(this.EndSep, index + len(this.Sep)); _ = end
+                var end int = Java_StringIndexOf(string_, string(this.EndSep), index + len(this.Sep)); _ = end
                 if end != -1 {
                     tokenList.Add(string_[index + len(this.Sep):end - (len(this.EndSep) - 1)])
                     index = end + len(this.EndSep)
@@ -100,7 +100,7 @@ func (this *Tokenizer) GetTokensFromString(string_ string, tokenVector IBasicArr
         var index int = 0; _ = index
         var end int = 0; _ = end
         for index < len(string_) {
-            end = string_.IndexOf(this.Sep, index)
+            end = Java_StringIndexOf(string_, string(this.Sep), index)
             if end != -1 {
                 tokenVector.Add(string_[index:end])
                 index = end + len(this.Sep)
@@ -119,7 +119,7 @@ func (this *Tokenizer) GetTokens(stringVector IBasicArrayList) *ABHashtable[any,
         var end int = 0; _ = end
         var size int = stringVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            string_ = any(stringVector.BasicArrayList_().ObjectArray[index]).(string)
+            string_ = func() string { value := any(stringVector.BasicArrayList_().ObjectArray[index]); if value == nil { var zero string; return zero }; return value.(string) }()
             end = strings.Index(string_, string(this.Sep))
             if end >= 0 {
                 tokenHashtable.Put(string_[0:end], string_[end + 1:len(string_)])

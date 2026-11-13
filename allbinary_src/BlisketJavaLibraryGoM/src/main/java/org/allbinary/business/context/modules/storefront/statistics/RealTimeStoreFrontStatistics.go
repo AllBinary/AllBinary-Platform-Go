@@ -63,10 +63,10 @@ func (this *RealTimeStoreFrontStatistics) initFields() {
 func NewRealTimeStoreFrontStatistics(storeFrontInterface StoreFrontInterface) *RealTimeStoreFrontStatistics {
     this := &RealTimeStoreFrontStatistics{}
     this.initFields()
-        this.StoreFrontAdvertisementsStatisticsInterface = any(NewStoreFrontAdvertisementsStatistics(storeFrontInterface)).(StoreFrontAdvertisementsStatisticsInterface)
-        this.StoreFrontUsersStatisticsInterface = any(NewStoreFrontUsersStatistics(storeFrontInterface)).(StoreFrontUsersStatisticsInterface)
-        this.StoreFrontInventoryStatisticsInterface = any(NewStoreFrontInventoryStatistics(storeFrontInterface)).(StoreFrontInventoryStatisticsInterface)
-        this.StoreFrontOrderHistoryStatisticsInterface = any(NewStoreFrontOrdersHistoryStatistics(storeFrontInterface)).(StoreFrontOrdersHistoryStatisticsInterface)
+        this.StoreFrontAdvertisementsStatisticsInterface = func() StoreFrontAdvertisementsStatisticsInterface { value := any(NewStoreFrontAdvertisementsStatistics(storeFrontInterface)); if value == nil { var zero StoreFrontAdvertisementsStatisticsInterface; return zero }; return value.(StoreFrontAdvertisementsStatisticsInterface) }()
+        this.StoreFrontUsersStatisticsInterface = func() StoreFrontUsersStatisticsInterface { value := any(NewStoreFrontUsersStatistics(storeFrontInterface)); if value == nil { var zero StoreFrontUsersStatisticsInterface; return zero }; return value.(StoreFrontUsersStatisticsInterface) }()
+        this.StoreFrontInventoryStatisticsInterface = func() StoreFrontInventoryStatisticsInterface { value := any(NewStoreFrontInventoryStatistics(storeFrontInterface)); if value == nil { var zero StoreFrontInventoryStatisticsInterface; return zero }; return value.(StoreFrontInventoryStatisticsInterface) }()
+        this.StoreFrontOrderHistoryStatisticsInterface = func() StoreFrontOrdersHistoryStatisticsInterface { value := any(NewStoreFrontOrdersHistoryStatistics(storeFrontInterface)); if value == nil { var zero StoreFrontOrdersHistoryStatisticsInterface; return zero }; return value.(StoreFrontOrdersHistoryStatisticsInterface) }()
     return this
 }
 

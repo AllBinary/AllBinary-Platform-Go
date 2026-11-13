@@ -60,7 +60,7 @@ func GameInputMotionEventProcessorAPI1_GetInstance() *GameInputMotionEventProces
         if GameInputMotionEventProcessorAPI1_Instance == NullUtil_GetInstance().NULL_OBJECT {
             GameInputMotionEventProcessorAPI1_Instance = NewGameInputMotionEventProcessorAPI1()
         }
-        return any(GameInputMotionEventProcessorAPI1_Instance).(*GameInputMotionEventProcessorAPI1)
+        return func() *GameInputMotionEventProcessorAPI1 { value := any(GameInputMotionEventProcessorAPI1_Instance); if value == nil { var zero *GameInputMotionEventProcessorAPI1; return zero }; return value.(*GameInputMotionEventProcessorAPI1) }()
 }
 
 

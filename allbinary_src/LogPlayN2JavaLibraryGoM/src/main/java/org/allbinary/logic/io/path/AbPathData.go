@@ -42,6 +42,7 @@ var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
 
+//Used to correct user input for paths
 type AbPathData struct {
     EXTENSION_SEP string
     SEPARATORCHAR rune

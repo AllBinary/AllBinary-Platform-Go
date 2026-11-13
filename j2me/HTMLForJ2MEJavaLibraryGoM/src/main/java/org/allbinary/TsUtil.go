@@ -59,6 +59,16 @@ func TsUtil_GetInstance() *TsUtil {
 }
 
 
+func (this *TsUtil) LongBitsToDouble(bits int64) float64 {
+        return math.Float64frombits(uint64(bits))
+}
+
+
+func (this *TsUtil) IntBitsToFloat(bits int) float32 {
+        return math.Float32frombits(uint32(bits))
+}
+
+
 func (this *TsUtil) HashCode(anyType any) int {
         return Java_HashCode(anyType)
 }
@@ -72,13 +82,13 @@ func (this *TsUtil) WaitFor(any_ any, timeoutMillis int64) {
 
 // throws RecordStoreNotOpenException, InvalidRecordIDException, RecordStoreException
 func (this *TsUtil) GetRecord(anyType any, recordId int) []int8 {
-        var recordStore IRecordStore = any(anyType).(IRecordStore); _ = recordStore
+        var recordStore IRecordStore = func() IRecordStore { value := any(anyType); if value == nil { var zero IRecordStore; return zero }; return value.(IRecordStore) }(); _ = recordStore
         var data []int8; _ = data
         { // synchronized (this)
             data = make([]int8, recordStore.GetRecordSize(recordId))
-            recordStore.GetRecord(recordId, data, 0).(int)
+            recordStore.GetRecord(recordId, data, 0)
         }
-        return func() any { if len(data) < 1 { return NullUtil_GetInstance().NULL_BYTE_ARRAY }; return data }()
+        return Java_Arg[[]int8](func() any { if len(data) < 1 { return NullUtil_GetInstance().NULL_BYTE_ARRAY }; return data }())
 }
 
 

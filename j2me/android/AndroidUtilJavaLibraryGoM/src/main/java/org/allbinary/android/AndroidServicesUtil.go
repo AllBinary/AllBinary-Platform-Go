@@ -73,8 +73,8 @@ func AndroidServicesUtil_GetInstance() *AndroidServicesUtil {
 
 
 func (this *AndroidServicesUtil) IsServiceRunning(name string) bool {
-        var activityManager *ActivityManager = any(this.ResourceUtil.GetContext().GetSystemService(Context_ACTIVITY_SERVICE)).(*ActivityManager); _ = activityManager
-        var runningServicesList IList[*RunningServiceInfo] = activityManager.GetRunningServices(this.SERVICE_LIMIT_MAX); _ = runningServicesList
+        var activityManager *ActivityManager = func() *ActivityManager { value := any(this.ResourceUtil.GetContext().GetSystemService(Context_ACTIVITY_SERVICE)); if value == nil { var zero *ActivityManager; return zero }; return value.(*ActivityManager) }(); _ = activityManager
+        var runningServicesList List[*RunningServiceInfo] = activityManager.GetRunningServices(this.SERVICE_LIMIT_MAX); _ = runningServicesList
         var runningServiceInfo *RunningServiceInfo; _ = runningServiceInfo
         var serviceComponent *ComponentName; _ = serviceComponent
         var serviceName string; _ = serviceName

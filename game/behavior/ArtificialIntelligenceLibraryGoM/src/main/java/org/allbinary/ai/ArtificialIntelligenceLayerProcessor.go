@@ -57,7 +57,7 @@ func NewArtificialIntelligenceLayerProcessor() *ArtificialIntelligenceLayerProce
 
 // throws Exception
 func (this *ArtificialIntelligenceLayerProcessor) ProcessAt(allBinaryLayerManager IAllBinaryLayerManager, layerInterface IAllBinaryLayer, index int) {
-        var artificialIntelligenceCompositeInterface ArtificialIntelligenceCompositeInterface = any(layerInterface).(ArtificialIntelligenceCompositeInterface); _ = artificialIntelligenceCompositeInterface
+        var artificialIntelligenceCompositeInterface ArtificialIntelligenceCompositeInterface = func() ArtificialIntelligenceCompositeInterface { value := any(layerInterface); if value == nil { var zero ArtificialIntelligenceCompositeInterface; return zero }; return value.(ArtificialIntelligenceCompositeInterface) }(); _ = artificialIntelligenceCompositeInterface
         artificialIntelligenceCompositeInterface.GetArtificialIntelligenceInterface().ProcessAI(allBinaryLayerManager)
 }
 

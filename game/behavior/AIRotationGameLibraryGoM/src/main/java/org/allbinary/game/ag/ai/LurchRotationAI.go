@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type LurchRotationAI struct {
     LurchAI
@@ -59,7 +59,7 @@ func NewLurchRotationAI(ownerLayerInterface IAllBinaryLayer, gameInput IGameInpu
     this := &LurchRotationAI{}
         this.LurchAI = *NewLurchAI(ownerLayerInterface, gameInput)
         this.initFields()
-        var rotationAnimationInterfaceCompositeInterface RotationAnimationInterfaceCompositeInterface = any(this.GetOwnerLayerInterface()).(RotationAnimationInterfaceCompositeInterface); _ = rotationAnimationInterfaceCompositeInterface
+        var rotationAnimationInterfaceCompositeInterface RotationAnimationInterfaceCompositeInterface = func() RotationAnimationInterfaceCompositeInterface { value := any(this.GetOwnerLayerInterface()); if value == nil { var zero RotationAnimationInterfaceCompositeInterface; return zero }; return value.(RotationAnimationInterfaceCompositeInterface) }(); _ = rotationAnimationInterfaceCompositeInterface
         this.RotationAnimationInterface = rotationAnimationInterfaceCompositeInterface.GetRotationAnimationInterface()
         this.Update()
     return this
@@ -74,14 +74,14 @@ func (this *LurchRotationAI) Reverse() {
 
 func (this *LurchRotationAI) Update() {
         if this.CurrentRelativeAngle == 0 {
-            var rotationAnimationInterface RotationAnimationInterface = any(this.RotationAnimationInterface).(RotationAnimationInterface); _ = rotationAnimationInterface
+            var rotationAnimationInterface RotationAnimationInterface = func() RotationAnimationInterface { value := any(this.RotationAnimationInterface); if value == nil { var zero RotationAnimationInterface; return zero }; return value.(RotationAnimationInterface) }(); _ = rotationAnimationInterface
             var angleIncrementInfo *AngleIncrementInfo = rotationAnimationInterface.GetAngleInfoP().GetAngleIncrementInfo(); _ = angleIncrementInfo
-            var rotationAnimationInterfaceCompositeInterface RotationAnimationInterfaceCompositeInterface = any(this.GetOwnerLayerInterface()).(RotationAnimationInterfaceCompositeInterface); _ = rotationAnimationInterfaceCompositeInterface
+            var rotationAnimationInterfaceCompositeInterface RotationAnimationInterfaceCompositeInterface = func() RotationAnimationInterfaceCompositeInterface { value := any(this.GetOwnerLayerInterface()); if value == nil { var zero RotationAnimationInterfaceCompositeInterface; return zero }; return value.(RotationAnimationInterfaceCompositeInterface) }(); _ = rotationAnimationInterfaceCompositeInterface
             rotationAnimationInterfaceCompositeInterface.SetFrame(int(angleIncrementInfo.RIGHT_FRAME))
         } else if this.CurrentRelativeAngle == 180 {
-            var rotationAnimationInterface RotationAnimationInterface = any(this.RotationAnimationInterface).(RotationAnimationInterface); _ = rotationAnimationInterface
+            var rotationAnimationInterface RotationAnimationInterface = func() RotationAnimationInterface { value := any(this.RotationAnimationInterface); if value == nil { var zero RotationAnimationInterface; return zero }; return value.(RotationAnimationInterface) }(); _ = rotationAnimationInterface
             var angleIncrementInfo *AngleIncrementInfo = rotationAnimationInterface.GetAngleInfoP().GetAngleIncrementInfo(); _ = angleIncrementInfo
-            var rotationAnimationInterfaceCompositeInterface RotationAnimationInterfaceCompositeInterface = any(this.GetOwnerLayerInterface()).(RotationAnimationInterfaceCompositeInterface); _ = rotationAnimationInterfaceCompositeInterface
+            var rotationAnimationInterfaceCompositeInterface RotationAnimationInterfaceCompositeInterface = func() RotationAnimationInterfaceCompositeInterface { value := any(this.GetOwnerLayerInterface()); if value == nil { var zero RotationAnimationInterfaceCompositeInterface; return zero }; return value.(RotationAnimationInterfaceCompositeInterface) }(); _ = rotationAnimationInterfaceCompositeInterface
             rotationAnimationInterfaceCompositeInterface.SetFrame(int(angleIncrementInfo.LEFT_FRAME))
         }
 }

@@ -150,7 +150,7 @@ func (this *GenericProfileActions) Load() {
 func (this *GenericProfileActions) FileInit(fileInputStream *FileInputStream) {
         var bytes []int8 = make([]int8, 100000); _ = bytes
         var length int = fileInputStream.Read(bytes); _ = length
-        var data string = string(bytes); _ = data
+        var data string = Java_StringFromBytes(bytes); _ = data
         var endIndex int = strings.LastIndex(data, string('>')); _ = endIndex
         var document *Document = DomDocumentHelper_Create(data[0:endIndex + 1]); _ = document
         var nameNodeList *NodeList = document.GetElementsByTagName(GenericProfileActionsData_NAME); _ = nameNodeList
@@ -190,7 +190,7 @@ func (this *GenericProfileActions) GetDefaultListModelHelper() *DefaultListModel
 
 
 func (this *GenericProfileActions) GetAction(string_ string) *GenericProfileAction {
-        return any(this.GetHashMap().Get(string_)).(*GenericProfileAction)
+        return func() *GenericProfileAction { value := any(this.GetHashMap().Get(string_)); if value == nil { var zero *GenericProfileAction; return zero }; return value.(*GenericProfileAction) }()
 }
 
 
@@ -227,8 +227,8 @@ func (this *GenericProfileActions) ToXmlNode(document *Document) *Node {
         var actionNameArray []any = set.ToArray(); _ = actionNameArray
         var size int = len(actionNameArray); _ = size
         for index := int(0); index < size; index++ {
-            var nextActionName string = any(actionNameArray[index]).(string); _ = nextActionName
-            var nextGenericProfileAction *GenericProfileAction = any(this.GetAction(nextActionName)).(*GenericProfileAction); _ = nextGenericProfileAction
+            var nextActionName string = func() string { value := any(actionNameArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = nextActionName
+            var nextGenericProfileAction *GenericProfileAction = func() *GenericProfileAction { value := any(this.GetAction(nextActionName)); if value == nil { var zero *GenericProfileAction; return zero }; return value.(*GenericProfileAction) }(); _ = nextGenericProfileAction
             node.AppendChild(nextGenericProfileAction.ToXmlNode(document))
         }
         return node

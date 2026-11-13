@@ -46,7 +46,7 @@ var _ = unicode.IsDigit
 type RequestParams struct {
     LogUtil *LogUtil
     CommonStrings *CommonStrings
-    Map Map
+    Map interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] }
     KEY string
     VALUE string
 }
@@ -54,8 +54,8 @@ type RequestParams struct {
 // The Java class RequestParams has subclasses so its variables are this interface
 type IRequestParams interface {
     RequestParams_() *RequestParams
-    SetMap(map_ Map)
-    GetMap() Map
+    SetMap(map_ interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] })
+    GetMap() interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] }
     ToXmlNode(document *Document) *Node
     ToHashMap() *HashMap
 }
@@ -117,12 +117,12 @@ func NewRequestParams_3(pageContext *PageContext) *RequestParams {
 }
 
 
-func (this *RequestParams) SetMap(map_ Map) {
+func (this *RequestParams) SetMap(map_ interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] }) {
         this.Map = map_
 }
 
 
-func (this *RequestParams) GetMap() Map {
+func (this *RequestParams) GetMap() interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] } {
         return this.Map
 }
 
@@ -143,8 +143,8 @@ func (this *RequestParams) ToXmlNode(document *Document) *Node {
             var keyArray []any = keys.ToArray(); _ = keyArray
             var size int = len(keyArray); _ = size
             for i := int(0); i < size; i++ {
-                var key string = any(keyArray[i]).(string); _ = key
-                var values []string = any(this.Map.Get(key)).([]string); _ = values
+                var key string = func() string { value := any(keyArray[i]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = key
+                var values []string = func() []string { value := any(this.Map.Get(key)); if value == nil { var zero []string; return zero }; return value.([]string) }(); _ = values
                 stringBuffer.Delete(0, stringBuffer.Length())
                 stringBuffer.Append(this.KEY)
                 stringBuffer.Append(key)
@@ -170,8 +170,8 @@ func (this *RequestParams) ToHashMap() *HashMap {
         var size int = len(keyArray); _ = size
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         for i := int(0); i < size; i++ {
-            var key string = any(keyArray[i]).(string); _ = key
-            var values []string = any(this.Map.Get(key)).([]string); _ = values
+            var key string = func() string { value := any(keyArray[i]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = key
+            var values []string = func() []string { value := any(this.Map.Get(key)); if value == nil { var zero []string; return zero }; return value.([]string) }(); _ = values
             hashMap.Put(key, values[0])
         }
         stringBuffer.Delete(0, stringBuffer.Length())

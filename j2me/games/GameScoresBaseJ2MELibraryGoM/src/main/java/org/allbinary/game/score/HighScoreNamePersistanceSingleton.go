@@ -85,7 +85,7 @@ func (this *HighScoreNamePersistanceSingleton) Clear() {
 func (this *HighScoreNamePersistanceSingleton) DeleteAll(abeClientInformation AbeClientInformationInterface, gameInfo *GameInfo) {
         var size int = this.NameBasicArrayList.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var integer int = any(this.NameBasicArrayList.BasicArrayList_().ObjectArray[index]).(int); _ = integer
+            var integer int = func() int { value := any(this.NameBasicArrayList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero int; return zero }; return value.(int) }(); _ = integer
             this.Delete(abeClientInformation, gameInfo, int(integer))
         }
         this.Clear()
@@ -210,7 +210,7 @@ func (this *HighScoreNamePersistanceSingleton) Save(abeClientInformation AbeClie
             }()
             this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Saving: ").Append(name)), this, this.CommonStrings.SAVE)
             recordStore = RecordStore_OpenRecordStore(this.GetRecordId(abeClientInformation), true)
-            var byteArrayOutputStream *strings.Builder = &strings.Builder{}; _ = byteArrayOutputStream
+            var byteArrayOutputStream *ByteArrayOutputStream = NewByteArrayOutputStream(); _ = byteArrayOutputStream
             var outputStream IDataOutputStream = NewDataOutputStream(byteArrayOutputStream); _ = outputStream
             outputStream.WriteUTF(name)
             var savedGameBytes []int8 = byteArrayOutputStream.ToByteArray(); _ = savedGameBytes

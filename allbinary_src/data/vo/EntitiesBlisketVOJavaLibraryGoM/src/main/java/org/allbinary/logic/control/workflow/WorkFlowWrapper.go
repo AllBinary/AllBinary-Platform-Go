@@ -100,7 +100,7 @@ func (this *WorkFlowWrapper) GetName() string {
             }()
             var helperClass reflect.Type = reflect.TypeOf(this.AnyType); _ = helperClass
             var method *Method = helperClass.GetMethod("getName", nil); _ = method
-            var result string = any(method.Invoke(this.AnyType, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(this.AnyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -126,7 +126,7 @@ func (this *WorkFlowWrapper) GetStoreName() string {
             }()
             var helperClass reflect.Type = reflect.TypeOf(this.AnyType); _ = helperClass
             var method *Method = helperClass.GetMethod("getStoreName", nil); _ = method
-            var result string = any(method.Invoke(this.AnyType, nil)).(string); _ = result
+            var result string = func() string { value := any(method.Invoke(this.AnyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
@@ -152,7 +152,7 @@ func (this *WorkFlowWrapper) Process() int {
             }()
             var helperClass reflect.Type = reflect.TypeOf(this.AnyType); _ = helperClass
             var method *Method = helperClass.GetMethod(this.CommonStrings.PROCESS, nil); _ = method
-            var result int = any(method.Invoke(this.AnyType, nil)).(int); _ = result
+            var result int = func() int { value := any(method.Invoke(this.AnyType, nil)); if value == nil { var zero int; return zero }; return value.(int) }(); _ = result
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {

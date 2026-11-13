@@ -196,7 +196,7 @@ func (this *AbSqlTableUtil) ConvertNewLines(value string) string {
         var index int = 0; _ = index
         var lastIndex int = 0; _ = lastIndex
         for index < len(value) {
-            index = value.IndexOf(this.SpecialCharArray[0], lastIndex)
+            index = Java_StringIndexOf(value, string(this.SpecialCharArray[0]), lastIndex)
             if index != -1 {
                 var nextLine string = value[lastIndex:index - 1]; _ = nextLine
                 stringBuffer.Append(nextLine)
@@ -229,10 +229,10 @@ func (this *AbSqlTableUtil) BackupTable(abSqlTable IAbSqlTable) string {
             }()
             var count int = 0; _ = count
             var sqlStatement string = fmt.Sprint(this.SqlStrings.SELECT_ALL_FROM) + tableName; _ = sqlStatement
-            var path string = org_Allbinary.Globals.URLGLOBALS.GetMainPath() + PATH_GLOBALS.GetInstance().BACKUP_PATH; _ = path
+            var path string = org_Allbinary.Globals.URLGLOBALS.GetMainPath() + PATH_GLOBALS_GetInstance().BACKUP_PATH; _ = path
             if !Directory_Create(NewAbPath(path)) {
                 if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                    this.LogUtil.PutF(this.ERROR_CREATING + fmt.Sprint(path), this, this.METHOD_BACKUP_TABLE)
+                    this.LogUtil.PutF(this.ERROR_CREATING + path, this, this.METHOD_BACKUP_TABLE)
                 }
             }
             var rset *ResultSet = abSqlTable.ExecuteSQLStatement(sqlStatement); _ = rset
@@ -285,12 +285,12 @@ func (this *AbSqlTableUtil) RestoreTable(abSqlTable IAbSqlTable, portion *Portio
             tryControl1, tryResult1 = 1, fmt.Sprint(stringBuffer); return
                 }
             }()
-            var path string = org_Allbinary.Globals.URLGLOBALS.GetMainPath() + PATH_GLOBALS.GetInstance().BACKUP_PATH; _ = path
+            var path string = org_Allbinary.Globals.URLGLOBALS.GetMainPath() + PATH_GLOBALS_GetInstance().BACKUP_PATH; _ = path
             var current int = int(portion.GetCurrent()); _ = current
             if current == 0 {
                 if Directory_Create(NewAbPath(path)) {
                     if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                        this.LogUtil.PutF(this.ERROR_CREATING + fmt.Sprint(path), this, this.METHOD_RESTORE_TABLE)
+                        this.LogUtil.PutF(this.ERROR_CREATING + path, this, this.METHOD_RESTORE_TABLE)
                     }
                 }
             }
@@ -315,7 +315,8 @@ func (this *AbSqlTableUtil) RestoreTable(abSqlTable IAbSqlTable, portion *Portio
             }
             bufferedLineReader.ReadUpToLines(start)
             var line string = this.StringUtil.EMPTY_STRING; _ = line
-            for int64(bufferedLineReader.GetCurrent()) < end && (func() any { line = bufferedLineReader.ReadLine(); return line }()) != nil {
+            for int64(bufferedLineReader.GetCurrent()) < end && bufferedLineReader.Ready() {
+                line = bufferedLineReader.ReadLine()
                 if len(line) > 1 {
                     abSqlTable.ExecuteSQLStatement(line)
                 }

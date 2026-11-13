@@ -70,19 +70,19 @@ func (this *MyGraphicItemEvent) String() string {
 
 
 func (this *MyGraphicItemEvent) GetCommand() string {
-        var myEventSource *MyGraphicItemEventSource = any(this.GetSource()).(*MyGraphicItemEventSource); _ = myEventSource
+        var myEventSource *MyGraphicItemEventSource = func() *MyGraphicItemEventSource { value := any(this.GetSource()); if value == nil { var zero *MyGraphicItemEventSource; return zero }; return value.(*MyGraphicItemEventSource) }(); _ = myEventSource
         return myEventSource.GetCommand()
 }
 
 
 func (this *MyGraphicItemEvent) GetTreeNode() *MutableTreeNode {
-        var myEventSource *MyGraphicItemEventSource = any(this.GetSource()).(*MyGraphicItemEventSource); _ = myEventSource
+        var myEventSource *MyGraphicItemEventSource = func() *MyGraphicItemEventSource { value := any(this.GetSource()); if value == nil { var zero *MyGraphicItemEventSource; return zero }; return value.(*MyGraphicItemEventSource) }(); _ = myEventSource
         return myEventSource.GetTreeNode()
 }
 
 
 func (this *MyGraphicItemEvent) GetAngle() float64 {
-        var myEventSource *MyGraphicItemEventSource = any(this.GetSource()).(*MyGraphicItemEventSource); _ = myEventSource
+        var myEventSource *MyGraphicItemEventSource = func() *MyGraphicItemEventSource { value := any(this.GetSource()); if value == nil { var zero *MyGraphicItemEventSource; return zero }; return value.(*MyGraphicItemEventSource) }(); _ = myEventSource
         return myEventSource.GetAngle()
 }
 

@@ -57,7 +57,7 @@ func NewOptimizedAllBinaryCollisionLayerProcessorForCollidableLayer() *Optimized
 
 // throws Exception
 func (this *OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer) ProcessAt(allBinaryLayerManager IAllBinaryLayerManager, layerInterface IAllBinaryLayer, startIndex int) {
-        var collidableInterfaceCompositeInterface ICollidableCompositeLayer = any(layerInterface).(ICollidableCompositeLayer); _ = collidableInterfaceCompositeInterface
+        var collidableInterfaceCompositeInterface ICollidableCompositeLayer = func() ICollidableCompositeLayer { value := any(layerInterface); if value == nil { var zero ICollidableCompositeLayer; return zero }; return value.(ICollidableCompositeLayer) }(); _ = collidableInterfaceCompositeInterface
         var collidableBase ICollidableBaseBehavior = collidableInterfaceCompositeInterface.GetCollidableInferface(); _ = collidableBase
         if collidableBase.IsCollidable(collidableInterfaceCompositeInterface) {
             var layerManager ILayerManager = this.GetLayerManager(); _ = layerManager
@@ -65,7 +65,7 @@ func (this *OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer) Process
             var collidableInterfaceCompositeInterface2 ICollidableCompositeLayer; _ = collidableInterfaceCompositeInterface2
             var collidableBase2 ICollidableBaseBehavior; _ = collidableBase2
             for index := int(startIndex + 1); index < size; index++ {
-                collidableInterfaceCompositeInterface2 = any(layerManager.GetLayerAt(index)).(ICollidableCompositeLayer)
+                collidableInterfaceCompositeInterface2 = func() ICollidableCompositeLayer { value := any(layerManager.GetLayerAt(index)); if value == nil { var zero ICollidableCompositeLayer; return zero }; return value.(ICollidableCompositeLayer) }()
                 collidableBase2 = collidableInterfaceCompositeInterface2.GetCollidableInferface()
                 if collidableBase2.IsCollidable(collidableInterfaceCompositeInterface) && collidableBase.IsCollision(collidableInterfaceCompositeInterface, collidableInterfaceCompositeInterface2) {
                     collidableBase.Collide(collidableInterfaceCompositeInterface, collidableInterfaceCompositeInterface2)

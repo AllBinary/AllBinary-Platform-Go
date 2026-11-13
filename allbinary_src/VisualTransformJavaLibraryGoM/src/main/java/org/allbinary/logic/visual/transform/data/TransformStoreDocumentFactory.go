@@ -55,7 +55,7 @@ func NewTransformStoreDocumentFactory() *TransformStoreDocumentFactory {
 
 // throws Exception
 func TransformStoreDocumentFactory_GetInstance_1(pageContext *PageContext, weblisketSession *WeblisketSession) TransformDocumentInterface {
-        return any(NewTransformStoreDocument(pageContext, weblisketSession)).(TransformDocumentInterface)
+        return func() TransformDocumentInterface { value := any(NewTransformStoreDocument(pageContext, weblisketSession)); if value == nil { var zero TransformDocumentInterface; return zero }; return value.(TransformDocumentInterface) }()
 }
 
 // Java overloads of TransformStoreDocumentFactory.getInstance
@@ -74,6 +74,6 @@ func TransformStoreDocumentFactory_GetInstance(args ...any) TransformDocumentInt
 
 // throws Exception
 func TransformStoreDocumentFactory_GetInstance_2(searchRequest *SearchRequest) TransformDocumentInterface {
-        return any(NewTransformStoreDocument(searchRequest)).(TransformDocumentInterface)
+        return func() TransformDocumentInterface { value := any(NewTransformStoreDocument(searchRequest)); if value == nil { var zero TransformDocumentInterface; return zero }; return value.(TransformDocumentInterface) }()
 }
 

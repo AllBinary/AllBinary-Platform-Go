@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type LifeLayerCircularStaticPool struct {
     AllBinaryLayerCircularPool
@@ -60,8 +60,8 @@ func NewLifeLayerCircularStaticPool(allbinaryLayerFactoryInterface AllBinaryLaye
 
 // throws Exception
 func (this *LifeLayerCircularStaticPool) Visit(sourceLayerInterface IAllBinaryLayer) {
-        var lifeLayer *LifeLayer = any(this.GetNextInstance()).(*LifeLayer); _ = lifeLayer
-        var lifeInterfaceCompositeInterface LifeInterfaceCompositeInterface = any(sourceLayerInterface).(LifeInterfaceCompositeInterface); _ = lifeInterfaceCompositeInterface
+        var lifeLayer *LifeLayer = func() *LifeLayer { value := any(this.GetNextInstance()); if value == nil { var zero *LifeLayer; return zero }; return value.(*LifeLayer) }(); _ = lifeLayer
+        var lifeInterfaceCompositeInterface LifeInterfaceCompositeInterface = func() LifeInterfaceCompositeInterface { value := any(sourceLayerInterface); if value == nil { var zero LifeInterfaceCompositeInterface; return zero }; return value.(LifeInterfaceCompositeInterface) }(); _ = lifeInterfaceCompositeInterface
         var lifeInterface *Life = lifeInterfaceCompositeInterface.GetLifeInterface(); _ = lifeInterface
         lifeLayer.Visit(lifeInterface)
 }

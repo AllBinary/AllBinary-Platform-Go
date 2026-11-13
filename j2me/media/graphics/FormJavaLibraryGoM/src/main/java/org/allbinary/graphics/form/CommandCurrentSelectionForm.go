@@ -134,14 +134,14 @@ func (this *CommandCurrentSelectionForm) UpdateAt(index int, item IABCustomItem)
         var rectWidth int = width + this.Border - adjustedBorder; _ = rectWidth
         var rectHeight int = height + this.Border - adjustedBorder; _ = rectHeight
         if J2MEUtil_IsJ2ME() || J2MEUtil_IsHTML() {
-            var rectangleAdjustedAnimation *RectangleAdjustedAnimation = any(this.SelectedAnimationArray[index]).(*RectangleAdjustedAnimation); _ = rectangleAdjustedAnimation
+            var rectangleAdjustedAnimation *RectangleAdjustedAnimation = func() *RectangleAdjustedAnimation { value := any(this.SelectedAnimationArray[index]); if value == nil { var zero *RectangleAdjustedAnimation; return zero }; return value.(*RectangleAdjustedAnimation) }(); _ = rectangleAdjustedAnimation
             rectangleAdjustedAnimation.SetWidth(rectWidth)
             rectangleAdjustedAnimation.SetHeight(rectHeight)
             rectangleAdjustedAnimation.SetOffsetX(offset)
             rectangleAdjustedAnimation.SetOffsetY(offset)
             rectangleAdjustedAnimation.SetBasicColorP(selectedButtonColor)
         } else {
-            var rectangleAdjustedAnimation *RectangleFilledAdjustedAnimation = any(this.SelectedAnimationArray[index]).(*RectangleFilledAdjustedAnimation); _ = rectangleAdjustedAnimation
+            var rectangleAdjustedAnimation *RectangleFilledAdjustedAnimation = func() *RectangleFilledAdjustedAnimation { value := any(this.SelectedAnimationArray[index]); if value == nil { var zero *RectangleFilledAdjustedAnimation; return zero }; return value.(*RectangleFilledAdjustedAnimation) }(); _ = rectangleAdjustedAnimation
             rectangleAdjustedAnimation.SetWidth(rectWidth)
             rectangleAdjustedAnimation.SetHeight(rectHeight)
             rectangleAdjustedAnimation.SetOffsetX(offset)
@@ -150,14 +150,14 @@ func (this *CommandCurrentSelectionForm) UpdateAt(index int, item IABCustomItem)
         }
         adjustedBorder = 4
         if J2MEUtil_IsJ2ME() || J2MEUtil_IsHTML() {
-            var rectangleAdjustedAnimation *RectangleAdjustedAnimation = any(this.UnSelectedAnimationArray[index]).(*RectangleAdjustedAnimation); _ = rectangleAdjustedAnimation
+            var rectangleAdjustedAnimation *RectangleAdjustedAnimation = func() *RectangleAdjustedAnimation { value := any(this.UnSelectedAnimationArray[index]); if value == nil { var zero *RectangleAdjustedAnimation; return zero }; return value.(*RectangleAdjustedAnimation) }(); _ = rectangleAdjustedAnimation
             rectangleAdjustedAnimation.SetWidth(rectWidth)
             rectangleAdjustedAnimation.SetHeight(rectHeight)
             rectangleAdjustedAnimation.SetOffsetX(offset)
             rectangleAdjustedAnimation.SetOffsetY(offset)
             rectangleAdjustedAnimation.SetBasicColorP(buttonColor)
         } else {
-            var rectangleAdjustedAnimation *RectangleFilledAdjustedAnimation = any(this.UnSelectedAnimationArray[index]).(*RectangleFilledAdjustedAnimation); _ = rectangleAdjustedAnimation
+            var rectangleAdjustedAnimation *RectangleFilledAdjustedAnimation = func() *RectangleFilledAdjustedAnimation { value := any(this.UnSelectedAnimationArray[index]); if value == nil { var zero *RectangleFilledAdjustedAnimation; return zero }; return value.(*RectangleFilledAdjustedAnimation) }(); _ = rectangleAdjustedAnimation
             rectangleAdjustedAnimation.SetWidth(rectWidth)
             rectangleAdjustedAnimation.SetHeight(rectHeight)
             rectangleAdjustedAnimation.SetOffsetX(offset)
@@ -169,7 +169,7 @@ func (this *CommandCurrentSelectionForm) UpdateAt(index int, item IABCustomItem)
 
 func (this *CommandCurrentSelectionForm) GetSelectedCommand() ICommand {
         var index int = this.ScrollCurrentSelectionForm.GetSelectedIndex(); _ = index
-        var commandTextItem *CommandTextItem = any(this.Get(index)).(*CommandTextItem); _ = commandTextItem
+        var commandTextItem *CommandTextItem = func() *CommandTextItem { value := any(this.Get(index)); if value == nil { var zero *CommandTextItem; return zero }; return value.(*CommandTextItem) }(); _ = commandTextItem
         return commandTextItem.GetCommand()
 }
 

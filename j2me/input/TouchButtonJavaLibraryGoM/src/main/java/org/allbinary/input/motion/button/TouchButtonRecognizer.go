@@ -100,7 +100,7 @@ func (this *TouchButtonRecognizer) ReleaseTouchButtonInput(x int, y int, deviceI
             var point IGPoint; _ = point
             var touchButton ITouchButton; _ = touchButton
             for index := int(list.Size() - 1); index >= 0; index-- {
-                touchButton = any(list.BasicArrayList_().ObjectArray[index]).(ITouchButton)
+                touchButton = func() ITouchButton { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero ITouchButton; return zero }; return value.(ITouchButton) }()
                 rectangle = touchButton.GetRectangle()
                 point = rectangle.GetPoint()
                 if this.RectangleCollisionUtil.IsInside(point.GetX(), point.GetY(), rectangle.GetMaxX(), rectangle.GetMaxY(), x, y) {
@@ -124,7 +124,7 @@ func (this *TouchButtonRecognizer) PressTouchButtonInput(x int, y int, deviceId 
         var touchButtonInput *TouchButtonInput; _ = touchButtonInput
         var gameKeyEvent *GameKeyEvent; _ = gameKeyEvent
         for index := int(list.Size() - 1); index >= 0; index-- {
-            touchButton = any(list.BasicArrayList_().ObjectArray[index]).(ITouchButton)
+            touchButton = func() ITouchButton { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero ITouchButton; return zero }; return value.(ITouchButton) }()
             rectangle = touchButton.GetRectangle()
             point = rectangle.GetPoint()
             if this.RectangleCollisionUtil.IsInside(point.GetX(), point.GetY(), rectangle.GetMaxX(), rectangle.GetMaxY(), x, y) {
@@ -164,8 +164,8 @@ func (this *ReleaseHelper) initFields() {
 }
     
 
-    func NewTouchButtonRecognizer(touchButtonRecognizer *TouchButtonRecognizer) *TouchButtonRecognizer {
-        this := &TouchButtonRecognizer{}
+    func NewReleaseHelper(touchButtonRecognizer *TouchButtonRecognizer) *ReleaseHelper {
+        this := &ReleaseHelper{}
         this.initFields()
             this.TouchButtonRecognizer = touchButtonRecognizer
         return this
@@ -173,7 +173,7 @@ func (this *ReleaseHelper) initFields() {
     
 
     // throws Exception
-    func (this *TouchButtonRecognizer) Release(touchButtonInput *TouchButtonInput, deviceId int) {
+    func (this *ReleaseHelper) Release(touchButtonInput *TouchButtonInput, deviceId int) {
             var nextTouchButtonInput *TouchButtonInput; _ = nextTouchButtonInput
             var gameKeyEvent *GameKeyEvent; _ = gameKeyEvent
             for index := int(this.TouchButtonRecognizer.CurrentlyPressedTouchButtonSingleton.Size() - 1); index >= 0; index-- {
@@ -191,15 +191,15 @@ type MultitouchReleaseHelper struct {
 
     
 
-    func NewTouchButtonRecognizer(touchButtonRecognizer *TouchButtonRecognizer) *TouchButtonRecognizer {
-        this := &TouchButtonRecognizer{}
-            
+    func NewMultitouchReleaseHelper(touchButtonRecognizer *TouchButtonRecognizer) *MultitouchReleaseHelper {
+        this := &MultitouchReleaseHelper{}
+            this.ReleaseHelper = *NewReleaseHelper(touchButtonRecognizer)
         return this
     }
     
 
     // throws Exception
-    func (this *TouchButtonRecognizer) Release(touchButtonInput *TouchButtonInput, deviceId int) {
+    func (this *MultitouchReleaseHelper) Release(touchButtonInput *TouchButtonInput, deviceId int) {
             var cancelTouchButtonInput *TouchButtonInput = CancelTouchButtonInputFactory_GetInstance().GetCancel(touchButtonInput); _ = cancelTouchButtonInput
             var nextTouchButtonInput *TouchButtonInput; _ = nextTouchButtonInput
             var gameKeyEvent *GameKeyEvent; _ = gameKeyEvent

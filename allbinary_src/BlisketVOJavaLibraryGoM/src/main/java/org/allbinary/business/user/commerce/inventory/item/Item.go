@@ -129,11 +129,11 @@ func NewItem_2() *Item {
 
 
 func (this *Item) SetData(itemHashMap *HashMap) {
-        this.Group = any(itemHashMap.Get(ShippingMethodData_GROUP)).(string)
-        this.Tax = any(itemHashMap.Get(OrderHistoryData_TAX)).(string)
-        this.ShippingType = any(itemHashMap.Get(ShippingMethodData_NAME)).(string)
-        this.ShippingCost = any(itemHashMap.Get(ShippingMethodData_COST)).(string)
-        this.ShippedDate = any(itemHashMap.Get(OrderHistoryData_SHIPPEDDATE)).(string)
+        this.Group = func() string { value := any(itemHashMap.Get(ShippingMethodData_GROUP)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Tax = func() string { value := any(itemHashMap.Get(OrderHistoryData_TAX)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.ShippingType = func() string { value := any(itemHashMap.Get(ShippingMethodData_NAME)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.ShippingCost = func() string { value := any(itemHashMap.Get(ShippingMethodData_COST)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.ShippedDate = func() string { value := any(itemHashMap.Get(OrderHistoryData_SHIPPEDDATE)); if value == nil { var zero string; return zero }; return value.(string) }()
         itemHashMap.Put(StreetAddressData_NAME, itemHashMap.Get(ShippingAddressData_NAME))
         itemHashMap.Put(StreetAddressData_STREET, itemHashMap.Get(ShippingAddressData_STREET))
         itemHashMap.Put(StreetAddressData_CITY, itemHashMap.Get(ShippingAddressData_CITY))

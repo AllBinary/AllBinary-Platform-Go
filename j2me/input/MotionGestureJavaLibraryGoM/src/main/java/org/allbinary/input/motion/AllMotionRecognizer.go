@@ -84,7 +84,7 @@ func (this *AllMotionRecognizer) ProcessStartMotionEvent(x int, y int, deviceId 
             this.TouchButtonProcessing = true
         }
         if !this.TouchButtonProcessing {
-            var point *CustomGPoint = any(AllMotionRecognizer_PointCircularPool.GetNextInstance()).(*CustomGPoint); _ = point
+            var point *CustomGPoint = func() *CustomGPoint { value := any(AllMotionRecognizer_PointCircularPool.GetNextInstance()); if value == nil { var zero *CustomGPoint; return zero }; return value.(*CustomGPoint) }(); _ = point
             point.SetX(x)
             point.SetY(y)
             this.MotionGestureRecognizer.ProcessPressedMotionEvent(point, deviceId, modifiers)
@@ -97,7 +97,7 @@ func (this *AllMotionRecognizer) ProcessEndMotionEvent(x int, y int, deviceId in
         if this.TouchButtonRecognizer.ReleaseTouchButtonInput(x, y, deviceId) {
         }
         if !this.TouchButtonProcessing {
-            var point *CustomGPoint = any(AllMotionRecognizer_PointCircularPool.GetNextInstance()).(*CustomGPoint); _ = point
+            var point *CustomGPoint = func() *CustomGPoint { value := any(AllMotionRecognizer_PointCircularPool.GetNextInstance()); if value == nil { var zero *CustomGPoint; return zero }; return value.(*CustomGPoint) }(); _ = point
             point.SetX(x)
             point.SetY(y)
             this.MotionGestureRecognizer.ProcessReleasedMotionEvent(point, deviceId, modifiers)
@@ -114,7 +114,7 @@ func (this *AllMotionRecognizer) ProcessDraggedMotionEvent(x int, y int, deviceI
             this.TouchButtonRecognizer.PressTouchButtonInput(x, y, deviceId)
         }
         if !this.TouchButtonProcessing {
-            var point *CustomGPoint = any(AllMotionRecognizer_PointCircularPool.GetNextInstance()).(*CustomGPoint); _ = point
+            var point *CustomGPoint = func() *CustomGPoint { value := any(AllMotionRecognizer_PointCircularPool.GetNextInstance()); if value == nil { var zero *CustomGPoint; return zero }; return value.(*CustomGPoint) }(); _ = point
             point.SetX(x)
             point.SetY(y)
             this.MotionGestureRecognizer.ProcessDraggedMotionEvent(point, deviceId, modifiers)
@@ -127,7 +127,7 @@ func (this *AllMotionRecognizer) ProcessMovedMotionEvent(x int, y int, deviceId 
         if x != this.LastX || y != this.LastY {
             this.LastX = x
             this.LastY = y
-            var point *CustomGPoint = any(AllMotionRecognizer_PointCircularPool.GetNextInstance()).(*CustomGPoint); _ = point
+            var point *CustomGPoint = func() *CustomGPoint { value := any(AllMotionRecognizer_PointCircularPool.GetNextInstance()); if value == nil { var zero *CustomGPoint; return zero }; return value.(*CustomGPoint) }(); _ = point
             point.SetX(x)
             point.SetY(y)
             this.MotionGestureRecognizer.ProcessMovedMotionEvent(point, deviceId, modifiers)
@@ -137,7 +137,7 @@ func (this *AllMotionRecognizer) ProcessMovedMotionEvent(x int, y int, deviceId 
 
 // throws Exception
 func (this *AllMotionRecognizer) ProcessScrolledMotionEvent(x int, y int, deviceId int, modifiers int) {
-        var point *CustomGPoint = any(AllMotionRecognizer_PointCircularPool.GetNextInstance()).(*CustomGPoint); _ = point
+        var point *CustomGPoint = func() *CustomGPoint { value := any(AllMotionRecognizer_PointCircularPool.GetNextInstance()); if value == nil { var zero *CustomGPoint; return zero }; return value.(*CustomGPoint) }(); _ = point
         point.SetX(x)
         point.SetY(y)
         this.MotionGestureRecognizer.ProcessScrolledMotionEvent(point, deviceId, modifiers)

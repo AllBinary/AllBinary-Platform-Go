@@ -70,7 +70,7 @@ func NewPaymentGatewayViewAbstract(transformInfoInterface TransformInfoInterface
     this := &PaymentGatewayViewAbstract{}
         this.TransformInfoHttpComposite = *NewTransformInfoHttpComposite(transformInfoInterface)
         this.initFields()
-        this.GetFormData(any(this.GetPageContext().GetRequest()).(*HttpServletRequest))
+        this.GetFormData(func() *HttpServletRequest { value := any(this.GetPageContext().GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }())
     return this
 }
 

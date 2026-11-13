@@ -59,48 +59,33 @@ func TimeUtil_GetInstance() *TimeUtil {
 }
 
 
-func (this *TimeUtil) SetCalendar_1(calendar *Calendar, yearString string, monthString string, dayString string, hourString string) {
-        var year int = int(int(yearString)); _ = year
-        var month int = int(int(monthString)); _ = month
-        var day int = int(int(dayString)); _ = day
-        var hour int = int(int(hourString)); _ = hour
+func (this *TimeUtil) SetCalendar(calendar *Calendar, yearString string, monthString string, dayString string, hourString string) {
+        var year int = int(Java_ParseInt(yearString)); _ = year
+        var month int = int(Java_ParseInt(monthString)); _ = month
+        var day int = int(Java_ParseInt(dayString)); _ = day
+        var hour int = int(Java_ParseInt(hourString)); _ = hour
         calendar.Set(year, month, day, hour, 0)
 }
 
-// Java overloads of TimeUtil.setCalendar
-func (this *TimeUtil) SetCalendar(args ...any) {
-    for pass := 0; pass < 2; pass++ {
-        if len(args) == 5 && Java_IsArg[*Calendar](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[string](args[2], pass) && Java_IsArg[string](args[3], pass) && Java_IsArg[string](args[4], pass) {
-            this.SetCalendar_1(Java_Arg[*Calendar](args[0]), Java_Arg[string](args[1]), Java_Arg[string](args[2]), Java_Arg[string](args[3]), Java_Arg[string](args[4]))
-            return
-        }
-        if len(args) == 7 && Java_IsArg[*Calendar](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[string](args[2], pass) && Java_IsArg[string](args[3], pass) && Java_IsArg[string](args[4], pass) && Java_IsArg[string](args[5], pass) && Java_IsArg[string](args[6], pass) {
-            this.SetCalendar_2(Java_Arg[*Calendar](args[0]), Java_Arg[string](args[1]), Java_Arg[string](args[2]), Java_Arg[string](args[3]), Java_Arg[string](args[4]), Java_Arg[string](args[5]), Java_Arg[string](args[6]))
-            return
-        }
-    }
-    panic("No Java overload of TimeUtil.setCalendar for the arguments")
-}
 
-
-func (this *TimeUtil) SetCalendar_2(calendar *Calendar, yearString string, monthString string, dayString string, hourString string, minuteString string, secondString string) {
-        var year int = int(int(yearString)); _ = year
-        var month int = int(int(monthString)); _ = month
-        var day int = int(int(dayString)); _ = day
-        var hour int = int(int(hourString)); _ = hour
-        var minute int = int(int(minuteString)); _ = minute
-        var second int = int(int(secondString)); _ = second
+func (this *TimeUtil) SetCalendarWithTime(calendar *Calendar, yearString string, monthString string, dayString string, hourString string, minuteString string, secondString string) {
+        var year int = int(Java_ParseInt(yearString)); _ = year
+        var month int = int(Java_ParseInt(monthString)); _ = month
+        var day int = int(Java_ParseInt(dayString)); _ = day
+        var hour int = int(Java_ParseInt(hourString)); _ = hour
+        var minute int = int(Java_ParseInt(minuteString)); _ = minute
+        var second int = int(Java_ParseInt(secondString)); _ = second
         calendar.Set(year, month, day, hour, minute, second)
 }
 
 
 func (this *TimeUtil) SetExpirationCalendar(calendar *Calendar, yearsString string, monthsString string, daysString string, hoursString string, minutesString string, secondsString string) {
-        var year int = calendar.Get(Calendar_YEAR) + int(int(yearsString)); _ = year
-        var month int = calendar.Get(Calendar_MONTH) + int(int(monthsString)); _ = month
-        var day int = calendar.Get(Calendar_DAY_OF_MONTH) + int(int(daysString)); _ = day
-        var hour int = calendar.Get(Calendar_HOUR) + int(int(hoursString)); _ = hour
-        var minute int = calendar.Get(Calendar_MINUTE) + int(int(minutesString)); _ = minute
-        var second int = calendar.Get(Calendar_SECOND) + int(int(secondsString)); _ = second
+        var year int = calendar.Get(Calendar_YEAR) + int(Java_ParseInt(yearsString)); _ = year
+        var month int = calendar.Get(Calendar_MONTH) + int(Java_ParseInt(monthsString)); _ = month
+        var day int = calendar.Get(Calendar_DAY_OF_MONTH) + int(Java_ParseInt(daysString)); _ = day
+        var hour int = calendar.Get(Calendar_HOUR) + int(Java_ParseInt(hoursString)); _ = hour
+        var minute int = calendar.Get(Calendar_MINUTE) + int(Java_ParseInt(minutesString)); _ = minute
+        var second int = calendar.Get(Calendar_SECOND) + int(Java_ParseInt(secondsString)); _ = second
         calendar.Set(year, month, day, hour, minute, second)
 }
 

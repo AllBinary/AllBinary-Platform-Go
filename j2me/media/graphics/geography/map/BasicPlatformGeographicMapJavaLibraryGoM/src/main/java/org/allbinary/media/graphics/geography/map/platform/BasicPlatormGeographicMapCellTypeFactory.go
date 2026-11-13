@@ -80,9 +80,9 @@ func NewBasicPlatormGeographicMapCellTypeFactory(tileTypeToTileIdsMap *ABHashtab
         var key string; _ = key
         var basicPlatormGeographicMapCellType *BasicPlatormGeographicMapCellType; _ = basicPlatormGeographicMapCellType
         for this.EnumerationUtil.HasMoreElements(enumeration) {
-            key = any(this.EnumerationUtil.NextElement(enumeration)).(string)
+            key = func() string { value := any(this.EnumerationUtil.NextElement(enumeration)); if value == nil { var zero string; return zero }; return value.(string) }()
             this.LogUtil.PutF(key, this, commonStrings.INIT)
-            idsWithTypeList = any(tileTypeToTileIdsMap.Get(key)).(IBasicArrayList)
+            idsWithTypeList = func() IBasicArrayList { value := any(tileTypeToTileIdsMap.Get(key)); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }()
             basicPlatormGeographicMapCellType = NewBasicPlatormGeographicMapCellType(idsWithTypeList)
             if (key == PLATFORM) {
                 BLOCK_CELL_TYPE = basicPlatormGeographicMapCellType

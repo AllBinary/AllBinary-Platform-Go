@@ -107,7 +107,7 @@ func NewTitleView_2(node *Node) *TitleView {
             this.Title = TitleView_NAME
         }
         if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
-            this.LogUtil.PutF("Title: " + fmt.Sprint(this.GetTitle()), this, "Consructor()")
+            this.LogUtil.PutF("Title: " + this.GetTitle(), this, "Consructor()")
         }
     return this
 }
@@ -130,7 +130,7 @@ func (this *TitleView) GetTitle() string {
 
 
 func (this *TitleView) GetFormData(hashMap *HashMap) {
-        this.Title = any(hashMap.Get(TitleData_GetInstance().TEXT)).(string)
+        this.Title = func() string { value := any(hashMap.Get(TitleData_GetInstance().TEXT)); if value == nil { var zero string; return zero }; return value.(string) }()
         if StringValidationUtil_GetInstance().IsEmpty(this.Title) {
             this.Title = TitleView_NAME
         }

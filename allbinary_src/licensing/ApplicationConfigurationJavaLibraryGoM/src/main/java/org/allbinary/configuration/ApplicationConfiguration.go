@@ -51,7 +51,7 @@ func ApplicationConfiguration_GetInstance() *ApplicationConfiguration {
         if ApplicationConfiguration_Instance == NullUtil_GetInstance().NULL_OBJECT {
             ApplicationConfiguration_Instance = NewApplicationConfiguration()
         }
-        return any(ApplicationConfiguration_Instance).(*ApplicationConfiguration)
+        return func() *ApplicationConfiguration { value := any(ApplicationConfiguration_Instance); if value == nil { var zero *ApplicationConfiguration; return zero }; return value.(*ApplicationConfiguration) }()
 }
 
 
@@ -74,7 +74,7 @@ func NewApplicationConfiguration() *ApplicationConfiguration {
             }
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }
@@ -115,7 +115,7 @@ func (this *ApplicationConfiguration) Read() {
 
 // throws Exception
 func (this *ApplicationConfiguration) Write() {
-        var closeable *Closeable = NullCloseable_NULL_CLOSEABLE; _ = closeable
+        var closeable Closeable = NullCloseable_NULL_CLOSEABLE; _ = closeable
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {

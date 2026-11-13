@@ -30,7 +30,7 @@ var _ = unicode.IsDigit
 
 type ABTextFieldItem struct {
     ABTextItem
-    Font Font
+    Font *Font
 }
 
 
@@ -39,7 +39,7 @@ func (this *ABTextFieldItem) initFields() {
 }
 
 
-func NewABTextFieldItem(canvas ICanvas, visitor IVisitor, label string, value string, maxSize int, layout int, altText string, font Font, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *ABTextFieldItem {
+func NewABTextFieldItem(canvas ICanvas, visitor IVisitor, label string, value string, maxSize int, layout int, altText string, font *Font, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *ABTextFieldItem {
     this := &ABTextFieldItem{}
         this.ABTextItem = *NewABTextItem(label, layout, altText, backgroundBasicColor, foregroundBasicColor)
         this.initFields()

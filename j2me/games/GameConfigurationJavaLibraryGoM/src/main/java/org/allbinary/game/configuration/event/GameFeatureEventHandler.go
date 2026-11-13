@@ -63,7 +63,7 @@ func GameFeatureEventHandler_GetInstance() *GameFeatureEventHandler {
 
 // throws Exception
 func (this *GameFeatureEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
-        var gameFeatureListenerInterface GameFeatureListenerInterface = (any(eventListenerInterface).(GameFeatureListenerInterface)); _ = gameFeatureListenerInterface
-        gameFeatureListenerInterface.OnGameFeatureChange(any(eventObject).(*GameFeatureEvent))
+        var gameFeatureListenerInterface GameFeatureListenerInterface = (func() GameFeatureListenerInterface { value := any(eventListenerInterface); if value == nil { var zero GameFeatureListenerInterface; return zero }; return value.(GameFeatureListenerInterface) }()); _ = gameFeatureListenerInterface
+        gameFeatureListenerInterface.OnGameFeatureChange(func() *GameFeatureEvent { value := any(eventObject); if value == nil { var zero *GameFeatureEvent; return zero }; return value.(*GameFeatureEvent) }())
 }
 

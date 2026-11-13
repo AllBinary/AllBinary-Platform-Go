@@ -63,7 +63,7 @@ func NewInterfaceCastProxy(anyType any) *InterfaceCastProxy {
 
 
 func InterfaceCastProxy_NewInstance(anyType any) any {
-        return Proxy_NewProxyInstance(reflect.TypeOf(anyType).GetClassLoader(), reflect.TypeOf(anyType).GetInterfaces(), NewInterfaceCastProxy(anyType))
+        return Proxy_NewProxyInstance(Java_GetClassLoader(reflect.TypeOf(anyType)), reflect.TypeOf(anyType).GetInterfaces(), NewInterfaceCastProxy(anyType))
 }
 
 

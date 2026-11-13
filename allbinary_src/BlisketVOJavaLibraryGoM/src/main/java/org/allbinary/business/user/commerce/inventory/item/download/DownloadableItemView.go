@@ -87,20 +87,20 @@ func (this *DownloadableItemView) ToXmlNode(document *Document) *Node {
         var hourDelta int = calendar.Get(Calendar_HOUR); _ = hourDelta
         var minuteDelta int = calendar.Get(Calendar_MINUTE); _ = minuteDelta
         var secondDelta int = calendar.Get(Calendar_SECOND); _ = secondDelta
-        hashMap.Put(DownloadItemData_VALID_TIME_YEARS, fmt.Sprint(yearDelta - year))
-        hashMap.Put(DownloadItemData_VALID_TIME_MONTHS, fmt.Sprint(monthDelta - month))
-        hashMap.Put(DownloadItemData_VALID_TIME_DAYS, fmt.Sprint(dayDelta - day))
-        hashMap.Put(DownloadItemData_VALID_TIME_HOURS, fmt.Sprint(hourDelta - hour))
-        hashMap.Put(DownloadItemData_VALID_TIME_MINUTES, fmt.Sprint(minuteDelta - minute))
-        hashMap.Put(DownloadItemData_VALID_TIME_SECONDS, fmt.Sprint(secondDelta - second))
+        hashMap.Put(DownloadItemData_VALID_TIME_YEARS, int(yearDelta - year))
+        hashMap.Put(DownloadItemData_VALID_TIME_MONTHS, int(monthDelta - month))
+        hashMap.Put(DownloadItemData_VALID_TIME_DAYS, int(dayDelta - day))
+        hashMap.Put(DownloadItemData_VALID_TIME_HOURS, int(hourDelta - hour))
+        hashMap.Put(DownloadItemData_VALID_TIME_MINUTES, int(minuteDelta - minute))
+        hashMap.Put(DownloadItemData_VALID_TIME_SECONDS, int(secondDelta - second))
         var keySet Set = hashMap.KeySet(); _ = keySet
         var node *Node = document.CreateElement(DownloadItemData_NAME); _ = node
         var stringUtil *StringUtil = StringUtil_GetInstance(); _ = stringUtil
         var nameArray []any = keySet.ToArray(); _ = nameArray
         var size int = len(nameArray); _ = size
         for index := int(0); index < size; index++ {
-            var name string = any(nameArray[index]).(string); _ = name
-            var value string = any(hashMap.Get(name)).(string); _ = value
+            var name string = func() string { value := any(nameArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = name
+            var value string = func() string { value := any(hashMap.Get(name)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = value
             value = stringUtil.GetNonNull(value)
             node.AppendChild(ModDomHelper_CreateNameValueNodes(document, name, value))
         }

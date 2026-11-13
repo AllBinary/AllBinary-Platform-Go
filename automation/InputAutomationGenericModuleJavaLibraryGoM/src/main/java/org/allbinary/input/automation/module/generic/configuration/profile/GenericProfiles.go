@@ -73,7 +73,7 @@ func NewGenericProfiles(fileName string) *GenericProfiles {
             var bytes []int8 = make([]int8, 100000); _ = bytes
             var idFile *FileInputStream = NewFileInputStream(fileName); _ = idFile
             var length int = idFile.Read(bytes); _ = length
-            var data string = string(bytes); _ = data
+            var data string = Java_StringFromBytes(bytes); _ = data
             var endIndex int = strings.LastIndex(data, string('>')); _ = endIndex
             var document *Document = DomDocumentHelper_Create(data[0:endIndex + 1]); _ = document
             var nodeList *NodeList = document.GetElementsByTagName(GenericProfilesData_NAME); _ = nodeList
@@ -113,7 +113,7 @@ func (this *GenericProfiles) GetDefaultListModelHelper() *DefaultListModelHelper
 
 // throws Exception
 func (this *GenericProfiles) Get(name string) *GenericProfile {
-        var genericProfile *GenericProfile = any(this.HashMap.Get(name)).(*GenericProfile); _ = genericProfile
+        var genericProfile *GenericProfile = func() *GenericProfile { value := any(this.HashMap.Get(name)); if value == nil { var zero *GenericProfile; return zero }; return value.(*GenericProfile) }(); _ = genericProfile
         if genericProfile == nil {
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
             this.LogUtil.PutF("No Generic Profile Named: " + name + " availability was: " + fmt.Sprint(this.HashMap), this, commonStrings.GET)
@@ -147,7 +147,7 @@ func (this *GenericProfiles) ToXmlNode(document *Document) *Node {
         var nameArray []any = set.ToArray(); _ = nameArray
         var size int = len(nameArray); _ = size
         for index := int(0); index < size; index++ {
-            var genericProfile *GenericProfile = any(this.HashMap.Get(any(nameArray[index]).(string))).(*GenericProfile); _ = genericProfile
+            var genericProfile *GenericProfile = func() *GenericProfile { value := any(this.HashMap.Get(func() string { value := any(nameArray[index]); if value == nil { var zero string; return zero }; return value.(string) }())); if value == nil { var zero *GenericProfile; return zero }; return value.(*GenericProfile) }(); _ = genericProfile
             node.AppendChild(genericProfile.ToXmlNode(document))
         }
         return node

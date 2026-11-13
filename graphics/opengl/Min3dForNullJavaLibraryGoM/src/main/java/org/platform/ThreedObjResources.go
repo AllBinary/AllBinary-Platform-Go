@@ -65,7 +65,7 @@ func ThreedObjResources_GetInstance() *ThreedObjResources {
 
 
 func (this *ThreedObjResources) Get(resourceName string) string {
-        var resourceName2 string = any(this.Hashtable.Get(resourceName)).(string); _ = resourceName2
+        var resourceName2 string = func() string { value := any(this.Hashtable.Get(resourceName)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = resourceName2
         if resourceName2 != "" {
             return resourceName2
         }

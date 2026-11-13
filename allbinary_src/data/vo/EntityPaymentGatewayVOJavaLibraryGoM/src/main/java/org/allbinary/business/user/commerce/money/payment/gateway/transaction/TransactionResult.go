@@ -94,7 +94,7 @@ func NewTransactionResult_1(result string) *TransactionResult {
             this.KeyValuePairs.PutAll(hashtable)
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }
@@ -157,7 +157,7 @@ func (this *TransactionResult) GetValues() IBasicArrayList {
         var valueVector IBasicArrayList = NewBasicArrayListD(); _ = valueVector
         var size int = keyVector.Size(); _ = size
         for i := int(0); i < size; i++ {
-            var key string = any(keyVector.Get(i)).(string); _ = key
+            var key string = func() string { value := any(keyVector.Get(i)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = key
             if this.KeyValuePairs.ContainsKey(key) {
                 valueVector.Add(this.KeyValuePairs.Get(key))
             } else {
@@ -170,106 +170,106 @@ func (this *TransactionResult) GetValues() IBasicArrayList {
 
 
 func (this *TransactionResult) GetPnRef() string {
-        return any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().PNREF))).(string)
+        return func() string { value := any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().PNREF))); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *TransactionResult) GetRespMsg() string {
-        return any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().RESPMSG))).(string)
+        return func() string { value := any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().RESPMSG))); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *TransactionResult) GetResult() string {
-        return any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().RESULT))).(string)
+        return func() string { value := any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().RESULT))); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *TransactionResult) GetScore() string {
-        return any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().SCORE))).(string)
+        return func() string { value := any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().SCORE))); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *TransactionResult) GetStatus() string {
-        return any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().STATUS))).(string)
+        return func() string { value := any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().STATUS))); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *TransactionResult) GetFraudCode() string {
-        return any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().FRAUDCODE))).(string)
+        return func() string { value := any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().FRAUDCODE))); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *TransactionResult) GetFraudMsg() string {
-        return any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().FRAUDMSG))).(string)
+        return func() string { value := any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().FRAUDMSG))); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *TransactionResult) GetOrigResult() string {
-        return any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().ORIGRESULT))).(string)
+        return func() string { value := any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().ORIGRESULT))); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *TransactionResult) GetAvsAddr() string {
-        return any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().AVSADDR))).(string)
+        return func() string { value := any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().AVSADDR))); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *TransactionResult) GetAvsZip() string {
-        return any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().AVSZIP))).(string)
+        return func() string { value := any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().AVSZIP))); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *TransactionResult) GetErrCode() string {
-        return any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().ERRCODE))).(string)
+        return func() string { value := any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().ERRCODE))); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *TransactionResult) GetException1() string {
-        return any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().EXCEPTION1))).(string)
+        return func() string { value := any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().EXCEPTION1))); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *TransactionResult) GetException2() string {
-        return any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().EXCEPTION2))).(string)
+        return func() string { value := any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().EXCEPTION2))); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *TransactionResult) GetException3() string {
-        return any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().EXCEPTION3))).(string)
+        return func() string { value := any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().EXCEPTION3))); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *TransactionResult) GetException4() string {
-        return any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().EXCEPTION4))).(string)
+        return func() string { value := any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().EXCEPTION4))); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *TransactionResult) GetException5() string {
-        return any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().EXCEPTION5))).(string)
+        return func() string { value := any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().EXCEPTION5))); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *TransactionResult) GetException6() string {
-        return any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().EXCEPTION6))).(string)
+        return func() string { value := any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().EXCEPTION6))); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *TransactionResult) GetException7() string {
-        return any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().EXCEPTION7))).(string)
+        return func() string { value := any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().EXCEPTION7))); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *TransactionResult) GetReason1() string {
-        return any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().REASON1))).(string)
+        return func() string { value := any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().REASON1))); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *TransactionResult) GetReason2() string {
-        return any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().REASON2))).(string)
+        return func() string { value := any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().REASON2))); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
 func (this *TransactionResult) GetReason3() string {
-        return any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().REASON3))).(string)
+        return func() string { value := any(this.KeyValuePairs.Get(fmt.Sprint(PaymentTransactionKeysFactory_GetInstance().REASON3))); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 

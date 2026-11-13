@@ -98,7 +98,7 @@ func (this *BasicPersitance) DeleteRecoreStore(abeClientInformation AbeClientInf
 func (this *BasicPersitance) DeleteAll(abeClientInformation AbeClientInformationInterface) {
         var size int = this.IdList.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var integer int = any(this.IdList.BasicArrayList_().ObjectArray[index]).(int); _ = integer
+            var integer int = func() int { value := any(this.IdList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero int; return zero }; return value.(int) }(); _ = integer
             this.Delete(abeClientInformation, int(integer))
         }
         this.Clear()

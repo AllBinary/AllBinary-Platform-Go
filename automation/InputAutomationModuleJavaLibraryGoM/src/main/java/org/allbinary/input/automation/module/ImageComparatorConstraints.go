@@ -102,7 +102,7 @@ func (this *ImageComparatorConstraints) IsCollisionWithAvoidRectangles_1(rectang
         var avoidVector IBasicArrayList = this.GetAvoidVector(); _ = avoidVector
         var size int = avoidVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var avoidRectangle *Rectangle = any(avoidVector.Get(index)).(*Rectangle); _ = avoidRectangle
+            var avoidRectangle *Rectangle = func() *Rectangle { value := any(avoidVector.Get(index)); if value == nil { var zero *Rectangle; return zero }; return value.(*Rectangle) }(); _ = avoidRectangle
             if RectangleCollisionUtil_IsCollision(avoidRectangle, rectangle) {
                 isCollsionWithAvoidRectangles = true
             }
@@ -129,7 +129,7 @@ func (this *ImageComparatorConstraints) IsCollisionWithAvoidRectangles_2(point I
         var avoidVector IBasicArrayList = this.GetAvoidVector(); _ = avoidVector
         var size int = avoidVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var avoidRectangle *Rectangle = any(avoidVector.Get(index)).(*Rectangle); _ = avoidRectangle
+            var avoidRectangle *Rectangle = func() *Rectangle { value := any(avoidVector.Get(index)); if value == nil { var zero *Rectangle; return zero }; return value.(*Rectangle) }(); _ = avoidRectangle
             if RectangleCollisionUtil_IsCollision(avoidRectangle, point) {
                 isCollsionWithAvoidRectangles = true
                 break
@@ -175,7 +175,7 @@ func (this *ImageComparatorConstraints) Log() {
         var avoidVector IBasicArrayList = this.GetAvoidVector(); _ = avoidVector
         var size int = avoidVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var avoidRectangle *Rectangle = any(avoidVector.Get(index)).(*Rectangle); _ = avoidRectangle
+            var avoidRectangle *Rectangle = func() *Rectangle { value := any(avoidVector.Get(index)); if value == nil { var zero *Rectangle; return zero }; return value.(*Rectangle) }(); _ = avoidRectangle
             this.LogUtil.PutF("Avoid Rectangle: " + fmt.Sprint(avoidRectangle), this, "log")
         }
 }

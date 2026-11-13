@@ -71,9 +71,9 @@ func (this *MotionEventFactory) GetInstance() IAllBinaryEventObject {
         var inputFactory *InputFactory = InputFactory_GetInstance(); _ = inputFactory
         var input IInput = inputFactory.GetInstanceById(Java_PostIncrement(&MotionEventFactory_Index)); _ = input
         if input == inputFactory.NO_INPUT {
-            return NewMotionGestureEvent(this.Source, this.Id, any(TouchMotionGestureFactory_GetInstance().NO_MOTION).(*MotionGestureInput))
+            return NewMotionGestureEvent(this.Source, this.Id, func() *MotionGestureInput { value := any(TouchMotionGestureFactory_GetInstance().NO_MOTION); if value == nil { var zero *MotionGestureInput; return zero }; return value.(*MotionGestureInput) }())
         } else {
-            return NewMotionGestureEvent(this.Source, this.Id, any(input).(*MotionGestureInput))
+            return NewMotionGestureEvent(this.Source, this.Id, func() *MotionGestureInput { value := any(input); if value == nil { var zero *MotionGestureInput; return zero }; return value.(*MotionGestureInput) }())
         }
 }
 

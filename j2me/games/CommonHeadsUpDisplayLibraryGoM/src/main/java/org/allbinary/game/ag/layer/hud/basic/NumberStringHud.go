@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type NumberStringHud struct {
     BasicHud
@@ -107,7 +107,7 @@ func NewNumberStringHud(prependString string, max_ int, location int, direction 
 
 
 func (this *NumberStringHud) UpdateMeasurement(graphics IGraphics) {
-        var font Font = graphics.GetFont(); _ = font
+        var font *Font = graphics.GetFont(); _ = font
         this.Offset = font.StringWidth(this.PrependString) + MyFontProcessor_DefaultCharWidth(font)
         this.BasicHud.UpdateMeasurement(graphics)
 }

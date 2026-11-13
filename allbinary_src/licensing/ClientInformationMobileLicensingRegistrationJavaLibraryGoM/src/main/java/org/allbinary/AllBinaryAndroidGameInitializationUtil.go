@@ -56,7 +56,8 @@ func AllBinaryAndroidGameInitializationUtil_Init() {
         var resourceUtil *ResourceUtil = ResourceUtil_GetInstance(); _ = resourceUtil
         var androidResources *AndroidResources = AndroidResources_GetInstance(); _ = androidResources
         var licenseInitInfoUtil *LicenseInitInfoUtil = LicenseInitInfoUtil_GetInstance(); _ = licenseInitInfoUtil
-        resourceUtil.AddResource(licenseInitInfoUtil.INITFILENAME, fmt.Sprint(androidResources.Raw.Licenseinitdata))
-        resourceUtil.AddResource(PartnerIdentifierFileUtil_GetInstance().FILE_NAME, fmt.Sprint(androidResources.Raw.Partner))
+        resourceUtil.AddResource(licenseInitInfoUtil.INITFILENAME, int(androidResources.Raw.Licenseinitdata))
+        resourceUtil.AddResource(PartnerIdentifierFileUtil_GetInstance().FILE_NAME, int(androidResources.Raw.Partner))
+        resourceUtil.AddResource(licenseInitInfoUtil.ABOUT, int(androidResources.Raw.About))
 }
 

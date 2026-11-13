@@ -127,7 +127,7 @@ func OrderedIntArrayPermutationUtil_Main(args []string) {
         var permutationVisitor IIntPermutationVisitor = NewIntPermutationVisitor(data); _ = permutationVisitor
         var ORIGINAL_DATA_LABEL string = "Original Data: "; _ = ORIGINAL_DATA_LABEL
         fmt.Print(ORIGINAL_DATA_LABEL)
-        permutationVisitor.Print(data)
+        permutationVisitor.Print(data, NewStringMaker())
         OrderedIntArrayPermutationUtil_GetInstance().Generate(data, permutationVisitor)
 }
 

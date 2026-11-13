@@ -77,7 +77,7 @@ func (this *StoreAdminUserEmailEventHandlerSingletons) GetInstance(userEmailEven
         if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
             this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.GET_INSTANCE)
         }
-        var userEmailEventHandler *UserEmailEventHandler = any(this.UserEmailEventHandlerHashMap.Get(userEmailEventNameData)).(*UserEmailEventHandler); _ = userEmailEventHandler
+        var userEmailEventHandler *UserEmailEventHandler = func() *UserEmailEventHandler { value := any(this.UserEmailEventHandlerHashMap.Get(userEmailEventNameData)); if value == nil { var zero *UserEmailEventHandler; return zero }; return value.(*UserEmailEventHandler) }(); _ = userEmailEventHandler
         if userEmailEventHandler == nil {
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
                 this.LogUtil.PutF("Creating New Named UserEmailEventHandler", this, this.CommonStrings.GET_INSTANCE)

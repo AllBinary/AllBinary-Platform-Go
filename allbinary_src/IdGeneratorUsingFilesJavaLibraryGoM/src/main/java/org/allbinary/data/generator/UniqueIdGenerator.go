@@ -126,7 +126,7 @@ func (this *UniqueIdGenerator) GetNext() string {
             StreamUtil_GetInstance().Close(idData)
             StreamUtil_GetInstance().Close(idOutData)
             }()
-            var idFile IAbFileInputStream = NewAbFileInputStream(this.NewFile); _ = idFile
+            var idFile IAbFileInputStream = AbFileInputStream_CreateFromAbFile(this.NewFile); _ = idFile
             idData = NewAbDataInputStream(idFile)
             this.Id = idData.ReadLong()
             var idOutFile *AbFileOutputStream = AbFileOutputStream_CreateFromAbFile(this.NewFile); _ = idOutFile

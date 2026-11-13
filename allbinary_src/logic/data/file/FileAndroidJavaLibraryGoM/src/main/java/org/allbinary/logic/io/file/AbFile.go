@@ -159,12 +159,12 @@ func (this *AbFile) CanWrite() bool {
 
 
 func (this *AbFile) Exists() bool {
-        return File_Exists()
+        return this.File.Exists()
 }
 
 
 func (this *AbFile) IsDirectory() bool {
-        return File_IsDirectory()
+        return this.File.IsDirectory()
 }
 
 
@@ -196,7 +196,7 @@ func (this *AbFile) CreateNewFile() bool {
 
 // throws IOException
 func (this *AbFile) Delete() bool {
-        return File_Delete()
+        return this.File.Delete()
 }
 
 
@@ -206,27 +206,27 @@ func (this *AbFile) DeleteOnExit() {
 
 
 func (this *AbFile) List() []string {
-        return File_List()
+        return this.File.List()
 }
 
 
-func (this *AbFile) ListWithFilter(filter *FilenameFilter) []string {
-        return File_List(filter)
+func (this *AbFile) ListWithFilter(filter FilenameFilter) []string {
+        return this.File.List(filter)
 }
 
 
 func (this *AbFile) ListFiles() []any {
-        return any(this.File.ListFiles()).([]any)
+        return func() []any { value := any(this.File.ListFiles()); if value == nil { var zero []any; return zero }; return value.([]any) }()
 }
 
 
-func (this *AbFile) ListFilesFileNameFilter(filter *FilenameFilter) []any {
-        return any(this.File.ListFiles(filter)).([]any)
+func (this *AbFile) ListFilesFileNameFilter(filter FilenameFilter) []any {
+        return func() []any { value := any(this.File.ListFiles(filter)); if value == nil { var zero []any; return zero }; return value.([]any) }()
 }
 
 
-func (this *AbFile) ListFilesFileFilter(filter *FileFilter) []any {
-        return any(this.File.ListFiles(filter)).([]any)
+func (this *AbFile) ListFilesFileFilter(filter FileFilter) []any {
+        return func() []any { value := any(this.File.ListFiles(filter)); if value == nil { var zero []any; return zero }; return value.([]any) }()
 }
 
 

@@ -45,7 +45,7 @@ var _ = unicode.IsDigit
 type Group struct {
     Name string
     TeamId int16
-    String string
+    String_ string
 }
 
 // Implements GroupInterface
@@ -54,7 +54,7 @@ type Group struct {
 func (this *Group) initFields() {
     this.Name = StringUtil_GetInstance().EMPTY_STRING
     
-    this.String = StringUtil_GetInstance().EMPTY_STRING
+    this.String_ = StringUtil_GetInstance().EMPTY_STRING
 }
 
 
@@ -80,7 +80,7 @@ func (this *Group) SetName(name string) {
         stringBuffer.Append(this.Name)
         stringBuffer.Append(groupCommonFactory.ID_LABEL)
         stringBuffer.Appendshort(this.TeamId)
-        this.String = fmt.Sprint(stringBuffer)
+        this.String_ = fmt.Sprint(stringBuffer)
 }
 
 
@@ -90,7 +90,7 @@ func (this *Group) GetGroupId() int16 {
 
 
 func (this *Group) ToString() string {
-        return this.String
+        return this.String_
 }
 
 func (this *Group) String() string {

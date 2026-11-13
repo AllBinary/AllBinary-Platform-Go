@@ -76,7 +76,7 @@ func (this *TsUtil) HashCode(anyType any) int {
 
 // throws InterruptedException
 func (this *TsUtil) WaitFor(any_ any, timeoutMillis int64) {
-        var anyType any = any(any_).(any); _ = anyType
+        var anyType any = func() any { value := any(any_); if value == nil { var zero any; return zero }; return value.(any) }(); _ = anyType
         Java_Wait(anyType, int64(timeoutMillis))
 }
 

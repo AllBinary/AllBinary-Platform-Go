@@ -91,16 +91,16 @@ func AllBinaryMediaManager_Shutdown(soundsFactoryInterface SoundsFactoryInterfac
         if soundsFactoryInterface.IsInitialized() {
             NewSounds(soundsFactoryInterface).StopAll()
             var soundInterfaceArray []ISound = soundsFactoryInterface.GetSoundInterfaceArray(); _ = soundInterfaceArray
-            var player *Player; _ = player
-            var player2 *Player; _ = player2
+            var player Player; _ = player
+            var player2 Player; _ = player2
             var androidMediaPlayerWrapper *AndroidMediaPlayerWrapper; _ = androidMediaPlayerWrapper
             for i := int(0); i < len(soundInterfaceArray); i++ {
                 if soundInterfaceArray[i] != nil {
                     player = soundInterfaceArray[i].GetPlayerP()
                     if player != nil {
-                        player2 = (any(player).(*PlayerComposite)).GetPlayerP()
+                        player2 = (func() *PlayerComposite { value := any(player); if value == nil { var zero *PlayerComposite; return zero }; return value.(*PlayerComposite) }()).GetPlayerP()
                         if func() bool { _, ok := any(player2).(*AndroidMediaPlayerWrapper); return ok }() {
-                            androidMediaPlayerWrapper = any(player2).(*AndroidMediaPlayerWrapper)
+                            androidMediaPlayerWrapper = func() *AndroidMediaPlayerWrapper { value := any(player2); if value == nil { var zero *AndroidMediaPlayerWrapper; return zero }; return value.(*AndroidMediaPlayerWrapper) }()
                             MediaPlayerUtil_GetInstance().WaitForMediaPlayer(androidMediaPlayerWrapper.GetMediaPlayer())
                         } else {
                             panic(errors.New(fmt.Sprint("Unknown Property Player: " + reflect.TypeOf(player).String())))
@@ -118,11 +118,11 @@ func AllBinaryMediaManager_Shutdown(soundsFactoryInterface SoundsFactoryInterfac
 
 
 // throws Exception
-func AllBinaryMediaManager_CreatePlayer(resource string) *Player {
+func AllBinaryMediaManager_CreatePlayer(resource string) Player {
         AllBinaryMediaManager_MostUsedTotal++
         var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
         if Features_GetInstance().IsFeature(GameFeatureFactory_GetInstance().SOUND) {
-            if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Player) {
+            if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Player) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
@@ -143,7 +143,7 @@ func AllBinaryMediaManager_CreatePlayer(resource string) *Player {
 
 
 // throws IOException, MediaException
-func AllBinaryMediaManager_CreatePlayerFromInputStream(stream IInputStream, type_ string) *Player {
+func AllBinaryMediaManager_CreatePlayerFromInputStream(stream IInputStream, type_ string) Player {
         panic(errors.New(fmt.Sprint("No Input Stream Player")))
 }
 

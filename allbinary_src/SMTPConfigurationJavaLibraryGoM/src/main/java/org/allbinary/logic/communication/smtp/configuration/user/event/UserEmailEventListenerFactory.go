@@ -58,7 +58,7 @@ func UserEmailEventListenerFactory_GetInstance(abeClientInformation AbeClientInf
         var params []any = make([]any, 1); _ = params
         var classes []reflect.Type = make([]reflect.Type, 1); _ = classes
         classes[0] = reflect.TypeOf((*UserInterface)(nil)).Elem()
-        params[0] = any(userInterface).(any)
-        return any(AbeFactory_GetInstance().GetInstance(abeClientInformation, userEmailEventConfigurationInterface.GetEventListenerClassPath(), classes, params)).(UserEmailEventListenerInterface)
+        params[0] = func() any { value := any(userInterface); if value == nil { var zero any; return zero }; return value.(any) }()
+        return func() UserEmailEventListenerInterface { value := any(AbeFactory_GetInstance().GetInstance(abeClientInformation, userEmailEventConfigurationInterface.GetEventListenerClassPath(), classes, params)); if value == nil { var zero UserEmailEventListenerInterface; return zero }; return value.(UserEmailEventListenerInterface) }()
 }
 

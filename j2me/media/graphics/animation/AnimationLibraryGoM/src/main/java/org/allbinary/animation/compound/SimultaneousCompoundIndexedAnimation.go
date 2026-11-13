@@ -65,20 +65,20 @@ func NewSimultaneousCompoundIndexedAnimation(animationInterfaceArray []IAnimatio
 func (this *SimultaneousCompoundIndexedAnimation) SetFrame(frameIndex int) {
         var indexedAnimation IIndexedAnimation; _ = indexedAnimation
         for index := int(len(this.AnimationInterfaceArray)); Java_PreDecrement(&index) >= 0;  {
-            indexedAnimation = any(this.AnimationInterfaceArray[index]).(IIndexedAnimation)
+            indexedAnimation = func() IIndexedAnimation { value := any(this.AnimationInterfaceArray[index]); if value == nil { var zero IIndexedAnimation; return zero }; return value.(IIndexedAnimation) }()
             indexedAnimation.SetFrame(frameIndex)
         }
 }
 
 
 func (this *SimultaneousCompoundIndexedAnimation) GetFrame() int {
-        var indexedAnimation IIndexedAnimation = any(this.AnimationInterfaceArray[0]).(IIndexedAnimation); _ = indexedAnimation
+        var indexedAnimation IIndexedAnimation = func() IIndexedAnimation { value := any(this.AnimationInterfaceArray[0]); if value == nil { var zero IIndexedAnimation; return zero }; return value.(IIndexedAnimation) }(); _ = indexedAnimation
         return indexedAnimation.GetFrame()
 }
 
 
 func (this *SimultaneousCompoundIndexedAnimation) GetSize() int {
-        var indexedAnimation IIndexedAnimation = any(this.AnimationInterfaceArray[0]).(IIndexedAnimation); _ = indexedAnimation
+        var indexedAnimation IIndexedAnimation = func() IIndexedAnimation { value := any(this.AnimationInterfaceArray[0]); if value == nil { var zero IIndexedAnimation; return zero }; return value.(IIndexedAnimation) }(); _ = indexedAnimation
         return indexedAnimation.GetSize()
 }
 
@@ -86,7 +86,7 @@ func (this *SimultaneousCompoundIndexedAnimation) GetSize() int {
 func (this *SimultaneousCompoundIndexedAnimation) PreviousFrame() {
         var indexedAnimation IIndexedAnimation; _ = indexedAnimation
         for index := int(len(this.AnimationInterfaceArray)); Java_PreDecrement(&index) >= 0;  {
-            indexedAnimation = any(this.AnimationInterfaceArray[index]).(IIndexedAnimation)
+            indexedAnimation = func() IIndexedAnimation { value := any(this.AnimationInterfaceArray[index]); if value == nil { var zero IIndexedAnimation; return zero }; return value.(IIndexedAnimation) }()
             indexedAnimation.PreviousFrame()
         }
 }

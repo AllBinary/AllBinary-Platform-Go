@@ -53,10 +53,10 @@ func NewBasicFileFilterUtil() *BasicFileFilterUtil {
 }
 
 
-func BasicFileFilterUtil_GetInstance(extension string) *FileFilter {
+func BasicFileFilterUtil_GetInstance(extension string) FileFilter {
         var vector IBasicArrayList = NewBasicArrayListD(); _ = vector
         vector.Add(extension)
         var includeFileExtensionsBooleanFileVisitor IIncludeFileExtensionsBooleanFileVisitor = NewIncludeFileExtensionsBooleanFileVisitor(vector); _ = includeFileExtensionsBooleanFileVisitor
-        return any(NewVisitorFileFilter(includeFileExtensionsBooleanFileVisitor)).(*FileFilter)
+        return func() FileFilter { value := any(NewVisitorFileFilter(includeFileExtensionsBooleanFileVisitor)); if value == nil { var zero FileFilter; return zero }; return value.(FileFilter) }()
 }
 

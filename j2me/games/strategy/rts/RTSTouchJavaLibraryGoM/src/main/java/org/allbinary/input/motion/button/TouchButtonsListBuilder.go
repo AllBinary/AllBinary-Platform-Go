@@ -76,7 +76,7 @@ func (this *TouchButtonsListBuilder) AddList(list IBasicArrayList) {
         var size int = this.BaseTouchInputList.Size(); _ = size
         var baseTouchInput IBaseTouchInput; _ = baseTouchInput
         for index := int(0); index < size; index++ {
-            baseTouchInput = any(this.BaseTouchInputList.Get(index)).(IBaseTouchInput)
+            baseTouchInput = func() IBaseTouchInput { value := any(this.BaseTouchInputList.Get(index)); if value == nil { var zero IBaseTouchInput; return zero }; return value.(IBaseTouchInput) }()
             list.AddAllList(baseTouchInput.GetList())
         }
 }

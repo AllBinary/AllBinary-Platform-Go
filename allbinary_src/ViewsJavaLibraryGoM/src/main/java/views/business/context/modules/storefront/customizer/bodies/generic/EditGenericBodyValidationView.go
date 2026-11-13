@@ -119,3 +119,9 @@ func (this *EditGenericBodyValidationView) ToValidationInfoNode(document *Docume
         return nil
 }
 
+
+// throws Exception
+func (this *EditGenericBodyValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.GenericBodyCustomizerView.GetTransformInfoInterface()
+}
+

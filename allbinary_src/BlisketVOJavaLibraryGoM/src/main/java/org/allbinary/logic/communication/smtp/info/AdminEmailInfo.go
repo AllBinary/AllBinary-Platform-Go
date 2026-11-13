@@ -68,7 +68,7 @@ func NewAdminEmailInfo(subject string, textBody string) *AdminEmailInfo {
 
 // throws Exception
 func (this *AdminEmailInfo) Init() {
-        var adminConfigurationInterface AdminConfigurationInterface = any(NewAdminConfiguration()).(AdminConfigurationInterface); _ = adminConfigurationInterface
+        var adminConfigurationInterface AdminConfigurationInterface = func() AdminConfigurationInterface { value := any(NewAdminConfiguration()); if value == nil { var zero AdminConfigurationInterface; return zero }; return value.(AdminConfigurationInterface) }(); _ = adminConfigurationInterface
         var contextConfigurationInterface ContextConfigurationInterface = adminConfigurationInterface.GetContextConfigurationInterface(); _ = contextConfigurationInterface
         var emailServerConfigurationInterface EmailServerConfigurationInterface = contextConfigurationInterface.GetEmailServerConfigurationInterface(); _ = emailServerConfigurationInterface
         this.SetEmailServerConfigurationInterface(emailServerConfigurationInterface)

@@ -57,6 +57,16 @@ type AllBinaryLayer struct {
 type IAllBinaryLayer interface {
     ILayer
     AllBinaryLayer_() *AllBinaryLayer
+    SetPosition(x int, y int, z int)
+    MoveDXYZ(dx int, dy int, dz int)
+    GetXP() int
+    GetYP() int
+    GetZP() int
+    GetWidth() int
+    GetHeight() int
+    SetVisible(visible bool)
+    IsVisible() bool
+    Paint(graphics IGraphics)
     OnChangeEvent(layerManagerEvent *ViewPositionEvent)
     PaintThreed(graphics IGraphics)
     GetX2() int
@@ -103,11 +113,7 @@ func NewAllBinaryLayer(name string, rectangle *Rectangle, viewPosition IViewPosi
         this.Layer = *NewLayer(rectangle.GetWidth(), rectangle.GetHeight())
         this.initFields()
         var localName string; _ = localName
-        if name == "" {
-            localName = reflect.TypeOf(this).String()
-        } else {
-            localName = fmt.Sprint(NewStringMaker().Append(name).Append(CommonSeps_GetInstance().COLON).Append(strconv.FormatInt(int64(TsUtil_GetInstance().HashCode(this)), 16)))
-        }
+        localName = fmt.Sprint(NewStringMaker().Append(name).Append(CommonSeps_GetInstance().COLON).Append(strconv.FormatInt(int64(TsUtil_GetInstance().HashCode(this)), 16)))
         this.Name = localName
         var point IGPoint = rectangle.GetPoint(); _ = point
         this.SetPosition(point.GetX(), point.GetY(), point.GetZ())
@@ -116,6 +122,56 @@ func NewAllBinaryLayer(name string, rectangle *Rectangle, viewPosition IViewPosi
         this.ViewPosition = viewPosition
         this.ViewPosition.SetAllbinaryLayer(this)
     return this
+}
+
+
+func (this *AllBinaryLayer) SetPosition(x int, y int, z int) {
+        this.Layer.SetPosition(x, y, z)
+}
+
+
+func (this *AllBinaryLayer) MoveDXYZ(dx int, dy int, dz int) {
+        this.Layer.MoveDXYZ(dx, dy, dz)
+}
+
+
+func (this *AllBinaryLayer) GetXP() int {
+        return this.Layer.GetXP()
+}
+
+
+func (this *AllBinaryLayer) GetYP() int {
+        return this.Layer.GetYP()
+}
+
+
+func (this *AllBinaryLayer) GetZP() int {
+        return this.Layer.GetZP()
+}
+
+
+func (this *AllBinaryLayer) GetWidth() int {
+        return this.Layer.GetWidth()
+}
+
+
+func (this *AllBinaryLayer) GetHeight() int {
+        return this.Layer.GetHeight()
+}
+
+
+func (this *AllBinaryLayer) SetVisible(visible bool) {
+        this.Layer.SetVisible(visible)
+}
+
+
+func (this *AllBinaryLayer) IsVisible() bool {
+        return this.Layer.IsVisible()
+}
+
+
+func (this *AllBinaryLayer) Paint(graphics IGraphics) {
+        this.Layer.Paint(graphics)
 }
 
 

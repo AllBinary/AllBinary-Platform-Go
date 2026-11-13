@@ -69,11 +69,7 @@ func NewHighScoreTextBox(highScoresFactoryInterface HighScoresFactoryInterface, 
         var operatingSystemInterface IGenericOperatingSystem = OperatingSystemFactory_GetInstance().GetOperatingSystemInstance(); _ = operatingSystemInterface
         if operatingSystemInterface.IsOverScan() {
             var username string = InApplicationPurchaseFactory_GetInstance().GetUserName(); _ = username
-            if username != "" {
-                this.GetTextFieldItem().SetString(username)
-            } else {
-                this.GetTextFieldItem().SetString("NoGamerInfo")
-            }
+            this.GetTextFieldItem().SetString(username)
         }
     return this
 }

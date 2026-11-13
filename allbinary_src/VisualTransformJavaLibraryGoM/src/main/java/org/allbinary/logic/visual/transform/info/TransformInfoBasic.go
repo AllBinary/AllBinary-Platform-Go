@@ -205,3 +205,18 @@ func (this *TransformInfoBasic) ToHashMap() *HashMap {
         return nil
 }
 
+
+func (this *TransformInfoBasic) GetWeblisketSession() WeblisketSessionInterface {
+        return this.AbContext.GetWeblisketSession()
+}
+
+
+func (this *TransformInfoBasic) GetPageContext() *PageContext {
+        return this.AbContext.GetPageContext()
+}
+
+
+func (this *TransformInfoBasic) GetPropertiesHashMap() *HashMap {
+        return this.AbContext.GetPropertiesHashMap()
+}
+

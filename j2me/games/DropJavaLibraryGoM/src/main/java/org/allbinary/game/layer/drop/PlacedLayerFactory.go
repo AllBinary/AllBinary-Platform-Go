@@ -64,7 +64,7 @@ func (this *PlacedLayerFactory) GetSize() int {
 
 
 func (this *PlacedLayerFactory) GetRandomInstance() AllBinaryLayerFactoryInterface {
-        return any(this.BasicArrayListUtil.GetRandom(this.List)).(AllBinaryLayerFactoryInterface)
+        return func() AllBinaryLayerFactoryInterface { value := any(this.BasicArrayListUtil.GetRandom(this.List)); if value == nil { var zero AllBinaryLayerFactoryInterface; return zero }; return value.(AllBinaryLayerFactoryInterface) }()
 }
 
 

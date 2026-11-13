@@ -188,7 +188,7 @@ func (this *GeographicMapTopViewGameLayerBehavior2) GetGeographicMapCellPosition
 // throws Exception
 func (this *GeographicMapTopViewGameLayerBehavior2) MoveAndLand(geographicMapInterfaceArray []IBasicGeographicMap, geographicMapCellTypeArray []IGeographicMapCellType, geographicMapCellPosition IGeographicMapCellPosition, velocityProperties *VelocityProperties, layer IAllBinaryLayer, x int, y int) {
         if geographicMapCellPosition != SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION {
-            var topViewCharacterInterface TopViewCharacterInterface = (any(layer).(TopViewCharacterInterface)); _ = topViewCharacterInterface
+            var topViewCharacterInterface TopViewCharacterInterface = (func() TopViewCharacterInterface { value := any(layer); if value == nil { var zero TopViewCharacterInterface; return zero }; return value.(TopViewCharacterInterface) }()); _ = topViewCharacterInterface
             topViewCharacterInterface.TerrainMove(geographicMapInterfaceArray, geographicMapCellTypeArray, x, y)
         } else {
         }
@@ -216,13 +216,13 @@ func (this *GeographicMapTopViewGameLayerBehavior2) Left(geographicMapInterfaceA
             var hasSolidBlock bool = this.HasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray); _ = hasSolidBlock
             if hasSolidBlock {
                 if this.AutoStepBlocks {
-                    var topViewCharacterInterface TopViewCharacterInterface = (any(layer).(TopViewCharacterInterface)); _ = topViewCharacterInterface
+                    var topViewCharacterInterface TopViewCharacterInterface = (func() TopViewCharacterInterface { value := any(layer); if value == nil { var zero TopViewCharacterInterface; return zero }; return value.(TopViewCharacterInterface) }()); _ = topViewCharacterInterface
                     topViewCharacterInterface.Leftp()
                 } else {
                     velocityProperties.GetVelocityXBasicDecimalP().Setint(0)
                 }
             } else {
-                var topViewCharacterInterface TopViewCharacterInterface = (any(layer).(TopViewCharacterInterface)); _ = topViewCharacterInterface
+                var topViewCharacterInterface TopViewCharacterInterface = (func() TopViewCharacterInterface { value := any(layer); if value == nil { var zero TopViewCharacterInterface; return zero }; return value.(TopViewCharacterInterface) }()); _ = topViewCharacterInterface
                 topViewCharacterInterface.Leftp()
             }
         }
@@ -238,13 +238,13 @@ func (this *GeographicMapTopViewGameLayerBehavior2) Right(geographicMapInterface
             var hasSolidBlock bool = this.HasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray); _ = hasSolidBlock
             if hasSolidBlock {
                 if this.AutoStepBlocks {
-                    var topViewCharacterInterface TopViewCharacterInterface = (any(layer).(TopViewCharacterInterface)); _ = topViewCharacterInterface
+                    var topViewCharacterInterface TopViewCharacterInterface = (func() TopViewCharacterInterface { value := any(layer); if value == nil { var zero TopViewCharacterInterface; return zero }; return value.(TopViewCharacterInterface) }()); _ = topViewCharacterInterface
                     topViewCharacterInterface.Rightp()
                 } else {
                     velocityProperties.GetVelocityXBasicDecimalP().Setint(0)
                 }
             } else {
-                var topViewCharacterInterface TopViewCharacterInterface = (any(layer).(TopViewCharacterInterface)); _ = topViewCharacterInterface
+                var topViewCharacterInterface TopViewCharacterInterface = (func() TopViewCharacterInterface { value := any(layer); if value == nil { var zero TopViewCharacterInterface; return zero }; return value.(TopViewCharacterInterface) }()); _ = topViewCharacterInterface
                 topViewCharacterInterface.Rightp()
             }
         }

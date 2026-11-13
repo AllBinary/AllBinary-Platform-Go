@@ -104,7 +104,7 @@ func (this *ABVector[E]) LastElement() IE {
 }
 
 
-func (this *ABVector[E]) SetElementAt(obj IE, index int) {
+func (this *ABVector[E]) SetElementAt_Java(obj IE, index int) {
         this.Vector.SetElementAt(obj, index)
 }
 
@@ -114,12 +114,12 @@ func (this *ABVector[E]) RemoveElementAt(index int) {
 }
 
 
-func (this *ABVector[E]) AddElement(obj IE) {
+func (this *ABVector[E]) AddElement_Java(obj IE) {
         this.Vector.AddElement(obj)
 }
 
 
-func (this *ABVector[E]) InsertElementAt(obj IE, index int) {
+func (this *ABVector[E]) InsertElementAt_Java(obj IE, index int) {
         this.Vector.InsertElementAt(obj, index)
 }
 
@@ -160,7 +160,8 @@ func (this *ABVector[E]) Add(args ...any) any {
             return this.Add_1(Java_Arg[IE](args[0]))
         }
         if len(args) == 2 && Java_IsArg[int](args[0], pass) && Java_IsArg[IE](args[1], pass) {
-            return this.Add_2(Java_Arg[int](args[0]), Java_Arg[IE](args[1]))
+            this.Add_2(Java_Arg[int](args[0]), Java_Arg[IE](args[1]))
+            return nil
         }
     }
     panic("No Java overload of ABVector.add for the arguments")

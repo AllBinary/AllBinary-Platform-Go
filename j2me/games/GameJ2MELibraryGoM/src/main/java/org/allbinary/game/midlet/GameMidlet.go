@@ -336,13 +336,13 @@ func (this *GameMidlet) CommandAction(command ICommand, displayable IDisplayable
             var gameCanvasRunnableInterface any = allbinaryGameCanvasRunnableInterface; _ = gameCanvasRunnableInterface
             if command == gameCommandsFactory.SHOW_GAME_CANVAS {
                 if this.GetDisplay().GetCurrent() != gameCanvasRunnableInterface && allbinaryGameCanvasRunnableInterface.GetType() != NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLE.GetType() {
-                    this.SetDisplay(any(gameCanvasRunnableInterface).(IDisplayable))
+                    this.SetDisplay(func() IDisplayable { value := any(gameCanvasRunnableInterface); if value == nil { var zero IDisplayable; return zero }; return value.(IDisplayable) }())
                 }
                 this.UnPauseAppBackground(false)
             } else if command == gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS {
-                var menuListener MenuListener = any(displayable).(MenuListener); _ = menuListener
+                var menuListener MenuListener = func() MenuListener { value := any(displayable); if value == nil { var zero MenuListener; return zero }; return value.(MenuListener) }(); _ = menuListener
                 menuListener.Close()
-                this.SetDisplay(any(gameCanvasRunnableInterface).(IDisplayable))
+                this.SetDisplay(func() IDisplayable { value := any(gameCanvasRunnableInterface); if value == nil { var zero IDisplayable; return zero }; return value.(IDisplayable) }())
                 this.UnPauseAppBackground(false)
             } else if command == gameCommandsFactory.EXIT_COMMAND {
                 if GameMidletEventHandler_GetInstance().GetEventListenerInterfaceListP().Size() == 0 {
@@ -370,7 +370,7 @@ func (this *GameMidlet) CommandAction(command ICommand, displayable IDisplayable
             } else if command == gameCommandsFactory.BUY_COMMAND {
                 var inApplicationPurchaseFactory *InApplicationPurchaseFactory = InApplicationPurchaseFactory_GetInstance(); _ = inApplicationPurchaseFactory
                 var list IBasicArrayList = LockableFeatureFactory_GetInstance().GetList(); _ = list
-                var lockableFeature *LockableFeature = any(list.Get(0)).(*LockableFeature); _ = lockableFeature
+                var lockableFeature *LockableFeature = func() *LockableFeature { value := any(list.Get(0)); if value == nil { var zero *LockableFeature; return zero }; return value.(*LockableFeature) }(); _ = lockableFeature
                 if list.Size() > 0 && !inApplicationPurchaseFactory.IsPurchased(lockableFeature) {
                     inApplicationPurchaseFactory.Purchase(lockableFeature)
                 } else {
@@ -379,7 +379,7 @@ func (this *GameMidlet) CommandAction(command ICommand, displayable IDisplayable
             } else if command == gameCommandsFactory.QUIT_COMMAND {
                 if this.GameStartTimeHelper.IsTimeTNT() {
                     if func() bool { _, ok := any(displayable).(*HighScoreTextBox); return ok }() {
-                        var menuListener MenuListener = any(displayable).(MenuListener); _ = menuListener
+                        var menuListener MenuListener = func() MenuListener { value := any(displayable); if value == nil { var zero MenuListener; return zero }; return value.(MenuListener) }(); _ = menuListener
                         menuListener.Close()
                     }
                     this.StopGameCanvasRunnableInterface()
@@ -395,43 +395,43 @@ func (this *GameMidlet) CommandAction(command ICommand, displayable IDisplayable
                 this.SetDisplay(displayable)
             } else if command == gameCommandsFactory.SET_MENU_DISPLAYABLE {
                 this.PauseAppBackground(false)
-                var menuListener MenuListener = any(displayable).(MenuListener); _ = menuListener
+                var menuListener MenuListener = func() MenuListener { value := any(displayable); if value == nil { var zero MenuListener; return zero }; return value.(MenuListener) }(); _ = menuListener
                 menuListener.Open()
                 this.SetDisplay(displayable)
             } else if command == gameCommandsFactory.START_TRACE {
                 this.DebugInterface.Start()
-                var gameCanvas IAllBinaryGameCanvas = any(allbinaryGameCanvasRunnableInterface).(IAllBinaryGameCanvas); _ = gameCanvas
+                var gameCanvas IAllBinaryGameCanvas = func() IAllBinaryGameCanvas { value := any(allbinaryGameCanvasRunnableInterface); if value == nil { var zero IAllBinaryGameCanvas; return zero }; return value.(IAllBinaryGameCanvas) }(); _ = gameCanvas
                 gameCanvas.AddCommand(gameCommandsFactory.STOP_TRACE)
                 gameCanvas.RemoveCommand(gameCommandsFactory.START_TRACE)
             } else if command == gameCommandsFactory.STOP_TRACE {
                 this.PauseAppBackground(false)
                 this.DebugInterface.Stop()
                 this.UnPauseAppBackground(false)
-                var gameCanvas IAllBinaryGameCanvas = any(allbinaryGameCanvasRunnableInterface).(IAllBinaryGameCanvas); _ = gameCanvas
+                var gameCanvas IAllBinaryGameCanvas = func() IAllBinaryGameCanvas { value := any(allbinaryGameCanvasRunnableInterface); if value == nil { var zero IAllBinaryGameCanvas; return zero }; return value.(IAllBinaryGameCanvas) }(); _ = gameCanvas
                 gameCanvas.AddCommand(gameCommandsFactory.START_TRACE)
                 gameCanvas.RemoveCommand(gameCommandsFactory.STOP_TRACE)
             } else if command == gameCommandsFactory.DEFAULT_OPTIONS {
                 var tempDisplayable IDisplayable = displayable; _ = tempDisplayable
                 if func() bool { _, ok := any(tempDisplayable).(*GameOptionsForm); return ok }() {
-                    GameFeatureFormUtil_GetInstance().SetDefault(any(tempDisplayable).(ICommandForm))
+                    GameFeatureFormUtil_GetInstance().SetDefault(func() ICommandForm { value := any(tempDisplayable); if value == nil { var zero ICommandForm; return zero }; return value.(ICommandForm) }())
                 }
             } else if command == GameInputMappingInstructionsCanvas_DISPLAY {
                 var tempDisplayable IDisplayable = displayable; _ = tempDisplayable
                 if func() bool { _, ok := any(tempDisplayable).(*GameInputMappingCanvas); return ok }() {
-                    var gameInputMappingCanvas *GameInputMappingCanvas = any(tempDisplayable).(*GameInputMappingCanvas); _ = gameInputMappingCanvas
+                    var gameInputMappingCanvas *GameInputMappingCanvas = func() *GameInputMappingCanvas { value := any(tempDisplayable); if value == nil { var zero *GameInputMappingCanvas; return zero }; return value.(*GameInputMappingCanvas) }(); _ = gameInputMappingCanvas
                     gameInputMappingCanvas.Update()
                 }
                 this.CommandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, this.GetInputMappingInstructionsCanvas())
             } else if HighScoreCommandsFactory_GetInstance().IsHighScoreCommand(command) {
                 var tempDisplayable IDisplayable = displayable; _ = tempDisplayable
                 if func() bool { _, ok := any(tempDisplayable).(*HighScoresCanvas); return ok }() {
-                    var highScoresCanvas *HighScoresCanvas = any(tempDisplayable).(*HighScoresCanvas); _ = highScoresCanvas
+                    var highScoresCanvas *HighScoresCanvas = func() *HighScoresCanvas { value := any(tempDisplayable); if value == nil { var zero *HighScoresCanvas; return zero }; return value.(*HighScoresCanvas) }(); _ = highScoresCanvas
                     highScoresCanvas.UpdateCommand(command)
                 }
             } else if command == HighScoreCommands_GetInstance().DISPLAY {
                 this.CommandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, this.CreateHighScoresCanvas())
             } else if command == GameInputMappingInstructionsCanvas_CLOSE {
-                var menuListener MenuListener = any(displayable).(MenuListener); _ = menuListener
+                var menuListener MenuListener = func() MenuListener { value := any(displayable); if value == nil { var zero MenuListener; return zero }; return value.(MenuListener) }(); _ = menuListener
                 menuListener.Close()
                 this.CommandAction(GameInputMappingCanvas_DISPLAY, NullCanvas_NULL_CANVAS)
             } else if command == GameInputMappingCanvas_DISPLAY {
@@ -442,7 +442,7 @@ func (this *GameMidlet) CommandAction(command ICommand, displayable IDisplayable
             } else if command == GameInputMappingCanvas_DEFAULT {
                 var tempDisplayable IDisplayable = displayable; _ = tempDisplayable
                 if func() bool { _, ok := any(tempDisplayable).(*GameInputMappingCanvas); return ok }() {
-                    var gameInputMappingCanvas *GameInputMappingCanvas = any(tempDisplayable).(*GameInputMappingCanvas); _ = gameInputMappingCanvas
+                    var gameInputMappingCanvas *GameInputMappingCanvas = func() *GameInputMappingCanvas { value := any(tempDisplayable); if value == nil { var zero *GameInputMappingCanvas; return zero }; return value.(*GameInputMappingCanvas) }(); _ = gameInputMappingCanvas
                     gameInputMappingCanvas.SetDefault()
                 }
             } else if command == InGameOptionsForm_DISPLAY {
@@ -456,7 +456,7 @@ func (this *GameMidlet) CommandAction(command ICommand, displayable IDisplayable
                 inGameOptionsForm.SetItemStateListener(allbinaryGameCanvasRunnableInterface)
                 this.CommandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, inGameOptionsForm)
             } else if command == InGameOptionsForm_DEFAULT {
-                var inGameOptionsForm *InGameOptionsForm = any(InGameOptionsFormFactory_GetInstance().Get()).(*InGameOptionsForm); _ = inGameOptionsForm
+                var inGameOptionsForm *InGameOptionsForm = func() *InGameOptionsForm { value := any(InGameOptionsFormFactory_GetInstance().Get()); if value == nil { var zero *InGameOptionsForm; return zero }; return value.(*InGameOptionsForm) }(); _ = inGameOptionsForm
                 GameFeatureFormUtil_GetInstance().SetDefault(inGameOptionsForm)
             } else if command == gameCommandsFactory.DISPLAY_OPTIONS {
                 AllBinaryMediaManager_SetMuted(true)
@@ -493,7 +493,7 @@ func (this *GameMidlet) CommandAction(command ICommand, displayable IDisplayable
                 }
                 this.CommandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, this.GetLoadGameForm())
             } else if command == gameCommandsFactory.LOAD_FILE {
-                var loadGameForm *LoadGameForm = any(this.GetLoadGameForm()).(*LoadGameForm); _ = loadGameForm
+                var loadGameForm *LoadGameForm = func() *LoadGameForm { value := any(this.GetLoadGameForm()); if value == nil { var zero *LoadGameForm; return zero }; return value.(*LoadGameForm) }(); _ = loadGameForm
                 var index int = loadGameForm.GetSelectedId(); _ = index
                 if index != -1 {
                     var keyValuePersistance IKeyValuePersistance = GamePersistanceSingleton_GetInstance(); _ = keyValuePersistance
@@ -505,7 +505,7 @@ func (this *GameMidlet) CommandAction(command ICommand, displayable IDisplayable
                     PreLogUtil_Put(fmt.Sprint(BasicMotionGesturesHandler_GetInstance()), this, this.COMMAND_ACTION)
                 }
             } else if command == gameCommandsFactory.DELETE_FILE {
-                var loadGameForm *LoadGameForm = any(this.GetLoadGameForm()).(*LoadGameForm); _ = loadGameForm
+                var loadGameForm *LoadGameForm = func() *LoadGameForm { value := any(this.GetLoadGameForm()); if value == nil { var zero *LoadGameForm; return zero }; return value.(*LoadGameForm) }(); _ = loadGameForm
                 var index int = loadGameForm.GetSelectedText(); _ = index
                 if index != -1 {
                     var keyValuePersistance IKeyValuePersistance = GamePersistanceSingleton_GetInstance(); _ = keyValuePersistance
@@ -522,7 +522,7 @@ func (this *GameMidlet) CommandAction(command ICommand, displayable IDisplayable
             } else if command == HighScoreUtil_SUBMIT_TEXTBOX_COMMAND {
                 this.LogUtil.PutF("Submitted Score", this, this.COMMAND_ACTION)
                 if func() bool { _, ok := any(displayable).(*HighScoreTextBox); return ok }() {
-                    var highScoreTextBox *HighScoreTextBox = any(displayable).(*HighScoreTextBox); _ = highScoreTextBox
+                    var highScoreTextBox *HighScoreTextBox = func() *HighScoreTextBox { value := any(displayable); if value == nil { var zero *HighScoreTextBox; return zero }; return value.(*HighScoreTextBox) }(); _ = highScoreTextBox
                     highScoreTextBox.Submitted = true
                 }
                 allbinaryGameCanvasRunnableInterface.SetHighScoreSubmitted(true)
@@ -556,7 +556,7 @@ func (this *GameMidlet) UpdateFullScreen() {
         var isFullScreen bool = this.Features.IsFeature(mainFeatureFactory.FULL_SCREEN); _ = isFullScreen
         var displayable IDisplayable = this.GetDisplay().GetCurrent(); _ = displayable
         if func() bool { _, ok := any(displayable).(ICanvas); return ok }() {
-            var canvas ICanvas = any(displayable).(ICanvas); _ = canvas
+            var canvas ICanvas = func() ICanvas { value := any(displayable); if value == nil { var zero ICanvas; return zero }; return value.(ICanvas) }(); _ = canvas
             canvas.SetFullScreenMode(isFullScreen)
         }
 }
@@ -601,7 +601,7 @@ func (this *GameMidlet) CreateHighScoresCanvas() *HighScoresCanvas {
 func (this *GameMidlet) StartGameCanvasRunnableInterface() {
         var threadFactoryUtil *ThreadFactoryUtil = ThreadFactoryUtil_GetInstance(); _ = threadFactoryUtil
         this.Thread = threadFactoryUtil.GetInstanceGameCanvasRunnable(this.AllbinaryGameCanvasRunnableInterface)
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Thread Priority: ").Appendint(int(this.Thread.GetPriority()))), this, "startGameCanvasRunnableInterface")
+        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Thread Priority: ").Appendint(this.Thread.GetPriority())), this, "startGameCanvasRunnableInterface")
         this.AllbinaryGameCanvasRunnableInterface.SetThread(this.Thread)
         threadFactoryUtil.Start(this.Thread)
 }
@@ -704,7 +704,7 @@ func (this *GameMidlet) IsDemoLoading() bool {
         }
         var displayable IDisplayable = this.GetDisplay().GetCurrent(); _ = displayable
         if func() bool { _, ok := any(displayable).(*DemoCanvas); return ok }() {
-            var demoCanvas *DemoCanvas = any(displayable).(*DemoCanvas); _ = demoCanvas
+            var demoCanvas *DemoCanvas = func() *DemoCanvas { value := any(displayable); if value == nil { var zero *DemoCanvas; return zero }; return value.(*DemoCanvas) }(); _ = demoCanvas
             if demoCanvas.IsDemoLoading() {
                 return true
             }

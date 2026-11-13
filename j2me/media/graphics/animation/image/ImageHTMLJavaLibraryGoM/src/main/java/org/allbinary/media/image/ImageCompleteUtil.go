@@ -88,7 +88,7 @@ func (this *ImageCompleteUtil) WaitForImage(image IImage, name string) {
 
 // throws Exception
 func (this *ImageCompleteUtil) IsReady(image IImage, name string, timeDelayHelper ITimeDelayHelper) bool {
-        var playnImage *PlaynImage = any(image).(*PlaynImage); _ = playnImage
+        var playnImage *PlaynImage = func() *PlaynImage { value := any(image); if value == nil { var zero *PlaynImage; return zero }; return value.(*PlaynImage) }(); _ = playnImage
         if !playnImage.GetImage().IsReady() && playnImage.GetImage().Width() + playnImage.GetImage().Height() == 0 {
             if timeDelayHelper.IsTime() {
                 panic(errors.New(fmt.Sprint("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + name)))
@@ -101,7 +101,7 @@ func (this *ImageCompleteUtil) IsReady(image IImage, name string, timeDelayHelpe
 
 // throws Exception
 func (this *ImageCompleteUtil) WaitForATime(image IImage, name string, timeDelayHelper ITimeDelayHelper) {
-        var playnImage *PlaynImage = any(image).(*PlaynImage); _ = playnImage
+        var playnImage *PlaynImage = func() *PlaynImage { value := any(image); if value == nil { var zero *PlaynImage; return zero }; return value.(*PlaynImage) }(); _ = playnImage
         for !playnImage.GetImage().IsReady() && playnImage.GetImage().Width() + playnImage.GetImage().Height() == 0 {
             if timeDelayHelper.IsTime() {
                 panic(errors.New(fmt.Sprint("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + name)))
@@ -118,7 +118,7 @@ func (this *ImageCompleteUtil) WaitForAll() {
         var size int = len(objectArray); _ = size
         PreLogUtil_Put("Total: " + fmt.Sprint(size), this, "waitForAll")
         for index := int(0); index < size; index++ {
-            this.WaitForATime(any(hashtable.Get(objectArray[index])).(IImage), any(objectArray[index]).(string), this.AllTimeDelayHelper)
+            this.WaitForATime(func() IImage { value := any(hashtable.Get(objectArray[index])); if value == nil { var zero IImage; return zero }; return value.(IImage) }(), func() string { value := any(objectArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(), this.AllTimeDelayHelper)
         }
 }
 

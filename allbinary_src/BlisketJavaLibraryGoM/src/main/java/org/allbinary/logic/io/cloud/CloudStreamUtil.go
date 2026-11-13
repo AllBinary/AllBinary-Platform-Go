@@ -66,7 +66,7 @@ func CloudStreamUtil_GetInstance() *CloudStreamUtil {
 
 // throws Exception
 func (this *CloudStreamUtil) GetFile(file *AbFile) IInputStream {
-        var inputStream IInputStream = NewAbFileInputStream(file); _ = inputStream
+        var inputStream IInputStream = AbFileInputStream_CreateFromAbFile(file); _ = inputStream
         var available int = inputStream.Available(); _ = available
         if available > 0 {
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
@@ -86,7 +86,7 @@ func (this *CloudStreamUtil) GetFileAnyWhere(file *AbFile) IInputStream {
                 this.LogUtil.PutF("Local File Bytes: " + fmt.Sprint(available), this, "processRequest()")
             }
         } else {
-            inputStream = NewAbFileInputStream(file)
+            inputStream = AbFileInputStream_CreateFromAbFile(file)
             available = inputStream.Available()
             if available > 0 {
                 if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {

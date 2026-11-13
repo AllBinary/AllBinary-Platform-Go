@@ -201,7 +201,7 @@ func (this *DemoCanvas) GetCustomCommands() []any {
             var inApplicationPurchaseFactory *InApplicationPurchaseFactory = InApplicationPurchaseFactory_GetInstance(); _ = inApplicationPurchaseFactory
             if inApplicationPurchaseFactory.IsEnabled() {
                 var list IBasicArrayList = LockableFeatureFactory_GetInstance().GetList(); _ = list
-                if list.Size() > 0 && !inApplicationPurchaseFactory.IsPurchased(any(list.Get(0)).(*LockableFeature)) {
+                if list.Size() > 0 && !inApplicationPurchaseFactory.IsPurchased(func() *LockableFeature { value := any(list.Get(0)); if value == nil { var zero *LockableFeature; return zero }; return value.(*LockableFeature) }()) {
                     commandList.Add(gameCommandsFactory.BUY_COMMAND)
                 }
             }
@@ -237,7 +237,7 @@ func (this *DemoCanvas) InitCommands(cmdListener CommandListener) {
         var commandArray []any = this.GetCustomCommands(); _ = commandArray
         var size int = len(commandArray); _ = size
         for index := int(0); index < size; index++ {
-            this.AddCommand(any(commandArray[index]).(ICommand))
+            this.AddCommand(func() ICommand { value := any(commandArray[index]); if value == nil { var zero ICommand; return zero }; return value.(ICommand) }())
         }
         CustomGameMenuUtil_Add(this)
         this.SetCommandListener(cmdListener)
@@ -255,7 +255,7 @@ func (this *DemoCanvas) MediaInit() {
 }
 
 
-func (this *DemoCanvas) ItemStateChanged(item IItem) {
+func (this *DemoCanvas) ItemStateChanged(item ILcduiItem) {
         ForcedLogUtil_Log(this.CommonStrings.NOT_IMPLEMENTED, this)
 }
 
@@ -521,7 +521,7 @@ func (this *DemoCanvas) Create() {
         PreLogUtil_Put(this.CommonStrings.START, this, "create")
         this.HighScoresPaintable = NullPaintable_GetInstance()
         var randomLevel int = this.GetNextRandom(); _ = randomLevel
-        this.GameCanvas = any(this.CreateRunnable(randomLevel)).(IAllBinaryGameCanvas)
+        this.GameCanvas = func() IAllBinaryGameCanvas { value := any(this.CreateRunnable(randomLevel)); if value == nil { var zero IAllBinaryGameCanvas; return zero }; return value.(IAllBinaryGameCanvas) }()
         this.BasicColor = this.GameCanvas.GetLayerManager().GetForegroundBasicColor()
         this.GetRealHighScoresPaintable().SetBasicColorP(this.BasicColor)
         this.GameCanvas.SetGameCanvasStartListener(this)
@@ -561,11 +561,11 @@ func (this *DemoCanvas) Process() {
         this.GetMenuInputProcessor().ProcessInputList()
         this.PreDemoProcess()
         if this.State == 0 {
-            var indexedAnimationBehavior *IndexedAnimationBehavior = (any(this.GetSpecialAnimationInterface().GetAnimationBehavior()).(*IndexedAnimationBehavior)); _ = indexedAnimationBehavior
+            var indexedAnimationBehavior *IndexedAnimationBehavior = (func() *IndexedAnimationBehavior { value := any(this.GetSpecialAnimationInterface().GetAnimationBehavior()); if value == nil { var zero *IndexedAnimationBehavior; return zero }; return value.(*IndexedAnimationBehavior) }()); _ = indexedAnimationBehavior
             if indexedAnimationBehavior.LoopIndex < 1 {
                 this.TimeDelayHelper.SetStartTimeTNT()
             }
-            var demoGameMidlet IDemoGameMidlet = any(this.GetCustomCommandListener()).(IDemoGameMidlet); _ = demoGameMidlet
+            var demoGameMidlet IDemoGameMidlet = func() IDemoGameMidlet { value := any(this.GetCustomCommandListener()); if value == nil { var zero IDemoGameMidlet; return zero }; return value.(IDemoGameMidlet) }(); _ = demoGameMidlet
             if this.GameCanvas != NullGameCanvas_GetInstance() && this.GameCanvas.IsGameOver() {
                 this.StopGameDemo()
                 var randomLevel int = this.GetNextRandom(); _ = randomLevel
@@ -899,5 +899,15 @@ func (this *DemoCanvas) GetGameInitializationInterfaceFactoryInterface() *BasicB
 
 func (this *DemoCanvas) GetType() int {
         return DemoCanvas_TYPE
+}
+
+
+func (this *DemoCanvas) GetTitle() string {
+        return this.RunnableCanvas.GetTitle()
+}
+
+
+func (this *DemoCanvas) IsPaused() bool {
+        return this.RunnableCanvas.IsPaused()
 }
 

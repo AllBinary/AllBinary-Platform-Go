@@ -81,8 +81,8 @@ func NewTitleBodyCustomizerView(transformInfoInterface TransformInfoInterface) *
 
 // throws Exception
 func (this *TitleBodyCustomizerView) AddDomNodeInterfaces() {
-        this.AddDomNodeInterface(any(this.TitleBody).(DomNodeInterface))
-        this.AddDomNodeInterface(any(this).(DomNodeInterface))
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(this.TitleBody); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
+        this.AddDomNodeInterface(func() DomNodeInterface { value := any(this); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
 }
 
 

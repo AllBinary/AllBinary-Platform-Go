@@ -149,7 +149,7 @@ func (this *KeyValuePersistance) Save(abeClientInformation AbeClientInformationI
             }()
             this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.PersistanceStrings.SAVING).Append(StringUtil_GetInstance().ToString(hashtable))), this, this.CommonStrings.SAVE)
             recordStore = RecordStore_OpenRecordStore(this.GetRecordId(abeClientInformation), true)
-            var byteArrayOutputStream *strings.Builder = &strings.Builder{}; _ = byteArrayOutputStream
+            var byteArrayOutputStream *ByteArrayOutputStream = NewByteArrayOutputStream(); _ = byteArrayOutputStream
             var outputStream IDataOutputStream = NewDataOutputStream(byteArrayOutputStream); _ = outputStream
             var value string; _ = value
             var commonSeps *CommonSeps = CommonSeps_GetInstance(); _ = commonSeps
@@ -157,14 +157,14 @@ func (this *KeyValuePersistance) Save(abeClientInformation AbeClientInformationI
             var anyType any; _ = anyType
             var size int = len(objectArray); _ = size
             for index := int(0); index < size; index++ {
-                outputStream.WriteUTF(any(objectArray[index]).(string))
+                outputStream.WriteUTF(func() string { value := any(objectArray[index]); if value == nil { var zero string; return zero }; return value.(string) }())
                 outputStream.WriteUTF(commonSeps.EQUALS)
-                anyType = any(objectArray[index]).(any)
-                value = any(hashtable.Get(anyType)).(string)
+                anyType = func() any { value := any(objectArray[index]); if value == nil { var zero any; return zero }; return value.(any) }()
+                value = func() string { value := any(hashtable.Get(anyType)); if value == nil { var zero string; return zero }; return value.(string) }()
                 outputStream.WriteUTF(value)
             }
             var tsUtil *TsUtil = TsUtil_GetInstance(); _ = tsUtil
-            var savedGameBytes []int8 = tsUtil.GetByteArray(byteArrayOutputStream.String()); _ = savedGameBytes
+            var savedGameBytes []int8 = tsUtil.GetByteArray(fmt.Sprint(byteArrayOutputStream)); _ = savedGameBytes
             recordStore.AddRecord(savedGameBytes, 0, len(savedGameBytes))
             return
         }(); tryControl1 == 1 {
@@ -174,7 +174,7 @@ func (this *KeyValuePersistance) Save(abeClientInformation AbeClientInformationI
 
 
 func (this *KeyValuePersistance) Get(index int) *ABHashtable[any, any] {
-        var hashtable *ABHashtable[any, any] = any(this.ValueList.BasicArrayList_().ObjectArray[index]).(*ABHashtable[any, any]); _ = hashtable
+        var hashtable *ABHashtable[any, any] = func() *ABHashtable[any, any] { value := any(this.ValueList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero *ABHashtable[any, any]; return zero }; return value.(*ABHashtable[any, any]) }(); _ = hashtable
         return hashtable
 }
 

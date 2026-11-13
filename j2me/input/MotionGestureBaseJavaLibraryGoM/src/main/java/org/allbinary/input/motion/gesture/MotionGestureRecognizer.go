@@ -91,9 +91,9 @@ func NewMotionGestureRecognizer(id int) *MotionGestureRecognizer {
             scrolledMotionGesturesHandler = ScrolledMotionGesturesHandler_GetInstance()
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
-        this.MotionGesturesHandler = any(motionGesturesHandler).(*BasicMotionGesturesHandler)
+        this.MotionGesturesHandler = func() *BasicMotionGesturesHandler { value := any(motionGesturesHandler); if value == nil { var zero *BasicMotionGesturesHandler; return zero }; return value.(*BasicMotionGesturesHandler) }()
         this.MovedMotionGesturesHandler = movedMotionGesturesHandler
         this.ScrolledMotionGesturesHandler = scrolledMotionGesturesHandler
     return this

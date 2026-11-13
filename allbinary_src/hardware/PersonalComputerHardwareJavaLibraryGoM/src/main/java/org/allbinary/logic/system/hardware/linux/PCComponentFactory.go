@@ -82,24 +82,24 @@ func (this *PCComponentFactory) GetInstance(component string, componentData stri
             }()
             if component != "" {
                 if strings.Compare(component, fmt.Sprint(this.ComponentFactory.ETHERNET)) == 0 {
-                    tryControl1, tryResult1 = 1, any(NewEthernet(componentData)).(HardwareComponentInterface); return
+                    tryControl1, tryResult1 = 1, func() HardwareComponentInterface { value := any(NewEthernet(componentData)); if value == nil { var zero HardwareComponentInterface; return zero }; return value.(HardwareComponentInterface) }(); return
                 } else if strings.Compare(component, fmt.Sprint(this.ComponentFactory.BRIDGE)) == 0 {
-                    tryControl1, tryResult1 = 1, any(NewBridge(componentData)).(HardwareComponentInterface); return
+                    tryControl1, tryResult1 = 1, func() HardwareComponentInterface { value := any(NewBridge(componentData)); if value == nil { var zero HardwareComponentInterface; return zero }; return value.(HardwareComponentInterface) }(); return
                 } else if strings.Compare(component, fmt.Sprint(this.ComponentFactory.IDE)) == 0 {
-                    tryControl1, tryResult1 = 1, any(NewHardDriveController(componentData)).(HardwareComponentInterface); return
+                    tryControl1, tryResult1 = 1, func() HardwareComponentInterface { value := any(NewHardDriveController(componentData)); if value == nil { var zero HardwareComponentInterface; return zero }; return value.(HardwareComponentInterface) }(); return
                 } else if strings.Compare(component, fmt.Sprint(this.ComponentFactory.MULTIMEDIA)) == 0 {
-                    tryControl1, tryResult1 = 1, any(NewMedia(componentData)).(HardwareComponentInterface); return
+                    tryControl1, tryResult1 = 1, func() HardwareComponentInterface { value := any(NewMedia(componentData)); if value == nil { var zero HardwareComponentInterface; return zero }; return value.(HardwareComponentInterface) }(); return
                 } else if strings.Compare(component, fmt.Sprint(this.ComponentFactory.SCSI)) == 0 {
-                    tryControl1, tryResult1 = 1, any(NewHardDriveController(componentData)).(HardwareComponentInterface); return
+                    tryControl1, tryResult1 = 1, func() HardwareComponentInterface { value := any(NewHardDriveController(componentData)); if value == nil { var zero HardwareComponentInterface; return zero }; return value.(HardwareComponentInterface) }(); return
                 } else if strings.Compare(component, fmt.Sprint(this.ComponentFactory.USB)) == 0 {
-                    tryControl1, tryResult1 = 1, any(NewUsb(componentData)).(HardwareComponentInterface); return
+                    tryControl1, tryResult1 = 1, func() HardwareComponentInterface { value := any(NewUsb(componentData)); if value == nil { var zero HardwareComponentInterface; return zero }; return value.(HardwareComponentInterface) }(); return
                 } else if strings.Compare(component, fmt.Sprint(this.ComponentFactory.VGA)) == 0 {
-                    tryControl1, tryResult1 = 1, any(NewVideo(componentData)).(HardwareComponentInterface); return
+                    tryControl1, tryResult1 = 1, func() HardwareComponentInterface { value := any(NewVideo(componentData)); if value == nil { var zero HardwareComponentInterface; return zero }; return value.(HardwareComponentInterface) }(); return
                 } else if strings.Compare(component, fmt.Sprint(this.ComponentFactory.PCI)) == 0 {
-                    tryControl1, tryResult1 = 1, any(NewPCI(componentData)).(HardwareComponentInterface); return
+                    tryControl1, tryResult1 = 1, func() HardwareComponentInterface { value := any(NewPCI(componentData)); if value == nil { var zero HardwareComponentInterface; return zero }; return value.(HardwareComponentInterface) }(); return
                 }
             }
-            tryControl1, tryResult1 = 1, any(NewUnknown(componentData)).(HardwareComponentInterface); return
+            tryControl1, tryResult1 = 1, func() HardwareComponentInterface { value := any(NewUnknown(componentData)); if value == nil { var zero HardwareComponentInterface; return zero }; return value.(HardwareComponentInterface) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1

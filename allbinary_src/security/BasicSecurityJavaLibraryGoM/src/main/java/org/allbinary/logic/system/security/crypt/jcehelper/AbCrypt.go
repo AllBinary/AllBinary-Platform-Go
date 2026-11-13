@@ -90,9 +90,9 @@ func (this *AbCrypt) Init(keyAsString string) {
                 tryControl1 = 1; return
             }
             var key []int8 = this.TsUtil.GetByteArray(keyAsString); _ = key
-            var keySpec *KeySpec = KeySpecFactory_GetInstance().GetInstance(this.Algorithm, key); _ = keySpec
+            var keySpec KeySpec = KeySpecFactory_GetInstance().GetInstance(this.Algorithm, key); _ = keySpec
             var keyFactory *SecretKeyFactory = SecretKeyFactory_GetInstance(this.Algorithm); _ = keyFactory
-            var secretKey *SecretKey = keyFactory.GenerateSecret(keySpec); _ = secretKey
+            var secretKey SecretKey = keyFactory.GenerateSecret(keySpec); _ = secretKey
             var cipher *Cipher = Cipher_GetInstance(this.Algorithm); _ = cipher
             this.SecretComposite = NewSecretComposite(secretKey, cipher, key)
             return

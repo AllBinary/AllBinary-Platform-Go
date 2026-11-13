@@ -154,7 +154,7 @@ func (this *PickupLayer) GetDamage(damageType int) int {
 
 // throws Exception
 func (this *PickupLayer) Set(gl GL) {
-        var openGLSurfaceChangedInterface OpenGLSurfaceChangedInterface = any(this.AnimationInterface).(OpenGLSurfaceChangedInterface); _ = openGLSurfaceChangedInterface
+        var openGLSurfaceChangedInterface OpenGLSurfaceChangedInterface = func() OpenGLSurfaceChangedInterface { value := any(this.AnimationInterface); if value == nil { var zero OpenGLSurfaceChangedInterface; return zero }; return value.(OpenGLSurfaceChangedInterface) }(); _ = openGLSurfaceChangedInterface
         openGLSurfaceChangedInterface.Set(gl)
 }
 

@@ -97,7 +97,7 @@ func (this *AdvertisementsEntity) Get_1(storeName string) IBasicArrayList {
         var vector IBasicArrayList = NewBasicArrayListD(); _ = vector
         var size int = hashMapVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var hashMap *HashMap = any(hashMapVector.Get(index)).(*HashMap); _ = hashMap
+            var hashMap *HashMap = func() *HashMap { value := any(hashMapVector.Get(index)); if value == nil { var zero *HashMap; return zero }; return value.(*HashMap) }(); _ = hashMap
         }
         return vector
 }
@@ -135,18 +135,23 @@ func (this *AdvertisementsEntity) CreateTableStatement() string {
 }
 
 
-func (this *AdvertisementsEntity) CreateTable() string {
+func (this *AdvertisementsEntity) CreateTable_Java() string {
         var returnStr string = this.AbSqlBean.CreateTable(this.CreateTableStatement()); _ = returnStr
         return returnStr
 }
 
 
 func (this *AdvertisementsEntity) Update(updatedValues *HashMap) {
-        this.AbSqlBean.UpdateWhere(EntryData_GetInstance().ID, any(updatedValues.Get(EntryData_GetInstance().ID)).(string), updatedValues)
+        this.AbSqlBean.UpdateWhere(EntryData_GetInstance().ID, func() string { value := any(updatedValues.Get(EntryData_GetInstance().ID)); if value == nil { var zero string; return zero }; return value.(string) }(), updatedValues)
 }
 
 
 func (this *AdvertisementsEntity) DropTable() string {
         return this.AbSqlBean.DropTable()
+}
+
+
+func (this *AdvertisementsEntity) Insert(values IBasicArrayList) {
+        this.AbSqlBean.Insert(values)
 }
 

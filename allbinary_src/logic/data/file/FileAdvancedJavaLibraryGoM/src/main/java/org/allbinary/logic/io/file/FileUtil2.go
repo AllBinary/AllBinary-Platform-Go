@@ -79,7 +79,7 @@ func (this *FileUtil2) LoadFileAsList(file *AbFile, max_ int, byteArray1 []int8)
             this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.ADD, e)
                 }
             }()
-            inputStream = NewAbFileInputStream(file)
+            inputStream = AbFileInputStream_CreateFromAbFile(file)
             return
         }(); tryControl1 == 1 {
             return tryResult1

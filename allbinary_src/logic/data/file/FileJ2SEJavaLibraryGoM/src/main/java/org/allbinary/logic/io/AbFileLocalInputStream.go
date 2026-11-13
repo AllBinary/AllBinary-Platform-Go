@@ -50,7 +50,7 @@ type AbFileLocalInputStream struct {
 
 func NewAbFileLocalInputStream(file *AbFile) *AbFileLocalInputStream {
     this := &AbFileLocalInputStream{}
-        this.AbFileInputStream = *NewAbFileInputStream(AbFileNativeUtil_Get(file))
+        this.AbFileInputStream = *NewAbFileInputStream(AbFileNativeUtil_Get(file).GetPath())
     return this
 }
 

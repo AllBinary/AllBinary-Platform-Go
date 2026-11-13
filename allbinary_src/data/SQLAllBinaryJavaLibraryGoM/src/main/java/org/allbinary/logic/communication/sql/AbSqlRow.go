@@ -129,7 +129,7 @@ func (this *AbSqlRow) UpdateWhere_1(key string, value string, updatedKeyValuePai
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
-                this.LogUtil.Put(this.FAILED_SQL_STATEMENT + stringBuffer, this, this.METHOD_UPDATE_WHERE, e)
+                this.LogUtil.Put(this.FAILED_SQL_STATEMENT + fmt.Sprint(stringBuffer), this, this.METHOD_UPDATE_WHERE, e)
             }
                 }
             }()
@@ -140,7 +140,7 @@ func (this *AbSqlRow) UpdateWhere_1(key string, value string, updatedKeyValuePai
                 stringBuffer.Append(this.CommonSeps.SPACE)
                 stringBuffer.Append(columnName)
                 stringBuffer.Append(this.EQUAL_QUOTE)
-                var columnValue string = any(updatedKeyValuePairs.Get(columnName)).(string); _ = columnValue
+                var columnValue string = func() string { value := any(updatedKeyValuePairs.Get(columnName)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = columnValue
                 if columnValue == "" {
                     columnValue = this.StringUtil.EMPTY_STRING
                 } else {
@@ -160,7 +160,7 @@ func (this *AbSqlRow) UpdateWhere_1(key string, value string, updatedKeyValuePai
             var sqlStatement string = fmt.Sprint(stringBuffer); _ = sqlStatement
             this.ExecuteSQLStatement(sqlStatement)
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.PutF(fmt.Sprint(this.SUCCESS_SQL_STATEMENT) + sqlStatement, this, this.METHOD_UPDATE_WHERE)
+                this.LogUtil.PutF(this.SUCCESS_SQL_STATEMENT + sqlStatement, this, this.METHOD_UPDATE_WHERE)
             }
             return
         }(); tryControl1 == 1 {
@@ -197,7 +197,7 @@ func (this *AbSqlRow) UpdateWhere_2(whereKeyValuePairs *HashMap, updatedKeyValue
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
-                this.LogUtil.Put(this.FAILED_SQL_STATEMENT + stringBuffer, this, this.METHOD_UPDATE_WHERE, e)
+                this.LogUtil.Put(this.FAILED_SQL_STATEMENT + fmt.Sprint(stringBuffer), this, this.METHOD_UPDATE_WHERE, e)
             }
             panic(e)
                 }
@@ -212,7 +212,7 @@ func (this *AbSqlRow) UpdateWhere_2(whereKeyValuePairs *HashMap, updatedKeyValue
                 if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
                     this.LogUtil.PutF(this.COLUMN_NAME_LABEL + columnName, this, this.METHOD_UPDATE_WHERE)
                 }
-                var columnValue string = any(updatedKeyValuePairs.Get(columnName)).(string); _ = columnValue
+                var columnValue string = func() string { value := any(updatedKeyValuePairs.Get(columnName)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = columnValue
                 if columnValue == "" {
                     columnValue = this.StringUtil.EMPTY_STRING
                 } else {
@@ -229,8 +229,8 @@ func (this *AbSqlRow) UpdateWhere_2(whereKeyValuePairs *HashMap, updatedKeyValue
             var keyArray2 []any = set.ToArray(); _ = keyArray2
             var size2 int = len(keyArray2); _ = size2
             for i := int(0); i < size2; i++ {
-                var key string = any(keyArray2[i]).(string); _ = key
-                var value string = any(whereKeyValuePairs.Get(key)).(string); _ = value
+                var key string = func() string { value := any(keyArray2[i]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = key
+                var value string = func() string { value := any(whereKeyValuePairs.Get(key)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = value
                 {
                     stringBuffer.Append(key)
                     stringBuffer.Append(this.SqlStrings.EQUAL_QUOTE)
@@ -244,7 +244,7 @@ func (this *AbSqlRow) UpdateWhere_2(whereKeyValuePairs *HashMap, updatedKeyValue
             var sqlStatement string = fmt.Sprint(stringBuffer); _ = sqlStatement
             this.ExecuteSQLStatement(sqlStatement)
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.PutF(fmt.Sprint(this.SUCCESS_SQL_STATEMENT) + sqlStatement, this, this.METHOD_UPDATE_WHERE)
+                this.LogUtil.PutF(this.SUCCESS_SQL_STATEMENT + sqlStatement, this, this.METHOD_UPDATE_WHERE)
             }
             return
         }(); tryControl1 == 1 {
@@ -270,14 +270,14 @@ func (this *AbSqlRow) DeleteWhere_1(key string, value string) {
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
-                this.LogUtil.Put(fmt.Sprint(this.FAILED_SQL_STATEMENT) + fmt.Sprint(stringBuffer), this, this.METHOD_DELETE_WHERE, e)
+                this.LogUtil.Put(this.FAILED_SQL_STATEMENT + fmt.Sprint(stringBuffer), this, this.METHOD_DELETE_WHERE, e)
             }
                 }
             }()
             var sqlStatement string = fmt.Sprint(stringBuffer); _ = sqlStatement
             this.ExecuteSQLStatement(sqlStatement)
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.PutF(fmt.Sprint(this.SUCCESS_SQL_STATEMENT) + sqlStatement, this, this.METHOD_DELETE_WHERE)
+                this.LogUtil.PutF(this.SUCCESS_SQL_STATEMENT + sqlStatement, this, this.METHOD_DELETE_WHERE)
             }
             return
         }(); tryControl1 == 1 {
@@ -314,7 +314,7 @@ func (this *AbSqlRow) DeleteWhere_2(keysAndValues *HashMap) {
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
-                this.LogUtil.Put(fmt.Sprint(this.FAILED_SQL_STATEMENT) + fmt.Sprint(stringBuffer), this, this.METHOD_DELETE_WHERE, e)
+                this.LogUtil.Put(this.FAILED_SQL_STATEMENT + fmt.Sprint(stringBuffer), this, this.METHOD_DELETE_WHERE, e)
             }
                 }
             }()
@@ -322,8 +322,8 @@ func (this *AbSqlRow) DeleteWhere_2(keysAndValues *HashMap) {
             var keyArray []any = set.ToArray(); _ = keyArray
             var size int = len(keyArray); _ = size
             for i := int(0); i < size; i++ {
-                var key string = any(keyArray[i]).(string); _ = key
-                var value string = any(keysAndValues.Get(key)).(string); _ = value
+                var key string = func() string { value := any(keyArray[i]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = key
+                var value string = func() string { value := any(keysAndValues.Get(key)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = value
                 stringBuffer.Append(key)
                 stringBuffer.Append(this.SqlStrings.EQUAL_QUOTE)
                 stringBuffer.Append(this.GetValue(value))
@@ -335,7 +335,7 @@ func (this *AbSqlRow) DeleteWhere_2(keysAndValues *HashMap) {
             var sqlStatement string = fmt.Sprint(stringBuffer); _ = sqlStatement
             this.ExecuteSQLStatement(sqlStatement)
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.PutF(fmt.Sprint(this.SUCCESS_SQL_STATEMENT) + sqlStatement, this, this.METHOD_DELETE_WHERE)
+                this.LogUtil.PutF(this.SUCCESS_SQL_STATEMENT + sqlStatement, this, this.METHOD_DELETE_WHERE)
             }
             return
         }(); tryControl1 == 1 {
@@ -355,24 +355,24 @@ func (this *AbSqlRow) Insert(values IBasicArrayList) {
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
-                this.LogUtil.Put(fmt.Sprint(this.FAILED_SQL_STATEMENT) + fmt.Sprint(stringBuffer), this, AbSqlColumn_INSERT, e)
+                this.LogUtil.Put(this.FAILED_SQL_STATEMENT + fmt.Sprint(stringBuffer), this, this.INSERT, e)
             }
                 }
             }()
             for i := int(0); i < values.Size() - 1; i++ {
-                var value string = this.GetValue(any(values.Get(i)).(string)); _ = value
+                var value string = this.GetValue(func() string { value := any(values.Get(i)); if value == nil { var zero string; return zero }; return value.(string) }()); _ = value
                 value = NewReplace(this.SqlStrings.ESCAPE, this.SqlStrings.DOUBLE_ESCAPE).All(value)
                 stringBuffer.Append(value)
                 stringBuffer.Append(this.SqlStrings.SINGLE_QUOTE_COMMA_SEP)
             }
-            var value string = this.GetValue(any(values.Get(values.Size() - 1)).(string)); _ = value
+            var value string = this.GetValue(func() string { value := any(values.Get(values.Size() - 1)); if value == nil { var zero string; return zero }; return value.(string) }()); _ = value
             value = NewReplace(this.SqlStrings.ESCAPE, this.SqlStrings.DOUBLE_ESCAPE).All(value)
             stringBuffer.Append(value)
             stringBuffer.Append(this.INSERT_END)
             var sqlStatement string = fmt.Sprint(stringBuffer); _ = sqlStatement
             this.ExecuteSQLStatement(sqlStatement)
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.PutF(fmt.Sprint(this.SUCCESS_SQL_STATEMENT) + sqlStatement, this, this.INSERT)
+                this.LogUtil.PutF(this.SUCCESS_SQL_STATEMENT + sqlStatement, this, this.INSERT)
             }
             return
         }(); tryControl1 == 1 {
@@ -392,7 +392,7 @@ func (this *AbSqlRow) GetRow(keysAndValues *HashMap) *HashMap {
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
-                this.LogUtil.Put(this.FAILED_SQL_STATEMENT + stringBuffer, this, this.METHOD_GET_ROW, e)
+                this.LogUtil.Put(this.FAILED_SQL_STATEMENT + fmt.Sprint(stringBuffer), this, this.METHOD_GET_ROW, e)
             }
             tryControl1, tryResult1 = 1, nil; return
                 }
@@ -402,8 +402,8 @@ func (this *AbSqlRow) GetRow(keysAndValues *HashMap) *HashMap {
             var keyArray []any = set.ToArray(); _ = keyArray
             var size int = len(keyArray); _ = size
             for index := int(0); index < size; index++ {
-                var key string = any(keyArray[index]).(string); _ = key
-                var value string = any(keysAndValues.Get(key)).(string); _ = value
+                var key string = func() string { value := any(keyArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = key
+                var value string = func() string { value := any(keysAndValues.Get(key)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = value
                 stringBuffer.Append(key)
                 stringBuffer.Append(this.SqlStrings.EQUAL_QUOTE)
                 stringBuffer.Append(this.GetValue(value))
@@ -472,7 +472,7 @@ func (this *AbSqlRow) GetRows_2(keysAndValues *HashMap, more string) IBasicArray
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
-                this.LogUtil.Put(this.FAILED_SQL_STATEMENT + stringBuffer, this, this.METHOD_GET_ROWS, e)
+                this.LogUtil.Put(this.FAILED_SQL_STATEMENT + fmt.Sprint(stringBuffer), this, this.METHOD_GET_ROWS, e)
             }
             tryControl1, tryResult1 = 1, nil; return
                 }
@@ -482,8 +482,8 @@ func (this *AbSqlRow) GetRows_2(keysAndValues *HashMap, more string) IBasicArray
             var keyArray []any = set.ToArray(); _ = keyArray
             var size int = len(keyArray); _ = size
             for index := int(0); index < size; index++ {
-                var key string = any(keyArray[index]).(string); _ = key
-                var value string = any(keysAndValues.Get(key)).(string); _ = value
+                var key string = func() string { value := any(keyArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = key
+                var value string = func() string { value := any(keysAndValues.Get(key)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = value
                 stringBuffer.Append(key)
                 stringBuffer.Append(this.SqlStrings.EQUAL_QUOTE)
                 stringBuffer.Append(this.GetValue(value))
@@ -532,7 +532,7 @@ func (this *AbSqlRow) GetAllRows() IBasicArrayList {
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
-                this.LogUtil.Put(this.FAILED_SQL_STATEMENT + stringBuffer, this, this.METHOD_GET_ALL_ROWS, e)
+                this.LogUtil.Put(this.FAILED_SQL_STATEMENT + fmt.Sprint(stringBuffer), this, this.METHOD_GET_ALL_ROWS, e)
             }
             tryControl1, tryResult1 = 1, nil; return
                 }
@@ -576,7 +576,7 @@ func (this *AbSqlRow) GetRowsWhereBetween_1(whereKeyValuePairs *HashMap, between
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
-                this.LogUtil.Put(this.FAILED_SQL_STATEMENT + stringBuffer, this, this.METHOD_GET_ROWS_WHERE_BETWEEN, e)
+                this.LogUtil.Put(this.FAILED_SQL_STATEMENT + fmt.Sprint(stringBuffer), this, this.METHOD_GET_ROWS_WHERE_BETWEEN, e)
             }
             tryControl1, tryResult1 = 1, nil; return
                 }
@@ -589,8 +589,8 @@ func (this *AbSqlRow) GetRowsWhereBetween_1(whereKeyValuePairs *HashMap, between
             var keyArray []any = set.ToArray(); _ = keyArray
             var size int = len(keyArray); _ = size
             for index := int(0); index < size; index++ {
-                key = any(keyArray[index]).(string)
-                value = any(whereKeyValuePairs.Get(key)).(string)
+                key = func() string { value := any(keyArray[index]); if value == nil { var zero string; return zero }; return value.(string) }()
+                value = func() string { value := any(whereKeyValuePairs.Get(key)); if value == nil { var zero string; return zero }; return value.(string) }()
                 stringBuffer.Append(key)
                 stringBuffer.Append(this.SqlStrings.EQUAL_QUOTE)
                 stringBuffer.Append(this.GetValue(value))
@@ -663,7 +663,7 @@ func (this *AbSqlRow) GetRowsWhereBetween_2(betweenColumn string, smallest strin
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
-                this.LogUtil.Put(this.FAILED_SQL_STATEMENT + stringBuffer, this, this.METHOD_GET_ROWS_WHERE_BETWEEN, e)
+                this.LogUtil.Put(this.FAILED_SQL_STATEMENT + fmt.Sprint(stringBuffer), this, this.METHOD_GET_ROWS_WHERE_BETWEEN, e)
             }
             tryControl1, tryResult1 = 1, nil; return
                 }

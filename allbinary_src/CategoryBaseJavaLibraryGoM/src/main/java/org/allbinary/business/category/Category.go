@@ -125,7 +125,7 @@ func NewCategory_1(categoryPropertiesFactoryInterface CategoryPropertiesFactoryI
             this.LogUtil.PutF(this.CommonStrings.CONSTRUCTOR, this, "Category(CategoryPropertiesFactoryInterface)")
         }
         this.CategoryPropertiesInterface = categoryPropertiesFactoryInterface.GetInstance()
-        this.CategoryHierarchyInterface = any(NewCategoryHierarchy(this, this)).(CategoryHierarchyInterface)
+        this.CategoryHierarchyInterface = func() CategoryHierarchyInterface { value := any(NewCategoryHierarchy(this, this)); if value == nil { var zero CategoryHierarchyInterface; return zero }; return value.(CategoryHierarchyInterface) }()
         this.Log()
     return this
 }
@@ -135,7 +135,7 @@ func NewCategory_2(categoryPropertiesFactoryInterface CategoryPropertiesFactoryI
     this := &Category{}
     this.initFields()
         this.CategoryPropertiesInterface = categoryPropertiesFactoryInterface.GetInstance()
-        this.CategoryHierarchyInterface = any(NewCategoryHierarchy(this, this, level)).(CategoryHierarchyInterface)
+        this.CategoryHierarchyInterface = func() CategoryHierarchyInterface { value := any(NewCategoryHierarchy(this, this, level)); if value == nil { var zero CategoryHierarchyInterface; return zero }; return value.(CategoryHierarchyInterface) }()
         this.Log()
     return this
 }
@@ -144,8 +144,8 @@ func NewCategory_2(categoryPropertiesFactoryInterface CategoryPropertiesFactoryI
 func NewCategory_3(rootCategoryInterface CategoryInterface, parentCategoryInterface CategoryInterface, categoryPropertiesFactoryInterface CategoryPropertiesFactoryInterface) *Category {
     this := &Category{}
     this.initFields()
-        this.CategoryPropertiesInterface = any(categoryPropertiesFactoryInterface.GetInstance()).(CategoryPropertiesInterface)
-        this.CategoryHierarchyInterface = any(NewCategoryHierarchy(rootCategoryInterface, parentCategoryInterface)).(CategoryHierarchyInterface)
+        this.CategoryPropertiesInterface = func() CategoryPropertiesInterface { value := any(categoryPropertiesFactoryInterface.GetInstance()); if value == nil { var zero CategoryPropertiesInterface; return zero }; return value.(CategoryPropertiesInterface) }()
+        this.CategoryHierarchyInterface = func() CategoryHierarchyInterface { value := any(NewCategoryHierarchy(rootCategoryInterface, parentCategoryInterface)); if value == nil { var zero CategoryHierarchyInterface; return zero }; return value.(CategoryHierarchyInterface) }()
         this.Log()
     return this
 }
@@ -162,7 +162,7 @@ func (this *Category) GetRootFilePath() IAbPath {
         var rootAbPath IAbPath = NewAbPath(Category_NOT_ROOT, StringUtil_GetInstance().EMPTY_STRING); _ = rootAbPath
         var categoryInterface CategoryInterface = this.CategoryHierarchyInterface.GetRoot(); _ = categoryInterface
         if categoryInterface.GetProperties().IsRoot() {
-            var rootCategoryPropertiesInterface RootCategoryPropertiesInterface = any(categoryInterface.GetProperties()).(RootCategoryPropertiesInterface); _ = rootCategoryPropertiesInterface
+            var rootCategoryPropertiesInterface RootCategoryPropertiesInterface = func() RootCategoryPropertiesInterface { value := any(categoryInterface.GetProperties()); if value == nil { var zero RootCategoryPropertiesInterface; return zero }; return value.(RootCategoryPropertiesInterface) }(); _ = rootCategoryPropertiesInterface
             rootAbPath = rootCategoryPropertiesInterface.GetRootFilePath()
         }
         return rootAbPath
@@ -223,7 +223,7 @@ func (this *Category) RemoveChild(categoryInterface CategoryInterface) bool {
         for index := int(0); index < size; index++ {
             if this.CATEGORY == this.TypeVector.Get(index) {
                 var anyType any = this.ChildCategoryVector.Get(index); _ = anyType
-                var currentCategoryInterface CategoryInterface = any(anyType).(CategoryInterface); _ = currentCategoryInterface
+                var currentCategoryInterface CategoryInterface = func() CategoryInterface { value := any(anyType); if value == nil { var zero CategoryInterface; return zero }; return value.(CategoryInterface) }(); _ = currentCategoryInterface
                 if strings.Compare(currentCategoryInterface.GetProperties().GetValue(), categoryInterface.GetProperties().GetValue()) == 0 {
                     removalVector.Add(currentCategoryInterface)
                     bool_return = true
@@ -254,14 +254,14 @@ func (this *Category) RemoveDuplicateChild(categoryInterface CategoryInterface) 
         for index := int(0); index < size; index++ {
             var anyType any = this.ChildCategoryVector.Get(index); _ = anyType
             if this.PROPERTIES == this.TypeVector.Get(index) {
-                var categoryPropertiesInterface CategoryPropertiesInterface = any(anyType).(CategoryPropertiesInterface); _ = categoryPropertiesInterface
+                var categoryPropertiesInterface CategoryPropertiesInterface = func() CategoryPropertiesInterface { value := any(anyType); if value == nil { var zero CategoryPropertiesInterface; return zero }; return value.(CategoryPropertiesInterface) }(); _ = categoryPropertiesInterface
                 if strings.Compare(categoryInterface.GetProperties().GetValue(), categoryPropertiesInterface.GetValue()) == 0 {
                     removalVector.Add(categoryPropertiesInterface)
                     bool_return = true
                     break
                 }
             } else if this.CATEGORY == this.TypeVector.Get(index) {
-                var existingCategoryInterface CategoryInterface = any(anyType).(CategoryInterface); _ = existingCategoryInterface
+                var existingCategoryInterface CategoryInterface = func() CategoryInterface { value := any(anyType); if value == nil { var zero CategoryInterface; return zero }; return value.(CategoryInterface) }(); _ = existingCategoryInterface
                 var categoryPropertiesInterface CategoryPropertiesInterface = existingCategoryInterface.GetProperties(); _ = categoryPropertiesInterface
                 if strings.Compare(categoryInterface.GetProperties().GetValue(), categoryPropertiesInterface.GetValue()) == 0 {
                     removalVector.Add(existingCategoryInterface)
@@ -318,12 +318,12 @@ func (this *Category) IsValid() bool {
         for index := int(0); index < size; index++ {
             var anyType any = this.ChildCategoryVector.Get(index); _ = anyType
             if this.PROPERTIES == this.TypeVector.Get(index) {
-                var categoryPropertiesInterface CategoryPropertiesInterface = any(anyType).(CategoryPropertiesInterface); _ = categoryPropertiesInterface
+                var categoryPropertiesInterface CategoryPropertiesInterface = func() CategoryPropertiesInterface { value := any(anyType); if value == nil { var zero CategoryPropertiesInterface; return zero }; return value.(CategoryPropertiesInterface) }(); _ = categoryPropertiesInterface
                 if !categoryPropertiesInterface.IsValid() {
                     return false
                 }
             } else if this.CATEGORY == this.TypeVector.Get(index) {
-                var categoryInterface CategoryInterface = any(anyType).(CategoryInterface); _ = categoryInterface
+                var categoryInterface CategoryInterface = func() CategoryInterface { value := any(anyType); if value == nil { var zero CategoryInterface; return zero }; return value.(CategoryInterface) }(); _ = categoryInterface
                 if !categoryInterface.IsValid() {
                     return false
                 }

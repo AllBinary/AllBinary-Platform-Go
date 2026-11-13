@@ -103,7 +103,7 @@ func (this *UserEmailEventsConfiguration) GetEventConfigurationHashMap() *HashMa
 
 func (this *UserEmailEventsConfiguration) AddUserEmailEventConfiguration(userEmailEventConfigurationInterface UserEmailEventConfigurationInterface) {
         if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
-            this.LogUtil.PutF("Adding: " + fmt.Sprint(userEmailEventConfigurationInterface.Log()), this, "addUserEmailEventConfiguration")
+            this.LogUtil.PutF("Adding: " + userEmailEventConfigurationInterface.Log(), this, "addUserEmailEventConfiguration")
         }
         this.EmailEventHashMap.Put(userEmailEventConfigurationInterface.GetName(), userEmailEventConfigurationInterface)
 }
@@ -111,7 +111,7 @@ func (this *UserEmailEventsConfiguration) AddUserEmailEventConfiguration(userEma
 
 // throws Exception
 func (this *UserEmailEventsConfiguration) GetEventListener(abeClientInformation AbeClientInformationInterface, userEmailEventNameData *UserEmailEventNameData, userInterface UserInterface) UserEmailEventListenerInterface {
-        var userEmailEventConfigurationInterface UserEmailEventConfigurationInterface = any(this.EmailEventHashMap.Get(fmt.Sprint(userEmailEventNameData))).(UserEmailEventConfigurationInterface); _ = userEmailEventConfigurationInterface
+        var userEmailEventConfigurationInterface UserEmailEventConfigurationInterface = func() UserEmailEventConfigurationInterface { value := any(this.EmailEventHashMap.Get(fmt.Sprint(userEmailEventNameData))); if value == nil { var zero UserEmailEventConfigurationInterface; return zero }; return value.(UserEmailEventConfigurationInterface) }(); _ = userEmailEventConfigurationInterface
         return UserEmailEventListenerFactory_GetInstance(abeClientInformation, userEmailEventConfigurationInterface, userInterface)
 }
 

@@ -78,7 +78,7 @@ func (this *BasicPaymentTypeUtil) Add(paymentType *BasicPaymentType) {
 func (this *BasicPaymentTypeUtil) Get(paymentTypeString string) *BasicPaymentType {
         var size int = this.PaymentTypeVector.Size(); _ = size
         for i := int(0); i < size; i++ {
-            var paymentType *BasicPaymentType = any(this.PaymentTypeVector.Get(i)).(*BasicPaymentType); _ = paymentType
+            var paymentType *BasicPaymentType = func() *BasicPaymentType { value := any(this.PaymentTypeVector.Get(i)); if value == nil { var zero *BasicPaymentType; return zero }; return value.(*BasicPaymentType) }(); _ = paymentType
             if strings.Compare(paymentType.GetName(), paymentTypeString) == 0 {
                 return paymentType
             }
@@ -96,7 +96,7 @@ func (this *BasicPaymentTypeUtil) Difference(a_PaymentTypeVector IBasicArrayList
         var diff IBasicArrayList = NewBasicArrayListD(); _ = diff
         var size int = this.PaymentTypeVector.Size(); _ = size
         for i := int(0); i < size; i++ {
-            var paymentType *BasicPaymentType = any(this.PaymentTypeVector.Get(i)).(*BasicPaymentType); _ = paymentType
+            var paymentType *BasicPaymentType = func() *BasicPaymentType { value := any(this.PaymentTypeVector.Get(i)); if value == nil { var zero *BasicPaymentType; return zero }; return value.(*BasicPaymentType) }(); _ = paymentType
             if !a_PaymentTypeVector.Contains(paymentType) {
                 diff.Add(paymentType)
             }

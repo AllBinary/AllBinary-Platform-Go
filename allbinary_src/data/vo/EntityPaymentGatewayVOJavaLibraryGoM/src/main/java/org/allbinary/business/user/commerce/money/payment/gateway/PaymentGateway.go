@@ -131,115 +131,115 @@ func NewPaymentGateway(hashMap *HashMap) *PaymentGateway {
 func (this *PaymentGateway) GetFormData(hashMap *HashMap) {
         var stringUtil *StringUtil = StringUtil_GetInstance(); _ = stringUtil
         var empty string = stringUtil.EMPTY_STRING; _ = empty
-        this.StoreName = any(hashMap.Get(StoreFrontData_GetInstance().NAME)).(string)
-        this.Name = any(hashMap.Get(fmt.Sprint(PaymentGatewayData_NAME))).(string)
-        this.Enable = stringUtil.GetNonNull(any(hashMap.Get(EntryData_GetInstance().ENABLE)).(string))
-        this.PaymentMethod = stringUtil.GetNonNull(any(hashMap.Get(PaymentData_METHOD)).(string))
-        this.Mode = stringUtil.GetNonNull(any(hashMap.Get(fmt.Sprint(PaymentGatewayData_MODE))).(string))
-        this.TestProtocol = stringUtil.GetNonNull(any(hashMap.Get(fmt.Sprint(PaymentGatewayData_TESTPROTOCOL))).(string))
-        this.TestServer = stringUtil.GetNonNull(any(hashMap.Get(fmt.Sprint(PaymentGatewayData_TESTSERVER))).(string))
-        this.TestPort = stringUtil.GetNonNull(any(hashMap.Get(fmt.Sprint(PaymentGatewayData_TESTPORT))).(string))
-        this.TestPath = any(hashMap.Get(fmt.Sprint(PaymentGatewayData_TESTPATH))).(string)
+        this.StoreName = func() string { value := any(hashMap.Get(StoreFrontData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Name = func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_NAME))); if value == nil { var zero string; return zero }; return value.(string) }()
+        this.Enable = stringUtil.GetNonNull(func() string { value := any(hashMap.Get(EntryData_GetInstance().ENABLE)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.PaymentMethod = stringUtil.GetNonNull(func() string { value := any(hashMap.Get(PaymentData_METHOD)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.Mode = stringUtil.GetNonNull(func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_MODE))); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.TestProtocol = stringUtil.GetNonNull(func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_TESTPROTOCOL))); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.TestServer = stringUtil.GetNonNull(func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_TESTSERVER))); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.TestPort = stringUtil.GetNonNull(func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_TESTPORT))); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.TestPath = func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_TESTPATH))); if value == nil { var zero string; return zero }; return value.(string) }()
         if this.TestPath == "" {
             this.TestPath = empty
         }
-        this.ServerProtocol = any(hashMap.Get(fmt.Sprint(PaymentGatewayData_SERVERPROTOCOL))).(string)
+        this.ServerProtocol = func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_SERVERPROTOCOL))); if value == nil { var zero string; return zero }; return value.(string) }()
         if this.ServerProtocol == "" {
             this.ServerProtocol = empty
         }
-        this.Server = any(hashMap.Get(fmt.Sprint(PaymentGatewayData_SERVER))).(string)
+        this.Server = func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_SERVER))); if value == nil { var zero string; return zero }; return value.(string) }()
         if this.Server == "" {
             this.Server = empty
         }
-        this.ServerPort = any(hashMap.Get(fmt.Sprint(PaymentGatewayData_SERVERPORT))).(string)
+        this.ServerPort = func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_SERVERPORT))); if value == nil { var zero string; return zero }; return value.(string) }()
         if this.ServerPort == "" {
             this.ServerPort = empty
         }
-        this.ServerPath = any(hashMap.Get(fmt.Sprint(PaymentGatewayData_SERVERPATH))).(string)
+        this.ServerPath = func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_SERVERPATH))); if value == nil { var zero string; return zero }; return value.(string) }()
         if this.ServerPath == "" {
             this.ServerPath = empty
         }
-        this.UserName = any(hashMap.Get(UserData_USERNAME)).(string)
+        this.UserName = func() string { value := any(hashMap.Get(UserData_USERNAME)); if value == nil { var zero string; return zero }; return value.(string) }()
         if this.UserName == "" {
             this.UserName = empty
         }
-        this.Password = any(hashMap.Get(UserData_PASSWORD)).(string)
+        this.Password = func() string { value := any(hashMap.Get(UserData_PASSWORD)); if value == nil { var zero string; return zero }; return value.(string) }()
         if this.Password == "" {
             this.Password = empty
         }
-        this.Timeout = any(hashMap.Get(fmt.Sprint(PaymentGatewayData_TIMEOUT))).(string)
+        this.Timeout = func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_TIMEOUT))); if value == nil { var zero string; return zero }; return value.(string) }()
         if this.Timeout == "" {
             this.Timeout = empty
         }
-        this.ProxyProtocol = any(hashMap.Get(fmt.Sprint(PaymentGatewayData_PROXYPROTOCOL))).(string)
+        this.ProxyProtocol = func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_PROXYPROTOCOL))); if value == nil { var zero string; return zero }; return value.(string) }()
         if this.ProxyProtocol == "" {
             this.ProxyProtocol = empty
         }
-        this.ProxyServer = any(hashMap.Get(fmt.Sprint(PaymentGatewayData_PROXYSERVER))).(string)
+        this.ProxyServer = func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_PROXYSERVER))); if value == nil { var zero string; return zero }; return value.(string) }()
         if this.ProxyServer == "" {
             this.ProxyServer = empty
         }
-        this.ProxyPort = any(hashMap.Get(fmt.Sprint(PaymentGatewayData_PROXYPORT))).(string)
+        this.ProxyPort = func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_PROXYPORT))); if value == nil { var zero string; return zero }; return value.(string) }()
         if this.ProxyPort == "" {
             this.ProxyPort = empty
         }
-        this.ProxyPath = any(hashMap.Get(fmt.Sprint(PaymentGatewayData_PROXYPATH))).(string)
+        this.ProxyPath = func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_PROXYPATH))); if value == nil { var zero string; return zero }; return value.(string) }()
         if this.ProxyPath == "" {
             this.ProxyPath = empty
         }
-        this.ProxyUserName = any(hashMap.Get(fmt.Sprint(PaymentGatewayData_PROXYUSERNAME))).(string)
+        this.ProxyUserName = func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_PROXYUSERNAME))); if value == nil { var zero string; return zero }; return value.(string) }()
         if this.ProxyUserName == "" {
             this.ProxyUserName = empty
         }
-        this.ProxyPassword = any(hashMap.Get(fmt.Sprint(PaymentGatewayData_PROXYPASSWORD))).(string)
+        this.ProxyPassword = func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_PROXYPASSWORD))); if value == nil { var zero string; return zero }; return value.(string) }()
         if this.ProxyPassword == "" {
             this.ProxyPassword = empty
         }
-        this.ProxyTimeout = any(hashMap.Get(fmt.Sprint(PaymentGatewayData_PROXYTIMEOUT))).(string)
+        this.ProxyTimeout = func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_PROXYTIMEOUT))); if value == nil { var zero string; return zero }; return value.(string) }()
         if this.ProxyTimeout == "" {
             this.ProxyTimeout = empty
         }
-        this.Special1 = any(hashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL1))).(string)
+        this.Special1 = func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL1))); if value == nil { var zero string; return zero }; return value.(string) }()
         if this.Special1 == "" {
             this.Special1 = empty
         }
-        this.Special2 = any(hashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL2))).(string)
+        this.Special2 = func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL2))); if value == nil { var zero string; return zero }; return value.(string) }()
         if this.Special2 == "" {
             this.Special2 = empty
         }
-        this.Special3 = any(hashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL3))).(string)
+        this.Special3 = func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL3))); if value == nil { var zero string; return zero }; return value.(string) }()
         if this.Special3 == "" {
             this.Special3 = empty
         }
-        this.Special4 = any(hashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL4))).(string)
+        this.Special4 = func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL4))); if value == nil { var zero string; return zero }; return value.(string) }()
         if this.Special4 == "" {
             this.Special4 = empty
         }
-        this.Special5 = any(hashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL5))).(string)
+        this.Special5 = func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL5))); if value == nil { var zero string; return zero }; return value.(string) }()
         if this.Special5 == "" {
             this.Special5 = empty
         }
-        this.Special6 = any(hashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL6))).(string)
+        this.Special6 = func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL6))); if value == nil { var zero string; return zero }; return value.(string) }()
         if this.Special6 == "" {
             this.Special6 = empty
         }
-        this.Special7 = any(hashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL7))).(string)
+        this.Special7 = func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL7))); if value == nil { var zero string; return zero }; return value.(string) }()
         if this.Special7 == "" {
             this.Special7 = empty
         }
-        this.Special8 = any(hashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL8))).(string)
+        this.Special8 = func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL8))); if value == nil { var zero string; return zero }; return value.(string) }()
         if this.Special8 == "" {
             this.Special8 = empty
         }
-        this.Special9 = any(hashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL9))).(string)
+        this.Special9 = func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_SPECIAL9))); if value == nil { var zero string; return zero }; return value.(string) }()
         if this.Special9 == "" {
             this.Special9 = empty
         }
-        this.LastModified = any(hashMap.Get(EntryData_GetInstance().LASTMODIFIED)).(string)
+        this.LastModified = func() string { value := any(hashMap.Get(EntryData_GetInstance().LASTMODIFIED)); if value == nil { var zero string; return zero }; return value.(string) }()
         if this.LastModified == "" {
             this.LastModified = empty
         }
-        this.TimeEntered = any(hashMap.Get(EntryData_GetInstance().TIMECREATED)).(string)
+        this.TimeEntered = func() string { value := any(hashMap.Get(EntryData_GetInstance().TIMECREATED)); if value == nil { var zero string; return zero }; return value.(string) }()
         if this.TimeEntered == "" {
             this.TimeEntered = empty
         }
@@ -740,6 +740,6 @@ func (this *PaymentGateway) ToVector_2(isEncrypted bool) IBasicArrayList {
 
 // throws Exception
 func (this *PaymentGateway) GetKey() any {
-        return any(NewPaymentGatewayPrimaryKey(this.GetStoreName(), this.GetName())).(any)
+        return func() any { value := any(NewPaymentGatewayPrimaryKey(this.GetStoreName(), this.GetName())); if value == nil { var zero any; return zero }; return value.(any) }()
 }
 

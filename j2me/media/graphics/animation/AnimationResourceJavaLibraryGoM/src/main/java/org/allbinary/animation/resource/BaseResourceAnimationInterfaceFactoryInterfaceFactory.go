@@ -123,7 +123,7 @@ func (this *BaseResourceAnimationInterfaceFactoryInterfaceFactory) InitImageCach
 
 // throws Exception
 func (this *BaseResourceAnimationInterfaceFactoryInterfaceFactory) Add(resource string, animationInterfaceFactoryInterface BasicAnimationInterfaceFactoryInterface) {
-        if this.Hashtable.ContainsKey(any(resource).(any)) {
+        if this.Hashtable.ContainsKey(func() any { value := any(resource); if value == nil { var zero any; return zero }; return value.(any) }()) {
             panic(errors.New(fmt.Sprint(fmt.Sprint(NewStringMaker().Append("Resource Already Created: ").Append(resource)))))
         }
         this.Hashtable.Put(resource, animationInterfaceFactoryInterface)
@@ -136,7 +136,7 @@ func (this *BaseResourceAnimationInterfaceFactoryInterfaceFactory) GetBasicAnima
         if basicAnimationInterfaceFactoryInterfaceCanBeNull == nil {
             return NullAnimationFactory_NULL_NOT_FOR_USE_ANIMATION_FACTORY
         }
-        return any(basicAnimationInterfaceFactoryInterfaceCanBeNull).(BasicAnimationInterfaceFactoryInterface)
+        return func() BasicAnimationInterfaceFactoryInterface { value := any(basicAnimationInterfaceFactoryInterfaceCanBeNull); if value == nil { var zero BasicAnimationInterfaceFactoryInterface; return zero }; return value.(BasicAnimationInterfaceFactoryInterface) }()
 }
 
 
@@ -146,7 +146,7 @@ func (this *BaseResourceAnimationInterfaceFactoryInterfaceFactory) GetRectangle(
         if rectangleCanBeNull == nil {
             return RectangleFactory_SINGLETON
         }
-        return any(rectangleCanBeNull).(*Rectangle)
+        return func() *Rectangle { value := any(rectangleCanBeNull); if value == nil { var zero *Rectangle; return zero }; return value.(*Rectangle) }()
 }
 
 
@@ -158,7 +158,13 @@ func (this *BaseResourceAnimationInterfaceFactoryInterfaceFactory) AddRectangle(
 
 // throws Exception
 func (this *BaseResourceAnimationInterfaceFactoryInterfaceFactory) GetRectangleArrayOfArrays(resource string) [][]*Rectangle {
-        return any(this.RectangleArrayOfArraysHashtable.Get(resource)).([][]*Rectangle)
+        var valueCanBeNull any = this.RectangleArrayOfArraysHashtable.Get(resource); _ = valueCanBeNull
+        if valueCanBeNull != nil {
+            var rectangleArrayOfArrays [][]*Rectangle = func() [][]*Rectangle { value := any(valueCanBeNull); if value == nil { var zero [][]*Rectangle; return zero }; return value.([][]*Rectangle) }(); _ = rectangleArrayOfArrays
+            return rectangleArrayOfArrays
+        } else {
+            return RectangleFactory_ARRAY_OF_ARRAYS
+        }
 }
 
 

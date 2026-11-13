@@ -97,7 +97,7 @@ func (this *GeographicMapCellPositionArea) GetSurroundingGeographicMapCellPositi
 
 
 func (this *GeographicMapCellPositionArea) GetNextSurroundingGeographicMapCellPosition() IGeographicMapCellPosition {
-        var geographicMapCellPosition IGeographicMapCellPosition = any(this.SurroundingGeographicMapCellPositionList.Get(this.SurroundingCircularIndexUtil.GetIndex())).(IGeographicMapCellPosition); _ = geographicMapCellPosition
+        var geographicMapCellPosition IGeographicMapCellPosition = func() IGeographicMapCellPosition { value := any(this.SurroundingGeographicMapCellPositionList.Get(this.SurroundingCircularIndexUtil.GetIndex())); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }(); _ = geographicMapCellPosition
         this.SurroundingCircularIndexUtil.Next()
         return geographicMapCellPosition
 }

@@ -97,7 +97,7 @@ func (this *CustomMapGenerator) GetCustomType(column int, row int, currentType i
             if layer == AllBinaryLayer_NULL_ALLBINARY_LAYER {
                 return emptyType
             }
-            var rtsLayer IAdvancedRTSGameLayer = any(layer).(IAdvancedRTSGameLayer); _ = rtsLayer
+            var rtsLayer IAdvancedRTSGameLayer = func() IAdvancedRTSGameLayer { value := any(layer); if value == nil { var zero IAdvancedRTSGameLayer; return zero }; return value.(IAdvancedRTSGameLayer) }(); _ = rtsLayer
             if !(rtsLayer.GetType() == WaypointLayer_GetStaticType()) {
                 return emptyType
             }

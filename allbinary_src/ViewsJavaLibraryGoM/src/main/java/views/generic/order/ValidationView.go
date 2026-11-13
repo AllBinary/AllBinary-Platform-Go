@@ -150,3 +150,9 @@ func (this *ValidationView) ToValidationInfoNode(document *Document) *Node {
         return nil
 }
 
+
+// throws Exception
+func (this *ValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.OrderView.GetTransformInfoInterface()
+}
+

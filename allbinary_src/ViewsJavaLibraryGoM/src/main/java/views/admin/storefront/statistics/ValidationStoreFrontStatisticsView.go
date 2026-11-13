@@ -120,3 +120,9 @@ func (this *ValidationStoreFrontStatisticsView) ToValidationInfoNode(document *D
         return nil
 }
 
+
+// throws Exception
+func (this *ValidationStoreFrontStatisticsView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.StoreFrontStatisticsComponent.GetTransformInfoInterface()
+}
+

@@ -89,7 +89,7 @@ func (this *NewTitleBodyValidationView) IsValid() bool {
                 this.LogUtil.PutF("View Name: " + this.GetTransformInfoInterface().GetName(), this, this.CommonStrings.IS_VALID)
             }
             {
-                CustomizerUtil_GetInstance().Insert(this.GetTransformInfoInterface(), any(this.TitleBody).(DomNodeInterface))
+                CustomizerUtil_GetInstance().Insert(this.GetTransformInfoInterface(), func() DomNodeInterface { value := any(this.TitleBody); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }())
             }
             tryControl1, tryResult1 = 1, true; return
             return
@@ -136,5 +136,11 @@ func (this *NewTitleBodyValidationView) ToValidationInfoNode(document *Document)
 // throws Exception
 func (this *NewTitleBodyValidationView) View() string {
         return this.Views.ValidationOnlyTempUtil.GetInstance().View(this)
+}
+
+
+// throws Exception
+func (this *NewTitleBodyValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.TitleBodyCustomizerView.GetTransformInfoInterface()
 }
 

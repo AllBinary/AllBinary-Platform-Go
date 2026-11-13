@@ -74,8 +74,8 @@ func (this *ShowVirtualKeyboardRunnable) Run() {
             this.LogUtil.Put(commonStrings.EXCEPTION, this, commonStrings.RUN, e)
                 }
             }()
-            var inputMethodManager *InputMethodManager = any(this.Activity.GetSystemService(Context_INPUT_METHOD_SERVICE)).(*InputMethodManager); _ = inputMethodManager
-            var viewCompositeInterface ViewCompositeInterface = any(this.Activity).(ViewCompositeInterface); _ = viewCompositeInterface
+            var inputMethodManager *InputMethodManager = func() *InputMethodManager { value := any(this.Activity.GetSystemService(Context_INPUT_METHOD_SERVICE)); if value == nil { var zero *InputMethodManager; return zero }; return value.(*InputMethodManager) }(); _ = inputMethodManager
+            var viewCompositeInterface ViewCompositeInterface = func() ViewCompositeInterface { value := any(this.Activity); if value == nil { var zero ViewCompositeInterface; return zero }; return value.(ViewCompositeInterface) }(); _ = viewCompositeInterface
             if viewCompositeInterface == nil {
                 ForcedLogUtil_Log("Activity Null", this)
             }

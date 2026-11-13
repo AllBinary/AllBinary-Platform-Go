@@ -90,7 +90,7 @@ func (this *TimeIntervalActionScriptConditionJPanel) Set() {
 
 
 func (this *TimeIntervalActionScriptConditionJPanel) Update() {
-        this.TimeIntervalActionScriptConditionInterface.GetTimeDelayHelper().TimeDelayHelper_().Delay = fmt.Sprint(this.GetTimeIntervalJTextField().GetText())
+        this.TimeIntervalActionScriptConditionInterface.GetTimeDelayHelper().TimeDelayHelper_().Delay = Java_ParseInt(this.GetTimeIntervalJTextField().GetText())
         this.TimeIntervalActionScriptConditionInterface.Log()
 }
 

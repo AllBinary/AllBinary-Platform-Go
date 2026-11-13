@@ -200,11 +200,11 @@ func (this *ImageUtil) ConvertToBufferedImage(toolkitImage IImage) *BufferedImag
 func (this *ImageUtil) GetBufferedImage(image IImage) *BufferedImage {
         var bufferedImage *BufferedImage; _ = bufferedImage
         if image.IsMutable() {
-            var j2seImage *J2SEMutableImage = any(image).(*J2SEMutableImage); _ = j2seImage
-            bufferedImage = any(j2seImage.GetImage()).(*BufferedImage)
+            var j2seImage *J2SEMutableImage = func() *J2SEMutableImage { value := any(image); if value == nil { var zero *J2SEMutableImage; return zero }; return value.(*J2SEMutableImage) }(); _ = j2seImage
+            bufferedImage = func() *BufferedImage { value := any(j2seImage.GetImage()); if value == nil { var zero *BufferedImage; return zero }; return value.(*BufferedImage) }()
         } else {
-            var j2seImage *J2SEImmutableImage = any(image).(*J2SEImmutableImage); _ = j2seImage
-            bufferedImage = any(j2seImage.GetImage()).(*BufferedImage)
+            var j2seImage *J2SEImmutableImage = func() *J2SEImmutableImage { value := any(image); if value == nil { var zero *J2SEImmutableImage; return zero }; return value.(*J2SEImmutableImage) }(); _ = j2seImage
+            bufferedImage = func() *BufferedImage { value := any(j2seImage.GetImage()); if value == nil { var zero *BufferedImage; return zero }; return value.(*BufferedImage) }()
         }
         return bufferedImage
 }

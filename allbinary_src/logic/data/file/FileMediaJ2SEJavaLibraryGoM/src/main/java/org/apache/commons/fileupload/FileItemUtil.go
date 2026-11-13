@@ -81,14 +81,14 @@ func (this *FileItemUtil) GetString_2(fileItem *FileItemStream) string {
 func (this *FileItemUtil) GetBytes(fileItem *FileItemStream) []int8 {
         var streamUtil *StreamUtil = StreamUtil_GetInstance(); _ = streamUtil
         var inputStream IInputStream = nil; _ = inputStream
-        var outputStream *strings.Builder = nil; _ = outputStream
+        var outputStream *ByteArrayOutputStream = nil; _ = outputStream
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 []int8) {
             defer func() {
             streamUtil.Close(outputStream)
             streamUtil.Close(inputStream)
             }()
             inputStream = fileItem.OpenStream()
-            outputStream = &strings.Builder{}
+            outputStream = NewByteArrayOutputStream()
             if fileItem.IsFormField() {
                 this.LogUtil.PutF("FileItemStream FieldName: " + fmt.Sprint(fileItem.GetFieldName()), this, "write()")
             } else {
@@ -99,7 +99,7 @@ func (this *FileItemUtil) GetBytes(fileItem *FileItemStream) []int8 {
                 stringBuffer.Append(fileItem.GetName())
                 this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "write()")
             }
-            outputStream = any(streamUtil.Get(inputStream, outputStream, make([]int8, 16384))).(*strings.Builder)
+            outputStream = func() *ByteArrayOutputStream { value := any(streamUtil.Get(inputStream, outputStream, make([]int8, 16384))); if value == nil { var zero *ByteArrayOutputStream; return zero }; return value.(*ByteArrayOutputStream) }()
             tryControl1, tryResult1 = 1, outputStream.ToByteArray(); return
             return
         }(); tryControl1 == 1 {

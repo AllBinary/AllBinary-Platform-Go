@@ -104,7 +104,7 @@ func (this *PaymentTypeUtil) Add(paymentType *PaymentType) {
 func (this *PaymentTypeUtil) Get(paymentTypeString string) *PaymentType {
         var size int = this.PaymentTypeVector.Size(); _ = size
         for i := int(0); i < size; i++ {
-            var paymentType *PaymentType = any(this.PaymentTypeVector.Get(i)).(*PaymentType); _ = paymentType
+            var paymentType *PaymentType = func() *PaymentType { value := any(this.PaymentTypeVector.Get(i)); if value == nil { var zero *PaymentType; return zero }; return value.(*PaymentType) }(); _ = paymentType
             if strings.Compare(paymentType.GetBasicPaymentType().GetName(), paymentTypeString) == 0 {
                 return paymentType
             }
@@ -120,12 +120,12 @@ func (this *PaymentTypeUtil) InitDefault(storeName string) {
         }
         if StringValidationUtil_GetInstance().IsEmpty(this.DefaultName) {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-            stringBuffer.Append(URLGLOBALS.GetMainPath())
-            stringBuffer.Append(FREEBLISKET_PATH_GLOBALS.GetInstance().XSLPATH)
+            stringBuffer.Append(URLGLOBALS_GetMainPath())
+            stringBuffer.Append(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH)
             stringBuffer.Append(storeName)
             stringBuffer.Append(AbPathData_GetInstance().SEPARATOR)
             stringBuffer.Append(this.PAYMENTGATEWAYFILEPATHSTRING)
-            var abPath IAbPath = any(NewAbPath(fmt.Sprint(stringBuffer), this.SHIPPINGMETHODSFILENAME)).(IAbPath); _ = abPath
+            var abPath IAbPath = func() IAbPath { value := any(NewAbPath(fmt.Sprint(stringBuffer), this.SHIPPINGMETHODSFILENAME)); if value == nil { var zero IAbPath; return zero }; return value.(IAbPath) }(); _ = abPath
             var data string = NewCryptFileReader(TransformInfoObjectConfigData_GetInstance().UNCRYPTED_EXTENSION, TransformInfoObjectConfigData_GetInstance().ENCRYPTED_EXTENSION).Get(abPath); _ = data
             var document *Document = DomDocumentHelper_Create(data); _ = document
             var nodeList *NodeList = document.GetElementsByTagName(PaymentGatewaysData_NAME); _ = nodeList
@@ -166,7 +166,7 @@ func (this *PaymentTypeUtil) Difference(a_PaymentTypeVector IBasicArrayList) IBa
         var diff IBasicArrayList = NewBasicArrayListD(); _ = diff
         var size int = this.PaymentTypeVector.Size(); _ = size
         for i := int(0); i < size; i++ {
-            var paymentType *PaymentType = any(this.PaymentTypeVector.Get(i)).(*PaymentType); _ = paymentType
+            var paymentType *PaymentType = func() *PaymentType { value := any(this.PaymentTypeVector.Get(i)); if value == nil { var zero *PaymentType; return zero }; return value.(*PaymentType) }(); _ = paymentType
             if !a_PaymentTypeVector.Contains(paymentType) {
                 diff.Add(paymentType)
             }

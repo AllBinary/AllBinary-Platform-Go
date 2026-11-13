@@ -67,8 +67,8 @@ func NewTouchButtonLocationHelper() *TouchButtonLocationHelper {
     this.initFields()
         var buttonSize int = CommonButtons_GetInstance().STANDARD_BUTTON_SIZE; _ = buttonSize
         var displayInfo *DisplayInfoSingleton = DisplayInfoSingleton_GetInstance(); _ = displayInfo
-        this.TotalColumns = int64(math.Floor(float64(float32(displayInfo.GetLastWidth()) / float32(buttonSize)) + 0.5))
-        this.TotalRows = int64(math.Floor(float64(float32(displayInfo.GetLastHeight()) / float32(buttonSize)) + 0.5))
+        this.TotalColumns = int(math.Floor(float64(float32(displayInfo.GetLastWidth()) / float32(buttonSize)) + 0.5))
+        this.TotalRows = int(math.Floor(float64(float32(displayInfo.GetLastHeight()) / float32(buttonSize)) + 0.5))
         this.ColumnsRemainder = displayInfo.GetLastWidth() % buttonSize
         this.ColumnsRemainderHalf = (this.ColumnsRemainder >> 1)
         this.RowsRemainder = displayInfo.GetLastHeight() % buttonSize

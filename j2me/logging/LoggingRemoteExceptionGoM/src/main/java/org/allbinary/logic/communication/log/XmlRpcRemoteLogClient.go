@@ -69,10 +69,10 @@ func (this *XmlRpcRemoteLogClient) Get(anyType any) any {
                     e := Java_ToError(recovered)
                     _ = e
             fmt.Println("IOException Trying Other Servers")
-            if !strings.HasPrefix(e.Error(), XmlRpcAbeClient_HOST_NOT_RESOLVED) {
+            if !strings.HasPrefix(e.Error(), this.HOST_NOT_RESOLVED) {
                 tryControl1, tryResult1 = 1, this.TryAnother(anyType); return
             } else {
-                panic(errors.New(fmt.Sprint(XmlRpcAbeClient_HOST_NOT_RESOLVED_MSG)))
+                panic(errors.New(fmt.Sprint(this.HOST_NOT_RESOLVED_MSG)))
             }
                 }
             }()
@@ -82,10 +82,10 @@ func (this *XmlRpcRemoteLogClient) Get(anyType any) any {
             serverUrl = serverUrl[0:index + 1] + "logservssl.php"
             var xmlRpcClient IXmlRpcClient = NewXmlRpcClient(serverUrl); _ = xmlRpcClient
             this.SetClient(xmlRpcClient)
-            xmlRpcClient.SetBasicAuthentication(nil, nil)
-            var hashtable *ABHashtable[any, any] = any(anyType).(*ABHashtable[any, any]); _ = hashtable
+            xmlRpcClient.SetBasicAuthentication(StringUtil_GetInstance().EMPTY_STRING, StringUtil_GetInstance().EMPTY_STRING)
+            var hashtable *ABHashtable[any, any] = func() *ABHashtable[any, any] { value := any(anyType); if value == nil { var zero *ABHashtable[any, any]; return zero }; return value.(*ABHashtable[any, any]) }(); _ = hashtable
             param.Add(hashtable)
-            var result any = xmlRpcClient.Execute(this.GetRemoteMethod(), param, this.NoCrypt); _ = result
+            var result any = xmlRpcClient.ExecuteWithCrypt(this.GetRemoteMethod(), param, this.NoCrypt); _ = result
             fmt.Println(fmt.Sprint(CommonLabels_GetInstance().RESULT_ + CommonSeps_GetInstance().NEW_LINE) + fmt.Sprint(result))
             tryControl1, tryResult1 = 1, result; return
             return

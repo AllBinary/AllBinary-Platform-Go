@@ -45,7 +45,8 @@ var _ = unicode.IsDigit
 type XmlDocumentHelper struct {
     LogUtil *LogUtil
     INDENT_NUMBER string
-    Transformer *Transformer
+    Indent int
+    IgnoreDeclaration bool
 }
 
 var XmlDocumentHelper_Instance *XmlDocumentHelper = NewXmlDocumentHelper()
@@ -53,6 +54,7 @@ var XmlDocumentHelper_Instance *XmlDocumentHelper = NewXmlDocumentHelper()
 func (this *XmlDocumentHelper) initFields() {
     this.LogUtil = LogUtil_GetInstance()
     this.INDENT_NUMBER = "indent-number"
+    
     
 }
 
@@ -70,36 +72,63 @@ func NewXmlDocumentHelper() *XmlDocumentHelper {
 }
 
 
+// synchronized
 func (this *XmlDocumentHelper) Init(indent int, ignoreDeclaration bool) {
-        if tryControl1 := func() (tryControl1 int) {
-            defer func() {
-                if recovered := recover(); recovered != nil {
-                    e := Java_ToError(recovered)
-                    _ = e
-            var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-            this.LogUtil.Put(commonStrings.EXCEPTION, this, commonStrings.INIT, e)
-                }
-            }()
-            var booleanFactory *BooleanFactory = BooleanFactory_GetInstance(); _ = booleanFactory
-            var transformerFactory *TransformerFactory = TransformerFactory_NewInstance(); _ = transformerFactory
-            transformerFactory.SetAttribute(this.INDENT_NUMBER, indent)
-            this.Transformer = transformerFactory.NewTransformer()
-            this.Transformer.SetOutputProperty(OutputKeys_ENCODING, CharacterSetData_GetInstance().UTF_8)
-            this.Transformer.SetOutputProperty(OutputKeys_OMIT_XML_DECLARATION, func() any { if ignoreDeclaration { return booleanFactory.YES }; return booleanFactory.NO }())
-            this.Transformer.SetOutputProperty(OutputKeys_INDENT, booleanFactory.YES)
-            return
-        }(); tryControl1 == 1 {
-            return
+        this.Indent = indent
+        this.IgnoreDeclaration = ignoreDeclaration
+}
+
+
+// throws TransformerConfigurationException
+func (this *XmlDocumentHelper) CreateTransformer_1(indent int, ignoreDeclaration bool) *Transformer {
+        var booleanFactory *BooleanFactory = BooleanFactory_GetInstance(); _ = booleanFactory
+        var transformerFactory *TransformerFactory = TransformerFactory_NewInstance(); _ = transformerFactory
+        transformerFactory.SetAttribute(this.INDENT_NUMBER, indent)
+        var transformer *Transformer = transformerFactory.NewTransformer(); _ = transformer
+        transformer.SetOutputProperty(OutputKeys_ENCODING, CharacterSetData_GetInstance().UTF_8)
+        transformer.SetOutputProperty(OutputKeys_OMIT_XML_DECLARATION, func() any { if ignoreDeclaration { return booleanFactory.YES }; return booleanFactory.NO }())
+        transformer.SetOutputProperty(OutputKeys_INDENT, booleanFactory.YES)
+        return transformer
+}
+
+// Java overloads of XmlDocumentHelper.createTransformer
+func (this *XmlDocumentHelper) CreateTransformer(args ...any) *Transformer {
+    for pass := 0; pass < 2; pass++ {
+        if len(args) == 2 && Java_IsArg[int](args[0], pass) && Java_IsArg[bool](args[1], pass) {
+            return this.CreateTransformer_1(Java_Arg[int](args[0]), Java_Arg[bool](args[1]))
         }
+        if len(args) == 0 {
+            return this.CreateTransformer_2()
+        }
+    }
+    panic("No Java overload of XmlDocumentHelper.createTransformer for the arguments")
+}
+
+
+// throws TransformerConfigurationException
+func (this *XmlDocumentHelper) CreateTransformer_2() *Transformer {
+        var currentIndent int; _ = currentIndent
+        var currentIgnoreDeclaration bool; _ = currentIgnoreDeclaration
+        { // synchronized (this)
+            currentIndent = this.Indent
+            currentIgnoreDeclaration = this.IgnoreDeclaration
+        }
+        return this.CreateTransformer(currentIndent, currentIgnoreDeclaration)
 }
 
 
 // throws Exception
 func (this *XmlDocumentHelper) Format(xmlString string) string {
+        return this.FormatWithTransformer(xmlString, this.CreateTransformer())
+}
+
+
+// throws Exception
+func (this *XmlDocumentHelper) FormatWithTransformer(xmlString string, transformer *Transformer) string {
         var src *InputSource = NewInputSource(NewStringReader(xmlString)); _ = src
         var document *Document = DocumentBuilderFactory_NewInstance().NewDocumentBuilder().Parse(src); _ = document
         var out IWriter = NewStringWriter(); _ = out
-        this.Transformer.Transform(NewDOMSource(document), NewStreamResult(out))
+        transformer.Transform(NewDOMSource(document), NewStreamResult(out))
         return fmt.Sprint(out)
 }
 
@@ -115,12 +144,12 @@ func XmlDocumentHelper_ToString(document *Document) string {
                 }
             }()
             var domSource *DOMSource = NewDOMSource(document); _ = domSource
-            var byteArrayOutputStream *strings.Builder = &strings.Builder{}; _ = byteArrayOutputStream
+            var byteArrayOutputStream *ByteArrayOutputStream = NewByteArrayOutputStream(); _ = byteArrayOutputStream
             var streamResult *StreamResult = NewStreamResult(byteArrayOutputStream); _ = streamResult
             var copyTransformerFactory *TransformerFactory = TransformerFactory_NewInstance(); _ = copyTransformerFactory
             var copyTransformer *Transformer = copyTransformerFactory.NewTransformer(); _ = copyTransformer
             copyTransformer.Transform(domSource, streamResult)
-            tryControl1, tryResult1 = 1, byteArrayOutputStream.String(); return
+            tryControl1, tryResult1 = 1, fmt.Sprint(byteArrayOutputStream); return
             return
         }(); tryControl1 == 1 {
             return tryResult1

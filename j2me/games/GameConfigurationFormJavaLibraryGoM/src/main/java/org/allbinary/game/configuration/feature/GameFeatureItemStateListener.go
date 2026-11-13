@@ -81,7 +81,7 @@ func GameFeatureItemStateListener_Add(gameFeature IGameFeature) {
 }
 
 
-func (this *GameFeatureItemStateListener) ItemStateChanged(item IItem) {
+func (this *GameFeatureItemStateListener) ItemStateChanged(item ILcduiItem) {
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -94,13 +94,13 @@ func (this *GameFeatureItemStateListener) ItemStateChanged(item IItem) {
             var itemLabel string = item.GetLabel(); _ = itemLabel
             this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(CommonLabels_GetInstance().ITEM_LABEL).Append(itemLabel)), this, "itemStateChanged")
             if func() bool { _, ok := any(item).(*GameConfigurationGauge); return ok }() {
-                GameConfigurationUtil_GetInstance().Change(this.GameOptionsForm, any(item).(*GameConfigurationGauge))
+                GameConfigurationUtil_GetInstance().Change(this.GameOptionsForm, func() *GameConfigurationGauge { value := any(item); if value == nil { var zero *GameConfigurationGauge; return zero }; return value.(*GameConfigurationGauge) }())
             } else if func() bool { _, ok := any(item).(IChoiceGroup); return ok }() {
                 var gameFeatureUtil *GameFeatureUtil = GameFeatureUtil_GetInstance(); _ = gameFeatureUtil
                 if gameFeatureUtil.IsExclusive(itemLabel) {
-                    gameFeatureUtil.UpdateExclusiveForChoiceGroup(any(item).(IChoiceGroup))
+                    gameFeatureUtil.UpdateExclusiveForChoiceGroup(func() IChoiceGroup { value := any(item); if value == nil { var zero IChoiceGroup; return zero }; return value.(IChoiceGroup) }())
                 } else {
-                    gameFeatureUtil.UpdateMultiple(any(item).(IChoiceGroup))
+                    gameFeatureUtil.UpdateMultiple(func() IChoiceGroup { value := any(item); if value == nil { var zero IChoiceGroup; return zero }; return value.(IChoiceGroup) }())
                 }
             }
             return

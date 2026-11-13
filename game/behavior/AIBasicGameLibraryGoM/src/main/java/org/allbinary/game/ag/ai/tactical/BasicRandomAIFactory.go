@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type BasicRandomAIFactory struct {
 }
@@ -58,11 +58,11 @@ func NewBasicRandomAIFactory() *BasicRandomAIFactory {
 
 // throws Exception
 func (this *BasicRandomAIFactory) GetInstance(hashtable *ABHashtable[any, any], ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) ArtificialIntelligenceInterface {
-        var visitor IVisitor = any(hashtable.Get(any(BasicAI_AI_VISITOR).(any))).(IVisitor); _ = visitor
+        var visitor IVisitor = func() IVisitor { value := any(hashtable.Get(func() any { value := any(BasicAI_AI_VISITOR); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero IVisitor; return zero }; return value.(IVisitor) }(); _ = visitor
         if visitor == nil {
             panic(errors.New(fmt.Sprint("No Visitor Provided")))
         }
-        var inputProbability *InputProbability = any(hashtable.Get(any(InputProbability_INPUT_PROBABILITY).(any))).(*InputProbability); _ = inputProbability
+        var inputProbability *InputProbability = func() *InputProbability { value := any(hashtable.Get(func() any { value := any(InputProbability_INPUT_PROBABILITY); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero *InputProbability; return zero }; return value.(*InputProbability) }(); _ = inputProbability
         return NewBasicRandomAI(ownerLayerInterface, gameInput, inputProbability, visitor)
 }
 

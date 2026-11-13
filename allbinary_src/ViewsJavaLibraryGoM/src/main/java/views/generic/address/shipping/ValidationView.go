@@ -65,7 +65,7 @@ func (this *ValidationView) IsValid() bool {
         }
         var size int = this.StreetAddressList.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var streetAddress *StreetAddress = any(this.StreetAddressList.Get(index)).(*StreetAddress); _ = streetAddress
+            var streetAddress *StreetAddress = func() *StreetAddress { value := any(this.StreetAddressList.Get(index)); if value == nil { var zero *StreetAddress; return zero }; return value.(*StreetAddress) }(); _ = streetAddress
             if streetAddress.IsValid() == false {
                 this.StreetAddressList.Remove(streetAddress)
             }
@@ -89,5 +89,11 @@ func (this *ValidationView) ToValidationInfoDoc() *Document {
 
 func (this *ValidationView) ToValidationInfoNode(document *Document) *Node {
         return nil
+}
+
+
+// throws Exception
+func (this *ValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.ShippingAddressesView.GetTransformInfoInterface()
 }
 

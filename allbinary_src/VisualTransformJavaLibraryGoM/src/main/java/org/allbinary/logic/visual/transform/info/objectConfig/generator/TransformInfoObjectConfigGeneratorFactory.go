@@ -69,7 +69,7 @@ func NewTransformInfoObjectConfigGeneratorFactory() *TransformInfoObjectConfigGe
 
 // throws Exception
 func (this *TransformInfoObjectConfigGeneratorFactory) GetInstance(transformInfoInterface TransformInfoInterface) ITransformInfoObjectConfigGenerator {
-        var type_ string = any(transformInfoInterface.GetObjectConfigInterface().GetOutputTypeName()).(string); _ = type_
+        var type_ string = func() string { value := any(transformInfoInterface.GetObjectConfigInterface().GetOutputTypeName()); if value == nil { var zero string; return zero }; return value.(string) }(); _ = type_
         if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
             this.LogUtil.PutF("Generating Instance for type: " + type_, this, commonStrings.GET_INSTANCE)

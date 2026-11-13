@@ -45,7 +45,7 @@ var _ = unicode.IsDigit
 type PathFindingNodeCostInfoFactoryInterface interface {
     PathFindingNodeCostInfoFactoryBaseInterface
     GetInstance(args ...any) *PathFindingNodeCostInfo
-    GetTotalCost(comingFromGeographicMapCellPosition IGeographicMapCellPosition, geographicMapCellPosition IGeographicMapCellPosition) int64
+    GetTotalCost_Java(comingFromGeographicMapCellPosition IGeographicMapCellPosition, geographicMapCellPosition IGeographicMapCellPosition) int64
 }
 
 

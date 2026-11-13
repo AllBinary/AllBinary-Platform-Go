@@ -1,0 +1,3 @@
+# Java files of J2MEOnlyJavaLibraryM that this Go project leaves out (read by GoXmlSync).
+# MIDPUtil calls the real J2ME overloads; Go compiles against microemu, so Go uses the MIDPUtil of J2SEForJ2MEJavaLibraryGoM.
+org/allbinary/MIDPUtil.java

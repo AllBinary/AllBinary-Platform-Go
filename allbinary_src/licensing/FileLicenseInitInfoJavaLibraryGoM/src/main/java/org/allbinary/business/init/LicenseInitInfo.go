@@ -67,7 +67,7 @@ func (this *LicenseInitInfo) GetLicenseId() string {
 
 
 func (this *LicenseInitInfo) GetServer(index int) string {
-        return any(this.ServerVector.BasicArrayList_().ObjectArray[index]).(string)
+        return func() string { value := any(this.ServerVector.BasicArrayList_().ObjectArray[index]); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 

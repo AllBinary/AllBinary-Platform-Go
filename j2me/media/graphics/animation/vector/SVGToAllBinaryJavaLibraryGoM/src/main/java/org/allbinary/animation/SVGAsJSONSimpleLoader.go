@@ -117,9 +117,10 @@ func (this *SVGAsJSONSimpleLoader) Load(svgAsJson string) [][]int {
             var svgValue any = root.Opt(this.KEY_SVG); _ = svgValue
             var svg *JSONObject = func() any { if svgValue == nil { return root }; return this.AsObject(svgValue, this.KEY_SVG) }(); _ = svg
             var pointVector IBasicArrayList = NewBasicArrayListD(); _ = pointVector
-            var keys Enumeration = svg.Keys(); _ = keys
-            for keys.HasMoreElements() {
-                var key string = any(keys.NextElement()).(string); _ = key
+            var objectArray []any = svg.KeysAsArray(); _ = objectArray
+            var size int = len(objectArray); _ = size
+            for index := int(0); index < size; index++ {
+                var key string = func() string { value := any(objectArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = key
                 var value any = svg.Opt(key); _ = value
                 if (this.ShapeTypeFactory.KEY_LINE == key) {
                     this.AddShapes(pointVector, value, this.ShapeTypeFactory.LINE)
@@ -141,7 +142,7 @@ func (this *SVGAsJSONSimpleLoader) Load(svgAsJson string) [][]int {
 // throws Exception
 func (this *SVGAsJSONSimpleLoader) AddShapes(pointVector IBasicArrayList, value any, shapeType *ShapeType) {
         if func() bool { _, ok := any(value).(*JSONArray); return ok }() {
-            var array *JSONArray = any(value).(*JSONArray); _ = array
+            var array *JSONArray = func() *JSONArray { value := any(value); if value == nil { var zero *JSONArray; return zero }; return value.(*JSONArray) }(); _ = array
             var size int = array.Length(); _ = size
             for index := int(0); index < size; index++ {
                 this.AddShape(pointVector, array.Opt(index), shapeType)
@@ -259,10 +260,10 @@ func (this *SVGAsJSONSimpleLoader) ReadInt_2(anyType *JSONObject, key string, de
 
 func (this *SVGAsJSONSimpleLoader) ToInt(value any, key string) int {
         if func() bool { _, ok := any(value).(*Number); return ok }() {
-            return int(int64(math.Floor(float64(float64((any(value).(*Number)))) + 0.5)))
+            return int(int64(math.Floor(float64(float64((func() *Number { value := any(value); if value == nil { var zero *Number; return zero }; return value.(*Number) }()))) + 0.5)))
         }
         if func() bool { _, ok := any(value).(string); return ok }() {
-            return int(int64(math.Floor(float64(func() float64 { value, _ := strconv.ParseFloat(any(value).(string), 64); return value }()) + 0.5)))
+            return int(int64(math.Floor(float64(Java_ParseDouble(func() string { value := any(value); if value == nil { var zero string; return zero }; return value.(string) }())) + 0.5)))
         }
         panic(errors.New(fmt.Sprint(this.ERROR_INVALID_NUMBER_PREFIX + key)))
 }
@@ -270,7 +271,7 @@ func (this *SVGAsJSONSimpleLoader) ToInt(value any, key string) int {
 
 func (this *SVGAsJSONSimpleLoader) AsObject(value any, name string) *JSONObject {
         if func() bool { _, ok := any(value).(*JSONObject); return ok }() {
-            return any(value).(*JSONObject)
+            return func() *JSONObject { value := any(value); if value == nil { var zero *JSONObject; return zero }; return value.(*JSONObject) }()
         }
         panic(errors.New(fmt.Sprint(this.ERROR_EXPECTED_OBJECT_PREFIX + name)))
 }
@@ -282,7 +283,7 @@ func (this *SVGAsJSONSimpleLoader) ToPoints(pointVector IBasicArrayList) [][]int
         }
         var points [][]int = func() [][]int { array := make([][]int, pointVector.Size()); for index := range array { array[index] = make([]int, 2) }; return array }(); _ = points
         for index := int(0); index < pointVector.Size(); index++ {
-            var point []int = any(pointVector.Get(index)).([]int); _ = point
+            var point []int = func() []int { value := any(pointVector.Get(index)); if value == nil { var zero []int; return zero }; return value.([]int) }(); _ = point
             points[index] = point
         }
         return points

@@ -70,9 +70,9 @@ func (this *ResolveCompleteMotionGestureListener) OnMotionGestureCompleted(list 
         var commandActionsList IBasicArrayList = configuration.GetAssociateCommandActionsList(); _ = commandActionsList
         var size int = commandActionsList.Size(); _ = size
         for index := int(size - 1); index >= 0; index-- {
-            var association *MotionGestureToMotionGestureActionAssociation = any(commandActionsList.BasicArrayList_().ObjectArray[index]).(*MotionGestureToMotionGestureActionAssociation); _ = association
+            var association *MotionGestureToMotionGestureActionAssociation = func() *MotionGestureToMotionGestureActionAssociation { value := any(commandActionsList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero *MotionGestureToMotionGestureActionAssociation; return zero }; return value.(*MotionGestureToMotionGestureActionAssociation) }(); _ = association
             if association.IsMotionGestureArrayEquals(list) == true {
-                var completeMotionGestureInputEvent IGameKeyCompleteMotionGestureInputEvent = any(association.GetCommandAction()).(IGameKeyCompleteMotionGestureInputEvent); _ = completeMotionGestureInputEvent
+                var completeMotionGestureInputEvent IGameKeyCompleteMotionGestureInputEvent = func() IGameKeyCompleteMotionGestureInputEvent { value := any(association.GetCommandAction()); if value == nil { var zero IGameKeyCompleteMotionGestureInputEvent; return zero }; return value.(IGameKeyCompleteMotionGestureInputEvent) }(); _ = completeMotionGestureInputEvent
                 CompleteMotionGestureInputEventHandler_GetInstance().FireEvent(completeMotionGestureInputEvent)
                 break
             }

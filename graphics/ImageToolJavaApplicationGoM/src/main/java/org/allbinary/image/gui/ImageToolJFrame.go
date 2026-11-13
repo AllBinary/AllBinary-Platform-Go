@@ -417,7 +417,7 @@ func (this *ImageToolJFrame) OnFiles(files []*File) {
                         var start int = strings.LastIndex(name, string('_')) + 1; _ = start
                         var end int = strings.LastIndex(name, string('.')); _ = end
                         var number string = name[start:end]; _ = number
-                        i = func() int { value, _ := strconv.Atoi(number); return value }()
+                        i = Java_ParseInt(number)
                         return
                     }(); tryControl1 == 1 {
                         return tryResult1
@@ -643,7 +643,7 @@ func (this *ImageToolJFrame) MirrorJMenuItemActionPerformed(evt *ActionEvent) {
 
 
 func (this *ImageToolJFrame) GetColorRangeInterface() ColorRangeInterface {
-        var colorRangeInterface ColorRangeInterface = any(NewColorRange()).(ColorRangeInterface); _ = colorRangeInterface
+        var colorRangeInterface ColorRangeInterface = func() ColorRangeInterface { value := any(NewColorRange()); if value == nil { var zero ColorRangeInterface; return zero }; return value.(ColorRangeInterface) }(); _ = colorRangeInterface
         colorRangeInterface.SetMinRed(int(int(this.GetMinRedJTextField().GetText())))
         colorRangeInterface.SetMaxRed(int(int(this.GetMaxRedJTextField().GetText())))
         colorRangeInterface.SetMinGreen(int(int(this.GetMinGreenJTextField().GetText())))

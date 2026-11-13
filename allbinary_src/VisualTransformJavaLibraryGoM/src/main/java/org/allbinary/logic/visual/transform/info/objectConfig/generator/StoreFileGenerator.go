@@ -65,17 +65,17 @@ func NewStoreFileGenerator(transformInfoInterface TransformInfoInterface) *Store
     this := &StoreFileGenerator{}
     this.TransformInfoObjectConfigGenerator = *NewTransformInfoObjectConfigGenerator()
     this.initFields()
-        var httpTransformInfoInterface TransformInfoHttpInterface = any(transformInfoInterface).(TransformInfoHttpInterface); _ = httpTransformInfoInterface
+        var httpTransformInfoInterface TransformInfoHttpInterface = func() TransformInfoHttpInterface { value := any(transformInfoInterface); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }(); _ = httpTransformInfoInterface
         var weblisketSession *WeblisketSession = NewWeblisketSession(httpTransformInfoInterface.GetPropertiesHashMap(), httpTransformInfoInterface.GetPageContext()); _ = weblisketSession
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-        stringBuffer.Append(TransformInfoObjectConfigGenerator_URLGLOBALS.GetWebappPath())
+        stringBuffer.Append(URLGLOBALS_GetWebappPath())
         stringBuffer.Append(weblisketSession.GetStoreName())
         stringBuffer.Append(AbPathData_GetInstance().SEPARATOR)
         var abPath IAbPath = NewAbPath(fmt.Sprint(stringBuffer), StringUtil_GetInstance().EMPTY_STRING); _ = abPath
-        var fileName string = any(httpTransformInfoInterface.GetPropertiesHashMap().Get(InputOutputTypeData_GetInstance().FILE)).(string); _ = fileName
+        var fileName string = func() string { value := any(httpTransformInfoInterface.GetPropertiesHashMap().Get(InputOutputTypeData_GetInstance().FILE)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = fileName
         var stringValidationUtil *StringValidationUtil = StringValidationUtil_GetInstance(); _ = stringValidationUtil
         if stringValidationUtil.IsEmpty(fileName) {
-            var transformInfoHttpStoreInterface TransformInfoHttpStoreInterface = any(transformInfoInterface).(TransformInfoHttpStoreInterface); _ = transformInfoHttpStoreInterface
+            var transformInfoHttpStoreInterface TransformInfoHttpStoreInterface = func() TransformInfoHttpStoreInterface { value := any(transformInfoInterface); if value == nil { var zero TransformInfoHttpStoreInterface; return zero }; return value.(TransformInfoHttpStoreInterface) }(); _ = transformInfoHttpStoreInterface
             fileName = transformInfoInterface.GetName()[len(transformInfoHttpStoreInterface.GetStoreName()) + 1:]
             var outputMappingHashMap *HashMap = StdUtil_GetInstance().CreateHashMap(); _ = outputMappingHashMap
             outputMappingHashMap.Put(TransformInfosData_GetInstance().PREVIEW, "Preview")
@@ -87,7 +87,7 @@ func NewStoreFileGenerator(transformInfoInterface TransformInfoInterface) *Store
         if stringValidationUtil.IsEmpty(fileName) {
             panic(errors.New(fmt.Sprint("TransformInfoObjectConfigGenerator FileName Not Specified")))
         }
-        var tempOutput string = any(httpTransformInfoInterface.GetPropertiesHashMap().Get(InputOutputTypeData_GetInstance().NAME)).(string); _ = tempOutput
+        var tempOutput string = func() string { value := any(httpTransformInfoInterface.GetPropertiesHashMap().Get(InputOutputTypeData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = tempOutput
         if stringValidationUtil.IsEmpty(tempOutput) {
             tempOutput = InputOutputTypeData_GetInstance().DEFAULT
         }

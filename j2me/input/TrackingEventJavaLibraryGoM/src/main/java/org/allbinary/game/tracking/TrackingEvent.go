@@ -58,7 +58,7 @@ func NewTrackingEvent(allBinaryLayerInterface any) *TrackingEvent {
         this.AllBinaryEventObject = *NewAllBinaryEventObject(allBinaryLayerInterface)
         this.initFields()
         if allBinaryLayerInterface != TrackingEventHandler_GetInstance() {
-            this.SetLayerInterface(any(allBinaryLayerInterface).(IAllBinaryLayer))
+            this.SetLayerInterface(func() IAllBinaryLayer { value := any(allBinaryLayerInterface); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }())
         }
     return this
 }

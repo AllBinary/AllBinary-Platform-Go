@@ -69,7 +69,7 @@ func (this *MediaUtil) SaveImageFile(originalImageFile *AbFile, newImageFileName
         imageFile.CreateNewFile()
         var imageUtil *ImageUtil = ImageUtil_GetInstance(); _ = imageUtil
         var newBufferedImage *BufferedImage = imageUtil.CreateBufferedImageForSave(bufferedImage, newWidth, newHeight); _ = newBufferedImage
-        var isWritten bool = ImageIOUtil_Write(any(newBufferedImage).(*RenderedImage), mediaData.GetName(), imageFile); _ = isWritten
+        var isWritten bool = ImageIOUtil_Write(func() *RenderedImage { value := any(newBufferedImage); if value == nil { var zero *RenderedImage; return zero }; return value.(*RenderedImage) }(), mediaData.GetName(), imageFile); _ = isWritten
         if !isWritten {
             panic(errors.New(fmt.Sprint("Unable to write.")))
         }

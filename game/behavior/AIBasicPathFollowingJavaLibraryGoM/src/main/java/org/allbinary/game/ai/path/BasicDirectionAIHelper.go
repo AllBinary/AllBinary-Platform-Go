@@ -86,9 +86,9 @@ func (this *BasicDirectionAIHelper) TurnAI(frame int) int {
 
 
 func (this *BasicDirectionAIHelper) GetAIKeyPressed(frame int) int {
-        var angle int16 = int16(this.AngleInfo.GetAngleIncrementInfo().GetFrameAngle(frame.IntValue())); _ = angle
+        var angle int16 = int16(this.AngleInfo.GetAngleIncrementInfo().GetFrameAngle(int(frame))); _ = angle
         if int(this.AngleInfo.GetAngle()) != int(angle) {
-            return this.TurnAI(frame.IntValue())
+            return this.TurnAI(int(frame))
         } else {
             return Canvas_UP
         }

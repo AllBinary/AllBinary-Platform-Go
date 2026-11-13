@@ -68,7 +68,7 @@ func AffiliateSalesEntityFactory_GetInstance() AffiliateSalesEntityInterface {
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            tryControl1, tryResult1 = 1, any(NewAffiliateSalesEntity()).(AffiliateSalesEntityInterface); return
+            tryControl1, tryResult1 = 1, func() AffiliateSalesEntityInterface { value := any(NewAffiliateSalesEntity()); if value == nil { var zero AffiliateSalesEntityInterface; return zero }; return value.(AffiliateSalesEntityInterface) }(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1

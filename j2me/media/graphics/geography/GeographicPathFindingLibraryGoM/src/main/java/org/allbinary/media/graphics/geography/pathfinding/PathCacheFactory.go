@@ -97,6 +97,6 @@ func (this *PathCacheFactory) GetOrCreate(pathIdInteger int) IBasicArrayList {
         if listCanBeNull == nil {
             listCanBeNull = this.BasicArrayListUtil.GetImmutableInstance()
         }
-        return any(listCanBeNull).(IBasicArrayList)
+        return func() IBasicArrayList { value := any(listCanBeNull); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }()
 }
 

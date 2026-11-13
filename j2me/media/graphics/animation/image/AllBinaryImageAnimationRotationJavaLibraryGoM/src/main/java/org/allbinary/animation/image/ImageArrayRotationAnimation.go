@@ -67,7 +67,7 @@ func (this *ImageArrayRotationAnimation) initFields() {
 
 // throws Exception
 func ImageArrayRotationAnimation_CreateAnimation(anyType any, animationBehavior IAnimationBehavior) IImageArrayRotationAnimation {
-        var imageRotationAnimationInfo *ImageArrayRotationAnimationInfo = any(anyType).(*ImageArrayRotationAnimationInfo); _ = imageRotationAnimationInfo
+        var imageRotationAnimationInfo *ImageArrayRotationAnimationInfo = func() *ImageArrayRotationAnimationInfo { value := any(anyType); if value == nil { var zero *ImageArrayRotationAnimationInfo; return zero }; return value.(*ImageArrayRotationAnimationInfo) }(); _ = imageRotationAnimationInfo
         return NewImageArrayRotationAnimation(imageRotationAnimationInfo.GetImageArray(), imageRotationAnimationInfo.GetAngleInfoP(), imageRotationAnimationInfo.GetTotalAngle(), animationBehavior)
 }
 

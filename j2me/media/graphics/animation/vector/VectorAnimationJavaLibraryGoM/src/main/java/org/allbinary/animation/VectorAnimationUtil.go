@@ -65,7 +65,7 @@ func (this *VectorAnimationUtil) ToAnimationArrayFromListOfPointListWithPointsPe
         var nextBasicArrayList IBasicArrayList; _ = nextBasicArrayList
         var framePoints [][]int; _ = framePoints
         for index := int(0); index < size; index++ {
-            nextBasicArrayList = any(vector.BasicArrayList_().ObjectArray[index]).(IBasicArrayList)
+            nextBasicArrayList = func() IBasicArrayList { value := any(vector.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }()
             framePoints = this.ToFrameArrayFromPointBasicArrayList(nextBasicArrayList)
             for pointIndex := int(0); pointIndex < len(framePoints); pointIndex++ {
                 points[index][pointIndex][0] = framePoints[pointIndex][0]
@@ -82,7 +82,7 @@ func (this *VectorAnimationUtil) ToAnimationArrayFromListOfPointList(vector IBas
         var nextBasicArrayList IBasicArrayList; _ = nextBasicArrayList
         var framePoints [][]int; _ = framePoints
         for index := int(0); index < size; index++ {
-            nextBasicArrayList = any(vector.BasicArrayList_().ObjectArray[index]).(IBasicArrayList)
+            nextBasicArrayList = func() IBasicArrayList { value := any(vector.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }()
             framePoints = this.ToFrameArrayFromPointBasicArrayList(nextBasicArrayList)
             points[index] = func() [][]int { array := make([][]int, len(framePoints)); for index := range array { array[index] = make([]int, 2) }; return array }()
             for pointIndex := int(0); pointIndex < len(framePoints); pointIndex++ {
@@ -98,7 +98,7 @@ func (this *VectorAnimationUtil) ToFrameArrayFromPointBasicArrayList(list IBasic
         var points [][]int = func() [][]int { array := make([][]int, list.Size()); for index := range array { array[index] = make([]int, 2) }; return array }(); _ = points
         var size int = list.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var nextPoint IGPoint = any(list.BasicArrayList_().ObjectArray[index]).(IGPoint); _ = nextPoint
+            var nextPoint IGPoint = func() IGPoint { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IGPoint; return zero }; return value.(IGPoint) }(); _ = nextPoint
             points[index][0] = nextPoint.GetX()
             points[index][1] = nextPoint.GetY()
         }

@@ -56,7 +56,7 @@ func NewCreateUserFactory() *CreateUserFactory {
 // throws Exception
 func CreateUserFactory_GetInstance(hashMap *HashMap) UserInterface {
         if hashMap != nil {
-            var roleString string = any(hashMap.Get(UserRoleData_NAME)).(string); _ = roleString
+            var roleString string = func() string { value := any(hashMap.Get(UserRoleData_NAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = roleString
             if !StringValidationUtil_GetInstance().IsEmpty(roleString) {
                 var role IUserRole = UserRoleB_GetRole(roleString); _ = role
                 return role.GetUserFactory().GetInstance(hashMap)

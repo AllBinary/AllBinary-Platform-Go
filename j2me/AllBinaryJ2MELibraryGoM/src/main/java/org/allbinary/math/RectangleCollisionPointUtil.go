@@ -57,7 +57,7 @@ func RectangleCollisionPointUtil_AllPointsInside(rectX1 int, rectY1 int, rectX2 
         var rectangleCollisionUtil *RectangleCollisionUtil = RectangleCollisionUtil_GetInstance(); _ = rectangleCollisionUtil
         var point IGPoint; _ = point
         for index := int(list.Size()); Java_PreDecrement(&index) >= 0;  {
-            point = any(list.BasicArrayList_().ObjectArray[index]).(IGPoint)
+            point = func() IGPoint { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IGPoint; return zero }; return value.(IGPoint) }()
             if !rectangleCollisionUtil.IsInside(rectX1, rectY1, rectX2, rectY2, point.GetX(), point.GetY()) {
                 return false
             }
@@ -70,7 +70,7 @@ func RectangleCollisionPointUtil_AllPointsInsideCell(rectX1 int, rectY1 int, rec
         var rectangleCollisionUtil *RectangleCollisionUtil = RectangleCollisionUtil_GetInstance(); _ = rectangleCollisionUtil
         var point IGPoint; _ = point
         for index := int(list.Size()); Java_PreDecrement(&index) >= 0;  {
-            point = any(list.BasicArrayList_().ObjectArray[index]).(IGPoint)
+            point = func() IGPoint { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IGPoint; return zero }; return value.(IGPoint) }()
             if !rectangleCollisionUtil.IsInside(rectX1, rectY1, rectX2, rectY2, point.GetX() * xCellSize, point.GetY() * yCellSize) {
                 return false
             }

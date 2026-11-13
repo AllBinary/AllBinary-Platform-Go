@@ -77,7 +77,7 @@ func (this *VectorExplosionGenerator) CreateList(list IBasicArrayList, howMuch i
         var size int = list.Size(); _ = size
         var points [][]int = func() [][]int { array := make([][]int, size); for index := range array { array[index] = make([]int, 2) }; return array }(); _ = points
         for index := int(0); index < size; index++ {
-            point = any(list.BasicArrayList_().ObjectArray[index]).(IGPoint)
+            point = func() IGPoint { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IGPoint; return zero }; return value.(IGPoint) }()
             points[index][0] = point.GetX()
             points[index][1] = point.GetY()
         }
@@ -88,7 +88,7 @@ func (this *VectorExplosionGenerator) CreateList(list IBasicArrayList, howMuch i
 // throws Exception
 func (this *VectorExplosionGenerator) GetInstance(points [][]int, howMuch int, type_ *VectorExplosionType) [][][]int {
         var pointsBasicArrayList IBasicArrayList = this.GetInstanceStartFrame(points, howMuch, type_, true); _ = pointsBasicArrayList
-        var tempBasicArrayList IBasicArrayList = any(pointsBasicArrayList.BasicArrayList_().ObjectArray[0]).(IBasicArrayList); _ = tempBasicArrayList
+        var tempBasicArrayList IBasicArrayList = func() IBasicArrayList { value := any(pointsBasicArrayList.BasicArrayList_().ObjectArray[0]); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(); _ = tempBasicArrayList
         var newPoints [][][]int = this.VectorAnimationUtil.ToAnimationArrayFromListOfPointListWithPointsPerFrame(pointsBasicArrayList, tempBasicArrayList.Size()); _ = newPoints
         return newPoints
 }
@@ -110,7 +110,7 @@ func (this *VectorExplosionGenerator) GetInstanceStartFrame(points [][]int, howM
             var tempBasicArrayList IBasicArrayList; _ = tempBasicArrayList
             var pointBasicArrayList IBasicArrayList; _ = pointBasicArrayList
             for frameIndex < howMuch {
-                tempBasicArrayList = any(pointsBasicArrayList.BasicArrayList_().ObjectArray[frameIndex]).(IBasicArrayList)
+                tempBasicArrayList = func() IBasicArrayList { value := any(pointsBasicArrayList.BasicArrayList_().ObjectArray[frameIndex]); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }()
                 pointBasicArrayList = this.CreateListFromPoints(tempBasicArrayList, points, howMuch, type_)
                 pointsBasicArrayList.Add(pointBasicArrayList)
                 frameIndex++

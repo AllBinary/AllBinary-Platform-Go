@@ -94,7 +94,7 @@ func (this *NumberTextFieldItemValidator) IsValid() bool {
                 result = BooleanFactory_GetInstance().FALSE
                     }
                 }()
-                func() int { value, _ := strconv.Atoi(this.TextFieldItem.GetString()); return value }()
+                Java_ParseInt(this.TextFieldItem.GetString())
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -128,7 +128,7 @@ func (this *NumberTextFieldItemValidator) ToList() IBasicArrayList {
                 list.Add(fmt.Sprint(stringMaker.Append(name).Append(" is not a number")))
                     }
                 }()
-                var number int = smallIntegerSingletonFactory.CreateInstance(func() int { value, _ := strconv.Atoi(this.TextFieldItem.GetString()); return value }()); _ = number
+                var number int = smallIntegerSingletonFactory.CreateInstance(Java_ParseInt(this.TextFieldItem.GetString())); _ = number
                 if int(number) > this.Min {
                     stringMaker.Delete(0, stringMaker.Length())
                     list.Add(fmt.Sprint(stringMaker.Append(name).Append(" is to small")))

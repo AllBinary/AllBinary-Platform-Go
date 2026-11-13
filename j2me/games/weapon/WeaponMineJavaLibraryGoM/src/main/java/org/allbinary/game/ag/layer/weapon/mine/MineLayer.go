@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type MineLayer struct {
     SimpleWeaponLayer
@@ -66,7 +66,7 @@ func NewMineLayer(viewPosition IViewPositionBase) *MineLayer {
 
 func (this *MineLayer) InitXYZ(x int, y int, z int) {
         this.SetPosition(x + 5, y + 5, z)
-        this.ViewPositionEventHandler.AddListener(any(this).(IAllBinaryLayer))
+        this.ViewPositionEventHandler.AddListener(func() IAllBinaryLayer { value := any(this); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }())
         SecondaryPlayerQueueFactory_GetInstance().Add(DropWeaponSound_GetInstance())
 }
 

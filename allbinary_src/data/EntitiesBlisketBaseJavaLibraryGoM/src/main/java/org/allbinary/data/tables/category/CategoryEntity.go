@@ -89,14 +89,14 @@ func NewCategoryEntity_2() *CategoryEntity {
 }
 
 
-func (this *CategoryEntity) Insert(category ICategory) {
+func (this *CategoryEntity) Insert_Java(category ICategory) {
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.Put(this.CommonStrings.FAILURE, this, AbSqlBean_INSERT, e)
+                this.LogUtil.Put(this.CommonStrings.FAILURE, this, this.INSERT, e)
             }
                 }
             }()
@@ -106,7 +106,7 @@ func (this *CategoryEntity) Insert(category ICategory) {
             values.Add(categoryVector.Get(1))
             this.AbSqlBean.Insert(values)
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, AbSqlBean_INSERT)
+                this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, this.INSERT)
             }
             return
         }(); tryControl1 == 1 {
@@ -153,17 +153,22 @@ func (this *CategoryEntity) CreateTableStatement() string {
 }
 
 
-func (this *CategoryEntity) CreateTable() string {
+func (this *CategoryEntity) CreateTable_Java() string {
         return this.AbSqlBean.CreateTable(this.CreateTableStatement())
 }
 
 
 func (this *CategoryEntity) Update(updatedValues *HashMap) {
-        this.AbSqlBean.UpdateWhere(CategoryData_GetInstance().NAME, any(updatedValues.Get(CategoryData_GetInstance().NAME)).(string), updatedValues)
+        this.AbSqlBean.UpdateWhere(CategoryData_GetInstance().NAME, func() string { value := any(updatedValues.Get(CategoryData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }(), updatedValues)
 }
 
 
 func (this *CategoryEntity) DropTable() string {
         return this.AbSqlBean.DropTable()
+}
+
+
+func (this *CategoryEntity) Insert(values IBasicArrayList) {
+        this.AbSqlBean.Insert(values)
 }
 

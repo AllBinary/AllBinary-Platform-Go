@@ -59,8 +59,8 @@ func NewUsersValidationView(transformInfoInterface TransformInfoInterface) *User
     this := &UsersValidationView{}
         this.UsersView = *NewUsersView(transformInfoInterface)
         this.initFields()
-        var httpTransformInfoInterface TransformInfoHttpInterface = any(this.GetTransformInfoInterface()).(TransformInfoHttpInterface); _ = httpTransformInfoInterface
-        var role string = any(httpTransformInfoInterface.GetPropertiesHashMap().Get(UserRoleData_NAME)).(string); _ = role
+        var httpTransformInfoInterface TransformInfoHttpInterface = func() TransformInfoHttpInterface { value := any(this.GetTransformInfoInterface()); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }(); _ = httpTransformInfoInterface
+        var role string = func() string { value := any(httpTransformInfoInterface.GetPropertiesHashMap().Get(UserRoleData_NAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = role
         var userRole IUserRole = UserRoleB_GetRole(role); _ = userRole
         this.UserVector = UserEntityFactory_GetInstance().GetUsersWithRole(userRole)
     return this
@@ -120,5 +120,11 @@ func (this *UsersValidationView) ToValidationInfoDoc() *Document {
 
 func (this *UsersValidationView) ToValidationInfoNode(document *Document) *Node {
         return nil
+}
+
+
+// throws Exception
+func (this *UsersValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.UsersView.GetTransformInfoInterface()
 }
 

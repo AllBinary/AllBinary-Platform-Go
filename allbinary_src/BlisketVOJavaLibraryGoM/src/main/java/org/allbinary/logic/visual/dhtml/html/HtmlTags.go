@@ -61,7 +61,7 @@ func NewHtmlTags() *HtmlTags {
 
 
 func (this *HtmlTags) Get(index int) IHtmlTag {
-        return any(this.HtmlTagVector.Get(index)).(IHtmlTag)
+        return func() IHtmlTag { value := any(this.HtmlTagVector.Get(index)); if value == nil { var zero IHtmlTag; return zero }; return value.(IHtmlTag) }()
 }
 
 

@@ -42,14 +42,16 @@ var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
 
+type InGameFeatures_Init = Init
+
 type InGameFeatures struct {
-    Init
+    InGameFeatures_Init
 }
 
 
 func NewInGameFeatures() *InGameFeatures {
     this := &InGameFeatures{}
-    this.Init = *NewInit()
+    this.InGameFeatures_Init = *NewInit()
     return this
 }
 
@@ -57,14 +59,14 @@ func NewInGameFeatures() *InGameFeatures {
 func (this *InGameFeatures) Init() {
         var LABEL string = "Screen Buttons"; _ = LABEL
         var orientationData *OrientationData = OrientationData_GetInstance(); _ = orientationData
-        var exclusiveOrientationSensorVector IBasicArrayList = any(GameFeatureChoiceGroups_GetExclusiveInstance().Get().Get(any(orientationData.ORIENTATION_SENSOR_INPUT).(any))).(IBasicArrayList); _ = exclusiveOrientationSensorVector
+        var exclusiveOrientationSensorVector IBasicArrayList = func() IBasicArrayList { value := any(GameFeatureChoiceGroups_GetExclusiveInstance().Get().Get(func() any { value := any(orientationData.ORIENTATION_SENSOR_INPUT); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(); _ = exclusiveOrientationSensorVector
         var inGameFeatureChoiceGroups *InGameFeatureChoiceGroups = InGameFeatureChoiceGroups_GetExclusiveInstance(); _ = inGameFeatureChoiceGroups
         if exclusiveOrientationSensorVector != nil {
-            var inGameExclusiveOrientationSensorVectorCanBeNull any = inGameFeatureChoiceGroups.Get().Get(any(orientationData.ORIENTATION_SENSOR_INPUT).(any)); _ = inGameExclusiveOrientationSensorVectorCanBeNull
+            var inGameExclusiveOrientationSensorVectorCanBeNull any = inGameFeatureChoiceGroups.Get().Get(func() any { value := any(orientationData.ORIENTATION_SENSOR_INPUT); if value == nil { var zero any; return zero }; return value.(any) }()); _ = inGameExclusiveOrientationSensorVectorCanBeNull
             if inGameExclusiveOrientationSensorVectorCanBeNull == nil {
                 this.AddToInGameMenu()
             } else {
-                var inGameExclusiveOrientationSensorVector IBasicArrayList = any(inGameExclusiveOrientationSensorVectorCanBeNull).(IBasicArrayList); _ = inGameExclusiveOrientationSensorVector
+                var inGameExclusiveOrientationSensorVector IBasicArrayList = func() IBasicArrayList { value := any(inGameExclusiveOrientationSensorVectorCanBeNull); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(); _ = inGameExclusiveOrientationSensorVector
                 if inGameExclusiveOrientationSensorVector.Size() == 0 {
                     this.AddToInGameMenu()
                 }
@@ -97,7 +99,7 @@ func (this *InGameFeatures) IsAny() bool {
         if features.IsFeature(touchFeatureFactory.SHOW_SCREEN_BUTTONS) || features.IsFeature(touchFeatureFactory.AUTO_HIDE_SHOW_SCREEN_BUTTONS) || features.IsFeature(touchFeatureFactory.HIDE_SCREEN_BUTTONS) {
             return true
         }
-        var exclusiveOrientationSensorVector IBasicArrayList = any(GameFeatureChoiceGroups_GetExclusiveInstance().Get().Get(any(OrientationData_GetInstance().ORIENTATION_SENSOR_INPUT).(any))).(IBasicArrayList); _ = exclusiveOrientationSensorVector
+        var exclusiveOrientationSensorVector IBasicArrayList = func() IBasicArrayList { value := any(GameFeatureChoiceGroups_GetExclusiveInstance().Get().Get(func() any { value := any(OrientationData_GetInstance().ORIENTATION_SENSOR_INPUT); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(); _ = exclusiveOrientationSensorVector
         if exclusiveOrientationSensorVector != nil {
             return true
         }

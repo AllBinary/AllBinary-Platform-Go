@@ -70,7 +70,7 @@ func (this *TransformInfoPropertiesFactory) GetInstance(node *Node) *TransformIn
         var transformInfoChildNodeList *NodeList = node.GetChildNodes(); _ = transformInfoChildNodeList
         var transformInfoData *TransformInfoData = TransformInfoData_GetInstance(); _ = transformInfoData
         var attributes *NamedNodeMap = node.GetAttributes(); _ = attributes
-        var attrNode *Attr = any(attributes.GetNamedItem(transformInfoData.NAME)).(*Attr); _ = attrNode
+        var attrNode *Attr = func() *Attr { value := any(attributes.GetNamedItem(transformInfoData.NAME)); if value == nil { var zero *Attr; return zero }; return value.(*Attr) }(); _ = attrNode
         var name string = attrNode.GetValue(); _ = name
         if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
             this.LogUtil.PutF(fmt.Sprint(CommonLabels_GetInstance().NEXT) + " View Name: " + name, this, "toTransformInfoPropertiesHashMap()")

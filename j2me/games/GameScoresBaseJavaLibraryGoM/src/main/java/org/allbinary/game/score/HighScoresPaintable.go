@@ -74,14 +74,14 @@ func NewHighScoresPaintable() *HighScoresPaintable {
 
 
 func (this *HighScoresPaintable) UpdateMeasurement(graphics IGraphics) {
-        var font Font = graphics.GetFont(); _ = font
+        var font *Font = graphics.GetFont(); _ = font
         this.CharHeight = font.GetHeight()
         this.MyFontProcessor = MyFontProcessor_GetInstance()
 }
 
 
 func (this *HighScoresPaintable) OnEvent(eventObject IAllBinaryEventObject) {
-        var colorChangeEvent *ColorChangeEvent = any(eventObject).(*ColorChangeEvent); _ = colorChangeEvent
+        var colorChangeEvent *ColorChangeEvent = func() *ColorChangeEvent { value := any(eventObject); if value == nil { var zero *ColorChangeEvent; return zero }; return value.(*ColorChangeEvent) }(); _ = colorChangeEvent
         this.BasicColor = colorChangeEvent.GetBasicColorP()
 }
 
@@ -106,7 +106,7 @@ func (this *HighScoresPaintable) Paint(graphics IGraphics) {
         var vectorIndex int = 0; _ = vectorIndex
         var highScore *HighScore; _ = highScore
         for vectorIndex < size && charHeight * index < height - (charHeight * 2) {
-            highScore = any(list.BasicArrayList_().ObjectArray[vectorIndex]).(*HighScore)
+            highScore = func() *HighScore { value := any(list.BasicArrayList_().ObjectArray[vectorIndex]); if value == nil { var zero *HighScore; return zero }; return value.(*HighScore) }()
             var nextScoreWidth int = graphics.GetFont().StringWidth(highScore.GetScoreString()); _ = nextScoreWidth
             if nextScoreWidth > largestSecondColumnWidth {
                 largestSecondColumnWidth = nextScoreWidth
@@ -115,7 +115,7 @@ func (this *HighScoresPaintable) Paint(graphics IGraphics) {
         }
         vectorIndex = 0
         for vectorIndex < size && charHeight * index < height - (charHeight * 2) {
-            highScore = any(list.BasicArrayList_().ObjectArray[vectorIndex]).(*HighScore)
+            highScore = func() *HighScore { value := any(list.BasicArrayList_().ObjectArray[vectorIndex]); if value == nil { var zero *HighScore; return zero }; return value.(*HighScore) }()
             graphics.DrawString(highScore.GetName(), 10, charHeight * index, this.Anchor)
             graphics.DrawString(highScore.GetScoreString(), width - 10 - largestSecondColumnWidth, charHeight * index, this.Anchor)
             index++

@@ -61,7 +61,7 @@ func NewEditValidationUserView(transformInfoInterface TransformInfoInterface) *E
     this := &EditValidationUserView{}
         this.UserView = *NewUserView(transformInfoInterface)
         this.initFields()
-        var httpServletRequest *HttpServletRequest = any(this.GetPageContext().GetRequest()).(*HttpServletRequest); _ = httpServletRequest
+        var httpServletRequest *HttpServletRequest = func() *HttpServletRequest { value := any(this.GetPageContext().GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }(); _ = httpServletRequest
         var hashMap *HashMap = NewRequestParams(httpServletRequest).ToHashMap(); _ = hashMap
         this.UserName = NewUserName(hashMap).Get()
     return this
@@ -146,5 +146,11 @@ func (this *EditValidationUserView) ToValidationInfoDoc() *Document {
 
 func (this *EditValidationUserView) ToValidationInfoNode(document *Document) *Node {
         return nil
+}
+
+
+// throws Exception
+func (this *EditValidationUserView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.UserView.GetTransformInfoInterface()
 }
 

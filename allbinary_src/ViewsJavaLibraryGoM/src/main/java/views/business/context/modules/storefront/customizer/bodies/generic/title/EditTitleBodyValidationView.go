@@ -119,3 +119,9 @@ func (this *EditTitleBodyValidationView) ToValidationInfoNode(document *Document
         return nil
 }
 
+
+// throws Exception
+func (this *EditTitleBodyValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.TitleBodyCustomizerView.GetTransformInfoInterface()
+}
+

@@ -110,9 +110,6 @@ func (this *LogFormatUtil) GetS(className string, functionName string, specialMe
 
 
 func (this *LogFormatUtil) GetF(className string, functionName string) *StringMaker {
-        if functionName == "" {
-            functionName = this.NONE
-        }
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         stringBuffer.Append(this.TIME)
         stringBuffer.Append(this.TimeStampUtil.GetAsString())
@@ -129,14 +126,10 @@ func (this *LogFormatUtil) GetO(exception any) string {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             stringBuffer.Append(this.LOG_ERROR)
             var exceptionAsString string = fmt.Sprint(exception); _ = exceptionAsString
-            if exceptionAsString != "" {
-                stringBuffer.Append(exceptionAsString)
-            } else {
-                stringBuffer.Append(this.EMPTY)
-            }
+            stringBuffer.Append(exceptionAsString)
             stringBuffer.Append(this.STACK_TRACE)
             if exception != this.NullUtil.NULL_OBJECT {
-                stringBuffer.Append(this.ExceptionUtil.GetStackTrace(any(exception).(error)))
+                stringBuffer.Append(this.ExceptionUtil.GetStackTrace(func() error { value := any(exception); if value == nil { var zero error; return zero }; return value.(error) }()))
             } else {
                 stringBuffer.Append(this.StringUtil.NULL_STRING)
             }

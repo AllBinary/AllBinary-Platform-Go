@@ -97,6 +97,70 @@ type CommonDataFileStrings struct {
     _RB string
     ZIG string
     _ZIG string
+    PM string
+    _PM string
+    KTS string
+    _KTS string
+    CBL string
+    _CBL string
+    COB string
+    _COB string
+    F90 string
+    _F90 string
+    F string
+    _F string
+    DART string
+    _DART string
+    EX string
+    _EX string
+    EXS string
+    _EXS string
+    KOTLIN string
+    TYPESCRIPT string
+    JAVASCRIPT string
+    C_PLUS_PLUS string
+    PYTHON string
+    C_SHARP string
+    RUST_NAME string
+    RUBY string
+    PERL string
+    OBJECT_PASCAL string
+    OCAML string
+    HASKELL string
+    HAXE string
+    ERLANG string
+    COBOL string
+    FORTRAN string
+    ELIXIR string
+    CPLUSPLUS string
+    GOLANG string
+    CSHARP_ALIAS string
+    C23 string
+    PASCAL string
+    OBJECT_PASCAL_ALIAS string
+    KT_SHORT_NAME string
+    TS_SHORT_NAME string
+    JS_SHORT_NAME string
+    CPP_SHORT_NAME string
+    PY_SHORT_NAME string
+    GO_SHORT_NAME string
+    CS_SHORT_NAME string
+    ADA_SHORT_NAME string
+    RUST_SHORT_NAME string
+    LUA_SHORT_NAME string
+    C_SHORT_NAME string
+    ZIG_SHORT_NAME string
+    RB_SHORT_NAME string
+    PL_SHORT_NAME string
+    PAS_SHORT_NAME string
+    ML_SHORT_NAME string
+    HS_SHORT_NAME string
+    HX_SHORT_NAME string
+    ERL_SHORT_NAME string
+    CBL_SHORT_NAME string
+    F90_SHORT_NAME string
+    DART_SHORT_NAME string
+    EX_SHORT_NAME string
     UNCRYPTED_EXTENSION string
     ENCRYPTED_EXTENSION string
 }
@@ -158,6 +222,70 @@ func (this *CommonDataFileStrings) initFields() {
     this._RB = ".rb"
     this.ZIG = "zig"
     this._ZIG = ".zig"
+    this.PM = "pm"
+    this._PM = ".pm"
+    this.KTS = "kts"
+    this._KTS = ".kts"
+    this.CBL = "cbl"
+    this._CBL = ".cbl"
+    this.COB = "cob"
+    this._COB = ".cob"
+    this.F90 = "f90"
+    this._F90 = ".f90"
+    this.F = "f"
+    this._F = ".f"
+    this.DART = "dart"
+    this._DART = ".dart"
+    this.EX = "ex"
+    this._EX = ".ex"
+    this.EXS = "exs"
+    this._EXS = ".exs"
+    this.KOTLIN = "kotlin"
+    this.TYPESCRIPT = "typescript"
+    this.JAVASCRIPT = "javascript"
+    this.C_PLUS_PLUS = "c++"
+    this.PYTHON = "python"
+    this.C_SHARP = "c#"
+    this.RUST_NAME = "rust"
+    this.RUBY = "ruby"
+    this.PERL = "perl"
+    this.OBJECT_PASCAL = "objectpascal"
+    this.OCAML = "ocaml"
+    this.HASKELL = "haskell"
+    this.HAXE = "haxe"
+    this.ERLANG = "erlang"
+    this.COBOL = "cobol"
+    this.FORTRAN = "fortran"
+    this.ELIXIR = "elixir"
+    this.CPLUSPLUS = "cplusplus"
+    this.GOLANG = "golang"
+    this.CSHARP_ALIAS = "csharp"
+    this.C23 = "c23"
+    this.PASCAL = "pascal"
+    this.OBJECT_PASCAL_ALIAS = "object pascal"
+    this.KT_SHORT_NAME = "Kt"
+    this.TS_SHORT_NAME = "Ts"
+    this.JS_SHORT_NAME = "Js"
+    this.CPP_SHORT_NAME = "Cpp"
+    this.PY_SHORT_NAME = "Py"
+    this.GO_SHORT_NAME = "Go"
+    this.CS_SHORT_NAME = "Cs"
+    this.ADA_SHORT_NAME = "Ada"
+    this.RUST_SHORT_NAME = "Rust"
+    this.LUA_SHORT_NAME = "Lua"
+    this.C_SHORT_NAME = "C"
+    this.ZIG_SHORT_NAME = "Zig"
+    this.RB_SHORT_NAME = "Rb"
+    this.PL_SHORT_NAME = "Pl"
+    this.PAS_SHORT_NAME = "Pas"
+    this.ML_SHORT_NAME = "Ml"
+    this.HS_SHORT_NAME = "Hs"
+    this.HX_SHORT_NAME = "Hx"
+    this.ERL_SHORT_NAME = "Erl"
+    this.CBL_SHORT_NAME = "Cbl"
+    this.F90_SHORT_NAME = "F90"
+    this.DART_SHORT_NAME = "Dart"
+    this.EX_SHORT_NAME = "Ex"
     this.UNCRYPTED_EXTENSION = this.XML
     this.ENCRYPTED_EXTENSION = "abd"
 }

@@ -72,6 +72,7 @@ type IVectorAnimation interface {
     SetFrame(index int)
     GetPoints(frame int) [][]int
     SetPoints(currentPoints [][][]int)
+    GetBasicColorP() *BasicColor
 }
 
 func (this *VectorAnimation) VectorAnimation_() *VectorAnimation {
@@ -242,5 +243,10 @@ func (this *VectorAnimation) GetPoints(frame int) [][]int {
 func (this *VectorAnimation) SetPoints(currentPoints [][][]int) {
         this.CurrentPoints = currentPoints
         this.CircularIndexUtil = CircularIndexUtil_CreateInstance(len(currentPoints))
+}
+
+
+func (this *VectorAnimation) GetBasicColorP() *BasicColor {
+        return this.IndexedAnimation.GetBasicColorP()
 }
 

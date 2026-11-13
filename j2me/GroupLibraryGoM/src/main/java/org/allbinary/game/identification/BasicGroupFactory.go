@@ -81,6 +81,6 @@ func BasicGroupFactory_GetInstance() *BasicGroupFactory {
         if BasicGroupFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
             BasicGroupFactory_Instance = NewBasicGroupFactory()
         }
-        return any(BasicGroupFactory_Instance).(*BasicGroupFactory)
+        return func() *BasicGroupFactory { value := any(BasicGroupFactory_Instance); if value == nil { var zero *BasicGroupFactory; return zero }; return value.(*BasicGroupFactory) }()
 }
 

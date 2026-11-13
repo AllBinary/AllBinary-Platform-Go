@@ -55,6 +55,6 @@ func NewTransformHttpRequestDocumentFactory() *TransformHttpRequestDocumentFacto
 
 // throws Exception
 func TransformHttpRequestDocumentFactory_GetInstance(pageContext *PageContext, weblisketSession *WeblisketSession) TransformDocumentInterface {
-        return any(NewTransformHttpRequestDocument(pageContext, weblisketSession)).(TransformDocumentInterface)
+        return func() TransformDocumentInterface { value := any(NewTransformHttpRequestDocument(pageContext, weblisketSession)); if value == nil { var zero TransformDocumentInterface; return zero }; return value.(TransformDocumentInterface) }()
 }
 

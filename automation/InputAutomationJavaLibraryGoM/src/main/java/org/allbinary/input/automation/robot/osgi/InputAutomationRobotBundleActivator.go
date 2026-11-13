@@ -104,7 +104,7 @@ func (this *InputAutomationRobotBundleActivator) RegisterAsService(bundleContext
 func (this *InputAutomationRobotBundleActivator) GetInputAutomationRobotChangeListener(context BundleContext) InputAutomationRobotChangeListener {
         var serviceReference ServiceReference = context.GetServiceReference(reflect.TypeOf((*InputAutomationRobotChangeListener)(nil)).Elem().GetName()); _ = serviceReference
         if serviceReference != nil {
-            var inputAutomationRobotChangeListener InputAutomationRobotChangeListener = any(context.GetService(serviceReference)).(InputAutomationRobotChangeListener); _ = inputAutomationRobotChangeListener
+            var inputAutomationRobotChangeListener InputAutomationRobotChangeListener = func() InputAutomationRobotChangeListener { value := any(context.GetService(serviceReference)); if value == nil { var zero InputAutomationRobotChangeListener; return zero }; return value.(InputAutomationRobotChangeListener) }(); _ = inputAutomationRobotChangeListener
             if inputAutomationRobotChangeListener == nil {
                 panic(errors.New(fmt.Sprint("No Service For ServiceReference")))
             }

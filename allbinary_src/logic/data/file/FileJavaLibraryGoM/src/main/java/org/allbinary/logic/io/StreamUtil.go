@@ -81,8 +81,8 @@ func (this *StreamUtil) Get(inputStream IInputStream, outputStream IOutputStream
 
 
 // throws Exception
-func (this *StreamUtil) GetByteArray(inputStream IInputStream, outputStream2 *strings.Builder, byteArray []int8) []int8 {
-        var outputStream *strings.Builder = outputStream2; _ = outputStream
+func (this *StreamUtil) GetByteArray(inputStream IInputStream, outputStream2 *ByteArrayOutputStream, byteArray []int8) []int8 {
+        var outputStream *ByteArrayOutputStream = outputStream2; _ = outputStream
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 []int8) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -102,7 +102,7 @@ func (this *StreamUtil) GetByteArray(inputStream IInputStream, outputStream2 *st
 }
 
 
-func (this *StreamUtil) Close(closeable *Closeable) bool {
+func (this *StreamUtil) Close(closeable Closeable) bool {
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
             defer func() {
                 if recovered := recover(); recovered != nil {

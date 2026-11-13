@@ -99,7 +99,7 @@ func (this *LayerProcessor) Process(allBinaryLayerManager IAllBinaryLayerManager
         var layerManager ILayerManager = this.GetLayerManager(); _ = layerManager
         var size int = layerManager.GetSize(); _ = size
         for index := int(0); index < size; index++ {
-            this.ProcessAt(allBinaryLayerManager, any(layerManager.GetLayerAt(index)).(IAllBinaryLayer), index)
+            this.ProcessAt(allBinaryLayerManager, func() IAllBinaryLayer { value := any(layerManager.GetLayerAt(index)); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }(), index)
         }
 }
 

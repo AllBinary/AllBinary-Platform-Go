@@ -68,7 +68,7 @@ func NewUserEmailEventListenerModule(userInterface UserInterface) *UserEmailEven
 func (this *UserEmailEventListenerModule) OnEmailSendFailure(emailEvent *EmailEvent) {
         var to string = this.UserInterface.GetSecondaryEmail(); _ = to
         var email *BasicEmail = NewBasicEmail(emailEvent.GetEmailInfo(), to); _ = email
-        EmailQueueFactory_GetInstance().Offer(any(email.GetEmail()).(EmailInterface))
+        EmailQueueFactory_GetInstance().Offer(func() EmailInterface { value := any(email.GetEmail()); if value == nil { var zero EmailInterface; return zero }; return value.(EmailInterface) }())
 }
 
 
@@ -79,6 +79,6 @@ func (this *UserEmailEventListenerModule) OnEmailSendRequest(emailEvent *EmailEv
         }
         var to string = this.UserInterface.GetMainEmail(); _ = to
         var email *BasicEmail = NewBasicEmail(emailEvent.GetEmailInfo(), to); _ = email
-        EmailQueueFactory_GetInstance().Offer(any(email.GetEmail()).(EmailInterface))
+        EmailQueueFactory_GetInstance().Offer(func() EmailInterface { value := any(email.GetEmail()); if value == nil { var zero EmailInterface; return zero }; return value.(EmailInterface) }())
 }
 

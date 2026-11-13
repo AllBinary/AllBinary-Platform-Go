@@ -79,7 +79,7 @@ func (this *AddFileValidationView) IsValid_1() bool {
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
-            var command string = any(this.GetRequestHashMap().Get(InventoryItemView_GLOBALS2.ADMINCOMMAND)).(string); _ = command
+            var command string = func() string { value := any(this.GetRequestHashMap().Get(GLOBALS2_ADMINCOMMAND)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = command
             if StringValidationUtil_GetInstance().IsEmpty(command) || (strings.Compare(command, AddFileValidationView_ADDPRODUCT) != 0 && strings.Compare(command, AddFileValidationView_NEXTSTEP) != 0) {
                 if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
                     var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
@@ -102,7 +102,7 @@ func (this *AddFileValidationView) IsValid_1() bool {
             }
             var storeFrontInterface StoreFrontInterface = StoreFrontFactory_GetInstance(this.GetWeblisketSession().GetStoreName()); _ = storeFrontInterface
             this.ItemInterface.SetCategory(storeFrontInterface.GetCategoryPath() + this.ItemInterface.GetCategory())
-            var fullCategory string = fmt.Sprint(NewStringMaker().Append(InventoryItemView_URLGLOBALS.GetWebappPath()).Append(storeFrontInterface.GetCurrentHostNamePath()).Append(this.ItemInterface.GetCategory())); _ = fullCategory
+            var fullCategory string = fmt.Sprint(NewStringMaker().Append(URLGLOBALS_GetWebappPath()).Append(storeFrontInterface.GetCurrentHostNamePath()).Append(this.ItemInterface.GetCategory())); _ = fullCategory
             var categoryFile *AbFile = AbFile_CreateAbFile(fullCategory); _ = categoryFile
             if !categoryFile.IsDirectory() {
                 if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
@@ -118,7 +118,7 @@ func (this *AddFileValidationView) IsValid_1() bool {
             }
             var imageFileItemObject any = this.GetRequestHashMap().Get(this.BasicItemData.IMAGE); _ = imageFileItemObject
             if HttpFileUploadUtil_GetInstance().IsValid(imageFileItemObject) {
-                var fileItem *FileItem = any(imageFileItemObject).(*FileItem); _ = fileItem
+                var fileItem *FileItem = func() *FileItem { value := any(imageFileItemObject); if value == nil { var zero *FileItem; return zero }; return value.(*FileItem) }(); _ = fileItem
                 var fileName string = fileItem.GetName(); _ = fileName
                 var size int64 = fileItem.GetSize(); _ = size
                 HttpFileUploadUtil_Log(fileItem)
@@ -171,7 +171,7 @@ func (this *AddFileValidationView) ValidationInfo_1() string {
                 }
             }()
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-            var command string = any(this.GetRequestHashMap().Get(InventoryItemView_GLOBALS2.ADMINCOMMAND)).(string); _ = command
+            var command string = func() string { value := any(this.GetRequestHashMap().Get(GLOBALS2_ADMINCOMMAND)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = command
             if StringValidationUtil_GetInstance().IsEmpty(command) || (strings.Compare(command, AddFileValidationView_ADDPRODUCT) != 0 && strings.Compare(command, AddFileValidationView_NEXTSTEP) != 0) {
                 tryControl1, tryResult1 = 1, StringUtil_GetInstance().EMPTY_STRING; return
             }
@@ -181,7 +181,7 @@ func (this *AddFileValidationView) ValidationInfo_1() string {
                 stringBuffer.Append("<br/>")
             }
             var storeFrontInterface StoreFrontInterface = StoreFrontFactory_GetInstance(this.GetWeblisketSession().GetStoreName()); _ = storeFrontInterface
-            var fullCategory string = fmt.Sprint(NewStringMaker().Append(InventoryItemView_URLGLOBALS.GetWebappPath()).Append(storeFrontInterface.GetCurrentHostNamePath()).Append(this.ItemInterface.GetCategory())); _ = fullCategory
+            var fullCategory string = fmt.Sprint(NewStringMaker().Append(URLGLOBALS_GetWebappPath()).Append(storeFrontInterface.GetCurrentHostNamePath()).Append(this.ItemInterface.GetCategory())); _ = fullCategory
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
                 this.LogUtil.PutF("Category: " + fullCategory, this, "validationInfo()")
             }
@@ -210,7 +210,7 @@ func (this *AddFileValidationView) ValidationInfo_1() string {
             }
             var anyType any = this.GetRequestHashMap().Get(this.BasicItemData.IMAGE); _ = anyType
             if HttpFileUploadUtil_GetInstance().IsValid(anyType) {
-                var fileItem *FileItem = any(anyType).(*FileItem); _ = fileItem
+                var fileItem *FileItem = func() *FileItem { value := any(anyType); if value == nil { var zero *FileItem; return zero }; return value.(*FileItem) }(); _ = fileItem
                 var fileName string = fileItem.GetName(); _ = fileName
                 var fileItemFieldName string = fileItem.GetFieldName(); _ = fileItemFieldName
                 var size int64 = fileItem.GetSize(); _ = size
@@ -231,7 +231,8 @@ func (this *AddFileValidationView) ValidationInfo(args ...any) any {
             return this.ValidationInfo_1()
         }
         if len(args) == 4 && Java_IsArg[*StringMaker](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[string](args[2], pass) && Java_IsArg[int64](args[3], pass) {
-            return this.ValidationInfo_2(Java_Arg[*StringMaker](args[0]), Java_Arg[string](args[1]), Java_Arg[string](args[2]), Java_Arg[int64](args[3]))
+            this.ValidationInfo_2(Java_Arg[*StringMaker](args[0]), Java_Arg[string](args[1]), Java_Arg[string](args[2]), Java_Arg[int64](args[3]))
+            return nil
         }
     }
     panic("No Java overload of AddFileValidationView.validationInfo for the arguments")
@@ -316,5 +317,11 @@ func (this *AddFileValidationView) ValidationInfo_2(stringBuffer *StringMaker, f
             stringBuffer.Appendint(fileData.MAXIMAGEFILESIZE)
             stringBuffer.Append("<br/>")
         }
+}
+
+
+// throws Exception
+func (this *AddFileValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.InventoryItemView.GetTransformInfoInterface()
 }
 

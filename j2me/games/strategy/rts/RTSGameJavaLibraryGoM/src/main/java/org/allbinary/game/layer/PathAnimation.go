@@ -101,7 +101,7 @@ func (this *PathAnimation) PaintXY(graphics IGraphics, x int, y int) {
                 var list IBasicArrayList = geographicMapCellHistory.GetTracked(); _ = list
                 var size int = list.Size(); _ = size
                 if size > 0 {
-                    var geographicMapCompositeInterface GeographicMapCompositeInterface = any(this.AllBinaryGameLayerManagerP).(GeographicMapCompositeInterface); _ = geographicMapCompositeInterface
+                    var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(this.AllBinaryGameLayerManagerP); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
                     var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
                     var tiledLayer IAllBinaryTiledLayer = geographicMapInterface.GetAllBinaryTiledLayer(); _ = tiledLayer
                     var geographicMapCellPosition IGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION; _ = geographicMapCellPosition
@@ -119,9 +119,9 @@ func (this *PathAnimation) PaintXY(graphics IGraphics, x int, y int) {
                             this.SetBasicColorP(this.MiddleColor)
                             this.BasicSetColorUtil.SetBasicColorP3(graphics, this.GetBasicColorP(), this.GetColor())
                         }
-                        geographicMapCellPosition = any(list.Get(index)).(IGeographicMapCellPosition)
+                        geographicMapCellPosition = func() IGeographicMapCellPosition { value := any(list.Get(index)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }()
                         point = geographicMapCellPosition.GetMidPoint()
-                        geographicMapCellPosition = any(list.Get(index + 1)).(IGeographicMapCellPosition)
+                        geographicMapCellPosition = func() IGeographicMapCellPosition { value := any(list.Get(index + 1)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }()
                         nextPoint = geographicMapCellPosition.GetMidPoint()
                         this.LinePathAnimation.Paint(graphics, point, nextPoint, tiledLayer)
                     }

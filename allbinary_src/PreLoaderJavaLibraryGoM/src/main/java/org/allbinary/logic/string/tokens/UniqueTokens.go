@@ -84,8 +84,8 @@ func NewUniqueTokens() *UniqueTokens {
 
 
 // throws Exception
-func (this *UniqueTokens) GetWhithoutDashesAndSkipNumberOnlyTokens(stringVector IBasicArrayList) *HashSet {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *HashSet) {
+func (this *UniqueTokens) GetWhithoutDashesAndSkipNumberOnlyTokens(stringVector IBasicArrayList) IHashSet {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 IHashSet) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
@@ -93,15 +93,15 @@ func (this *UniqueTokens) GetWhithoutDashesAndSkipNumberOnlyTokens(stringVector 
             panic(e)
                 }
             }()
-            var hashSet *HashSet = NewHashSet(); _ = hashSet
+            var hashSet IHashSet = NewHashSet(); _ = hashSet
             var index int = 0; _ = index
             var commonSeps *CommonSeps = CommonSeps_GetInstance(); _ = commonSeps
             for index < stringVector.Size() {
-                var keywords string = any(stringVector.Get(index)).(string); _ = keywords
+                var keywords string = func() string { value := any(stringVector.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = keywords
                 var tokenizer *Tokenizer = NewTokenizer(commonSeps.COMMA); _ = tokenizer
                 var keywordVector IBasicArrayList = tokenizer.GetTokensFromString(keywords, NewBasicArrayListD()); _ = keywordVector
                 for forIndex := int(0); forIndex < keywordVector.Size(); forIndex++ {
-                    var cleanString string = any(keywordVector.Get(forIndex)).(string); _ = cleanString
+                    var cleanString string = func() string { value := any(keywordVector.Get(forIndex)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = cleanString
                     cleanString = strings.TrimSpace(cleanString)
                     if strings.Index(cleanString, string('-')) != -1 {
                         cleanString = NewReplace("-", commonSeps.SPACE).All(cleanString)
@@ -111,7 +111,7 @@ func (this *UniqueTokens) GetWhithoutDashesAndSkipNumberOnlyTokens(stringVector 
                         var spaceTokenizer *Tokenizer = NewTokenizer(commonSeps.SPACE); _ = spaceTokenizer
                         var subKeywordVector IBasicArrayList = spaceTokenizer.GetTokensFromString(cleanString, NewBasicArrayListD()); _ = subKeywordVector
                         for spaceIndex := int(0); spaceIndex < subKeywordVector.Size(); spaceIndex++ {
-                            var subCleanString string = any(subKeywordVector.Get(spaceIndex)).(string); _ = subCleanString
+                            var subCleanString string = func() string { value := any(subKeywordVector.Get(spaceIndex)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = subCleanString
                             if !this.IsSpecialCharacter(subCleanString) && !this.NumberOnly(subCleanString) {
                                 hashSet.Add(subCleanString)
                             }
@@ -138,7 +138,7 @@ func (this *UniqueTokens) NumberOnly(subCleaningString string) bool {
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
-            func() int { value, _ := strconv.Atoi(subCleaningString); return value }()
+            Java_ParseInt(subCleaningString)
             tryControl1, tryResult1 = 1, true; return
             return
         }(); tryControl1 == 1 {
@@ -150,7 +150,7 @@ func (this *UniqueTokens) NumberOnly(subCleaningString string) bool {
 
 func (this *UniqueTokens) IsSpecialCharacter(subCleaningString string) bool {
         for index := int(0); index < this.SpecialCharacters.Size(); index++ {
-            if strings.Compare(subCleaningString, any(this.SpecialCharacters.Get(index)).(string)) == 0 {
+            if strings.Compare(subCleaningString, func() string { value := any(this.SpecialCharacters.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }()) == 0 {
                 return true
             }
         }

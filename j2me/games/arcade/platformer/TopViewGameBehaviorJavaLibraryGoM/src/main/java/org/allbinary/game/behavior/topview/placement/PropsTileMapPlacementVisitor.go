@@ -64,7 +64,7 @@ func NewPropsTileMapPlacementVisitor() *PropsTileMapPlacementVisitor {
 
 func (this *PropsTileMapPlacementVisitor) Visit(lastMap *TiledMap, mapData [][]int) {
         var layerIndex int = 0; _ = layerIndex
-        var tileLayer *TileLayer = (any(lastMap.GetLayer(layerIndex)).(*TileLayer)); _ = tileLayer
+        var tileLayer *TileLayer = (func() *TileLayer { value := any(lastMap.GetLayer(layerIndex)); if value == nil { var zero *TileLayer; return zero }; return value.(*TileLayer) }()); _ = tileLayer
         var mapArray [][]int = tileLayer.GetMapArray(); _ = mapArray
         var size int = len(mapData); _ = size
         var size2 int = len(mapData[0]); _ = size2

@@ -47,7 +47,7 @@
         <module>../j2me/PCResourceLibraryGoM</module>
         <module>../j2me/ProgressJ2MEJavaLibraryGoM</module>
         <module>../allbinary_src/licensing/ClientInfoBaseJavaLibraryGoM</module>
-        <!--<module>../allbinary_src/licensing/RemoteXmlRpcJavaLibraryGoM</module>-->
+        <module>../allbinary_src/licensing/RemoteXmlRpcJavaLibraryGoM</module>
         <!--<module>../allbinary_src/licensing/LicenseClientJavaLibraryGoM</module>-->
 
         <!--

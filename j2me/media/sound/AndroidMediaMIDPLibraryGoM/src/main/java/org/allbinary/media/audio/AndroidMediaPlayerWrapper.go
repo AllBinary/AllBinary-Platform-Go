@@ -99,7 +99,7 @@ func NewAndroidMediaPlayerWrapper(resource string) *AndroidMediaPlayerWrapper {
             }
             return
         }(); tryControl1 == 1 {
-            return
+            return this
         }
     return this
 }
@@ -203,7 +203,7 @@ func (this *AndroidMediaPlayerWrapper) Update(event string) {
         this.LogUtil.PutF("LineEvent: " + event, this, this.CommonStrings.UPDATE)
         var size int = this.ListenersList.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var listener PlayerListener = any(this.ListenersList.BasicArrayList_().ObjectArray[index]).(PlayerListener); _ = listener
+            var listener PlayerListener = func() PlayerListener { value := any(this.ListenersList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero PlayerListener; return zero }; return value.(PlayerListener) }(); _ = listener
             listener.PlayerUpdate(this, event, NullUtil_GetInstance().NULL_OBJECT)
         }
 }

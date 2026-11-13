@@ -43,7 +43,7 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GraphicsInterface interface {
-    SetFontDebug(font Font, fontDebug IFontDebugBase)
+    SetFontDebug(font *Font, fontDebug IFontDebugBase)
 }
 
 

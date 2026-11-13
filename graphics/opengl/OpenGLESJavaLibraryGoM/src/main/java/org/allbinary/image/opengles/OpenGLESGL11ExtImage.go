@@ -88,21 +88,21 @@ func (this *OpenGLESGL11ExtImage) OnDisplayChangeEvent(displayChangeEvent *Displ
 
 func (this *OpenGLESGL11ExtImage) Set(gl GL) {
         this.OnDisplayChangeEvent(DisplayInfoSingleton_GetInstance().DisplayChangeEvent)
-        var gl11 GL11 = any(gl).(GL11); _ = gl11
+        var gl11 GL11 = func() GL11 { value := any(gl); if value == nil { var zero GL11; return zero }; return value.(GL11) }(); _ = gl11
         if this.OpenGLESImage.InitTexture(gl11) {
-            this.TextureFactory.Load(gl11, OpenGLESImage_GL10.GL_TEXTURE_2D, 0, this, 0, true)
-            gl11.GlTexParameteriv(OpenGLESImage_GL10.GL_TEXTURE_2D, GL11Ext_GL_TEXTURE_CROP_RECT_OES, this.Rectangle, 0)
-            gl11.GlDisable(OpenGLESImage_GL10.GL_TEXTURE_2D)
+            this.TextureFactory.Load(gl11, GL10_GL_TEXTURE_2D, 0, this, 0, true)
+            gl11.GlTexParameteriv(GL10_GL_TEXTURE_2D, GL11Ext_GL_TEXTURE_CROP_RECT_OES, this.Rectangle, 0)
+            gl11.GlDisable(GL10_GL_TEXTURE_2D)
             OpenGLLogUtil_GetInstance().LogError(gl11, this)
         }
 }
 
 
 func (this *OpenGLESGL11ExtImage) Draw(gl GL10, x int, y int, z int) {
-        gl.GlEnable(OpenGLESImage_GL10.GL_TEXTURE_2D)
-        gl.GlBindTexture(OpenGLESImage_GL10.GL_TEXTURE_2D, this.OpenGLESImageProperties.TextureID)
-        var gl11Ext GL11Ext = any(gl).(GL11Ext); _ = gl11Ext
+        gl.GlEnable(GL10_GL_TEXTURE_2D)
+        gl.GlBindTexture(GL10_GL_TEXTURE_2D, this.OpenGLESImageProperties.TextureID)
+        var gl11Ext GL11Ext = func() GL11Ext { value := any(gl); if value == nil { var zero GL11Ext; return zero }; return value.(GL11Ext) }(); _ = gl11Ext
         gl11Ext.GlDrawTexfOES(float32(x), float32((this.A - y)), float32(z), float32(this.GetWidth()), float32(this.GetHeight()))
-        gl.GlDisable(OpenGLESImage_GL10.GL_TEXTURE_2D)
+        gl.GlDisable(GL10_GL_TEXTURE_2D)
 }
 

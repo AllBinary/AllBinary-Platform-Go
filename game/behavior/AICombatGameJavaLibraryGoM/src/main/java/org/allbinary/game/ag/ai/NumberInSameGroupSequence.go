@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type NumberInSameGroupSequence struct {
     NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO int

@@ -81,18 +81,18 @@ func (this *ImageScaleUtil) CreateImage(imageCache IImageCache, originalImage II
 
 // throws Exception
 func (this *ImageScaleUtil) CreateImageInternal(originalImage IImage, scaleX float32, scaleY float32) IImage {
-        var image IImage = ImageCreationUtil_GetInstance(int((originalImage.GetWidth() * scaleX)), int((originalImage.GetHeight() * scaleY))); _ = image
+        var image IImage = ImageCreationUtil_GetInstance(int((float32(originalImage.GetWidth()) * scaleX)), int((float32(originalImage.GetHeight()) * scaleY))); _ = image
         if image.IsMutable() {
             var originalPlayNImage IImage = nil; _ = originalPlayNImage
             if originalImage.IsMutable() {
-                var originalHTMLImage *PlaynMutableImage = any(originalImage).(*PlaynMutableImage); _ = originalHTMLImage
-                originalPlayNImage = any(originalHTMLImage.GetImage()).(IImage)
+                var originalHTMLImage *PlaynMutableImage = func() *PlaynMutableImage { value := any(originalImage); if value == nil { var zero *PlaynMutableImage; return zero }; return value.(*PlaynMutableImage) }(); _ = originalHTMLImage
+                originalPlayNImage = func() IImage { value := any(originalHTMLImage.GetImage()); if value == nil { var zero IImage; return zero }; return value.(IImage) }()
             } else {
-                var originalHTMLImage *PlaynImmutableImage = any(originalImage).(*PlaynImmutableImage); _ = originalHTMLImage
-                originalPlayNImage = any(originalHTMLImage.GetImage()).(IImage)
+                var originalHTMLImage *PlaynImmutableImage = func() *PlaynImmutableImage { value := any(originalImage); if value == nil { var zero *PlaynImmutableImage; return zero }; return value.(*PlaynImmutableImage) }(); _ = originalHTMLImage
+                originalPlayNImage = func() IImage { value := any(originalHTMLImage.GetImage()); if value == nil { var zero IImage; return zero }; return value.(IImage) }()
             }
-            var htmlImage *PlaynMutableImage = any(image).(*PlaynMutableImage); _ = htmlImage
-            var canvasImage *CanvasImage = any(htmlImage.GetImage()).(*CanvasImage); _ = canvasImage
+            var htmlImage *PlaynMutableImage = func() *PlaynMutableImage { value := any(image); if value == nil { var zero *PlaynMutableImage; return zero }; return value.(*PlaynMutableImage) }(); _ = htmlImage
+            var canvasImage *CanvasImage = func() *CanvasImage { value := any(htmlImage.GetImage()); if value == nil { var zero *CanvasImage; return zero }; return value.(*CanvasImage) }(); _ = canvasImage
             var canvasSurface *CanvasSurface = htmlImage.GetCanvasSurface(canvasImage); _ = canvasSurface
             canvasSurface.DrawImage(originalPlayNImage, 0, 0, image.GetWidth(), image.GetHeight(), 0, 0, originalPlayNImage.Width(), originalPlayNImage.Height())
             return image

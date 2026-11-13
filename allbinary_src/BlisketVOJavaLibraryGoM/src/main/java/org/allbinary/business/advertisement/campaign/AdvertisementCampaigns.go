@@ -68,7 +68,7 @@ func (this *AdvertisementCampaigns) Add(advertisementInterface AdvertisementInte
 
 
 func (this *AdvertisementCampaigns) Get(index int) AdvertisementInterface {
-        return any(this.AdvertisementsVector.Get(index)).(AdvertisementInterface)
+        return func() AdvertisementInterface { value := any(this.AdvertisementsVector.Get(index)); if value == nil { var zero AdvertisementInterface; return zero }; return value.(AdvertisementInterface) }()
 }
 
 

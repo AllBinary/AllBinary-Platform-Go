@@ -71,7 +71,7 @@ func (this *EndGameProcessor) Process() {
         if this.GameCanvas.IsHighScoreSubmitted() {
             if this.GameCanvas.GetGameStateTimeHelper().IsElapsedTNT(this.WAIT) {
                 if this.GameCanvas.GetGameState() == this.GameStateFactory.SHOW_END_RESULT_GAME_STATE {
-                    var highScoresBase IHighScoresHelperBase = any(this.GameCanvas.AllBinaryGameCanvas_().HighScoresHelper).(IHighScoresHelperBase); _ = highScoresBase
+                    var highScoresBase IHighScoresHelperBase = func() IHighScoresHelperBase { value := any(this.GameCanvas.AllBinaryGameCanvas_().HighScoresHelper); if value == nil { var zero IHighScoresHelperBase; return zero }; return value.(IHighScoresHelperBase) }(); _ = highScoresBase
                     var highScores IHighScores = highScoresBase.GetSelectedHighScores(); _ = highScores
                     if highScores != NullHighScoresSingletonFactory_GetInstance() {
                         highScoresBase.SelectHighScores()

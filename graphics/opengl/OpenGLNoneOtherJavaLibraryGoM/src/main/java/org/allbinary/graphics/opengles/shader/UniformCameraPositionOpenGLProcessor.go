@@ -55,6 +55,17 @@ func NewUniformCameraPositionOpenGLProcessor(shaderComposite IShaderComposite, h
 }
 
 
-func (this *UniformCameraPositionOpenGLProcessor) Process(gl GL10, anyType any) {
+func (this *UniformCameraPositionOpenGLProcessor) Process_1(gl GL10, anyType any) {
+}
+
+// Java overloads of UniformCameraPositionOpenGLProcessor.process
+func (this *UniformCameraPositionOpenGLProcessor) Process(args ...any) {
+    for pass := 0; pass < 2; pass++ {
+        if len(args) == 2 && Java_IsArg[GL10](args[0], pass) && Java_IsArg[any](args[1], pass) {
+            this.Process_1(Java_Arg[GL10](args[0]), Java_Arg[any](args[1]))
+            return
+        }
+    }
+    this.OpenGLObject3dProcessor.Process(args...)
 }
 

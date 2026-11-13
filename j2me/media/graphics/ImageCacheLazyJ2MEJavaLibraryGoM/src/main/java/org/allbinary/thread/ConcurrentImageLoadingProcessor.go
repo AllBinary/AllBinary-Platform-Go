@@ -59,7 +59,7 @@ func NewConcurrentImageLoadingProcessor(imageCache IImageCache) *ConcurrentImage
     this := &ConcurrentImageLoadingProcessor{}
     this.BaseImageLoadingProcessor = *NewBaseImageLoadingProcessor()
     this.initFields()
-        this.Runnable = NewImageCacheRunnable(imageCache)
+        this.Runnable = NewImageCacheRunnable(this, imageCache)
     return this
 }
 
@@ -71,6 +71,7 @@ func (this *ConcurrentImageLoadingProcessor) RunTask() {
 }
 
 type ImageCacheRunnable struct {
+    Outer *ConcurrentImageLoadingProcessor
     ABRunnable
     ImageCache IImageCache
 }
@@ -81,8 +82,9 @@ func (this *ImageCacheRunnable) initFields() {
 }
     
 
-    func NewConcurrentImageLoadingProcessor(imageCache IImageCache) *ConcurrentImageLoadingProcessor {
-        this := &ConcurrentImageLoadingProcessor{}
+    func NewImageCacheRunnable(outer *ConcurrentImageLoadingProcessor, imageCache IImageCache) *ImageCacheRunnable {
+        this := &ImageCacheRunnable{}
+        this.Outer = outer
         this.ABRunnable = *NewABRunnable()
         this.initFields()
             this.ImageCache = imageCache
@@ -90,7 +92,7 @@ func (this *ImageCacheRunnable) initFields() {
     }
     
 
-    func (this *ConcurrentImageLoadingProcessor) Run() {
+    func (this *ImageCacheRunnable) Run() {
             var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
             if tryControl1 := func() (tryControl1 int) {
                 defer func() {

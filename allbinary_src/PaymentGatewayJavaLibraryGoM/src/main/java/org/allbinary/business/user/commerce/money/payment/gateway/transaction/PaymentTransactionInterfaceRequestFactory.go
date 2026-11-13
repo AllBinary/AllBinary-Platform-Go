@@ -80,9 +80,9 @@ func (this *PaymentTransactionInterfaceRequestFactory) GetInstance(transformInfo
             panic(e)
                 }
             }()
-            var httpTransformInfoInterface TransformInfoHttpInterface = any(transformInfoInterface).(TransformInfoHttpInterface); _ = httpTransformInfoInterface
+            var httpTransformInfoInterface TransformInfoHttpInterface = func() TransformInfoHttpInterface { value := any(transformInfoInterface); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }(); _ = httpTransformInfoInterface
             var pageContext *PageContext = httpTransformInfoInterface.GetPageContext(); _ = pageContext
-            var httpServletRequest *HttpServletRequest = any(pageContext.GetRequest()).(*HttpServletRequest); _ = httpServletRequest
+            var httpServletRequest *HttpServletRequest = func() *HttpServletRequest { value := any(pageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }(); _ = httpServletRequest
             var command string = httpServletRequest.GetParameter(org_Allbinary.Globals.GLOBALS2.ADMINCOMMAND); _ = command
             if command != "" && strings.Compare(command, org_Allbinary.Globals.GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0 {
                 tryControl1, tryResult1 = 1, this.GenerateFromTestData(transformInfoInterface); return
@@ -125,13 +125,13 @@ func (this *PaymentTransactionInterfaceRequestFactory) GenerateFromTestData(tran
             panic(e)
                 }
             }()
-            var httpTransformInfoInterface TransformInfoHttpInterface = any(transformInfoInterface).(TransformInfoHttpInterface); _ = httpTransformInfoInterface
+            var httpTransformInfoInterface TransformInfoHttpInterface = func() TransformInfoHttpInterface { value := any(transformInfoInterface); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }(); _ = httpTransformInfoInterface
             var propertiesHashMap *HashMap = httpTransformInfoInterface.GetPropertiesHashMap(); _ = propertiesHashMap
             var pageContext *PageContext = httpTransformInfoInterface.GetPageContext(); _ = pageContext
             var weblisketSession *WeblisketSession = NewWeblisketSession(propertiesHashMap, pageContext); _ = weblisketSession
             var storeFrontInterface StoreFrontInterface = StoreFrontFactory_GetInstance(weblisketSession.GetStoreName()); _ = storeFrontInterface
-            var httpServletRequest *HttpServletRequest = any(pageContext.GetRequest()).(*HttpServletRequest); _ = httpServletRequest
-            var gatewayName string = any(weblisketSession.GetPaymentMethod()).(string); _ = gatewayName
+            var httpServletRequest *HttpServletRequest = func() *HttpServletRequest { value := any(pageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }(); _ = httpServletRequest
+            var gatewayName string = func() string { value := any(weblisketSession.GetPaymentMethod()); if value == nil { var zero string; return zero }; return value.(string) }(); _ = gatewayName
             if StringValidationUtil_GetInstance().IsEmpty(gatewayName) {
                 gatewayName = httpServletRequest.GetParameter(fmt.Sprint(PaymentGatewayData_NAME))
             }

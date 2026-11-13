@@ -78,7 +78,7 @@ func NewAuthenticationRequestHelper_1(hashMap *HashMap, pageContext *PageContext
     this.TagHelper = *NewTagHelper()
     this.initFields()
         this.WeblisketSession = NewWeblisketSession(hashMap, pageContext)
-        this.Request = any(pageContext.GetRequest()).(*HttpServletRequest)
+        this.Request = func() *HttpServletRequest { value := any(pageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()
     return this
 }
 
@@ -95,7 +95,7 @@ func NewAuthenticationRequestHelper_2(hashMap *HashMap, httpServletRequest *Http
 
 // throws Exception
 func (this *AuthenticationRequestHelper) GenerateNewPassword() string {
-        if this.WeblisketSession != nil && this.WeblisketSession.GetId() != nil {
+        if this.WeblisketSession != nil && this.WeblisketSession.GetId() != "" {
             var startIndex int = len(this.WeblisketSession.GetId()); _ = startIndex
             if startIndex >= 8 {
                 return this.WeblisketSession.GetId()[startIndex - 8:]
@@ -128,7 +128,7 @@ func (this *AuthenticationRequestHelper) NewPassword() bool {
             var userEntityInterface UserEntityInterface = UserEntityFactory_GetInstance(); _ = userEntityInterface
             var userInterface UserInterface = userEntityInterface.GetUser(userName); _ = userInterface
             if strings.Compare(userInterface.GetMainEmail(), email) != 0 {
-                if userInterface.GetSecondaryEmail() != nil && strings.Compare(userInterface.GetSecondaryEmail(), email) != 0 {
+                if userInterface.GetSecondaryEmail() != "" && strings.Compare(userInterface.GetSecondaryEmail(), email) != 0 {
                     if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPER) {
                         this.LogUtil.PutF("Requested Email Is Not In User Profile", this, "newPassword()")
                     }
@@ -188,7 +188,7 @@ func (this *AuthenticationRequestHelper) ChangePassword() bool {
             var userEntityInterface UserEntityInterface = UserEntityFactory_GetInstance(); _ = userEntityInterface
             var userInterface UserInterface = userEntityInterface.GetUser(userName); _ = userInterface
             var login string = userEntityInterface.Login(userName, passwordString); _ = login
-            if strings.Compare(login, TagHelper_GLOBALS2.LOGINSUCCESS) == 0 {
+            if strings.Compare(login, GLOBALS2_LOGINSUCCESS) == 0 {
                 if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPER) {
                     this.LogUtil.PutF("Authentication Successful", this, "changePassword()")
                 }
@@ -232,9 +232,9 @@ func (this *AuthenticationRequestHelper) IsRoleValid(userName string, password s
             var basicUserRoleArray []any = roles.ToArray(); _ = basicUserRoleArray
             var size int = len(basicUserRoleArray); _ = size
             for index := int(0); index < size; index++ {
-                var nextRole *BasicUserRole = any(basicUserRoleArray[index]).(*BasicUserRole); _ = nextRole
+                var nextRole *BasicUserRole = func() *BasicUserRole { value := any(basicUserRoleArray[index]); if value == nil { var zero *BasicUserRole; return zero }; return value.(*BasicUserRole) }(); _ = nextRole
                 if Java_Equals(userInterface.GetRole().GetBasicUserRole(), nextRole) {
-                    userInterface.ValidateSession(any(this.WeblisketSession).(WeblisketSessionInterface))
+                    userInterface.ValidateSession(func() WeblisketSessionInterface { value := any(this.WeblisketSession); if value == nil { var zero WeblisketSessionInterface; return zero }; return value.(WeblisketSessionInterface) }())
                     this.Request.RemoveAttribute(WeblisketSessionData_REMOVABLEUSERNAME)
                     this.Request.RemoveAttribute(WeblisketSessionData_REMOVABLEPASSWORD)
                     tryControl1, tryResult1 = 1, true; return

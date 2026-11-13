@@ -116,3 +116,9 @@ func (this *EditGlobalsValidationView) ToValidationInfoNode(document *Document) 
         return nil
 }
 
+
+// throws Exception
+func (this *EditGlobalsValidationView) GetTransformInfoInterface() TransformInfoInterface {
+        return this.GlobalsView.GetTransformInfoInterface()
+}
+

@@ -48,7 +48,7 @@ type CustomTextBox2 struct {
 
 
 
-func NewCustomTextBox2(cmdListener CommandListener, label string, text string, maxSize int, constraints int, font Font, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *CustomTextBox2 {
+func NewCustomTextBox2(cmdListener CommandListener, label string, text string, maxSize int, constraints int, font *Font, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *CustomTextBox2 {
     this := &CustomTextBox2{}
         this.CustomTextBox = *NewCustomTextBox(cmdListener, label, text, maxSize, constraints, font, backgroundBasicColor, foregroundBasicColor)
         this.GetTextFieldItem().SetFocus(true)

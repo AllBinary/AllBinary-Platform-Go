@@ -85,7 +85,7 @@ func NewTimeIntervalActionScriptCondition_1(node *Node) *TimeIntervalActionScrip
                 var childNode *Node = nodeList.Item(index); _ = childNode
                 if childNode.GetNodeName().CompareTo(TimeIntervalActionScriptConditionData_TIME) == 0 {
                     var interval string = DomNodeHelper_GetTextNodeValue(childNode); _ = interval
-                    this.SetTimeDelayHelper(NewTimeDelayHelper(fmt.Sprint(interval)))
+                    this.SetTimeDelayHelper(NewTimeDelayHelper(Java_ParseInt(interval)))
                 } else {
                     panic(errors.New(fmt.Sprint("Time Interval Action Script Condition Unknown Node")))
                 }

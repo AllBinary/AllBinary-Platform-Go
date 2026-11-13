@@ -91,7 +91,7 @@ func NewSqlConnectionPool() *SqlConnectionPool {
 
 // throws SQLException
 // synchronized
-func (this *SqlConnectionPool) Get(url string) IConnection {
+func (this *SqlConnectionPool) Get(url string) *Connection {
         if this.ConnectionHashMap == nil {
             this.ConnectionHashMap = this.StdUtil.CreateHashMap()
             if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGPOOL) {
@@ -99,7 +99,7 @@ func (this *SqlConnectionPool) Get(url string) IConnection {
             }
             return DriverManager_GetConnection(url)
         } else {
-            var connectionVector IBasicArrayList = any(this.ConnectionHashMap.Get(url)).(IBasicArrayList); _ = connectionVector
+            var connectionVector IBasicArrayList = func() IBasicArrayList { value := any(this.ConnectionHashMap.Get(url)); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(); _ = connectionVector
             if connectionVector == nil {
                 connectionVector = NewBasicArrayListD()
                 if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGPOOL) {
@@ -120,7 +120,7 @@ func (this *SqlConnectionPool) Get(url string) IConnection {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 var size int = connectionVector.Size(); _ = size
                 for i := int(0); i < size; i++ {
-                    var sqlConnection IConnection = any(connectionVector.Get(i)).(IConnection); _ = sqlConnection
+                    var sqlConnection *Connection = func() *Connection { value := any(connectionVector.Get(i)); if value == nil { var zero *Connection; return zero }; return value.(*Connection) }(); _ = sqlConnection
                     if !sqlConnection.IsClosed() {
                         connectionVector.Remove(sqlConnection)
                         this.ConnectionHashMap.Put(url, connectionVector)
@@ -133,7 +133,7 @@ func (this *SqlConnectionPool) Get(url string) IConnection {
                             this.LogUtil.PutF(this.NUMBER_OF_SQL_CONNECTION_VECTORS + fmt.Sprint(this.ConnectionHashMap.Size()), this, this.METHOD_GET)
                             this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, this.METHOD_GET)
                         }
-                        return any(sqlConnection).(IConnection)
+                        return func() *Connection { value := any(sqlConnection); if value == nil { var zero *Connection; return zero }; return value.(*Connection) }()
                     }
                 }
             }
@@ -151,7 +151,7 @@ func (this *SqlConnectionPool) Get(url string) IConnection {
 
 // throws SQLException
 // synchronized
-func (this *SqlConnectionPool) Add(url string, sqlConnection IConnection) {
+func (this *SqlConnectionPool) Add(url string, sqlConnection *Connection) {
         if !sqlConnection.IsClosed() {
             var connectionVector IBasicArrayList; _ = connectionVector
             if this.ConnectionHashMap == nil {
@@ -159,7 +159,7 @@ func (this *SqlConnectionPool) Add(url string, sqlConnection IConnection) {
                 connectionVector = NewBasicArrayListD()
                 connectionVector.Add(sqlConnection)
             } else {
-                connectionVector = any(this.ConnectionHashMap.Get(url)).(IBasicArrayList)
+                connectionVector = func() IBasicArrayList { value := any(this.ConnectionHashMap.Get(url)); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }()
                 if connectionVector == nil {
                     connectionVector = NewBasicArrayListD()
                 }

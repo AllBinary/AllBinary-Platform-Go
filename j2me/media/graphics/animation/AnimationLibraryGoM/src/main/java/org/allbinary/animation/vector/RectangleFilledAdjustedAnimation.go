@@ -87,3 +87,13 @@ func (this *RectangleFilledAdjustedAnimation) SetOffsetY(offsetY int) {
         this.OffsetY = offsetY
 }
 
+
+func (this *RectangleFilledAdjustedAnimation) GetBasicColorP() *BasicColor {
+        return this.RectangleFilledAnimation.GetBasicColorP()
+}
+
+
+func (this *RectangleFilledAdjustedAnimation) SetBasicColorP(basicColor *BasicColor) {
+        this.RectangleFilledAnimation.SetBasicColorP(basicColor)
+}
+

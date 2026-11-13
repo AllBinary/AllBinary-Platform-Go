@@ -59,7 +59,7 @@ func J2SEMath_GetInstance() *J2SEMath {
 
 
 func (this *J2SEMath) Round(value float32) int {
-        return int64(math.Floor(float64(value) + 0.5))
+        return int(math.Floor(float64(value) + 0.5))
 }
 
 

@@ -42,7 +42,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
-var _ = NullUtil_GetInstance
+var _ = Java_Equals
 
 type ScoreHudWidget struct {
     NumberStringHud
@@ -65,7 +65,7 @@ func NewScoreHudWidget(maxscore int, location int, direction int, bufferZone int
 
 
 func (this *ScoreHudWidget) UpdateMeasurement(graphics IGraphics) {
-        var font Font = graphics.GetFont(); _ = font
+        var font *Font = graphics.GetFont(); _ = font
         this.UpdateMaxWidth = font.GetSize() * 5
         this.NumberStringHud.UpdateMeasurement(graphics)
 }

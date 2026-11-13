@@ -89,7 +89,7 @@ func BasicTouchInputFactory_GetInstance() *BasicTouchInputFactory {
         if BasicTouchInputFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
             BasicTouchInputFactory_Instance = NewBasicTouchInputFactory()
         }
-        return any(BasicTouchInputFactory_Instance).(*BasicTouchInputFactory)
+        return func() *BasicTouchInputFactory { value := any(BasicTouchInputFactory_Instance); if value == nil { var zero *BasicTouchInputFactory; return zero }; return value.(*BasicTouchInputFactory) }()
 }
 
 
@@ -120,7 +120,7 @@ func (this *BasicTouchInputFactory) UpdateAll(inputToGameKeyMapping *InputToGame
 func (this *BasicTouchInputFactory) UpdateAllList(list IBasicArrayList, inputToGameKeyMapping *InputToGameKeyMapping) {
         this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(CommonLabels_GetInstance().START).Appendint(list.Size())), this, "updateAll")
         for index := int(list.Size() - 1); index >= 0; index-- {
-            var touchButtonInput *TouchButtonInput = any(list.Get(index)).(*TouchButtonInput); _ = touchButtonInput
+            var touchButtonInput *TouchButtonInput = func() *TouchButtonInput { value := any(list.Get(index)); if value == nil { var zero *TouchButtonInput; return zero }; return value.(*TouchButtonInput) }(); _ = touchButtonInput
             touchButtonInput.Update(inputToGameKeyMapping)
         }
 }

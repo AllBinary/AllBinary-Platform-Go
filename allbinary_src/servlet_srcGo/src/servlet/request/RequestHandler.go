@@ -85,7 +85,7 @@ func (this *RequestHandler) ProcessRequest(request *HttpServletRequest, response
             }()
             response.SetContentType("text/html")
             var out *PrintWriter = response.GetWriter(); _ = out
-            var workflowInterface WorkFlowInterface = RequestWorkFlowFactory_GetInstance(any(request).(*ServletRequest), any(response).(*ServletResponse), this.GetServletConfig(), this.GetServletContext()); _ = workflowInterface
+            var workflowInterface WorkFlowInterface = RequestWorkFlowFactory_GetInstance(func() *ServletRequest { value := any(request); if value == nil { var zero *ServletRequest; return zero }; return value.(*ServletRequest) }(), func() *ServletResponse { value := any(response); if value == nil { var zero *ServletResponse; return zero }; return value.(*ServletResponse) }(), this.GetServletConfig(), this.GetServletContext()); _ = workflowInterface
             if workflowInterface != nil {
                 out.Print(workflowInterface.Process())
             }
