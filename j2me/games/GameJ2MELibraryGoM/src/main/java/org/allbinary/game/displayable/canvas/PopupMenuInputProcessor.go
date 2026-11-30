@@ -120,6 +120,7 @@ func (this *PopupMenuInputProcessor) ProcessInputList() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

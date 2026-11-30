@@ -74,13 +74,13 @@ func (this *StaticPagesEntity) Insert(values IBasicArrayList) {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, this.INSERT, e)
             }
                 }
             }()
             this.AbSqlBean.Insert(values)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, this.INSERT)
             }
             return

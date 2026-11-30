@@ -131,14 +131,14 @@ func (this *InventoryItemView) GetFormData() {
         this.SetRequestHashMap(NewMultipartRequestParams(this.Request).ToHashMap())
         var imageFileItemObject any = this.GetRequestHashMap().Get(this.BasicItemData.IMAGE); _ = imageFileItemObject
         if HttpFileUploadUtil_GetInstance().IsValid(imageFileItemObject) {
-            var fileItem *FileItem = func() *FileItem { value := any(imageFileItemObject); if value == nil { var zero *FileItem; return zero }; return value.(*FileItem) }(); _ = fileItem
+            var fileItem FileItem = func() FileItem { value := any(imageFileItemObject); if value == nil { var zero FileItem; return zero }; return value.(FileItem) }(); _ = fileItem
             if fileItem != nil && fileItem.GetSize() > 1 {
                 this.ImageFileName = HttpRequestUtil_GetInstance().GenerateFileName(fileItem.GetName())
                 var pathData *AbPathData = AbPathData_GetInstance(); _ = pathData
                 var pathUtil *PathUtil = PathUtil_GetInstance(); _ = pathUtil
                 this.MediaData = MediaData_Get(pathData.GetExtension(this.ImageFileName))
                 this.ImageFileName = pathUtil.GetWithoutExtension(this.ImageFileName)
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                     var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                     stringBuffer.Append("Uploaded File Data: ")
                     stringBuffer.Append(this.ImageFileName)
@@ -176,7 +176,7 @@ func (this *InventoryItemView) View() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             panic(e)
@@ -189,6 +189,7 @@ func (this *InventoryItemView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -202,7 +203,7 @@ func (this *InventoryItemView) ProcessImageFiles() {
             if strings.Compare(fieldName, this.BasicItemData.IMAGE) == 0 {
                 var storeFrontInterface StoreFrontInterface = StoreFrontFactory_GetInstance(this.GetWeblisketSession().GetStoreName()); _ = storeFrontInterface
                 var inventoryUploadMediaUtil *InventoryUploadMediaUtil = NewInventoryUploadMediaUtil(storeFrontInterface, this.ItemInterface); _ = inventoryUploadMediaUtil
-                var fileItem *FileItem = func() *FileItem { value := any(this.GetRequestHashMap().Get(this.BasicItemData.IMAGE)); if value == nil { var zero *FileItem; return zero }; return value.(*FileItem) }(); _ = fileItem
+                var fileItem FileItem = func() FileItem { value := any(this.GetRequestHashMap().Get(this.BasicItemData.IMAGE)); if value == nil { var zero FileItem; return zero }; return value.(FileItem) }(); _ = fileItem
                 this.ItemInterface = inventoryUploadMediaUtil.SaveFiles(fileItem.Get(), this.ImageFileName, this.MediaData)
             }
         }

@@ -61,7 +61,7 @@ func GraphicsAnalysisUtil_GetNominator(bufferedImage *BufferedImage, min_x int, 
             var automaticCacheInterface AutomaticCacheInterface = ColorCacheFactory_GetInstance(); _ = automaticCacheInterface
             var colorCacheable *ColorCacheable = func() *ColorCacheable { value := any(automaticCacheInterface.Get(colorInteger)); if value == nil { var zero *ColorCacheable; return zero }; return value.(*ColorCacheable) }(); _ = colorCacheable
             var color *Color = colorCacheable.GetColor(); _ = color
-            if color.GetRed() < GraphicsAnalysisUtil_MAX && color.GetGreen() < GraphicsAnalysisUtil_MAX && color.GetBlue() < GraphicsAnalysisUtil_MAX {
+            if Color_GetRed() < GraphicsAnalysisUtil_MAX && Color_GetGreen() < GraphicsAnalysisUtil_MAX && Color_GetBlue() < GraphicsAnalysisUtil_MAX {
             } else {
                 return float64(index - int(min_x))
             }

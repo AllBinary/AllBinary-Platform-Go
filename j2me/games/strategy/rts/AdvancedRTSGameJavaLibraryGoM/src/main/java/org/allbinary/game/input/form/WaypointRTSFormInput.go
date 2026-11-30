@@ -219,6 +219,7 @@ func (this *WaypointRTSFormInput) AttemptBuild(rtsPlayerLayerInterface RTSPlayer
             }
             return false
         }
+    panic("unreachable")
 }
 
 

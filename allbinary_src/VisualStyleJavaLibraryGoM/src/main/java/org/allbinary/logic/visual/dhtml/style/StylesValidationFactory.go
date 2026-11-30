@@ -79,31 +79,31 @@ func NewStylesValidationFactory() *StylesValidationFactory {
 
 
 // throws Exception
-func (this *StylesValidationFactory) GetInstance(document *Document) IBasicArrayList {
+func (this *StylesValidationFactory) GetInstance(document Document) IBasicArrayList {
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-        var nodeList *NodeList = document.GetElementsByTagName(StylesData_GetInstance().NAME); _ = nodeList
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        var nodeList NodeList = document.GetElementsByTagName(StylesData_GetInstance().NAME); _ = nodeList
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Style Present: " + XmlDocumentHelper_ToString(document), this, commonStrings.GET_INSTANCE)
         }
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Styles Present: " + fmt.Sprint(nodeList.GetLength()), this, commonStrings.GET_INSTANCE)
         }
         for index := int(0); index < nodeList.GetLength(); index++ {
-            var stylesNode *Node = nodeList.Item(index); _ = stylesNode
+            var stylesNode Node = nodeList.Item(index); _ = stylesNode
             var styleNodeList IBasicArrayList = DomSearchHelper_GetAllNodes(StyleData_GetInstance().NAME, stylesNode.GetChildNodes()); _ = styleNodeList
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("Number Of Style Nodes Present: " + fmt.Sprint(styleNodeList.Size()), this, commonStrings.GET_INSTANCE)
             }
             for styleNodesIndex := int(0); styleNodesIndex < styleNodeList.Size(); styleNodesIndex++ {
-                var styleNode *Node = func() *Node { value := any(styleNodeList.Get(styleNodesIndex)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = styleNode
+                var styleNode Node = func() Node { value := any(styleNodeList.Get(styleNodesIndex)); if value == nil { var zero Node; return zero }; return value.(Node) }(); _ = styleNode
                 var cssElementStyleNodeList IBasicArrayList = DomSearchHelper_GetAllNodes(CssElementData_GetInstance().NAME, styleNode.GetChildNodes()); _ = cssElementStyleNodeList
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     this.LogUtil.PutF("Number Of Element Nodes Present: " + fmt.Sprint(cssElementStyleNodeList.Size()), this, commonStrings.GET_INSTANCE)
                 }
                 return CssElementsValidationFactory_GetInstance(cssElementStyleNodeList)
             }
         }
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("No Style Present", this, commonStrings.GET_INSTANCE)
         }
         return NewBasicArrayListD()
@@ -112,7 +112,7 @@ func (this *StylesValidationFactory) GetInstance(document *Document) IBasicArray
 
 // throws Exception
 func StylesValidationFactory_GetInstance_2(hashMap *HashMap) IBasicArrayList {
-        var stylesDocument *Document = func() *Document { value := any(hashMap.Get(NameSpaceRequestParamData_DOCUMENT)); if value == nil { var zero *Document; return zero }; return value.(*Document) }(); _ = stylesDocument
+        var stylesDocument Document = func() Document { value := any(hashMap.Get(NameSpaceRequestParamData_DOCUMENT)); if value == nil { var zero Document; return zero }; return value.(Document) }(); _ = stylesDocument
         return StylesValidationFactory_GetInstance().(*StylesValidationFactory).GetInstance(stylesDocument)
 }
 

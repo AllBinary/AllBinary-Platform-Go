@@ -64,7 +64,7 @@ type User struct {
     Encryption string
     Secret string
     Password *Password
-    Enable string
+    EnableField string
     Permissions string
     UserConfigurationInterface UserConfigurationInterface
 }
@@ -129,8 +129,8 @@ type IUser interface {
     UpdateSession(weblisketSession WeblisketSessionInterface)
     IsSessionValid() bool
     GetKey() any
-    ToValidationInfoDoc() *Document
-    ToValidationInfoNode(document *Document) *Node
+    ToValidationInfoDoc() Document
+    ToValidationInfoNode(document Document) Node
     GetUserConfigurationInterface() UserConfigurationInterface
     SetUserConfigurationInterface(userConfigurationInterface UserConfigurationInterface)
 }
@@ -247,7 +247,7 @@ func (this *User) GetFormData(userHashMap *HashMap) {
         } else if this.Permissions == "" {
             this.Permissions = "No Permissions"
         }
-        this.Enable = stringUtil.GetNonNull(func() string { value := any(userHashMap.Get(EntryData_GetInstance().ENABLE)); if value == nil { var zero string; return zero }; return value.(string) }())
+        this.EnableField = stringUtil.GetNonNull(func() string { value := any(userHashMap.Get(EntryData_GetInstance().ENABLE)); if value == nil { var zero string; return zero }; return value.(string) }())
 }
 
 
@@ -257,7 +257,7 @@ func (this *User) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VALIDATIONERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VALIDATIONERROR) {
                 var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
                 this.LogUtil.Put("Failed to validate form", this, commonStrings.IS_VALID, e)
             }
@@ -287,6 +287,7 @@ func (this *User) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -296,7 +297,7 @@ func (this *User) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put("Failed to generate validation error info", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Validating Form"; return
@@ -321,6 +322,7 @@ func (this *User) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -440,7 +442,7 @@ func (this *User) Disable() {
 
 
 func (this *User) SetEnable(enable string) {
-        this.Enable = enable
+        this.EnableField = this.EnableField
 }
 
 
@@ -573,7 +575,7 @@ func (this *User) ToVector() IBasicArrayList {
         values.Add(userConfigurationDomDocumentMapping.ToDomDocumentString())
         values.Add(this.Permissions)
         values.AddAllList(this.Password.ToVector(this.Secret))
-        values.Add(this.Enable)
+        values.Add(this.EnableField)
         var calendar *Calendar = Calendar_GetInstance(); _ = calendar
         var time string = fmt.Sprint(int64(calendar.GetTimeInMillis())); _ = time
         values.Add(time)
@@ -608,7 +610,7 @@ func (this *User) ToHashMap() *HashMap {
         values.Put(UserData_CONFIGURATION, userConfigurationDomDocumentMapping.ToDomDocumentString())
         values.Put(UserData_PERMISSIONS, this.Permissions)
         values.PutAll(this.Password.ToHashMap(this.Secret))
-        values.Put(EntryData_GetInstance().ENABLE, this.Enable)
+        values.Put(EntryData_GetInstance().ENABLE, this.EnableField)
         var calendar *Calendar = Calendar_GetInstance(); _ = calendar
         var time string = fmt.Sprint(int64(calendar.GetTimeInMillis())); _ = time
         values.Put(EntryData_GetInstance().LASTMODIFIED, time)
@@ -643,12 +645,12 @@ func (this *User) GetKey() any {
 }
 
 
-func (this *User) ToValidationInfoDoc() *Document {
+func (this *User) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *User) ToValidationInfoNode(document *Document) *Node {
+func (this *User) ToValidationInfoNode(document Document) Node {
         return nil
 }
 

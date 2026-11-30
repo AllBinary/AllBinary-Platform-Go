@@ -79,6 +79,7 @@ func (this *XslHelper) Translate_1(xsltStreamSource *StreamSource, xmlStreamSour
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 // Java overloads of XslHelper.translate
@@ -90,8 +91,8 @@ func (this *XslHelper) Translate(args ...any) any {
         if len(args) == 4 && Java_IsArg[*URIResolver](args[0], pass) && Java_IsArg[*StreamSource](args[1], pass) && Java_IsArg[*StreamSource](args[2], pass) && Java_IsArg[*StreamResult](args[3], pass) {
             return this.Translate_2(Java_Arg[*URIResolver](args[0]), Java_Arg[*StreamSource](args[1]), Java_Arg[*StreamSource](args[2]), Java_Arg[*StreamResult](args[3]))
         }
-        if len(args) == 2 && Java_IsArg[*StreamSource](args[0], pass) && Java_IsArg[*Document](args[1], pass) {
-            return this.Translate_3(Java_Arg[*StreamSource](args[0]), Java_Arg[*Document](args[1]))
+        if len(args) == 2 && Java_IsArg[*StreamSource](args[0], pass) && Java_IsArg[Document](args[1], pass) {
+            return this.Translate_3(Java_Arg[*StreamSource](args[0]), Java_Arg[Document](args[1]))
         }
         if len(args) == 2 && Java_IsArg[*StreamSource](args[0], pass) && Java_IsArg[*StreamSource](args[1], pass) {
             return this.Translate_4(Java_Arg[*StreamSource](args[0]), Java_Arg[*StreamSource](args[1]))
@@ -124,6 +125,7 @@ func (this *XslHelper) Translate_2(resolver *URIResolver, xsltStreamSource *Stre
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -146,11 +148,12 @@ func (this *XslHelper) TranslateTemplate(templates *Templates, xmlStreamSource *
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
 // throws Exception
-func (this *XslHelper) Translate_3(xsltStreamSource *StreamSource, xmlDocument *Document) string {
+func (this *XslHelper) Translate_3(xsltStreamSource *StreamSource, xmlDocument Document) string {
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 string) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -166,6 +169,7 @@ func (this *XslHelper) Translate_3(xsltStreamSource *StreamSource, xmlDocument *
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -186,6 +190,7 @@ func (this *XslHelper) Translate_4(xsltStreamSource *StreamSource, xmlStreamSour
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -206,11 +211,12 @@ func (this *XslHelper) Translate_5(resolver *URIResolver, xsltStreamSource *Stre
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
 // throws Exception
-func (this *XslHelper) Export(outputFile *File, xsltFilePath string, xmlDocument *Document) {
+func (this *XslHelper) Export(outputFile *File, xsltFilePath string, xmlDocument Document) {
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {

@@ -63,8 +63,8 @@ func NewGenericCssStyleValidation(args ...any) *GenericCssStyleValidation {
         if len(args) == 0 {
             return NewGenericCssStyleValidation_1()
         }
-        if len(args) == 1 && Java_IsArg[*Document](args[0], pass) {
-            return NewGenericCssStyleValidation_2(Java_Arg[*Document](args[0]))
+        if len(args) == 1 && Java_IsArg[Document](args[0], pass) {
+            return NewGenericCssStyleValidation_2(Java_Arg[Document](args[0]))
         }
         if len(args) == 1 && Java_IsArg[*HashMap](args[0], pass) {
             return NewGenericCssStyleValidation_3(Java_Arg[*HashMap](args[0]))
@@ -80,11 +80,11 @@ func NewGenericCssStyleValidation_1() *GenericCssStyleValidation {
 }
 
 
-func NewGenericCssStyleValidation_2(document *Document) *GenericCssStyleValidation {
+func NewGenericCssStyleValidation_2(document Document) *GenericCssStyleValidation {
     this := &GenericCssStyleValidation{}
     this.Validation = *NewValidation()
     this.initFields()
-        var nodeList *NodeList = document.GetElementsByTagName(StylesData_GetInstance().NAME); _ = nodeList
+        var nodeList NodeList = document.GetElementsByTagName(StylesData_GetInstance().NAME); _ = nodeList
     return this
 }
 
@@ -109,17 +109,17 @@ func (this *GenericCssStyleValidation) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put("Failed to validate form", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
             var isValid bool = true; _ = isValid
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.IS_VALID)
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("End: " + fmt.Sprint(isValid), this, this.CommonStrings.IS_VALID)
             }
             tryControl1, tryResult1 = 1, isValid; return
@@ -128,6 +128,7 @@ func (this *GenericCssStyleValidation) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -137,7 +138,7 @@ func (this *GenericCssStyleValidation) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to generate validation error info", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Validating Form"; return
@@ -150,22 +151,23 @@ func (this *GenericCssStyleValidation) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *GenericCssStyleValidation) ToValidationInfoDoc() *Document {
+func (this *GenericCssStyleValidation) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *GenericCssStyleValidation) ToValidationInfoNode(document *Document) *Node {
+func (this *GenericCssStyleValidation) ToValidationInfoNode(document Document) Node {
         return nil
 }
 
 
 // throws Exception
-func (this *GenericCssStyleValidation) ToXmlNode(document *Document) *Node {
-        var node *Node = ModDomHelper_CreateNameValueNodes(document, BodyData_GetInstance().NAME, StringUtil_GetInstance().EMPTY_STRING); _ = node
+func (this *GenericCssStyleValidation) ToXmlNode(document Document) Node {
+        var node Node = ModDomHelper_CreateNameValueNodes(document, BodyData_GetInstance().NAME, StringUtil_GetInstance().EMPTY_STRING); _ = node
         return node
 }
 

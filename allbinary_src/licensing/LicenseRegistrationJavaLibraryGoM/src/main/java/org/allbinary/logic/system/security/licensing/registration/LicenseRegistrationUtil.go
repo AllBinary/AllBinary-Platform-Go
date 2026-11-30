@@ -64,7 +64,7 @@ func LicenseRegistrationUtil_Process(abeClientInformation AbeClientInformationIn
                 }
             }()
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-            PreLogUtil_Put(fmt.Sprint(CommonLabels_GetInstance().START_LABEL) + "License Registration", "LicenseRegistrationUtil", commonStrings.PROCESS)
+            PreLogUtil_Put(CommonLabels_GetInstance().START_LABEL + "License Registration", "LicenseRegistrationUtil", commonStrings.PROCESS)
             var registrationConfiguration *RegistrationConfiguration = RegistrationConfiguration_GetInstance(); _ = registrationConfiguration
             registrationConfiguration.SetRegistrationCode(registrationId)
             registrationConfiguration.Write()

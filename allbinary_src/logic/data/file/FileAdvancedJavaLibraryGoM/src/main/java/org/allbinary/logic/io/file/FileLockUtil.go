@@ -99,6 +99,7 @@ func (this *FileLockUtil) GetAllOrNone(vector IBasicArrayList) IBasicArrayList {
         } else {
             return fileLockVector
         }
+    panic("unreachable")
 }
 
 
@@ -119,6 +120,7 @@ func (this *FileLockUtil) GetLock_1(file *AbFile) *FileLock {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 // Java overloads of FileLockUtil.getLock
@@ -158,6 +160,7 @@ func (this *FileLockUtil) GetLock_2(fileOutputStream *AbFileOutputStream) *FileL
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -181,5 +184,6 @@ func (this *FileLockUtil) GetLock_3(fileChannel *FileChannel) *FileLock {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

@@ -68,7 +68,7 @@ func NewHttpFileUploadUtil() *HttpFileUploadUtil {
 // throws Exception
 func (this *HttpFileUploadUtil) IsValid(anyType any) bool {
         if anyType != nil && !(func() bool { _, ok := any(anyType).(string); return ok }()) {
-            if func() bool { _, ok := any(anyType).(*FileItem); return ok }() {
+            if func() bool { _, ok := any(anyType).(FileItem); return ok }() {
                 return true
             } else {
                 panic(errors.New(fmt.Sprint("Object Not Instance Of FileItem but is: " + fmt.Sprint(ClassUtil_ViewAll(anyType, CommonSeps_GetInstance().NEW_LINE)))))
@@ -79,7 +79,7 @@ func (this *HttpFileUploadUtil) IsValid(anyType any) bool {
 
 
 // throws Exception
-func HttpFileUploadUtil_Log_1(fileItem *FileItemStream) {
+func HttpFileUploadUtil_Log_1(fileItem FileItemStream) {
         var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         var commonSeps *CommonSeps = CommonSeps_GetInstance(); _ = commonSeps
@@ -96,7 +96,7 @@ func HttpFileUploadUtil_Log_1(fileItem *FileItemStream) {
         stringBuffer.Append(commonSeps.NEW_LINE)
         stringBuffer.Append("Size:")
         stringBuffer.Append(" Not Calculated Yet")
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTP) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().HTTP) {
             logUtil.PutF(fmt.Sprint(stringBuffer), HttpFileUploadUtil_GetInstance(), "log()")
         }
 }
@@ -104,12 +104,12 @@ func HttpFileUploadUtil_Log_1(fileItem *FileItemStream) {
 // Java overloads of HttpFileUploadUtil.log
 func HttpFileUploadUtil_Log(args ...any) {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 1 && Java_IsArg[*FileItemStream](args[0], pass) {
-            HttpFileUploadUtil_Log_1(Java_Arg[*FileItemStream](args[0]))
+        if len(args) == 1 && Java_IsArg[FileItemStream](args[0], pass) {
+            HttpFileUploadUtil_Log_1(Java_Arg[FileItemStream](args[0]))
             return
         }
-        if len(args) == 1 && Java_IsArg[*FileItem](args[0], pass) {
-            HttpFileUploadUtil_Log_2(Java_Arg[*FileItem](args[0]))
+        if len(args) == 1 && Java_IsArg[FileItem](args[0], pass) {
+            HttpFileUploadUtil_Log_2(Java_Arg[FileItem](args[0]))
             return
         }
     }
@@ -117,7 +117,7 @@ func HttpFileUploadUtil_Log(args ...any) {
 }
 
 
-func HttpFileUploadUtil_Log_2(fileItem *FileItem) {
+func HttpFileUploadUtil_Log_2(fileItem FileItem) {
         var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         var commonSeps *CommonSeps = CommonSeps_GetInstance(); _ = commonSeps
@@ -133,8 +133,8 @@ func HttpFileUploadUtil_Log_2(fileItem *FileItem) {
         stringBuffer.Append(fileItem.GetName())
         stringBuffer.Append(commonSeps.NEW_LINE)
         stringBuffer.Append("Size:")
-        stringBuffer.Appendlong(int64(fileItem.GetSize()))
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTPREQUEST) {
+        stringBuffer.Appendlong(fileItem.GetSize())
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().HTTPREQUEST) {
             logUtil.PutF(fmt.Sprint(stringBuffer), HttpFileUploadUtil_GetInstance(), "log()")
         }
 }

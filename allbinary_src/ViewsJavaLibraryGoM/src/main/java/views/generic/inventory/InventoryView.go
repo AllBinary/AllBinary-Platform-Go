@@ -53,7 +53,7 @@ type InventoryView struct {
 type IInventoryView interface {
     IHttpStoreComponentView
     InventoryView_() *InventoryView
-    ToXmlNode(document *Document) *Node
+    ToXmlNode(document Document) Node
     AddDomNodeInterfaces()
     View() string
 }
@@ -77,30 +77,30 @@ func NewInventoryView(transformInfoInterface TransformInfoInterface) *InventoryV
 
 
 // throws Exception
-func (this *InventoryView) ToXmlNode(document *Document) *Node {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Node) {
+func (this *InventoryView) ToXmlNode(document Document) Node {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Node) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "toXmlNode", e)
             }
             panic(e)
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("Starting", this, "toXmlNode")
             }
             var inventoryEntityInterface *InventoryEntity = InventoryEntityFactory_GetInstance().GetInventoryEntityInstance(); _ = inventoryEntityInterface
-            var inventoryNode *Node = document.CreateElement(InventoryData_INVENTORY); _ = inventoryNode
+            var inventoryNode Node = document.CreateElement(InventoryData_INVENTORY); _ = inventoryNode
             var itemVector IBasicArrayList = inventoryEntityInterface.GetItems(StoreFrontFactory_GetInstance(this.GetTransformInfoInterface().GetStoreName())); _ = itemVector
             inventoryNode.AppendChild(ModDomHelper_CreateNameValueNodes(document, SearchData_TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, fmt.Sprint(int(itemVector.Size()))))
             var size int = itemVector.Size(); _ = size
             for index := int(0); index < size; index++ {
                 var itemInterface ItemInterface = func() ItemInterface { value := any(itemVector.Get(index)); if value == nil { var zero ItemInterface; return zero }; return value.(ItemInterface) }(); _ = itemInterface
                 if itemInterface != nil {
-                    var node *Node = NewBasicItemView(itemInterface, NewBasicArrayListD()).ToXmlNode(document); _ = node
+                    var node Node = NewBasicItemView(itemInterface, NewBasicArrayListD()).ToXmlNode(document); _ = node
                     inventoryNode.AppendChild(node)
                 } else {
                     this.LogUtil.PutF("Inventory", this, "toXmlNode")
@@ -112,6 +112,7 @@ func (this *InventoryView) ToXmlNode(document *Document) *Node {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -127,7 +128,7 @@ func (this *InventoryView) View() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to view Inventory"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -140,5 +141,6 @@ func (this *InventoryView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

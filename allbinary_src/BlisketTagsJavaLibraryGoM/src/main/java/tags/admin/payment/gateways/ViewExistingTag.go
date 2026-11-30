@@ -67,7 +67,7 @@ func (this *ViewExistingTag) DoStartTag() int {
                 }
             }()
             if this.GetCommand() != "" {
-                if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.VIEW) == 0 {
+                if strings.Compare(this.GetCommand(), GLOBALS2_VIEW) == 0 {
                     this.SetName("Validation User View")
                     this.SetObjectFile("views.admin.payment.gateways.SelectExistingValidationView")
                 } else {
@@ -81,5 +81,6 @@ func (this *ViewExistingTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

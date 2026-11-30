@@ -58,9 +58,9 @@ func NewJvmStatisticsView() *JvmStatisticsView {
 
 
 // throws Exception
-func (this *JvmStatisticsView) ToXmlNode(document *Document) *Node {
+func (this *JvmStatisticsView) ToXmlNode(document Document) Node {
         var hashMap *HashMap = this.ToHashMap(); _ = hashMap
-        var node *Node = ModDomHelper_CreateNameValueNodes(document, JvmStatisticsData_NAME, hashMap); _ = node
+        var node Node = ModDomHelper_CreateNameValueNodes(document, JvmStatisticsData_NAME, hashMap); _ = node
         return node
 }
 

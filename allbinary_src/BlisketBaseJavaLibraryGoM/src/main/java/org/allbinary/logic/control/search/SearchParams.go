@@ -73,13 +73,13 @@ func NewSearchParams(request *HttpServletRequest) *SearchParams {
         this.SetEndPage(page)
         this.SetSortBy(request.GetParameter(SearchData_SORTBY))
         var index int = 0; _ = index
-        var columnName string = request.GetParameter(fmt.Sprint(SearchData_COLUMNNAME) + "[0]"); _ = columnName
-        var columnValue string = request.GetParameter(fmt.Sprint(SearchData_COLUMNVALUE) + "[0]"); _ = columnValue
+        var columnName string = request.GetParameter(SearchData_COLUMNNAME + "[0]"); _ = columnName
+        var columnValue string = request.GetParameter(SearchData_COLUMNVALUE + "[0]"); _ = columnValue
         for columnName != "" {
             this.Add(columnName, columnValue)
             index++
-            columnName = request.GetParameter(fmt.Sprint(SearchData_COLUMNNAME) + "[" + fmt.Sprint(index) + "]")
-            columnValue = request.GetParameter(fmt.Sprint(SearchData_COLUMNVALUE) + "[" + fmt.Sprint(index) + "]")
+            columnName = request.GetParameter(SearchData_COLUMNNAME + "[" + fmt.Sprint(index) + "]")
+            columnValue = request.GetParameter(SearchData_COLUMNVALUE + "[" + fmt.Sprint(index) + "]")
         }
     return this
 }
@@ -141,6 +141,7 @@ func (this *SearchParams) GetLengthInt() int {
         } else {
             return int(0)
         }
+    panic("unreachable")
 }
 
 
@@ -160,6 +161,7 @@ func (this *SearchParams) GetStartPageInt() int {
         } else {
             return int(0)
         }
+    panic("unreachable")
 }
 
 
@@ -169,12 +171,13 @@ func (this *SearchParams) GetEndPageInt() int {
         } else {
             return int(0)
         }
+    panic("unreachable")
 }
 
 
 // throws Exception
-func (this *SearchParams) GetParamsNode(document *Document) *Node {
-        var paramsNode *Node = ModDomHelper_CreateNameValueNodes(document, SearchData_PARAMS, SearchData_PARAMS); _ = paramsNode
+func (this *SearchParams) GetParamsNode(document Document) Node {
+        var paramsNode Node = ModDomHelper_CreateNameValueNodes(document, SearchData_PARAMS, SearchData_PARAMS); _ = paramsNode
         paramsNode.AppendChild(this.GetFieldsNode(document))
         paramsNode.AppendChild(this.GetOrderNode(document))
         paramsNode.AppendChild(this.GetSortByNode(document))
@@ -184,8 +187,8 @@ func (this *SearchParams) GetParamsNode(document *Document) *Node {
 
 
 // throws Exception
-func (this *SearchParams) GetFieldsNode(document *Document) *Node {
-        var fieldsNode *Node = ModDomHelper_CreateNameValueNodes(document, SearchData_FIELDS, fmt.Sprint(int(this.ColumnsAndSearchValues.Size()))); _ = fieldsNode
+func (this *SearchParams) GetFieldsNode(document Document) Node {
+        var fieldsNode Node = ModDomHelper_CreateNameValueNodes(document, SearchData_FIELDS, fmt.Sprint(int(this.ColumnsAndSearchValues.Size()))); _ = fieldsNode
         var set Set = this.ColumnsAndSearchValues.KeySet(); _ = set
         var searchValueArray []any = set.ToArray(); _ = searchValueArray
         var size int = len(searchValueArray); _ = size
@@ -199,19 +202,19 @@ func (this *SearchParams) GetFieldsNode(document *Document) *Node {
 
 
 // throws Exception
-func (this *SearchParams) GetOrderNode(document *Document) *Node {
+func (this *SearchParams) GetOrderNode(document Document) Node {
         return ModDomHelper_CreateNameValueNodes(document, SearchData_ORDER, ToDomHelper_ConvertNull(this.GetOrder()))
 }
 
 
 // throws Exception
-func (this *SearchParams) GetSortByNode(document *Document) *Node {
+func (this *SearchParams) GetSortByNode(document Document) Node {
         return ModDomHelper_CreateNameValueNodes(document, SearchData_SORTBY, ToDomHelper_ConvertNull(this.GetSortBy()))
 }
 
 
 // throws Exception
-func (this *SearchParams) GetLengthNode(document *Document) *Node {
+func (this *SearchParams) GetLengthNode(document Document) Node {
         return ModDomHelper_CreateNameValueNodes(document, SearchData_LENGTH, ToDomHelper_ConvertNull(this.GetLength()))
 }
 

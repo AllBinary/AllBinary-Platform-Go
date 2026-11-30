@@ -132,7 +132,7 @@ func (this *AbSqlBasic) ExecuteSQLStatement(statement string) *ResultSet {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGERROR) {
                 this.LogUtil.Put(this.FAILED_SQL_STATEMENT + statement, this, this.METHOD_EXECUTED_SQL_STATEMENT, e)
             }
             this.Conn.Close()
@@ -154,6 +154,7 @@ func (this *AbSqlBasic) ExecuteSQLStatement(statement string) *ResultSet {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -163,22 +164,23 @@ func (this *AbSqlBasic) Create(databaseName string) string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGERROR) {
                 this.LogUtil.Put(this.DATABASE_CREATION_FAILED_LABEL + databaseName, this, this.METHOD_CREATE, e)
             }
             tryControl1, tryResult1 = 1, this.DATABASE_CREATION_FAILED_LABEL + databaseName; return
                 }
             }()
-            this.ExecuteSQLStatement(fmt.Sprint(this.SqlStrings.CREATE_DATABASE) + databaseName)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            this.ExecuteSQLStatement(this.SqlStrings.CREATE_DATABASE + databaseName)
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.PutF(this.DATABASE_CREATED_LABEL + databaseName, this, this.METHOD_CREATE)
             }
-            tryControl1, tryResult1 = 1, databaseName + fmt.Sprint(this.SqlStrings.CREATE_RETURN); return
+            tryControl1, tryResult1 = 1, databaseName + this.SqlStrings.CREATE_RETURN; return
             return
         }(); tryControl1 == 1 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -188,7 +190,7 @@ func (this *AbSqlBasic) CreateConnection() {
                 if recovered := recover(); recovered != nil {
                     se := Java_ToError(recovered)
                     _ = se
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGERROR) {
                 this.LogUtil.Put(this.SQL_CONNECTION_RETRYING, this, this.METHOD_CREATE_CONNECTION, se)
             }
             if tryControl2 := func() (tryControl2 int) {
@@ -196,7 +198,7 @@ func (this *AbSqlBasic) CreateConnection() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGERROR) {
                     this.LogUtil.Put(this.SQL_CONNECTION_RETRY + se.Error(), this, this.METHOD_CREATE_CONNECTION, e)
                 }
                     }
@@ -226,7 +228,7 @@ func (this *AbSqlBasic) Initialize() {
                 if recovered := recover(); recovered != nil {
                     se := Java_ToError(recovered)
                     _ = se
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGERROR) {
                 this.LogUtil.Put(this.SQL_CONNECTION_FAILED, this, this.METHOD_INITIALIZE, se)
             }
                 }
@@ -237,14 +239,14 @@ func (this *AbSqlBasic) Initialize() {
                         if recovered := recover(); recovered != nil {
                             e := Java_ToError(recovered)
                             _ = e
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
+                    if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGERROR) {
                         this.LogUtil.Put(this.LOAD_JDBC_DRIVER_FAILED_LABEL + this.GetDatabaseConnectionInfoInterface().GetJdbcDriver(), this, this.METHOD_INITIALIZE, e)
                     }
                         }
                     }()
                     var loader *ClassLoader = Thread_CurrentThread().GetContextClassLoader(); _ = loader
                     var jdbcDriverClass reflect.Type = loader.LoadClass(this.GetDatabaseConnectionInfoInterface().GetJdbcDriver()); _ = jdbcDriverClass
-                    jdbcDriverClass.NewInstance()
+                    Java_ClassNewInstance(jdbcDriverClass)
                     return
                 }(); tryControl2 == 1 {
                     tryControl1 = 1; return

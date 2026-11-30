@@ -128,10 +128,11 @@
                                 <mkdir dir="${project.build.directory}/go-converter-classes" />
                                 <javac srcdir="${go.converter.source.path}/src/main/java"
                                        destdir="${project.build.directory}/go-converter-classes"
+                                       classpathref="maven.plugin.classpath"
                                        includes="org/allbinary/converter/go/GoTypeIndex.java,org/allbinary/converter/go/GoLazyPackageConverter.java"
                                        source="11" target="11" encoding="UTF-8" includeantruntime="false" />
                                 <java classname="org.allbinary.converter.go.GoLazyPackageConverter" fork="true" failonerror="true" maxmemory="4g">
-                                    <classpath><pathelement location="${project.build.directory}/go-converter-classes" /></classpath>
+                                    <classpath><pathelement location="${project.build.directory}/go-converter-classes" /><path refid="maven.plugin.classpath" /></classpath>
                                     <arg value="${project.basedir}/pom.xml" />
                                     <arg value="${go.converter.source.path}" />
                                     <arg value="${go.path}/src/org/allbinary" />
@@ -145,6 +146,14 @@
                         </configuration>
                     </execution>
                 </executions>
+                <dependencies>
+                    <!-- The converter sources compiled above need the converter's dependencies -->
+                    <dependency>
+                        <groupId>org.allbinary</groupId>
+                        <artifactId>JavaAsXmlToLanguageLibrary</artifactId>
+                        <version>1.0.0-SNAPSHOT</version>
+                    </dependency>
+                </dependencies>
             </plugin>
 
             <plugin>

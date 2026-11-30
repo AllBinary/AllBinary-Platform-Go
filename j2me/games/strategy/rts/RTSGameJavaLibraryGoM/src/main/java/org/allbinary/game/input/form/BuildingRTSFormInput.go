@@ -149,6 +149,7 @@ func (this *BuildingRTSFormInput) IsDemoLocked(item IABCustomItem) bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 
@@ -175,10 +176,10 @@ func (this *BuildingRTSFormInput) BuildFromMotionInput(rtsPlayerLayerInterface R
                     if this.NewUnconstructedRTSLayerInterfaceArray[itemIndex] == CollidableDestroyableDamageableLayer_GetNullInstance() {
                         this.NewUnconstructedRTSLayerInterfaceArray[itemIndex] = this.GetInstance(layerManager, item, geographicMapCellPosition)
                     } else {
-                        var rtsLayer IRTSLayer = func() IRTSLayer { value := any(this.NewUnconstructedRTSLayerInterfaceArray[itemIndex]); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = rtsLayer
+                        var positionedLayer IRTSLayer = func() IRTSLayer { value := any(this.NewUnconstructedRTSLayerInterfaceArray[itemIndex]); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = positionedLayer
                         var cellPoint IGPoint = geographicMapCellPosition.GetPoint(); _ = cellPoint
-                        rtsLayer.SetPosition(cellPoint.GetX(), cellPoint.GetY(), cellPoint.GetZ())
-                        rtsLayer.RTSLayer_().GeographicMapCellPositionAreaBase.Update(geographicMapInterface)
+                        positionedLayer.SetPosition(cellPoint.GetX(), cellPoint.GetY(), cellPoint.GetZ())
+                        positionedLayer.RTSLayer_().GeographicMapCellPositionAreaBase.Update(geographicMapInterface)
                     }
                     var rtsLayer IRTSLayer = func() IRTSLayer { value := any(this.NewUnconstructedRTSLayerInterfaceArray[itemIndex]); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = rtsLayer
                     this.AttemptBuild(rtsPlayerLayerInterface, layerManager, rtsLayer, itemIndex)
@@ -248,6 +249,7 @@ func (this *BuildingRTSFormInput) AttemptBuild(rtsPlayerLayerInterface RTSPlayer
             }
             return false
         }
+    panic("unreachable")
 }
 
 
@@ -321,5 +323,6 @@ func (this *BuildingRTSFormInput) IsSurroundingCellsOffMap(layerInterface IRTSLa
         } else {
             return false
         }
+    panic("unreachable")
 }
 

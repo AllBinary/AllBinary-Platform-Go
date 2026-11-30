@@ -73,7 +73,7 @@ func ConstructorUtil_View(constructor *Constructor, lineBreak string) string {
             var classes []reflect.Type = constructor.GetParameterTypes(); _ = classes
             for index := int(0); index < len(classes); index++ {
                 stringBuffer.Append(commonSeps.SPACE)
-                stringBuffer.Append(classes[index].String())
+                stringBuffer.Append(Java_ClassName(classes[index]))
                 stringBuffer.Append(commonSeps.COLON)
                 stringBuffer.Appendint(index)
             }
@@ -82,5 +82,6 @@ func ConstructorUtil_View(constructor *Constructor, lineBreak string) string {
         } else {
             return "Constructor Null"
         }
+    panic("unreachable")
 }
 

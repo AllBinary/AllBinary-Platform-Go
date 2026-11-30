@@ -61,13 +61,13 @@ func NewMyGraphicItemEventService() *MyGraphicItemEventService {
 
 // synchronized
 func MyGraphicItemEventService_AddListener(listener MyGraphicItemEventListener) {
-        MyGraphicItemEventService_ListenerList.Add(func() reflect.Type { value := any(reflect.TypeOf(listener)); if value == nil { var zero reflect.Type; return zero }; return value.(reflect.Type) }(), func() *EventListener { value := any(listener); if value == nil { var zero *EventListener; return zero }; return value.(*EventListener) }())
+        MyGraphicItemEventService_ListenerList.Add(func() reflect.Type { value := any(func() reflect.Type { value := any(reflect.TypeOf(listener)); if value == nil { var zero reflect.Type; return zero }; return value.(reflect.Type) }()); if value == nil { var zero reflect.Type; return zero }; return value.(reflect.Type) }(), func() *EventListener { value := any(listener); if value == nil { var zero *EventListener; return zero }; return value.(*EventListener) }())
 }
 
 
 // synchronized
 func MyGraphicItemEventService_RemoveListener(listener MyGraphicItemEventListener) {
-        MyGraphicItemEventService_ListenerList.Remove(func() reflect.Type { value := any(reflect.TypeOf(listener)); if value == nil { var zero reflect.Type; return zero }; return value.(reflect.Type) }(), func() *EventListener { value := any(listener); if value == nil { var zero *EventListener; return zero }; return value.(*EventListener) }())
+        MyGraphicItemEventService_ListenerList.Remove(func() reflect.Type { value := any(func() reflect.Type { value := any(reflect.TypeOf(listener)); if value == nil { var zero reflect.Type; return zero }; return value.(reflect.Type) }()); if value == nil { var zero reflect.Type; return zero }; return value.(reflect.Type) }(), func() *EventListener { value := any(listener); if value == nil { var zero *EventListener; return zero }; return value.(*EventListener) }())
 }
 
 

@@ -79,7 +79,7 @@ func (this *TsUtil) GetRecord(anyType any, recordId int) []int8 {
             data = make([]int8, recordStore.GetRecordSize(recordId))
             recordStore.GetRecord(recordId, data, 0)
         }
-        return Java_Arg[[]int8](func() any { if len(data) < 1 { return NullUtil_GetInstance().NULL_BYTE_ARRAY }; return data }())
+        return Java_Arg[[]int8](func() []int8 { if len(data) < 1 { return NullUtil_GetInstance().NULL_BYTE_ARRAY }; return data }())
 }
 
 
@@ -119,6 +119,7 @@ func (this *TsUtil) IsItemListener(owner IDisplayable) bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

@@ -138,11 +138,12 @@ func (this *ColorRange) SetMaxBlue(maxBlue int) {
 
 
 func (this *ColorRange) IsInRange(color *Color) bool {
-        if color.GetRed() >= this.GetMinRed() && color.GetRed() <= this.GetMaxRed() && color.GetGreen() >= this.GetMinGreen() && color.GetGreen() <= this.GetMaxGreen() && color.GetBlue() >= this.GetMinBlue() && color.GetBlue() <= this.GetMaxBlue() {
+        if Color_GetRed() >= this.GetMinRed() && Color_GetRed() <= this.GetMaxRed() && Color_GetGreen() >= this.GetMinGreen() && Color_GetGreen() <= this.GetMaxGreen() && Color_GetBlue() >= this.GetMinBlue() && Color_GetBlue() <= this.GetMaxBlue() {
             return true
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

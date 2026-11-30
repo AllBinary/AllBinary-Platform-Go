@@ -46,7 +46,7 @@ type TransformInfo struct {
     LogUtil *LogUtil
     CommonStrings *CommonStrings
     AbeClientInformation AbeClientInformationInterface
-    IsChild bool
+    IsChildField bool
     Name string
     StoreName string
     ObjectFileName string
@@ -88,7 +88,7 @@ type ITransformInfo interface {
     GetDataFilePath() IAbPath
     GetObjectConfigFile() string
     GetData() string
-    GetDataDocument() *Document
+    GetDataDocument() Document
     GetDataFile() string
     ToHashMap() *HashMap
     ToVector() IBasicArrayList
@@ -108,7 +108,7 @@ func (this *TransformInfo) initFields() {
     this.LogUtil = LogUtil_GetInstance()
     this.CommonStrings = CommonStrings_GetInstance()
     this.AbeClientInformation = ServiceClientInformationInterfaceFactory_GetInstance()
-    this.IsChild = false
+    this.IsChildField = false
     
     
     
@@ -174,7 +174,7 @@ func (this *TransformInfo) Override(hashMap *HashMap) {
         if !stringValidationUtil.IsEmpty(aName) {
             this.Name = aName
         }
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             stringBuffer.Append("TransformInfo properties overridden for: ")
             stringBuffer.Append(this.GetName())
@@ -198,7 +198,7 @@ func (this *TransformInfo) Override(hashMap *HashMap) {
         var fileAbPath IAbPath = NewAbPath(fmt.Sprint(stringBuffer), StringUtil_GetInstance().EMPTY_STRING); _ = fileAbPath
         var aObject string = func() string { value := any(hashMap.Get(transformInfoData.OBJECT)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = aObject
         if !stringValidationUtil.IsEmpty(aObject) {
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("TransformInfo override view Object for: " + this.GetName(), this, "override(HashMap hashMap)")
             }
             var fileDataString string = NewCryptFileReader(TransformInfoObjectData_GetInstance().UNCRYPTED_EXTENSION, TransformInfoObjectData_GetInstance().ENCRYPTED_EXTENSION).Get(NewAbPath(fmt.Sprint(fileAbPath), aObject)); _ = fileDataString
@@ -207,14 +207,14 @@ func (this *TransformInfo) Override(hashMap *HashMap) {
             }
         }
         if !stringValidationUtil.IsEmpty(func() string { value := any(hashMap.Get(transformInfoData.OBJECTCONFIG)); if value == nil { var zero string; return zero }; return value.(string) }()) {
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("TransformInfo override ObjectConfig for: " + this.GetName(), this, "override(HashMap hashMap)")
             }
             this.SetObjectConfig(func() string { value := any(hashMap.Get(transformInfoData.OBJECTCONFIG)); if value == nil { var zero string; return zero }; return value.(string) }())
         }
         var objectConfigFileName string = func() string { value := any(hashMap.Get(transformInfoData.OBJECTCONFIGFILENAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = objectConfigFileName
         if !stringValidationUtil.IsEmpty(objectConfigFileName) {
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("TransformInfo override ObjectConfig File for: " + this.GetName(), this, "override(HashMap hashMap)")
             }
             this.SetObjectConfigFile(objectConfigFileName)
@@ -232,7 +232,7 @@ func (this *TransformInfo) Override(hashMap *HashMap) {
         }
         var aTemplate string = func() string { value := any(hashMap.Get(transformInfoData.TEMPLATE)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = aTemplate
         if !stringValidationUtil.IsEmpty(aTemplate) {
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("TransformInfo override Template for: " + this.GetName(), this, "override(HashMap hashMap)")
             }
             var fileDataString string = NewCryptFileReader(TransformInfoTemplateData_GetInstance().UNCRYPTED_EXTENSION, TransformInfoTemplateData_GetInstance().ENCRYPTED_EXTENSION).Get(NewAbPath(fmt.Sprint(fileAbPath), aTemplate)); _ = fileDataString
@@ -246,7 +246,7 @@ func (this *TransformInfo) Override(hashMap *HashMap) {
         }
         var aData string = func() string { value := any(hashMap.Get(transformInfoData.DATA)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = aData
         if !stringValidationUtil.IsEmpty(aData) {
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("TransformInfo override Data for: " + this.GetName(), this, "override(HashMap hashMap)")
             }
             var fileDataString string = NewCryptFileReader(TransformInfoDataData_GetInstance().UNCRYPTED_EXTENSION, TransformInfoDataData_GetInstance().ENCRYPTED_EXTENSION).Get(NewAbPath(fmt.Sprint(fileAbPath), aData)); _ = fileDataString
@@ -254,7 +254,7 @@ func (this *TransformInfo) Override(hashMap *HashMap) {
                 this.Data = fileDataString
             }
         }
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             stringBuffer = NewStringMaker()
             stringBuffer.Append("Name: ")
             stringBuffer.Append(aName)
@@ -273,7 +273,7 @@ func (this *TransformInfo) Override(hashMap *HashMap) {
             stringBuffer.Append("->TransformInfo")
             this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "TransformInfoInterface(HashMap)")
         }
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORY) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORY) {
             this.LogUtil.PutF(this.Log(), this, "override")
         }
 }
@@ -351,7 +351,7 @@ func (this *TransformInfo) SetObjectConfigFile(value string) {
 
 // throws Exception
 func (this *TransformInfo) SetObjectConfig(value string) {
-        var document *Document = DomDocumentHelper_Create(value); _ = document
+        var document Document = DomDocumentHelper_Create(value); _ = document
         this.SetObjectConfigInterface(TransformInfoObjectConfigAndManipulatorFactory_GetInstance().GetInstance(this.AbeClientInformation, this, document))
 }
 
@@ -423,14 +423,14 @@ func (this *TransformInfo) GetData() string {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                     this.LogUtil.Put("Could Not Load Data from: " + this.GetDataFile(), this, "getData()", e)
                 }
                     }
                 }()
                 var fileData string = NewCryptFileReader(TransformInfoDataData_GetInstance().UNCRYPTED_EXTENSION, TransformInfoDataData_GetInstance().ENCRYPTED_EXTENSION).Get(this.GetDataFilePath()); _ = fileData
                 if !stringValidationUtil.IsEmpty(this.Data) {
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                    if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                         this.LogUtil.PutF("Data File overriding existing data: " + fmt.Sprint(this.GetDataFilePath()), this, "getData()")
                     }
                 }
@@ -445,17 +445,17 @@ func (this *TransformInfo) GetData() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Could Not Preview Data: " + this.Data, this, "getData()", e)
             }
                 }
             }()
             if !stringValidationUtil.IsEmpty(this.Data) {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                     this.LogUtil.PutF("Data: " + XmlDocumentHelper_ToString(DomDocumentHelper_Create(this.Data)), this, "getData()")
                 }
             } else {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                     var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                     stringBuffer.Append("Name: ")
                     stringBuffer.Append(this.Name)
@@ -463,7 +463,7 @@ func (this *TransformInfo) GetData() string {
                     stringBuffer.Append(dataFileString)
                     stringBuffer.Append("\nPath: ")
                     stringBuffer.Append(this.GetDataFilePath().ToFileSystemString())
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+                    if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                         this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "getData()")
                     }
                 }
@@ -477,18 +477,19 @@ func (this *TransformInfo) GetData() string {
 
 
 // throws Exception
-func (this *TransformInfo) GetDataDocument() *Document {
+func (this *TransformInfo) GetDataDocument() Document {
         var localData string = this.GetData(); _ = localData
         var stringValidationUtil *StringValidationUtil = StringValidationUtil_GetInstance(); _ = stringValidationUtil
         if stringValidationUtil.IsEmpty(localData) {
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.PutF("No Data So Creating New Document", this, "getDataDocument()")
             }
             return DomDocumentHelper_Create()
         } else {
-            var document *Document = DomDocumentHelper_Create(localData); _ = document
+            var document Document = DomDocumentHelper_Create(localData); _ = document
             return document
         }
+    panic("unreachable")
 }
 
 
@@ -543,12 +544,12 @@ func (this *TransformInfo) GetKey() any {
 
 
 func (this *TransformInfo) SetChild() {
-        this.IsChild = true
+        this.IsChildField = true
 }
 
 
 func (this *TransformInfo) IsChild() bool {
-        return this.IsChild
+        return this.IsChildField
 }
 
 

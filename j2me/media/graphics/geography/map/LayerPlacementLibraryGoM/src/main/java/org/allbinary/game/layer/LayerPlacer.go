@@ -119,5 +119,6 @@ func (this *LayerPlacer) GetPoint(layerPlacementInterface LayerPlacementInterfac
         } else {
             panic(errors.New(fmt.Sprint("PlacementType Not Recognized")))
         }
+    panic("unreachable")
 }
 

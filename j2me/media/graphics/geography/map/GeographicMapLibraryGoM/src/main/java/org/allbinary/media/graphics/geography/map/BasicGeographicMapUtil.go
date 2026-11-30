@@ -79,6 +79,7 @@ func (this *BasicGeographicMapUtil) GetBorderingRow(direction int, oldGeographic
             default:
                 panic(errors.New(fmt.Sprint("Only Four Directions")))
         }
+    panic("unreachable")
 }
 
 
@@ -97,6 +98,7 @@ func (this *BasicGeographicMapUtil) GetBorderingColumn(direction int, oldGeograp
             default:
                 panic(errors.New(fmt.Sprint("Only Four Directions")))
         }
+    panic("unreachable")
 }
 
 
@@ -111,6 +113,7 @@ func (this *BasicGeographicMapUtil) IsSameCellPosition(fromGeographicMapCellPosi
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

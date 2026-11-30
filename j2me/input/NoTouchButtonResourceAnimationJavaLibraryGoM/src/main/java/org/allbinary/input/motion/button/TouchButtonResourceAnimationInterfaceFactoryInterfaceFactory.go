@@ -96,6 +96,7 @@ func (this *TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory) IsLoad
         } else {
             return this.BaseResourceAnimationInterfaceFactoryInterfaceFactory.IsLoadingLevel(level)
         }
+    panic("unreachable")
 }
 
 
@@ -105,5 +106,6 @@ func (this *TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory) IsFeat
         } else {
             return false
         }
+    panic("unreachable")
 }
 

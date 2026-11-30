@@ -62,12 +62,12 @@ func (this *SelectExistingValidationView) IsValid() bool {
 }
 
 
-func (this *SelectExistingValidationView) ToValidationInfoDoc() *Document {
+func (this *SelectExistingValidationView) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *SelectExistingValidationView) ToValidationInfoNode(document *Document) *Node {
+func (this *SelectExistingValidationView) ToValidationInfoNode(document Document) Node {
         return nil
 }
 
@@ -78,12 +78,12 @@ func (this *SelectExistingValidationView) ValidationInfo() string {
 }
 
 
-func (this *SelectExistingValidationView) ToXmlDoc() *Document {
+func (this *SelectExistingValidationView) ToXmlDoc() Document {
         return nil
 }
 
 
-func (this *SelectExistingValidationView) ToXmlNode(document *Document) *Node {
+func (this *SelectExistingValidationView) ToXmlNode(document Document) Node {
         return nil
 }
 

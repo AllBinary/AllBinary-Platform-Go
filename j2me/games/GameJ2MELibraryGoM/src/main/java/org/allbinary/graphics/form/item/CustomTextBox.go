@@ -77,7 +77,7 @@ func (this *CustomTextBox) initFields() {
 }
 
 
-func NewCustomTextBox(cmdListener CommandListener, label string, text string, maxSize int, constraints int, font *Font, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *CustomTextBox {
+func NewCustomTextBox(cmdListener CommandListener, label string, text string, maxSize int, constraints int, font IFont, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *CustomTextBox {
     this := &CustomTextBox{}
         this.GameCommandCanvas = *NewGameCommandCanvas(cmdListener, label, backgroundBasicColor, foregroundBasicColor)
         this.initFields()

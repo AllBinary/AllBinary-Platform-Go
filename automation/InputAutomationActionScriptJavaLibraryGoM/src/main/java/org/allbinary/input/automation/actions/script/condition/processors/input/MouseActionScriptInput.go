@@ -67,8 +67,8 @@ func (this *MouseActionScriptInput) initFields() {
 // Java overloads of new MouseActionScriptInput
 func NewMouseActionScriptInput(args ...any) *MouseActionScriptInput {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewMouseActionScriptInput_1(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewMouseActionScriptInput_1(Java_Arg[Node](args[0]))
         }
         if len(args) == 0 {
             return NewMouseActionScriptInput_2()
@@ -76,25 +76,25 @@ func NewMouseActionScriptInput(args ...any) *MouseActionScriptInput {
     }
     panic("No Java overload of new MouseActionScriptInput for the arguments")
 }
-func NewMouseActionScriptInput_1(node *Node) *MouseActionScriptInput {
+func NewMouseActionScriptInput_1(node Node) *MouseActionScriptInput {
     this := &MouseActionScriptInput{}
         this.BasicProfileActionScriptInput = *NewBasicProfileActionScriptInput(MouseActionScriptInput_NAME, node)
         this.initFields()
         this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
         this.Point = NewPoint()
-        var actionNode *Node = DomSearchHelper_GetNode(MouseActionScriptInputData_NAME, node.GetChildNodes()); _ = actionNode
+        var actionNode Node = DomSearchHelper_GetNode(MouseActionScriptInputData_NAME, node.GetChildNodes()); _ = actionNode
         if actionNode != nil {
-            var nodeList *NodeList = actionNode.GetChildNodes(); _ = nodeList
+            var nodeList NodeList = actionNode.GetChildNodes(); _ = nodeList
             for index := int(0); index < nodeList.GetLength(); index++ {
-                var childNode *Node = nodeList.Item(index); _ = childNode
-                if childNode.GetNodeName().CompareTo(MouseActionScriptInputData_BUTTONS) == 0 {
+                var childNode Node = nodeList.Item(index); _ = childNode
+                if strings.Compare(childNode.GetNodeName(), MouseActionScriptInputData_BUTTONS) == 0 {
                     var buttons string = DomNodeHelper_GetTextNodeValue(childNode); _ = buttons
                     this.SetButtonClicks(int(Java_ParseInt(buttons)))
-                } else if childNode.GetNodeName().CompareTo(MouseActionScriptInputData_MOVE) == 0 {
-                    var mouseXNode *Node = DomSearchHelper_GetNode(MouseActionScriptInputData_MOVE_X, childNode.GetChildNodes()); _ = mouseXNode
+                } else if strings.Compare(childNode.GetNodeName(), MouseActionScriptInputData_MOVE) == 0 {
+                    var mouseXNode Node = DomSearchHelper_GetNode(MouseActionScriptInputData_MOVE_X, childNode.GetChildNodes()); _ = mouseXNode
                     var mouseXString string = DomNodeHelper_GetTextNodeValue(mouseXNode); _ = mouseXString
                     var mouseXInteger int = Java_ParseInt(mouseXString); _ = mouseXInteger
-                    var mouseYNode *Node = DomSearchHelper_GetNode(MouseActionScriptInputData_MOVE_Y, childNode.GetChildNodes()); _ = mouseYNode
+                    var mouseYNode Node = DomSearchHelper_GetNode(MouseActionScriptInputData_MOVE_Y, childNode.GetChildNodes()); _ = mouseYNode
                     var mouseYString string = DomNodeHelper_GetTextNodeValue(mouseYNode); _ = mouseYString
                     var mouseYInteger int = Java_ParseInt(mouseYString); _ = mouseYInteger
                     var newPoint *Point = NewPoint(int(mouseXInteger), int(mouseYInteger)); _ = newPoint
@@ -157,9 +157,9 @@ func (this *MouseActionScriptInput) ToHashMap() *HashMap {
 
 
 // throws Exception
-func (this *MouseActionScriptInput) ToXmlNode(document *Document) *Node {
-        var node *Node = this.BasicProfileActionScriptInput.ToXmlNode(document); _ = node
-        var mouseNode *Node = ModDomHelper_CreateNodeWithValueNodes(document, MouseActionScriptInputData_NAME, this.ToHashMap()); _ = mouseNode
+func (this *MouseActionScriptInput) ToXmlNode(document Document) Node {
+        var node Node = this.BasicProfileActionScriptInput.ToXmlNode(document); _ = node
+        var mouseNode Node = ModDomHelper_CreateNodeWithValueNodes(document, MouseActionScriptInputData_NAME, this.ToHashMap()); _ = mouseNode
         node.AppendChild(mouseNode)
         var hashMap *HashMap = StdUtil_GetInstance().CreateHashMap(); _ = hashMap
         hashMap.Put(MouseActionScriptInputData_MOVE_X, fmt.Sprint(this.GetPoint().X))

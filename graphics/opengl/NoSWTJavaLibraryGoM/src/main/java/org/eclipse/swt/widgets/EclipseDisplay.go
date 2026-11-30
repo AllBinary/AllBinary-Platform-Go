@@ -42,12 +42,18 @@ var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
 
+func init() { Java_RegisterClassName(reflect.TypeOf((*EclipseDisplay)(nil)).Elem(), "org.eclipse.swt.widgets.Display") }
+
+func init() { Java_RegisterClassConstructor(reflect.TypeOf((*EclipseDisplay)(nil)).Elem(), func() any { return NewEclipseDisplay() }) }
+
 type EclipseDisplay struct {
+    JavaSelf any
 }
 
 
 func NewEclipseDisplay() *EclipseDisplay {
-    this := &EclipseDisplay{}
+    this, jfresh := JavaConstructTarget[EclipseDisplay]()
+    if jfresh { this.JavaSelf = this }
     return this
 }
 

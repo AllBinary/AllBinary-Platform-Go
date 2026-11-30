@@ -68,5 +68,6 @@ func (this *OptimizedGameInputLayerProcessorForCollidableLayer) IsProcessorLayer
         } else {
             return false
         }
+    panic("unreachable")
 }
 

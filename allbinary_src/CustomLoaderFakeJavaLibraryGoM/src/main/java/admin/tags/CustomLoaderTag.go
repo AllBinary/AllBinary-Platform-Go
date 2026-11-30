@@ -82,7 +82,7 @@ func (this *CustomLoaderTag) SetCustomLoaderWebappPath() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAGERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "setCustomLoaderWebappPath()", e)
             }
                 }
@@ -108,7 +108,7 @@ func (this *CustomLoaderTag) DoStartTag() int {
             tryControl1, tryResult1 = 1, CustomTagSupport_SKIP_BODY; return
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
                 this.LogUtil.PutF(this.CommonStrings.START, this, this.TagStrings.DO_START_TAG)
             }
             if this.Command != "" {
@@ -122,5 +122,6 @@ func (this *CustomLoaderTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

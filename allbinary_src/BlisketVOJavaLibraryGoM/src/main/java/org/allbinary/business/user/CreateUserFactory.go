@@ -66,5 +66,6 @@ func CreateUserFactory_GetInstance(hashMap *HashMap) UserInterface {
         } else {
             panic(errors.New(fmt.Sprint("Null HashMap")))
         }
+    panic("unreachable")
 }
 

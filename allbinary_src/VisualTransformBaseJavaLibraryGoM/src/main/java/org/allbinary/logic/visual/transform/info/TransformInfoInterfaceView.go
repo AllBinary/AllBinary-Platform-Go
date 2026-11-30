@@ -63,7 +63,7 @@ func NewTransformInfoInterfaceView(transformInfoInterface TransformInfoInterface
 
 
 // throws Exception
-func (this *TransformInfoInterfaceView) ToXmlNode(document *Document) *Node {
+func (this *TransformInfoInterfaceView) ToXmlNode(document Document) Node {
         return ModDomHelper_CreateNameValueNodes(document, TransformInfoData_GetInstance().NAME, this.TransformInfoInterface.ToHashMap())
 }
 

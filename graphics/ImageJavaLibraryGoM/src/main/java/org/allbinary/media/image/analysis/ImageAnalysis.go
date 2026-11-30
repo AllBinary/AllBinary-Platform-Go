@@ -68,7 +68,7 @@ func NewImageAnalysis() *ImageAnalysis {
 // throws Exception
 func (this *ImageAnalysis) Process(bufferedImageArray []*BufferedImage, colorRangeInterface ColorRangeInterface) []*ImageAnalysisResults {
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-        this.LogUtil.PutF(fmt.Sprint(CommonLabels_GetInstance().START) + fmt.Sprint(colorRangeInterface), this, commonStrings.PROCESS)
+        this.LogUtil.PutF(CommonLabels_GetInstance().START + fmt.Sprint(colorRangeInterface), this, commonStrings.PROCESS)
         var imageAnalysisResultsArray []*ImageAnalysisResults = make([]*ImageAnalysisResults, len(bufferedImageArray)); _ = imageAnalysisResultsArray
         for index := int(0); index < len(bufferedImageArray); index++ {
             imageAnalysisResultsArray[index] = ImageAnalysis_Process(bufferedImageArray[index], colorRangeInterface)
@@ -90,9 +90,9 @@ func ImageAnalysis_Process(bufferedImage *BufferedImage, colorRangeInterface Col
                 var color *Color = colorCacheable.GetColor(); _ = color
                 ImageAnalysis_ProcessColorRangeResults(imageAnalysisResults, colorRangeInterface, color)
                 ImageAnalysis_ProcessImageColorResults(imageAnalysisResults.GetImageColorResults(), colorRangeInterface, color)
-                redTotal += int64(color.GetRed())
-                greenTotal += int64(color.GetGreen())
-                blueTotal += int64(color.GetBlue())
+                redTotal += int64(Color_GetRed())
+                greenTotal += int64(Color_GetGreen())
+                blueTotal += int64(Color_GetBlue())
             }
         }
         var totalPixels int64 = imageAnalysisResults.GetImageColorRangeResults().GetTotalPixelsChecked(); _ = totalPixels
@@ -114,23 +114,23 @@ func ImageAnalysis_ProcessColorRangeResults(imageAnalysisResults *ImageAnalysisR
 
 
 func ImageAnalysis_ProcessImageColorResults(imageColorResults *ImageColorResults, colorRangeInterface ColorRangeInterface, color *Color) {
-        if color.GetRed() < imageColorResults.GetColorRange().GetMinRed() {
-            imageColorResults.GetColorRange().SetMinRed(color.GetRed())
+        if Color_GetRed() < imageColorResults.GetColorRange().GetMinRed() {
+            imageColorResults.GetColorRange().SetMinRed(Color_GetRed())
         }
-        if color.GetGreen() < imageColorResults.GetColorRange().GetMinGreen() {
-            imageColorResults.GetColorRange().SetMinGreen(color.GetGreen())
+        if Color_GetGreen() < imageColorResults.GetColorRange().GetMinGreen() {
+            imageColorResults.GetColorRange().SetMinGreen(Color_GetGreen())
         }
-        if color.GetBlue() < imageColorResults.GetColorRange().GetMinBlue() {
-            imageColorResults.GetColorRange().SetMinBlue(color.GetBlue())
+        if Color_GetBlue() < imageColorResults.GetColorRange().GetMinBlue() {
+            imageColorResults.GetColorRange().SetMinBlue(Color_GetBlue())
         }
-        if color.GetRed() > imageColorResults.GetColorRange().GetMaxRed() {
-            imageColorResults.GetColorRange().SetMaxRed(color.GetRed())
+        if Color_GetRed() > imageColorResults.GetColorRange().GetMaxRed() {
+            imageColorResults.GetColorRange().SetMaxRed(Color_GetRed())
         }
-        if color.GetGreen() > imageColorResults.GetColorRange().GetMaxGreen() {
-            imageColorResults.GetColorRange().SetMaxGreen(color.GetGreen())
+        if Color_GetGreen() > imageColorResults.GetColorRange().GetMaxGreen() {
+            imageColorResults.GetColorRange().SetMaxGreen(Color_GetGreen())
         }
-        if color.GetBlue() > imageColorResults.GetColorRange().GetMaxBlue() {
-            imageColorResults.GetColorRange().SetMaxBlue(color.GetBlue())
+        if Color_GetBlue() > imageColorResults.GetColorRange().GetMaxBlue() {
+            imageColorResults.GetColorRange().SetMaxBlue(Color_GetBlue())
         }
 }
 

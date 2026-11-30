@@ -95,7 +95,7 @@ func NewTextAnimation(text string, animationBehavior IAnimationBehavior) *TextAn
 
 
 func (this *TextAnimation) UpdateMeasurement(graphics IGraphics) {
-        var font *Font = graphics.GetFont(); _ = font
+        var font IFont = graphics.GetFont(); _ = font
         this.FontHeight = font.GetHeight()
         var adjustedFontHeight int = int(-(float64(this.FontHeight) * 2.00)); _ = adjustedFontHeight
         this.OffsetY = func() int { if SWTJOGLProcessor_GetInstance().IsJOGL() { return adjustedFontHeight }; return 0 }()

@@ -72,7 +72,7 @@ func (this *TransformInfoHttpComposite) initFields() {
 func NewTransformInfoHttpComposite(transformInfoInterface TransformInfoInterface) *TransformInfoHttpComposite {
     this := &TransformInfoHttpComposite{}
     this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("View Name: " + transformInfoInterface.GetName(), this, this.CommonStrings.CONSTRUCTOR)
         }
         this.TransformInfoInterface = func() TransformInfoHttpInterface { value := any(transformInfoInterface); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }()

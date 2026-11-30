@@ -68,5 +68,6 @@ func (this *OptimizedTickableLayerProcessor) IsProcessorLayer(layerInterface IAl
         } else {
             return false
         }
+    panic("unreachable")
 }
 

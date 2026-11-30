@@ -166,7 +166,7 @@ func (this *UnitLayer) UpdateWaypointBehavior(geographicMapInterface IBasicGeogr
         hashtable.Put(AllBinaryGameLayerManager_ID, this.AllBinaryGameLayerManagerP)
         this.SetWaypointBehavior(NewUnitWaypointBehavior2(this, func() IAdvancedRTSGameLayer { value := any(this.WaypointLayerInterfaceFactoryInterface.GetNextInstance(hashtable, this.X, this.Y, this.Z)); if value == nil { var zero IAdvancedRTSGameLayer; return zero }; return value.(IAdvancedRTSGameLayer) }()))
         var features *Features = Features_GetInstance(); _ = features
-        var waypoint IWaypointBase = func() any { if J2MEUtil_IsHTML() { return NewMultipassNoCacheWaypoint(this, AttackSound_GetInstance()) }; return NewNoCacheWaypoint(this, AttackSound_GetInstance()) }(); _ = waypoint
+        var waypoint IWaypointBase = func() IWaypointBase { if J2MEUtil_IsHTML() { return NewMultipassNoCacheWaypoint(this, AttackSound_GetInstance()) }; return NewNoCacheWaypoint(this, AttackSound_GetInstance()) }(); _ = waypoint
         this.GetWaypointBehavior().SetWaypoint(waypoint)
         this.AdvancedRTSGameLayer.UpdateWaypointBehavior(geographicMapInterface)
         this.InitRangeHack()
@@ -457,7 +457,7 @@ func (this *UnitLayer) FireAll(layerManager IAllBinaryLayerManager) {
         var angle int = (int(angleInfo.GetAngle()) + this.SlightAngle); _ = angle
         this.Hashtable.Put(SmallIntegerSingletonFactory_GetInstance().GetAt(1), SmallIntegerSingletonFactory_GetInstance().GetAt(int(AngleFactory_GetInstance().GetAt(angle).GetValue())))
         var salvoInterface SalvoInterface = func() SalvoInterface { value := any(this.GetPartInterfaceArray()[0]); if value == nil { var zero SalvoInterface; return zero }; return value.(SalvoInterface) }(); _ = salvoInterface
-        salvoInterface.Process(layerManager, int16(angle), int16(90))
+        salvoInterface.Process(layerManager, int16(angle), int16(Java_Int(90)))
 }
 
 
@@ -565,6 +565,7 @@ func (this *UnitLayer) TurnTo(dx int, dy int, targetAngle int) bool {
             }
             return false
         }
+    panic("unreachable")
 }
 
 

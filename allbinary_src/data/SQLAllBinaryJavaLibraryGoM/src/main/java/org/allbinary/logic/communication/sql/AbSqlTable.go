@@ -102,41 +102,42 @@ func (this *AbSqlTable) CreateTable(data string) string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGERROR) {
                 this.LogUtil.Put("Table Creation Failed: " + this.TableName + " with statement: " + data, this, this.METHOD_CREATED_TABLE, e)
             }
             tryControl1, tryResult1 = 1, "Failed to Create " + this.TableName + " table."; return
                 }
             }()
             this.ExecuteSQLStatement(data)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.PutF(this.TABLE_CREATION_SUCCESS + this.TableName + " with statement: " + data, this, this.METHOD_CREATED_TABLE)
             }
-            tryControl1, tryResult1 = 1, this.TableName + fmt.Sprint(this.SqlStrings.CREATE_RETURN); return
+            tryControl1, tryResult1 = 1, this.TableName + this.SqlStrings.CREATE_RETURN; return
             return
         }(); tryControl1 == 1 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
 // synchronized
 func (this *AbSqlTable) DropTable() string {
-        var sqlStatement string = fmt.Sprint(this.SqlStrings.DROP_TABLE) + this.TableName; _ = sqlStatement
+        var sqlStatement string = this.SqlStrings.DROP_TABLE + this.TableName; _ = sqlStatement
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 string) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGERROR) {
                 this.LogUtil.Put(this.FAILED_SQL_STATEMENT + sqlStatement, this, this.METHOD_DROP_TABLE, e)
             }
             tryControl1, tryResult1 = 1, "Failed to Drop " + this.TableName + " table."; return
                 }
             }()
             this.ExecuteSQLStatement(sqlStatement)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.PutF(this.SUCCESS_SQL_STATEMENT + sqlStatement, this, this.METHOD_DROP_TABLE)
             }
             tryControl1, tryResult1 = 1, this.TableName + this.DROPPED_SUCCESS; return
@@ -145,5 +146,6 @@ func (this *AbSqlTable) DropTable() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

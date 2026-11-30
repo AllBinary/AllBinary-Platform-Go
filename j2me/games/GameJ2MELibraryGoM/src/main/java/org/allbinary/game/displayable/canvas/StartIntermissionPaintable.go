@@ -49,7 +49,7 @@ type StartIntermissionPaintable struct {
     GameCanvas IAllBinaryGameCanvas
     StringArray []string
     FontSize int
-    Font *Font
+    Font IFont
     LastWidth []int
     UpdateMyFontProcessor IMyFontProcessor
     MyFontProcessor IMyFontProcessor
@@ -87,7 +87,7 @@ func (this *StartIntermissionPaintable) initFields() {
 }
 
 
-func NewStartIntermissionPaintable(gameCanvas IAllBinaryGameCanvas, stringArray []string, basicColor *BasicColor, font *Font) *StartIntermissionPaintable {
+func NewStartIntermissionPaintable(gameCanvas IAllBinaryGameCanvas, stringArray []string, basicColor *BasicColor, font IFont) *StartIntermissionPaintable {
     this := &StartIntermissionPaintable{}
     this.InitUpdatePaintable = *NewInitUpdatePaintable()
     this.initFields()
@@ -103,7 +103,7 @@ func NewStartIntermissionPaintable(gameCanvas IAllBinaryGameCanvas, stringArray 
 
 
 func (this *StartIntermissionPaintable) UpdateMeasurement(graphics IGraphics) {
-        var font *Font = graphics.GetFont(); _ = font
+        var font IFont = graphics.GetFont(); _ = font
         this.FontHeightP = font.GetHeight()
         this.MyFontProcessor = MyFontProcessor_GetInstance()
 }
@@ -111,7 +111,7 @@ func (this *StartIntermissionPaintable) UpdateMeasurement(graphics IGraphics) {
 
 func (this *StartIntermissionPaintable) Paint(graphics IGraphics) {
         this.MyFontProcessor.Process(graphics)
-        var existingFont *Font = graphics.GetFont(); _ = existingFont
+        var existingFont IFont = graphics.GetFont(); _ = existingFont
         this.FontDebugFactory.SetFont(this.Font, graphics)
         var displayInfo *DisplayInfoSingleton = DisplayInfoSingleton_GetInstance(); _ = displayInfo
         this.BasicSetColorUtil.SetBasicColorP3(graphics, this.BasicColor, this.Color)

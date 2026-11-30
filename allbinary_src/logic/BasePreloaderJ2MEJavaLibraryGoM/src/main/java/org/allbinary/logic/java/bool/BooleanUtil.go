@@ -80,6 +80,7 @@ func (this *BooleanUtil) GetFromString(booleanString string) bool {
         } else {
             panic(errors.New(fmt.Sprint("Invalid booleanString - Must be true or false")))
         }
+    panic("unreachable")
 }
 
 

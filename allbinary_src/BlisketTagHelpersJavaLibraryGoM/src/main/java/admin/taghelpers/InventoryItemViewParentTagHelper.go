@@ -68,13 +68,14 @@ func (this *InventoryItemViewParentTagHelper) GetInventoryItemView(inventoryTag 
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Must have ")
                 stringBuffer.Append("InventoryItemView and not: ")
-                stringBuffer.Append(reflect.TypeOf(inventoryTag.GetHelper()).String())
+                stringBuffer.Append(Java_ClassName(reflect.TypeOf(inventoryTag.GetHelper())))
                 panic(errors.New(fmt.Sprint(fmt.Sprint(stringBuffer))))
             }
             return func() IInventoryItemView { value := any(viewObject); if value == nil { var zero IInventoryItemView; return zero }; return value.(IInventoryItemView) }()
         } else {
             panic(errors.New(fmt.Sprint("Must have parent tag.")))
         }
+    panic("unreachable")
 }
 
 
@@ -88,13 +89,14 @@ func (this *InventoryItemViewParentTagHelper) GetDownloadableInventoryItemView(i
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Must have ")
                 stringBuffer.Append("DownloadableInventoryItemView and not: ")
-                stringBuffer.Append(reflect.TypeOf(inventoryTag.GetHelper()).String())
+                stringBuffer.Append(Java_ClassName(reflect.TypeOf(inventoryTag.GetHelper())))
                 panic(errors.New(fmt.Sprint(fmt.Sprint(stringBuffer))))
             }
             return func() IDownloadableInventoryItemView { value := any(viewObject); if value == nil { var zero IDownloadableInventoryItemView; return zero }; return value.(IDownloadableInventoryItemView) }()
         } else {
             panic(errors.New(fmt.Sprint("Must have parent tag.")))
         }
+    panic("unreachable")
 }
 
 
@@ -108,13 +110,14 @@ func (this *InventoryItemViewParentTagHelper) GetRequestMapInterface(inventoryTa
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Must have ")
                 stringBuffer.Append("specific TYPE_ID and not: ")
-                stringBuffer.Append(reflect.TypeOf(inventoryTag.GetHelper()).String())
+                stringBuffer.Append(Java_ClassName(reflect.TypeOf(inventoryTag.GetHelper())))
                 panic(errors.New(fmt.Sprint(fmt.Sprint(stringBuffer))))
             }
             return func() RequestMapInterface { value := any(viewObject); if value == nil { var zero RequestMapInterface; return zero }; return value.(RequestMapInterface) }()
         } else {
             panic(errors.New(fmt.Sprint("Must have parent tag.")))
         }
+    panic("unreachable")
 }
 
 
@@ -125,7 +128,7 @@ func (this *InventoryItemViewParentTagHelper) CheckForValidationViewHelper(helpe
             stringBuffer.Append("Must have ")
             stringBuffer.Append("ValidationViewHelper")
             stringBuffer.Append("and not: ")
-            stringBuffer.Append(reflect.TypeOf(helperObject).String())
+            stringBuffer.Append(Java_ClassName(reflect.TypeOf(helperObject)))
             panic(errors.New(fmt.Sprint(fmt.Sprint(stringBuffer))))
         }
 }

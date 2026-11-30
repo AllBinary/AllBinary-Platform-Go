@@ -76,7 +76,7 @@ func (this *CategoryPropertiesValidationView) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to generate validation info error", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Validating Data"; return
@@ -90,17 +90,18 @@ func (this *CategoryPropertiesValidationView) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
 // throws Exception
-func (this *CategoryPropertiesValidationView) ToValidationInfoDoc() *Document {
+func (this *CategoryPropertiesValidationView) ToValidationInfoDoc() Document {
         return nil
 }
 
 
 // throws Exception
-func (this *CategoryPropertiesValidationView) ToValidationInfoNode(document *Document) *Node {
+func (this *CategoryPropertiesValidationView) ToValidationInfoNode(document Document) Node {
         return nil
 }
 

@@ -55,7 +55,7 @@ type ShippingMethodsView struct {
 type IShippingMethodsView interface {
     IHttpStoreComponentView
     ShippingMethodsView_() *ShippingMethodsView
-    ToXmlNode(document *Document) *Node
+    ToXmlNode(document Document) Node
     AddDomNodeInterfaces()
     View() string
 }
@@ -83,19 +83,19 @@ func NewShippingMethodsView(transformInfoInterface TransformInfoInterface) *Ship
 
 
 // throws Exception
-func (this *ShippingMethodsView) ToXmlNode(document *Document) *Node {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Node) {
+func (this *ShippingMethodsView) ToXmlNode(document Document) Node {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Node) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().XSLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().XSLLOGGINGERROR) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "toXmlNode", e)
             }
             panic(e)
                 }
             }()
-            var shippingMethodsNode *Node = document.CreateElement(ShippingMethodsData_SHIPPINGMETHODSORDERSUMMARIES); _ = shippingMethodsNode
+            var shippingMethodsNode Node = document.CreateElement(ShippingMethodsData_SHIPPINGMETHODSORDERSUMMARIES); _ = shippingMethodsNode
             var order OrderInterface = this.GetWeblisketSession().GetOrder(); _ = order
             var basket BasketInterface = this.GetWeblisketSession().GetOrder().GetBasket(); _ = basket
             var shippingAddressesEntityInterface StreetAddressesEntityInterface = ShippingAddressesEntityFactory_GetInstance().GetInstance(this.GetWeblisketSession().GetUserName()); _ = shippingAddressesEntityInterface
@@ -103,7 +103,7 @@ func (this *ShippingMethodsView) ToXmlNode(document *Document) *Node {
             var shippingVector IBasicArrayList = this.ShippingMethods.Get(); _ = shippingVector
             var size int = shippingVector.Size(); _ = size
             for index := int(0); index < size; index++ {
-                var shippingMethodNode *Node = document.CreateElement(ShippingMethodsData_SHIPPINGMETHODORDERSUMMARY); _ = shippingMethodNode
+                var shippingMethodNode Node = document.CreateElement(ShippingMethodsData_SHIPPINGMETHODORDERSUMMARY); _ = shippingMethodNode
                 var shipping ShippingInterface = func() ShippingInterface { value := any(shippingVector.Get(index)); if value == nil { var zero ShippingInterface; return zero }; return value.(ShippingInterface) }(); _ = shipping
                 var shippingView DomNodeInterface = func() DomNodeInterface { value := any(shipping); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }(); _ = shippingView
                 shippingMethodNode.AppendChild(shippingView.ToXmlNode(document))
@@ -131,6 +131,7 @@ func (this *ShippingMethodsView) ToXmlNode(document *Document) *Node {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -146,7 +147,7 @@ func (this *ShippingMethodsView) View() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to view ShippingMethods"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -159,5 +160,6 @@ func (this *ShippingMethodsView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

@@ -162,6 +162,7 @@ func (this *ImageComparatorConstraints) IsFrameAllowed(frame int) bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

@@ -62,7 +62,7 @@ func NewDeleteValidationView(transformInfoInterface TransformInfoInterface) *Del
         this.WorkFlowView = *NewWorkFlowView(transformInfoInterface)
         this.initFields()
         this.WorkFlowName = this.GetPageContext().GetRequest().GetParameter(WorkFlowData_GetInstance().NAME)
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Name: " + this.WorkFlowName, this, this.CommonStrings.CONSTRUCTOR)
         }
     return this
@@ -75,7 +75,7 @@ func (this *DeleteValidationView) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to validate form", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -85,7 +85,7 @@ func (this *DeleteValidationView) IsValid() bool {
                 tryControl1, tryResult1 = 1, false; return
             }
             if WorkFlowEntityFactory_GetInstance().Create2().Get(this.WorkFlowName, this.GetWeblisketSession().GetStoreName()).(WorkFlowInterface) == nil {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     this.LogUtil.PutF("WorkFlow does not exist.", this, this.CommonStrings.IS_VALID)
                 }
                 tryControl1, tryResult1 = 1, false; return
@@ -96,6 +96,7 @@ func (this *DeleteValidationView) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -105,7 +106,7 @@ func (this *DeleteValidationView) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to generate validation error info", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Validating Form"; return
@@ -116,7 +117,7 @@ func (this *DeleteValidationView) ValidationInfo() string {
                 stringBuffer.Append("WorkFlow name is invalid<br />")
             }
             if WorkFlowEntityFactory_GetInstance().Create2().Get(this.WorkFlowName, this.GetWeblisketSession().GetStoreName()).(WorkFlowInterface) == nil {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     this.LogUtil.PutF("WorkFlow does not exist.", this, "validationInfo()")
                 }
                 stringBuffer.Append("WorkFlow does not exist<br />")
@@ -127,15 +128,16 @@ func (this *DeleteValidationView) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *DeleteValidationView) ToValidationInfoDoc() *Document {
+func (this *DeleteValidationView) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *DeleteValidationView) ToValidationInfoNode(document *Document) *Node {
+func (this *DeleteValidationView) ToValidationInfoNode(document Document) Node {
         return nil
 }
 

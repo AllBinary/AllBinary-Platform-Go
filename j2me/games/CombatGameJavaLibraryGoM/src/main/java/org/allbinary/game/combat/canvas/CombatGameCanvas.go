@@ -65,7 +65,7 @@ func (this *CombatGameCanvas) CombatGameCanvas_() *CombatGameCanvas {
 var CombatGameCanvas_BasicLayerProcessor []IBasicLayerProcessor = make([]IBasicLayerProcessor, 0)
 
 
-func NewCombatGameCanvas(cmdListener CommandListener, gameLayerManager IAllBinaryGameLayerManager, highScoresFactoryInterface HighScoresFactoryInterface, gameInitializationInterfaceFactoryInterface *BasicBuildGameInitializerFactory, buffered bool) *CombatGameCanvas {
+func NewCombatGameCanvas(cmdListener CommandListener, gameLayerManager IAllBinaryGameLayerManager, highScoresFactoryInterface HighScoresFactoryInterface, gameInitializationInterfaceFactoryInterface IBasicBuildGameInitializerFactory, buffered bool) *CombatGameCanvas {
     this := &CombatGameCanvas{}
         this.AllBinaryGameCanvas = *NewAllBinaryGameCanvas(cmdListener, gameLayerManager, highScoresFactoryInterface, gameInitializationInterfaceFactoryInterface, buffered)
     return this

@@ -125,6 +125,7 @@ func (this *InitInfoEntity) Get() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -156,6 +157,7 @@ func (this *InitInfoEntity) Is() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -198,5 +200,6 @@ func (this *InitInfoEntity) CreateTable_Java() string {
             stringBuffer.Append(AbPathData_GetInstance().EXTENSION_SEP)
             return fmt.Sprint(stringBuffer)
         }
+    panic("unreachable")
 }
 

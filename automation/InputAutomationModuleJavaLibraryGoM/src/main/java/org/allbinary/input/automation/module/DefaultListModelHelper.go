@@ -43,7 +43,7 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type DefaultListModelHelper struct {
-    DefaultListModel *DefaultListModel
+    DefaultListModel IDefaultListModel
     Vector IBasicArrayList
 }
 
@@ -73,8 +73,8 @@ func (this *DefaultListModelHelper) InitDefaultModelList() {
 }
 
 
-func (this *DefaultListModelHelper) GetListModel() *ListModel {
-        return func() *ListModel { value := any(this.DefaultListModel); if value == nil { var zero *ListModel; return zero }; return value.(*ListModel) }()
+func (this *DefaultListModelHelper) GetListModel() ListModel {
+        return func() ListModel { value := any(this.DefaultListModel); if value == nil { var zero ListModel; return zero }; return value.(ListModel) }()
 }
 
 

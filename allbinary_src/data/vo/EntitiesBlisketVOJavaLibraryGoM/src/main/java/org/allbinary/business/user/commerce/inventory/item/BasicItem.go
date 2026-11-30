@@ -208,7 +208,7 @@ func NewBasicItem(args ...any) *BasicItem {
 func NewBasicItem_1(itemHashMap *HashMap) *BasicItem {
     this := &BasicItem{}
     this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PRODUCTSEARCHLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PRODUCTSEARCHLOGGING) {
             this.LogUtil.PutF(this.CommonStrings.START, this, "Constructor(HashMap)")
         }
         this.ItemId = func() string { value := any(itemHashMap.Get(this.BasicItemData.ID)); if value == nil { var zero string; return zero }; return value.(string) }()
@@ -247,7 +247,7 @@ func NewBasicItem_1(itemHashMap *HashMap) *BasicItem {
 func NewBasicItem_2() *BasicItem {
     this := &BasicItem{}
     this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PRODUCTSEARCHLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PRODUCTSEARCHLOGGING) {
             this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
         }
         var EMPTY string = StringUtil_GetInstance().EMPTY_STRING; _ = EMPTY
@@ -598,7 +598,7 @@ func (this *BasicItem) GetTotal() *Money {
 
 
 func (this *BasicItem) ToHashMap() *HashMap {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PRODUCTSEARCHLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PRODUCTSEARCHLOGGING) {
             this.LogUtil.PutF(this.CommonStrings.START, this, "toHashMap")
         }
         var hashMap *HashMap = StdUtil_GetInstance().CreateHashMap(); _ = hashMap
@@ -637,7 +637,7 @@ func (this *BasicItem) ToHashMap() *HashMap {
 
 
 func (this *BasicItem) ToVector() IBasicArrayList {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PRODUCTSEARCHLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PRODUCTSEARCHLOGGING) {
             this.LogUtil.PutF(this.CommonStrings.START, this, "toVector")
         }
         var values IBasicArrayList = NewBasicArrayListD(); _ = values

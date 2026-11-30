@@ -45,7 +45,7 @@ var _ = unicode.IsDigit
 type TestingInputSingleton struct {
     AllBinaryGameLayer
     InputProcessorArray []IGameInputProcessor
-    Paintable PaintableInterface
+    TestInputPaintable PaintableInterface
 }
 
 // Implements GameInputInterface
@@ -54,7 +54,7 @@ var TestingInputSingleton_Instance *TestingInputSingleton = NewTestingInputSingl
 
 func (this *TestingInputSingleton) initFields() {
     this.InputProcessorArray = make([]IGameInputProcessor, InputFactory_GetInstance().MAX)
-    this.Paintable = NullPaintable_GetInstance()
+    this.TestInputPaintable = NullPaintable_GetInstance()
 }
 
 
@@ -78,55 +78,13 @@ func (this *TestingInputSingleton) InitInputProcessors() {
 
 func (this *TestingInputSingleton) InitInputProcessorsForTestInput(aTestInputInterface TestInputInterface) {
         var testInputInterface TestInputInterface = aTestInputInterface; _ = testInputInterface
-        this.Paintable = testInputInterface
-        this.InputProcessorArray[Canvas_UP] = /* Java anonymous class body: implement it as a named type
-            
-
-        // throws Exception
-        func (this *TestingInputSingleton) ProcessEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
-                testInputInterface.Up()
-        }
-*/ NewGameInputProcessor()
-        this.InputProcessorArray[Canvas_DOWN] = /* Java anonymous class body: implement it as a named type
-            
-
-        // throws Exception
-        func (this *TestingInputSingleton) ProcessEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
-                testInputInterface.Down()
-        }
-*/ NewGameInputProcessor()
-        this.InputProcessorArray[Canvas_LEFT] = /* Java anonymous class body: implement it as a named type
-            
-
-        // throws Exception
-        func (this *TestingInputSingleton) ProcessEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
-                testInputInterface.Left()
-        }
-*/ NewGameInputProcessor()
-        this.InputProcessorArray[Canvas_RIGHT] = /* Java anonymous class body: implement it as a named type
-            
-
-        // throws Exception
-        func (this *TestingInputSingleton) ProcessEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
-                testInputInterface.Right()
-        }
-*/ NewGameInputProcessor()
-        this.InputProcessorArray[Canvas_KEY_NUM7] = /* Java anonymous class body: implement it as a named type
-            
-
-        // throws Exception
-        func (this *TestingInputSingleton) ProcessEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
-                testInputInterface.StrafeLeft()
-        }
-*/ NewGameInputProcessor()
-        this.InputProcessorArray[Canvas_KEY_NUM9] = /* Java anonymous class body: implement it as a named type
-            
-
-        // throws Exception
-        func (this *TestingInputSingleton) ProcessEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
-                testInputInterface.StrafeRight()
-        }
-*/ NewGameInputProcessor()
+        this.TestInputPaintable = testInputInterface
+        this.InputProcessorArray[Canvas_UP] = NewTestingInputSingleton_Anonymous1(this, testInputInterface, NewGameInputProcessor())
+        this.InputProcessorArray[Canvas_DOWN] = NewTestingInputSingleton_Anonymous2(this, testInputInterface, NewGameInputProcessor())
+        this.InputProcessorArray[Canvas_LEFT] = NewTestingInputSingleton_Anonymous3(this, testInputInterface, NewGameInputProcessor())
+        this.InputProcessorArray[Canvas_RIGHT] = NewTestingInputSingleton_Anonymous4(this, testInputInterface, NewGameInputProcessor())
+        this.InputProcessorArray[Canvas_KEY_NUM7] = NewTestingInputSingleton_Anonymous5(this, testInputInterface, NewGameInputProcessor())
+        this.InputProcessorArray[Canvas_KEY_NUM9] = NewTestingInputSingleton_Anonymous6(this, testInputInterface, NewGameInputProcessor())
         GameInputProcessorUtil_Init(this.InputProcessorArray)
 }
 
@@ -154,11 +112,155 @@ func (this *TestingInputSingleton) ProcessInput(allbinaryLayerManager IAllBinary
 
 
 func (this *TestingInputSingleton) Paint(graphics IGraphics) {
-        this.Paintable.Paint(graphics)
+        this.TestInputPaintable.Paint(graphics)
 }
 
 
 func (this *TestingInputSingleton) ImplmentsGameInputInterface() bool {
         return true
 }
+
+// Java anonymous class body: new GameInputProcessor() { ... }
+type TestingInputSingleton_Anonymous1 struct {
+    GameInputProcessor
+    Outer *TestingInputSingleton
+    jcapture_testInputInterface TestInputInterface
+}
+
+func NewTestingInputSingleton_Anonymous1(outer *TestingInputSingleton, jcapture_testInputInterface TestInputInterface, base *GameInputProcessor) *TestingInputSingleton_Anonymous1 {
+    this := &TestingInputSingleton_Anonymous1{}
+    this.GameInputProcessor = *base
+    this.Outer = outer
+    this.jcapture_testInputInterface = jcapture_testInputInterface
+    return this
+}
+
+        // throws Exception
+        func (jself *TestingInputSingleton_Anonymous1) ProcessEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+            this := jself.Outer
+            _ = this
+            testInputInterface := jself.jcapture_testInputInterface
+            _ = testInputInterface
+                testInputInterface.Up()
+        }
+
+// Java anonymous class body: new GameInputProcessor() { ... }
+type TestingInputSingleton_Anonymous2 struct {
+    GameInputProcessor
+    Outer *TestingInputSingleton
+    jcapture_testInputInterface TestInputInterface
+}
+
+func NewTestingInputSingleton_Anonymous2(outer *TestingInputSingleton, jcapture_testInputInterface TestInputInterface, base *GameInputProcessor) *TestingInputSingleton_Anonymous2 {
+    this := &TestingInputSingleton_Anonymous2{}
+    this.GameInputProcessor = *base
+    this.Outer = outer
+    this.jcapture_testInputInterface = jcapture_testInputInterface
+    return this
+}
+
+        // throws Exception
+        func (jself *TestingInputSingleton_Anonymous2) ProcessEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+            this := jself.Outer
+            _ = this
+            testInputInterface := jself.jcapture_testInputInterface
+            _ = testInputInterface
+                testInputInterface.Down()
+        }
+
+// Java anonymous class body: new GameInputProcessor() { ... }
+type TestingInputSingleton_Anonymous3 struct {
+    GameInputProcessor
+    Outer *TestingInputSingleton
+    jcapture_testInputInterface TestInputInterface
+}
+
+func NewTestingInputSingleton_Anonymous3(outer *TestingInputSingleton, jcapture_testInputInterface TestInputInterface, base *GameInputProcessor) *TestingInputSingleton_Anonymous3 {
+    this := &TestingInputSingleton_Anonymous3{}
+    this.GameInputProcessor = *base
+    this.Outer = outer
+    this.jcapture_testInputInterface = jcapture_testInputInterface
+    return this
+}
+
+        // throws Exception
+        func (jself *TestingInputSingleton_Anonymous3) ProcessEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+            this := jself.Outer
+            _ = this
+            testInputInterface := jself.jcapture_testInputInterface
+            _ = testInputInterface
+                testInputInterface.Left()
+        }
+
+// Java anonymous class body: new GameInputProcessor() { ... }
+type TestingInputSingleton_Anonymous4 struct {
+    GameInputProcessor
+    Outer *TestingInputSingleton
+    jcapture_testInputInterface TestInputInterface
+}
+
+func NewTestingInputSingleton_Anonymous4(outer *TestingInputSingleton, jcapture_testInputInterface TestInputInterface, base *GameInputProcessor) *TestingInputSingleton_Anonymous4 {
+    this := &TestingInputSingleton_Anonymous4{}
+    this.GameInputProcessor = *base
+    this.Outer = outer
+    this.jcapture_testInputInterface = jcapture_testInputInterface
+    return this
+}
+
+        // throws Exception
+        func (jself *TestingInputSingleton_Anonymous4) ProcessEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+            this := jself.Outer
+            _ = this
+            testInputInterface := jself.jcapture_testInputInterface
+            _ = testInputInterface
+                testInputInterface.Right()
+        }
+
+// Java anonymous class body: new GameInputProcessor() { ... }
+type TestingInputSingleton_Anonymous5 struct {
+    GameInputProcessor
+    Outer *TestingInputSingleton
+    jcapture_testInputInterface TestInputInterface
+}
+
+func NewTestingInputSingleton_Anonymous5(outer *TestingInputSingleton, jcapture_testInputInterface TestInputInterface, base *GameInputProcessor) *TestingInputSingleton_Anonymous5 {
+    this := &TestingInputSingleton_Anonymous5{}
+    this.GameInputProcessor = *base
+    this.Outer = outer
+    this.jcapture_testInputInterface = jcapture_testInputInterface
+    return this
+}
+
+        // throws Exception
+        func (jself *TestingInputSingleton_Anonymous5) ProcessEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+            this := jself.Outer
+            _ = this
+            testInputInterface := jself.jcapture_testInputInterface
+            _ = testInputInterface
+                testInputInterface.StrafeLeft()
+        }
+
+// Java anonymous class body: new GameInputProcessor() { ... }
+type TestingInputSingleton_Anonymous6 struct {
+    GameInputProcessor
+    Outer *TestingInputSingleton
+    jcapture_testInputInterface TestInputInterface
+}
+
+func NewTestingInputSingleton_Anonymous6(outer *TestingInputSingleton, jcapture_testInputInterface TestInputInterface, base *GameInputProcessor) *TestingInputSingleton_Anonymous6 {
+    this := &TestingInputSingleton_Anonymous6{}
+    this.GameInputProcessor = *base
+    this.Outer = outer
+    this.jcapture_testInputInterface = jcapture_testInputInterface
+    return this
+}
+
+        // throws Exception
+        func (jself *TestingInputSingleton_Anonymous6) ProcessEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+            this := jself.Outer
+            _ = this
+            testInputInterface := jself.jcapture_testInputInterface
+            _ = testInputInterface
+                testInputInterface.StrafeRight()
+        }
 

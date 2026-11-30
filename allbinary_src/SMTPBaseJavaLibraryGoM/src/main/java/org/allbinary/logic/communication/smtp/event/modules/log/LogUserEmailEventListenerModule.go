@@ -63,7 +63,7 @@ func NewLogUserEmailEventListenerModule() *LogUserEmailEventListenerModule {
 
 // throws Exception
 func (this *LogUserEmailEventListenerModule) OnEmailSendRequest(userEmailInfoEvent *EmailEvent) {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
             var message string = "Logging EmailEvent - Temporary Listener for debugging.\n\n" + fmt.Sprint(userEmailInfoEvent); _ = message
             this.LogUtil.PutF(message, this, "onEmailSendRequest")
         }

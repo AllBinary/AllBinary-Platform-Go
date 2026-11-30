@@ -65,7 +65,7 @@ func (this *PointsUtil) AdjustXY(points [][][]int, x int, y int) [][][]int {
             var size2 int = len(points[index]); _ = size2
             newPoints[index] = func() [][]int { array := make([][]int, size2); for index := range array { array[index] = make([]int, 2) }; return array }()
             for index2 := int(0); index2 < size2; index2++ {
-                if points[index][index2][0] != 1000 {
+                if int(points[index][index2][0]) != 1000 {
                     newPoints[index][index2][0] = points[index][index2][0] + x
                     newPoints[index][index2][1] = points[index][index2][1] + y
                 } else {
@@ -99,7 +99,7 @@ func (this *PointsUtil) Adjust(args ...any) [][]int {
 func (this *PointsUtil) Adjust_2(points [][]int, x int, y int) [][]int {
         var newPoints [][]int = func() [][]int { array := make([][]int, len(points)); for index := range array { array[index] = make([]int, 2) }; return array }(); _ = newPoints
         for index2 := int(0); index2 < len(points); index2++ {
-            if points[index2][0] != 1000 {
+            if int(points[index2][0]) != 1000 {
                 newPoints[index2][0] = points[index2][0] + x
                 newPoints[index2][1] = points[index2][1] + y
             } else {

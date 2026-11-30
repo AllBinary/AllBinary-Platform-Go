@@ -55,7 +55,7 @@ type ITopBarView interface {
     IHttpStoreComponentView
     TopBarView_() *TopBarView
     AddDomNodeInterfaces()
-    ToXmlNode(document *Document) *Node
+    ToXmlNode(document Document) Node
     View() string
 }
 
@@ -84,13 +84,13 @@ func (this *TopBarView) AddDomNodeInterfaces() {
 
 
 // throws Exception
-func (this *TopBarView) ToXmlNode(document *Document) *Node {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Node) {
+func (this *TopBarView) ToXmlNode(document Document) Node {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Node) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().XSLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().XSLLOGGINGERROR) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "toXmlNode", e)
             }
             panic(e)
@@ -102,6 +102,7 @@ func (this *TopBarView) ToXmlNode(document *Document) *Node {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -112,7 +113,7 @@ func (this *TopBarView) View() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             panic(e)
@@ -125,5 +126,6 @@ func (this *TopBarView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

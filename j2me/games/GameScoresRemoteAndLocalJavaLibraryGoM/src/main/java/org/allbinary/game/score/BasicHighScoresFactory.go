@@ -86,10 +86,50 @@ func (this *BasicHighScoresFactory) FetchHighScores(gameInfo *GameInfo, highScor
 
 
 func (this *BasicHighScoresFactory) FetchHighScoresPreload(gameInfo *GameInfo, highScoresResultsListener HighScoresResultsListener, preload bool) {
-        SecondaryThreadPool_GetInstance().RunTask(/* Java anonymous class body: implement it as a named type
-            
+        SecondaryThreadPool_GetInstance().RunTask(NewBasicHighScoresFactory_Anonymous1(this, gameInfo, highScoresResultsListener, preload, NewARunnable()))
+}
 
-        func (this *BasicHighScoresFactory) Run() {
+
+func (this *BasicHighScoresFactory) CreateHighScoresHelper() HighScoresHelperBaseInterface {
+        return NewHighScoresHelper2()
+}
+
+
+func BasicHighScoresFactory_Loaded(index2 int) bool {
+        if index2 >= 0 {
+            return true
+        }
+        return false
+}
+
+// Java anonymous class body: new ARunnable() { ... }
+type BasicHighScoresFactory_Anonymous1 struct {
+    ARunnable
+    Outer *BasicHighScoresFactory
+    jcapture_gameInfo *GameInfo
+    jcapture_highScoresResultsListener HighScoresResultsListener
+    jcapture_preload bool
+}
+
+func NewBasicHighScoresFactory_Anonymous1(outer *BasicHighScoresFactory, jcapture_gameInfo *GameInfo, jcapture_highScoresResultsListener HighScoresResultsListener, jcapture_preload bool, base *ARunnable) *BasicHighScoresFactory_Anonymous1 {
+    this := &BasicHighScoresFactory_Anonymous1{}
+    this.ARunnable = *base
+    this.Outer = outer
+    this.jcapture_gameInfo = jcapture_gameInfo
+    this.jcapture_highScoresResultsListener = jcapture_highScoresResultsListener
+    this.jcapture_preload = jcapture_preload
+    return this
+}
+
+        func (jself *BasicHighScoresFactory_Anonymous1) Run() {
+            this := jself.Outer
+            _ = this
+            gameInfo := jself.jcapture_gameInfo
+            _ = gameInfo
+            highScoresResultsListener := jself.jcapture_highScoresResultsListener
+            _ = highScoresResultsListener
+            preload := jself.jcapture_preload
+            _ = preload
                 var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
                 if tryControl1 := func() (tryControl1 int) {
                     defer func() {
@@ -118,19 +158,4 @@ func (this *BasicHighScoresFactory) FetchHighScoresPreload(gameInfo *GameInfo, h
                     return
                 }
         }
-*/ NewARunnable())
-}
-
-
-func (this *BasicHighScoresFactory) CreateHighScoresHelper() HighScoresHelperBaseInterface {
-        return NewHighScoresHelper2()
-}
-
-
-func BasicHighScoresFactory_Loaded(index2 int) bool {
-        if index2 >= 0 {
-            return true
-        }
-        return false
-}
 

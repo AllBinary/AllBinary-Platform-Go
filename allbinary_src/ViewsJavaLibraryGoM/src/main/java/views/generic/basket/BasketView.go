@@ -54,7 +54,7 @@ type BasketView struct {
 type IBasketView interface {
     IHttpStoreComponentView
     BasketView_() *BasketView
-    ToXmlNode(document *Document) *Node
+    ToXmlNode(document Document) Node
     AddDomNodeInterfaces()
     View() string
 }
@@ -80,13 +80,13 @@ func NewBasketView(transformInfoInterface TransformInfoInterface) *BasketView {
 
 
 // throws Exception
-func (this *BasketView) ToXmlNode(document *Document) *Node {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Node) {
+func (this *BasketView) ToXmlNode(document Document) Node {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Node) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().XSLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().XSLLOGGINGERROR) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "toXmlNode", e)
             }
             panic(e)
@@ -94,7 +94,7 @@ func (this *BasketView) ToXmlNode(document *Document) *Node {
             }()
             var inventoryEntity *InventoryEntity = InventoryEntityFactory_GetInstance().GetInventoryEntityInstance(); _ = inventoryEntity
             var basketInterface BasketInterface = this.GetWeblisketSession().GetOrder().GetBasket(); _ = basketInterface
-            var basketNode *Node = document.CreateElement(BasketData_BASKET); _ = basketNode
+            var basketNode Node = document.CreateElement(BasketData_BASKET); _ = basketNode
             var itemsAndNumberInBasket *HashMap = basketInterface.GetItems(); _ = itemsAndNumberInBasket
             var numberOfResults int = 1; _ = numberOfResults
             var items Set = itemsAndNumberInBasket.KeySet(); _ = items
@@ -105,7 +105,7 @@ func (this *BasketView) ToXmlNode(document *Document) *Node {
                 var itemInterface ItemInterface = inventoryEntity.GetItem(product); _ = itemInterface
                 if itemInterface != nil {
                     var basicItemView *BasicItemView = NewBasicItemView(itemInterface, NewBasicArrayListD()); _ = basicItemView
-                    var node *Node = basicItemView.ToXmlNode(document); _ = node
+                    var node Node = basicItemView.ToXmlNode(document); _ = node
                     var numberInBasket string = fmt.Sprint(basketInterface.GetNumberOf(product)); _ = numberInBasket
                     node.AppendChild(ModDomHelper_CreateNameValueNodes(document, BasketData_ITEMTOTALINBASKET, numberInBasket))
                     var itemPrice *Money = itemInterface.GetPrice(); _ = itemPrice
@@ -118,14 +118,14 @@ func (this *BasketView) ToXmlNode(document *Document) *Node {
                 }
                 numberOfResults++
             }
-            var totalNumberNode *Node = document.CreateElement(SearchData_TOTAL_NUMBER_ITEMS); _ = totalNumberNode
-            var totalNumberTextNode *Node = document.CreateTextNode(fmt.Sprint(basketInterface.GetNumberOfItems())); _ = totalNumberTextNode
+            var totalNumberNode Node = document.CreateElement(SearchData_TOTAL_NUMBER_ITEMS); _ = totalNumberNode
+            var totalNumberTextNode Node = document.CreateTextNode(fmt.Sprint(basketInterface.GetNumberOfItems())); _ = totalNumberTextNode
             totalNumberNode.AppendChild(totalNumberTextNode)
-            var totalWeightNode *Node = document.CreateElement(BasketData_TOTALWEIGHT); _ = totalWeightNode
-            var totalWeightTextNode *Node = document.CreateTextNode(basketInterface.GetTotalWeight()); _ = totalWeightTextNode
+            var totalWeightNode Node = document.CreateElement(BasketData_TOTALWEIGHT); _ = totalWeightNode
+            var totalWeightTextNode Node = document.CreateTextNode(basketInterface.GetTotalWeight()); _ = totalWeightTextNode
             totalWeightNode.AppendChild(totalWeightTextNode)
-            var subTotalNode *Node = document.CreateElement(BasketData_SUBTOTAL); _ = subTotalNode
-            var subTotalTextNode *Node = document.CreateTextNode(fmt.Sprint(basketInterface.GetSubTotal())); _ = subTotalTextNode
+            var subTotalNode Node = document.CreateElement(BasketData_SUBTOTAL); _ = subTotalNode
+            var subTotalTextNode Node = document.CreateTextNode(fmt.Sprint(basketInterface.GetSubTotal())); _ = subTotalTextNode
             subTotalNode.AppendChild(subTotalTextNode)
             basketNode.AppendChild(totalNumberNode)
             basketNode.AppendChild(totalWeightNode)
@@ -136,6 +136,7 @@ func (this *BasketView) ToXmlNode(document *Document) *Node {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -151,7 +152,7 @@ func (this *BasketView) View() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             panic(e)
@@ -164,5 +165,6 @@ func (this *BasketView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

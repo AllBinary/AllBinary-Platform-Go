@@ -54,57 +54,57 @@ func NewModDomHelper() *ModDomHelper {
 
 
 // throws Exception
-func ModDomHelper_CreateTextNode(document *Document, name string, text string) *Node {
-        var newValueNode *Node = document.CreateElement(name); _ = newValueNode
-        var newValueTextNode *Node = document.CreateTextNode(text); _ = newValueTextNode
+func ModDomHelper_CreateTextNode(document Document, name string, text string) Node {
+        var newValueNode Node = document.CreateElement(name); _ = newValueNode
+        var newValueTextNode Node = document.CreateTextNode(text); _ = newValueTextNode
         newValueNode.AppendChild(newValueTextNode)
         return newValueNode
 }
 
 
 // throws Exception
-func ModDomHelper_CreateValueNode(document *Document, text string) *Node {
+func ModDomHelper_CreateValueNode(document Document, text string) Node {
         return ModDomHelper_CreateTextNode(document, DomData_VALUE, text)
 }
 
 
 // throws Exception
-func ModDomHelper_CreateNameNode(document *Document, text string) *Node {
+func ModDomHelper_CreateNameNode(document Document, text string) Node {
         return ModDomHelper_CreateTextNode(document, DomData_NAME, text)
 }
 
 
 // throws Exception
-func ModDomHelper_CreateIndexNode(document *Document, index int) *Node {
+func ModDomHelper_CreateIndexNode(document Document, index int) Node {
         return ModDomHelper_CreateTextNode(document, DomData_INDEX, fmt.Sprint(int(index)))
 }
 
 
 // throws Exception
-func ModDomHelper_CreateNameValueNodes_1(document *Document, elementName string, nameText string, valueText string) *Node {
-        var newNode *Node = document.CreateElement(elementName); _ = newNode
+func ModDomHelper_CreateNameValueNodes_1(document Document, elementName string, nameText string, valueText string) Node {
+        var newNode Node = document.CreateElement(elementName); _ = newNode
         newNode.AppendChild(ModDomHelper_CreateNameNode(document, nameText))
         newNode.AppendChild(ModDomHelper_CreateValueNode(document, valueText))
         return newNode
 }
 
 // Java overloads of ModDomHelper.createNameValueNodes
-func ModDomHelper_CreateNameValueNodes(args ...any) *Node {
+func ModDomHelper_CreateNameValueNodes(args ...any) Node {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 4 && Java_IsArg[*Document](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[string](args[2], pass) && Java_IsArg[string](args[3], pass) {
-            return ModDomHelper_CreateNameValueNodes_1(Java_Arg[*Document](args[0]), Java_Arg[string](args[1]), Java_Arg[string](args[2]), Java_Arg[string](args[3]))
+        if len(args) == 4 && Java_IsArg[Document](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[string](args[2], pass) && Java_IsArg[string](args[3], pass) {
+            return ModDomHelper_CreateNameValueNodes_1(Java_Arg[Document](args[0]), Java_Arg[string](args[1]), Java_Arg[string](args[2]), Java_Arg[string](args[3]))
         }
-        if len(args) == 3 && Java_IsArg[*Document](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[string](args[2], pass) {
-            return ModDomHelper_CreateNameValueNodes_2(Java_Arg[*Document](args[0]), Java_Arg[string](args[1]), Java_Arg[string](args[2]))
+        if len(args) == 3 && Java_IsArg[Document](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[string](args[2], pass) {
+            return ModDomHelper_CreateNameValueNodes_2(Java_Arg[Document](args[0]), Java_Arg[string](args[1]), Java_Arg[string](args[2]))
         }
-        if len(args) == 3 && Java_IsArg[*Document](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[*HashMap](args[2], pass) {
-            return ModDomHelper_CreateNameValueNodes_3(Java_Arg[*Document](args[0]), Java_Arg[string](args[1]), Java_Arg[*HashMap](args[2]))
+        if len(args) == 3 && Java_IsArg[Document](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[*HashMap](args[2], pass) {
+            return ModDomHelper_CreateNameValueNodes_3(Java_Arg[Document](args[0]), Java_Arg[string](args[1]), Java_Arg[*HashMap](args[2]))
         }
-        if len(args) == 3 && Java_IsArg[*Document](args[0], pass) && Java_IsArg[*Node](args[1], pass) && Java_IsArg[*HashMap](args[2], pass) {
-            return ModDomHelper_CreateNameValueNodes_4(Java_Arg[*Document](args[0]), Java_Arg[*Node](args[1]), Java_Arg[*HashMap](args[2]))
+        if len(args) == 3 && Java_IsArg[Document](args[0], pass) && Java_IsArg[Node](args[1], pass) && Java_IsArg[*HashMap](args[2], pass) {
+            return ModDomHelper_CreateNameValueNodes_4(Java_Arg[Document](args[0]), Java_Arg[Node](args[1]), Java_Arg[*HashMap](args[2]))
         }
-        if len(args) == 4 && Java_IsArg[*Document](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[string](args[2], pass) && Java_IsArg[IBasicArrayList](args[3], pass) {
-            return ModDomHelper_CreateNameValueNodes_5(Java_Arg[*Document](args[0]), Java_Arg[string](args[1]), Java_Arg[string](args[2]), Java_Arg[IBasicArrayList](args[3]))
+        if len(args) == 4 && Java_IsArg[Document](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[string](args[2], pass) && Java_IsArg[IBasicArrayList](args[3], pass) {
+            return ModDomHelper_CreateNameValueNodes_5(Java_Arg[Document](args[0]), Java_Arg[string](args[1]), Java_Arg[string](args[2]), Java_Arg[IBasicArrayList](args[3]))
         }
     }
     panic("No Java overload of ModDomHelper.createNameValueNodes for the arguments")
@@ -112,27 +112,27 @@ func ModDomHelper_CreateNameValueNodes(args ...any) *Node {
 
 
 // throws Exception
-func ModDomHelper_CreateNameValueNodes_2(document *Document, elementNameAndNameText string, valueText string) *Node {
-        var newNode *Node = ModDomHelper_CreateNameValueNodes(document, elementNameAndNameText, elementNameAndNameText, valueText); _ = newNode
+func ModDomHelper_CreateNameValueNodes_2(document Document, elementNameAndNameText string, valueText string) Node {
+        var newNode Node = ModDomHelper_CreateNameValueNodes(document, elementNameAndNameText, elementNameAndNameText, valueText); _ = newNode
         return newNode
 }
 
 
 // throws Exception
-func ModDomHelper_CreateNameValueIndexNodes_1(document *Document, elementNameAndNameText string, index int, valueText string) *Node {
-        var newNode *Node = ModDomHelper_CreateNameValueNodes(document, elementNameAndNameText, valueText); _ = newNode
+func ModDomHelper_CreateNameValueIndexNodes_1(document Document, elementNameAndNameText string, index int, valueText string) Node {
+        var newNode Node = ModDomHelper_CreateNameValueNodes(document, elementNameAndNameText, valueText); _ = newNode
         newNode.AppendChild(ModDomHelper_CreateIndexNode(document, index))
         return newNode
 }
 
 // Java overloads of ModDomHelper.createNameValueIndexNodes
-func ModDomHelper_CreateNameValueIndexNodes(args ...any) *Node {
+func ModDomHelper_CreateNameValueIndexNodes(args ...any) Node {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 4 && Java_IsArg[*Document](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[int](args[2], pass) && Java_IsArg[string](args[3], pass) {
-            return ModDomHelper_CreateNameValueIndexNodes_1(Java_Arg[*Document](args[0]), Java_Arg[string](args[1]), Java_Arg[int](args[2]), Java_Arg[string](args[3]))
+        if len(args) == 4 && Java_IsArg[Document](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[int](args[2], pass) && Java_IsArg[string](args[3], pass) {
+            return ModDomHelper_CreateNameValueIndexNodes_1(Java_Arg[Document](args[0]), Java_Arg[string](args[1]), Java_Arg[int](args[2]), Java_Arg[string](args[3]))
         }
-        if len(args) == 4 && Java_IsArg[*Document](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[string](args[2], pass) && Java_IsArg[IBasicArrayList](args[3], pass) {
-            return ModDomHelper_CreateNameValueIndexNodes_2(Java_Arg[*Document](args[0]), Java_Arg[string](args[1]), Java_Arg[string](args[2]), Java_Arg[IBasicArrayList](args[3]))
+        if len(args) == 4 && Java_IsArg[Document](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[string](args[2], pass) && Java_IsArg[IBasicArrayList](args[3], pass) {
+            return ModDomHelper_CreateNameValueIndexNodes_2(Java_Arg[Document](args[0]), Java_Arg[string](args[1]), Java_Arg[string](args[2]), Java_Arg[IBasicArrayList](args[3]))
         }
     }
     panic("No Java overload of ModDomHelper.createNameValueIndexNodes for the arguments")
@@ -140,14 +140,14 @@ func ModDomHelper_CreateNameValueIndexNodes(args ...any) *Node {
 
 
 // throws Exception
-func ModDomHelper_CreateNameValueNodes_3(document *Document, rootNode string, hashMap *HashMap) *Node {
-        var node *Node = document.CreateElement(rootNode); _ = node
+func ModDomHelper_CreateNameValueNodes_3(document Document, rootNode string, hashMap *HashMap) Node {
+        var node Node = document.CreateElement(rootNode); _ = node
         return ModDomHelper_CreateNameValueNodes(document, node, hashMap)
 }
 
 
 // throws Exception
-func ModDomHelper_CreateNameValueNodes_4(document *Document, node *Node, hashMap *HashMap) *Node {
+func ModDomHelper_CreateNameValueNodes_4(document Document, node Node, hashMap *HashMap) Node {
         var stringUtil *StringUtil = StringUtil_GetInstance(); _ = stringUtil
         var keySet Set = hashMap.KeySet(); _ = keySet
         var keyArray []any = keySet.ToArray(); _ = keyArray
@@ -173,9 +173,9 @@ func ModDomHelper_CreateNameValueNodes_4(document *Document, node *Node, hashMap
 
 
 // throws Exception
-func ModDomHelper_CreateNameValueNodes_5(document *Document, rootNodeName string, duplicateNodeName string, valueVector IBasicArrayList) *Node {
+func ModDomHelper_CreateNameValueNodes_5(document Document, rootNodeName string, duplicateNodeName string, valueVector IBasicArrayList) Node {
         var stringUtil *StringUtil = StringUtil_GetInstance(); _ = stringUtil
-        var node *Node = document.CreateElement(rootNodeName); _ = node
+        var node Node = document.CreateElement(rootNodeName); _ = node
         var size int = valueVector.Size(); _ = size
         for i := int(0); i < size; i++ {
             var value string = stringUtil.GetNonNull(func() string { value := any(valueVector.Get(i)); if value == nil { var zero string; return zero }; return value.(string) }()); _ = value
@@ -186,9 +186,9 @@ func ModDomHelper_CreateNameValueNodes_5(document *Document, rootNodeName string
 
 
 // throws Exception
-func ModDomHelper_CreateNameValueIndexNodes_2(document *Document, rootNodeName string, duplicateNodeName string, valueVector IBasicArrayList) *Node {
+func ModDomHelper_CreateNameValueIndexNodes_2(document Document, rootNodeName string, duplicateNodeName string, valueVector IBasicArrayList) Node {
         var stringUtil *StringUtil = StringUtil_GetInstance(); _ = stringUtil
-        var node *Node = document.CreateElement(rootNodeName); _ = node
+        var node Node = document.CreateElement(rootNodeName); _ = node
         var size int = valueVector.Size(); _ = size
         for index := int(0); index < size; index++ {
             var value string = stringUtil.GetNonNull(func() string { value := any(valueVector.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }()); _ = value
@@ -199,19 +199,19 @@ func ModDomHelper_CreateNameValueIndexNodes_2(document *Document, rootNodeName s
 
 
 // throws Exception
-func ModDomHelper_CreateNodeWithValueNodes_1(document *Document, rootNode string, hashMap *HashMap) *Node {
-        var node *Node = document.CreateElement(rootNode); _ = node
+func ModDomHelper_CreateNodeWithValueNodes_1(document Document, rootNode string, hashMap *HashMap) Node {
+        var node Node = document.CreateElement(rootNode); _ = node
         return ModDomHelper_CreateNodeWithValueNodes(document, node, hashMap)
 }
 
 // Java overloads of ModDomHelper.createNodeWithValueNodes
-func ModDomHelper_CreateNodeWithValueNodes(args ...any) *Node {
+func ModDomHelper_CreateNodeWithValueNodes(args ...any) Node {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 3 && Java_IsArg[*Document](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[*HashMap](args[2], pass) {
-            return ModDomHelper_CreateNodeWithValueNodes_1(Java_Arg[*Document](args[0]), Java_Arg[string](args[1]), Java_Arg[*HashMap](args[2]))
+        if len(args) == 3 && Java_IsArg[Document](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[*HashMap](args[2], pass) {
+            return ModDomHelper_CreateNodeWithValueNodes_1(Java_Arg[Document](args[0]), Java_Arg[string](args[1]), Java_Arg[*HashMap](args[2]))
         }
-        if len(args) == 3 && Java_IsArg[*Document](args[0], pass) && Java_IsArg[*Node](args[1], pass) && Java_IsArg[*HashMap](args[2], pass) {
-            return ModDomHelper_CreateNodeWithValueNodes_2(Java_Arg[*Document](args[0]), Java_Arg[*Node](args[1]), Java_Arg[*HashMap](args[2]))
+        if len(args) == 3 && Java_IsArg[Document](args[0], pass) && Java_IsArg[Node](args[1], pass) && Java_IsArg[*HashMap](args[2], pass) {
+            return ModDomHelper_CreateNodeWithValueNodes_2(Java_Arg[Document](args[0]), Java_Arg[Node](args[1]), Java_Arg[*HashMap](args[2]))
         }
     }
     panic("No Java overload of ModDomHelper.createNodeWithValueNodes for the arguments")
@@ -219,7 +219,7 @@ func ModDomHelper_CreateNodeWithValueNodes(args ...any) *Node {
 
 
 // throws Exception
-func ModDomHelper_CreateNodeWithValueNodes_2(document *Document, node *Node, hashMap *HashMap) *Node {
+func ModDomHelper_CreateNodeWithValueNodes_2(document Document, node Node, hashMap *HashMap) Node {
         var stringUtil *StringUtil = StringUtil_GetInstance(); _ = stringUtil
         var keySet Set = hashMap.KeySet(); _ = keySet
         var keyArray []any = keySet.ToArray(); _ = keyArray

@@ -70,7 +70,7 @@ func NewTouchScreenFactory() *TouchScreenFactory {
                     e := Java_ToError(recovered)
                     _ = e
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-            this.LogUtil.Put(commonStrings.EXCEPTION, TouchScreenFactory_SINGLETON, commonStrings.GET_INSTANCE, e)
+            this.LogUtil.Put(commonStrings.EXCEPTION, nil, commonStrings.GET_INSTANCE, e)
                 }
             }()
             this.SetTouch(true)

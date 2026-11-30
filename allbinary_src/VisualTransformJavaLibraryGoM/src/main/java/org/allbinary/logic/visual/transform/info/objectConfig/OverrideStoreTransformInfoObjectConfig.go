@@ -56,8 +56,8 @@ func NewOverrideStoreTransformInfoObjectConfig(args ...any) *OverrideStoreTransf
         if len(args) == 2 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[TransformInfoInterface](args[1], pass) {
             return NewOverrideStoreTransformInfoObjectConfig_1(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[TransformInfoInterface](args[1]))
         }
-        if len(args) == 3 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[TransformInfoInterface](args[1], pass) && Java_IsArg[*Document](args[2], pass) {
-            return NewOverrideStoreTransformInfoObjectConfig_2(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[TransformInfoInterface](args[1]), Java_Arg[*Document](args[2]))
+        if len(args) == 3 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[TransformInfoInterface](args[1], pass) && Java_IsArg[Document](args[2], pass) {
+            return NewOverrideStoreTransformInfoObjectConfig_2(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[TransformInfoInterface](args[1]), Java_Arg[Document](args[2]))
         }
         if len(args) == 4 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[TransformInfoInterface](args[1], pass) && Java_IsArg[string](args[2], pass) && Java_IsArg[string](args[3], pass) {
             return NewOverrideStoreTransformInfoObjectConfig_3(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[TransformInfoInterface](args[1]), Java_Arg[string](args[2]), Java_Arg[string](args[3]))
@@ -72,7 +72,7 @@ func NewOverrideStoreTransformInfoObjectConfig_1(abeClientInformation AbeClientI
 }
 
 
-func NewOverrideStoreTransformInfoObjectConfig_2(abeClientInformation AbeClientInformationInterface, transformInfoInterface TransformInfoInterface, document *Document) *OverrideStoreTransformInfoObjectConfig {
+func NewOverrideStoreTransformInfoObjectConfig_2(abeClientInformation AbeClientInformationInterface, transformInfoInterface TransformInfoInterface, document Document) *OverrideStoreTransformInfoObjectConfig {
     this := &OverrideStoreTransformInfoObjectConfig{}
         this.GenericStoreTransformInfoObjectConfig = *NewGenericStoreTransformInfoObjectConfig(abeClientInformation, transformInfoInterface, document)
         this.SetDocument(this.Generate(this.ToXmlDoc()))
@@ -89,8 +89,18 @@ func NewOverrideStoreTransformInfoObjectConfig_3(abeClientInformation AbeClientI
 
 
 // throws Exception
-func (this *OverrideStoreTransformInfoObjectConfig) Generate(objectConfigDocument *Document) *Document {
-        var newObjectConfigDocument *Document = this.GenericStoreTransformInfoObjectConfig.Generate(objectConfigDocument); _ = newObjectConfigDocument
+func (this *OverrideStoreTransformInfoObjectConfig) Generate_1(objectConfigDocument Document) Document {
+        var newObjectConfigDocument Document = this.GenericStoreTransformInfoObjectConfig.Generate(objectConfigDocument); _ = newObjectConfigDocument
         return newObjectConfigDocument
+}
+
+// Java overloads of OverrideStoreTransformInfoObjectConfig.generate
+func (this *OverrideStoreTransformInfoObjectConfig) Generate(args ...any) Document {
+    for pass := 0; pass < 2; pass++ {
+        if len(args) == 1 && Java_IsArg[Document](args[0], pass) {
+            return this.Generate_1(Java_Arg[Document](args[0]))
+        }
+    }
+    return this.GenericStoreTransformInfoObjectConfig.Generate(args...)
 }
 

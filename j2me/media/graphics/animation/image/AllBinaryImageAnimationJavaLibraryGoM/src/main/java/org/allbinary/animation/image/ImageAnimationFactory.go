@@ -72,5 +72,6 @@ func (this *ImageAnimationFactory) GetInstance(instanceId int) IAnimation {
         } else {
             return NewImageAnimation(scaledImage, this.AnimationBehaviorFactory.GetOrCreateInstance())
         }
+    panic("unreachable")
 }
 

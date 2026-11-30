@@ -114,6 +114,7 @@ func (this *Money) IsValid() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

@@ -94,8 +94,8 @@ func (this *Log) GetThrowable() any {
 func (this *Log) ToString() string {
         var className string = CommonStrings_GetInstance().EMPTY; _ = className
         var clazz reflect.Type = reflect.TypeOf(this.AnyType); _ = clazz
-        if clazz.String() != "" {
-            className = clazz.String()
+        if Java_ClassName(clazz) != "" {
+            className = Java_ClassName(clazz)
         }
         return this.LogFormatUtil.Get(className, this.FunctionName, this.SpecialMessage, this.Exception)
 }

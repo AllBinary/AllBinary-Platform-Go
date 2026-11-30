@@ -158,11 +158,12 @@ func (this *InitSql) CreateTable(tableData string) bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
 func (this *InitSql) DropTable() bool {
-        var sqlStatement string = fmt.Sprint(this.SqlStrings.DROP_TABLE) + this.TableName; _ = sqlStatement
+        var sqlStatement string = this.SqlStrings.DROP_TABLE + this.TableName; _ = sqlStatement
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -181,6 +182,7 @@ func (this *InitSql) DropTable() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -194,7 +196,7 @@ func (this *InitSql) GetRow(keysAndValues *HashMap) *HashMap {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGERROR) {
                 PreLogUtil_PutOE(this.FAILED_SQL_STATEMENT + fmt.Sprint(stringBuffer), this.INIT_SQL, this.METHOD_GET_ROW, e)
             }
             tryControl1, tryResult1 = 1, nil; return
@@ -216,8 +218,8 @@ func (this *InitSql) GetRow(keysAndValues *HashMap) *HashMap {
                 }
             }
             var sqlStatement string = fmt.Sprint(stringBuffer); _ = sqlStatement
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                PreLogUtil_Put(fmt.Sprint(this.SqlStrings.SQL_STATEMENT_LABEL) + sqlStatement, this.INIT_SQL, this.METHOD_GET_ROW)
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
+                PreLogUtil_Put(this.SqlStrings.SQL_STATEMENT_LABEL + sqlStatement, this.INIT_SQL, this.METHOD_GET_ROW)
             }
             var rset *ResultSet = this.ExecuteSQLStatement(sqlStatement); _ = rset
             var resultSetMetaData *ResultSetMetaData = rset.GetMetaData(); _ = resultSetMetaData
@@ -229,12 +231,12 @@ func (this *InitSql) GetRow(keysAndValues *HashMap) *HashMap {
                     var field string = rset.GetString(columnName); _ = field
                     result.Put(columnName, field)
                 }
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                     PreLogUtil_Put(this.ROW_VALUE_LABEL + fmt.Sprint(result), this.INIT_SQL, this.METHOD_GET_ROW)
                 }
                 tryControl1, tryResult1 = 1, result; return
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGERROR) {
                 PreLogUtil_Put(this.NO_RESULTS_IN_RESULT_SET, this.INIT_SQL, this.METHOD_GET_ROW)
             }
             tryControl1, tryResult1 = 1, nil; return
@@ -243,6 +245,7 @@ func (this *InitSql) GetRow(keysAndValues *HashMap) *HashMap {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -257,7 +260,7 @@ func (this *InitSql) UpdateWhere(key string, value string, updatedKeyValuePairs 
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGERROR) {
                 PreLogUtil_PutOE(this.FAILED_SQL_STATEMENT + fmt.Sprint(stringBuffer), this.INIT_SQL, this.METHOD_UPDATE_WHERE, e)
             }
                 }
@@ -287,7 +290,7 @@ func (this *InitSql) UpdateWhere(key string, value string, updatedKeyValuePairs 
             stringBuffer.Append(this.SqlStrings.CLOSE_QUOTE)
             var sqlStatement string = fmt.Sprint(stringBuffer); _ = sqlStatement
             this.ExecuteSQLStatement(sqlStatement)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 PreLogUtil_Put(this.SUCCESS_SQL_STATEMENT + sqlStatement, this.INIT_SQL, this.METHOD_UPDATE_WHERE)
             }
             return
@@ -307,7 +310,7 @@ func (this *InitSql) Insert(values IBasicArrayList) {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGERROR) {
                 PreLogUtil_PutOE(this.FAILED_SQL_STATEMENT + fmt.Sprint(stringBuffer), this.INIT_SQL, this.INSERT, e)
             }
                 }
@@ -323,7 +326,7 @@ func (this *InitSql) Insert(values IBasicArrayList) {
             stringBuffer.Append(this.INSERT_END)
             var sqlStatement string = fmt.Sprint(stringBuffer); _ = sqlStatement
             this.ExecuteSQLStatement(sqlStatement)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 PreLogUtil_Put(this.SUCCESS_SQL_STATEMENT + sqlStatement, this.INIT_SQL, this.INSERT)
             }
             return
@@ -340,6 +343,7 @@ func (this *InitSql) GetValue(value string) string {
         } else {
             return value
         }
+    panic("unreachable")
 }
 
 
@@ -369,6 +373,7 @@ func (this *InitSql) ExecuteSQLStatement(statement string) *ResultSet {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -420,8 +425,8 @@ func (this *InitSql) Initialize() {
                     }
                 }()
                 var jdbcDriver string = this.DatabaseConnectionInfoInterface.GetJdbcDriver(); _ = jdbcDriver
-                PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append("Loading DbConnnectionInfo: ").Append(reflect.TypeOf(this.DatabaseConnectionInfoInterface).String()).Append(" Driver: ").Append(jdbcDriver)), this.INIT_SQL, "initialize()")
-                Class_ForName(jdbcDriver).NewInstance()
+                PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append("Loading DbConnnectionInfo: ").Append(Java_ClassName(reflect.TypeOf(this.DatabaseConnectionInfoInterface))).Append(" Driver: ").Append(jdbcDriver)), this.INIT_SQL, "initialize()")
+                Java_ClassNewInstance(Class_ForName(jdbcDriver))
                 return
             }(); tryControl2 == 1 {
                 tryControl1 = 1; return

@@ -75,5 +75,6 @@ func (this *MotionEventFactory) GetInstance() IAllBinaryEventObject {
         } else {
             return NewMotionGestureEvent(this.Source, this.Id, func() *MotionGestureInput { value := any(input); if value == nil { var zero *MotionGestureInput; return zero }; return value.(*MotionGestureInput) }())
         }
+    panic("unreachable")
 }
 

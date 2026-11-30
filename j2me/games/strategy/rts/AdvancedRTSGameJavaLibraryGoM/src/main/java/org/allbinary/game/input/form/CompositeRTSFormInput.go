@@ -99,7 +99,7 @@ func (this *CompositeRTSFormInput) ProcessAtPoint(associatedRtsLayer ICollidable
 // throws Exception
 func (this *CompositeRTSFormInput) ProcessGameSpecific(associatedRtsLayer ICollidableDestroyableDamageableLayer, rtsPlayerLayerInterface RTSPlayerLayerInterface, layerManager IAllBinaryLayerManager, item IABCustomItem, index int) {
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-        this.LogUtil.PutF(fmt.Sprint(CommonLabels_GetInstance().INDEX_LABEL + index) + " > " + fmt.Sprint(this.ItemIndex[0]), this, commonStrings.PROCESS)
+        this.LogUtil.PutF(CommonLabels_GetInstance().INDEX_LABEL + fmt.Sprint(index) + " > " + fmt.Sprint(this.ItemIndex[0]), this, commonStrings.PROCESS)
         if this.IsStickyItemSelected() && associatedRtsLayer == CollidableDestroyableDamageableLayer_GetNullInstance() {
             if this.GetSelectedStickyItemIndex() <= this.ItemIndex[0] {
                 this.RtsFormInputArray[0].ProcessGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)

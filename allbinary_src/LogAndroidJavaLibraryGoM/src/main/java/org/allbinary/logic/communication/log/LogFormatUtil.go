@@ -144,5 +144,6 @@ func (this *LogFormatUtil) GetO(exception any) string {
         } else {
             return StringUtil_GetInstance().EMPTY_STRING
         }
+    panic("unreachable")
 }
 

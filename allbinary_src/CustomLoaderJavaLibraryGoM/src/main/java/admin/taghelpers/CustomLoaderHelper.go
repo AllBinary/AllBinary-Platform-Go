@@ -89,15 +89,16 @@ func (this *CustomLoaderHelper) GetWebappPath() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            tryControl1, tryResult1 = 1, nil; return
+            tryControl1, tryResult1 = 1, ""; return
                 }
             }()
-            tryControl1, tryResult1 = 1, org_Allbinary.Globals.URLGLOBALS.GetWebappPath(); return
+            tryControl1, tryResult1 = 1, URLGLOBALS_GetWebappPath(); return
             return
         }(); tryControl1 == 1 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -108,7 +109,7 @@ func (this *CustomLoaderHelper) SetWebappPath(path string) {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "setWebappPath()", e)
             }
                 }

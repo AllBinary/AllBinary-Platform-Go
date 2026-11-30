@@ -53,7 +53,13 @@ func NewCapitalEventHandlerFactory() *CapitalEventHandlerFactory {
 }
 
 
-func init() {
+func init() { CapitalEventHandlerFactory_StaticBlock1() }
+
+var CapitalEventHandlerFactory_StaticBlock1Done bool
+
+func CapitalEventHandlerFactory_StaticBlock1() {
+    if CapitalEventHandlerFactory_StaticBlock1Done { return }
+    CapitalEventHandlerFactory_StaticBlock1Done = true
         for index := int(len(CapitalEventHandlerFactory_CapitalEventHandlerArray) - 1); index >= 0; index-- {
             CapitalEventHandlerFactory_CapitalEventHandlerArray[index] = NewCapitalEventHandler()
         }

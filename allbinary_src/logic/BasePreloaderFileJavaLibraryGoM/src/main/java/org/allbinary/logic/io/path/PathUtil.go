@@ -117,6 +117,7 @@ func (this *PathUtil) IsValidStart(path string) bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 
@@ -130,12 +131,13 @@ func (this *PathUtil) IsValidEnd(path string) bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 
 func (this *PathUtil) AdjustStart(path string) string {
         if !this.IsValidStart(path) {
-            path = fmt.Sprint(this.AbPathData.SEPARATOR) + path
+            path = this.AbPathData.SEPARATOR + path
         }
         return path
 }
@@ -143,7 +145,7 @@ func (this *PathUtil) AdjustStart(path string) string {
 
 func (this *PathUtil) AdjustEnd(path string) string {
         if !this.IsValidEnd(path) {
-            path = path + fmt.Sprint(this.AbPathData.SEPARATOR)
+            path = path + this.AbPathData.SEPARATOR
         }
         return path
 }
@@ -176,5 +178,6 @@ func (this *PathUtil) RemoveNameFromPath(path string) IAbPath {
             var pathWithoutName string = path[0:endIndex]; _ = pathWithoutName
             return NewAbPath(pathWithoutName, StringUtil_GetInstance().EMPTY_STRING)
         }
+    panic("unreachable")
 }
 

@@ -142,5 +142,6 @@ func (this *DropCellPositionHistory) GetLayerInterface(cellPosition ICellPositio
         } else {
             return AllBinaryLayer_NULL_ALLBINARY_LAYER
         }
+    panic("unreachable")
 }
 

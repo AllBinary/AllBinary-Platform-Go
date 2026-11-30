@@ -51,7 +51,7 @@ type NoTemplateTransformInfoObjectConfig struct {
 type INoTemplateTransformInfoObjectConfig interface {
     ITransformInfoObjectConfig
     NoTemplateTransformInfoObjectConfig_() *NoTemplateTransformInfoObjectConfig
-    Generate(objectConfigDocument *Document) *Document
+    Generate(objectConfigDocument Document) Document
 }
 
 func (this *NoTemplateTransformInfoObjectConfig) NoTemplateTransformInfoObjectConfig_() *NoTemplateTransformInfoObjectConfig {
@@ -72,8 +72,8 @@ func NewNoTemplateTransformInfoObjectConfig(args ...any) *NoTemplateTransformInf
         if len(args) == 1 && Java_IsArg[TransformInfoInterface](args[0], pass) {
             return NewNoTemplateTransformInfoObjectConfig_1(Java_Arg[TransformInfoInterface](args[0]))
         }
-        if len(args) == 2 && Java_IsArg[TransformInfoInterface](args[0], pass) && Java_IsArg[*Document](args[1], pass) {
-            return NewNoTemplateTransformInfoObjectConfig_2(Java_Arg[TransformInfoInterface](args[0]), Java_Arg[*Document](args[1]))
+        if len(args) == 2 && Java_IsArg[TransformInfoInterface](args[0], pass) && Java_IsArg[Document](args[1], pass) {
+            return NewNoTemplateTransformInfoObjectConfig_2(Java_Arg[TransformInfoInterface](args[0]), Java_Arg[Document](args[1]))
         }
         if len(args) == 3 && Java_IsArg[TransformInfoInterface](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[string](args[2], pass) {
             return NewNoTemplateTransformInfoObjectConfig_3(Java_Arg[TransformInfoInterface](args[0]), Java_Arg[string](args[1]), Java_Arg[string](args[2]))
@@ -89,7 +89,7 @@ func NewNoTemplateTransformInfoObjectConfig_1(transformInfoInterface TransformIn
 }
 
 
-func NewNoTemplateTransformInfoObjectConfig_2(transformInfoInterface TransformInfoInterface, document *Document) *NoTemplateTransformInfoObjectConfig {
+func NewNoTemplateTransformInfoObjectConfig_2(transformInfoInterface TransformInfoInterface, document Document) *NoTemplateTransformInfoObjectConfig {
     this := &NoTemplateTransformInfoObjectConfig{}
         this.TransformInfoObjectConfig = *NewTransformInfoObjectConfig(transformInfoInterface, document)
         this.initFields()
@@ -108,22 +108,22 @@ func NewNoTemplateTransformInfoObjectConfig_3(transformInfoInterface TransformIn
 
 
 // throws Exception
-func (this *NoTemplateTransformInfoObjectConfig) Generate(objectConfigDocument *Document) *Document {
+func (this *NoTemplateTransformInfoObjectConfig) Generate(objectConfigDocument Document) Document {
         var docString string = XmlDocumentHelper_ToString(objectConfigDocument); _ = docString
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Initial ObjectConfig: " + docString, this, "generate()")
         }
         var storeName string = this.GetTransformInfoInterface().GetStoreName(); _ = storeName
         var viewName string = this.GetTransformInfoInterface().GetName(); _ = viewName
         var hashMap *HashMap = StdUtil_GetInstance().CreateHashMap(); _ = hashMap
         var VARKEY string = TransformInfoObjectConfigData_GetInstance().VARKEY; _ = VARKEY
-        hashMap.Put(VARKEY + fmt.Sprint(StoreFrontData_GetInstance().NAME), storeName)
-        hashMap.Put(VARKEY + fmt.Sprint(TransformInfoData_GetInstance().OWNER), viewName)
+        hashMap.Put(VARKEY + StoreFrontData_GetInstance().NAME, storeName)
+        hashMap.Put(VARKEY + TransformInfoData_GetInstance().OWNER, viewName)
         var pageName string = TransformTemplateCustomizerUtil_GetInstance().GetPageNameHack(this.GetTransformInfoInterface().GetName(), this.GetTransformInfoInterface().GetStoreName()); _ = pageName
-        hashMap.Put(VARKEY + fmt.Sprint(TransformInfoData_GetInstance().PARTIAL), pageName)
+        hashMap.Put(VARKEY + TransformInfoData_GetInstance().PARTIAL, pageName)
         var replace *Replace = NewReplace(hashMap); _ = replace
-        var newObjectConfigDocument *Document = DomDocumentHelper_Create(replace.All(docString)); _ = newObjectConfigDocument
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        var newObjectConfigDocument Document = DomDocumentHelper_Create(replace.All(docString)); _ = newObjectConfigDocument
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Final ObjectConfig: " + XmlDocumentHelper_ToString(newObjectConfigDocument), this, "generate()")
         }
         return newObjectConfigDocument

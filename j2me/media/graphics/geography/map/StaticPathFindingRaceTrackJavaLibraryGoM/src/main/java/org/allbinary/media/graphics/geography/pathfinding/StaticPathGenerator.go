@@ -121,5 +121,6 @@ func (this *StaticPathGenerator) CreateList(geographicMapInterface IBasicGeograp
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

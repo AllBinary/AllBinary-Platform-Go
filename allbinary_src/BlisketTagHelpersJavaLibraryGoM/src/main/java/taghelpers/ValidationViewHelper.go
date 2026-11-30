@@ -62,7 +62,7 @@ func NewValidationViewHelper(hashMap *HashMap, pageContext *PageContext) *Valida
         this.ViewHelper = *NewViewHelper(hashMap, pageContext)
         this.initFields()
         this.ViewInterface = func() ValidationComponentInterface { value := any(this.GetViewObject()); if value == nil { var zero ValidationComponentInterface; return zero }; return value.(ValidationComponentInterface) }()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPER) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPER) {
             this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
         }
     return this
@@ -75,13 +75,13 @@ func (this *ValidationViewHelper) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPER) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPER) {
                 this.LogUtil.PutF("Started", this, this.CommonStrings.IS_VALID)
             }
             tryControl1, tryResult1 = 1, this.ViewInterface.IsValid(); return
@@ -90,6 +90,7 @@ func (this *ValidationViewHelper) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -99,7 +100,7 @@ func (this *ValidationViewHelper) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Unknown Validation Error"; return
@@ -111,16 +112,17 @@ func (this *ValidationViewHelper) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *ValidationViewHelper) ToValidationInfoDoc() *Document {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Document) {
+func (this *ValidationViewHelper) ToValidationInfoDoc() Document {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Document) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "toValidationInfoDoc()", e)
             }
             tryControl1, tryResult1 = 1, nil; return
@@ -132,16 +134,17 @@ func (this *ValidationViewHelper) ToValidationInfoDoc() *Document {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *ValidationViewHelper) ToValidationInfoNode(document *Document) *Node {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Node) {
+func (this *ValidationViewHelper) ToValidationInfoNode(document Document) Node {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Node) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "toValidationInfoNode()", e)
             }
             tryControl1, tryResult1 = 1, nil; return
@@ -153,5 +156,6 @@ func (this *ValidationViewHelper) ToValidationInfoNode(document *Document) *Node
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

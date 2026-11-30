@@ -89,6 +89,7 @@ func (this *PCGameInputMapping) IsDelete(input IInput) bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

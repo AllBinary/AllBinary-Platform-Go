@@ -56,7 +56,7 @@ type ITitleView interface {
     GetTitle() string
     GetFormData(hashMap *HashMap)
     ToHashMap() *HashMap
-    ToXmlNode(document *Document) *Node
+    ToXmlNode(document Document) Node
 }
 
 func (this *TitleView) TitleView_() *TitleView {
@@ -80,8 +80,8 @@ func NewTitleView(args ...any) *TitleView {
         if len(args) == 0 {
             return NewTitleView_1()
         }
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewTitleView_2(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewTitleView_2(Java_Arg[Node](args[0]))
         }
         if len(args) == 1 && Java_IsArg[*HashMap](args[0], pass) {
             return NewTitleView_3(Java_Arg[*HashMap](args[0]))
@@ -97,16 +97,16 @@ func NewTitleView_1() *TitleView {
 }
 
 
-func NewTitleView_2(node *Node) *TitleView {
+func NewTitleView_2(node Node) *TitleView {
     this := &TitleView{}
     this.initFields()
-        var titleTextNode *Node = DomSearchHelper_GetNode(TitleData_GetInstance().TEXT, node.GetChildNodes()); _ = titleTextNode
-        var valueNode *Node = DomSearchHelper_GetNode(DomData_VALUE, titleTextNode.GetChildNodes()); _ = valueNode
+        var titleTextNode Node = DomSearchHelper_GetNode(TitleData_GetInstance().TEXT, node.GetChildNodes()); _ = titleTextNode
+        var valueNode Node = DomSearchHelper_GetNode(DomData_VALUE, titleTextNode.GetChildNodes()); _ = valueNode
         this.Title = DomNodeHelper_GetTextNodeValue(valueNode)
         if StringValidationUtil_GetInstance().IsEmpty(this.Title) {
             this.Title = TitleView_NAME
         }
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Title: " + this.GetTitle(), this, "Consructor()")
         }
     return this
@@ -116,7 +116,7 @@ func NewTitleView_2(node *Node) *TitleView {
 func NewTitleView_3(hashMap *HashMap) *TitleView {
     this := &TitleView{}
     this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("HashMap: " + fmt.Sprint(hashMap), this, this.CommonStrings.CONSTRUCTOR)
         }
         this.GetFormData(hashMap)
@@ -145,9 +145,9 @@ func (this *TitleView) ToHashMap() *HashMap {
 
 
 // throws Exception
-func (this *TitleView) ToXmlNode(document *Document) *Node {
+func (this *TitleView) ToXmlNode(document Document) Node {
         var hashMap *HashMap = this.ToHashMap(); _ = hashMap
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("TitleView HashMap: " + fmt.Sprint(hashMap), this, "toXmlNode()")
         }
         return ModDomHelper_CreateNameValueNodes(document, TitleData_GetInstance().NAME, hashMap)

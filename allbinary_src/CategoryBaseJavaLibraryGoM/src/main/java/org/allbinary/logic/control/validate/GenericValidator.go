@@ -55,12 +55,12 @@ func NewGenericValidator() *GenericValidator {
 }
 
 
-func (this *GenericValidator) ToValidationInfoDoc() *Document {
+func (this *GenericValidator) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *GenericValidator) ToValidationInfoNode(document *Document) *Node {
+func (this *GenericValidator) ToValidationInfoNode(document Document) Node {
         return nil
 }
 

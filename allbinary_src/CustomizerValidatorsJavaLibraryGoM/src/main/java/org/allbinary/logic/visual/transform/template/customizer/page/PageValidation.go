@@ -65,8 +65,8 @@ func NewPageValidation(args ...any) *PageValidation {
         if len(args) == 0 {
             return NewPageValidation_1()
         }
-        if len(args) == 1 && Java_IsArg[*Document](args[0], pass) {
-            return NewPageValidation_2(Java_Arg[*Document](args[0]))
+        if len(args) == 1 && Java_IsArg[Document](args[0], pass) {
+            return NewPageValidation_2(Java_Arg[Document](args[0]))
         }
         if len(args) == 1 && Java_IsArg[*HashMap](args[0], pass) {
             return NewPageValidation_3(Java_Arg[*HashMap](args[0]))
@@ -83,11 +83,11 @@ func NewPageValidation_1() *PageValidation {
 }
 
 
-func NewPageValidation_2(document *Document) *PageValidation {
+func NewPageValidation_2(document Document) *PageValidation {
     this := &PageValidation{}
     this.Validation = *NewValidation()
     this.initFields()
-        var node *Node = DomSearchHelper_GetNode(TitleData_GetInstance().NAME, document.GetElementsByTagName(PageData_GetInstance().NAME)); _ = node
+        var node Node = DomSearchHelper_GetNode(TitleData_GetInstance().NAME, document.GetElementsByTagName(PageData_GetInstance().NAME)); _ = node
         this.Title = NewTitleValidation(node)
     return this
 }
@@ -113,20 +113,20 @@ func (this *PageValidation) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put("Failed to validate form", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
             var valid bool = true; _ = valid
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("PageValidation", this, this.CommonStrings.IS_VALID)
             }
             if !this.Title.IsValid() {
                 valid = false
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("PageValidation: " + fmt.Sprint(valid), this, this.CommonStrings.IS_VALID)
             }
             tryControl1, tryResult1 = 1, valid; return
@@ -135,6 +135,7 @@ func (this *PageValidation) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -144,7 +145,7 @@ func (this *PageValidation) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put("Failed to generate validation error info", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Validating Form"; return
@@ -160,22 +161,23 @@ func (this *PageValidation) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *PageValidation) ToValidationInfoDoc() *Document {
+func (this *PageValidation) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *PageValidation) ToValidationInfoNode(document *Document) *Node {
+func (this *PageValidation) ToValidationInfoNode(document Document) Node {
         return nil
 }
 
 
 // throws Exception
-func (this *PageValidation) ToXmlNode(document *Document) *Node {
-        var node *Node = document.CreateElement(PageData_GetInstance().NAME); _ = node
+func (this *PageValidation) ToXmlNode(document Document) Node {
+        var node Node = document.CreateElement(PageData_GetInstance().NAME); _ = node
         node.AppendChild(this.Title.ToXmlNode(document))
         return node
 }

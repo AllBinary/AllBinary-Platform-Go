@@ -97,7 +97,7 @@ func (this *SpriteSplitterUtil) Process(imageProcessorInput *ImageProcessorInput
                 this.LogUtil.PutF("Processing Individual Cells columns: " + fmt.Sprint(columns) + " rows: " + fmt.Sprint(rows), this, this.CommonStrings.RUN)
                 this.LogUtil.PutF("Processing Individual Cells cellHeight: " + fmt.Sprint(cellHeight) + " cellWidth: " + fmt.Sprint(cellWidth), this, this.CommonStrings.RUN)
                 var imageUtil *ImageUtil = ImageUtil_GetInstance(); _ = imageUtil
-                var nameEnding string = nil; _ = nameEnding
+                var nameEnding string = ""; _ = nameEnding
                 var x int = 0; _ = x
                 var y int = 0; _ = y
                 for index2 := int(0); index2 < rows; index2++ {
@@ -137,7 +137,7 @@ func (this *SpriteSplitterUtil) Process(imageProcessorInput *ImageProcessorInput
                 var rows int = totalFrames2; _ = rows
                 generatedBufferedImageArray = func() [][]*BufferedImage { array := make([][]*BufferedImage, rows); for index := range array { array[index] = make([]*BufferedImage, columns) }; return array }()
                 this.LogUtil.PutF("Processing Individual Cells for each Direction", this, this.CommonStrings.RUN)
-                var nameEnding string = nil; _ = nameEnding
+                var nameEnding string = ""; _ = nameEnding
                 var x int = 0; _ = x
                 var y int = 0; _ = y
                 for index2 := int(0); index2 < rows; index2++ {

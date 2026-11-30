@@ -73,7 +73,7 @@ func (this *AbContext) initFields() {
 func NewAbContext(propertiesHashMap *HashMap, pageContext *PageContext) *AbContext {
     this := &AbContext{}
     this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Properties HashMap: " + fmt.Sprint(propertiesHashMap), this, this.CommonStrings.CONSTRUCTOR)
         }
         this.PropertiesHashMap = propertiesHashMap

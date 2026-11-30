@@ -49,7 +49,7 @@ type PathFindingNodeCostInfo struct {
     TotalCostP int64
 }
 
-// Implements Comparable[*PathFindingNodeCostInfo]
+// Implements Comparable
 
 
 func (this *PathFindingNodeCostInfo) initFields() {
@@ -111,7 +111,7 @@ func (this *PathFindingNodeCostInfo) CompareTo(pathFindingNodeCostInfo *PathFind
 
 func (this *PathFindingNodeCostInfo) ToString() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-        stringBuffer.Append(reflect.TypeOf(this).String())
+        stringBuffer.Append(Java_ClassName(reflect.TypeOf(this)))
         stringBuffer.Append(CommonLabels_GetInstance().COLON_SEP)
         stringBuffer.Append("CostFromStart: ")
         stringBuffer.Appendlong(this.CostFromStartP)

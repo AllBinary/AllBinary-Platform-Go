@@ -69,7 +69,7 @@ func (this *EditThemeValidationView) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to validate", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -83,10 +83,10 @@ func (this *EditThemeValidationView) IsValid() bool {
             this.ValidationInterface = NewStoreThemeCategoryPathValidationView(func() StoreThemeCategoryInterface { value := any(storeThemeCategoryInterface); if value == nil { var zero StoreThemeCategoryInterface; return zero }; return value.(StoreThemeCategoryInterface) }())
             isValid = this.ValidationInterface.IsValid()
             var domNodeInterface DomNodeInterface = func() DomNodeInterface { value := any(this.ValidationInterface); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }(); _ = domNodeInterface
-            var document *Document = DomDocumentHelper_Create(); _ = document
+            var document Document = DomDocumentHelper_Create(); _ = document
             document.AppendChild(domNodeInterface.ToXmlNode(document))
             var documentString string = XmlDocumentHelper_ToString(document); _ = documentString
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.PutF("Setting Data: " + documentString, this, this.CommonStrings.CONSTRUCTOR)
             }
             this.GetTransformInfoInterface().SetData(documentString)
@@ -96,6 +96,7 @@ func (this *EditThemeValidationView) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -105,7 +106,7 @@ func (this *EditThemeValidationView) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to generate validation error info", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Getting Validation Info"; return
@@ -119,15 +120,16 @@ func (this *EditThemeValidationView) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *EditThemeValidationView) ToValidationInfoDoc() *Document {
+func (this *EditThemeValidationView) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *EditThemeValidationView) ToValidationInfoNode(document *Document) *Node {
+func (this *EditThemeValidationView) ToValidationInfoNode(document Document) Node {
         return nil
 }
 

@@ -60,10 +60,21 @@ func NewImageTool() *ImageTool {
 
 
 func ImageTool_Main(args []string) {
-        java_Awt.EventQueue.InvokeLater(/* Java anonymous class body: implement it as a named type
-            
+        EventQueue_InvokeLater(NewImageTool_Anonymous1(NewARunnable()))
+}
 
-        func (this *ImageTool) Run() {
+// Java anonymous class body: new ARunnable() { ... }
+type ImageTool_Anonymous1 struct {
+    ARunnable
+}
+
+func NewImageTool_Anonymous1(base *ARunnable) *ImageTool_Anonymous1 {
+    this := &ImageTool_Anonymous1{}
+    this.ARunnable = *base
+    return this
+}
+
+        func (this *ImageTool_Anonymous1) Run() {
                 var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
                 var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
                 if tryControl1 := func() (tryControl1 int) {
@@ -81,6 +92,4 @@ func ImageTool_Main(args []string) {
                     return
                 }
         }
-*/ NewARunnable())
-}
 

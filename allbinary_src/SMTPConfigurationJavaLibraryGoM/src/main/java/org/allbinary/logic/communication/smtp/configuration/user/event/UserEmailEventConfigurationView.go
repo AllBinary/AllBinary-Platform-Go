@@ -59,8 +59,8 @@ func (this *UserEmailEventConfigurationView) initFields() {
 // Java overloads of new UserEmailEventConfigurationView
 func NewUserEmailEventConfigurationView(args ...any) *UserEmailEventConfigurationView {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewUserEmailEventConfigurationView_1(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewUserEmailEventConfigurationView_1(Java_Arg[Node](args[0]))
         }
         if len(args) == 1 && Java_IsArg[UserEmailEventConfigurationInterface](args[0], pass) {
             return NewUserEmailEventConfigurationView_2(Java_Arg[UserEmailEventConfigurationInterface](args[0]))
@@ -68,10 +68,10 @@ func NewUserEmailEventConfigurationView(args ...any) *UserEmailEventConfiguratio
     }
     panic("No Java overload of new UserEmailEventConfigurationView for the arguments")
 }
-func NewUserEmailEventConfigurationView_1(node *Node) *UserEmailEventConfigurationView {
+func NewUserEmailEventConfigurationView_1(node Node) *UserEmailEventConfigurationView {
     this := &UserEmailEventConfigurationView{}
     this.initFields()
-        var childNodeList *NodeList = node.GetChildNodes(); _ = childNodeList
+        var childNodeList NodeList = node.GetChildNodes(); _ = childNodeList
         var hashMap *HashMap = StdUtil_GetInstance().CreateHashMap(); _ = hashMap
         var name string = DomNodeHelper_GetTextNodeValue(UserEmailEventConfigurationData_NAME, childNodeList); _ = name
         hashMap.Put(UserEmailEventConfigurationData_NAME, name)
@@ -91,10 +91,10 @@ func NewUserEmailEventConfigurationView_2(userEmailEventConfigurationInterface U
 
 
 // throws Exception
-func (this *UserEmailEventConfigurationView) ToXmlNode(document *Document) *Node {
+func (this *UserEmailEventConfigurationView) ToXmlNode(document Document) Node {
         var userEmailEventConfigurationMapping *UserEmailEventConfigurationMapping = NewUserEmailEventConfigurationMapping(this.GetUserEmailEventConfigurationInterface()); _ = userEmailEventConfigurationMapping
         var hashMap *HashMap = userEmailEventConfigurationMapping.ToHashMap(); _ = hashMap
-        var node *Node = ModDomHelper_CreateNameValueNodes(document, UserEmailEventConfigurationData_NAME, hashMap); _ = node
+        var node Node = ModDomHelper_CreateNameValueNodes(document, UserEmailEventConfigurationData_NAME, hashMap); _ = node
         return node
 }
 

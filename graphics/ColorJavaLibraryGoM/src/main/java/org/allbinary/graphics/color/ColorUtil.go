@@ -59,7 +59,7 @@ func ColorUtil_GetInstance() *ColorUtil {
 
 
 func (this *ColorUtil) IsGreyishOrWhiteLike(color *Color) bool {
-        if max(color.GetRed() - color.GetGreen(), -(color.GetRed() - color.GetGreen())) > 20 || max(color.GetRed() - color.GetBlue(), -(color.GetRed() - color.GetBlue())) > 20 || max(color.GetGreen() - color.GetBlue(), -(color.GetGreen() - color.GetBlue())) > 20 {
+        if max(Color_GetRed() - Color_GetGreen(), -(Color_GetRed() - Color_GetGreen())) > 20 || max(Color_GetRed() - Color_GetBlue(), -(Color_GetRed() - Color_GetBlue())) > 20 || max(Color_GetGreen() - Color_GetBlue(), -(Color_GetGreen() - Color_GetBlue())) > 20 {
             return false
         }
         return true
@@ -67,7 +67,7 @@ func (this *ColorUtil) IsGreyishOrWhiteLike(color *Color) bool {
 
 
 func (this *ColorUtil) IsDark(color *Color) bool {
-        if color.GetRed() < 0x77 && color.GetRed() < 0x77 && color.GetRed() < 0x77 {
+        if Color_GetRed() < 0x77 && Color_GetRed() < 0x77 && Color_GetRed() < 0x77 {
             return true
         }
         return false

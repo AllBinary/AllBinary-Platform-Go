@@ -75,7 +75,7 @@ func NewBufferedGameCanvasPaintHelper(gameCanvas IAllBinaryGameCanvas) *Buffered
 
 func (this *BufferedGameCanvasPaintHelper) Process() {
         var myCanvas IMyCanvas = (func() IMyCanvas { value := any(this.GameCanvas); if value == nil { var zero IMyCanvas; return zero }; return value.(IMyCanvas) }()); _ = myCanvas
-        myCanvas.Draw(this.OffScreenImage[this.CircularIndexUtil.GetIndex()].GetGraphics())
+        myCanvas.Draw_Java(this.OffScreenImage[this.CircularIndexUtil.GetIndex()].GetGraphics())
         this.CircularIndexUtil.Next()
         this.DrawCircularIndexUtil.Next()
 }

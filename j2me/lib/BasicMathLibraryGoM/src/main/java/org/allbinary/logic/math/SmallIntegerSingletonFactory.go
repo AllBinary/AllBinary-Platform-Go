@@ -102,6 +102,7 @@ func (this *SmallIntegerSingletonFactory) GetMinAllowed() int {
                 return 23
             }
         }
+    panic("unreachable")
 }
 
 

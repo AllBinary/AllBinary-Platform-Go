@@ -61,7 +61,7 @@ func NewStoreCategoryFactory(transformInfoInterface TransformInfoInterface) *Sto
     this := &StoreCategoryFactory{}
     this.CategoryAbstractFactory = *NewCategoryAbstractFactory()
     this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().CATEGORY) {
             this.LogUtil.PutF(this.CommonStrings.START, this, "StoreCategoryFactory(TransformInfoInterface transformInfoInterface)")
         }
         this.TransformInfoInterface = transformInfoInterface
@@ -75,7 +75,7 @@ func (this *StoreCategoryFactory) GetRootInstance_1() CategoryInterface {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().ENTITYFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().ENTITYFACTORYERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "getInstance(String, int)", e)
             }
             tryControl1, tryResult1 = 1, nil; return
@@ -88,6 +88,7 @@ func (this *StoreCategoryFactory) GetRootInstance_1() CategoryInterface {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 // Java overloads of StoreCategoryFactory.getRootInstance
@@ -100,7 +101,7 @@ func (this *StoreCategoryFactory) GetRootInstance(args ...any) CategoryInterface
             return this.GetRootInstance_2(Java_Arg[IAbPath](args[0]))
         }
     }
-    panic("No Java overload of StoreCategoryFactory.getRootInstance for the arguments")
+    return this.CategoryAbstractFactory.GetRootInstance(args...)
 }
 
 
@@ -110,7 +111,7 @@ func (this *StoreCategoryFactory) GetRootInstance_2(categoryPath IAbPath) Catego
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().ENTITYFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().ENTITYFACTORYERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "getInstance(String, int)", e)
             }
             tryControl1, tryResult1 = 1, nil; return
@@ -124,16 +125,17 @@ func (this *StoreCategoryFactory) GetRootInstance_2(categoryPath IAbPath) Catego
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *StoreCategoryFactory) GetRootInstanceFromNode(node *Node) CategoryInterface {
+func (this *StoreCategoryFactory) GetRootInstanceFromNode(node Node) CategoryInterface {
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 CategoryInterface) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().ENTITYFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().ENTITYFACTORYERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "getInstance(String, int)", e)
             }
             tryControl1, tryResult1 = 1, nil; return
@@ -148,5 +150,6 @@ func (this *StoreCategoryFactory) GetRootInstanceFromNode(node *Node) CategoryIn
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

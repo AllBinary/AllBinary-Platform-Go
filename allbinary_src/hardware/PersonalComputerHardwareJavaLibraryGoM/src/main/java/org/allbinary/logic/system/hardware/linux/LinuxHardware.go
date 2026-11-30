@@ -215,7 +215,7 @@ func (this *LinuxHardware) Init_2(lineNumberReader *LineNumberReader, filePath s
                     componentData.Append(CommonSeps_GetInstance().NEW_LINE)
                     nextLine = lineNumberReader.ReadLine()
                     var componentType string = PCComponentFactory_GetInstance().GetComponentType(nextLine); _ = componentType
-                    for true {
+                    for {
                         componentData.Append(nextLine)
                         componentData.Append(CommonSeps_GetInstance().NEW_LINE)
                         nextLine = lineNumberReader.ReadLine()

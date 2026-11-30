@@ -82,5 +82,6 @@ func (this *GameOptionsFormFactory) Init(commandListener CommandListener, title 
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

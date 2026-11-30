@@ -63,12 +63,12 @@ func NewMyFontProcessor() *MyFontProcessor {
 }
 
 
-func MyFontProcessor_DefaultCharWidth(font *Font) int {
+func MyFontProcessor_DefaultCharWidth(font IFont) int {
         return font.CharWidth('C')
 }
 
 
-func MyFontProcessor_DefaultStringWidth(font *Font, size int) int {
+func MyFontProcessor_DefaultStringWidth(font IFont, size int) int {
         return MyFontProcessor_DefaultCharWidth(font) * size
 }
 

@@ -67,5 +67,6 @@ func (this *TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory
         } else {
             return false
         }
+    panic("unreachable")
 }
 

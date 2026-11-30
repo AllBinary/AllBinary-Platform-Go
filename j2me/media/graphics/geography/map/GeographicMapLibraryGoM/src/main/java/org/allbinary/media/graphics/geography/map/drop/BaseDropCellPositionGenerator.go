@@ -68,7 +68,7 @@ func NewBaseDropCellPositionGenerator() *BaseDropCellPositionGenerator {
 
 
 func (this *BaseDropCellPositionGenerator) GetName() string {
-        return reflect.TypeOf(this).String()
+        return Java_ClassName(reflect.TypeOf(this))
 }
 
 

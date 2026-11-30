@@ -98,26 +98,26 @@ func (this *HtmlInput) ToString() string {
         var attributeKeys []any = this.OtherAttributes.KeySet().ToArray(); _ = attributeKeys
         var attributeSize int = len(attributeKeys); _ = attributeSize
         result = this.Before
-        result += this.STARTINPUT
-        result += this.TYPE
-        result += this.Type
+        result += fmt.Sprint(this.STARTINPUT)
+        result += fmt.Sprint(this.TYPE)
+        result += fmt.Sprint(this.Type)
         result += "\" "
-        result += this.NAME
-        result += this.Name
+        result += fmt.Sprint(this.NAME)
+        result += fmt.Sprint(this.Name)
         result += "\" "
         for i := int(0); i < attributeSize; i++ {
             var key string = func() string { value := any(attributeKeys[i]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = key
             var value string = func() string { value := any(this.OtherAttributes.Get(key)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = value
             if value != "" && strings.Compare(value, stringUtil.EMPTY_STRING) != 0 {
-                result += key
+                result += fmt.Sprint(key)
                 result += "=\""
-                result += value
+                result += fmt.Sprint(value)
                 result += "\" "
             }
         }
-        result += this.END
-        result += this.ENDINPUT
-        result += this.After
+        result += fmt.Sprint(this.END)
+        result += fmt.Sprint(this.ENDINPUT)
+        result += fmt.Sprint(this.After)
         return result
 }
 

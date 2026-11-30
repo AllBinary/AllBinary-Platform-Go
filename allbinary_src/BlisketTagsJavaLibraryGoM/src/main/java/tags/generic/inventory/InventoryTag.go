@@ -71,7 +71,7 @@ func (this *InventoryTag) Search() {
             panic(e)
                 }
             }()
-            var anyType any = NewInventoryHelperFactory().GetInstance(this.GetPropertiesHashMap(), this.PageContext); _ = anyType
+            var anyType any = InventoryHelperFactory_GetInstance(this.GetPropertiesHashMap(), this.PageContext); _ = anyType
             var addressHelperClass reflect.Type = reflect.TypeOf(anyType); _ = addressHelperClass
             var method *Method = addressHelperClass.GetMethod("search", nil); _ = method
             var result string = func() string { value := any(method.Invoke(anyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
@@ -93,7 +93,7 @@ func (this *InventoryTag) ViewSummary() {
             panic(e)
                 }
             }()
-            var anyType any = NewInventoryHelperFactory().GetInstance(this.GetPropertiesHashMap(), this.PageContext); _ = anyType
+            var anyType any = InventoryHelperFactory_GetInstance(this.GetPropertiesHashMap(), this.PageContext); _ = anyType
             var helperClass reflect.Type = reflect.TypeOf(anyType); _ = helperClass
             var method *Method = helperClass.GetMethod("viewSummary", nil); _ = method
             var result string = func() string { value := any(method.Invoke(anyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
@@ -117,17 +117,17 @@ func (this *InventoryTag) DoStartTag() int {
                 }
             }()
             if this.GetCommand() != "" {
-                if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.SEARCH) == 0 {
+                if strings.Compare(this.GetCommand(), GLOBALS2_SEARCH) == 0 {
                     this.SetName("Basic Search Inventory View")
                     this.SetObjectFile("views.generic.inventory.AutoSearchValidationInventoryView")
                     this.Search()
                     tryControl1, tryResult1 = 1, StoreValidationTransformTag_EVAL_BODY_INCLUDE; return
-                } else if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.VIEWSUMMARY) == 0 {
+                } else if strings.Compare(this.GetCommand(), GLOBALS2_VIEWSUMMARY) == 0 {
                     this.SetName("Basic Inventory View")
                     this.SetObjectFile("views.generic.inventory.AutoValidationInventoryView")
                     this.ViewSummary()
                     tryControl1, tryResult1 = 1, StoreValidationTransformTag_EVAL_BODY_INCLUDE; return
-                } else if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.VIEW) == 0 {
+                } else if strings.Compare(this.GetCommand(), GLOBALS2_VIEW) == 0 {
                     this.SetName("Basic Inventory View")
                     this.SetObjectFile("views.generic.inventory.AutoValidationInventoryView")
                     tryControl1, tryResult1 = 1, this.StoreValidationTransformTag.DoStartTag(); return
@@ -141,5 +141,6 @@ func (this *InventoryTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

@@ -75,7 +75,7 @@ func (this *MusicManager) initFields() {
 func NewMusicManager(musicServiceClass reflect.Type, songList IBasicArrayList) *MusicManager {
     this := &MusicManager{}
     this.initFields()
-        PreLogUtil_Put(this.CommonStateStrings.CONTEXT + this.ResourceUtil.GetContext(), this, this.CommonStrings.CONSTRUCTOR)
+        PreLogUtil_Put(this.CommonStateStrings.CONTEXT + fmt.Sprint(this.ResourceUtil.GetContext()), this, this.CommonStrings.CONSTRUCTOR)
         this.MusicServiceClass = musicServiceClass
         this.CurrentIntent = NewIntent(this.ResourceUtil.GetContext(), musicServiceClass)
         this.SongList = songList
@@ -108,7 +108,7 @@ func (this *MusicManager) Process() {
             return
         }
         if this.TimeDelayHelper2.IsTime(this.GameTickTimeDelayHelper.StartTime) {
-            if this.AndroidServicesUtil.IsServiceRunning(this.MusicServiceClass.String()) {
+            if this.AndroidServicesUtil.IsServiceRunning(Java_ClassName(this.MusicServiceClass)) {
             } else {
                 this.StartNewSong()
             }
@@ -135,7 +135,7 @@ func (this *MusicManager) StartNewSong() {
             if this.CurrentSongSound != nil {
                 resource = this.CurrentSongSound.GetResource()
             }
-            PreLogUtil_PutOE(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + resource, this, this.CommonStrings.PROCESS, e)
+            PreLogUtil_PutOE(this.CommonStrings.EXCEPTION_LABEL + resource, this, this.CommonStrings.PROCESS, e)
                 }
             }()
             this.ResourceUtil.GetContext().StopService(this.CurrentIntent)
@@ -174,7 +174,7 @@ func MusicManager_Pause(activity *Activity, musicServiceClass reflect.Type) {
 
 
 func MusicManager_Resume(activity *Activity, musicServiceClass reflect.Type) {
-        if AndroidServicesUtil_GetInstance().IsServiceRunning(musicServiceClass.String()) {
+        if AndroidServicesUtil_GetInstance().IsServiceRunning(Java_ClassName(musicServiceClass)) {
             var commonStateStrings *CommonStateStrings = CommonStateStrings_GetInstance(); _ = commonStateStrings
             var musicResumeIntent *Intent = NewIntent(activity, musicServiceClass); _ = musicResumeIntent
             musicResumeIntent.PutExtra(commonStateStrings.ON_START_COMMAND, 2)

@@ -104,20 +104,14 @@ func NewBasicTextJDialog_2(text string) *BasicTextJDialog {
 func (this *BasicTextJDialog) InitComponents() {
         this.JButton1 = NewJButton()
         this.TextJLabel = NewJLabel()
-        this.SetDefaultCloseOperation(javax_Swing.WindowConstants.DISPOSE_ON_CLOSE)
+        this.SetDefaultCloseOperation(WindowConstants_DISPOSE_ON_CLOSE)
         this.JButton1.SetText("OK")
-        this.JButton1.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *BasicTextJDialog) ActionPerformed(evt *ActionEvent) {
-                this.JButton1ActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.JButton1.AddActionListener(NewBasicTextJDialog_Anonymous1(this, NewActionListener()))
         this.TextJLabel.SetText("No Text Set")
         var layout *GroupLayout = NewGroupLayout(this.GetContentPane()); _ = layout
         this.GetContentPane().SetLayout(layout)
-        layout.SetHorizontalGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGroup(layout.CreateSequentialGroup().AddGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGroup(layout.CreateSequentialGroup().AddGap(80, 80, 80).AddComponent(this.JButton1)).AddGroup(layout.CreateSequentialGroup().AddContainerGap().AddComponent(this.TextJLabel, javax_Swing.GroupLayout.DEFAULT_SIZE, 184, Short_MAX_VALUE))).AddContainerGap()))
-        layout.SetVerticalGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGroup(layout.CreateSequentialGroup().AddGap(20, 20, 20).AddComponent(this.TextJLabel, javax_Swing.GroupLayout.PREFERRED_SIZE, 20, javax_Swing.GroupLayout.PREFERRED_SIZE).AddGap(30, 30, 30).AddComponent(this.JButton1)))
+        layout.SetHorizontalGroup(layout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGroup(layout.CreateSequentialGroup().AddGroup(layout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGroup(layout.CreateSequentialGroup().AddGap(80, 80, 80).AddComponent(this.JButton1)).AddGroup(layout.CreateSequentialGroup().AddContainerGap().AddComponent(this.TextJLabel, GroupLayout_DEFAULT_SIZE, 184, Short_MAX_VALUE))).AddContainerGap()))
+        layout.SetVerticalGroup(layout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGroup(layout.CreateSequentialGroup().AddGap(20, 20, 20).AddComponent(this.TextJLabel, GroupLayout_PREFERRED_SIZE, 20, GroupLayout_PREFERRED_SIZE).AddGap(30, 30, 30).AddComponent(this.JButton1)))
         this.Pack()
 }
 
@@ -131,12 +125,40 @@ func (this *BasicTextJDialog) JButton1ActionPerformed(evt *ActionEvent) {
 
 
 func BasicTextJDialog_Main(args []string) {
-        java_Awt.EventQueue.InvokeLater(/* Java anonymous class body: implement it as a named type
-            
+        EventQueue_InvokeLater(NewBasicTextJDialog_Anonymous2(NewARunnable()))
+}
 
-        func (this *BasicTextJDialog) Run() {
+// Java anonymous class body: new ActionListener() { ... }
+type BasicTextJDialog_Anonymous1 struct {
+    ActionListener
+    Outer *BasicTextJDialog
+}
+
+func NewBasicTextJDialog_Anonymous1(outer *BasicTextJDialog, base *ActionListener) *BasicTextJDialog_Anonymous1 {
+    this := &BasicTextJDialog_Anonymous1{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *BasicTextJDialog_Anonymous1) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.JButton1ActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ARunnable() { ... }
+type BasicTextJDialog_Anonymous2 struct {
+    ARunnable
+}
+
+func NewBasicTextJDialog_Anonymous2(base *ARunnable) *BasicTextJDialog_Anonymous2 {
+    this := &BasicTextJDialog_Anonymous2{}
+    this.ARunnable = *base
+    return this
+}
+
+        func (this *BasicTextJDialog_Anonymous2) Run() {
                 NewBasicTextJDialog(NewJFrame(), true, "Test").SetVisible(true)
         }
-*/ NewARunnable())
-}
 

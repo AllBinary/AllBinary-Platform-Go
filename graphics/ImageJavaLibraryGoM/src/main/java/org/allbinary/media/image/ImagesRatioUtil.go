@@ -109,7 +109,7 @@ func (this *ImagesRatioUtil) Fudge_1(bufferedImage *BufferedImage, ratio float64
             point.Y = (newHeight - bufferedImage.GetHeight()) / 2
         }
         var commonLabels *CommonLabels = CommonLabels_GetInstance(); _ = commonLabels
-        this.LogUtil.PutF(fmt.Sprint(commonLabels.WIDTH_LABEL + bufferedImage.GetWidth()) + " newWidth: " + fmt.Sprint(newWidth) + fmt.Sprint(commonLabels.HEIGHT_LABEL) + fmt.Sprint(bufferedImage.GetHeight()) + " newHeight: " + fmt.Sprint(newHeight) + " needed ratio: " + fmt.Sprint((float64(newWidth) / float64(newHeight))), this, "fudge")
+        this.LogUtil.PutF(commonLabels.WIDTH_LABEL + fmt.Sprint(bufferedImage.GetWidth()) + " newWidth: " + fmt.Sprint(newWidth) + commonLabels.HEIGHT_LABEL + fmt.Sprint(bufferedImage.GetHeight()) + " newHeight: " + fmt.Sprint(newHeight) + " needed ratio: " + fmt.Sprint((float64(newWidth) / float64(newHeight))), this, "fudge")
         var newBufferedImage *BufferedImage = this.ImageUtil.Create(newWidth, newHeight); _ = newBufferedImage
         var g *Graphics2D = newBufferedImage.CreateGraphics(); _ = g
         if point.X > 0 {

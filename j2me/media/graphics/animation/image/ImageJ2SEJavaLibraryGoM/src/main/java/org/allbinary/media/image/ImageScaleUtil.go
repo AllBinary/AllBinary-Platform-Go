@@ -83,7 +83,7 @@ func (this *ImageScaleUtil) CreateImage3(imageCache IImageCache, originalImage I
         var scaleY float32 = scaleNominatorY / scaleDenominatorY; _ = scaleY
         var image IImage; _ = image
         if cached {
-            image = imageCache.Get(reflect.TypeOf(this).String(), int((float32(width) * scaleX)), int((float32(height) * scaleY)))
+            image = imageCache.Get(Java_ClassName(reflect.TypeOf(this)), int((float32(width) * scaleX)), int((float32(height) * scaleY)))
         } else {
             image = imageCache.Get("createImage", int((float32(width) * scaleX)), int((float32(height) * scaleY)))
         }

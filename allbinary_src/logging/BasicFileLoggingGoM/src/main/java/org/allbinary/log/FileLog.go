@@ -49,7 +49,7 @@ var FileLog_StringUtil *StringUtil = StringUtil_GetInstance()
 var FileLog_LogLength int64 = 33000000
 var FileLog_LogPath string = "g:\\log\\"
 var FileLog_Extension string = "dat"
-var FileLog_FileName string = "log." + fmt.Sprint(FileLog_Extension)
+var FileLog_FileName string = "log." + FileLog_Extension
 var FileLog_BackupFileName string = FileLog_FileName.Concat(".bak")
 var FileLog_ORG_ALLBINARY string = "org.allbinary: "
 var FileLog_FirstTime bool = true
@@ -92,6 +92,7 @@ func FileLog_CreateLogFile() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -131,6 +132,7 @@ func FileLog_CreateLogFileBackup() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -188,19 +190,20 @@ func FileLog_Put_2(specialMessage string, anyType any, functionName string, exce
             if specialMessage == "" {
                 specialMessage = FileLog_StringUtil.NULL_STRING
             }
-            if reflect.TypeOf(anyType).String() != "" {
-                className = reflect.TypeOf(anyType).String()
+            if Java_ClassName(reflect.TypeOf(anyType)) != "" {
+                className = Java_ClassName(reflect.TypeOf(anyType))
             }
             var message string = LogFormatUtil_GetInstance().Get(className, functionName, specialMessage, exception); _ = message
             FileLog_FileOut.Write(message, 0, len(message))
             FileLog_FileOut.NewLine()
             FileLog_FileOut.Flush()
-            tryControl1, tryResult1 = 1, fmt.Sprint(FileLog_ORG_ALLBINARY) + message; return
+            tryControl1, tryResult1 = 1, FileLog_ORG_ALLBINARY + message; return
             return
         }(); tryControl1 == 1 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -242,12 +245,13 @@ func FileLog_Put_4(specialMessage string, className string, functionName string,
             FileLog_FileOut.Write(message, 0, len(message))
             FileLog_FileOut.NewLine()
             FileLog_FileOut.Flush()
-            tryControl1, tryResult1 = 1, fmt.Sprint(FileLog_ORG_ALLBINARY) + message; return
+            tryControl1, tryResult1 = 1, FileLog_ORG_ALLBINARY + message; return
             return
         }(); tryControl1 == 1 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

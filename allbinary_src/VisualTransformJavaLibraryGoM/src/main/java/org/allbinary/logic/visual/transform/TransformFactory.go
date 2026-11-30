@@ -74,13 +74,13 @@ func (this *TransformFactory) GetInstance_1(abeClientInformation AbeClientInform
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORYERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.GET_INSTANCE, e)
             }
             panic(e)
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORY) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORY) {
                 this.LogUtil.PutF("Creating Transform: " + viewName, this, this.CommonStrings.GET_INSTANCE)
             }
             var ownerTransformInfoHttpInterface TransformInfoHttpInterface = func() TransformInfoHttpInterface { value := any(ownerTransformInfoInterface); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }(); _ = ownerTransformInfoHttpInterface
@@ -91,7 +91,7 @@ func (this *TransformFactory) GetInstance_1(abeClientInformation AbeClientInform
             }
             transformInfoInterface.SetChild()
             var anyType any = TransformInfoObjectFactory_GetInstance().GetInstance(abeClientInformation, transformInfoInterface); _ = anyType
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORY) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORY) {
                 this.LogUtil.PutF("Created Transform: " + viewName, this, this.CommonStrings.GET_INSTANCE)
             }
             tryControl1, tryResult1 = 1, func() TransformInterface { value := any(anyType); if value == nil { var zero TransformInterface; return zero }; return value.(TransformInterface) }(); return
@@ -100,6 +100,7 @@ func (this *TransformFactory) GetInstance_1(abeClientInformation AbeClientInform
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 // Java overloads of TransformFactory.getInstance
@@ -126,7 +127,7 @@ func (this *TransformFactory) GetInstance_2(abeClientInformation AbeClientInform
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORYERROR) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Failed To Get Instance: ")
                 stringBuffer.Append(func() string { value := any(propertiesHashMap.Get(TransformInfoData_GetInstance().NAME)); if value == nil { var zero string; return zero }; return value.(string) }())
@@ -137,7 +138,7 @@ func (this *TransformFactory) GetInstance_2(abeClientInformation AbeClientInform
                 }
             }()
             var transformInfoData *TransformInfoData = TransformInfoData_GetInstance(); _ = transformInfoData
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORY) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORY) {
                 this.LogUtil.PutF("Creating Transform: " + fmt.Sprint(propertiesHashMap.Get(transformInfoData.NAME)), this, this.CommonStrings.GET_INSTANCE)
             }
             var transformInfoEntity *TransformInfoEntity = TransformInfoEntityBuilder_GetInstance(); _ = transformInfoEntity
@@ -148,7 +149,7 @@ func (this *TransformFactory) GetInstance_2(abeClientInformation AbeClientInform
                 transformInfoInterface = func() TransformInfoInterface { value := any(TransformInfoHttpFactory_GetInstance(propertiesHashMap, pageContext)); if value == nil { var zero TransformInfoInterface; return zero }; return value.(TransformInfoInterface) }()
             }
             var anyType any = TransformInfoObjectFactory_GetInstance().GetInstance(abeClientInformation, transformInfoInterface); _ = anyType
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORY) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORY) {
                 this.LogUtil.PutF("Created Transform: " + fmt.Sprint(propertiesHashMap.Get(transformInfoData.NAME)), this, this.CommonStrings.GET_INSTANCE)
             }
             tryControl1, tryResult1 = 1, func() TransformInterface { value := any(anyType); if value == nil { var zero TransformInterface; return zero }; return value.(TransformInterface) }(); return
@@ -157,6 +158,7 @@ func (this *TransformFactory) GetInstance_2(abeClientInformation AbeClientInform
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -167,17 +169,17 @@ func (this *TransformFactory) GetInstance_3(abeClientInformation AbeClientInform
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORYERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "getInstance(TransformInfoInterface)", e)
             }
             panic(e)
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORY) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORY) {
                 this.LogUtil.PutF("Creating Transform: " + transformInfoInterface.GetName(), this, "getInstance(TransformInfoInterface)")
             }
             var anyType any = TransformInfoObjectFactory_GetInstance().GetInstance(abeClientInformation, transformInfoInterface); _ = anyType
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORY) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORY) {
                 this.LogUtil.PutF("Created Transform: " + transformInfoInterface.GetName(), this, "getInstance(TransformInfoInterface)")
             }
             tryControl1, tryResult1 = 1, func() TransformInterface { value := any(anyType); if value == nil { var zero TransformInterface; return zero }; return value.(TransformInterface) }(); return
@@ -186,5 +188,6 @@ func (this *TransformFactory) GetInstance_3(abeClientInformation AbeClientInform
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

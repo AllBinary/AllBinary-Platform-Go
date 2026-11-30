@@ -116,7 +116,7 @@ func (this *StreetAddressesEntity) Remove(index int) {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "remove", e)
             }
                 }
@@ -125,7 +125,7 @@ func (this *StreetAddressesEntity) Remove(index int) {
             whereHashMap.Put(UserData_USERNAME, this.UserName)
             whereHashMap.Put(StreetAddressData_ID, func() string { value := any(fmt.Sprint(index)); if value == nil { var zero string; return zero }; return value.(string) }())
             this.AbSqlBean.DeleteWhere(whereHashMap)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, "remove")
             }
             return
@@ -161,7 +161,7 @@ func (this *StreetAddressesEntity) Add_2(address *StreetAddress, index string) {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "add", e)
             }
                 }
@@ -181,7 +181,7 @@ func (this *StreetAddressesEntity) Add_2(address *StreetAddress, index string) {
             values.Add(time)
             this.AbSqlBean.Insert(values)
             this.SetDefault(this.GetLastId())
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, "add")
             }
             return
@@ -197,7 +197,7 @@ func (this *StreetAddressesEntity) Update(address *StreetAddress) {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "add", e)
             }
                 }
@@ -208,7 +208,7 @@ func (this *StreetAddressesEntity) Update(address *StreetAddress) {
             whereKeyValuePairs.Put(UserData_USERNAME, this.UserName)
             this.AbSqlBean.UpdateWhere(whereKeyValuePairs, addressHashMap)
             this.SetDefault(address.GetId())
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, "update")
             }
             return
@@ -229,7 +229,7 @@ func (this *StreetAddressesEntity) Get_1() IBasicArrayList {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, this.CommonStrings.GET, e)
             }
             tryControl1, tryResult1 = 1, nil; return
@@ -253,6 +253,7 @@ func (this *StreetAddressesEntity) Get_1() IBasicArrayList {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 // Java overloads of StreetAddressesEntity.get
@@ -275,7 +276,7 @@ func (this *StreetAddressesEntity) Get_2(index int) *StreetAddress {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, this.CommonStrings.GET, e)
             }
             tryControl1, tryResult1 = 1, nil; return
@@ -295,6 +296,7 @@ func (this *StreetAddressesEntity) Get_2(index int) *StreetAddress {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -304,7 +306,7 @@ func (this *StreetAddressesEntity) GetDefault() *StreetAddress {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "getDefault", e)
             }
             tryControl1, tryResult1 = 1, nil; return
@@ -317,12 +319,12 @@ func (this *StreetAddressesEntity) GetDefault() *StreetAddress {
             addressHashMap = this.AbSqlBean.GetRow(updateKeyAndValue)
             if addressHashMap != nil {
                 var streetAddress *StreetAddress = NewStreetAddress(addressHashMap); _ = streetAddress
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                     this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, "getDefault")
                 }
                 tryControl1, tryResult1 = 1, streetAddress; return
             } else {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                     this.LogUtil.PutF("No Default Address Found", this, "getDefault")
                 }
                 tryControl1, tryResult1 = 1, nil; return
@@ -332,6 +334,7 @@ func (this *StreetAddressesEntity) GetDefault() *StreetAddress {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -341,7 +344,7 @@ func (this *StreetAddressesEntity) SetDefault(value string) {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "setShippingAddress", e)
             }
                 }
@@ -358,7 +361,7 @@ func (this *StreetAddressesEntity) SetDefault(value string) {
             whereKeyAndValue.Put(StreetAddressData_ID, value)
             updateKeyAndValue.Put(StreetAddressData_DEFAULT, StreetAddressData_DEFAULT)
             this.AbSqlBean.UpdateWhere(whereKeyAndValue, updateKeyAndValue)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, "setDefault")
             }
             return

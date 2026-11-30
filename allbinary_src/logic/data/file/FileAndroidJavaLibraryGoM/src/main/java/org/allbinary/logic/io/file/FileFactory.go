@@ -83,6 +83,7 @@ func (this *FileFactory) IsFile(path string) bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

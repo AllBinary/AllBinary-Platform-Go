@@ -96,5 +96,6 @@ func (this *SolarisOperatingSystemFactory) GetOperatingSystemInstance() IGeneric
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

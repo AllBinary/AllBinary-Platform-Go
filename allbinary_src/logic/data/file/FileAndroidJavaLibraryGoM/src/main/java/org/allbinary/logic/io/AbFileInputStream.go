@@ -132,7 +132,7 @@ func (this *AbFileInputStream) Read(args ...any) int {
             return this.Read_3(Java_Arg[[]int8](args[0]), Java_Arg[int](args[1]), Java_Arg[int](args[2]))
         }
     }
-    panic("No Java overload of AbFileInputStream.read for the arguments")
+    return this.InputStream.Read(args...)
 }
 
 

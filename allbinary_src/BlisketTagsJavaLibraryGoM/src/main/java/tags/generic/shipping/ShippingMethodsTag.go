@@ -69,7 +69,7 @@ func (this *ShippingMethodsTag) DoStartTag() int {
             if this.GetCommand() != "" {
                 this.SetName("Basic Shipping View")
                 this.SetObjectFile("views.generic.shipping.ValidationView")
-                if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.VIEW) == 0 {
+                if strings.Compare(this.GetCommand(), GLOBALS2_VIEW) == 0 {
                 } else {
                     panic(errors.New(fmt.Sprint("No Such View Command: " + this.GetCommand())))
                 }
@@ -81,5 +81,6 @@ func (this *ShippingMethodsTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

@@ -129,7 +129,7 @@ func (this *ResourceUtil) ContainsDuplicate(resource string, value int) bool {
 
 
 func (this *ResourceUtil) SetResources(resources *Resources) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Resource Loader: ").Append(reflect.TypeOf(resources).String())), this, "setResources")
+        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Resource Loader: ").Append(Java_ClassName(reflect.TypeOf(resources)))), this, "setResources")
         this.Resources = resources
 }
 

@@ -54,8 +54,8 @@ func NewDomDocumentFileHelper() *DomDocumentFileHelper {
 
 
 // throws Exception
-func DomDocumentFileHelper_CreateDocument(xmlFile *AbFile) *Document {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Document) {
+func DomDocumentFileHelper_CreateDocument(xmlFile *AbFile) Document {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Document) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
@@ -69,11 +69,12 @@ func DomDocumentFileHelper_CreateDocument(xmlFile *AbFile) *Document {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
 // throws Exception
-func DomDocumentFileHelper_Save(file *AbFile, document *Document) {
+func DomDocumentFileHelper_Save(file *AbFile, document Document) {
         var dataOutputStream *AbDataOutputStream = nil; _ = dataOutputStream
         if tryControl1 := func() (tryControl1 int) {
             defer func() {

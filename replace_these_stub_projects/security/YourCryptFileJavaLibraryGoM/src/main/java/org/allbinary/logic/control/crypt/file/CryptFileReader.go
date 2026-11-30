@@ -41,7 +41,7 @@ func NewCryptFileReader(decryptedExtension string, encryptedExtension string) *C
 
 // throws Exception
 func (this *CryptFileReader) Get(fileAbPath IAbPath) string {
-        return nil
+        return ""
 }
 
 

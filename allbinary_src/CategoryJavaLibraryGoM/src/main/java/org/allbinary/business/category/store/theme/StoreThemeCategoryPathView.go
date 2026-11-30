@@ -52,7 +52,7 @@ type StoreThemeCategoryPathView struct {
 type IStoreThemeCategoryPathView interface {
     ICategoryView
     StoreThemeCategoryPathView_() *StoreThemeCategoryPathView
-    ToXmlNode(document *Document) *Node
+    ToXmlNode(document Document) Node
 }
 
 func (this *StoreThemeCategoryPathView) StoreThemeCategoryPathView_() *StoreThemeCategoryPathView {
@@ -69,8 +69,8 @@ func NewStoreThemeCategoryPathView(categoryInterface StoreThemeCategoryInterface
 
 
 // throws Exception
-func (this *StoreThemeCategoryPathView) ToXmlNode(document *Document) *Node {
-        var node *Node = this.CategoryView.ToXmlNode(document); _ = node
+func (this *StoreThemeCategoryPathView) ToXmlNode(document Document) Node {
+        var node Node = this.CategoryView.ToXmlNode(document); _ = node
         var storeThemeCategoryInterface StoreThemeCategoryInterface = func() StoreThemeCategoryInterface { value := any(this.GetCategoryInterface()); if value == nil { var zero StoreThemeCategoryInterface; return zero }; return value.(StoreThemeCategoryInterface) }(); _ = storeThemeCategoryInterface
         var themeArray []any = storeThemeCategoryInterface.GetThemes().ToArray(); _ = themeArray
         var size int = len(themeArray); _ = size

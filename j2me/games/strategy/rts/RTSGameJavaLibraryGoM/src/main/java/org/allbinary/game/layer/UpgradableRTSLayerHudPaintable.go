@@ -91,7 +91,7 @@ func NewUpgradableRTSLayerHudPaintable() *UpgradableRTSLayerHudPaintable {
 
 func (this *UpgradableRTSLayerHudPaintable) UpdateMeasurement(graphics IGraphics) {
         this.SelectionHudPaintable.UpdateMeasurement(graphics)
-        var font *Font = graphics.GetFont(); _ = font
+        var font IFont = graphics.GetFont(); _ = font
         this.CharHeight = font.GetHeight()
         this.CharWidth = MyFontProcessor_DefaultCharWidth(font)
 }

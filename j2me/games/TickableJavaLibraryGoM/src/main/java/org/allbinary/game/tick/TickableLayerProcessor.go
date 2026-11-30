@@ -68,5 +68,6 @@ func (this *TickableLayerProcessor) IsProcessorLayer(layerInterface IAllBinaryLa
         } else {
             return false
         }
+    panic("unreachable")
 }
 

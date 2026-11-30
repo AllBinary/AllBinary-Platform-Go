@@ -80,7 +80,7 @@ func (this *UserNameOrderHistoryTag) DoStartTag() int {
             this.SetName("Range Order History View")
             this.SetObjectFile("views.admin.orderhistory.UserNameOrderHistoryView")
             if this.GetCommand() != "" {
-                if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.VIEW) == 0 {
+                if strings.Compare(this.GetCommand(), GLOBALS2_VIEW) == 0 {
                 } else {
                     panic(errors.New(fmt.Sprint("No Such View Command: " + this.GetCommand())))
                 }
@@ -92,5 +92,6 @@ func (this *UserNameOrderHistoryTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

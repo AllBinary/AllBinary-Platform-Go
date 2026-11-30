@@ -43,7 +43,7 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type SpriteFactoryInterface interface {
-    CreateSprite(image IImage, frameWidth int, frameHeight int) *Sprite
+    CreateSprite(image IImage, frameWidth int, frameHeight int) ISprite
 }
 
 

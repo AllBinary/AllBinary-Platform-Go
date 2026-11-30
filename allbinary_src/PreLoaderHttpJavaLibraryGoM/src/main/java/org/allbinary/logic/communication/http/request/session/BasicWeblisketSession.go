@@ -125,7 +125,7 @@ func (this *BasicWeblisketSession) SetStoreName(value string) {
 
 
 func (this *BasicWeblisketSession) GetWebAppPath() string {
-        return func() string { value := any(this.Session.GetAttribute(org_Allbinary.Globals.GLOBALS2.WEBAPPPATH)); if value == nil { var zero string; return zero }; return value.(string) }()
+        return func() string { value := any(this.Session.GetAttribute(GLOBALS2_WEBAPPPATH)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 

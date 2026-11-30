@@ -68,7 +68,7 @@ func (this *CategoryPrivateTree) initFields() {
 func NewCategoryPrivateTree(categoryFactoryInterface CategoryFactoryInterface) *CategoryPrivateTree {
     this := &CategoryPrivateTree{}
     this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().CATEGORY) {
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
             this.LogUtil.PutF(commonStrings.START, this, "CategoryPrivateTree(CategoryFactoryInterface categoryFactoryInterface)")
         }
@@ -80,13 +80,13 @@ func NewCategoryPrivateTree(categoryFactoryInterface CategoryFactoryInterface) *
 // throws Exception
 // synchronized
 func (this *CategoryPrivateTree) Save(categoryInterface CategoryInterface) {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
             this.LogUtil.PutF("Saving Category File: " + fmt.Sprint(categoryInterface.GetFilePath()), this, "save()")
         }
-        var document *Document = NewCategoryComponent(categoryInterface).ToXmlDoc(); _ = document
+        var document Document = NewCategoryComponent(categoryInterface).ToXmlDoc(); _ = document
         var cryptFileWriter *CryptFileWriter = NewCryptFileWriter(CategoryData_GetInstance().UNCRYPTED_EXTENSION, CategoryData_GetInstance().ENCRYPTED_EXTENSION); _ = cryptFileWriter
         cryptFileWriter.Write(categoryInterface.GetFilePath(), document)
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
             this.LogUtil.PutF("end", this, "save()")
         }
 }
@@ -98,12 +98,12 @@ func (this *CategoryPrivateTree) Delete(categoryInterface CategoryInterface) {
         if categoryInterface.IsLeaf() {
             var categoryFile *AbFile = AbFile_CreateAbFileFromAbPath(categoryInterface.GetFilePath()); _ = categoryFile
             if categoryFile.Delete() {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                     this.LogUtil.PutF("Removed: " + fmt.Sprint(categoryInterface.GetFilePath()), this, "delete(CategoryInterface)")
                 }
             }
         } else {
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.PutF("Not a leaf unable to remove", this, "delete(CategoryInterface)")
             }
         }

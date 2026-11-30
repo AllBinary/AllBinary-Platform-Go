@@ -56,7 +56,7 @@ func (this *ToolFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
     this.CommonStrings = CommonStrings_GetInstance()
     this.SelectedTool = nil
-    this.Tool = nil
+    this.Tool = ""
     this.SELECTED_LABEL = "Selected: "
 }
 
@@ -99,5 +99,6 @@ func (this *ToolFactory) GetSelectedToolFactory() GraphicsItemInterfaceFactoryIn
         } else {
             return nil
         }
+    panic("unreachable")
 }
 

@@ -46,7 +46,7 @@ type ServiceReferenceMap struct {
     ServiceReference ServiceReference
 }
 
-// Implements interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] }
+// Implements interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }
 
 
 func (this *ServiceReferenceMap) initFields() {
@@ -97,7 +97,7 @@ func (this *ServiceReferenceMap) Remove(key any) any {
 }
 
 
-func (this *ServiceReferenceMap) PutAll(m interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] }) {
+func (this *ServiceReferenceMap) PutAll(m interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }) {
 }
 
 
@@ -105,23 +105,23 @@ func (this *ServiceReferenceMap) Clear() {
 }
 
 
-func (this *ServiceReferenceMap) KeySet() Set {
+func (this *ServiceReferenceMap) KeySet() Set[any] {
         var keyStringArray []string = this.ServiceReference.GetPropertyKeys(); _ = keyStringArray
         return nil
 }
 
 
-func (this *ServiceReferenceMap) Values() Collection[any] {
+func (this *ServiceReferenceMap) Values() Collection {
         return nil
 }
 
 
-func (this *ServiceReferenceMap) EntrySet() Set {
+func (this *ServiceReferenceMap) EntrySet() Set[Entry[any, any]] {
         return nil
 }
 
 
-func ServiceReferenceMap_ToString(map_ interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] }) string {
+func ServiceReferenceMap_ToString(map_ interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }) string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         return fmt.Sprint(stringBuffer)
 }

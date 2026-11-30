@@ -305,16 +305,16 @@ func (this *OrderHistory) ToHashMap() *HashMap {
 
 
 // throws Exception
-func (this *OrderHistory) ToXmlNode(document *Document) *Node {
+func (this *OrderHistory) ToXmlNode(document Document) Node {
         var hashMap *HashMap = this.ToHashMap(); _ = hashMap
         var keySet Set = hashMap.KeySet(); _ = keySet
         var keyArray []any = keySet.ToArray(); _ = keyArray
         var size int = len(keyArray); _ = size
-        var node *Node = document.CreateElement(OrderHistoryData_ORDERHISTORY); _ = node
+        var node Node = document.CreateElement(OrderHistoryData_ORDERHISTORY); _ = node
         node.AppendChild(this.Order.ToXmlNode(document))
-        var billingAddressNode *Node = document.CreateElement(BillingAddressData_BILLINGADDRESS); _ = billingAddressNode
+        var billingAddressNode Node = document.CreateElement(BillingAddressData_BILLINGADDRESS); _ = billingAddressNode
         billingAddressNode.AppendChild(this.BillingAddress.ToXmlNode(document))
-        var shippingAddressNode *Node = document.CreateElement(ShippingAddressData_SHIPPINGADDRESS); _ = shippingAddressNode
+        var shippingAddressNode Node = document.CreateElement(ShippingAddressData_SHIPPINGADDRESS); _ = shippingAddressNode
         shippingAddressNode.AppendChild(this.ShippingAddress.ToXmlNode(document))
         node.AppendChild(billingAddressNode)
         node.AppendChild(shippingAddressNode)

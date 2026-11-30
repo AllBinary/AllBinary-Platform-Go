@@ -111,6 +111,7 @@ func UserEmailEventNameData_GetInstance(userEmailEventNameString string) *UserEm
         } else {
             return userEmailEventNameData
         }
+    panic("unreachable")
 }
 
 

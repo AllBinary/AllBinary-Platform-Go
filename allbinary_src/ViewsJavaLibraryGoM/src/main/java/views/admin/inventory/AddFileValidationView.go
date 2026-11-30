@@ -51,7 +51,7 @@ type AddFileValidationView struct {
 // Implements ValidationComponentInterface
 
 var AddFileValidationView_ADDPRODUCT string = "Add Product"
-var AddFileValidationView_NEXTSTEP string = fmt.Sprint(CommonLabels_GetInstance().NEXT) + " Step"
+var AddFileValidationView_NEXTSTEP string = CommonLabels_GetInstance().NEXT + " Step"
 
 func (this *AddFileValidationView) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -73,7 +73,7 @@ func (this *AddFileValidationView) IsValid_1() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Exception in validation", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -81,7 +81,7 @@ func (this *AddFileValidationView) IsValid_1() bool {
             }()
             var command string = func() string { value := any(this.GetRequestHashMap().Get(GLOBALS2_ADMINCOMMAND)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = command
             if StringValidationUtil_GetInstance().IsEmpty(command) || (strings.Compare(command, AddFileValidationView_ADDPRODUCT) != 0 && strings.Compare(command, AddFileValidationView_NEXTSTEP) != 0) {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                     stringBuffer.Append("Invalid AdminCommand: ")
                     stringBuffer.Append(command)
@@ -95,7 +95,7 @@ func (this *AddFileValidationView) IsValid_1() bool {
             }
             var basicItemValidation *BasicItemValidation = NewBasicItemValidation(this.ItemInterface); _ = basicItemValidation
             if basicItemValidation.IsValid() == false {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     this.LogUtil.PutF(basicItemValidation.ValidationInfo(), this, this.CommonStrings.IS_VALID)
                 }
                 tryControl1, tryResult1 = 1, false; return
@@ -105,20 +105,20 @@ func (this *AddFileValidationView) IsValid_1() bool {
             var fullCategory string = fmt.Sprint(NewStringMaker().Append(URLGLOBALS_GetWebappPath()).Append(storeFrontInterface.GetCurrentHostNamePath()).Append(this.ItemInterface.GetCategory())); _ = fullCategory
             var categoryFile *AbFile = AbFile_CreateAbFile(fullCategory); _ = categoryFile
             if !categoryFile.IsDirectory() {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     this.LogUtil.PutF("Category Does Not Exist: " + fullCategory, this, this.CommonStrings.IS_VALID)
                 }
                 tryControl1, tryResult1 = 1, false; return
             }
             if InventoryEntityFactory_GetInstance().GetInventoryEntityInstance().GetItem(this.ItemInterface.GetId()) != nil {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     this.LogUtil.PutF("Item Already Exists", this, this.CommonStrings.IS_VALID)
                 }
                 tryControl1, tryResult1 = 1, false; return
             }
             var imageFileItemObject any = this.GetRequestHashMap().Get(this.BasicItemData.IMAGE); _ = imageFileItemObject
             if HttpFileUploadUtil_GetInstance().IsValid(imageFileItemObject) {
-                var fileItem *FileItem = func() *FileItem { value := any(imageFileItemObject); if value == nil { var zero *FileItem; return zero }; return value.(*FileItem) }(); _ = fileItem
+                var fileItem FileItem = func() FileItem { value := any(imageFileItemObject); if value == nil { var zero FileItem; return zero }; return value.(FileItem) }(); _ = fileItem
                 var fileName string = fileItem.GetName(); _ = fileName
                 var size int64 = fileItem.GetSize(); _ = size
                 HttpFileUploadUtil_Log(fileItem)
@@ -132,6 +132,7 @@ func (this *AddFileValidationView) IsValid_1() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 // Java overloads of AddFileValidationView.isValid
@@ -148,12 +149,12 @@ func (this *AddFileValidationView) IsValid(args ...any) bool {
 }
 
 
-func (this *AddFileValidationView) ToValidationInfoDoc() *Document {
+func (this *AddFileValidationView) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *AddFileValidationView) ToValidationInfoNode(document *Document) *Node {
+func (this *AddFileValidationView) ToValidationInfoNode(document Document) Node {
         return nil
 }
 
@@ -164,7 +165,7 @@ func (this *AddFileValidationView) ValidationInfo_1() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to generate validation error info", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Getting Validation Info"; return
@@ -182,7 +183,7 @@ func (this *AddFileValidationView) ValidationInfo_1() string {
             }
             var storeFrontInterface StoreFrontInterface = StoreFrontFactory_GetInstance(this.GetWeblisketSession().GetStoreName()); _ = storeFrontInterface
             var fullCategory string = fmt.Sprint(NewStringMaker().Append(URLGLOBALS_GetWebappPath()).Append(storeFrontInterface.GetCurrentHostNamePath()).Append(this.ItemInterface.GetCategory())); _ = fullCategory
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("Category: " + fullCategory, this, "validationInfo()")
             }
             var categoryFile *AbFile = AbFile_CreateAbFile(fullCategory); _ = categoryFile
@@ -196,7 +197,7 @@ func (this *AddFileValidationView) ValidationInfo_1() string {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     this.LogUtil.PutF("Existing Item With MoneyException", this, "validationInfo()")
                 }
                     }
@@ -210,7 +211,7 @@ func (this *AddFileValidationView) ValidationInfo_1() string {
             }
             var anyType any = this.GetRequestHashMap().Get(this.BasicItemData.IMAGE); _ = anyType
             if HttpFileUploadUtil_GetInstance().IsValid(anyType) {
-                var fileItem *FileItem = func() *FileItem { value := any(anyType); if value == nil { var zero *FileItem; return zero }; return value.(*FileItem) }(); _ = fileItem
+                var fileItem FileItem = func() FileItem { value := any(anyType); if value == nil { var zero FileItem; return zero }; return value.(FileItem) }(); _ = fileItem
                 var fileName string = fileItem.GetName(); _ = fileName
                 var fileItemFieldName string = fileItem.GetFieldName(); _ = fileItemFieldName
                 var size int64 = fileItem.GetSize(); _ = size
@@ -222,6 +223,7 @@ func (this *AddFileValidationView) ValidationInfo_1() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 // Java overloads of AddFileValidationView.validationInfo
@@ -255,7 +257,7 @@ func (this *AddFileValidationView) IsValid_2(fileName string, size int64) bool {
                     }
                 }
             } else {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                     stringBuffer.Append("File Size To Large: ")
                     stringBuffer.Appendlong(size)
@@ -267,7 +269,7 @@ func (this *AddFileValidationView) IsValid_2(fileName string, size int64) bool {
             }
             this.ProcessImageFiles()
         } else {
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("File Size To Small: ")
                 stringBuffer.Appendlong(size)

@@ -63,9 +63,9 @@ func NewStoreFrontOrdersHistoryStatisticsView(storeFrontOrdersHistoryStatisticsI
 
 
 // throws Exception
-func (this *StoreFrontOrdersHistoryStatisticsView) ToXmlNode(document *Document) *Node {
+func (this *StoreFrontOrdersHistoryStatisticsView) ToXmlNode(document Document) Node {
         var hashMap *HashMap = this.StoreFrontOrdersHistoryStatisticsInterface.ToHashMap(); _ = hashMap
-        var node *Node = ModDomHelper_CreateNameValueNodes(document, StoreFrontOrdersHistoryStatisticsData_GetInstance().NAME, hashMap); _ = node
+        var node Node = ModDomHelper_CreateNameValueNodes(document, StoreFrontOrdersHistoryStatisticsData_GetInstance().NAME, hashMap); _ = node
         return node
 }
 

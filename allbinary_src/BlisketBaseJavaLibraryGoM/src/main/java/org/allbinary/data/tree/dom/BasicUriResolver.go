@@ -86,7 +86,7 @@ func (this *BasicUriResolver) Resolve(href string, base string) *Source {
             stringBuffer.Append(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH)
             stringBuffer.Append(href)
             var abPath IAbPath = func() IAbPath { value := any(NewAbFilePath(fmt.Sprint(stringBuffer))); if value == nil { var zero IAbPath; return zero }; return value.(IAbPath) }(); _ = abPath
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().XMLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().XMLLOGGING) {
                 stringBuffer.Delete(0, stringBuffer.Length())
                 stringBuffer.Append(this.UriResolverStrings.ATTEMPT)
                 stringBuffer.Append(href)
@@ -107,6 +107,7 @@ func (this *BasicUriResolver) Resolve(href string, base string) *Source {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -129,6 +130,7 @@ func (this *BasicUriResolver) ToString() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 func (this *BasicUriResolver) String() string {

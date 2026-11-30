@@ -67,12 +67,12 @@ func (this *SetValidationView) ValidationInfo() string {
 }
 
 
-func (this *SetValidationView) ToValidationInfoDoc() *Document {
+func (this *SetValidationView) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *SetValidationView) ToValidationInfoNode(document *Document) *Node {
+func (this *SetValidationView) ToValidationInfoNode(document Document) Node {
         return nil
 }
 

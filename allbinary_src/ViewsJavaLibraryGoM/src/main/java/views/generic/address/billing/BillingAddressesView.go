@@ -56,7 +56,7 @@ type IBillingAddressesView interface {
     IHttpStoreComponentView
     BillingAddressesView_() *BillingAddressesView
     GetRequest() *HttpServletRequest
-    ToXmlNode(document *Document) *Node
+    ToXmlNode(document Document) Node
     AddDomNodeInterfaces()
     View() string
 }
@@ -88,19 +88,19 @@ func (this *BillingAddressesView) GetRequest() *HttpServletRequest {
 }
 
 
-func (this *BillingAddressesView) ToXmlNode(document *Document) *Node {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Node) {
+func (this *BillingAddressesView) ToXmlNode(document Document) Node {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Node) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().XSLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().XSLLOGGINGERROR) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "toXmlNode", e)
             }
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            var billingAddressesNode *Node = document.CreateElement(BillingAddressData_MULTIPLE); _ = billingAddressesNode
+            var billingAddressesNode Node = document.CreateElement(BillingAddressData_MULTIPLE); _ = billingAddressesNode
             var size int = this.StreetAddresses.Size(); _ = size
             for index := int(0); index < size; index++ {
                 var streetAddress *StreetAddress = func() *StreetAddress { value := any(this.StreetAddresses.Get(index)); if value == nil { var zero *StreetAddress; return zero }; return value.(*StreetAddress) }(); _ = streetAddress
@@ -113,6 +113,7 @@ func (this *BillingAddressesView) ToXmlNode(document *Document) *Node {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -128,7 +129,7 @@ func (this *BillingAddressesView) View() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             panic(e)
@@ -141,5 +142,6 @@ func (this *BillingAddressesView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

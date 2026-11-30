@@ -134,16 +134,30 @@
                                         </copy>
                                     </sequential>
                                 </macrodef>
+                                <!-- GoWithIntegrationPomFixer: the integration MicroEmulator 3.0 and its workinggo classes instead of the 2.0.4 microemulator, the Android fork and J2MEOnlyJavaLibraryGoM -->
                                 <delete dir="${go.path}/src" quiet="true" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/logging/LoggingJ2MEExceptionGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/lib/BaseMathLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/LogNoPlatformJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/LogGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/J2MEExceptionLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/CommonJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/logging/LoggingJ2MEAllGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/TempBaseJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/J2MEUtilJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/J2MEWindowingJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/LogJ2MEJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/3.0.0/microemulator/microemu-extensions/microemu-jsr-135-no-javaxGo/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/3.0.0/TempMIDPJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/3.0.0/microemulator/microemu-javase/microemu-javase-nullGo/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/3.0.0/microemulator/microemu-cldcGo/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/3.0.0/microemulator/microemu-midpGo/src/main/java" />
                                 <!-- Assemble the declared dependency packages. A dependency is copied after the dependencies it includes and lazy-static packages are copied last so their classes win. -->
                                 <copy todir="${go.path}/src" overwrite="true">
                                     <fileset dir="G:/mnt/bc/mydev/workinggo/allbinary_src/LogJ2MEJavaLibraryGoM/target/go/src" includes="**/*.go" />
                                 </copy>
                                 <copy todir="${go.path}/src" overwrite="true">
                                     <fileset dir="G:/mnt/bc/mydev/workinggo/j2me/logging/LoggingJ2MEAllGoM/target/go/src" includes="**/*.go" />
-                                </copy>
-                                <copy todir="${go.path}/src" overwrite="true">
-                                    <fileset dir="G:/mnt/bc/mydev/working_thirdpartygo/embedded/j2me/microemulator/2_0_4/microemu-midpGo/target/go/src" includes="**/*.go" />
                                 </copy>
                                 <copy todir="${go.path}/src" overwrite="true">
                                     <fileset dir="G:/mnt/bc/mydev/workinggo/j2me/games/CombatGameJavaLibraryGoM/target/go/src" includes="**/*.go" />
@@ -157,7 +171,6 @@
                                 <!-- Direct dependency variants start: each class several modules define is copied from the first module on the Maven classpath like Java -->
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/logging/LoggingJ2MEAllGoM/src/main/java" includes="**/LogFactory.go,**/LogUtil.go" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/LogJ2MEJavaLibraryGoM/src/main/java" includes="**/ABHashtable.go,**/ABStack.go,**/ABVector.go,**/FilePathData.go,**/LogFormatUtil.go,**/PreLogUtil.go,**/SystemProperties.go,**/VectorUtil.go" />
-                                <copygo dir="G:/mnt/bc/mydev/working_thirdpartygo/embedded/j2me/microemulator/2_0_4/microemu-midpGo/src/main/java" includes="**/NullCanvas.go,**/NullCommandListener.go,**/NullImage.go,**/TimeBase.go" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/J2MEExceptionLibraryGoM/src/main/java" includes="**/ExceptionUtil.go" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/lib/TrigBaseLibraryGoM/src/main/java" includes="**/PositionStrings.go" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/TempBaseJavaLibraryGoM/src/main/java" includes="**/AndroidUtil.go,**/J2MEUtil.go" />
@@ -182,10 +195,11 @@
                                 <mkdir dir="${project.build.directory}/go-converter-classes" />
                                 <javac srcdir="${go.converter.source.path}/src/main/java"
                                        destdir="${project.build.directory}/go-converter-classes"
+                                       classpathref="maven.plugin.classpath"
                                        includes="org/allbinary/converter/go/GoTypeIndex.java,org/allbinary/converter/go/GoLazyPackageConverter.java"
                                        source="11" target="11" encoding="UTF-8" includeantruntime="false" />
                                 <java classname="org.allbinary.converter.go.GoLazyPackageConverter" fork="true" failonerror="true" maxmemory="4g">
-                                    <classpath><pathelement location="${project.build.directory}/go-converter-classes" /></classpath>
+                                    <classpath><pathelement location="${project.build.directory}/go-converter-classes" /><path refid="maven.plugin.classpath" /></classpath>
                                     <arg value="${project.basedir}/pom.xml" />
                                     <arg value="${go.converter.source.path}" />
                                     <arg value="${go.path}/src/org/allbinary" />
@@ -199,6 +213,14 @@
                         </configuration>
                     </execution>
                 </executions>
+                <dependencies>
+                    <!-- The converter sources compiled above need the converter's dependencies -->
+                    <dependency>
+                        <groupId>org.allbinary</groupId>
+                        <artifactId>JavaAsXmlToLanguageLibrary</artifactId>
+                        <version>1.0.0-SNAPSHOT</version>
+                    </dependency>
+                </dependencies>
             </plugin>
 
             <plugin>

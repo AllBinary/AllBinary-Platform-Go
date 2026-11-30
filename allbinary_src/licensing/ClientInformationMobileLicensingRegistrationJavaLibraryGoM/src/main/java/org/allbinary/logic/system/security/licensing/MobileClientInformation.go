@@ -46,8 +46,19 @@ type MobileClientInformation struct {
     AbeClientInformation
 }
 
+// The Java class MobileClientInformation has subclasses so its variables are this interface
+type IMobileClientInformation interface {
+    IAbeClientInformation
+    MobileClientInformation_() *MobileClientInformation
+    ToHashtable() *ABHashtable[any, any]
+}
+
+func (this *MobileClientInformation) MobileClientInformation_() *MobileClientInformation {
+    return this
+}
+
 var MobileClientInformation_DESC string = "Mobile"
-var MobileClientInformation_ANDROID_DESC string = "Android" + fmt.Sprint(MobileClientInformation_DESC)
+var MobileClientInformation_ANDROID_DESC string = "Android" + MobileClientInformation_DESC
 
 
 func NewMobileClientInformation(name string, version string, specialName string, shortName string) *MobileClientInformation {

@@ -67,10 +67,10 @@ func (this *TaxAddressTag) DoStartTag() int {
                 }
             }()
             if this.GetCommand() != "" {
-                if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.VIEW) == 0 {
+                if strings.Compare(this.GetCommand(), GLOBALS2_VIEW) == 0 {
                     this.SetName("Basic Shipping Address View")
                     this.SetObjectFile("views.generic.address.shipping.TaxValidationView")
-                } else if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.NEW) == 0 {
+                } else if strings.Compare(this.GetCommand(), GLOBALS2_NEW) == 0 {
                     this.SetName("Basic Shipping Address View")
                     this.SetObjectFile("views.generic.address.shipping.NewValidationView")
                 } else if strings.Compare(this.GetCommand(), this.CommonStrings.INSERT) == 0 {
@@ -90,5 +90,6 @@ func (this *TaxAddressTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

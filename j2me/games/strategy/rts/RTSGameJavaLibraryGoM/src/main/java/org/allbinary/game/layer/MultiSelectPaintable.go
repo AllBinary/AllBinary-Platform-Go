@@ -75,13 +75,13 @@ func NewMultiSelectPaintable() *MultiSelectPaintable {
 
 func (this *MultiSelectPaintable) UpdateMeasurement(graphics IGraphics) {
         this.SelectionHudPaintable.UpdateMeasurement(graphics)
-        var font *Font = graphics.GetFont(); _ = font
+        var font IFont = graphics.GetFont(); _ = font
         this.TotalWidth = font.StringWidth(this.TOTAL)
         this.TextLine2Y = (this.Y + font.GetHeight())
 }
 
 
-func (this *MultiSelectPaintable) Update(list IBasicArrayList) {
+func (this *MultiSelectPaintable) Update_Java(list IBasicArrayList) {
         this.Clear()
         var size int = list.Size(); _ = size
         this.TotalCharArray = this.GetPrimitiveLongUtil().GetCharArray(size)

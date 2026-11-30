@@ -43,7 +43,7 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type InitInfoDocument struct {
-    InitInfoDocument *Document
+    InitInfoDocument Document
 }
 
 

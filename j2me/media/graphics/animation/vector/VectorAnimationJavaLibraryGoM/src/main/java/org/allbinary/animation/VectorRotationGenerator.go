@@ -106,6 +106,7 @@ func (this *VectorRotationGenerator) GetInstanceFrames(width int, height int, po
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

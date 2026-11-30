@@ -83,6 +83,7 @@ func (this *DemoGameMidlet) IsContinue() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

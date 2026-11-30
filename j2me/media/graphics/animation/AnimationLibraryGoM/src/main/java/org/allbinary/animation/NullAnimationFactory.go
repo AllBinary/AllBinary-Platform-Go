@@ -53,12 +53,7 @@ var NullAnimationFactory_NULL_NOT_FOR_USE_ANIMATION_FACTORY *NullAnimationFactor
 var NullAnimationFactory_NULL_ANIMATION_FACTORY *NullAnimationFactory = NewNullAnimationFactory()
 
 func (this *NullAnimationFactory) initFields() {
-    this.NULL_ANIMATION = /* Java anonymous class body: implement it as a named type
-        
-
-    func (this *NullAnimationFactory) PaintXY(graphics IGraphics, x int, y int) {
-    }
-*/ NewAnimation()
+    this.NULL_ANIMATION = NewNullAnimationFactory_Anonymous1(this, NewAnimation())
     this.EMPTY_ARRAY = make([]IAnimation, 0)
 }
 
@@ -88,4 +83,22 @@ func (this *NullAnimationFactory) GetInstanceAnimation(animationInterface IAnima
 
 func (this *NullAnimationFactory) SetInitialScale(scaleProperties *ScaleProperties) {
 }
+
+// Java anonymous class body: new Animation() { ... }
+type NullAnimationFactory_Anonymous1 struct {
+    Animation
+    Outer *NullAnimationFactory
+}
+
+func NewNullAnimationFactory_Anonymous1(outer *NullAnimationFactory, base *Animation) *NullAnimationFactory_Anonymous1 {
+    this := &NullAnimationFactory_Anonymous1{}
+    this.Animation = *base
+    this.Outer = outer
+    return this
+}
+
+    func (jself *NullAnimationFactory_Anonymous1) PaintXY(graphics IGraphics, x int, y int) {
+        this := jself.Outer
+        _ = this
+    }
 

@@ -72,8 +72,8 @@ func NewBasicItemView(itemInterface ItemInterface, vector IBasicArrayList) *Basi
 
 
 // throws Exception
-func (this *BasicItemView) ToXmlNode(document *Document) *Node {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PRODUCTSEARCHLOGGING) {
+func (this *BasicItemView) ToXmlNode(document Document) Node {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PRODUCTSEARCHLOGGING) {
             this.LogUtil.PutF(this.CommonStrings.START, this, "toXmlNode")
         }
         var hashMap *HashMap = this.ItemInterface.ToHashMap(); _ = hashMap
@@ -81,7 +81,7 @@ func (this *BasicItemView) ToXmlNode(document *Document) *Node {
         hashMap.Put(this.BasicItemData.IMAGE, EMPTY_STRING)
         var stringUtil *StringUtil = StringUtil_GetInstance(); _ = stringUtil
         var keySet Set = hashMap.KeySet(); _ = keySet
-        var node *Node = document.CreateElement(this.BasicItemData.ITEM); _ = node
+        var node Node = document.CreateElement(this.BasicItemData.ITEM); _ = node
         var nameArray []any = keySet.ToArray(); _ = nameArray
         var size2 int = len(nameArray); _ = size2
         for index := int(0); index < size2; index++ {
@@ -90,24 +90,24 @@ func (this *BasicItemView) ToXmlNode(document *Document) *Node {
             value = stringUtil.GetNonNull(value)
             node.AppendChild(ModDomHelper_CreateNameValueNodes(document, name, value))
         }
-        var totalNode *Node = ModDomHelper_CreateNameValueNodes(document, this.BasicItemData.TOTAL, fmt.Sprint(this.ItemInterface.GetTotal())); _ = totalNode
+        var totalNode Node = ModDomHelper_CreateNameValueNodes(document, this.BasicItemData.TOTAL, fmt.Sprint(this.ItemInterface.GetTotal())); _ = totalNode
         node.AppendChild(totalNode)
         var size int = this.Vector.Size(); _ = size
         for index := int(0); index < size; index++ {
             var domNodeInterface DomNodeInterface = func() DomNodeInterface { value := any(this.Vector.Get(index)); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }(); _ = domNodeInterface
-            var customNode *Node = domNodeInterface.ToXmlNode(document); _ = customNode
+            var customNode Node = domNodeInterface.ToXmlNode(document); _ = customNode
             node.AppendChild(customNode)
         }
         return node
 }
 
 
-func (this *BasicItemView) ToXmlDoc() *Document {
+func (this *BasicItemView) ToXmlDoc() Document {
         return nil
 }
 
 
 func (this *BasicItemView) View() string {
-        return nil
+        return ""
 }
 

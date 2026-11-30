@@ -71,14 +71,14 @@ func (this *BasicOptionItemsHelper) Create() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to create table"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "create()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
                 }
             }()
             var success string = BasicOptionItemsEntityFactory_GetInstance().GetBasicOptionItemsEntityInstance().CreateTable_Java(); _ = success
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "create()")
             }
             tryControl1, tryResult1 = 1, success; return
@@ -87,6 +87,7 @@ func (this *BasicOptionItemsHelper) Create() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -97,14 +98,14 @@ func (this *BasicOptionItemsHelper) Drop() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to drop pricing tables"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.DROP, e)
             }
             tryControl1, tryResult1 = 1, error_; return
                 }
             }()
             var success string = BasicOptionItemsEntityFactory_GetInstance().GetBasicOptionItemsEntityInstance().DropTable(); _ = success
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, this.CommonStrings.DROP)
             }
             tryControl1, tryResult1 = 1, success; return
@@ -113,6 +114,7 @@ func (this *BasicOptionItemsHelper) Drop() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -123,7 +125,7 @@ func (this *BasicOptionItemsHelper) Restore() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to restore backup"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "restore()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -132,7 +134,7 @@ func (this *BasicOptionItemsHelper) Restore() string {
             var success string = "Restore Successful"; _ = success
             var basicOptionItemsEntity *BasicOptionItemsEntity = BasicOptionItemsEntityFactory_GetInstance().GetBasicOptionItemsEntityInstance(); _ = basicOptionItemsEntity
             var result string = AbSqlTableUtil_GetInstance().RestoreTable(basicOptionItemsEntity, this.Portion); _ = result
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "restore()")
             }
             tryControl1, tryResult1 = 1, result; return
@@ -141,6 +143,7 @@ func (this *BasicOptionItemsHelper) Restore() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -151,7 +154,7 @@ func (this *BasicOptionItemsHelper) Backup() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to make backup"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "backup()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -159,7 +162,7 @@ func (this *BasicOptionItemsHelper) Backup() string {
             }()
             var success string = "Restore Successful"; _ = success
             var result string = AbSqlTableUtil_GetInstance().BackupTable(BasicOptionItemsEntityFactory_GetInstance().GetBasicOptionItemsEntityInstance()); _ = result
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "backup()")
             }
             tryControl1, tryResult1 = 1, result; return
@@ -168,5 +171,6 @@ func (this *BasicOptionItemsHelper) Backup() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

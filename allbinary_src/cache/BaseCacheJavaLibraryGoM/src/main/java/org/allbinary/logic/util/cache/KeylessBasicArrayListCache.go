@@ -96,6 +96,7 @@ func (this *KeylessBasicArrayListCache) Get() IBasicArrayList {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

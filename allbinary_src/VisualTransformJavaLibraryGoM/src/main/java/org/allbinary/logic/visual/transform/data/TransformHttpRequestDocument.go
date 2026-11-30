@@ -45,8 +45,8 @@ var _ = unicode.IsDigit
 type TransformHttpRequestDocument struct {
     LogUtil *LogUtil
     CommonStrings *CommonStrings
-    BaseNode *Node
-    Document *Document
+    BaseNode Node
+    Document Document
 }
 
 // Implements TransformDocumentInterface
@@ -54,8 +54,8 @@ type TransformHttpRequestDocument struct {
 // The Java class TransformHttpRequestDocument has subclasses so its variables are this interface
 type ITransformHttpRequestDocument interface {
     TransformHttpRequestDocument_() *TransformHttpRequestDocument
-    GetBaseNode() *Node
-    GetDoc() *Document
+    GetBaseNode() Node
+    GetDoc() Document
     Log() string
 }
 
@@ -96,7 +96,7 @@ func NewTransformHttpRequestDocument_1(pageContext *PageContext, weblisketSessio
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.CONSTRUCTOR, e)
             }
             panic(e)
@@ -104,14 +104,14 @@ func NewTransformHttpRequestDocument_1(pageContext *PageContext, weblisketSessio
             }()
             var contentType string = AcceptableResponseGenerator_GetInstance().Get(func() *HttpServletRequest { value := any(pageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()); _ = contentType
             this.Document = DomDocumentHelper_Create()
-            var contentTypeNode *Node = this.Document.CreateElement(contentType); _ = contentTypeNode
-            var languageTypeNode *Node = this.Document.CreateElement(TransformHttpRequestDocument_Language); _ = languageTypeNode
-            var localTypeNode *Node = this.Document.CreateElement(TransformHttpRequestDocument_Local); _ = localTypeNode
+            var contentTypeNode Node = this.Document.CreateElement(contentType); _ = contentTypeNode
+            var languageTypeNode Node = this.Document.CreateElement(TransformHttpRequestDocument_Language); _ = languageTypeNode
+            var localTypeNode Node = this.Document.CreateElement(TransformHttpRequestDocument_Local); _ = localTypeNode
             this.BaseNode = localTypeNode
             languageTypeNode.AppendChild(localTypeNode)
             contentTypeNode.AppendChild(languageTypeNode)
             this.Document.AppendChild(contentTypeNode)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.PutF(this.Log(), this, this.CommonStrings.CONSTRUCTOR)
             }
             return
@@ -130,7 +130,7 @@ func NewTransformHttpRequestDocument_2(searchRequest *SearchRequest) *TransformH
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.CONSTRUCTOR, e)
             }
             panic(e)
@@ -138,9 +138,9 @@ func NewTransformHttpRequestDocument_2(searchRequest *SearchRequest) *TransformH
             }()
             var contentType string = searchRequest.GetContentType(); _ = contentType
             this.Document = DomDocumentHelper_Create()
-            var contentTypeNode *Node = this.Document.CreateElement(contentType); _ = contentTypeNode
-            var languageTypeNode *Node = this.Document.CreateElement(TransformHttpRequestDocument_Language); _ = languageTypeNode
-            var localTypeNode *Node = this.Document.CreateElement(TransformHttpRequestDocument_Local); _ = localTypeNode
+            var contentTypeNode Node = this.Document.CreateElement(contentType); _ = contentTypeNode
+            var languageTypeNode Node = this.Document.CreateElement(TransformHttpRequestDocument_Language); _ = languageTypeNode
+            var localTypeNode Node = this.Document.CreateElement(TransformHttpRequestDocument_Local); _ = localTypeNode
             this.BaseNode = localTypeNode
             languageTypeNode.AppendChild(localTypeNode)
             contentTypeNode.AppendChild(languageTypeNode)
@@ -153,12 +153,12 @@ func NewTransformHttpRequestDocument_2(searchRequest *SearchRequest) *TransformH
 }
 
 
-func (this *TransformHttpRequestDocument) GetBaseNode() *Node {
+func (this *TransformHttpRequestDocument) GetBaseNode() Node {
         return this.BaseNode
 }
 
 
-func (this *TransformHttpRequestDocument) GetDoc() *Document {
+func (this *TransformHttpRequestDocument) GetDoc() Document {
         return this.Document
 }
 

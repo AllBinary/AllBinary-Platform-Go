@@ -72,6 +72,7 @@ func (this *SetLicenseInitInfo) GetLicenseInitInfo() *LicenseInitInfo {
         } else {
             return NewLicenseInitInfo()
         }
+    panic("unreachable")
 }
 
 
@@ -91,7 +92,7 @@ func (this *SetLicenseInitInfo) CreateNewLicenseInitInfo(licenceServerVector IBa
             var licenseInitInfo *LicenseInitInfo = this.GetLicenseInitInfo(); _ = licenseInitInfo
             fmt.Println("License Serv Example: http://www.dartstatistics.com/LicServ/serverssl.php")
             licenseInitInfo.ClearServers()
-            var file *File = NewFile(fmt.Sprint(PrintLicenseInitInfo_PATH) + "licenseservers.txt"); _ = file
+            var file *File = NewFile(PrintLicenseInitInfo_PATH + "licenseservers.txt"); _ = file
             var reader *FileReader = NewFileReader(file); _ = reader
             var lineNumberReader *LineNumberReader = NewLineNumberReader(reader); _ = lineNumberReader
             for lineNumberReader.Ready() {

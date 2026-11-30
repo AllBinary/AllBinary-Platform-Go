@@ -94,7 +94,7 @@ func NewSqlConnectionPool() *SqlConnectionPool {
 func (this *SqlConnectionPool) Get(url string) *Connection {
         if this.ConnectionHashMap == nil {
             this.ConnectionHashMap = this.StdUtil.CreateHashMap()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGPOOL) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGPOOL) {
                 this.LogUtil.PutF(this.FIRST_NEW_CONNECTION_CREATED + url, this, this.METHOD_GET)
             }
             return DriverManager_GetConnection(url)
@@ -102,7 +102,7 @@ func (this *SqlConnectionPool) Get(url string) *Connection {
             var connectionVector IBasicArrayList = func() IBasicArrayList { value := any(this.ConnectionHashMap.Get(url)); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(); _ = connectionVector
             if connectionVector == nil {
                 connectionVector = NewBasicArrayListD()
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGPOOL) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGPOOL) {
                     var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                     stringBuffer.Append(this.FIRST)
                     stringBuffer.Append(this.NEW_CONNECTION_FOR)
@@ -112,7 +112,7 @@ func (this *SqlConnectionPool) Get(url string) *Connection {
                 }
                 return DriverManager_GetConnection(url)
             } else if connectionVector.Size() == 0 {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGPOOL) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGPOOL) {
                     this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.NEW_CONNECTION_FOR).Append(url).Append(this.CREATED)), this, this.METHOD_GET)
                 }
                 return DriverManager_GetConnection(url)
@@ -124,7 +124,7 @@ func (this *SqlConnectionPool) Get(url string) *Connection {
                     if !sqlConnection.IsClosed() {
                         connectionVector.Remove(sqlConnection)
                         this.ConnectionHashMap.Put(url, connectionVector)
-                        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGPOOL) {
+                        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGPOOL) {
                             stringBuffer.Delete(0, stringBuffer.Length())
                             stringBuffer.Append(this.NUMBER_OF_SQL_CONNECTIONS_FOR)
                             stringBuffer.Append(url)
@@ -138,7 +138,7 @@ func (this *SqlConnectionPool) Get(url string) *Connection {
                 }
             }
         }
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGPOOL) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGPOOL) {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             stringBuffer.Append(this.NEW_CONNECTION_FOR)
             stringBuffer.Append(url)
@@ -166,7 +166,7 @@ func (this *SqlConnectionPool) Add(url string, sqlConnection *Connection) {
                 connectionVector.Add(sqlConnection)
                 this.ConnectionHashMap.Put(url, connectionVector)
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGPOOL) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGPOOL) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append(this.NUMBER_OF_SQL_CONNECTIONS_FOR)
                 stringBuffer.Append(url)
@@ -176,7 +176,7 @@ func (this *SqlConnectionPool) Add(url string, sqlConnection *Connection) {
                 this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, this.METHOD_ADD)
             }
         }
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGPOOL) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGPOOL) {
             this.LogUtil.PutF(this.CONNECTION_ALLREADY_CLOSED, this, this.METHOD_ADD)
         }
 }

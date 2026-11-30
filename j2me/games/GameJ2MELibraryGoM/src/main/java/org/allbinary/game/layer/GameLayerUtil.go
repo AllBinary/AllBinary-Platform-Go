@@ -66,5 +66,6 @@ func GameLayerUtil_IsInside(rectX1 int, rectY1 int, rectX2 int, rectY2 int, rect
         } else {
             return false
         }
+    panic("unreachable")
 }
 

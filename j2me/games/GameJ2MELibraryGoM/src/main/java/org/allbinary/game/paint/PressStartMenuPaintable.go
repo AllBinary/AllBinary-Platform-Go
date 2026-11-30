@@ -91,7 +91,7 @@ func NewPressStartMenuPaintable() *PressStartMenuPaintable {
 
 
 func (this *PressStartMenuPaintable) UpdateMeasurement(graphics IGraphics) {
-        var font *Font = graphics.GetFont(); _ = font
+        var font IFont = graphics.GetFont(); _ = font
         this.BeginWidth = (graphics.GetFont().StringWidth(this.StartString) >> 1)
         this.Line = (4 * MyFontProcessor_DefaultCharWidth(font)) + (font.GetHeight() >> 1)
         this.MyFontProcessor = MyFontProcessor_GetInstance()

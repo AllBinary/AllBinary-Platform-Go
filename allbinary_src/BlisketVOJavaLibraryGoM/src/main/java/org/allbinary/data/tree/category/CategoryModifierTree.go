@@ -75,7 +75,7 @@ func NewCategoryModifierTree(categoryFactoryInterface CategoryFactoryInterface) 
     this := &CategoryModifierTree{}
         this.CategoryPrivateTree = *NewCategoryPrivateTree(categoryFactoryInterface)
         this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().CATEGORY) {
             this.LogUtil.PutF(this.CommonStrings.START, this, "CategoryModifierTree(CategoryFactoryInterface categoryFactoryInterface)")
         }
     return this
@@ -89,19 +89,19 @@ func (this *CategoryModifierTree) Insert(parentCategoryInterface CategoryInterfa
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "insert", e)
             }
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().CATEGORY) {
                 this.LogUtil.PutF("Inserting", this, "insert()")
             }
             if parentCategoryInterface.IsValid() {
                 parentCategoryInterface.AddChild(newChildCategoryInterface)
                 var directoryToBeCreatedAbPath IAbPath = NewAbPath(fmt.Sprint(newChildCategoryInterface.GetRootFilePath()) + fmt.Sprint(newChildCategoryInterface.GetPath()), StringUtil_GetInstance().EMPTY_STRING); _ = directoryToBeCreatedAbPath
                 this.Directory.Create(directoryToBeCreatedAbPath)
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().CATEGORY) {
                     this.LogUtil.PutF("Saving", this, "insert()")
                 }
                 this.Save(parentCategoryInterface)
@@ -123,7 +123,7 @@ func (this *CategoryModifierTree) Delete_Java(parentCategoryInterface CategoryIn
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, this.CommonStrings.Delete, e)
             }
                 }

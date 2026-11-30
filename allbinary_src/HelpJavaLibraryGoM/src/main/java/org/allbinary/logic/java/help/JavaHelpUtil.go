@@ -91,6 +91,7 @@ func (this *JavaHelpUtil) GetHelpSet_1(filePath string) *HelpSet {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 // Java overloads of JavaHelpUtil.getHelpSet
@@ -123,6 +124,7 @@ func (this *JavaHelpUtil) GetHelpSet_2(url *URL) *HelpSet {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

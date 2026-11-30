@@ -126,7 +126,7 @@ func (this *InitDb) GetHostName() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            tryControl1, tryResult1 = 1, nil; return
+            tryControl1, tryResult1 = 1, ""; return
                 }
             }()
             var dynamicClass reflect.Type = reflect.TypeOf(this.AnyType); _ = dynamicClass
@@ -138,6 +138,7 @@ func (this *InitDb) GetHostName() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -159,6 +160,7 @@ func (this *InitDb) AddUsers() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -180,6 +182,7 @@ func (this *InitDb) AddDatabases() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -201,6 +204,7 @@ func (this *InitDb) AddTables() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -222,6 +226,7 @@ func (this *InitDb) UseTemporaryMainPath() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -243,5 +248,6 @@ func (this *InitDb) UseNormalMainPath() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

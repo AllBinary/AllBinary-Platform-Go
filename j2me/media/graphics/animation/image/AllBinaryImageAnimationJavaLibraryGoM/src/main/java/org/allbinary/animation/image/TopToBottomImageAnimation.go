@@ -60,7 +60,7 @@ func NewTopToBottomImageAnimation(image IImage, sequenceArray []int, animationBe
         this.ImageSegmentAnimation = *NewImageSegmentAnimation(image, sequenceArray, animationBehavior)
         this.initFields()
         this.CurrentHeight = 0
-        if this.GetSequence()[0] == -1 {
+        if int(this.GetSequence()[0]) == -1 {
             this.SetFrame(this.GetSize() - 1)
         }
     return this
@@ -68,7 +68,7 @@ func NewTopToBottomImageAnimation(image IImage, sequenceArray []int, animationBe
 
 
 func (this *TopToBottomImageAnimation) NextFrame() {
-        if this.GetSequence()[0] == -1 {
+        if int(this.GetSequence()[0]) == -1 {
             this.ImageSegmentAnimation.PreviousFrame()
         } else {
             this.ImageSegmentAnimation.NextFrame()
@@ -78,7 +78,7 @@ func (this *TopToBottomImageAnimation) NextFrame() {
 
 
 func (this *TopToBottomImageAnimation) PreviousFrame() {
-        if this.GetSequence()[0] == -1 {
+        if int(this.GetSequence()[0]) == -1 {
             this.ImageSegmentAnimation.NextFrame()
         } else {
             this.ImageSegmentAnimation.PreviousFrame()

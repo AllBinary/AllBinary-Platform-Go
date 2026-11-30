@@ -64,7 +64,7 @@ func NewInsertCssValidationView(transformInfoInterface TransformInfoInterface) *
 
 
 // throws Exception
-func (this *InsertCssValidationView) ToXmlDoc() *Document {
+func (this *InsertCssValidationView) ToXmlDoc() Document {
         return nil
 }
 
@@ -75,14 +75,14 @@ func (this *InsertCssValidationView) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to validate", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
             var isValid bool = true; _ = isValid
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("Started Validation", this, this.CommonStrings.IS_VALID)
             }
             if isValid == true {
@@ -94,6 +94,7 @@ func (this *InsertCssValidationView) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -103,7 +104,7 @@ func (this *InsertCssValidationView) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to generate validation error info", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Getting Validation Info"; return
@@ -116,15 +117,16 @@ func (this *InsertCssValidationView) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *InsertCssValidationView) ToValidationInfoDoc() *Document {
+func (this *InsertCssValidationView) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *InsertCssValidationView) ToValidationInfoNode(document *Document) *Node {
+func (this *InsertCssValidationView) ToValidationInfoNode(document Document) Node {
         return nil
 }
 
@@ -136,7 +138,7 @@ func (this *InsertCssValidationView) View() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             panic(e)
@@ -148,6 +150,7 @@ func (this *InsertCssValidationView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

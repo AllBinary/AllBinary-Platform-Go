@@ -62,7 +62,7 @@ func NewInsertCustomizerValidationView(transformInfoInterface TransformInfoInter
     this := &InsertCustomizerValidationView{}
         this.HttpStoreComponentView = *NewHttpStoreComponentView(transformInfoInterface)
         this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("View Name: " + transformInfoInterface.GetName(), this, this.CommonStrings.CONSTRUCTOR)
         }
         var requestHashMap *HashMap = NewRequestParams(this.GetPageContext()).ToHashMap(); _ = requestHashMap
@@ -77,13 +77,13 @@ func (this *InsertCustomizerValidationView) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to validate", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("Started Validation", this, this.CommonStrings.IS_VALID)
             }
             var isValid bool = true; _ = isValid
@@ -93,7 +93,7 @@ func (this *InsertCustomizerValidationView) IsValid() bool {
                 var objectConfig INoTemplateTransformInfoObjectConfig = NewNoTemplateTransformInfoObjectConfig(this.GetTransformInfoInterface(), this.GetTransformInfoInterface().GetObjectConfigInterface().ToXmlDoc()); _ = objectConfig
                 var componentVector IBasicArrayList = objectConfig.GetGroupTransforms(); _ = componentVector
                 var size int = componentVector.Size(); _ = size
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                     stringBuffer.Append("Pointing ")
                     stringBuffer.Appendint(componentVector.Size())
@@ -103,7 +103,7 @@ func (this *InsertCustomizerValidationView) IsValid() bool {
                 for index := int(0); index < size; index++ {
                     var transformInfo ITransformInfo = func() ITransformInfo { value := any(componentVector.Get(index)); if value == nil { var zero ITransformInfo; return zero }; return value.(ITransformInfo) }(); _ = transformInfo
                     var transformInfoName string = transformInfo.GetName(); _ = transformInfoName
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                    if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                         this.LogUtil.PutF("Setting Template Component with ViewName: " + transformInfoName, this, this.CommonStrings.IS_VALID)
                     }
                     var componentInterface TransformInterface = TransformFactory_GetInstance().GetInstance(this.AbeClientInformation, transformInfoName, this.GetTransformInfoInterface()); _ = componentInterface
@@ -130,7 +130,7 @@ func (this *InsertCustomizerValidationView) IsValid() bool {
                         newViewNameStringBuffer.Append(GeneratorTransformInfoData_NAME)
                     }
                     var newViewName string = fmt.Sprint(newViewNameStringBuffer); _ = newViewName
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                    if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                         stringBuffer.Append("Template Component: ")
                         stringBuffer.Append(transformInfoName)
@@ -139,7 +139,7 @@ func (this *InsertCustomizerValidationView) IsValid() bool {
                         this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, this.CommonStrings.IS_VALID)
                     }
                     templateViewObjectConfig.Set(newViewName)
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                    if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                         stringBuffer.Append("Template Component: ")
                         stringBuffer.Append(transformInfoName)
@@ -158,6 +158,7 @@ func (this *InsertCustomizerValidationView) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -167,7 +168,7 @@ func (this *InsertCustomizerValidationView) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to generate validation error info", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Getting Validation Info"; return
@@ -181,22 +182,23 @@ func (this *InsertCustomizerValidationView) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *InsertCustomizerValidationView) ToValidationInfoDoc() *Document {
+func (this *InsertCustomizerValidationView) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *InsertCustomizerValidationView) ToValidationInfoNode(document *Document) *Node {
+func (this *InsertCustomizerValidationView) ToValidationInfoNode(document Document) Node {
         return nil
 }
 
 
 // throws Exception
 func (this *InsertCustomizerValidationView) View() string {
-        return this.Views.ValidationOnlyTempUtil.GetInstance().View(this)
+        return ValidationOnlyTempUtil_GetInstance().View(this)
 }
 
 

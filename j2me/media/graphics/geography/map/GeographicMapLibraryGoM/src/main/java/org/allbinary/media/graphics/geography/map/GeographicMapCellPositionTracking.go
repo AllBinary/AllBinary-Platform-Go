@@ -77,7 +77,7 @@ func (this *GeographicMapCellPositionTracking) GetCurrentOverCellType(geographic
 
 // throws Exception
 func (this *GeographicMapCellPositionTracking) UpdateStart(gameCanvasInterface AllBinaryGameCanvasInterface, layer IAllBinaryLayer) bool {
-        if gameCanvasInterface != SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION {
+        if any(gameCanvasInterface) != any(SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
             var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(gameCanvasInterface.GetLayerManager()); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
             var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
             this.NewGeographicMapCellPosition = geographicMapInterface.GetCellPositionAtXY(layer.GetXP() + layer.GetHalfWidth(), layer.GetYP() + layer.GetHalfHeight())

@@ -61,5 +61,6 @@ func CommandCurrentSelectionFormFactory_GetInstance(title string, items []IABCus
         } else {
             return ScrollSelectionFormNoneFactory_GetInstance()
         }
+    panic("unreachable")
 }
 

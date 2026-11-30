@@ -72,6 +72,7 @@ func (this *BasicGeographicMapExtractedPathsCacheFactory) GetPaths() IBasicArray
         } else {
             return NewBasicArrayListS(this.MaxPaths)
         }
+    panic("unreachable")
 }
 
 

@@ -59,7 +59,7 @@ type Payment struct {
     CheckType string
     DriversLicense string
     MagneticInkCheckReader string
-    IsDefault bool
+    IsDefaultField bool
 }
 
 // Implements PaymentInterface, DomNodeInterface
@@ -82,7 +82,7 @@ func (this *Payment) initFields() {
     
     
     
-    this.IsDefault = false
+    this.IsDefaultField = false
 }
 
 
@@ -114,9 +114,9 @@ func NewPayment_1(payment *HashMap) *Payment {
         this.Id = func() string { value := any(payment.Get(PaymentData_ID)); if value == nil { var zero string; return zero }; return value.(string) }()
         var def string = func() string { value := any(payment.Get(EntryData_GetInstance().DEFAULT)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = def
         if def != "" && strings.Compare(def, EntryData_GetInstance().DEFAULT) == 0 {
-            this.IsDefault = true
+            this.IsDefaultField = true
         } else {
-            this.IsDefault = false
+            this.IsDefaultField = false
         }
         this.TenderType = func() string { value := any(payment.Get(PaymentData_TENDERTYPE)); if value == nil { var zero string; return zero }; return value.(string) }()
         this.TransactionType = func() string { value := any(payment.Get(PaymentData_TRANSACTIONTYPE)); if value == nil { var zero string; return zero }; return value.(string) }()
@@ -175,7 +175,7 @@ func (this *Payment) IsValid() bool {
         if this.Number == "" || strings.Compare(this.Number, stringUtil.EMPTY_STRING) == 0 {
             return aFalse
         }
-        if len(this.Number) > org_Allbinary.Business.User.Commerce.Money.Payment.Types.CreditCardType.MAXLEN {
+        if len(this.Number) > CreditCardType_MAXLEN {
             return aFalse
         }
         return true
@@ -333,11 +333,12 @@ func (this *Payment) GetLastFour() string {
         } else {
             return "Invalid #"
         }
+    panic("unreachable")
 }
 
 
 func (this *Payment) IsDefault() bool {
-        return this.IsDefault
+        return this.IsDefaultField
 }
 
 
@@ -356,7 +357,7 @@ func (this *Payment) ToHashMap() *HashMap {
         hashMap.Put(PaymentData_CHECKNUMBER, this.CheckNumber)
         hashMap.Put(PaymentData_DRIVERSLICENSE, this.DriversLicense)
         hashMap.Put(PaymentData_MAGNETICINKCHECKREADER, this.MagneticInkCheckReader)
-        if this.IsDefault {
+        if this.IsDefaultField {
             hashMap.Put(EntryData_GetInstance().DEFAULT, EntryData_GetInstance().DEFAULT)
         } else {
             hashMap.Put(EntryData_GetInstance().DEFAULT, StringUtil_GetInstance().EMPTY_STRING)
@@ -366,34 +367,34 @@ func (this *Payment) ToHashMap() *HashMap {
 
 
 // throws Exception
-func (this *Payment) ToXmlNode(document *Document) *Node {
+func (this *Payment) ToXmlNode(document Document) Node {
         var hashMap *HashMap = this.ToHashMap(); _ = hashMap
-        var node *Node = ModDomHelper_CreateNameValueNodes(document, PaymentData_PAYMENT, hashMap); _ = node
+        var node Node = ModDomHelper_CreateNameValueNodes(document, PaymentData_PAYMENT, hashMap); _ = node
         return node
 }
 
 
-func (this *Payment) ToXmlDoc() *Document {
+func (this *Payment) ToXmlDoc() Document {
         return nil
 }
 
 
 func (this *Payment) View() string {
+        return ""
+}
+
+
+func (this *Payment) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *Payment) ToValidationInfoDoc() *Document {
-        return nil
-}
-
-
-func (this *Payment) ToValidationInfoNode(document *Document) *Node {
+func (this *Payment) ToValidationInfoNode(document Document) Node {
         return nil
 }
 
 
 func (this *Payment) ValidationInfo() string {
-        return nil
+        return ""
 }
 

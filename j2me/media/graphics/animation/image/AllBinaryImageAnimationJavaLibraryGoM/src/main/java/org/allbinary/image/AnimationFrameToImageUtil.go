@@ -60,7 +60,7 @@ func AnimationFrameToImageUtil_GetInstance() *AnimationFrameToImageUtil {
 
 // throws Exception
 func (this *AnimationFrameToImageUtil) GetInstanceTranslate(width int, height int, animationInterface IAnimation) IImage {
-        var image IImage = GameFeatureImageCacheFactory_GetInstance().Get(reflect.TypeOf(AnimationFrameToImageUtil_Instance).String(), ((width * 3) >> 1), ((height * 3) >> 1)); _ = image
+        var image IImage = GameFeatureImageCacheFactory_GetInstance().Get(Java_ClassName(reflect.TypeOf(AnimationFrameToImageUtil_Instance)), ((width * 3) >> 1), ((height * 3) >> 1)); _ = image
         var graphics IGraphics = image.GetGraphics(); _ = graphics
         var tranlateX int = (width >> 2); _ = tranlateX
         var tranlateY int = (height >> 2); _ = tranlateY
@@ -73,7 +73,7 @@ func (this *AnimationFrameToImageUtil) GetInstanceTranslate(width int, height in
 
 // throws Exception
 func (this *AnimationFrameToImageUtil) GetInstanceWH(width int, height int, animationInterface IAnimation) IImage {
-        var image IImage = GameFeatureImageCacheFactory_GetInstance().Get(reflect.TypeOf(AnimationFrameToImageUtil_Instance).String(), width, height); _ = image
+        var image IImage = GameFeatureImageCacheFactory_GetInstance().Get(Java_ClassName(reflect.TypeOf(AnimationFrameToImageUtil_Instance)), width, height); _ = image
         var graphics IGraphics = image.GetGraphics(); _ = graphics
         animationInterface.PaintXY(graphics, 0, 0)
         return image

@@ -187,7 +187,7 @@ func (this *UpdateOrderHelper) Update() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to update order table"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "update()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -233,7 +233,7 @@ func (this *UpdateOrderHelper) Update() string {
             orderHashMap.Put(OrderData_STORECANCELCOMMENT, this.StoreCancelComment)
             whereHashMap.Put(OrderData_ID, this.OrderId)
             OrderHistoryEntityFactory_GetInstance().Update(whereHashMap, orderHashMap)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "update()")
             }
             tryControl1, tryResult1 = 1, success; return
@@ -242,5 +242,6 @@ func (this *UpdateOrderHelper) Update() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

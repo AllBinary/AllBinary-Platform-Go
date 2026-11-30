@@ -62,8 +62,8 @@ func NewInputAutomationModuleConfigurations(args ...any) *InputAutomationModuleC
         if len(args) == 2 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[*File](args[1], pass) {
             return NewInputAutomationModuleConfigurations_1(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[*File](args[1]))
         }
-        if len(args) == 2 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[*Document](args[1], pass) {
-            return NewInputAutomationModuleConfigurations_2(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[*Document](args[1]))
+        if len(args) == 2 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[Document](args[1], pass) {
+            return NewInputAutomationModuleConfigurations_2(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[Document](args[1]))
         }
         if len(args) == 1 && Java_IsArg[List[*InputAutomationModuleConfiguration]](args[0], pass) {
             return NewInputAutomationModuleConfigurations_3(Java_Arg[List[*InputAutomationModuleConfiguration]](args[0]))
@@ -83,13 +83,13 @@ func NewInputAutomationModuleConfigurations_1(abeClientInformation AbeClientInfo
         var length int = idFile.Read(bytes); _ = length
         var data string = Java_StringFromBytes(bytes); _ = data
         var endIndex int = strings.LastIndex(data, string('>')); _ = endIndex
-        var document *Document = DomDocumentHelper_Create(data[0:endIndex + 1]); _ = document
-        var nodeList *NodeList = document.GetElementsByTagName(NewInputAutomationModulesData_NAME); _ = nodeList
+        var document Document = DomDocumentHelper_Create(data[0:endIndex + 1]); _ = document
+        var nodeList NodeList = document.GetElementsByTagName(NewInputAutomationModulesData_NAME); _ = nodeList
         if nodeList.GetLength() > 0 {
-            var nameNodeList *NodeList = document.GetElementsByTagName(InputAutomationModuleData_NAME); _ = nameNodeList
+            var nameNodeList NodeList = document.GetElementsByTagName(InputAutomationModuleData_NAME); _ = nameNodeList
             this.LogUtil.PutF("Number Of Module(s) Specified: " + fmt.Sprint(nameNodeList.GetLength()), this, "Contructor")
             for index := int(0); index < nameNodeList.GetLength(); index++ {
-                var node *Node = nameNodeList.Item(index); _ = node
+                var node Node = nameNodeList.Item(index); _ = node
                 this.Add(NewInputAutomationModuleConfiguration(abeClientInformation, node))
             }
         }
@@ -97,14 +97,14 @@ func NewInputAutomationModuleConfigurations_1(abeClientInformation AbeClientInfo
 }
 
 
-func NewInputAutomationModuleConfigurations_2(abeClientInformation AbeClientInformationInterface, document *Document) *InputAutomationModuleConfigurations {
+func NewInputAutomationModuleConfigurations_2(abeClientInformation AbeClientInformationInterface, document Document) *InputAutomationModuleConfigurations {
     this := &InputAutomationModuleConfigurations{}
     this.initFields()
         this.SetHashMap(NewHashMap())
-        var nameNodeList *NodeList = document.GetElementsByTagName(InputAutomationModuleData_NAME); _ = nameNodeList
+        var nameNodeList NodeList = document.GetElementsByTagName(InputAutomationModuleData_NAME); _ = nameNodeList
         this.LogUtil.PutF("Number Of Module(s) Specified: " + fmt.Sprint(nameNodeList.GetLength()), this, "Contructor")
         for index := int(0); index < nameNodeList.GetLength(); index++ {
-            var node *Node = nameNodeList.Item(index); _ = node
+            var node Node = nameNodeList.Item(index); _ = node
             this.Add(NewInputAutomationModuleConfiguration(abeClientInformation, node))
         }
     return this
@@ -118,7 +118,7 @@ func NewInputAutomationModuleConfigurations_3(inputAutomationModuleConfiguration
         var size int = inputAutomationModuleConfigurationList.Size(); _ = size
         var inputAutomationModuleConfiguration *InputAutomationModuleConfiguration; _ = inputAutomationModuleConfiguration
         for index := int(0); index < size; index++ {
-            inputAutomationModuleConfiguration = inputAutomationModuleConfigurationList.Get(index)
+            inputAutomationModuleConfiguration = Java_Arg[*InputAutomationModuleConfiguration](inputAutomationModuleConfigurationList.Get(index))
             this.Add(inputAutomationModuleConfiguration)
         }
     return this

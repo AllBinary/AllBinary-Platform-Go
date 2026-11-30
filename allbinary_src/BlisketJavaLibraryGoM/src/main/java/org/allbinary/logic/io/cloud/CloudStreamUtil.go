@@ -69,7 +69,7 @@ func (this *CloudStreamUtil) GetFile(file *AbFile) IInputStream {
         var inputStream IInputStream = AbFileInputStream_CreateFromAbFile(file); _ = inputStream
         var available int = inputStream.Available(); _ = available
         if available > 0 {
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("Cloud File Bytes: " + fmt.Sprint(available), this, "processRequest()")
             }
         }
@@ -82,14 +82,14 @@ func (this *CloudStreamUtil) GetFileAnyWhere(file *AbFile) IInputStream {
         var inputStream IInputStream = NewAbFileLocalInputStream(file); _ = inputStream
         var available int = inputStream.Available(); _ = available
         if available > 0 {
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("Local File Bytes: " + fmt.Sprint(available), this, "processRequest()")
             }
         } else {
             inputStream = AbFileInputStream_CreateFromAbFile(file)
             available = inputStream.Available()
             if available > 0 {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                     this.LogUtil.PutF("Cloud File Bytes: " + fmt.Sprint(available), this, "processRequest()")
                 }
             }
@@ -103,7 +103,7 @@ func (this *CloudStreamUtil) GetFileLocal(file *AbFile) IInputStream {
         var inputStream IInputStream = NewAbFileLocalInputStream(file); _ = inputStream
         var available int = inputStream.Available(); _ = available
         if available > 0 {
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("Local File Bytes: " + fmt.Sprint(available), this, "processRequest()")
             }
         }

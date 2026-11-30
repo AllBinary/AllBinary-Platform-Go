@@ -96,5 +96,6 @@ func (this *LinuxOperatingSystemFactory) GetOperatingSystemInstance() IGenericOp
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

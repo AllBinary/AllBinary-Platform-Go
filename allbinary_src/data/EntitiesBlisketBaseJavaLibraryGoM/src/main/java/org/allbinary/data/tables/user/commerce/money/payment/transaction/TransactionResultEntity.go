@@ -72,7 +72,7 @@ func (this *TransactionResultEntity) Remove(userName string, orderNumber string)
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "remove", e)
             }
                 }
@@ -81,7 +81,7 @@ func (this *TransactionResultEntity) Remove(userName string, orderNumber string)
             whereHashMap.Put(OrderData_ID, func() string { value := any(orderNumber); if value == nil { var zero string; return zero }; return value.(string) }())
             whereHashMap.Put(UserData_USERNAME, userName)
             this.AbSqlBean.DeleteWhere(whereHashMap)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, "remove")
             }
             return
@@ -97,7 +97,7 @@ func (this *TransactionResultEntity) Add(userName string, orderNumber string, tr
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "add", e)
             }
                 }
@@ -111,7 +111,7 @@ func (this *TransactionResultEntity) Add(userName string, orderNumber string, tr
             values.Add(time)
             values.Add(time)
             this.AbSqlBean.Insert(values)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, "add")
             }
             return
@@ -127,7 +127,7 @@ func (this *TransactionResultEntity) GetTransactionResultInterface(orderNumber s
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "getTransactionResultInterface", e)
             }
             tryControl1, tryResult1 = 1, nil; return
@@ -139,7 +139,7 @@ func (this *TransactionResultEntity) GetTransactionResultInterface(orderNumber s
             resultHashMap = this.AbSqlBean.GetRow(updateKeyAndValue)
             if resultHashMap != nil {
                 var transactionResult *TransactionResult = NewTransactionResult(resultHashMap); _ = transactionResult
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                     this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, "getTransactionResultInterface")
                 }
                 tryControl1, tryResult1 = 1, func() TransactionResultInterface { value := any(transactionResult); if value == nil { var zero TransactionResultInterface; return zero }; return value.(TransactionResultInterface) }(); return
@@ -151,6 +151,7 @@ func (this *TransactionResultEntity) GetTransactionResultInterface(orderNumber s
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

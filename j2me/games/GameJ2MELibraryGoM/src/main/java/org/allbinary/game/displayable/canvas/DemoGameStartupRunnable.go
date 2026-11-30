@@ -45,7 +45,7 @@ var _ = unicode.IsDigit
 type DemoGameStartupRunnable struct {
     ABRunnable
     LogUtil *LogUtil
-    DemoCanvas *DemoCanvas
+    DemoCanvas IDemoCanvas
 }
 
 var DemoGameStartupRunnable_TYPE int = 4
@@ -56,7 +56,7 @@ func (this *DemoGameStartupRunnable) initFields() {
 }
 
 
-func NewDemoGameStartupRunnable(demoCanvas *DemoCanvas) *DemoGameStartupRunnable {
+func NewDemoGameStartupRunnable(demoCanvas IDemoCanvas) *DemoGameStartupRunnable {
     this := &DemoGameStartupRunnable{}
     this.ABRunnable = *NewABRunnable()
     this.initFields()

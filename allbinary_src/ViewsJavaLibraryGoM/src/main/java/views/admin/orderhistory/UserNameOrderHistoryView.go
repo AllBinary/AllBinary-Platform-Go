@@ -98,7 +98,7 @@ func (this *UserNameOrderHistoryView) View() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             panic(e)
@@ -111,32 +111,33 @@ func (this *UserNameOrderHistoryView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *UserNameOrderHistoryView) ToXmlNode(document *Document) *Node {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Node) {
+func (this *UserNameOrderHistoryView) ToXmlNode(document Document) Node {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Node) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().XSLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().XSLLOGGINGERROR) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "toXmlNode", e)
             }
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            var node *Node = document.CreateElement(OrderData_ORDERS); _ = node
+            var node Node = document.CreateElement(OrderData_ORDERS); _ = node
             var orderHistoryEntity *OrderHistoryEntity = NewOrderHistoryEntity(); _ = orderHistoryEntity
             var orderReviewVector IBasicArrayList = orderHistoryEntity.GetOrders(this.UserName); _ = orderReviewVector
             var size int = orderReviewVector.Size(); _ = size
             for index := int(0); index < size; index++ {
                 var orderHistory *OrderHistory = func() *OrderHistory { value := any(orderReviewVector.Get(index)); if value == nil { var zero *OrderHistory; return zero }; return value.(*OrderHistory) }(); _ = orderHistory
-                var orderHistoryNode *Node = orderHistory.ToXmlNode(document); _ = orderHistoryNode
-                var orderNode *Node = document.CreateElement(orderHistory.GetPaymentMethod()); _ = orderNode
+                var orderHistoryNode Node = orderHistory.ToXmlNode(document); _ = orderHistoryNode
+                var orderNode Node = document.CreateElement(orderHistory.GetPaymentMethod()); _ = orderNode
                 node.AppendChild(orderHistory.ToXmlNode(document))
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("Attempt to View a users order history", this, "view")
             }
             node.AppendChild(ModDomHelper_CreateNameValueNodes(document, OrderHistoryData_PREPROCESSINGNAME, OrderHistoryData_PREPROCESSING))
@@ -151,11 +152,12 @@ func (this *UserNameOrderHistoryView) ToXmlNode(document *Document) *Node {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
 func (this *UserNameOrderHistoryView) IsValid() bool {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Started", this, this.CommonStrings.IS_VALID)
         }
         if UserName_GetInstance().IsValid(this.UserName) == true {
@@ -165,12 +167,12 @@ func (this *UserNameOrderHistoryView) IsValid() bool {
 }
 
 
-func (this *UserNameOrderHistoryView) ToValidationInfoDoc() *Document {
+func (this *UserNameOrderHistoryView) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *UserNameOrderHistoryView) ToValidationInfoNode(document *Document) *Node {
+func (this *UserNameOrderHistoryView) ToValidationInfoNode(document Document) Node {
         return nil
 }
 

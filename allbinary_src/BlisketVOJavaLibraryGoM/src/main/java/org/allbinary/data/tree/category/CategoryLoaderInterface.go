@@ -44,7 +44,7 @@ var _ = unicode.IsDigit
 
 type CategoryLoaderInterface interface {
     CategoryModifierTreeInterface
-    GetDoc(categoryInterface CategoryInterface) *Document
+    GetDoc(categoryInterface CategoryInterface) Document
     Get(categoryInterface CategoryInterface) CategoryInterface
     GetAll(categoryInterface CategoryInterface) CategoryInterface
 }

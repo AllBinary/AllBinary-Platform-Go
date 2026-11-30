@@ -85,5 +85,6 @@ func (this *PartnerIdentifierFileUtil) Get() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

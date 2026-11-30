@@ -54,8 +54,8 @@ func NewBasicErrorNodeUtil() *BasicErrorNodeUtil {
 
 
 // throws Exception
-func BasicErrorNodeUtil_Get(document *Document, errorText string) *Node {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Node) {
+func BasicErrorNodeUtil_Get(document Document, errorText string) Node {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Node) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
@@ -63,7 +63,7 @@ func BasicErrorNodeUtil_Get(document *Document, errorText string) *Node {
             panic(errors.New(fmt.Sprint("Error Node Creation Failure")))
                 }
             }()
-            var node *Node = document.CreateElement(ErrorData_GetInstance().NAME); _ = node
+            var node Node = document.CreateElement(ErrorData_GetInstance().NAME); _ = node
             node.AppendChild(ModDomHelper_CreateNameValueNodes(document, ErrorData_GetInstance().TEXT, errorText))
             tryControl1, tryResult1 = 1, node; return
             return
@@ -71,5 +71,6 @@ func BasicErrorNodeUtil_Get(document *Document, errorText string) *Node {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

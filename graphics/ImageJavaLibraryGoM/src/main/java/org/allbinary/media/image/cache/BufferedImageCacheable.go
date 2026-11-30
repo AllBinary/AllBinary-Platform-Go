@@ -82,7 +82,7 @@ func (this *BufferedImageCacheable) SetBufferedImage(bufferedImage *BufferedImag
 
 func (this *BufferedImageCacheable) ToString() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-        stringBuffer.Append(reflect.TypeOf(this).String())
+        stringBuffer.Append(Java_ClassName(reflect.TypeOf(this)))
         stringBuffer.Append(" ")
         stringBuffer.Append(fmt.Sprint(this.GetKey()))
         return fmt.Sprint(stringBuffer)

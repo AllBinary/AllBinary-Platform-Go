@@ -68,5 +68,6 @@ func (this *GameInputLayerProcessor) IsProcessorLayer(layerInterface IAllBinaryL
         } else {
             return false
         }
+    panic("unreachable")
 }
 

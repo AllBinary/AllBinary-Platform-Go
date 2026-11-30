@@ -45,6 +45,16 @@ var _ = unicode.IsDigit
 type MidletFactoryInterface struct {
 }
 
+// The Java class MidletFactoryInterface has subclasses so its variables are this interface
+type IMidletFactoryInterface interface {
+    MidletFactoryInterface_() *MidletFactoryInterface
+    GetInstance() IMIDlet
+}
+
+func (this *MidletFactoryInterface) MidletFactoryInterface_() *MidletFactoryInterface {
+    return this
+}
+
 
 func NewMidletFactoryInterface() *MidletFactoryInterface {
     this := &MidletFactoryInterface{}

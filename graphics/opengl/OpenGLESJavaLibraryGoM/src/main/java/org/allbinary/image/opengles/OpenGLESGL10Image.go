@@ -52,103 +52,7 @@ type OpenGLESGL10Image struct {
 
 func (this *OpenGLESGL10Image) initFields() {
     this.TextureVertexFloatBuffer = ByteBuffer_AllocateDirect(4 * 4 * 2).Order(ByteOrder_NativeOrder()).AsFloatBuffer()
-    this.RealOpenGLESImageDraw = /* Java anonymous class body: implement it as a named type
-        this.GlUtil = GLUtil_GetInstance()
-        this.DisplayInfoSingleton = DisplayInfoSingleton_GetInstance()
-        this.TextureVertexFloatBuffer = this.TextureVertexFloatBuffer
-        this.RegionTextureRectangleFloatArray = make([]float32, 8)
-        this.RegionTextureVertexFloatBuffer = ByteBuffer_AllocateDirect(4 * 4 * 2).Order(ByteOrder_NativeOrder()).AsFloatBuffer()
-        this.RegionRectangleFloatArray = []float32{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
-        this.RegionRectangleVertexFloatBuffer = ByteBuffer_AllocateDirect(4 * 4 * 3).Order(ByteOrder_NativeOrder()).AsFloatBuffer()
-        this.OpenGLESImageProperties = this.OpenGLESImageProperties
-        
-
-    func (this *OpenGLESGL10Image) DrawRegion(gl GL10, viewHeight int, x_src float32, y_src float32, width float32, height float32, x int, y int, z int) {
-            var imageWidth int = this.GetWidth(); _ = imageWidth
-            var imageHeight int = this.GetHeight(); _ = imageHeight
-            this.RegionRectangleFloatArray[7] = float32(viewHeight)
-            this.RegionRectangleFloatArray[1] = this.RegionRectangleFloatArray[7] - height
-            this.RegionRectangleFloatArray[3] = width
-            this.RegionRectangleFloatArray[4] = this.RegionRectangleFloatArray[1]
-            this.RegionRectangleFloatArray[9] = this.RegionRectangleFloatArray[3]
-            this.RegionRectangleFloatArray[10] = this.RegionRectangleFloatArray[7]
-            this.RegionTextureRectangleFloatArray[0] = x_src / imageWidth
-            this.RegionTextureRectangleFloatArray[1] = (y_src + height) / imageHeight
-            this.RegionTextureRectangleFloatArray[2] = (x_src + width) / imageWidth
-            this.RegionTextureRectangleFloatArray[3] = this.RegionTextureRectangleFloatArray[1]
-            this.RegionTextureRectangleFloatArray[4] = this.RegionTextureRectangleFloatArray[0]
-            this.RegionTextureRectangleFloatArray[5] = y_src / imageHeight
-            this.RegionTextureRectangleFloatArray[6] = this.RegionTextureRectangleFloatArray[2]
-            this.RegionTextureRectangleFloatArray[7] = this.RegionTextureRectangleFloatArray[5]
-            var u_center float32 = (this.RegionTextureRectangleFloatArray[0] + this.RegionTextureRectangleFloatArray[2]) / 2.0; _ = u_center
-            var v_center float32 = (this.RegionTextureRectangleFloatArray[5] + this.RegionTextureRectangleFloatArray[1]) / 2.0; _ = v_center
-            this.GlUtil.RotateUVs(this.RegionTextureRectangleFloatArray, float32(-this.OpenGLESImageProperties.Angle), u_center, v_center)
-            gl.GlPushMatrix()
-            var imageProcessor IOpenGLESImageProcessor = this.ImageProcessor; _ = imageProcessor
-            this.OpenGLESImageTranslate.Translate(gl, this, float32(x), float32(-y))
-            imageProcessor.Scale(gl, this.OpenGLESImageProperties.ScaleX, this.OpenGLESImageProperties.ScaleY)
-            imageProcessor.ColorMask(gl, this.OpenGLESImageProperties.Redf, this.OpenGLESImageProperties.Greenf, this.OpenGLESImageProperties.Bluef, this.OpenGLESImageProperties.Alphaf)
-            this.OpenGLESImageTranslate.Translate2(gl, this)
-            this.RegionRectangleVertexFloatBuffer.Put(this.RegionRectangleFloatArray)
-            this.GlUtil.Position(this.RegionRectangleVertexFloatBuffer, 0)
-            gl.GlVertexPointer(3, GL10_GL_FLOAT, 0, this.RegionRectangleVertexFloatBuffer)
-            gl.GlEnableClientState(GL10_GL_VERTEX_ARRAY)
-            gl.GlEnable(GL10_GL_TEXTURE_2D)
-            gl.GlBindTexture(GL10_GL_TEXTURE_2D, this.OpenGLESImageProperties.TextureID)
-            gl.GlEnableClientState(GL10_GL_TEXTURE_COORD_ARRAY)
-            this.RegionTextureVertexFloatBuffer.Put(this.RegionTextureRectangleFloatArray)
-            this.GlUtil.Position(this.RegionTextureVertexFloatBuffer, 0)
-            gl.GlTexCoordPointer(2, GL10_GL_FLOAT, 0, this.RegionTextureVertexFloatBuffer)
-            gl.GlDrawArrays(GL10_GL_TRIANGLE_STRIP, 0, 4)
-            gl.GlDisableClientState(GL10_GL_VERTEX_ARRAY)
-            gl.GlDisableClientState(GL10_GL_TEXTURE_COORD_ARRAY)
-            gl.GlDisable(GL10_GL_TEXTURE_2D)
-            gl.GlPopMatrix()
-    }
-        
-
-    func (this *OpenGLESGL10Image) Draw(gl GL10, x int, y int, z int) {
-            var width int = this.GetWidth(); _ = width
-            var height int = this.GetHeight(); _ = height
-            this.RegionRectangleFloatArray[7] = float32(this.DisplayInfoSingleton.GetLastHeight())
-            this.RegionRectangleFloatArray[1] = this.RegionRectangleFloatArray[7] - height
-            this.RegionRectangleFloatArray[3] = float32(width)
-            this.RegionRectangleFloatArray[4] = this.RegionRectangleFloatArray[1]
-            this.RegionRectangleFloatArray[9] = this.RegionRectangleFloatArray[3]
-            this.RegionRectangleFloatArray[10] = this.RegionRectangleFloatArray[7]
-            this.RegionTextureRectangleFloatArray[0] = 0
-            this.RegionTextureRectangleFloatArray[1] = 1
-            this.RegionTextureRectangleFloatArray[2] = 1
-            this.RegionTextureRectangleFloatArray[3] = 1
-            this.RegionTextureRectangleFloatArray[4] = 0
-            this.RegionTextureRectangleFloatArray[5] = 0
-            this.RegionTextureRectangleFloatArray[6] = 1
-            this.RegionTextureRectangleFloatArray[7] = 0
-            gl.GlPushMatrix()
-            this.OpenGLESImageTranslate.Translate(gl, this, float32(x), float32(-y))
-            var imageProcessor IOpenGLESImageProcessor = this.ImageProcessor; _ = imageProcessor
-            imageProcessor.Scale(gl, this.OpenGLESImageProperties.ScaleX, this.OpenGLESImageProperties.ScaleY)
-            imageProcessor.ColorMask(gl, this.OpenGLESImageProperties.Redf, this.OpenGLESImageProperties.Greenf, this.OpenGLESImageProperties.Bluef, this.OpenGLESImageProperties.Alphaf)
-            this.OpenGLESImageTranslate.Translate2(gl, this)
-            this.RegionRectangleVertexFloatBuffer.Put(this.RegionRectangleFloatArray)
-            this.GlUtil.Position(this.RegionRectangleVertexFloatBuffer, 0)
-            gl.GlVertexPointer(3, GL10_GL_FLOAT, 0, this.RegionRectangleVertexFloatBuffer)
-            gl.GlEnableClientState(GL10_GL_VERTEX_ARRAY)
-            gl.GlEnable(GL10_GL_TEXTURE_2D)
-            gl.GlBindTexture(GL10_GL_TEXTURE_2D, this.OpenGLESImageProperties.TextureID)
-            gl.GlEnableClientState(GL10_GL_TEXTURE_COORD_ARRAY)
-            this.GlUtil.RotateUVs(this.RegionTextureRectangleFloatArray, float32(-this.OpenGLESImageProperties.Angle), 0.5, 0.5)
-            this.GlUtil.Position(this.TextureVertexFloatBuffer, 0)
-            this.TextureVertexFloatBuffer.Put(this.RegionTextureRectangleFloatArray)
-            this.GlUtil.Position(this.TextureVertexFloatBuffer, 0)
-            gl.GlTexCoordPointer(2, GL10_GL_FLOAT, 0, this.TextureVertexFloatBuffer)
-            gl.GlDrawArrays(GL10_GL_TRIANGLE_STRIP, 0, 4)
-            gl.GlDisableClientState(GL10_GL_VERTEX_ARRAY)
-            gl.GlDisableClientState(GL10_GL_TEXTURE_COORD_ARRAY)
-            gl.GlDisable(GL10_GL_TEXTURE_2D)
-            gl.GlPopMatrix()
-    }
-*/ NewOpenGLESImageDraw()
+    this.RealOpenGLESImageDraw = &NewOpenGLESGL10Image_Anonymous1(this, NewOpenGLESImageDraw()).OpenGLESImageDraw
     this.OpenGLESImageDraw = OpenGLESImageDraw_GetInstance()
 }
 
@@ -194,4 +98,155 @@ func (this *OpenGLESGL10Image) DrawRegion(gl GL10, viewHeight int, x_src float32
 func (this *OpenGLESGL10Image) Draw(gl GL10, x int, y int, z int) {
         this.OpenGLESImageDraw.Draw(gl, x, y, z)
 }
+
+// Java anonymous class body: new OpenGLESImageDraw() { ... }
+type OpenGLESGL10Image_Anonymous1 struct {
+    OpenGLESImageDraw
+    Outer *OpenGLESGL10Image
+    jfield_glUtil *GLUtil
+    jfield_displayInfoSingleton *DisplayInfoSingleton
+    jfield_textureVertexFloatBuffer *FloatBuffer
+    jfield_regionTextureRectangleFloatArray []float32
+    jfield_regionTextureVertexFloatBuffer *FloatBuffer
+    jfield_regionRectangleFloatArray []float32
+    jfield_regionRectangleVertexFloatBuffer *FloatBuffer
+    jfield_openGLESImageProperties *OpenGLESImageProperties
+}
+
+func NewOpenGLESGL10Image_Anonymous1(outer *OpenGLESGL10Image, base *OpenGLESImageDraw) *OpenGLESGL10Image_Anonymous1 {
+    this := &OpenGLESGL10Image_Anonymous1{}
+    this.OpenGLESImageDraw = *base
+    this.Outer = outer
+    jself := this; _ = jself
+    this.jfield_glUtil = GLUtil_GetInstance()
+    this.jfield_displayInfoSingleton = DisplayInfoSingleton_GetInstance()
+    func(this *OpenGLESGL10Image) { jself.jfield_textureVertexFloatBuffer = this.TextureVertexFloatBuffer }(outer)
+    this.jfield_regionTextureRectangleFloatArray = make([]float32, 8)
+    this.jfield_regionTextureVertexFloatBuffer = ByteBuffer_AllocateDirect(4 * 4 * 2).Order(ByteOrder_NativeOrder()).AsFloatBuffer()
+    this.jfield_regionRectangleFloatArray = []float32{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+    this.jfield_regionRectangleVertexFloatBuffer = ByteBuffer_AllocateDirect(4 * 4 * 3).Order(ByteOrder_NativeOrder()).AsFloatBuffer()
+    func(this *OpenGLESGL10Image) { jself.jfield_openGLESImageProperties = this.OpenGLESImageProperties }(outer)
+    return this
+}
+
+    func (jself *OpenGLESGL10Image_Anonymous1) DrawRegion(gl GL10, viewHeight int, x_src float32, y_src float32, width float32, height float32, x int, y int, z int) {
+        this := jself.Outer
+        _ = this
+        jfield_glUtil := jself.jfield_glUtil
+        _ = jfield_glUtil
+        jfield_displayInfoSingleton := jself.jfield_displayInfoSingleton
+        _ = jfield_displayInfoSingleton
+        jfield_textureVertexFloatBuffer := jself.jfield_textureVertexFloatBuffer
+        _ = jfield_textureVertexFloatBuffer
+        jfield_regionTextureRectangleFloatArray := jself.jfield_regionTextureRectangleFloatArray
+        _ = jfield_regionTextureRectangleFloatArray
+        jfield_regionTextureVertexFloatBuffer := jself.jfield_regionTextureVertexFloatBuffer
+        _ = jfield_regionTextureVertexFloatBuffer
+        jfield_regionRectangleFloatArray := jself.jfield_regionRectangleFloatArray
+        _ = jfield_regionRectangleFloatArray
+        jfield_regionRectangleVertexFloatBuffer := jself.jfield_regionRectangleVertexFloatBuffer
+        _ = jfield_regionRectangleVertexFloatBuffer
+        jfield_openGLESImageProperties := jself.jfield_openGLESImageProperties
+        _ = jfield_openGLESImageProperties
+            var imageWidth int = this.GetWidth(); _ = imageWidth
+            var imageHeight int = this.GetHeight(); _ = imageHeight
+            jfield_regionRectangleFloatArray[7] = float32(viewHeight)
+            jfield_regionRectangleFloatArray[1] = jfield_regionRectangleFloatArray[7] - height
+            jfield_regionRectangleFloatArray[3] = width
+            jfield_regionRectangleFloatArray[4] = jfield_regionRectangleFloatArray[1]
+            jfield_regionRectangleFloatArray[9] = jfield_regionRectangleFloatArray[3]
+            jfield_regionRectangleFloatArray[10] = jfield_regionRectangleFloatArray[7]
+            jfield_regionTextureRectangleFloatArray[0] = x_src / float32(imageWidth)
+            jfield_regionTextureRectangleFloatArray[1] = (y_src + height) / float32(imageHeight)
+            jfield_regionTextureRectangleFloatArray[2] = (x_src + width) / float32(imageWidth)
+            jfield_regionTextureRectangleFloatArray[3] = jfield_regionTextureRectangleFloatArray[1]
+            jfield_regionTextureRectangleFloatArray[4] = jfield_regionTextureRectangleFloatArray[0]
+            jfield_regionTextureRectangleFloatArray[5] = y_src / float32(imageHeight)
+            jfield_regionTextureRectangleFloatArray[6] = jfield_regionTextureRectangleFloatArray[2]
+            jfield_regionTextureRectangleFloatArray[7] = jfield_regionTextureRectangleFloatArray[5]
+            var u_center float32 = (jfield_regionTextureRectangleFloatArray[0] + jfield_regionTextureRectangleFloatArray[2]) / 2.0; _ = u_center
+            var v_center float32 = (jfield_regionTextureRectangleFloatArray[5] + jfield_regionTextureRectangleFloatArray[1]) / 2.0; _ = v_center
+            jfield_glUtil.RotateUVs(jfield_regionTextureRectangleFloatArray, float32(-jfield_openGLESImageProperties.Angle), u_center, v_center)
+            gl.GlPushMatrix()
+            var imageProcessor IOpenGLESImageProcessor = this.ImageProcessor; _ = imageProcessor
+            this.OpenGLESImageTranslate.Translate(gl, this, float32(x), float32(-y))
+            imageProcessor.Scale(gl, jfield_openGLESImageProperties.ScaleX, jfield_openGLESImageProperties.ScaleY)
+            imageProcessor.ColorMask(gl, jfield_openGLESImageProperties.Redf, jfield_openGLESImageProperties.Greenf, jfield_openGLESImageProperties.Bluef, jfield_openGLESImageProperties.Alphaf)
+            this.OpenGLESImageTranslate.Translate2(gl, this)
+            jfield_regionRectangleVertexFloatBuffer.Put(jfield_regionRectangleFloatArray)
+            jfield_glUtil.Position(jfield_regionRectangleVertexFloatBuffer, 0)
+            gl.GlVertexPointer(3, GL10_GL_FLOAT, 0, jfield_regionRectangleVertexFloatBuffer)
+            gl.GlEnableClientState(GL10_GL_VERTEX_ARRAY)
+            gl.GlEnable(GL10_GL_TEXTURE_2D)
+            gl.GlBindTexture(GL10_GL_TEXTURE_2D, jfield_openGLESImageProperties.TextureID)
+            gl.GlEnableClientState(GL10_GL_TEXTURE_COORD_ARRAY)
+            jfield_regionTextureVertexFloatBuffer.Put(jfield_regionTextureRectangleFloatArray)
+            jfield_glUtil.Position(jfield_regionTextureVertexFloatBuffer, 0)
+            gl.GlTexCoordPointer(2, GL10_GL_FLOAT, 0, jfield_regionTextureVertexFloatBuffer)
+            gl.GlDrawArrays(GL10_GL_TRIANGLE_STRIP, 0, 4)
+            gl.GlDisableClientState(GL10_GL_VERTEX_ARRAY)
+            gl.GlDisableClientState(GL10_GL_TEXTURE_COORD_ARRAY)
+            gl.GlDisable(GL10_GL_TEXTURE_2D)
+            gl.GlPopMatrix()
+    }
+
+    func (jself *OpenGLESGL10Image_Anonymous1) Draw(gl GL10, x int, y int, z int) {
+        this := jself.Outer
+        _ = this
+        jfield_glUtil := jself.jfield_glUtil
+        _ = jfield_glUtil
+        jfield_displayInfoSingleton := jself.jfield_displayInfoSingleton
+        _ = jfield_displayInfoSingleton
+        jfield_textureVertexFloatBuffer := jself.jfield_textureVertexFloatBuffer
+        _ = jfield_textureVertexFloatBuffer
+        jfield_regionTextureRectangleFloatArray := jself.jfield_regionTextureRectangleFloatArray
+        _ = jfield_regionTextureRectangleFloatArray
+        jfield_regionTextureVertexFloatBuffer := jself.jfield_regionTextureVertexFloatBuffer
+        _ = jfield_regionTextureVertexFloatBuffer
+        jfield_regionRectangleFloatArray := jself.jfield_regionRectangleFloatArray
+        _ = jfield_regionRectangleFloatArray
+        jfield_regionRectangleVertexFloatBuffer := jself.jfield_regionRectangleVertexFloatBuffer
+        _ = jfield_regionRectangleVertexFloatBuffer
+        jfield_openGLESImageProperties := jself.jfield_openGLESImageProperties
+        _ = jfield_openGLESImageProperties
+            var width int = this.GetWidth(); _ = width
+            var height int = this.GetHeight(); _ = height
+            jfield_regionRectangleFloatArray[7] = float32(jfield_displayInfoSingleton.GetLastHeight())
+            jfield_regionRectangleFloatArray[1] = jfield_regionRectangleFloatArray[7] - float32(height)
+            jfield_regionRectangleFloatArray[3] = float32(width)
+            jfield_regionRectangleFloatArray[4] = jfield_regionRectangleFloatArray[1]
+            jfield_regionRectangleFloatArray[9] = jfield_regionRectangleFloatArray[3]
+            jfield_regionRectangleFloatArray[10] = jfield_regionRectangleFloatArray[7]
+            jfield_regionTextureRectangleFloatArray[0] = 0
+            jfield_regionTextureRectangleFloatArray[1] = 1
+            jfield_regionTextureRectangleFloatArray[2] = 1
+            jfield_regionTextureRectangleFloatArray[3] = 1
+            jfield_regionTextureRectangleFloatArray[4] = 0
+            jfield_regionTextureRectangleFloatArray[5] = 0
+            jfield_regionTextureRectangleFloatArray[6] = 1
+            jfield_regionTextureRectangleFloatArray[7] = 0
+            gl.GlPushMatrix()
+            this.OpenGLESImageTranslate.Translate(gl, this, float32(x), float32(-y))
+            var imageProcessor IOpenGLESImageProcessor = this.ImageProcessor; _ = imageProcessor
+            imageProcessor.Scale(gl, jfield_openGLESImageProperties.ScaleX, jfield_openGLESImageProperties.ScaleY)
+            imageProcessor.ColorMask(gl, jfield_openGLESImageProperties.Redf, jfield_openGLESImageProperties.Greenf, jfield_openGLESImageProperties.Bluef, jfield_openGLESImageProperties.Alphaf)
+            this.OpenGLESImageTranslate.Translate2(gl, this)
+            jfield_regionRectangleVertexFloatBuffer.Put(jfield_regionRectangleFloatArray)
+            jfield_glUtil.Position(jfield_regionRectangleVertexFloatBuffer, 0)
+            gl.GlVertexPointer(3, GL10_GL_FLOAT, 0, jfield_regionRectangleVertexFloatBuffer)
+            gl.GlEnableClientState(GL10_GL_VERTEX_ARRAY)
+            gl.GlEnable(GL10_GL_TEXTURE_2D)
+            gl.GlBindTexture(GL10_GL_TEXTURE_2D, jfield_openGLESImageProperties.TextureID)
+            gl.GlEnableClientState(GL10_GL_TEXTURE_COORD_ARRAY)
+            jfield_glUtil.RotateUVs(jfield_regionTextureRectangleFloatArray, float32(-jfield_openGLESImageProperties.Angle), 0.5, 0.5)
+            jfield_glUtil.Position(jfield_textureVertexFloatBuffer, 0)
+            jfield_textureVertexFloatBuffer.Put(jfield_regionTextureRectangleFloatArray)
+            jfield_glUtil.Position(jfield_textureVertexFloatBuffer, 0)
+            gl.GlTexCoordPointer(2, GL10_GL_FLOAT, 0, jfield_textureVertexFloatBuffer)
+            gl.GlDrawArrays(GL10_GL_TRIANGLE_STRIP, 0, 4)
+            gl.GlDisableClientState(GL10_GL_VERTEX_ARRAY)
+            gl.GlDisableClientState(GL10_GL_TEXTURE_COORD_ARRAY)
+            gl.GlDisable(GL10_GL_TEXTURE_2D)
+            gl.GlPopMatrix()
+    }
 

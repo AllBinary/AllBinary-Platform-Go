@@ -31,7 +31,7 @@ var _ = unicode.IsDigit
 type BundleContext interface {
     GetBundles() []Bundle
     InstallBundle(location string) Bundle
-    RegisterService(clazz string, service any, properties *Dictionary) ServiceRegistration
+    RegisterService(clazz string, service any, properties IDictionary) ServiceRegistration
     GetService(reference ServiceReference) any
     GetServiceReferences(clazz string, filter string) []ServiceReference
     GetServiceReference(clazz string) ServiceReference

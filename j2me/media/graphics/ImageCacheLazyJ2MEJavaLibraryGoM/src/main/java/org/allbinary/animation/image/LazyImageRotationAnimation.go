@@ -77,77 +77,7 @@ func NewLazyImageRotationAnimation(layoutIndex int, instanceId int, scalePropert
         imageCache.Add(this)
         this.ScaleProperties = scaleProperties
         this.NULL_INDEX_ANIMATION = func() IIndexedAnimation { value := any(NullRotationAnimationFactory_GetFactoryInstance().GetInstance(0)); if value == nil { var zero IIndexedAnimation; return zero }; return value.(IIndexedAnimation) }()
-        /* Java local class: move it out of the function
-type ActualRotationAnimation struct {
-    RotationAnimation
-    LazyImageRotationAnimation *LazyImageRotationAnimation
-    Index int
-}
-
-
-func (this *ActualRotationAnimation) initFields() {
-            
-            
-}
-        
-
-        func NewActualRotationAnimation(lazyImageRotationAnimation *LazyImageRotationAnimation) *ActualRotationAnimation {
-            this := &ActualRotationAnimation{}
-                this.RotationAnimation = *NewRotationAnimation(AngleInfo_GetInstance(AngleFactory_GetInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil_CreateInstance(4), this.AnimationBehavior)
-                this.initFields()
-                this.LazyImageRotationAnimation = lazyImageRotationAnimation
-            return this
-        }
-        
-
-        func (this *ActualRotationAnimation) SetFrame(index int) {
-                this.Index = index
-        }
-        
-
-        func (this *ActualRotationAnimation) GetFrame() int {
-                return this.Index
-        }
-        
-
-        func (this *ActualRotationAnimation) PaintXY(graphics IGraphics, x int, y int) {
-                if tryControl1 := func() (tryControl1 int) {
-                    defer func() {
-                        if recovered := recover(); recovered != nil {
-                            e := Java_ToError(recovered)
-                            _ = e
-                    var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
-                    logUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.PROCESS, e)
-                        }
-                    }()
-                    ImageCacheFactory_GetInstance().InsertFirst(this)
-                    this.LazyImageRotationAnimation.Animation = this.LazyImageRotationAnimation.NULL_INDEX_ANIMATION
-                    return
-                }(); tryControl1 == 1 {
-                    return
-                }
-        }
-        
-
-        func (this *ActualRotationAnimation) PaintThreedXYZ(graphics IGraphics, x int, y int, z int) {
-                if tryControl1 := func() (tryControl1 int) {
-                    defer func() {
-                        if recovered := recover(); recovered != nil {
-                            e := Java_ToError(recovered)
-                            _ = e
-                    var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
-                    logUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.PROCESS, e)
-                        }
-                    }()
-                    ImageCacheFactory_GetInstance().InsertFirst(this)
-                    this.LazyImageRotationAnimation.Animation = this.LazyImageRotationAnimation.NULL_INDEX_ANIMATION
-                    return
-                }(); tryControl1 == 1 {
-                    return
-                }
-        }
-*/
-        this.Animation = NewActualRotationAnimation(this)
+        this.Animation = NewActualRotationAnimation(this, this, animationBehavior)
     return this
 }
 
@@ -384,4 +314,78 @@ func (this *LazyImageRotationAnimation) ToString() string {
 func (this *LazyImageRotationAnimation) String() string {
     return this.ToString()
 }
+
+type ActualRotationAnimation struct {
+    Outer *LazyImageRotationAnimation
+    RotationAnimation
+    AnimationBehavior IAnimationBehavior
+    LazyImageRotationAnimation *LazyImageRotationAnimation
+    Index int
+}
+
+
+func (this *ActualRotationAnimation) initFields() {
+        
+        
+        
+}
+    
+
+    func NewActualRotationAnimation(outer *LazyImageRotationAnimation, lazyImageRotationAnimation *LazyImageRotationAnimation, animationBehavior IAnimationBehavior) *ActualRotationAnimation {
+        this := &ActualRotationAnimation{}
+        this.Outer = outer
+            this.RotationAnimation = *NewRotationAnimation(AngleInfo_GetInstance(AngleFactory_GetInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil_CreateInstance(4), animationBehavior)
+            this.initFields()
+            this.AnimationBehavior = animationBehavior
+            this.LazyImageRotationAnimation = lazyImageRotationAnimation
+        return this
+    }
+    
+
+    func (this *ActualRotationAnimation) SetFrame(index int) {
+            this.Index = index
+    }
+    
+
+    func (this *ActualRotationAnimation) GetFrame() int {
+            return this.Index
+    }
+    
+
+    func (this *ActualRotationAnimation) PaintXY(graphics IGraphics, x int, y int) {
+            if tryControl1 := func() (tryControl1 int) {
+                defer func() {
+                    if recovered := recover(); recovered != nil {
+                        e := Java_ToError(recovered)
+                        _ = e
+                var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
+                logUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.PROCESS, e)
+                    }
+                }()
+                ImageCacheFactory_GetInstance().InsertFirst(this.Outer)
+                this.LazyImageRotationAnimation.Animation = this.LazyImageRotationAnimation.NULL_INDEX_ANIMATION
+                return
+            }(); tryControl1 == 1 {
+                return
+            }
+    }
+    
+
+    func (this *ActualRotationAnimation) PaintThreedXYZ(graphics IGraphics, x int, y int, z int) {
+            if tryControl1 := func() (tryControl1 int) {
+                defer func() {
+                    if recovered := recover(); recovered != nil {
+                        e := Java_ToError(recovered)
+                        _ = e
+                var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
+                logUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.PROCESS, e)
+                    }
+                }()
+                ImageCacheFactory_GetInstance().InsertFirst(this.Outer)
+                this.LazyImageRotationAnimation.Animation = this.LazyImageRotationAnimation.NULL_INDEX_ANIMATION
+                return
+            }(); tryControl1 == 1 {
+                return
+            }
+    }
 

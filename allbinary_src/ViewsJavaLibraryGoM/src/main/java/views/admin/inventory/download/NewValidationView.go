@@ -74,15 +74,16 @@ func (this *NewValidationView) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *NewValidationView) ToValidationInfoDoc() *Document {
+func (this *NewValidationView) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *NewValidationView) ToValidationInfoNode(document *Document) *Node {
+func (this *NewValidationView) ToValidationInfoNode(document Document) Node {
         return nil
 }
 

@@ -94,58 +94,12 @@ func NewRotationSpriteImageJPanel(imageProcessorInput *ImageProcessorInput) *Rot
 
 
 func (this *RotationSpriteImageJPanel) Process() {
-        /* Java anonymous class body: implement it as a named type
-            
-
-        func (this *RotationSpriteImageJPanel) Run() {
-                var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
-                if tryControl1 := func() (tryControl1 int) {
-                    defer func() {
-                        if recovered := recover(); recovered != nil {
-                            e := Java_ToError(recovered)
-                            _ = e
-                    logUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.RUN, e)
-                        }
-                    }()
-                    var generatedBufferedImageArray []*BufferedImage; _ = generatedBufferedImageArray
-                    var imageProcessorInput *ImageProcessorInput = this.GetImageProcessorInput(); _ = imageProcessorInput
-                    var bufferedImageArray []*BufferedImage = imageProcessorInput.GetBufferedImageArray(); _ = bufferedImageArray
-                    for index := int(0); index < len(bufferedImageArray); index++ {
-                        var totalFrames int = Java_ParseInt(func() string { value := any(this.TotalFramesJComboBox.GetSelectedItem()); if value == nil { var zero string; return zero }; return value.(string) }()); _ = totalFrames
-                        var totalAngle int = Java_ParseInt(func() string { value := any(this.TotalAngleJComboBox.GetSelectedItem()); if value == nil { var zero string; return zero }; return value.(string) }()); _ = totalAngle
-                        generatedBufferedImageArray = ImageJ2SERotationUtil_GetInstance().GetRotatedImages(bufferedImageArray[index], totalFrames, totalAngle)
-                        this.Result = ImageJ2SERotationUtil_GetInstance().CreateSpriteImage(generatedBufferedImageArray)
-                        this.GetParent().Repaint()
-                        var file *File = imageProcessorInput.GetFiles()[index]; _ = file
-                        if !this.WriteOverOriginalJCheckBox.IsSelected() {
-                            var filePath string = file.GetAbsolutePath(); _ = filePath
-                            var extensionIndex int = strings.Index(filePath, string(this.ImageStrings.PNG_EXTENSION)); _ = extensionIndex
-                            filePath = fmt.Sprint(NewStringMaker().Append(filePath[0:extensionIndex]).Append(CommonSeps_GetInstance().UNDERSCORE).Append("sprite").Append(this.ImageStrings.PNG_EXTENSION))
-                            logUtil.PutF("New File Path: " + filePath, this, this.CommonStrings.RUN)
-                            file = NewFile(filePath)
-                        }
-                        var isWritten bool = ImageIO_Write(func() *RenderedImage { value := any(this.Result); if value == nil { var zero *RenderedImage; return zero }; return value.(*RenderedImage) }(), this.ImageStrings.PNG, file); _ = isWritten
-                        logUtil.PutF("File: " + fmt.Sprint(file) + " Wrote: " + fmt.Sprint(isWritten), this, this.CommonStrings.RUN)
-                    }
-                    return
-                }(); tryControl1 == 1 {
-                    return
-                }
-        }
-*/ NewThread().Start()
+        NewRotationSpriteImageJPanel_Anonymous1(this, NewThread()).Start()
 }
 
 
 func (this *RotationSpriteImageJPanel) InitComponents() {
-        this.JPanel1 = /* Java anonymous class body: implement it as a named type
-            
-
-        func (this *RotationSpriteImageJPanel) Paint(graphics IGraphics) {
-                if this.Result != nil {
-                    graphics.DrawImage(this.Result, 0, 0, this.Result.GetWidth(nil), this.Result.GetHeight(nil), nil)
-                }
-        }
-*/ NewJPanel()
+        this.JPanel1 = NewRotationSpriteImageJPanel_Anonymous2(this, NewJPanel())
         this.JPanel2 = NewJPanel()
         this.TotalFramesJComboBox = NewJComboBox()
         this.JLabel1 = NewJLabel()
@@ -162,21 +116,9 @@ func (this *RotationSpriteImageJPanel) InitComponents() {
         this.TotalFramesJComboBox.SetModel(NewDefaultComboBoxModel([]string{CommonPhoneStrings_GetInstance().FOUR, CommonPhoneStrings_GetInstance().NINE, "18", "20", "36"}))
         this.JLabel1.SetText("Total Frames:")
         this.GenerateJButton.SetText("Generate")
-        this.GenerateJButton.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *RotationSpriteImageJPanel) ActionPerformed(evt *ActionEvent) {
-                this.GenerateJButtonActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.GenerateJButton.AddActionListener(NewRotationSpriteImageJPanel_Anonymous3(this, NewActionListener()))
         this.TotalAngleJComboBox.SetModel(NewDefaultComboBoxModel([]string{"360", "90"}))
-        this.TotalAngleJComboBox.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *RotationSpriteImageJPanel) ActionPerformed(evt *ActionEvent) {
-                this.TotalAngleJComboBoxActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.TotalAngleJComboBox.AddActionListener(NewRotationSpriteImageJPanel_Anonymous4(this, NewActionListener()))
         this.JLabel3.SetText("Total Angle:")
         this.WriteOverOriginalJCheckBox.SetText("Write Over Original")
         var jPanel2Layout *GroupLayout = NewGroupLayout(this.JPanel2); _ = jPanel2Layout
@@ -212,4 +154,114 @@ func (this *RotationSpriteImageJPanel) GetImageProcessorInput() *ImageProcessorI
 func (this *RotationSpriteImageJPanel) SetImageProcessorInput(imageProcessorInput *ImageProcessorInput) {
         this.ImageProcessorInput = imageProcessorInput
 }
+
+// Java anonymous class body: new Thread() { ... }
+type RotationSpriteImageJPanel_Anonymous1 struct {
+    Thread
+    Outer *RotationSpriteImageJPanel
+}
+
+func NewRotationSpriteImageJPanel_Anonymous1(outer *RotationSpriteImageJPanel, base *Thread) *RotationSpriteImageJPanel_Anonymous1 {
+    this := &RotationSpriteImageJPanel_Anonymous1{}
+    this.Thread = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *RotationSpriteImageJPanel_Anonymous1) Run() {
+            this := jself.Outer
+            _ = this
+                var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
+                if tryControl1 := func() (tryControl1 int) {
+                    defer func() {
+                        if recovered := recover(); recovered != nil {
+                            e := Java_ToError(recovered)
+                            _ = e
+                    logUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.RUN, e)
+                        }
+                    }()
+                    var generatedBufferedImageArray []*BufferedImage; _ = generatedBufferedImageArray
+                    var imageProcessorInput *ImageProcessorInput = this.GetImageProcessorInput(); _ = imageProcessorInput
+                    var bufferedImageArray []*BufferedImage = imageProcessorInput.GetBufferedImageArray(); _ = bufferedImageArray
+                    for index := int(0); index < len(bufferedImageArray); index++ {
+                        var totalFrames int = Java_ParseInt(func() string { value := any(this.TotalFramesJComboBox.GetSelectedItem()); if value == nil { var zero string; return zero }; return value.(string) }()); _ = totalFrames
+                        var totalAngle int = Java_ParseInt(func() string { value := any(this.TotalAngleJComboBox.GetSelectedItem()); if value == nil { var zero string; return zero }; return value.(string) }()); _ = totalAngle
+                        generatedBufferedImageArray = ImageJ2SERotationUtil_GetInstance().GetRotatedImages(bufferedImageArray[index], totalFrames, totalAngle)
+                        this.Result = ImageJ2SERotationUtil_GetInstance().CreateSpriteImage(generatedBufferedImageArray)
+                        this.GetParent().Repaint()
+                        var file *File = imageProcessorInput.GetFiles()[index]; _ = file
+                        if !this.WriteOverOriginalJCheckBox.IsSelected() {
+                            var filePath string = file.GetAbsolutePath(); _ = filePath
+                            var extensionIndex int = strings.Index(filePath, string(this.ImageStrings.PNG_EXTENSION)); _ = extensionIndex
+                            filePath = fmt.Sprint(NewStringMaker().Append(filePath[0:extensionIndex]).Append(CommonSeps_GetInstance().UNDERSCORE).Append("sprite").Append(this.ImageStrings.PNG_EXTENSION))
+                            logUtil.PutF("New File Path: " + filePath, this, this.CommonStrings.RUN)
+                            file = NewFile(filePath)
+                        }
+                        var isWritten bool = ImageIO_Write(func() *RenderedImage { value := any(this.Result); if value == nil { var zero *RenderedImage; return zero }; return value.(*RenderedImage) }(), this.ImageStrings.PNG, file); _ = isWritten
+                        logUtil.PutF("File: " + fmt.Sprint(file) + " Wrote: " + fmt.Sprint(isWritten), this, this.CommonStrings.RUN)
+                    }
+                    return
+                }(); tryControl1 == 1 {
+                    return
+                }
+        }
+
+// Java anonymous class body: new JPanel() { ... }
+type RotationSpriteImageJPanel_Anonymous2 struct {
+    JPanel
+    Outer *RotationSpriteImageJPanel
+}
+
+func NewRotationSpriteImageJPanel_Anonymous2(outer *RotationSpriteImageJPanel, base *JPanel) *RotationSpriteImageJPanel_Anonymous2 {
+    this := &RotationSpriteImageJPanel_Anonymous2{}
+    this.JPanel = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *RotationSpriteImageJPanel_Anonymous2) Paint(graphics IGraphics) {
+            this := jself.Outer
+            _ = this
+                if this.Result != nil {
+                    graphics.DrawImage(this.Result, 0, 0, this.Result.GetWidth(nil), this.Result.GetHeight(nil), nil)
+                }
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type RotationSpriteImageJPanel_Anonymous3 struct {
+    ActionListener
+    Outer *RotationSpriteImageJPanel
+}
+
+func NewRotationSpriteImageJPanel_Anonymous3(outer *RotationSpriteImageJPanel, base *ActionListener) *RotationSpriteImageJPanel_Anonymous3 {
+    this := &RotationSpriteImageJPanel_Anonymous3{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *RotationSpriteImageJPanel_Anonymous3) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.GenerateJButtonActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type RotationSpriteImageJPanel_Anonymous4 struct {
+    ActionListener
+    Outer *RotationSpriteImageJPanel
+}
+
+func NewRotationSpriteImageJPanel_Anonymous4(outer *RotationSpriteImageJPanel, base *ActionListener) *RotationSpriteImageJPanel_Anonymous4 {
+    this := &RotationSpriteImageJPanel_Anonymous4{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *RotationSpriteImageJPanel_Anonymous4) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.TotalAngleJComboBoxActionPerformed(evt)
+        }
 

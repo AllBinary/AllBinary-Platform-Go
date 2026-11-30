@@ -146,7 +146,7 @@ func (this *DateRangeOrderHistoryView) View() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             panic(e)
@@ -159,22 +159,23 @@ func (this *DateRangeOrderHistoryView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *DateRangeOrderHistoryView) ToXmlNode(document *Document) *Node {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Node) {
+func (this *DateRangeOrderHistoryView) ToXmlNode(document Document) Node {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Node) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().XSLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().XSLLOGGINGERROR) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "toXmlNode", e)
             }
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Attempt to View orders in (fromDate=")
                 stringBuffer.Append(this.FromDate)
@@ -183,9 +184,9 @@ func (this *DateRangeOrderHistoryView) ToXmlNode(document *Document) *Node {
                 stringBuffer.Append(") and status")
                 this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "view")
             }
-            var node *Node = document.CreateElement(OrderData_ORDERS); _ = node
+            var node Node = document.CreateElement(OrderData_ORDERS); _ = node
             if this.Preprocessing != "" && strings.Compare(this.Preprocessing, this.ON) == 0 {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     this.LogUtil.PutF("Adding Preprocessing Orders", this, "toXmlNode")
                 }
                 var orderHistoryVector IBasicArrayList = OrderHistoryEntityFactory_GetInstance().GetOrders(OrderHistoryData_PREPROCESSING, this.FromDate, this.ToDate); _ = orderHistoryVector
@@ -196,7 +197,7 @@ func (this *DateRangeOrderHistoryView) ToXmlNode(document *Document) *Node {
                 }
             }
             if this.Shipped != "" && strings.Compare(this.Shipped, this.ON) == 0 {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     this.LogUtil.PutF("Adding Shipped Orders", this, "toXmlNode")
                 }
                 var orderHistoryVector IBasicArrayList = OrderHistoryEntityFactory_GetInstance().GetOrders(OrderHistoryData_SHIPPED, this.FromDate, this.ToDate); _ = orderHistoryVector
@@ -207,7 +208,7 @@ func (this *DateRangeOrderHistoryView) ToXmlNode(document *Document) *Node {
                 }
             }
             if this.PartiallyShipped != "" && strings.Compare(this.PartiallyShipped, this.ON) == 0 {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     this.LogUtil.PutF("Adding Partially Shipped Orders", this, "toDomNode")
                 }
                 var orderHistoryVector IBasicArrayList = OrderHistoryEntityFactory_GetInstance().GetOrders(OrderHistoryData_PARTIALLYSHIPPED, this.FromDate, this.ToDate); _ = orderHistoryVector
@@ -218,7 +219,7 @@ func (this *DateRangeOrderHistoryView) ToXmlNode(document *Document) *Node {
                 }
             }
             if this.Processing != "" && strings.Compare(this.Processing, this.ON) == 0 {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     this.LogUtil.PutF("Adding Processing Orders", this, "toXmlNode")
                 }
                 var orderHistoryVector IBasicArrayList = OrderHistoryEntityFactory_GetInstance().GetOrders(OrderHistoryData_PROCESSING, this.FromDate, this.ToDate); _ = orderHistoryVector
@@ -229,7 +230,7 @@ func (this *DateRangeOrderHistoryView) ToXmlNode(document *Document) *Node {
                 }
             }
             if this.Cancelled != "" && strings.Compare(this.Cancelled, this.ON) == 0 {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     this.LogUtil.PutF("Adding Cancelled Orders", this, "view")
                 }
                 var orderHistoryVector IBasicArrayList = OrderHistoryEntityFactory_GetInstance().GetOrders(OrderHistoryData_CANCELLED, this.FromDate, this.ToDate); _ = orderHistoryVector
@@ -251,6 +252,7 @@ func (this *DateRangeOrderHistoryView) ToXmlNode(document *Document) *Node {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -260,7 +262,7 @@ func (this *DateRangeOrderHistoryView) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.Put("Exception in validation", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -308,7 +310,7 @@ func (this *DateRangeOrderHistoryView) IsValid() bool {
                     isValid = false
                 }
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Attempt to View orders in (fromDate=")
                 stringBuffer.Append(this.FromDate)
@@ -323,15 +325,16 @@ func (this *DateRangeOrderHistoryView) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *DateRangeOrderHistoryView) ToValidationInfoDoc() *Document {
+func (this *DateRangeOrderHistoryView) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *DateRangeOrderHistoryView) ToValidationInfoNode(document *Document) *Node {
+func (this *DateRangeOrderHistoryView) ToValidationInfoNode(document Document) Node {
         return nil
 }
 
@@ -343,7 +346,7 @@ func (this *DateRangeOrderHistoryView) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to generate validation error info", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Getting Validation Info"; return
@@ -365,6 +368,7 @@ func (this *DateRangeOrderHistoryView) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

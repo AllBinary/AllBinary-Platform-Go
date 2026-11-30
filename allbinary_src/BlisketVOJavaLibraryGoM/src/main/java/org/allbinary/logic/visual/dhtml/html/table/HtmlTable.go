@@ -133,26 +133,26 @@ func (this *HtmlTable) ToString() string {
         var result string = stringUtil.EMPTY_STRING; _ = result
         var attributeKeys []any = this.OtherAttributes.KeySet().ToArray(); _ = attributeKeys
         result = this.Before
-        result += this.START
+        result += fmt.Sprint(this.START)
         result += " "
         for i := int(0); i < len(attributeKeys); i++ {
             var key string = func() string { value := any(attributeKeys[i]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = key
             var value string = func() string { value := any(this.OtherAttributes.Get(key)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = value
             if value != "" && strings.Compare(value, stringUtil.EMPTY_STRING) != 0 {
-                result += key
+                result += fmt.Sprint(key)
                 result += "=\""
-                result += value
+                result += fmt.Sprint(value)
                 result += "\" "
             }
         }
-        result += this.END
+        result += fmt.Sprint(this.END)
         var size int = this.HtmlRowsVector.Size(); _ = size
         for i := int(0); i < size; i++ {
             result += fmt.Sprint(this.HtmlRowsVector.Get(i))
             result += " "
         }
-        result += this.ENDTAG
-        result += this.After
+        result += fmt.Sprint(this.ENDTAG)
+        result += fmt.Sprint(this.After)
         return result
 }
 

@@ -109,7 +109,7 @@ func (this *TableSearchRequest) GetParams() *SearchParams {
 
 // throws Exception
 func (this *TableSearchRequest) GetXslFile() string {
-        var path string = URLGLOBALS_GetMainPath() + fmt.Sprint(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH) + this.XslFile; _ = path
+        var path string = URLGLOBALS_GetMainPath() + FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH + this.XslFile; _ = path
         return path
 }
 
@@ -125,7 +125,7 @@ func (this *TableSearchRequest) GetContentType() string {
 
 
 // throws Exception
-func (this *TableSearchRequest) GetFileBaseNameNode(document *Document) *Node {
+func (this *TableSearchRequest) GetFileBaseNameNode(document Document) Node {
         return ModDomHelper_CreateNameValueNodes(document, SearchData_FILENAME, this.GetFileBaseName())
 }
 

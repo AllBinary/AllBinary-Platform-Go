@@ -55,9 +55,9 @@ var WeaponLayerArrayLayerCircularStaticPool_Instance *WeaponLayerArrayLayerCircu
 func (this *WeaponLayerArrayLayerCircularStaticPool) initFields() {
     this.MAX = 5
     this.CircularIndexUtil = CircularIndexUtil_CreateInstance(this.MAX)
-    
-    
-    
+    this.WEAPONLAYER_ARRAY = make([][]IWeaponLayer, this.MAX * 2)
+    this.TWO_WEAPONLAYER_ARRAY = make([][]IWeaponLayer, this.MAX)
+    this.THREE_WEAPONLAYER_ARRAY = make([][]IWeaponLayer, this.MAX)
 }
 
 func NewWeaponLayerArrayLayerCircularStaticPool() *WeaponLayerArrayLayerCircularStaticPool {
@@ -73,17 +73,14 @@ func WeaponLayerArrayLayerCircularStaticPool_GetInstance() *WeaponLayerArrayLaye
 
 
 func (this *WeaponLayerArrayLayerCircularStaticPool) Init() {
-        var WEAPONLAYER_ARRAY [][]IWeaponLayer = make([][]IWeaponLayer, this.MAX * 2); _ = WEAPONLAYER_ARRAY
-        var TWO_WEAPONLAYER_ARRAY [][]IWeaponLayer = make([][]IWeaponLayer, this.MAX); _ = TWO_WEAPONLAYER_ARRAY
-        var THREE_WEAPONLAYER_ARRAY [][]IWeaponLayer = make([][]IWeaponLayer, this.MAX); _ = THREE_WEAPONLAYER_ARRAY
         for index := int(0); index < this.MAX; index++ {
-            WEAPONLAYER_ARRAY[index] = make([]IWeaponLayer, 1)
-            TWO_WEAPONLAYER_ARRAY[index] = make([]IWeaponLayer, 2)
-            THREE_WEAPONLAYER_ARRAY[index] = make([]IWeaponLayer, 3)
+            this.WEAPONLAYER_ARRAY[index] = make([]IWeaponLayer, 1)
+            this.TWO_WEAPONLAYER_ARRAY[index] = make([]IWeaponLayer, 2)
+            this.THREE_WEAPONLAYER_ARRAY[index] = make([]IWeaponLayer, 3)
         }
-        this.WEAPONLAYER_ARRAY = WEAPONLAYER_ARRAY
-        this.TWO_WEAPONLAYER_ARRAY = TWO_WEAPONLAYER_ARRAY
-        this.THREE_WEAPONLAYER_ARRAY = THREE_WEAPONLAYER_ARRAY
+        this.WEAPONLAYER_ARRAY = this.WEAPONLAYER_ARRAY
+        this.TWO_WEAPONLAYER_ARRAY = this.TWO_WEAPONLAYER_ARRAY
+        this.THREE_WEAPONLAYER_ARRAY = this.THREE_WEAPONLAYER_ARRAY
 }
 
 

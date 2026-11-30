@@ -29,6 +29,7 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type OpenGLESGraphics struct {
+    Graphics
     CommonStrings *CommonStrings
     Gl GL10
 }
@@ -37,6 +38,7 @@ type OpenGLESGraphics struct {
 
 // The Java class OpenGLESGraphics has subclasses so its variables are this interface
 type IOpenGLESGraphics interface {
+    IGraphics
     OpenGLESGraphics_() *OpenGLESGraphics
     UpdateGL(gl GL)
     Set(gl GL)
@@ -45,7 +47,7 @@ type IOpenGLESGraphics interface {
     SetOrthoginalMode()
     SetCameraMode()
     GetGlP() GL10
-    SetFontDebug(font *Font, fontDebug IFontDebugBase)
+    SetFontDebug(font IFont, fontDebug IFontDebugBase)
 }
 
 func (this *OpenGLESGraphics) OpenGLESGraphics_() *OpenGLESGraphics {
@@ -61,6 +63,7 @@ func (this *OpenGLESGraphics) initFields() {
 
 func NewOpenGLESGraphics() *OpenGLESGraphics {
     this := &OpenGLESGraphics{}
+    this.Graphics = *NewGraphics()
     this.initFields()
     return this
 }
@@ -97,7 +100,7 @@ func (this *OpenGLESGraphics) GetGlP() GL10 {
 }
 
 
-func (this *OpenGLESGraphics) SetFontDebug(font *Font, fontDebug IFontDebugBase) {
+func (this *OpenGLESGraphics) SetFontDebug(font IFont, fontDebug IFontDebugBase) {
         panic(errors.New(fmt.Sprint()))
 }
 

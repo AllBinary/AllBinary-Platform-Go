@@ -126,5 +126,6 @@ func (this *AbFileSystem) Close(closeable any) bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

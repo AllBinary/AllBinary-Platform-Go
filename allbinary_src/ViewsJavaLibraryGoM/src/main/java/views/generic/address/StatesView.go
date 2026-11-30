@@ -63,20 +63,20 @@ func NewStatesView() *StatesView {
 }
 
 
-func (this *StatesView) ToXmlNode(document *Document) *Node {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Node) {
+func (this *StatesView) ToXmlNode(document Document) Node {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Node) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "toXmlNode", e)
             }
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            var node *Node = document.CreateElement(StreetAddressData_STATES); _ = node
-            var statesFile string = URLGLOBALS_GetMainPath() + fmt.Sprint(FREEBLISKET_PATH_GLOBALS_GetInstance().LINEDATAPATH) + "states.txt"; _ = statesFile
+            var node Node = document.CreateElement(StreetAddressData_STATES); _ = node
+            var statesFile string = URLGLOBALS_GetMainPath() + FREEBLISKET_PATH_GLOBALS_GetInstance().LINEDATAPATH + "states.txt"; _ = statesFile
             var lineReader *LineReader = NewLineReader(statesFile); _ = lineReader
             for lineReader.HasNext() {
                 var option string = lineReader.Next(); _ = option
@@ -88,5 +88,6 @@ func (this *StatesView) ToXmlNode(document *Document) *Node {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

@@ -104,8 +104,8 @@ func NewDownloadableItem_1(id string) *DownloadableItem {
         this.Changes = EMPTY_STRING
         this.LicenseFile = EMPTY_STRING
         this.File = EMPTY_STRING
-        this.Size = fmt.Sprint(0)
-        this.ValidTime = fmt.Sprint(0)
+        this.Size = int64(0)
+        this.ValidTime = int64(0)
         this.Retries = EMPTY_STRING
     return this
 }

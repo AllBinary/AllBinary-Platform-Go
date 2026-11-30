@@ -67,32 +67,32 @@ func NewEmailsNotUsed() *EmailsNotUsed {
 
 
 // throws Exception
-func (this *EmailsNotUsed) ToXmlNode(document *Document) *Node {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Node) {
+func (this *EmailsNotUsed) ToXmlNode(document Document) Node {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Node) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGINGERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "toXmlNode()", e)
             }
             var error_ string = "Error Processing Order.  Please contact us if error persists.<p/>"; _ = error_
             tryControl1, tryResult1 = 1, BasicErrorNodeUtil_Get(document, error_); return
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PAYMENT) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PAYMENT) {
                 this.LogUtil.PutF(this.CommonStrings.START, this, "toXmlNode")
             }
-            var node *Node = document.CreateElement(EmailData_NAME); _ = node
+            var node Node = document.CreateElement(EmailData_NAME); _ = node
             var size int = this.EmailInfoVector.Size(); _ = size
             for index := int(0); index < size; index++ {
                 var email *Email = func() *Email { value := any(this.EmailInfoVector.Get(index)); if value == nil { var zero *Email; return zero }; return value.(*Email) }(); _ = email
-                var emailNode *Node = email.ToXmlNode(document); _ = emailNode
+                var emailNode Node = email.ToXmlNode(document); _ = emailNode
                 if emailNode != nil {
                     node.AppendChild(emailNode)
                 }
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PAYMENT) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PAYMENT) {
                 this.LogUtil.PutF(this.CommonStrings.END, this, "toXmlNode()")
             }
             tryControl1, tryResult1 = 1, node; return
@@ -101,5 +101,6 @@ func (this *EmailsNotUsed) ToXmlNode(document *Document) *Node {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

@@ -118,6 +118,7 @@ func (this *AbCrypt) Encrypt(array []int8) []int8 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -137,5 +138,6 @@ func (this *AbCrypt) Decrypt(array []int8) []int8 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

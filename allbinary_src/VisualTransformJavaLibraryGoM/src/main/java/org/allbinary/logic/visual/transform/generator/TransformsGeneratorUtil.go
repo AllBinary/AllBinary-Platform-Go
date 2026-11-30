@@ -67,12 +67,12 @@ func NewTransformsGeneratorUtil() *TransformsGeneratorUtil {
 
 // throws Exception
 func (this *TransformsGeneratorUtil) GenerateComponentsFromObjectConfig_1(abeClientInformation AbeClientInformationInterface, transformInfoInterface TransformInfoInterface, group string) string {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Started Group: " + group, this, "generateComponentsFromObjectConfig(2)")
         }
         var transformInfoObjectConfigInterface TransformInfoObjectConfigInterface = transformInfoInterface.GetObjectConfigInterface(); _ = transformInfoObjectConfigInterface
         var result string = this.GenerateComponentsFromObjectConfig(abeClientInformation, transformInfoObjectConfigInterface, transformInfoInterface, group); _ = result
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("End Group: " + group, this, "generateComponentsFromObjectConfig(2)")
         }
         return result
@@ -94,11 +94,11 @@ func (this *TransformsGeneratorUtil) GenerateComponentsFromObjectConfig(args ...
 
 // throws Exception
 func (this *TransformsGeneratorUtil) GenerateComponentsFromObjectConfig_2(abeClientInformation AbeClientInformationInterface, transformInfoObjectConfigInterface TransformInfoObjectConfigInterface, transformInfoInterface TransformInfoInterface, group string) string {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Started Group: " + group, this, "generateComponentsFromObjectConfig()")
         }
         var transformInfoObjectConfigComponentVector IBasicArrayList = transformInfoObjectConfigInterface.GetTransformsGroup(group); _ = transformInfoObjectConfigComponentVector
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             stringBuffer.Append("Processing ")
             stringBuffer.Appendint(transformInfoObjectConfigComponentVector.Size())
@@ -114,7 +114,7 @@ func (this *TransformsGeneratorUtil) GenerateComponentsFromObjectConfig_2(abeCli
             var transformInfoObjectConfigComponent ITransformInfoDomNode = func() ITransformInfoDomNode { value := any(transformInfoObjectConfigComponentVector.Get(index)); if value == nil { var zero ITransformInfoDomNode; return zero }; return value.(ITransformInfoDomNode) }(); _ = transformInfoObjectConfigComponent
             TransformGeneratorUtil_GetInstance().Generate(abeClientInformation, transformInfoObjectConfigComponent, transformInfoInterface)
         }
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Done Group: " + group, this, "generateComponentsFromObjectConfig()")
         }
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer

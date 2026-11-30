@@ -70,12 +70,12 @@ func (this *PropsTileMapPlacementVisitor) Visit(lastMap *TiledMap, mapData [][]i
         var size2 int = len(mapData[0]); _ = size2
         for index := int(0); index < size; index++ {
             for index2 := int(0); index2 < size2; index2++ {
-                if mapArray[index][index2] == 14 {
+                if int(mapArray[index][index2]) == 14 {
                 } else {
                     this.Visit2(mapArray, mapData, index, index2)
                 }
                 if index % 7 == 0 {
-                    if mapArray[index][index2] == 19 {
+                    if int(mapArray[index][index2]) == 19 {
                         var randomInt int = this.RandomFactory.GetAbsoluteNextIntAllowZero(3); _ = randomInt
                         if randomInt == 0 {
                             mapData[index][index2] = 1
@@ -84,7 +84,7 @@ func (this *PropsTileMapPlacementVisitor) Visit(lastMap *TiledMap, mapData [][]i
                         } else if randomInt == 2 {
                             mapData[index][index2] = 97
                         }
-                    } else if mapArray[index][index2] == 17 {
+                    } else if int(mapArray[index][index2]) == 17 {
                         var randomInt int = this.RandomFactory.GetAbsoluteNextIntAllowZero(3); _ = randomInt
                         if randomInt == 0 {
                             mapData[index][index2] = 17
@@ -96,7 +96,7 @@ func (this *PropsTileMapPlacementVisitor) Visit(lastMap *TiledMap, mapData [][]i
                     }
                 }
                 if index2 % 7 == 0 {
-                    if mapArray[index][index2] == 34 {
+                    if int(mapArray[index][index2]) == 34 {
                         var randomInt int = this.RandomFactory.GetAbsoluteNextIntAllowZero(4); _ = randomInt
                         if randomInt == 0 {
                             mapData[index][index2] = 33
@@ -124,11 +124,11 @@ func (this *PropsTileMapPlacementVisitor) Visit2(mapArray [][]int, mapData [][]i
             if index3 < 0 || index4 < 0 {
                 return
             }
-            if mapArray[index3][index4] != 14 || mapData[index3][index4] != 0 {
+            if int(mapArray[index3][index4]) != 14 || int(mapData[index3][index4]) != 0 {
                 if countX > 10 && countY > 10 {
                     for index5 := int(index3 + 1); index5 < index - 1; index5++ {
                         for index6 := int(index4 + 1); index6 < index2 - 1; index6++ {
-                            if mapArray[index5][index6] != 14 || mapData[index5][index6] != 0 {
+                            if int(mapArray[index5][index6]) != 14 || int(mapData[index5][index6]) != 0 {
                                 return
                             }
                         }

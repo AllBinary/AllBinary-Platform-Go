@@ -89,11 +89,12 @@ func NewImageCopyUtil() *ImageCopyUtil {
 func (this *ImageCopyUtil) CreateImageForRotation(originalImage IImage) IImage {
         if this.Features.IsFeature(this.OpenGLFeatureFactory.OPENGL) {
             var image IImage = originalImage; _ = image
-            image = this.OpenGLUtil.AddImage(image)
+            image = SwtOpenGLESImageBridge_AddImage(this.OpenGLUtil, image)
             return image
         } else {
             return this.CreateImage(originalImage)
         }
+    panic("unreachable")
 }
 
 
@@ -106,8 +107,8 @@ func (this *ImageCopyUtil) CreateImage(originalImage IImage) IImage {
         var originalImage2 IImage = originalImage; _ = originalImage2
         if this.Features.IsFeature(this.OpenGLFeatureFactory.OPENGL) {
             if originalImage.GetType() >= OpenGLESImage_TYPE {
-                var openGLESImage IOpenGLESImage = (func() IOpenGLESImage { value := any(originalImage); if value == nil { var zero IOpenGLESImage; return zero }; return value.(IOpenGLESImage) }()); _ = openGLESImage
-                originalImage2 = openGLESImage.OpenGLESImage_().OpenGLBitmap.GetImage()
+                var openGLESImage IOpenGLESImage = SwtOpenGLESImageBridge_GetOpenGLESImage(originalImage); _ = openGLESImage
+                originalImage2 = SwtOpenGLESImageBridge_GetBitmapImage(openGLESImage)
             }
         }
         var image IImage = nil; _ = image
@@ -118,7 +119,7 @@ func (this *ImageCopyUtil) CreateImage(originalImage IImage) IImage {
             var originalImmutableImage *SwtImmutableImage = func() *SwtImmutableImage { value := any(originalImage2); if value == nil { var zero *SwtImmutableImage; return zero }; return value.(*SwtImmutableImage) }(); _ = originalImmutableImage
             image = NewSwtMutableImage(SwtDeviceComponent_CreateImage(originalImmutableImage.Image.GetImageData()))
         }
-        image = this.OpenGLUtil.AddImage(image)
+        image = SwtOpenGLESImageBridge_AddImage(this.OpenGLUtil, image)
         return image
 }
 
@@ -131,12 +132,12 @@ func (this *ImageCopyUtil) CreateImageWH(originalImage IImage, width int, height
             return originalImage
         }
         if this.Features.IsFeature(this.OpenGLFeatureFactory.OPENGL) {
-            if this.OpenGLESImageExclusionUtil.IsCustomScaling(originalImage) {
+            if SwtOpenGLESImageBridge_IsCustomScaling(this.OpenGLESImageExclusionUtil, originalImage) {
                 return this.CreateImage2(originalImage, width, height, mutable)
             }
             if originalImage.GetType() >= OpenGLESImage_TYPE {
-                var openGLESImage IOpenGLESImage = (func() IOpenGLESImage { value := any(originalImage); if value == nil { var zero IOpenGLESImage; return zero }; return value.(IOpenGLESImage) }()); _ = openGLESImage
-                originalImage2 = openGLESImage.OpenGLESImage_().OpenGLBitmap.GetImage()
+                var openGLESImage IOpenGLESImage = SwtOpenGLESImageBridge_GetOpenGLESImage(originalImage); _ = openGLESImage
+                originalImage2 = SwtOpenGLESImageBridge_GetBitmapImage(openGLESImage)
             }
         }
         var image IImage = nil; _ = image
@@ -164,7 +165,7 @@ func (this *ImageCopyUtil) CreateImageWH(originalImage IImage, width int, height
                 image = NewSwtImmutableImage(originalImmutableImage.GetName(), NewPostLoadSwtImmutableImageProcessor(originalImmutableImage))
             }
         }
-        image = this.OpenGLUtil.AddImage(image)
+        image = SwtOpenGLESImageBridge_AddImage(this.OpenGLUtil, image)
         return image
 }
 
@@ -180,7 +181,7 @@ func (this *ImageCopyUtil) CreateImage2(originalImage IImage, width int, height 
         if this.Features.IsFeature(this.OpenGLFeatureFactory.OPENGL) {
             var displayInfoSingleton *DisplayInfoSingleton = DisplayInfoSingleton_GetInstance(); _ = displayInfoSingleton
             if originalImage.GetType() >= OpenGLESImage_TYPE {
-                var openGLESImage IOpenGLESImage = (func() IOpenGLESImage { value := any(originalImage); if value == nil { var zero IOpenGLESImage; return zero }; return value.(IOpenGLESImage) }()); _ = openGLESImage
+                var openGLESImage IOpenGLESImage = SwtOpenGLESImageBridge_GetOpenGLESImage(originalImage); _ = openGLESImage
                 var openGLESImageProperties *OpenGLESImageProperties = openGLESImage.OpenGLESImage_().OpenGLESImageProperties; _ = openGLESImageProperties
                 var openGLWidth int = openGLESImage.OpenGLESImage_().OpenGLBitmap.GetWidth(); _ = openGLWidth
                 var openGLHeight int = openGLESImage.OpenGLESImage_().OpenGLBitmap.GetHeight(); _ = openGLHeight
@@ -194,14 +195,14 @@ func (this *ImageCopyUtil) CreateImage2(originalImage IImage, width int, height 
                     openGLESImageProperties.ScaleX2 += 1.0 / float32(openGLWidth)
                     openGLESImageProperties.ScaleY2 += 1.0 / float32(openGLHeight)
                 }
-                image = openGLESImage
+                image = SwtOpenGLESImageBridge_AsImage(openGLESImage)
             } else {
                 image = originalImage
-                var openGLESImage IOpenGLESImage = func() IOpenGLESImage { value := any(this.OpenGLUtil.AddImage(image)); if value == nil { var zero IOpenGLESImage; return zero }; return value.(IOpenGLESImage) }(); _ = openGLESImage
+                var openGLESImage IOpenGLESImage = SwtOpenGLESImageBridge_GetOpenGLESImage(SwtOpenGLESImageBridge_AddImage(this.OpenGLUtil, image)); _ = openGLESImage
                 var openGLESImageProperties *OpenGLESImageProperties = openGLESImage.OpenGLESImage_().OpenGLESImageProperties; _ = openGLESImageProperties
-                openGLESImageProperties.ScaleX2 = ((float32(width)) / float32(openGLESImage.GetWidth()))
+                openGLESImageProperties.ScaleX2 = float32(((float32(width)) / openGLESImage.GetWidth()))
                 openGLESImageProperties.ScaleX = openGLESImageProperties.ScaleX2
-                openGLESImageProperties.ScaleY2 = ((float32(height)) / float32(openGLESImage.GetHeight()))
+                openGLESImageProperties.ScaleY2 = float32(((float32(height)) / openGLESImage.GetHeight()))
                 openGLESImageProperties.ScaleY = openGLESImageProperties.ScaleY2
                 if strings.HasPrefix(image.GetName(), this.INFORMATION) {
                     openGLESImage.OpenGLESImage_().OpenGLESImageTranslate = NewOpenGLESDeviceImageTranslate()
@@ -224,7 +225,7 @@ func (this *ImageCopyUtil) CreateImage2(originalImage IImage, width int, height 
                         openGLESImageProperties.ScaleY = 1.0
                     }
                 }
-                image = openGLESImage
+                image = SwtOpenGLESImageBridge_AsImage(openGLESImage)
             }
         } else {
             if originalImage2.IsMutable() && mutable {
@@ -246,7 +247,7 @@ func (this *ImageCopyUtil) CreateImage2(originalImage IImage, width int, height 
                     image = NewSwtImmutableImage(originalImmutableImage.GetName(), NewPostLoadSwtImmutableImageProcessor(originalImmutableImage))
                 }
             }
-            image = this.OpenGLUtil.AddImage(image)
+            image = SwtOpenGLESImageBridge_AddImage(this.OpenGLUtil, image)
         }
         return image
 }
@@ -270,7 +271,7 @@ func (this *ImageCopyUtil) CreateImageScale(originalImage IImage, canvasScale fl
         }
         var image IImage = this.CreateImageWH(originalImage, newWidth, newHeight, true); _ = image
         if image.IsMutable() {
-            var originalImageData *EclipseImageData = (func() IImage { value := any(originalImage.GetImage()); if value == nil { var zero IImage; return zero }; return value.(IImage) }()).GetImageData(); _ = originalImageData
+            var originalImageData *EclipseImageData = (func() *EclipseImage { value := any(originalImage.GetImage()); if value == nil { var zero *EclipseImage; return zero }; return value.(*EclipseImage) }()).GetImageData(); _ = originalImageData
             var mutableImage2 *SwtMutableImage = func() *SwtMutableImage { value := any(image); if value == nil { var zero *SwtMutableImage; return zero }; return value.(*SwtMutableImage) }(); _ = mutableImage2
             var halfWidthDelta int = (newWidth - originalImage.GetWidth()) / 2; _ = halfWidthDelta
             var halfHeightDelta int = (newHeight - originalImage.GetHeight()) / 2; _ = halfHeightDelta
@@ -286,11 +287,11 @@ func (this *ImageCopyUtil) CreateImageScale(originalImage IImage, canvasScale fl
                     newPixelArray[index + (index2 * width)] = originalPixelArray[(index - halfWidthDelta) + ((index2 - halfHeightDelta) * width)]
                 }
             }
-            (func() IImage { value := any(mutableImage2.GetImage()); if value == nil { var zero IImage; return zero }; return value.(IImage) }()).GetImageData().SetPixels(0, 0, image.GetWidth(), newPixelArray, 0)
+            (func() *EclipseImage { value := any(mutableImage2.GetImage()); if value == nil { var zero *EclipseImage; return zero }; return value.(*EclipseImage) }()).GetImageData().SetPixels(0, 0, image.GetWidth(), newPixelArray, 0)
             return image
         } else {
             var originalImmutableImage *SwtImmutableImage = func() *SwtImmutableImage { value := any(image); if value == nil { var zero *SwtImmutableImage; return zero }; return value.(*SwtImmutableImage) }(); _ = originalImmutableImage
-            var originalImageData *EclipseImageData = (func() IImage { value := any(originalImage.GetImage()); if value == nil { var zero IImage; return zero }; return value.(IImage) }()).GetImageData(); _ = originalImageData
+            var originalImageData *EclipseImageData = (func() *EclipseImage { value := any(originalImage.GetImage()); if value == nil { var zero *EclipseImage; return zero }; return value.(*EclipseImage) }()).GetImageData(); _ = originalImageData
             var halfWidthDelta int = (newWidth - originalImage.GetWidth()) / 2; _ = halfWidthDelta
             var halfHeightDelta int = (newHeight - originalImage.GetHeight()) / 2; _ = halfHeightDelta
             var originalPixelArray []int = make([]int, originalImage.GetWidth() * originalImage.GetHeight()); _ = originalPixelArray
@@ -305,8 +306,9 @@ func (this *ImageCopyUtil) CreateImageScale(originalImage IImage, canvasScale fl
                     newPixelArray[index + (index2 * width)] = originalPixelArray[(index - halfWidthDelta) + ((index2 - halfHeightDelta) * width)]
                 }
             }
-            (func() IImage { value := any(originalImmutableImage.GetImage()); if value == nil { var zero IImage; return zero }; return value.(IImage) }()).GetImageData().SetPixels(0, 0, image.GetWidth(), newPixelArray, 0)
+            (func() *EclipseImage { value := any(originalImmutableImage.GetImage()); if value == nil { var zero *EclipseImage; return zero }; return value.(*EclipseImage) }()).GetImageData().SetPixels(0, 0, image.GetWidth(), newPixelArray, 0)
             return image
         }
+    panic("unreachable")
 }
 

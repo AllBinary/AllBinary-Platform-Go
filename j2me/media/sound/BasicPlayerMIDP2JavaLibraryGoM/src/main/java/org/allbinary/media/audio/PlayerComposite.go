@@ -180,6 +180,7 @@ func (this *PlayerComposite) SetMediaTime(now int64) int64 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

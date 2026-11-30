@@ -178,7 +178,7 @@ func (this *FileUtil) FixPath(file *AbFile, path IAbPath, realPath IAbPath, clou
         var fixedPath IAbPath = NewAbPath(fixedPathString, StringUtil_GetInstance().EMPTY_STRING); _ = fixedPath
         this.Directory.Create(fixedPath)
         var string_ string = fixedPath.ToFileSystemString(); _ = string_
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
+        if LogConfigTypes_LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
             this.LogUtil.PutF(string_, this, "fixPath")
         }
         var outPath IAbPath = NewAbPath(string_, file.GetName()); _ = outPath
@@ -222,7 +222,7 @@ func (this *FileUtil) CopyToCloud_2(file *AbFile, path IAbPath, realPath IAbPath
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(this.LogConfigTypeFactory.FILEERROR) {
+            if LogConfigTypes_LOGGING.Contains(this.LogConfigTypeFactory.FILEERROR) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Error Copying File File: ")
                 stringBuffer.Append(fmt.Sprint(file))
@@ -237,7 +237,7 @@ func (this *FileUtil) CopyToCloud_2(file *AbFile, path IAbPath, realPath IAbPath
             if !this.CopyPrepare(file, outFile, overwriteNewer, overwriteAll) {
                 tryControl1 = 1; return
             } else {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
+                if LogConfigTypes_LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
                     var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                     stringBuffer.Append("Out File: ")
                     stringBuffer.Append(outFile.GetPath())
@@ -270,7 +270,7 @@ func (this *FileUtil) CopyToCloud_4(file *AbFile, outFile *AbFile, overwriteNewe
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(this.LogConfigTypeFactory.FILEERROR) {
+            if LogConfigTypes_LOGGING.Contains(this.LogConfigTypeFactory.FILEERROR) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Error Copying File File: ")
                 stringBuffer.Append(fmt.Sprint(file))
@@ -284,7 +284,7 @@ func (this *FileUtil) CopyToCloud_4(file *AbFile, outFile *AbFile, overwriteNewe
             if !this.CopyPrepare(file, outFile, overwriteNewer, overwriteAll) {
                 tryControl1 = 1; return
             } else {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
+                if LogConfigTypes_LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
                     stringBuffer.Delete(0, stringBuffer.Length())
                     stringBuffer.Append("Out File: ")
                     stringBuffer.Append(outFile.GetPath())
@@ -309,7 +309,7 @@ func (this *FileUtil) CopyPrepare(fromFile *AbFile, toFile *AbFile, overwriteNew
         if toFile.Exists() {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             if overwriteAll {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
+                if LogConfigTypes_LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
                     stringBuffer.Delete(0, stringBuffer.Length())
                     stringBuffer.Append("Overwriting File: ")
                     stringBuffer.Append(toFile.GetPath())
@@ -318,7 +318,7 @@ func (this *FileUtil) CopyPrepare(fromFile *AbFile, toFile *AbFile, overwriteNew
                 toFile.Delete()
                 toFile.CreateNewFile()
             } else if toFile.LastModified() < fromFile.LastModified() && overwriteNewer {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
+                if LogConfigTypes_LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
                     stringBuffer.Delete(0, stringBuffer.Length())
                     stringBuffer.Append("Newer by: ")
                     stringBuffer.Appendlong(fromFile.LastModified() - toFile.LastModified())
@@ -330,7 +330,7 @@ func (this *FileUtil) CopyPrepare(fromFile *AbFile, toFile *AbFile, overwriteNew
                 toFile.Delete()
                 toFile.CreateNewFile()
             } else {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
+                if LogConfigTypes_LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
                     stringBuffer.Delete(0, stringBuffer.Length())
                     stringBuffer.Append("File Already Exists")
                     if overwriteNewer {
@@ -379,7 +379,7 @@ func (this *FileUtil) CopyFile_2(fromFile *AbFile, toFile *AbFile, overwriteNewe
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(this.LogConfigTypeFactory.FILEERROR) {
+            if LogConfigTypes_LOGGING.Contains(this.LogConfigTypeFactory.FILEERROR) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Error Copying File fromFile: ")
                 stringBuffer.Append(fmt.Sprint(fromFile))
@@ -390,7 +390,7 @@ func (this *FileUtil) CopyFile_2(fromFile *AbFile, toFile *AbFile, overwriteNewe
             panic(e)
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
+            if LogConfigTypes_LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Copying ")
                 stringBuffer.Appendlong(int64(fromFile.Length()))
@@ -451,7 +451,7 @@ func (this *FileUtil) CopyDirectoryPortion(fromDirectoryAbPath IAbPath, toDirect
         stringBuffer.Appendint(start)
         stringBuffer.Append(" - ")
         stringBuffer.Appendint(end)
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
+        if LogConfigTypes_LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
             this.LogUtil.PutF(fmt.Sprint(stringBuffer), FileUtil_GetInstance(), "copySomeFilesToDirectory()")
         }
         var nextFile *AbFile; _ = nextFile
@@ -479,7 +479,7 @@ func (this *FileUtil) CopyDirectory(fromFile *AbFile, to *AbFile) {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(this.LogConfigTypeFactory.FILEERROR) {
+            if LogConfigTypes_LOGGING.Contains(this.LogConfigTypeFactory.FILEERROR) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Error Copying Directory fromFile: ")
                 stringBuffer.Append(fmt.Sprint(fromFile))
@@ -490,7 +490,7 @@ func (this *FileUtil) CopyDirectory(fromFile *AbFile, to *AbFile) {
             panic(e)
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
+            if LogConfigTypes_LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Copying Directory from: ")
                 stringBuffer.Append(fromFile.GetPath())
@@ -499,13 +499,13 @@ func (this *FileUtil) CopyDirectory(fromFile *AbFile, to *AbFile) {
                 this.LogUtil.PutF(fmt.Sprint(stringBuffer), FileUtil_GetInstance(), "copyDirectory")
             }
             var newDirectory string = FileUtil_GetNewDirectory(fromFile); _ = newDirectory
-            var newDirectoryAbPath IAbPath = NewAbPath(to.GetPath() + fmt.Sprint(AbPathData_GetInstance().SEPARATOR) + newDirectory, StringUtil_GetInstance().EMPTY_STRING); _ = newDirectoryAbPath
+            var newDirectoryAbPath IAbPath = NewAbPath(to.GetPath() + AbPathData_GetInstance().SEPARATOR + newDirectory, StringUtil_GetInstance().EMPTY_STRING); _ = newDirectoryAbPath
             if !this.Directory.Create(newDirectoryAbPath) {
                 panic(errors.New(fmt.Sprint("Failed to create directory: " + fmt.Sprint(newDirectoryAbPath))))
             }
             var fileArray []*AbFile = FileWrapperUtil_WrapFiles(fromFile.ListFiles()); _ = fileArray
             var size int = len(fileArray); _ = size
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
+            if LogConfigTypes_LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Copying ")
                 stringBuffer.Appendint(size)
@@ -542,7 +542,7 @@ func (this *FileUtil) Copy_2(fromAbPath IAbPath, to IAbPath) bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(this.LogConfigTypeFactory.FILEERROR) {
+            if LogConfigTypes_LOGGING.Contains(this.LogConfigTypeFactory.FILEERROR) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Error Copying fromAbPath: ")
                 stringBuffer.Append(fmt.Sprint(fromAbPath))
@@ -553,7 +553,7 @@ func (this *FileUtil) Copy_2(fromAbPath IAbPath, to IAbPath) bool {
             panic(e)
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
+            if LogConfigTypes_LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Copying AbPaths from: ")
                 stringBuffer.Append(fmt.Sprint(fromAbPath))
@@ -573,7 +573,7 @@ func (this *FileUtil) Copy_2(fromAbPath IAbPath, to IAbPath) bool {
                 if toLocationFile.IsDirectory() {
                     var file *AbFile = AbFile_CreateAbFileWithChild(toLocationFile, fromLocationFile.GetName()); _ = file
                     this.CopyFile(fromLocationFile, file)
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
+                    if LogConfigTypes_LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
                         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                         stringBuffer.Append("Copied file=")
                         stringBuffer.Append(fromLocationFile.GetName())
@@ -585,7 +585,7 @@ func (this *FileUtil) Copy_2(fromAbPath IAbPath, to IAbPath) bool {
                     }
                 } else {
                     this.CopyFile(fromLocationFile, toLocationFile)
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
+                    if LogConfigTypes_LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
                         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                         stringBuffer.Append("Copied file with new name ")
                         stringBuffer.Append(" from: ")
@@ -596,8 +596,8 @@ func (this *FileUtil) Copy_2(fromAbPath IAbPath, to IAbPath) bool {
                     }
                 }
             } else if fromLocationFile.IsDirectory() && toLocationFile.IsDirectory() {
-                if rune(fromAbPath.ToFileSystemString()[len(fromAbPath.ToFileSystemString()) - 1]) == java_Io.File.SeparatorChar {
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
+                if rune(fromAbPath.ToFileSystemString()[len(fromAbPath.ToFileSystemString()) - 1]) == File_SeparatorChar {
+                    if LogConfigTypes_LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
                         this.LogUtil.PutF("Copying subdirectories", FileUtil_GetInstance(), COPY)
                     }
                     var fileArray []*AbFile = FileWrapperUtil_WrapFiles(fromLocationFile.ListFiles()); _ = fileArray
@@ -612,15 +612,15 @@ func (this *FileUtil) Copy_2(fromAbPath IAbPath, to IAbPath) bool {
                             panic(errors.New(fmt.Sprint("File Copy Error")))
                         }
                     }
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
+                    if LogConfigTypes_LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
                         this.LogUtil.PutF("Copied subdirectories", FileUtil_GetInstance(), COPY)
                     }
                 } else {
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
+                    if LogConfigTypes_LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
                         this.LogUtil.PutF("Copyinhg directory", FileUtil_GetInstance(), COPY)
                     }
                     this.CopyDirectory(fromLocationFile, toLocationFile)
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
+                    if LogConfigTypes_LOGGING.Contains(this.LogConfigTypeFactory.FILE) {
                         this.LogUtil.PutF("Copied directory", FileUtil_GetInstance(), COPY)
                     }
                 }
@@ -631,6 +631,7 @@ func (this *FileUtil) Copy_2(fromAbPath IAbPath, to IAbPath) bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

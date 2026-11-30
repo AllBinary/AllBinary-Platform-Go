@@ -59,8 +59,8 @@ func (this *UserConfigurationView) initFields() {
 // Java overloads of new UserConfigurationView
 func NewUserConfigurationView(args ...any) *UserConfigurationView {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewUserConfigurationView_1(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewUserConfigurationView_1(Java_Arg[Node](args[0]))
         }
         if len(args) == 1 && Java_IsArg[UserConfigurationInterface](args[0], pass) {
             return NewUserConfigurationView_2(Java_Arg[UserConfigurationInterface](args[0]))
@@ -68,19 +68,19 @@ func NewUserConfigurationView(args ...any) *UserConfigurationView {
     }
     panic("No Java overload of new UserConfigurationView for the arguments")
 }
-func NewUserConfigurationView_1(node *Node) *UserConfigurationView {
+func NewUserConfigurationView_1(node Node) *UserConfigurationView {
     this := &UserConfigurationView{}
     this.initFields()
         this.UserConfigurationInterface = func() UserConfigurationInterface { value := any(NewUserConfiguration()); if value == nil { var zero UserConfigurationInterface; return zero }; return value.(UserConfigurationInterface) }()
-        var childNodeList *NodeList = node.GetChildNodes(); _ = childNodeList
-        var emailConfigurationNode *Node = DomSearchHelper_GetNode(UserEmailConfigurationData_NAME, childNodeList); _ = emailConfigurationNode
+        var childNodeList NodeList = node.GetChildNodes(); _ = childNodeList
+        var emailConfigurationNode Node = DomSearchHelper_GetNode(UserEmailConfigurationData_NAME, childNodeList); _ = emailConfigurationNode
         var userEmailConfigurationView *UserEmailConfigurationView = NewUserEmailConfigurationView(emailConfigurationNode); _ = userEmailConfigurationView
         var userEmailConfigurationInterface UserEmailConfigurationInterface = func() UserEmailConfigurationInterface { value := any(userEmailConfigurationView.GetEmailConfigurationInterface()); if value == nil { var zero UserEmailConfigurationInterface; return zero }; return value.(UserEmailConfigurationInterface) }(); _ = userEmailConfigurationInterface
         this.UserConfigurationInterface.SetUserEmailConfigurationInterface(userEmailConfigurationInterface)
-        var timeCreatedNode *Node = DomSearchHelper_GetNode(EntryData_GetInstance().TIMECREATED, childNodeList); _ = timeCreatedNode
+        var timeCreatedNode Node = DomSearchHelper_GetNode(EntryData_GetInstance().TIMECREATED, childNodeList); _ = timeCreatedNode
         var timeCreatedView *TimeCreatedView = NewTimeCreatedView(timeCreatedNode); _ = timeCreatedView
         this.UserConfigurationInterface.SetTimeCreated(timeCreatedView.GetTimeCreated())
-        var timeLastModifiedNode *Node = DomSearchHelper_GetNode(EntryData_GetInstance().LASTMODIFIED, childNodeList); _ = timeLastModifiedNode
+        var timeLastModifiedNode Node = DomSearchHelper_GetNode(EntryData_GetInstance().LASTMODIFIED, childNodeList); _ = timeLastModifiedNode
         var timeLastModifiedView *TimeLastModifiedView = NewTimeLastModifiedView(timeLastModifiedNode); _ = timeLastModifiedView
         this.UserConfigurationInterface.SetTimeLastModified(timeLastModifiedView.GetTimeLastModified())
     return this
@@ -101,8 +101,8 @@ func (this *UserConfigurationView) GetUserConfigurationInterface() UserConfigura
 
 
 // throws Exception
-func (this *UserConfigurationView) ToXmlNode(document *Document) *Node {
-        var node *Node = document.CreateElement(UserConfigurationData_NAME); _ = node
+func (this *UserConfigurationView) ToXmlNode(document Document) Node {
+        var node Node = document.CreateElement(UserConfigurationData_NAME); _ = node
         var userEmailConfigurationView *UserEmailConfigurationView = NewUserEmailConfigurationView(this.UserConfigurationInterface.GetUserEmailConfigurationInterface()); _ = userEmailConfigurationView
         node.AppendChild(userEmailConfigurationView.ToXmlNode(document))
         var timeCreatedView *TimeCreatedView = NewTimeCreatedView(this.UserConfigurationInterface.GetTimeCreated()); _ = timeCreatedView

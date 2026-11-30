@@ -133,7 +133,7 @@ func (this *AbDatabaseManagement) GetHostName() string {
                     e := Java_ToError(recovered)
                     _ = e
             this.LogUtil.Put(this.FAILED, this, this.GET_HOST_NAME, e)
-            tryControl1, tryResult1 = 1, nil; return
+            tryControl1, tryResult1 = 1, ""; return
                 }
             }()
             var addr *InetAddress = InetAddress_GetLocalHost(); _ = addr
@@ -143,6 +143,7 @@ func (this *AbDatabaseManagement) GetHostName() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -200,6 +201,7 @@ func (this *AbDatabaseManagement) AddDbUser_2(db string, userName string, passwo
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -213,7 +215,7 @@ func (this *AbDatabaseManagement) AddDb(db string) bool {
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
-            var sqlStatement string = fmt.Sprint(this.SqlStrings.CREATE_DATABASE) + db; _ = sqlStatement
+            var sqlStatement string = this.SqlStrings.CREATE_DATABASE + db; _ = sqlStatement
             this.SqlCommandLog.Append(sqlStatement)
             this.SqlCommandLog.Append(this.CommonSeps.NEW_LINE)
             this.AbSqlBean.ExecuteSQLStatement(sqlStatement)
@@ -223,5 +225,6 @@ func (this *AbDatabaseManagement) AddDb(db string) bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

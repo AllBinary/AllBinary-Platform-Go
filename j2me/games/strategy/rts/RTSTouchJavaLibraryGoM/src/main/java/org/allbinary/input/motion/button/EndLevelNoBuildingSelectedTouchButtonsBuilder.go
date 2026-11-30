@@ -81,5 +81,6 @@ func (this *EndLevelNoBuildingSelectedTouchButtonsBuilder) GetList() IBasicArray
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

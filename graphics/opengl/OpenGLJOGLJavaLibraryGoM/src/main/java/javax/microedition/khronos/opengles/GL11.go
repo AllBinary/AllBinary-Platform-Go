@@ -31,8 +31,8 @@ var _ = unicode.IsDigit
 type GL11 interface {
     GL10
     GlBindBuffer(target int, buffer int)
-    GlBufferData(target int, size int, data *Buffer, usage int)
-    GlBufferSubData(target int, offset int, size int, data *Buffer)
+    GlBufferData(target int, size int, data Buffer, usage int)
+    GlBufferSubData(target int, offset int, size int, data Buffer)
     GlClipPlanef(args ...any)
     GlColor4ub(red int8, green int8, blue int8, alpha int8)
     GlColorPointer_Java(size int, type_ int, stride int, offset int)

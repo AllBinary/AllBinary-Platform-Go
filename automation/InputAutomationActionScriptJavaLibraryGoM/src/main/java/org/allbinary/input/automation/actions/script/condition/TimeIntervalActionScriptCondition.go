@@ -65,8 +65,8 @@ func (this *TimeIntervalActionScriptCondition) initFields() {
 // Java overloads of new TimeIntervalActionScriptCondition
 func NewTimeIntervalActionScriptCondition(args ...any) *TimeIntervalActionScriptCondition {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewTimeIntervalActionScriptCondition_1(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewTimeIntervalActionScriptCondition_1(Java_Arg[Node](args[0]))
         }
         if len(args) == 0 {
             return NewTimeIntervalActionScriptCondition_2()
@@ -74,16 +74,16 @@ func NewTimeIntervalActionScriptCondition(args ...any) *TimeIntervalActionScript
     }
     panic("No Java overload of new TimeIntervalActionScriptCondition for the arguments")
 }
-func NewTimeIntervalActionScriptCondition_1(node *Node) *TimeIntervalActionScriptCondition {
+func NewTimeIntervalActionScriptCondition_1(node Node) *TimeIntervalActionScriptCondition {
     this := &TimeIntervalActionScriptCondition{}
         this.BasicProfileActionScriptCondition = *NewBasicProfileActionScriptCondition(TimeIntervalActionScriptCondition_NAME, node)
         this.initFields()
-        var actionNode *Node = DomSearchHelper_GetNode(TimeIntervalActionScriptConditionData_NAME, node.GetChildNodes()); _ = actionNode
+        var actionNode Node = DomSearchHelper_GetNode(TimeIntervalActionScriptConditionData_NAME, node.GetChildNodes()); _ = actionNode
         if actionNode != nil {
-            var nodeList *NodeList = actionNode.GetChildNodes(); _ = nodeList
+            var nodeList NodeList = actionNode.GetChildNodes(); _ = nodeList
             for index := int(0); index < nodeList.GetLength(); index++ {
-                var childNode *Node = nodeList.Item(index); _ = childNode
-                if childNode.GetNodeName().CompareTo(TimeIntervalActionScriptConditionData_TIME) == 0 {
+                var childNode Node = nodeList.Item(index); _ = childNode
+                if strings.Compare(childNode.GetNodeName(), TimeIntervalActionScriptConditionData_TIME) == 0 {
                     var interval string = DomNodeHelper_GetTextNodeValue(childNode); _ = interval
                     this.SetTimeDelayHelper(NewTimeDelayHelper(Java_ParseInt(interval)))
                 } else {
@@ -127,8 +127,8 @@ func (this *TimeIntervalActionScriptCondition) ToHashMap() *HashMap {
 
 
 // throws Exception
-func (this *TimeIntervalActionScriptCondition) ToXmlNode(document *Document) *Node {
-        var node *Node = this.BasicProfileActionScriptCondition.ToXmlNode(document); _ = node
+func (this *TimeIntervalActionScriptCondition) ToXmlNode(document Document) Node {
+        var node Node = this.BasicProfileActionScriptCondition.ToXmlNode(document); _ = node
         node.AppendChild(ModDomHelper_CreateNodeWithValueNodes(document, TimeIntervalActionScriptConditionData_NAME, this.ToHashMap()))
         return node
 }

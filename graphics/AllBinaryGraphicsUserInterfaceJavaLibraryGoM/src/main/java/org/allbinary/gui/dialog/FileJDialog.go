@@ -98,14 +98,8 @@ func (this *FileJDialog) AddFinishedListener(finishedListenerInterface FileJDial
 
 func (this *FileJDialog) InitComponents() {
         this.JFileChooser1 = NewJFileChooser()
-        this.SetDefaultCloseOperation(javax_Swing.WindowConstants.DISPOSE_ON_CLOSE)
-        this.JFileChooser1.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *FileJDialog) ActionPerformed(evt *ActionEvent) {
-                this.JFileChooser1ActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.SetDefaultCloseOperation(WindowConstants_DISPOSE_ON_CLOSE)
+        this.JFileChooser1.AddActionListener(NewFileJDialog_Anonymous1(this, NewActionListener()))
         var layout *GroupLayout = NewGroupLayout(this.GetContentPane()); _ = layout
         this.GetContentPane().SetLayout(layout)
         layout.SetHorizontalGroup(layout.CreateParallelGroup(org_Jdesktop.Layout.GroupLayout.LEADING).Add(org_Jdesktop.Layout.GroupLayout.TRAILING, layout.CreateSequentialGroup().AddContainerGap(org_Jdesktop.Layout.GroupLayout.DEFAULT_SIZE, Short_MAX_VALUE).Add(this.JFileChooser1, org_Jdesktop.Layout.GroupLayout.PREFERRED_SIZE, org_Jdesktop.Layout.GroupLayout.DEFAULT_SIZE, org_Jdesktop.Layout.GroupLayout.PREFERRED_SIZE).AddContainerGap()))
@@ -129,13 +123,7 @@ func (this *FileJDialog) JFileChooser1ActionPerformed(evt *ActionEvent) {
 
 
 func FileJDialog_Main(args []string) {
-        java_Awt.EventQueue.InvokeLater(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *FileJDialog) Run() {
-                NewFileJDialog(NewJFrame(), true).SetVisible(true)
-        }
-*/ NewARunnable())
+        EventQueue_InvokeLater(NewFileJDialog_Anonymous2(NewARunnable()))
 }
 
 
@@ -147,4 +135,38 @@ func (this *FileJDialog) GetJFileChooser1() *JFileChooser {
 func (this *FileJDialog) SetJFileChooser1(jFileChooser1 *JFileChooser) {
         this.JFileChooser1 = jFileChooser1
 }
+
+// Java anonymous class body: new ActionListener() { ... }
+type FileJDialog_Anonymous1 struct {
+    ActionListener
+    Outer *FileJDialog
+}
+
+func NewFileJDialog_Anonymous1(outer *FileJDialog, base *ActionListener) *FileJDialog_Anonymous1 {
+    this := &FileJDialog_Anonymous1{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *FileJDialog_Anonymous1) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.JFileChooser1ActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ARunnable() { ... }
+type FileJDialog_Anonymous2 struct {
+    ARunnable
+}
+
+func NewFileJDialog_Anonymous2(base *ARunnable) *FileJDialog_Anonymous2 {
+    this := &FileJDialog_Anonymous2{}
+    this.ARunnable = *base
+    return this
+}
+
+        func (this *FileJDialog_Anonymous2) Run() {
+                NewFileJDialog(NewJFrame(), true).SetVisible(true)
+        }
 

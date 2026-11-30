@@ -70,12 +70,13 @@ func Life_CreateLife() *Life {
             panic(errors.New(fmt.Sprint()))
                 }
             }()
-            tryControl1, tryResult1 = 1, NewLife(int16(0), int16(0)); return
+            tryControl1, tryResult1 = 1, NewLife(int16(Java_Int(0)), int16(Java_Int(0))); return
             return
         }(); tryControl1 == 1 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -124,6 +125,7 @@ func (this *Life) IsAlive() bool {
         } else {
             return true
         }
+    panic("unreachable")
 }
 
 
@@ -138,6 +140,7 @@ func (this *Life) ReachedLimit() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

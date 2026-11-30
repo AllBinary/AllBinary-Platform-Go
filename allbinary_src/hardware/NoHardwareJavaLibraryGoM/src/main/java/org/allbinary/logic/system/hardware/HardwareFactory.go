@@ -81,5 +81,6 @@ func (this *HardwareFactory) GetInstance(os OperatingSystemInterface) HardwareIn
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

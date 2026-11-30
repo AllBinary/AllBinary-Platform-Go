@@ -71,6 +71,7 @@ func (this *ImageRotationUtil) RotateImage(originalImage IImage, image IImage, t
         } else {
             return nil
         }
+    panic("unreachable")
 }
 
 
@@ -83,6 +84,7 @@ func (this *ImageRotationUtil) RotateImageCanvasSurfaceClear(originalImage IImag
         } else {
             return nil
         }
+    panic("unreachable")
 }
 
 
@@ -93,6 +95,7 @@ func (this *ImageRotationUtil) RotateImageCanvasSurface(originalImage IImage, im
         } else {
             return nil
         }
+    panic("unreachable")
 }
 
 

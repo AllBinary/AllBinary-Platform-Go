@@ -87,7 +87,7 @@ func NewInventoryUploadMediaUtil(storeFrontInterface StoreFrontInterface, itemIn
 
 // throws Exception
 func (this *InventoryUploadMediaUtil) SaveFiles(byteArray []int8, fileName string, mediaData *MediaData) ItemInterface {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().CATEGORY) {
             this.LogUtil.PutF("Start FileName: " + fileName, this, "saveFiles()")
         }
         if StringValidationUtil_GetInstance().IsEmpty(fileName) {
@@ -109,14 +109,14 @@ func (this *InventoryUploadMediaUtil) SaveFiles(byteArray []int8, fileName strin
         stringBuffer.Append(AbPathData_GetInstance().EXTENSION_SEP)
         stringBuffer.Append(mediaData.GetName())
         var originalImageFile *AbFile = AbFile_CreateAbFile(fmt.Sprint(stringBuffer)); _ = originalImageFile
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().CATEGORY) {
             this.LogUtil.PutF("Saving Original Image: " + fmt.Sprint(originalImageFile), this, "saveFiles()")
         }
         originalImageFile.CreateNewFile()
         fileUtil.Write(NewByteArrayInputStream(byteArray), originalImageFile)
         var uploadMedia *UploadMediaSingleton = UploadMediaSingleton_GetInstance(); _ = uploadMedia
         var isMediaSupported bool = uploadMedia.IsWriterSupported(mediaData.GetName()) || uploadMedia.IsReaderSupported(mediaData.GetName()); _ = isMediaSupported
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().CATEGORY) {
             stringBuffer.Delete(0, stringBuffer.Length())
             stringBuffer.Append("Is Image Type: ")
             stringBuffer.Append(mediaData.GetName())
@@ -128,7 +128,7 @@ func (this *InventoryUploadMediaUtil) SaveFiles(byteArray []int8, fileName strin
         this.SetFileNames(fileName)
         if isMediaSupported {
             var isMediaResizable bool = uploadMedia.IsWriterMedia(mediaData.GetName(), MediaTypeData_GetInstance().RESIZABLE_MEDIA); _ = isMediaResizable
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().CATEGORY) {
                 stringBuffer.Delete(0, stringBuffer.Length())
                 stringBuffer.Append("Is ")
                 stringBuffer.Append(fmt.Sprint(mediaData))
@@ -139,7 +139,7 @@ func (this *InventoryUploadMediaUtil) SaveFiles(byteArray []int8, fileName strin
                 this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "saveFiles()")
             }
             if isMediaResizable {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().CATEGORY) {
                     this.LogUtil.PutF("Saving Small Image: " + this.ItemInterface.GetSmallImage(), this, "saveFiles()")
                 }
                 this.MediaUtil.SaveImageFile(originalImageFile, this.ItemInterface.GetSmallImage(), fullPath, mediaData, this.SMALLWIDTH, this.SMALLHEIGHT)
@@ -147,7 +147,7 @@ func (this *InventoryUploadMediaUtil) SaveFiles(byteArray []int8, fileName strin
                 this.MediaUtil.SaveImageFile(originalImageFile, this.ItemInterface.GetLargeImage(), fullPath, mediaData, this.LARGEWIDTH, this.LARGEHEIGHT)
             } else {
                 var isConvertable bool = mediaData.IsConvertableTo(defaultMediaData); _ = isConvertable
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().CATEGORY) {
                     stringBuffer.Delete(0, stringBuffer.Length())
                     stringBuffer.Append("Converting: ")
                     stringBuffer.Append(defaultMediaData.GetName())
@@ -158,7 +158,7 @@ func (this *InventoryUploadMediaUtil) SaveFiles(byteArray []int8, fileName strin
                     this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "saveFiles()")
                 }
                 if isConvertable {
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
+                    if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().CATEGORY) {
                         this.LogUtil.PutF("Saving Small Image: " + this.ItemInterface.GetSmallImage(), this, "saveFiles()")
                     }
                     this.MediaUtil.SaveImageFile(originalImageFile, this.ItemInterface.GetSmallImage(), fullPath, defaultMediaData, this.SMALLWIDTH, this.SMALLHEIGHT)
@@ -177,7 +177,7 @@ func (this *InventoryUploadMediaUtil) SaveFiles(byteArray []int8, fileName strin
                 }
             }
         }
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().CATEGORY) {
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
             this.LogUtil.PutF(commonStrings.END, this, "saveFiles()")
         }

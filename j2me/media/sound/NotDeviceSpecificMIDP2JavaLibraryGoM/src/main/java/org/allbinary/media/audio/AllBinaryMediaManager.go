@@ -99,6 +99,7 @@ func AllBinaryMediaManager_CreatePlayer(resource string) Player {
         } else {
             return NoPlayer_NO_PLAYER
         }
+    panic("unreachable")
 }
 
 

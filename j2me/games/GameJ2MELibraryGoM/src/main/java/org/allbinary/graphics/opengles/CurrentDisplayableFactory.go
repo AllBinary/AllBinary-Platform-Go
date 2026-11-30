@@ -153,7 +153,7 @@ func (this *CurrentDisplayableFactory) Update() {
             } else if J2MEUtil_IsHTML() {
                 PreLogUtil_Put(fmt.Sprint(stringMaker.Append(commonSeps.SPACE).Append(GraphicsStrings_GetInstance().HTML).Append(commonSeps.SPACE).Append(this.RUNNABLE).Append(this.StringUtil.ToString(this.Runnable))), this, this.CommonStrings.UPDATE)
                 this.SetUsedRunnable(this.Runnable)
-            } else if func() bool { _, ok := any(this.OpenGlReadydisplayable).(*DemoCanvas); return ok }() || func() bool { _, ok := any(this.OpenGlReadydisplayable).(IAllBinaryGameCanvas); return ok }() || features.IsDefault(OpenGLFeatureFactory_GetInstance().OPENGL) {
+            } else if func() bool { _, ok := any(this.OpenGlReadydisplayable).(IDemoCanvas); return ok }() || func() bool { _, ok := any(this.OpenGlReadydisplayable).(IAllBinaryGameCanvas); return ok }() || features.IsDefault(OpenGLFeatureFactory_GetInstance().OPENGL) {
                 PreLogUtil_Put(fmt.Sprint(stringMaker.Append(commonSeps.SPACE).Append(fmt.Sprint(OpenGLFeatureFactory_GetInstance().OPENGL)).Append(commonSeps.SPACE).Append(this.RUNNABLE).Append(this.StringUtil.ToString(this.Runnable))), this, this.CommonStrings.UPDATE)
                 this.SetUsedRunnable(this.Runnable)
             } else {

@@ -103,5 +103,6 @@ func (this *StringUtil) ToString(anyType any) string {
         } else {
             return this.NULL_STRING
         }
+    panic("unreachable")
 }
 

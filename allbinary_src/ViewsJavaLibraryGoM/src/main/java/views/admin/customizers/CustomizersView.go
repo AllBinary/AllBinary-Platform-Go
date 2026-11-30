@@ -55,7 +55,7 @@ type CustomizersView struct {
 type ICustomizersView interface {
     IHttpStoreComponentView
     CustomizersView_() *CustomizersView
-    ToXmlNode(document *Document) *Node
+    ToXmlNode(document Document) Node
     AddDomNodeInterfaces()
     View() string
 }
@@ -81,19 +81,19 @@ func NewCustomizersView(transformInfoInterface TransformInfoInterface) *Customiz
 }
 
 
-func (this *CustomizersView) ToXmlNode(document *Document) *Node {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Node) {
+func (this *CustomizersView) ToXmlNode(document Document) Node {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Node) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().XSLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().XSLLOGGINGERROR) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "toXmlNode", e)
             }
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            var node *Node = document.CreateElement(TransformTemplateCustomizersData_NAME); _ = node
+            var node Node = document.CreateElement(TransformTemplateCustomizersData_NAME); _ = node
             var unsortedCustomizerViewVector IBasicArrayList = NewBasicArrayListD(); _ = unsortedCustomizerViewVector
             var size int = this.CustomizersVector.Size(); _ = size
             for index := int(0); index < size; index++ {
@@ -106,7 +106,7 @@ func (this *CustomizersView) ToXmlNode(document *Document) *Node {
             Arrays_Sort(objectArray, NewStringComparator())
             for index := int(0); index < len(objectArray); index++ {
                 var viewName string = func() string { value := any(objectArray[index]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = viewName
-                var viewNameNode *Node = ModDomHelper_CreateNameValueNodes(document, TransformTemplateCustomizerData_NAME, viewName, TransformTemplateCustomizerUtil_GetInstance().GetPageNameHack(viewName, this.GetWeblisketSession().GetStoreName())); _ = viewNameNode
+                var viewNameNode Node = ModDomHelper_CreateNameValueNodes(document, TransformTemplateCustomizerData_NAME, viewName, TransformTemplateCustomizerUtil_GetInstance().GetPageNameHack(viewName, this.GetWeblisketSession().GetStoreName())); _ = viewNameNode
                 node.AppendChild(viewNameNode)
             }
             tryControl1, tryResult1 = 1, node; return
@@ -115,6 +115,7 @@ func (this *CustomizersView) ToXmlNode(document *Document) *Node {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -130,7 +131,7 @@ func (this *CustomizersView) View() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             panic(e)
@@ -143,5 +144,6 @@ func (this *CustomizersView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

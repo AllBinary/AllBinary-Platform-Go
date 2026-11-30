@@ -90,6 +90,7 @@ func (this *QuoteRequestTag) Email() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -119,5 +120,6 @@ func (this *QuoteRequestTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

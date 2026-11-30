@@ -65,8 +65,8 @@ func NewDomHelper() *DomHelper {
 }
 
 
-func (this *DomHelper) CreateDocument_1() *Document {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Document) {
+func (this *DomHelper) CreateDocument_1() Document {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Document) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
@@ -76,17 +76,18 @@ func (this *DomHelper) CreateDocument_1() *Document {
             }()
             var factory *DocumentBuilderFactory = DocumentBuilderFactory_NewInstance(); _ = factory
             var builder *DocumentBuilder = factory.NewDocumentBuilder(); _ = builder
-            var document *Document = builder.NewDocument(); _ = document
+            var document Document = builder.NewDocument(); _ = document
             tryControl1, tryResult1 = 1, document; return
             return
         }(); tryControl1 == 1 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 // Java overloads of DomHelper.createDocument
-func (this *DomHelper) CreateDocument(args ...any) *Document {
+func (this *DomHelper) CreateDocument(args ...any) Document {
     for pass := 0; pass < 2; pass++ {
         if len(args) == 0 {
             return this.CreateDocument_1()
@@ -100,8 +101,8 @@ func (this *DomHelper) CreateDocument(args ...any) *Document {
 
 
 // throws Exception
-func (this *DomHelper) CreateDocument_2(xmlFile *File) *Document {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Document) {
+func (this *DomHelper) CreateDocument_2(xmlFile *File) Document {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Document) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
@@ -111,18 +112,19 @@ func (this *DomHelper) CreateDocument_2(xmlFile *File) *Document {
             }()
             var factory *DocumentBuilderFactory = DocumentBuilderFactory_NewInstance(); _ = factory
             var builder *DocumentBuilder = factory.NewDocumentBuilder(); _ = builder
-            var document *Document = builder.Parse(xmlFile); _ = document
+            var document Document = builder.Parse(xmlFile); _ = document
             tryControl1, tryResult1 = 1, document; return
             return
         }(); tryControl1 == 1 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
 // throws Exception
-func (this *DomHelper) ToString(document *Document) string {
+func (this *DomHelper) ToString(document Document) string {
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 string) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -143,11 +145,12 @@ func (this *DomHelper) ToString(document *Document) string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
 // throws Exception
-func (this *DomHelper) Save(file *File, document *Document) {
+func (this *DomHelper) Save(file *File, document Document) {
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -170,11 +173,11 @@ func (this *DomHelper) Save(file *File, document *Document) {
 
 
 // throws Exception
-func (this *DomHelper) GetChildNodeList(nodeName string, nodeList *NodeList) *NodeList {
+func (this *DomHelper) GetChildNodeList(nodeName string, nodeList NodeList) NodeList {
         var numberOfNodes int = nodeList.GetLength(); _ = numberOfNodes
         for index := int(0); index < numberOfNodes; index++ {
-            var node *Node = nodeList.Item(index); _ = node
-            if node.GetNodeName().CompareTo(nodeName) == 0 {
+            var node Node = nodeList.Item(index); _ = node
+            if strings.Compare(node.GetNodeName(), nodeName) == 0 {
                 return node.GetChildNodes()
             }
         }
@@ -183,13 +186,13 @@ func (this *DomHelper) GetChildNodeList(nodeName string, nodeList *NodeList) *No
 
 
 // throws Exception
-func (this *DomHelper) GetChildrenWithoutTextNodes(nodeName string, nodeList *NodeList) IBasicArrayList {
+func (this *DomHelper) GetChildrenWithoutTextNodes(nodeName string, nodeList NodeList) IBasicArrayList {
         var list IBasicArrayList = NewBasicArrayListD(); _ = list
-        var childNodeList *NodeList = this.GetChildNodeList(nodeName, nodeList); _ = childNodeList
+        var childNodeList NodeList = this.GetChildNodeList(nodeName, nodeList); _ = childNodeList
         var numberOfChildren int = childNodeList.GetLength(); _ = numberOfChildren
         for index := int(0); index < numberOfChildren; index++ {
-            var node *Node = childNodeList.Item(index); _ = node
-            if node.GetNodeType() != Node_TEXT_NODE {
+            var node Node = childNodeList.Item(index); _ = node
+            if int(node.GetNodeType()) != int(Node_TEXT_NODE) {
                 list.Add(node)
             }
         }
@@ -198,12 +201,12 @@ func (this *DomHelper) GetChildrenWithoutTextNodes(nodeName string, nodeList *No
 
 
 // throws Exception
-func (this *DomHelper) GetWithoutTextNodes(nodeList *NodeList) IBasicArrayList {
+func (this *DomHelper) GetWithoutTextNodes(nodeList NodeList) IBasicArrayList {
         var list IBasicArrayList = NewBasicArrayListD(); _ = list
         var numberOfChildren int = nodeList.GetLength(); _ = numberOfChildren
         for index := int(0); index < numberOfChildren; index++ {
-            var node *Node = nodeList.Item(index); _ = node
-            if node.GetNodeType() != Node_TEXT_NODE {
+            var node Node = nodeList.Item(index); _ = node
+            if int(node.GetNodeType()) != int(Node_TEXT_NODE) {
                 list.Add(node)
             }
         }
@@ -212,12 +215,12 @@ func (this *DomHelper) GetWithoutTextNodes(nodeList *NodeList) IBasicArrayList {
 
 
 // throws Exception
-func (this *DomHelper) SearchNodeList_1(nodeName string, nodeList *NodeList) *Node {
+func (this *DomHelper) SearchNodeList_1(nodeName string, nodeList NodeList) Node {
         var numberOfNodes int = nodeList.GetLength(); _ = numberOfNodes
         for index := int(0); index < numberOfNodes; index++ {
-            var node *Node = nodeList.Item(index); _ = node
-            this.LogUtil.PutF("NodeName: " + fmt.Sprint(node.GetNodeName()), this, "searchNodeList")
-            if node.GetNodeName().CompareTo(nodeName) == 0 {
+            var node Node = nodeList.Item(index); _ = node
+            this.LogUtil.PutF("NodeName: " + node.GetNodeName(), this, "searchNodeList")
+            if strings.Compare(node.GetNodeName(), nodeName) == 0 {
                 return node
             }
         }
@@ -225,10 +228,10 @@ func (this *DomHelper) SearchNodeList_1(nodeName string, nodeList *NodeList) *No
 }
 
 // Java overloads of DomHelper.searchNodeList
-func (this *DomHelper) SearchNodeList(args ...any) *Node {
+func (this *DomHelper) SearchNodeList(args ...any) Node {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 2 && Java_IsArg[string](args[0], pass) && Java_IsArg[*NodeList](args[1], pass) {
-            return this.SearchNodeList_1(Java_Arg[string](args[0]), Java_Arg[*NodeList](args[1]))
+        if len(args) == 2 && Java_IsArg[string](args[0], pass) && Java_IsArg[NodeList](args[1], pass) {
+            return this.SearchNodeList_1(Java_Arg[string](args[0]), Java_Arg[NodeList](args[1]))
         }
         if len(args) == 2 && Java_IsArg[string](args[0], pass) && Java_IsArg[IBasicArrayList](args[1], pass) {
             return this.SearchNodeList_2(Java_Arg[string](args[0]), Java_Arg[IBasicArrayList](args[1]))
@@ -239,12 +242,12 @@ func (this *DomHelper) SearchNodeList(args ...any) *Node {
 
 
 // throws Exception
-func (this *DomHelper) SearchNodeList_2(nodeName string, nodeList IBasicArrayList) *Node {
+func (this *DomHelper) SearchNodeList_2(nodeName string, nodeList IBasicArrayList) Node {
         var numberOfNodes int = nodeList.Size(); _ = numberOfNodes
         for index := int(0); index < numberOfNodes; index++ {
-            var node *Node = func() *Node { value := any(nodeList.Get(index)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = node
-            this.LogUtil.PutF("NodeName: " + fmt.Sprint(node.GetNodeName()), this, "searchNodeList")
-            if node.GetNodeName().CompareTo(nodeName) == 0 {
+            var node Node = func() Node { value := any(nodeList.Get(index)); if value == nil { var zero Node; return zero }; return value.(Node) }(); _ = node
+            this.LogUtil.PutF("NodeName: " + node.GetNodeName(), this, "searchNodeList")
+            if strings.Compare(node.GetNodeName(), nodeName) == 0 {
                 return node
             }
         }

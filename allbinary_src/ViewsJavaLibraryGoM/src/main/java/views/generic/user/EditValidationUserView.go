@@ -72,7 +72,7 @@ func (this *EditValidationUserView) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to validate form", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -92,6 +92,7 @@ func (this *EditValidationUserView) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -101,7 +102,7 @@ func (this *EditValidationUserView) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to generate validation error info", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Validating Form"; return
@@ -109,7 +110,7 @@ func (this *EditValidationUserView) ValidationInfo() string {
             }()
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             if UserName_GetInstance().IsValid(this.UserName) {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     this.LogUtil.PutF("User Name is valid", this, "validationInfo()")
                 }
                 this.User = UserEntityFactory_GetInstance().GetUser(this.UserName)
@@ -122,7 +123,7 @@ func (this *EditValidationUserView) ValidationInfo() string {
                 tryControl1, tryResult1 = 1, fmt.Sprint(stringBuffer); return
             }
             if this.User.IsValid() == false {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     this.LogUtil.PutF("User exists but is invalid - Probably manually modified", this, "validationInfo()")
                 }
                 stringBuffer.Append("User data is not valid - Please call administrator.<br />")
@@ -134,15 +135,16 @@ func (this *EditValidationUserView) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *EditValidationUserView) ToValidationInfoDoc() *Document {
+func (this *EditValidationUserView) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *EditValidationUserView) ToValidationInfoNode(document *Document) *Node {
+func (this *EditValidationUserView) ToValidationInfoNode(document Document) Node {
         return nil
 }
 

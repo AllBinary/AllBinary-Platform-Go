@@ -84,7 +84,7 @@ func (this *MediaData) GetExtension() string {
 
 
 func (this *MediaData) IsConvertableTo(mediaData *MediaData) bool {
-        if this == MediaDataFactory_GetInstance().GIF && mediaData == MediaDataFactory_GetInstance().JPG {
+        if Java_SameObject(this, MediaDataFactory_GetInstance().GIF) && mediaData == MediaDataFactory_GetInstance().JPG {
             return true
         }
         return false
@@ -108,6 +108,7 @@ func MediaData_Get(a_Name string) *MediaData {
         } else {
             panic(errors.New(fmt.Sprint("No Such MediaData")))
         }
+    panic("unreachable")
 }
 
 

@@ -47,7 +47,7 @@ type MusicManager struct {
     SongList IBasicArrayList
     CurrentSongSound ISound
     NextSongSound ISound
-    Reset bool
+    ResetField bool
     NoDuration bool
     Stopped bool
 }
@@ -63,7 +63,7 @@ func (this *MusicManager) initFields() {
     this.PlayerListener = NewMusicManagerPlayerListener(this, this)
     this.PLAY = "Play "
     this.SONG = " for: "
-    this.NEXT_SONG = fmt.Sprint(CommonLabels_GetInstance().NEXT) + " Song: "
+    this.NEXT_SONG = CommonLabels_GetInstance().NEXT + " Song: "
     this.STOPPING = "Stopping Current Song: "
     this.ENDING = "Ending Current Song: "
     this.WAITING_FOR_MEDIA_TO_END = "Waiting for media to end"
@@ -104,7 +104,7 @@ func (this *MusicManager) NextSong(nextSongSound ISound, leftVolume int, rightVo
 
 
 func (this *MusicManager) Reset() {
-        this.Reset = true
+        this.ResetField = true
 }
 
 
@@ -118,7 +118,7 @@ func (this *MusicManager) Process() {
             if this.CurrentSongSound != NoSound_GetInstance() {
                 resource = this.CurrentSongSound.GetResource()
             }
-            PreLogUtil_PutOE(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + resource, this, this.CommonStrings.PROCESS, e)
+            PreLogUtil_PutOE(this.CommonStrings.EXCEPTION_LABEL + resource, this, this.CommonStrings.PROCESS, e)
                 }
             }()
             if this.Stopped {
@@ -127,8 +127,8 @@ func (this *MusicManager) Process() {
             if this.SongList.Size() == 0 {
                 tryControl1 = 1; return
             }
-            if (this.TimeDelayHelper.IsTime(this.GameTickTimeDelayHelper.StartTime) && !this.NoDuration) || this.Reset {
-                this.Reset = false
+            if (this.TimeDelayHelper.IsTime(this.GameTickTimeDelayHelper.StartTime) && !this.NoDuration) || this.ResetField {
+                this.ResetField = false
                 this.NoDuration = false
                 var endingCurrentSongSound ISound = this.CurrentSongSound; _ = endingCurrentSongSound
                 var nextSongSound ISound = this.NextSongSound; _ = nextSongSound
@@ -198,10 +198,10 @@ func (this *MusicManager) Stop() {
                     e := Java_ToError(recovered)
                     _ = e
             var resource string = StringUtil_GetInstance().EMPTY_STRING; _ = resource
-            if currentSongSound != NoSound_GetInstance() {
-                resource = currentSongSound.GetResource()
+            if this.CurrentSongSound != NoSound_GetInstance() {
+                resource = this.CurrentSongSound.GetResource()
             }
-            PreLogUtil_PutOE(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + resource, this, this.CommonStrings.END, e)
+            PreLogUtil_PutOE(this.CommonStrings.EXCEPTION_LABEL + resource, this, this.CommonStrings.END, e)
                 }
             }()
             var currentSongSound ISound = this.CurrentSongSound; _ = currentSongSound

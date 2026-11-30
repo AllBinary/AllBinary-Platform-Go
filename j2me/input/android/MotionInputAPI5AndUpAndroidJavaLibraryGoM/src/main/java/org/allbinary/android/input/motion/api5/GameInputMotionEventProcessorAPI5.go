@@ -73,7 +73,7 @@ func NewGameInputMotionEventProcessorAPI5() *GameInputMotionEventProcessorAPI5 {
     this.BaseGameInputMotionEventProcessor = *NewBaseGameInputMotionEventProcessor()
     this.initFields()
         var size int = GameInputMotionInfoAPI5_GetInstance().MAX_POINTERS; _ = size
-        this.MotionRecognizerArray = make([]*AllMotionRecognizer, size)
+        this.MotionRecognizerArray = make([]IMotionRecognizer, size)
         this.TOTAL_MINUS_ONE = size
         for index := int(0); index < size; index++ {
             this.MotionRecognizerArray[index] = NewAllMotionRecognizer()
@@ -90,6 +90,7 @@ func (this *GameInputMotionEventProcessorAPI5) IsValid(pointerId int) bool {
         } else {
             return true
         }
+    panic("unreachable")
 }
 
 

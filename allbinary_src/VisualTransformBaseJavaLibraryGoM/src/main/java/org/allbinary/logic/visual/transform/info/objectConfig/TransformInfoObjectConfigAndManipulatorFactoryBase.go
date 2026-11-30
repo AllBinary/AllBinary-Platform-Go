@@ -84,8 +84,8 @@ func (this *TransformInfoObjectConfigAndManipulatorFactoryBase) GetInstance(args
         if len(args) == 2 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[TransformInfoInterface](args[1], pass) {
             return this.GetInstance_2(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[TransformInfoInterface](args[1]))
         }
-        if len(args) == 3 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[TransformInfoInterface](args[1], pass) && Java_IsArg[*Document](args[2], pass) {
-            return this.GetInstance_3(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[TransformInfoInterface](args[1]), Java_Arg[*Document](args[2]))
+        if len(args) == 3 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[TransformInfoInterface](args[1], pass) && Java_IsArg[Document](args[2], pass) {
+            return this.GetInstance_3(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[TransformInfoInterface](args[1]), Java_Arg[Document](args[2]))
         }
     }
     panic("No Java overload of TransformInfoObjectConfigAndManipulatorFactoryBase.getInstance for the arguments")
@@ -99,7 +99,7 @@ func (this *TransformInfoObjectConfigAndManipulatorFactoryBase) GetInstance_2(ab
 
 
 // throws Exception
-func (this *TransformInfoObjectConfigAndManipulatorFactoryBase) GetInstance_3(abeClientInformation AbeClientInformationInterface, transformInfoInterface TransformInfoInterface, document *Document) TransformInfoObjectConfigInterface {
+func (this *TransformInfoObjectConfigAndManipulatorFactoryBase) GetInstance_3(abeClientInformation AbeClientInformationInterface, transformInfoInterface TransformInfoInterface, document Document) TransformInfoObjectConfigInterface {
         panic(errors.New(fmt.Sprint()))
 }
 

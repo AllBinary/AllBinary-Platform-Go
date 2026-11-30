@@ -67,8 +67,8 @@ func (this *ColorAtActionScriptCondition) initFields() {
 // Java overloads of new ColorAtActionScriptCondition
 func NewColorAtActionScriptCondition(args ...any) *ColorAtActionScriptCondition {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewColorAtActionScriptCondition_1(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewColorAtActionScriptCondition_1(Java_Arg[Node](args[0]))
         }
         if len(args) == 0 {
             return NewColorAtActionScriptCondition_2()
@@ -76,38 +76,38 @@ func NewColorAtActionScriptCondition(args ...any) *ColorAtActionScriptCondition 
     }
     panic("No Java overload of new ColorAtActionScriptCondition for the arguments")
 }
-func NewColorAtActionScriptCondition_1(node *Node) *ColorAtActionScriptCondition {
+func NewColorAtActionScriptCondition_1(node Node) *ColorAtActionScriptCondition {
     this := &ColorAtActionScriptCondition{}
         this.BasicProfileActionScriptCondition = *NewBasicProfileActionScriptCondition(ColorAtActionScriptCondition_NAME, node)
         this.initFields()
         this.Point = NewPoint(0, 0)
-        var actionNode *Node = DomSearchHelper_GetNode(ColorAtActionScriptConditionData_NAME, node.GetChildNodes()); _ = actionNode
+        var actionNode Node = DomSearchHelper_GetNode(ColorAtActionScriptConditionData_NAME, node.GetChildNodes()); _ = actionNode
         if actionNode != nil {
-            var nodeList *NodeList = actionNode.GetChildNodes(); _ = nodeList
+            var nodeList NodeList = actionNode.GetChildNodes(); _ = nodeList
             for index := int(0); index < nodeList.GetLength(); index++ {
-                var childNode *Node = nodeList.Item(index); _ = childNode
-                if childNode.GetNodeName().CompareTo(ColorAtActionScriptConditionData_LOCATION_X) == 0 {
+                var childNode Node = nodeList.Item(index); _ = childNode
+                if strings.Compare(childNode.GetNodeName(), ColorAtActionScriptConditionData_LOCATION_X) == 0 {
                     var locationX string = DomNodeHelper_GetTextNodeValue(childNode); _ = locationX
                     this.Point.X = Java_ParseInt(locationX)
-                } else if childNode.GetNodeName().CompareTo(ColorAtActionScriptConditionData_LOCATION_Y) == 0 {
+                } else if strings.Compare(childNode.GetNodeName(), ColorAtActionScriptConditionData_LOCATION_Y) == 0 {
                     var locationY string = DomNodeHelper_GetTextNodeValue(childNode); _ = locationY
                     this.Point.Y = Java_ParseInt(locationY)
-                } else if childNode.GetNodeName().CompareTo(ColorAtActionScriptConditionData_MIN_RED) == 0 {
+                } else if strings.Compare(childNode.GetNodeName(), ColorAtActionScriptConditionData_MIN_RED) == 0 {
                     var string_ string = DomNodeHelper_GetTextNodeValue(childNode); _ = string_
                     this.GetColorRangeInterface().SetMinRed(Java_ParseInt(string_))
-                } else if childNode.GetNodeName().CompareTo(ColorAtActionScriptConditionData_MAX_RED) == 0 {
+                } else if strings.Compare(childNode.GetNodeName(), ColorAtActionScriptConditionData_MAX_RED) == 0 {
                     var string_ string = DomNodeHelper_GetTextNodeValue(childNode); _ = string_
                     this.GetColorRangeInterface().SetMaxRed(Java_ParseInt(string_))
-                } else if childNode.GetNodeName().CompareTo(ColorAtActionScriptConditionData_MIN_GREEN) == 0 {
+                } else if strings.Compare(childNode.GetNodeName(), ColorAtActionScriptConditionData_MIN_GREEN) == 0 {
                     var string_ string = DomNodeHelper_GetTextNodeValue(childNode); _ = string_
                     this.GetColorRangeInterface().SetMinGreen(Java_ParseInt(string_))
-                } else if childNode.GetNodeName().CompareTo(ColorAtActionScriptConditionData_MAX_GREEN) == 0 {
+                } else if strings.Compare(childNode.GetNodeName(), ColorAtActionScriptConditionData_MAX_GREEN) == 0 {
                     var string_ string = DomNodeHelper_GetTextNodeValue(childNode); _ = string_
                     this.GetColorRangeInterface().SetMaxGreen(Java_ParseInt(string_))
-                } else if childNode.GetNodeName().CompareTo(ColorAtActionScriptConditionData_MIN_BLUE) == 0 {
+                } else if strings.Compare(childNode.GetNodeName(), ColorAtActionScriptConditionData_MIN_BLUE) == 0 {
                     var string_ string = DomNodeHelper_GetTextNodeValue(childNode); _ = string_
                     this.GetColorRangeInterface().SetMinBlue(Java_ParseInt(string_))
-                } else if childNode.GetNodeName().CompareTo(ColorAtActionScriptConditionData_MAX_BLUE) == 0 {
+                } else if strings.Compare(childNode.GetNodeName(), ColorAtActionScriptConditionData_MAX_BLUE) == 0 {
                     var string_ string = DomNodeHelper_GetTextNodeValue(childNode); _ = string_
                     this.GetColorRangeInterface().SetMaxBlue(Java_ParseInt(string_))
                 }
@@ -166,8 +166,8 @@ func (this *ColorAtActionScriptCondition) ToHashMap() *HashMap {
 
 
 // throws Exception
-func (this *ColorAtActionScriptCondition) ToXmlNode(document *Document) *Node {
-        var node *Node = this.BasicProfileActionScriptCondition.ToXmlNode(document); _ = node
+func (this *ColorAtActionScriptCondition) ToXmlNode(document Document) Node {
+        var node Node = this.BasicProfileActionScriptCondition.ToXmlNode(document); _ = node
         node.AppendChild(ModDomHelper_CreateNodeWithValueNodes(document, ColorAtActionScriptConditionData_NAME, this.ToHashMap()))
         return node
 }

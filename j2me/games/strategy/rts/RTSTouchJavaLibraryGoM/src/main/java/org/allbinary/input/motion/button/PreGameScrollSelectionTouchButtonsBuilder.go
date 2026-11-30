@@ -87,5 +87,6 @@ func (this *PreGameScrollSelectionTouchButtonsBuilder) GetList() IBasicArrayList
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

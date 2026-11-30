@@ -125,7 +125,7 @@ func (this *InputAutomationNewBundleRunnable) GetAllJarSymbolicNameHashMap() *Ha
                 } else {
                     var symbolicName string = manifest.GetMainAttributes().GetValue(Constants_BUNDLE_SYMBOLICNAME); _ = symbolicName
                     if symbolicName != "" {
-                        hashMap.Put(symbolicName, NewURL(InputAutomationNewBundleRunnable_FILE + file.GetAbsolutePath()))
+                        hashMap.Put(symbolicName, NewURL(InputAutomationNewBundleRunnable_FILE + fmt.Sprint(file.GetAbsolutePath())))
                     }
                 }
             }
@@ -141,7 +141,7 @@ func (this *InputAutomationNewBundleRunnable) GetJarModuleFileBasicArrayList() I
             baseJarPath = baseJarPath[len(InputAutomationNewBundleRunnable_FILE):]
         }
         var jarFileFilter FileFilter = BasicFileFilterUtil_GetInstance(".jar"); _ = jarFileFilter
-        var path string = baseJarPath + fmt.Sprint(InputAutomationNewBundleRunnable_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH); _ = path
+        var path string = baseJarPath + InputAutomationNewBundleRunnable_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH; _ = path
         this.LogUtil.PutF("Path: " + path, this, "getJarModuleFileBasicArrayList")
         var file *File = NewFile(path); _ = file
         this.LogUtil.PutF("File: " + fmt.Sprint(file.GetAbsolutePath()) + " isDirectory: " + fmt.Sprint(file.IsDirectory()), this, "getJarModuleFileBasicArrayList")
@@ -168,7 +168,7 @@ func (this *InputAutomationNewBundleRunnable) GetInstalledJarSymbolicNameBasicAr
 
 // throws Exception
 func (this *InputAutomationNewBundleRunnable) IsInstalled(symbolicName string) bool {
-        this.LogUtil.PutF(fmt.Sprint(CommonLabels_GetInstance().START) + symbolicName, this, "isInstalled")
+        this.LogUtil.PutF(CommonLabels_GetInstance().START + symbolicName, this, "isInstalled")
         var list IBasicArrayList = this.GetInstalledJarSymbolicNameBasicArrayList(); _ = list
         var size int = list.Size(); _ = size
         var nextSymbolicName string; _ = nextSymbolicName
@@ -203,7 +203,7 @@ func (this *InputAutomationNewBundleRunnable) FindNewModules() IBasicArrayList {
 
 // throws Exception
 func (this *InputAutomationNewBundleRunnable) Install(url *URL) Bundle {
-        this.LogUtil.PutF(CommonLabels_GetInstance().START + url, this, "install")
+        this.LogUtil.PutF(CommonLabels_GetInstance().START + fmt.Sprint(url), this, "install")
         var bundleContext BundleContext = InputAutomationBundleActivator_GetBundleContext(); _ = bundleContext
         return bundleContext.InstallBundle(fmt.Sprint(url))
 }
@@ -223,7 +223,7 @@ func (this *InputAutomationNewBundleRunnable) Run() {
             var timeHelper ITimeDelayHelper = NewTimeDelayHelper(1000); _ = timeHelper
             for this.IsRunning() {
                 timeHelper.SetStartTimeTNT()
-                this.LogUtil.PutF(CommonLabels_GetInstance().ELAPSED + timeHelper.GetElapsedTNT(), this, this.CommonStrings.RUN)
+                this.LogUtil.PutF(CommonLabels_GetInstance().ELAPSED + fmt.Sprint(timeHelper.GetElapsedTNT()), this, this.CommonStrings.RUN)
                 this.UpdateModules()
                 break
             }

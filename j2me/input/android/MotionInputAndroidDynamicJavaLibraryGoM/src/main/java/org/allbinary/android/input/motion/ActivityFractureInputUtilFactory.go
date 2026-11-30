@@ -63,5 +63,6 @@ func ActivityFractureInputUtilFactory_GetInstance() IActivityFractureUtil {
         } else {
             return ActivityFractureUtilAPI19_GetInstance()
         }
+    panic("unreachable")
 }
 

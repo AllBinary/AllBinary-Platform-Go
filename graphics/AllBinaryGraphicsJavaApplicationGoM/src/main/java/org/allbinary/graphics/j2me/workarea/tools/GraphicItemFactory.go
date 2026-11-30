@@ -98,7 +98,7 @@ func (this *GraphicItemFactory) GetInstance_2(graphicItemNodeList IBasicArrayLis
         if LOGGING_Contains(LOGGING_MENUEVENT) {
         }
         for index := int(0); index < numberOfItems; index++ {
-            var graphicItem GraphicItemInterface = GraphicItemBuilder_GetInstance(func() *Node { value := any(graphicItemNodeList.Get(index)); if value == nil { var zero *Node; return zero }; return value.(*Node) }()); _ = graphicItem
+            var graphicItem GraphicItemInterface = GraphicItemBuilder_GetInstance(func() Node { value := any(graphicItemNodeList.Get(index)); if value == nil { var zero Node; return zero }; return value.(Node) }()); _ = graphicItem
             graphicItemHashMap.Put(graphicItem.GetTreeNode(), graphicItem)
         }
         return graphicItemHashMap

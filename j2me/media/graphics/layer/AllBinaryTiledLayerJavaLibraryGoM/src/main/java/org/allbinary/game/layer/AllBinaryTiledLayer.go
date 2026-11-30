@@ -142,7 +142,7 @@ func (this *AllBinaryTiledLayer) UpdateCells(mapTwoDArray [][]int, fromTileId in
         var columns int = this.GetColumns(); _ = columns
         for col := int(0); col < columns; col++ {
             for row := int(0); row < rows; row++ {
-                if fromTileId == mapTwoDArray[row][col] {
+                if fromTileId == int(mapTwoDArray[row][col]) {
                     mapTwoDArray[row][col] = toTileId
                     this.SetCell(col, row, mapTwoDArray[row][col])
                 }
@@ -152,7 +152,7 @@ func (this *AllBinaryTiledLayer) UpdateCells(mapTwoDArray [][]int, fromTileId in
 
 
 func (this *AllBinaryTiledLayer) GetName() string {
-        return reflect.TypeOf(this).String()
+        return Java_ClassName(reflect.TypeOf(this))
 }
 
 
@@ -239,6 +239,7 @@ func (this *AllBinaryTiledLayer) IsOnTileLayer(column int, row int) bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

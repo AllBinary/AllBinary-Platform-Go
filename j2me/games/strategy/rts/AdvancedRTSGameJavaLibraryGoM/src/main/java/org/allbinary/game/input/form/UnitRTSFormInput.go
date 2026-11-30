@@ -89,12 +89,12 @@ func (this *UnitRTSFormInput) ProcessGameSpecific(associatedRtsLayer ICollidable
         if this.NewUnconstructedRTSLayerInterfaceArray[itemIndex] == CollidableDestroyableDamageableLayer_GetNullInstance() {
             this.NewUnconstructedRTSLayerInterfaceArray[itemIndex] = this.GetInstance(layerManager, item, geographicMapCellPosition)
         } else {
-            var cellPoint IGPoint = geographicMapCellPosition.GetPoint(); _ = cellPoint
-            var rtsLayer IRTSLayer = func() IRTSLayer { value := any(this.NewUnconstructedRTSLayerInterfaceArray[itemIndex]); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = rtsLayer
-            rtsLayer.SetPosition(cellPoint.GetX(), cellPoint.GetY(), rtsLayer.GetZP())
-            var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(rtsLayer.RTSLayer_().AllBinaryGameLayerManagerP); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
+            var selectedCellPoint IGPoint = geographicMapCellPosition.GetPoint(); _ = selectedCellPoint
+            var positionedLayer IRTSLayer = func() IRTSLayer { value := any(this.NewUnconstructedRTSLayerInterfaceArray[itemIndex]); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = positionedLayer
+            positionedLayer.SetPosition(selectedCellPoint.GetX(), selectedCellPoint.GetY(), positionedLayer.GetZP())
+            var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(positionedLayer.RTSLayer_().AllBinaryGameLayerManagerP); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
             var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
-            rtsLayer.RTSLayer_().GeographicMapCellPositionAreaBase.Update(geographicMapInterface)
+            positionedLayer.RTSLayer_().GeographicMapCellPositionAreaBase.Update(geographicMapInterface)
         }
         var cellPoint IGPoint = geographicMapCellPosition.GetMidPoint(); _ = cellPoint
         var rtsLayer IRTSLayer = func() IRTSLayer { value := any(this.NewUnconstructedRTSLayerInterfaceArray[itemIndex]); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = rtsLayer

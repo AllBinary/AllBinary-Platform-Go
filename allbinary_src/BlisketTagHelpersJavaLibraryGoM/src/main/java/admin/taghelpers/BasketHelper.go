@@ -84,7 +84,7 @@ func (this *BasketHelper) IsBasketEmpty() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "isBasketEmpty()", e)
             }
             tryControl1, tryResult1 = 1, true; return
@@ -101,5 +101,6 @@ func (this *BasketHelper) IsBasketEmpty() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

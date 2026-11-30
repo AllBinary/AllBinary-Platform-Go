@@ -57,8 +57,8 @@ type PaymentGatewayPageData struct {
 var PaymentGatewayPageData_EXTENSION string = ".jsp"
 var PaymentGatewayPageData_NAME string = StringUtil_GetInstance().EMPTY_STRING
 var PaymentGatewayPageData_FORWARDMAKEPAYMENT string = "MakePayment.jsp"
-var PaymentGatewayPageData_PAYMENTOPTIONS string = "PaymentOptions" + fmt.Sprint(PaymentGatewayPageData_EXTENSION)
-var PaymentGatewayPageData_STARTCHECKOUT string = "StartCheckout" + fmt.Sprint(PaymentGatewayPageData_EXTENSION)
+var PaymentGatewayPageData_PAYMENTOPTIONS string = "PaymentOptions" + PaymentGatewayPageData_EXTENSION
+var PaymentGatewayPageData_STARTCHECKOUT string = "StartCheckout" + PaymentGatewayPageData_EXTENSION
 
 func (this *PaymentGatewayPageData) initFields() {
     
@@ -76,7 +76,7 @@ func (this *PaymentGatewayPageData) initFields() {
 func NewPaymentGatewayPageData(location string, paymentMethod string) *PaymentGatewayPageData {
     this := &PaymentGatewayPageData{}
     this.initFields()
-        var paymentMethodString string = fmt.Sprint(PaymentGatewayPageData_NAME) + paymentMethod; _ = paymentMethodString
+        var paymentMethodString string = PaymentGatewayPageData_NAME + paymentMethod; _ = paymentMethodString
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         stringBuffer.Append(location)
         stringBuffer.Append("MakePayment")

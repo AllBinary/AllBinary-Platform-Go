@@ -65,8 +65,8 @@ func NewCategoryProperties(args ...any) *CategoryProperties {
         if len(args) == 1 && Java_IsArg[string](args[0], pass) {
             return NewCategoryProperties_1(Java_Arg[string](args[0]))
         }
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewCategoryProperties_2(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewCategoryProperties_2(Java_Arg[Node](args[0]))
         }
         if len(args) == 1 && Java_IsArg[*HashMap](args[0], pass) {
             return NewCategoryProperties_3(Java_Arg[*HashMap](args[0]))
@@ -82,7 +82,7 @@ func NewCategoryProperties_1(name string) *CategoryProperties {
 }
 
 
-func NewCategoryProperties_2(node *Node) *CategoryProperties {
+func NewCategoryProperties_2(node Node) *CategoryProperties {
     this := &CategoryProperties{}
     this.initFields()
         this.Category = CategoryUtil_GetNameFromNode(node)
@@ -124,7 +124,7 @@ func (this *CategoryProperties) GetPath(categoryHierarchyInterface CategoryHiera
         var pathStringBuffer *StringMaker = NewStringMaker(); _ = pathStringBuffer
         var list IBasicArrayList = NewBasicArrayListD(); _ = list
         var nextParentCategoryInterface CategoryInterface = categoryHierarchyInterface.GetParent(); _ = nextParentCategoryInterface
-        if this != nextParentCategoryInterface.GetProperties() {
+        if !Java_SameObject(this, nextParentCategoryInterface.GetProperties()) {
             var depthIndex int = 0; _ = depthIndex
             for nextParentCategoryInterface != nil {
                 if nextParentCategoryInterface.GetProperties().IsRealRoot() {
@@ -153,7 +153,7 @@ func (this *CategoryProperties) GetPath(categoryHierarchyInterface CategoryHiera
             pathStringBuffer.Append(func() string { value := any(list.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }())
         }
         pathStringBuffer.Append(abPathData.SEPARATOR)
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().CATEGORY) {
             this.LogUtil.PutF("path = " + fmt.Sprint(pathStringBuffer), this, "getPath")
         }
         return NewAbPath(fmt.Sprint(pathStringBuffer), StringUtil_GetInstance().EMPTY_STRING)
@@ -161,7 +161,7 @@ func (this *CategoryProperties) GetPath(categoryHierarchyInterface CategoryHiera
 
 
 func (this *CategoryProperties) GetFileName() string {
-        return this.GetValue() + fmt.Sprint(AbPathData_GetInstance().EXTENSION_SEP) + fmt.Sprint(CategoryData_GetInstance().UNCRYPTED_EXTENSION)
+        return this.GetValue() + AbPathData_GetInstance().EXTENSION_SEP + CategoryData_GetInstance().UNCRYPTED_EXTENSION
 }
 
 
@@ -200,19 +200,19 @@ func (this *CategoryProperties) ToVector() IBasicArrayList {
 
 
 // throws Exception
-func (this *CategoryProperties) ToValidationInfoDoc() *Document {
+func (this *CategoryProperties) ToValidationInfoDoc() Document {
         return nil
 }
 
 
 // throws Exception
-func (this *CategoryProperties) ToValidationInfoNode(document *Document) *Node {
+func (this *CategoryProperties) ToValidationInfoNode(document Document) Node {
         return nil
 }
 
 
 // throws Exception
 func (this *CategoryProperties) ValidationInfo() string {
-        return nil
+        return ""
 }
 

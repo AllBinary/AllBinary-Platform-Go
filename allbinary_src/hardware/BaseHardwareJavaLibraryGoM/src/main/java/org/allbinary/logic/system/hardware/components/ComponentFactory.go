@@ -43,19 +43,19 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ComponentFactory struct {
-    VGA *Component
-    IDE *Component
-    SCSI *Component
-    BRIDGE *Component
-    ETHERNET *Component
-    USB *Component
-    MULTIMEDIA *Component
-    PCI *Component
-    RAID *Component
-    SMBUS *Component
-    PIC *Component
-    Class *Component
-    UNKNOWN *Component
+    VGA IComponent
+    IDE IComponent
+    SCSI IComponent
+    BRIDGE IComponent
+    ETHERNET IComponent
+    USB IComponent
+    MULTIMEDIA IComponent
+    PCI IComponent
+    RAID IComponent
+    SMBUS IComponent
+    PIC IComponent
+    Class IComponent
+    UNKNOWN IComponent
 }
 
 var ComponentFactory_Instance *ComponentFactory = NewComponentFactory()

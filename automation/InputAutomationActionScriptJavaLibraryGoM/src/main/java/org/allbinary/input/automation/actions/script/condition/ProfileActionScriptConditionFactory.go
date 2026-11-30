@@ -54,7 +54,7 @@ func NewProfileActionScriptConditionFactory() *ProfileActionScriptConditionFacto
 
 
 // throws Exception
-func ProfileActionScriptConditionFactory_GetInstance(node *Node) ProfileActionScriptConditionInterface {
+func ProfileActionScriptConditionFactory_GetInstance(node Node) ProfileActionScriptConditionInterface {
         var profileActionScriptConditionInterface ProfileActionScriptConditionInterface = nil; _ = profileActionScriptConditionInterface
         if DomSearchHelper_GetNodeNoThrow(ColorAtActionScriptConditionData_NAME, node.GetChildNodes()) != nil {
             profileActionScriptConditionInterface = NewColorAtActionScriptCondition(node)

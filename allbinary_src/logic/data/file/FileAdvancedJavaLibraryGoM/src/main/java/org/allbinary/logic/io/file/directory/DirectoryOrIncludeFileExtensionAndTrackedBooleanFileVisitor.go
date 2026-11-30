@@ -75,7 +75,7 @@ func NewDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor_1(filterStri
     this := &DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor{}
         this.IncludeFileExtensionsBooleanFileVisitor = *NewIncludeFileExtensionsBooleanFileVisitor(filterStringBasicArrayList)
         this.initFields()
-        this.IncludesString = nil
+        this.IncludesString = ""
     return this
 }
 
@@ -98,6 +98,7 @@ func (this *DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor) Visit_1
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 // Java overloads of DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.visit

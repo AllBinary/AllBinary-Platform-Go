@@ -76,7 +76,7 @@ func (this *InventoryRequestHelper) Insert() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to add item to Inventory"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "insert()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -86,7 +86,7 @@ func (this *InventoryRequestHelper) Insert() string {
             var values IBasicArrayList = dataMappingInterface.ToVector(); _ = values
             InventoryEntityFactory_GetInstance().GetInventoryEntityInstance().Insert(values)
             var success string = "Successfully Added Product"; _ = success
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "insert()")
             }
             tryControl1, tryResult1 = 1, success; return
@@ -95,6 +95,7 @@ func (this *InventoryRequestHelper) Insert() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -105,7 +106,7 @@ func (this *InventoryRequestHelper) Delete() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to remove item with from Inventory"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.TagStrings.DO_START_TAG, e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -121,7 +122,7 @@ func (this *InventoryRequestHelper) Delete() string {
             stringBuffer.Append(id)
             stringBuffer.Append(" from to the Inventory table")
             var success string = fmt.Sprint(stringBuffer); _ = success
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, this.TagStrings.DO_START_TAG)
             }
             tryControl1, tryResult1 = 1, success; return
@@ -130,6 +131,7 @@ func (this *InventoryRequestHelper) Delete() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -140,7 +142,7 @@ func (this *InventoryRequestHelper) Update() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed To Update Item"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "update()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -149,7 +151,7 @@ func (this *InventoryRequestHelper) Update() string {
             this.Delete()
             this.Insert()
             var success string = "Item Successfully Updated"; _ = success
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "update()")
             }
             tryControl1, tryResult1 = 1, success; return
@@ -158,6 +160,7 @@ func (this *InventoryRequestHelper) Update() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

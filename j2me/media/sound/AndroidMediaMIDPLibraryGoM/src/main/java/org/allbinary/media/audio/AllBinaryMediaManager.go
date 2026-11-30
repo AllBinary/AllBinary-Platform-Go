@@ -103,7 +103,7 @@ func AllBinaryMediaManager_Shutdown(soundsFactoryInterface SoundsFactoryInterfac
                             androidMediaPlayerWrapper = func() *AndroidMediaPlayerWrapper { value := any(player2); if value == nil { var zero *AndroidMediaPlayerWrapper; return zero }; return value.(*AndroidMediaPlayerWrapper) }()
                             MediaPlayerUtil_GetInstance().WaitForMediaPlayer(androidMediaPlayerWrapper.GetMediaPlayer())
                         } else {
-                            panic(errors.New(fmt.Sprint("Unknown Property Player: " + reflect.TypeOf(player).String())))
+                            panic(errors.New(fmt.Sprint("Unknown Property Player: " + Java_ClassName(reflect.TypeOf(player)))))
                         }
                     }
                 }
@@ -127,7 +127,7 @@ func AllBinaryMediaManager_CreatePlayer(resource string) Player {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                logUtil.Put("Could not create AndroidMediaPlayerWrapper using NoPlayer at " + fmt.Sprint(CommonLabels_GetInstance().TOTAL_LABEL) + fmt.Sprint(AllBinaryMediaManager_MostUsedTotal), AllBinaryMediaManager_THIS, "createPlayer", e)
+                logUtil.Put("Could not create AndroidMediaPlayerWrapper using NoPlayer at " + CommonLabels_GetInstance().TOTAL_LABEL + fmt.Sprint(AllBinaryMediaManager_MostUsedTotal), AllBinaryMediaManager_THIS, "createPlayer", e)
                 tryControl1, tryResult1 = 1, NoPlayer_NO_PLAYER; return
                     }
                 }()
@@ -139,6 +139,7 @@ func AllBinaryMediaManager_CreatePlayer(resource string) Player {
         } else {
             return NoPlayer_NO_PLAYER
         }
+    panic("unreachable")
 }
 
 

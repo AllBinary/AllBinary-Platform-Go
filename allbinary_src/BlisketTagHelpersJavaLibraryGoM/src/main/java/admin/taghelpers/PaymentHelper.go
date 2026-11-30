@@ -85,7 +85,7 @@ func (this *PaymentHelper) Insert() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to add Payment"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "addPayment()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -96,7 +96,7 @@ func (this *PaymentHelper) Insert() string {
             var paymentInterface PaymentInterface = PaymentFactory_GetInstance(this.Request); _ = paymentInterface
             paymentEntity.Add(this.WeblisketSession.GetUserName(), paymentInterface)
             paymentEntity.SetDefault(this.WeblisketSession.GetUserName(), Java_ParseInt(paymentEntity.GetLastId(this.WeblisketSession.GetUserName())))
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "addPayment()")
             }
             tryControl1, tryResult1 = 1, success; return
@@ -105,6 +105,7 @@ func (this *PaymentHelper) Insert() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -115,7 +116,7 @@ func (this *PaymentHelper) Select() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to select Payment"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "selectPayment()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -124,7 +125,7 @@ func (this *PaymentHelper) Select() string {
             var success string = "Successfully Selected Payment"; _ = success
             var paymentEntity *PaymentEntity = PaymentEntityFactory_GetInstance().GetPaymentEntityInstance(); _ = paymentEntity
             paymentEntity.SetDefault(this.WeblisketSession.GetUserName(), Java_ParseInt(this.Value))
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "selectPayment()")
             }
             tryControl1, tryResult1 = 1, success; return
@@ -133,6 +134,7 @@ func (this *PaymentHelper) Select() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -143,7 +145,7 @@ func (this *PaymentHelper) Delete() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to remove Payment"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "removePayment()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -156,7 +158,7 @@ func (this *PaymentHelper) Delete() string {
             if paymentInterface == nil {
                 paymentEntity.SetDefault(this.WeblisketSession.GetUserName(), Java_ParseInt(paymentEntity.GetLastId(this.WeblisketSession.GetUserName())))
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "removePayment()")
             }
             tryControl1, tryResult1 = 1, success; return
@@ -165,6 +167,7 @@ func (this *PaymentHelper) Delete() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -175,7 +178,7 @@ func (this *PaymentHelper) Drop() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to drop Admin table"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.DROP, e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -183,7 +186,7 @@ func (this *PaymentHelper) Drop() string {
             }()
             var paymentEntity *PaymentEntity = PaymentEntityFactory_GetInstance().GetPaymentEntityInstance(); _ = paymentEntity
             var success string = paymentEntity.DropTable(); _ = success
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, this.CommonStrings.DROP)
             }
             tryControl1, tryResult1 = 1, success; return
@@ -192,6 +195,7 @@ func (this *PaymentHelper) Drop() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -202,7 +206,7 @@ func (this *PaymentHelper) Create() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to create user table"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "create()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -210,7 +214,7 @@ func (this *PaymentHelper) Create() string {
             }()
             var paymentEntity *PaymentEntity = PaymentEntityFactory_GetInstance().GetPaymentEntityInstance(); _ = paymentEntity
             var success string = paymentEntity.CreateTable_Java(); _ = success
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "create()")
             }
             tryControl1, tryResult1 = 1, success; return
@@ -219,6 +223,7 @@ func (this *PaymentHelper) Create() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -229,7 +234,7 @@ func (this *PaymentHelper) Restore() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to restore backup"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "restore()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -237,7 +242,7 @@ func (this *PaymentHelper) Restore() string {
             }()
             var success string = "Restore Successful"; _ = success
             var result string = AbSqlTableUtil_GetInstance().RestoreTable(PaymentEntityFactory_GetInstance().GetPaymentEntityInstance(), this.Portion); _ = result
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "restore()")
             }
             tryControl1, tryResult1 = 1, result; return
@@ -246,6 +251,7 @@ func (this *PaymentHelper) Restore() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -256,7 +262,7 @@ func (this *PaymentHelper) Backup() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to make backup"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "backup()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -264,7 +270,7 @@ func (this *PaymentHelper) Backup() string {
             }()
             var success string = "Backup Successful"; _ = success
             var result string = AbSqlTableUtil_GetInstance().BackupTable(PaymentEntityFactory_GetInstance().GetPaymentEntityInstance()); _ = result
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "backup()")
             }
             tryControl1, tryResult1 = 1, result; return
@@ -273,6 +279,7 @@ func (this *PaymentHelper) Backup() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

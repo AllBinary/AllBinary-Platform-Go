@@ -102,7 +102,7 @@ func NewWaypointBehaviorBase() *WaypointBehaviorBase {
 
 
 func (this *WaypointBehaviorBase) GetName() string {
-        return reflect.TypeOf(this).String()
+        return Java_ClassName(reflect.TypeOf(this))
 }
 
 

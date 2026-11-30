@@ -83,7 +83,7 @@ func (this *OpenGLUtil) OnSurfaceCreated_1(gl GL10) {
             }()
             if !this.Created {
                 this.Created = true
-                PreLogUtil_Put(fmt.Sprint(CommonLabels_GetInstance().START_LABEL) + fmt.Sprint(OpenGLCapabilities_GetInstance()), this, this.RenderStrings.ON_SURFACE_CREATED)
+                PreLogUtil_Put(CommonLabels_GetInstance().START_LABEL + fmt.Sprint(OpenGLCapabilities_GetInstance()), this, this.RenderStrings.ON_SURFACE_CREATED)
             }
             return
         }(); tryControl1 == 1 {

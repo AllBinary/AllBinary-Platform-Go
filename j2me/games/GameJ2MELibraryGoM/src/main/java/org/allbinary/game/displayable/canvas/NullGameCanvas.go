@@ -72,6 +72,7 @@ func NullGameCanvas_CreateNull() *NullGameCanvas {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -141,7 +142,7 @@ func (this *NullGameCanvas) BuildGameInit(isProgress bool) {
 }
 
 
-func (this *NullGameCanvas) Draw(graphics IGraphics) {
+func (this *NullGameCanvas) Draw_Java(graphics IGraphics) {
 }
 
 

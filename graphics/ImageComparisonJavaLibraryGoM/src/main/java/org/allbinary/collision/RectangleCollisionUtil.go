@@ -59,6 +59,7 @@ func RectangleCollisionUtil_IsCollision_1(rectangle *Rectangle, point IGPoint) b
         } else {
             return true
         }
+    panic("unreachable")
 }
 
 // Java overloads of RectangleCollisionUtil.isCollision
@@ -89,5 +90,6 @@ func RectangleCollisionUtil_IsCollision_3(rectX1 int, rectY1 int, rectX2 int, re
         } else {
             return true
         }
+    panic("unreachable")
 }
 

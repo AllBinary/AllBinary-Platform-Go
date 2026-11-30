@@ -47,13 +47,25 @@ type CommonGameInitialization struct {
     CommonStrings *CommonStrings
 }
 
+// The Java class CommonGameInitialization has subclasses so its variables are this interface
+type ICommonGameInitialization interface {
+    IBaseGameInitialization
+    CommonGameInitialization_() *CommonGameInitialization
+    Init(abeClientInformation AbeClientInformationInterface, commandListener CommandListener, level int)
+    InitGame()
+}
+
+func (this *CommonGameInitialization) CommonGameInitialization_() *CommonGameInitialization {
+    return this
+}
+
 
 func (this *CommonGameInitialization) initFields() {
     this.CommonStrings = CommonStrings_GetInstance()
 }
 
 
-func NewCommonGameInitialization(resourceInitializationArray []*ResourceInitialization, portion int) *CommonGameInitialization {
+func NewCommonGameInitialization(resourceInitializationArray []IResourceInitialization, portion int) *CommonGameInitialization {
     this := &CommonGameInitialization{}
         this.BaseGameInitialization = *NewBaseGameInitialization(resourceInitializationArray, portion)
         this.initFields()

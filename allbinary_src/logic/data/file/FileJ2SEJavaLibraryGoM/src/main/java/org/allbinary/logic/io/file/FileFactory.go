@@ -91,5 +91,6 @@ func (this *FileFactory) IsFile(path string) bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 

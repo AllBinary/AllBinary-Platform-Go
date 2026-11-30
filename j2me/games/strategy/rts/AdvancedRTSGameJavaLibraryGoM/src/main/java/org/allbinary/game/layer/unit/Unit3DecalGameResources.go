@@ -85,5 +85,6 @@ func (this *Unit3DecalGameResources) GetString() string {
         } else {
             return this.BasicGameResources.GetString()
         }
+    panic("unreachable")
 }
 

@@ -86,7 +86,7 @@ func (this *TrueTypeFontUtil) SaveFontAtlasAsFile() {
             }()
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
             var file *File = ResourceUtil_GetInstance().GetContext().GetFilesDir(); _ = file
-            var path string = file.GetAbsolutePath() + CanvasStrings_GetInstance().FONT_ATLAS; _ = path
+            var path string = fmt.Sprint(file.GetAbsolutePath()) + CanvasStrings_GetInstance().FONT_ATLAS; _ = path
             this.LogUtil.PutF(path, this, commonStrings.CONSTRUCTOR)
             var fos *FileOutputStream = NewFileOutputStream(path); _ = fos
             var bitmap *Bitmap = (func() AndroidImageInterface { value := any(this.FontImage.OpenGLESImage_().OpenGLBitmap.GetImage()); if value == nil { var zero AndroidImageInterface; return zero }; return value.(AndroidImageInterface) }()).GetBitmap(); _ = bitmap
@@ -162,6 +162,7 @@ func (this *TrueTypeFontUtil) GetFontBitmapGL(gl GL10, filename string, cellSize
         } else {
             return this.FontImage
         }
+    panic("unreachable")
 }
 
 

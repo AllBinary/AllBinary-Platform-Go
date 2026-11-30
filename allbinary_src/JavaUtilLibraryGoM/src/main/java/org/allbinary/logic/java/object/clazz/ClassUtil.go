@@ -59,6 +59,7 @@ func ClassUtil_ViewAll_1(anyType any, lineBreak string) string {
         } else {
             return "Object Null"
         }
+    panic("unreachable")
 }
 
 // Java overloads of ClassUtil.viewAll
@@ -81,7 +82,7 @@ func ClassUtil_ViewAll_2(myClass reflect.Type, lineBreak string) string {
             var classes []reflect.Type = myClass.GetClasses(); _ = classes
             stringBuffer.Append(lineBreak)
             stringBuffer.Append("Class: ")
-            stringBuffer.Append(myClass.String())
+            stringBuffer.Append(Java_ClassName(myClass))
             stringBuffer.Append(" uses ")
             stringBuffer.Appendint(len(classes))
             stringBuffer.Append(" other classes")
@@ -91,7 +92,7 @@ func ClassUtil_ViewAll_2(myClass reflect.Type, lineBreak string) string {
             stringBuffer.Append(lineBreak)
             for index := int(0); index < len(classes); index++ {
                 stringBuffer.Append("Class: ")
-                stringBuffer.Append(classes[index].String())
+                stringBuffer.Append(Java_ClassName(classes[index]))
                 stringBuffer.Append(lineBreak)
             }
             stringBuffer.Append(InterfaceUtil_ViewAll(myClass, lineBreak))
@@ -103,5 +104,6 @@ func ClassUtil_ViewAll_2(myClass reflect.Type, lineBreak string) string {
         } else {
             return "Class Null"
         }
+    panic("unreachable")
 }
 

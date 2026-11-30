@@ -86,7 +86,7 @@ func (this *Sounds) Init() {
                 stringBuffer.Append(commonLabels.INDEX_LABEL)
                 stringBuffer.Append(indexString)
                 stringBuffer.Append(this.SoundStrings.SOUND)
-                stringBuffer.Append(reflect.TypeOf(soundInterface).String())
+                stringBuffer.Append(Java_ClassName(reflect.TypeOf(soundInterface)))
                 this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, this.CommonStrings.INIT)
                 soundInterface.Init()
                 progressCanvas.AddNormalPortion(100, fmt.Sprint(NewStringMaker().Append(this.SoundStrings.INIT_SOUND).Append(indexString)))

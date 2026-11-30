@@ -85,5 +85,6 @@ func (this *BuildingScrollTouchButtonsBuilder) GetList() IBasicArrayList {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

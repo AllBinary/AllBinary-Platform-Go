@@ -58,7 +58,7 @@ type IOrderView interface {
     IHttpStoreComponentView
     OrderView_() *OrderView
     GetFormData()
-    ToXmlNode(document *Document) *Node
+    ToXmlNode(document Document) Node
     AddDomNodeInterfaces()
     View() string
 }
@@ -98,20 +98,20 @@ func (this *OrderView) GetFormData() {
 }
 
 
-func (this *OrderView) ToXmlNode(document *Document) *Node {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Node) {
+func (this *OrderView) ToXmlNode(document Document) Node {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Node) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().XSLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().XSLLOGGINGERROR) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "toXmlNode", e)
             }
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            var orderHistoryNode *Node = this.OrderHistory.ToXmlNode(document); _ = orderHistoryNode
-            var node *Node = document.CreateElement(this.OrderHistory.GetPaymentMethod()); _ = node
+            var orderHistoryNode Node = this.OrderHistory.ToXmlNode(document); _ = orderHistoryNode
+            var node Node = document.CreateElement(this.OrderHistory.GetPaymentMethod()); _ = node
             orderHistoryNode.AppendChild(this.BasketReview.ToXmlNode(document))
             node.AppendChild(orderHistoryNode)
             tryControl1, tryResult1 = 1, node; return
@@ -120,6 +120,7 @@ func (this *OrderView) ToXmlNode(document *Document) *Node {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -135,7 +136,7 @@ func (this *OrderView) View() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             panic(e)
@@ -148,5 +149,6 @@ func (this *OrderView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

@@ -74,6 +74,7 @@ func (this *CaptionAnimationHelper) IsShowing() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

@@ -68,7 +68,7 @@ func HelperFactory_GetInstance_1(abeClientInformation AbeClientInformationInterf
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed To Get Instance Args: HashMap=" + fmt.Sprint(hashMap) + " HttpServletRequest=" + fmt.Sprint(httpServletRequest); _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORYERROR) {
                 logUtil.Put(error_, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             }
             panic(e)
@@ -88,6 +88,7 @@ func HelperFactory_GetInstance_1(abeClientInformation AbeClientInformationInterf
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 // Java overloads of HelperFactory.getInstance
@@ -118,7 +119,7 @@ func HelperFactory_GetInstance_2(abeClientInformation AbeClientInformationInterf
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORYERROR) {
                 var error_ string = "Failed To Get Instance Args: HashMap=" + fmt.Sprint(hashMap) + " PageContext=" + fmt.Sprint(pageContext); _ = error_
                 logUtil.Put(error_, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             }
@@ -139,6 +140,7 @@ func HelperFactory_GetInstance_2(abeClientInformation AbeClientInformationInterf
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -150,7 +152,7 @@ func HelperFactory_GetInstance_3(abeClientInformation AbeClientInformationInterf
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORYERROR) {
                 var error_ string = "Failed To Get Instance Args: HashMap=" + fmt.Sprint(hashMap) + " PageContext=" + fmt.Sprint(pageContext); _ = error_
                 logUtil.Put(error_, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             }
@@ -173,6 +175,7 @@ func HelperFactory_GetInstance_3(abeClientInformation AbeClientInformationInterf
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -184,7 +187,7 @@ func HelperFactory_GetInstance_4(abeClientInformation AbeClientInformationInterf
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORYERROR) {
                 var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
                 logUtil.Put(commonStrings.EXCEPTION, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             }
@@ -198,5 +201,6 @@ func HelperFactory_GetInstance_4(abeClientInformation AbeClientInformationInterf
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

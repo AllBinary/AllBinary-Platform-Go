@@ -95,10 +95,10 @@ func (this *ImageModifierUtil) SetAlphaF(originalImage IImage, image IImage, ima
 
 
 func (this *ImageModifierUtil) SetAlpha2(originalImage IImage, image IImage, imageIndex int, alpha float32) {
-        var htmlImage *PlaynImage = func() *PlaynImage { value := any(image); if value == nil { var zero *PlaynImage; return zero }; return value.(*PlaynImage) }(); _ = htmlImage
-        var canvasImage *ImageImpl = func() *ImageImpl { value := any(htmlImage.GetImage()); if value == nil { var zero *ImageImpl; return zero }; return value.(*ImageImpl) }(); _ = canvasImage
-        var originalPlaynImage *CoreImage = func() *CoreImage { value := any((func() *PlaynImage { value := any(originalImage); if value == nil { var zero *PlaynImage; return zero }; return value.(*PlaynImage) }()).GetImage()); if value == nil { var zero *CoreImage; return zero }; return value.(*CoreImage) }(); _ = originalPlaynImage
-        var canvas *Canvas = this.PlaynUtil.GetCanvas(canvasImage); _ = canvas
+        var htmlImage IPlaynImage = func() IPlaynImage { value := any(image); if value == nil { var zero IPlaynImage; return zero }; return value.(IPlaynImage) }(); _ = htmlImage
+        var canvasImage IImageImpl = func() IImageImpl { value := any(htmlImage.GetImage()); if value == nil { var zero IImageImpl; return zero }; return value.(IImageImpl) }(); _ = canvasImage
+        var originalPlaynImage ICoreImage = func() ICoreImage { value := any((func() IPlaynImage { value := any(originalImage); if value == nil { var zero IPlaynImage; return zero }; return value.(IPlaynImage) }()).GetImage()); if value == nil { var zero ICoreImage; return zero }; return value.(ICoreImage) }(); _ = originalPlaynImage
+        var canvas ICanvas = this.PlaynUtil.GetCanvas(canvasImage); _ = canvas
         canvas.Clear()
         canvas.SetAlpha(alpha)
         canvas.Draw(originalPlaynImage, 0, 0)
@@ -108,9 +108,9 @@ func (this *ImageModifierUtil) SetAlpha2(originalImage IImage, image IImage, ima
 func (this *ImageModifierUtil) SetAlpha3(image IImage, alpha float32) {
         var alphaF float32 = alpha; _ = alphaF
         var alphaFloat float32 = alphaF / 255.0; _ = alphaFloat
-        var htmlImage *PlaynImage = func() *PlaynImage { value := any(image); if value == nil { var zero *PlaynImage; return zero }; return value.(*PlaynImage) }(); _ = htmlImage
-        var canvasImage *ImageImpl = func() *ImageImpl { value := any(htmlImage.GetImage()); if value == nil { var zero *ImageImpl; return zero }; return value.(*ImageImpl) }(); _ = canvasImage
-        var canvas *Canvas = this.PlaynUtil.GetCanvas(canvasImage); _ = canvas
+        var htmlImage IPlaynImage = func() IPlaynImage { value := any(image); if value == nil { var zero IPlaynImage; return zero }; return value.(IPlaynImage) }(); _ = htmlImage
+        var canvasImage IImageImpl = func() IImageImpl { value := any(htmlImage.GetImage()); if value == nil { var zero IImageImpl; return zero }; return value.(IImageImpl) }(); _ = canvasImage
+        var canvas ICanvas = this.PlaynUtil.GetCanvas(canvasImage); _ = canvas
         canvas.SetAlpha(alphaFloat)
 }
 
@@ -128,21 +128,21 @@ func (this *ImageModifierUtil) GetImageArray(originalImageArray []IImage) []IIma
 
 
 func (this *ImageModifierUtil) HandleImage(imageArray []IImage, index int, image IImage) {
-        var image3 *CoreImage = func() *CoreImage { value := any((func() *PlaynImage { value := any(image); if value == nil { var zero *PlaynImage; return zero }; return value.(*PlaynImage) }()).GetImage()); if value == nil { var zero *CoreImage; return zero }; return value.(*CoreImage) }(); _ = image3
+        var image3 ICoreImage = func() ICoreImage { value := any((func() IPlaynImage { value := any(image); if value == nil { var zero IPlaynImage; return zero }; return value.(IPlaynImage) }()).GetImage()); if value == nil { var zero ICoreImage; return zero }; return value.(ICoreImage) }(); _ = image3
         if image3 != nil {
-            if image3.IsReady() || image3.Width() + image3.Height() <= 0 || image.GetName() == this.ResourceCallbackStrings.FROM_DATA {
+            if image3.IsReady() || image3.Width() + image3.Height() <= 0.0 || image.GetName() == this.ResourceCallbackStrings.FROM_DATA {
                 this.Copy(imageArray, index, image, image3)
             } else {
-                var callback *Callback = NewImageCopyCallback(this, this, imageArray, index, image, image3); _ = callback
+                var callback Callback = NewImageCopyCallback(this, this, imageArray, index, image, image3); _ = callback
                 image3.AddCallback(callback)
             }
         } else {
-            this.LogUtil.PutF(this.ResourceCallbackStrings.NULL + image.IsMutable(), this, this.ResourceCallbackStrings.HANDLE_IMAGE)
+            this.LogUtil.PutF(this.ResourceCallbackStrings.NULL + fmt.Sprint(image.IsMutable()), this, this.ResourceCallbackStrings.HANDLE_IMAGE)
         }
 }
 
 
-func (this *ImageModifierUtil) Copy(imageArray []IImage, index int, image IImage, image3 *CoreImage) {
+func (this *ImageModifierUtil) Copy(imageArray []IImage, index int, image IImage, image3 ICoreImage) {
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -175,10 +175,10 @@ type ImageCopyCallback struct {
     ImageArray []IImage
     Index int
     Image IImage
-    Image3 *CoreImage
+    Image3 ICoreImage
 }
 
-// Implements *Callback
+// Implements Callback
 
 
 func (this *ImageCopyCallback) initFields() {
@@ -190,7 +190,7 @@ func (this *ImageCopyCallback) initFields() {
 }
     
 
-    func NewImageCopyCallback(outer *ImageModifierUtil, imageModifierUtil *ImageModifierUtil, imageArray []IImage, index int, image IImage, image3 *CoreImage) *ImageCopyCallback {
+    func NewImageCopyCallback(outer *ImageModifierUtil, imageModifierUtil *ImageModifierUtil, imageArray []IImage, index int, image IImage, image3 ICoreImage) *ImageCopyCallback {
         this := &ImageCopyCallback{}
         this.Outer = outer
         this.initFields()
@@ -206,7 +206,7 @@ func (this *ImageCopyCallback) initFields() {
     func (this *ImageCopyCallback) OnSuccess(resource any) {
             var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
             var resourceCallbackStrings *ResourceCallbackStrings = this.ImageModifierUtil.ResourceCallbackStrings; _ = resourceCallbackStrings
-            logUtil.PutF(fmt.Sprint(resourceCallbackStrings.DONE) + this.Image.GetName(), this, resourceCallbackStrings.HANDLE_IMAGE)
+            logUtil.PutF(resourceCallbackStrings.DONE + this.Image.GetName(), this, resourceCallbackStrings.HANDLE_IMAGE)
             this.ImageModifierUtil.Copy(this.ImageArray, this.Index, this.Image, this.Image3)
     }
     

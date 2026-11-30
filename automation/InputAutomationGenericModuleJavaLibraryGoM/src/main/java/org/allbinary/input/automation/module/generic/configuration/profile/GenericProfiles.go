@@ -52,8 +52,8 @@ type GenericProfiles struct {
 // Implements DomNodeInterface, DomDocumentMappingInterface
 
 var GenericProfiles_DEFAULT_PROFILES_PATH string = "./modules/configs/profiles/"
-var GenericProfiles_DEFAULT_PROFILE_ACTIONS_PATH string = fmt.Sprint(GenericProfiles_DEFAULT_PROFILES_PATH) + "actions/"
-var GenericProfiles_DEFAULT_FILE string = fmt.Sprint(GenericProfiles_DEFAULT_PROFILES_PATH) + "profiles.xml"
+var GenericProfiles_DEFAULT_PROFILE_ACTIONS_PATH string = GenericProfiles_DEFAULT_PROFILES_PATH + "actions/"
+var GenericProfiles_DEFAULT_FILE string = GenericProfiles_DEFAULT_PROFILES_PATH + "profiles.xml"
 
 func (this *GenericProfiles) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -75,13 +75,13 @@ func NewGenericProfiles(fileName string) *GenericProfiles {
             var length int = idFile.Read(bytes); _ = length
             var data string = Java_StringFromBytes(bytes); _ = data
             var endIndex int = strings.LastIndex(data, string('>')); _ = endIndex
-            var document *Document = DomDocumentHelper_Create(data[0:endIndex + 1]); _ = document
-            var nodeList *NodeList = document.GetElementsByTagName(GenericProfilesData_NAME); _ = nodeList
+            var document Document = DomDocumentHelper_Create(data[0:endIndex + 1]); _ = document
+            var nodeList NodeList = document.GetElementsByTagName(GenericProfilesData_NAME); _ = nodeList
             this.LogUtil.PutF("Number Of Profiles Specified: " + fmt.Sprint(nodeList.GetLength()), this, "Contructor")
             if nodeList != nil {
                 this.InitProfiles(nodeList.Item(0))
             } else {
-                panic(errors.New(fmt.Sprint(fmt.Sprint(GenericProfileActionData_NAME) + " Name Node Node Children")))
+                panic(errors.New(fmt.Sprint(GenericProfileActionData_NAME + " Name Node Node Children")))
             }
             this.LogUtil.PutF("Loaded: " + fmt.Sprint(this.HashMap.Size()) + " Configuration Profile Actions", this, "Contructor")
         } else {
@@ -93,11 +93,11 @@ func NewGenericProfiles(fileName string) *GenericProfiles {
 
 
 // throws Exception
-func (this *GenericProfiles) InitProfiles(node *Node) {
-        var nodeList *NodeList = node.GetChildNodes(); _ = nodeList
+func (this *GenericProfiles) InitProfiles(node Node) {
+        var nodeList NodeList = node.GetChildNodes(); _ = nodeList
         for index := int(0); index < nodeList.GetLength(); index++ {
-            var profileNameNode *Node = nodeList.Item(index); _ = profileNameNode
-            if profileNameNode.GetNodeName().CompareTo(GenericProfileData_NAME) == 0 {
+            var profileNameNode Node = nodeList.Item(index); _ = profileNameNode
+            if strings.Compare(profileNameNode.GetNodeName(), GenericProfileData_NAME) == 0 {
                 var genericProfile *GenericProfile = NewGenericProfile(profileNameNode); _ = genericProfile
                 this.HashMap.Put(genericProfile.GetName(), genericProfile)
                 this.GetDefaultListModelHelper().Add(genericProfile.GetName())
@@ -141,8 +141,8 @@ func (this *GenericProfiles) Remove(name string) {
 
 
 // throws Exception
-func (this *GenericProfiles) ToXmlNode(document *Document) *Node {
-        var node *Node = document.CreateElement(GenericProfilesData_NAME); _ = node
+func (this *GenericProfiles) ToXmlNode(document Document) Node {
+        var node Node = document.CreateElement(GenericProfilesData_NAME); _ = node
         var set Set = this.HashMap.KeySet(); _ = set
         var nameArray []any = set.ToArray(); _ = nameArray
         var size int = len(nameArray); _ = size
@@ -155,9 +155,9 @@ func (this *GenericProfiles) ToXmlNode(document *Document) *Node {
 
 
 // throws Exception
-func (this *GenericProfiles) ToXmlDoc() *Document {
-        var document *Document = DomDocumentHelper_Create(); _ = document
-        var node *Node = this.ToXmlNode(document); _ = node
+func (this *GenericProfiles) ToXmlDoc() Document {
+        var document Document = DomDocumentHelper_Create(); _ = document
+        var node Node = this.ToXmlNode(document); _ = node
         document.AppendChild(node)
         return document
 }

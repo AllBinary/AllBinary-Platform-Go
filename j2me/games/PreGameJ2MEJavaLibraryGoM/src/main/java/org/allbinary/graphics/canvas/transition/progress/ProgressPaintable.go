@@ -42,7 +42,6 @@ var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
 
-//Was a nested class of ProgressCanvas. It paints the gauge of its ProgressCanvas.
 type ProgressPaintable struct {
     Paintable
     ProgressCanvas IProgressCanvas

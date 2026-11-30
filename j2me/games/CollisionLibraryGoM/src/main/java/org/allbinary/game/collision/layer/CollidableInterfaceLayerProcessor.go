@@ -70,5 +70,6 @@ func (this *CollidableInterfaceLayerProcessor) IsProcessorLayer(layerInterface I
         } else {
             return false
         }
+    panic("unreachable")
 }
 

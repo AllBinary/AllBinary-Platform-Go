@@ -73,7 +73,7 @@ func (this *TransformInfoObjectConfigNoManipulationFactory) GetInstance(transfor
                     e := Java_ToError(recovered)
                     _ = e
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Could Not Load Object Config", this, commonStrings.GET_INSTANCE, e)
             }
             panic(e)
@@ -87,5 +87,6 @@ func (this *TransformInfoObjectConfigNoManipulationFactory) GetInstance(transfor
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

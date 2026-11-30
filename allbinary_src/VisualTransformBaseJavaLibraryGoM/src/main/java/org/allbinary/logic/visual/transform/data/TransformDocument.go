@@ -45,8 +45,8 @@ var _ = unicode.IsDigit
 type TransformDocument struct {
     LogUtil *LogUtil
     CommonStrings *CommonStrings
-    BaseNode *Node
-    Document *Document
+    BaseNode Node
+    Document Document
 }
 
 // Implements TransformDocumentInterface
@@ -68,17 +68,17 @@ func NewTransformDocument() *TransformDocument {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.CONSTRUCTOR, e)
             }
             panic(e)
                 }
             }()
             this.Document = DomDocumentHelper_Create()
-            var allbinaryNode *Node = this.Document.CreateElement("allbinary"); _ = allbinaryNode
+            var allbinaryNode Node = this.Document.CreateElement("allbinary"); _ = allbinaryNode
             this.BaseNode = allbinaryNode
             this.Document.AppendChild(this.BaseNode)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.PutF(this.Log(), this, this.CommonStrings.CONSTRUCTOR)
             }
             return
@@ -89,12 +89,12 @@ func NewTransformDocument() *TransformDocument {
 }
 
 
-func (this *TransformDocument) GetBaseNode() *Node {
+func (this *TransformDocument) GetBaseNode() Node {
         return this.BaseNode
 }
 
 
-func (this *TransformDocument) GetDoc() *Document {
+func (this *TransformDocument) GetDoc() Document {
         return this.Document
 }
 

@@ -63,8 +63,8 @@ func NewTitleValidation(args ...any) *TitleValidation {
         if len(args) == 0 {
             return NewTitleValidation_1()
         }
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewTitleValidation_2(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewTitleValidation_2(Java_Arg[Node](args[0]))
         }
         if len(args) == 1 && Java_IsArg[*HashMap](args[0], pass) {
             return NewTitleValidation_3(Java_Arg[*HashMap](args[0]))
@@ -80,7 +80,7 @@ func NewTitleValidation_1() *TitleValidation {
 }
 
 
-func NewTitleValidation_2(node *Node) *TitleValidation {
+func NewTitleValidation_2(node Node) *TitleValidation {
     this := &TitleValidation{}
         this.TitleView = *NewTitleView(node)
         this.initFields()
@@ -102,20 +102,20 @@ func (this *TitleValidation) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to validate form", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("TitleValidation", this, this.CommonStrings.IS_VALID)
             }
             var valid bool = true; _ = valid
             if !StringValidationUtil_GetInstance().IsValidRequired(this.GetTitle(), 1, TitleData_GetInstance().MAXLEN) {
                 valid = false
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("TitleValidation: " + fmt.Sprint(valid), this, this.CommonStrings.IS_VALID)
             }
             tryControl1, tryResult1 = 1, valid; return
@@ -124,6 +124,7 @@ func (this *TitleValidation) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -133,7 +134,7 @@ func (this *TitleValidation) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to generate validation error info", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Validating Form"; return
@@ -147,15 +148,16 @@ func (this *TitleValidation) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *TitleValidation) ToValidationInfoDoc() *Document {
+func (this *TitleValidation) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *TitleValidation) ToValidationInfoNode(document *Document) *Node {
+func (this *TitleValidation) ToValidationInfoNode(document Document) Node {
         return nil
 }
 

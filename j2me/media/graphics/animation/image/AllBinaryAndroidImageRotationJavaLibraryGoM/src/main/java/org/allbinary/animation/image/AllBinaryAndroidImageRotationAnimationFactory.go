@@ -130,6 +130,7 @@ func (this *AllBinaryAndroidImageRotationAnimationFactory) GetCanvasImage() IIma
         } else {
             return this.GetImage()
         }
+    panic("unreachable")
 }
 
 
@@ -144,5 +145,6 @@ func (this *AllBinaryAndroidImageRotationAnimationFactory) GetInstance(instanceI
         } else {
             return NewAllBinaryFlickerAndroidImageRotationAnimation(scaledImage, copyOfScaledImage, AngleInfo_GetInstance(this.AngleIncrement), AngleFactory_GetInstance().TOTAL_ANGLE, this.AnimationBehaviorFactory.GetOrCreateInstance())
         }
+    panic("unreachable")
 }
 

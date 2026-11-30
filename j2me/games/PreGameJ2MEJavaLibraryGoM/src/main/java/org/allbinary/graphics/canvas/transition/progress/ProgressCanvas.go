@@ -120,15 +120,7 @@ func (this *ProgressCanvas) initFields() {
     this.Background = true
     this.Paintable = this.GAUGE_PAINTABLE
     this.InProgress = false
-    this.IN_GAME_PROCESSOR = /* Java anonymous class body: implement it as a named type
-        this.PathFindingThreadPool = PathFindingThreadPool_GetInstance()
-        
-
-    // throws Exception
-    func (this *ProgressCanvas) Process() {
-            this.PathFindingThreadPool.RunAPriorityTask()
-    }
-*/ NewProcessor()
+    this.IN_GAME_PROCESSOR = NewProgressCanvas_Anonymous1(this, NewProcessor())
     this.InGameProcessor = Processor_GetInstance()
     this.ProgressEndListener = ProgressEndListener_Instance
     this.BackgroundLabel = "Background AI Game Loading..."
@@ -149,7 +141,7 @@ func NewProgressCanvas(title string, backgroundBasicColor *BasicColor, foregroun
 
 
 func (this *ProgressCanvas) UpdateMeasurement(graphics IGraphics) {
-        var font *Font = graphics.GetFont(); _ = font
+        var font IFont = graphics.GetFont(); _ = font
         this.Gauge.SetHeight(font.GetHeight() + 2)
         this.MyFontProcessor = MyFontProcessor_GetInstance()
 }
@@ -308,4 +300,28 @@ func (this *ProgressCanvas) SetBackground(background bool) {
 func (this *ProgressCanvas) IsBackground() bool {
         return this.Background
 }
+
+// Java anonymous class body: new Processor() { ... }
+type ProgressCanvas_Anonymous1 struct {
+    Processor
+    Outer *ProgressCanvas
+    jfield_pathFindingThreadPool IThreadPool
+}
+
+func NewProgressCanvas_Anonymous1(outer *ProgressCanvas, base *Processor) *ProgressCanvas_Anonymous1 {
+    this := &ProgressCanvas_Anonymous1{}
+    this.Processor = *base
+    this.Outer = outer
+    this.jfield_pathFindingThreadPool = PathFindingThreadPool_GetInstance()
+    return this
+}
+
+    // throws Exception
+    func (jself *ProgressCanvas_Anonymous1) Process() {
+        this := jself.Outer
+        _ = this
+        jfield_pathFindingThreadPool := jself.jfield_pathFindingThreadPool
+        _ = jfield_pathFindingThreadPool
+            jfield_pathFindingThreadPool.RunAPriorityTask()
+    }
 

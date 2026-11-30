@@ -77,7 +77,7 @@ func (this *ImageUnifierUtil) GetDefaultConfiguration() *GraphicsConfiguration {
 func (this *ImageUnifierUtil) GetImage(bufferedImageArray []*BufferedImage, imageUnifierProperties *ImageUnifierProperties) *BufferedImage {
         var newBufferedImage *BufferedImage = this.ImageUtil.Create(imageUnifierProperties.GetWidth(), imageUnifierProperties.GetHeight()); _ = newBufferedImage
         var commonLabels *CommonLabels = CommonLabels_GetInstance(); _ = commonLabels
-        this.LogUtil.PutF("Setting Image - " + fmt.Sprint(commonLabels.WIDTH_LABEL) + fmt.Sprint(newBufferedImage.GetWidth()) + fmt.Sprint(commonLabels.HEIGHT_LABEL) + fmt.Sprint(newBufferedImage.GetHeight()), this, "getImage")
+        this.LogUtil.PutF("Setting Image - " + commonLabels.WIDTH_LABEL + fmt.Sprint(newBufferedImage.GetWidth()) + commonLabels.HEIGHT_LABEL + fmt.Sprint(newBufferedImage.GetHeight()), this, "getImage")
         var g *Graphics2D = newBufferedImage.CreateGraphics(); _ = g
         var columnIndex int = 0; _ = columnIndex
         var rowIndex int = 0; _ = rowIndex

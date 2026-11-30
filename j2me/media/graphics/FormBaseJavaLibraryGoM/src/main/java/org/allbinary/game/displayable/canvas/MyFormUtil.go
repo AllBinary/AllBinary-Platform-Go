@@ -69,7 +69,7 @@ func MyFormUtil_GetInstance() *MyFormUtil {
 
 
 func (this *MyFormUtil) UpdateMeasurement(graphics IGraphics) {
-        var font *Font = graphics.GetFont(); _ = font
+        var font IFont = graphics.GetFont(); _ = font
         var displayInfo *DisplayInfoSingleton = DisplayInfoSingleton_GetInstance(); _ = displayInfo
         var features *Features = Features_GetInstance(); _ = features
         var isOpenGL bool = features.IsDefault(OpenGLFeatureFactory_GetInstance().OPENGL); _ = isOpenGL

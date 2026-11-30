@@ -31,15 +31,6 @@ var _ = unicode.IsDigit
 type ChoiceGroupItem struct {
 }
 
-// The Java class ChoiceGroupItem has subclasses so its variables are this interface
-type IChoiceGroupItem interface {
-    ChoiceGroupItem_() *ChoiceGroupItem
-}
-
-func (this *ChoiceGroupItem) ChoiceGroupItem_() *ChoiceGroupItem {
-    return this
-}
-
 
 func NewChoiceGroupItem() *ChoiceGroupItem {
     this := &ChoiceGroupItem{}

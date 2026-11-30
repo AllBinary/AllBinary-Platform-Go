@@ -59,5 +59,6 @@ func GameInputMotionInfoFactory_GetInstance() IGameInputMotionInfo {
         } else {
             return GameInputMotionInfoAPI5_GetInstance()
         }
+    panic("unreachable")
 }
 

@@ -92,7 +92,7 @@ func NewAuthenticationHelper_2(hashMap *HashMap, httpServletRequest *HttpServlet
     this.initFields()
         this.WeblisketSession = NewWeblisketSession(hashMap, httpServletRequest)
         this.GetFormData()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().AUTHENTICATION) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().AUTHENTICATION) {
             this.LogUtil.PutF(this.OutputSessionInfo(), this, this.CommonStrings.CONSTRUCTOR)
         }
     return this
@@ -116,7 +116,7 @@ func (this *AuthenticationHelper) InvalidateSession() int {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().AUTHENTICATIONERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().AUTHENTICATIONERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "invalidateSession()", e)
             }
             tryControl1, tryResult1 = 1, nil; return
@@ -129,6 +129,7 @@ func (this *AuthenticationHelper) InvalidateSession() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -139,7 +140,7 @@ func (this *AuthenticationHelper) IsSessionOld() bool {
             var calendar *Calendar = Calendar_GetInstance(); _ = calendar
             var timeFirst int64 = calendar.GetTimeInMillis() - sessionTimout; _ = timeFirst
             if timeFirst > timeCreated {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().AUTHENTICATION) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().AUTHENTICATION) {
                     var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                     stringBuffer.Append("Session Is Old - Timeout: ")
                     stringBuffer.Appendlong(sessionTimout)
@@ -152,7 +153,7 @@ func (this *AuthenticationHelper) IsSessionOld() bool {
                 return true
             }
         } else {
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().AUTHENTICATION) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().AUTHENTICATION) {
                 this.LogUtil.PutF("Role Is Not In Session", this, "isSessionOld()")
             }
         }
@@ -167,7 +168,7 @@ func (this *AuthenticationHelper) IsRarelyUsedSession() bool {
             var inactivityAllowed int64 = this.Role.GetSessionInactivityTimeout(); _ = inactivityAllowed
             var calendar *Calendar = Calendar_GetInstance(); _ = calendar
             var timeFirst int64 = calendar.GetTimeInMillis() - lastAccess; _ = timeFirst
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().AUTHENTICATION) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().AUTHENTICATION) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Session Is Rarely Used - Timeout: ")
                 stringBuffer.Appendlong(lastAccess)
@@ -178,7 +179,7 @@ func (this *AuthenticationHelper) IsRarelyUsedSession() bool {
                 this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "isRarelyUsedSession()")
             }
         } else {
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().AUTHENTICATION) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().AUTHENTICATION) {
                 this.LogUtil.PutF("Role Is Not In Session", this, "isRarelyUsedSession()")
             }
         }
@@ -193,7 +194,7 @@ func (this *AuthenticationHelper) ValidRole() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to set valid role"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().AUTHENTICATIONERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().AUTHENTICATIONERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "validRole()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -207,6 +208,7 @@ func (this *AuthenticationHelper) ValidRole() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -217,7 +219,7 @@ func (this *AuthenticationHelper) InvalidRole() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to set role invalid"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().AUTHENTICATIONERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().AUTHENTICATIONERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "invalidRole()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -233,6 +235,7 @@ func (this *AuthenticationHelper) InvalidRole() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -243,6 +246,7 @@ func (this *AuthenticationHelper) IsAuthenticated() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 
@@ -252,7 +256,7 @@ func (this *AuthenticationHelper) IsAuthenticationSessionValid(roles IBasicArray
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().AUTHENTICATIONERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().AUTHENTICATIONERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "isAuthenticatedSessionValid()", e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -281,7 +285,7 @@ func (this *AuthenticationHelper) IsAuthenticationSessionValid(roles IBasicArray
                     tryControl1, tryResult1 = 1, false; return
                 }
             } else {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().AUTHENTICATION) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().AUTHENTICATION) {
                     this.LogUtil.PutF("Role Is Not In Session", this, "isAuthenticationSessionValid()")
                 }
             }
@@ -291,6 +295,7 @@ func (this *AuthenticationHelper) IsAuthenticationSessionValid(roles IBasicArray
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -309,13 +314,13 @@ func (this *AuthenticationHelper) ProcessIfNewLogin(userName string, password st
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().AUTHENTICATIONERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().AUTHENTICATIONERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "processIfNewLogin()", e)
             }
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().AUTHENTICATIONERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().AUTHENTICATIONERROR) {
                 this.LogUtil.PutF("Starting: " + userName, this, "processIfNewLogin()")
             }
             if userName != "" && strings.Compare(userName, StringUtil_GetInstance().EMPTY_STRING) != 0 && password != "" && strings.Compare(password, StringUtil_GetInstance().EMPTY_STRING) != 0 {
@@ -339,6 +344,7 @@ func (this *AuthenticationHelper) ProcessIfNewLogin(userName string, password st
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -348,7 +354,7 @@ func (this *AuthenticationHelper) ProcessInvalidation() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().AUTHENTICATIONERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().AUTHENTICATIONERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "processInvalidation()", e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -367,6 +373,7 @@ func (this *AuthenticationHelper) ProcessInvalidation() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -393,7 +400,7 @@ func (this *AuthenticationHelper) OutputSessionInfo() string {
                 stringBuffer.Append(fmt.Sprint(this.Role))
                 stringBuffer.Append("<br/>\n")
                 stringBuffer.Append("Time Left: ")
-                stringBuffer.Appendlong((this.Role.GetSessionTimeout() - (calendar.GetTimeInMillis() - timeCreated)))
+                stringBuffer.Appendlong(int64((this.Role.GetSessionTimeout() - (calendar.GetTimeInMillis() - timeCreated))))
                 stringBuffer.Append("<br/>\n")
                 stringBuffer.Append("Inactivity Time Allowed: ")
                 stringBuffer.Appendlong(this.Role.GetSessionTimeout())
@@ -410,6 +417,7 @@ func (this *AuthenticationHelper) OutputSessionInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

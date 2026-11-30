@@ -57,16 +57,16 @@ func (this *WorkAreaDom) initFields() {
 }
 
 
-func NewWorkAreaDom(document *Document) *WorkAreaDom {
+func NewWorkAreaDom(document Document) *WorkAreaDom {
     this := &WorkAreaDom{}
     this.initFields()
-        var workAreaNodeList *NodeList = document.GetElementsByTagName(WorkAreaDom_WORKAREA); _ = workAreaNodeList
+        var workAreaNodeList NodeList = document.GetElementsByTagName(WorkAreaDom_WORKAREA); _ = workAreaNodeList
         if workAreaNodeList != nil {
             var numberOfworkAreas int = workAreaNodeList.GetLength(); _ = numberOfworkAreas
             if numberOfworkAreas == 1 {
                 var numberOfNodes int = workAreaNodeList.GetLength(); _ = numberOfNodes
-                var nameNode *Node = DomHelper_GetInstance().SearchNodeList(WorkAreaDom_NAME, workAreaNodeList.Item(0).GetChildNodes()); _ = nameNode
-                var nameTextNode *Node = nameNode.GetFirstChild(); _ = nameTextNode
+                var nameNode Node = DomHelper_GetInstance().SearchNodeList(WorkAreaDom_NAME, workAreaNodeList.Item(0).GetChildNodes()); _ = nameNode
+                var nameTextNode Node = nameNode.GetFirstChild(); _ = nameTextNode
                 this.Name = nameTextNode.GetNodeValue()
             } else {
                 panic(errors.New(fmt.Sprint("Wrong Number of WorkAreas: " + fmt.Sprint(numberOfworkAreas))))

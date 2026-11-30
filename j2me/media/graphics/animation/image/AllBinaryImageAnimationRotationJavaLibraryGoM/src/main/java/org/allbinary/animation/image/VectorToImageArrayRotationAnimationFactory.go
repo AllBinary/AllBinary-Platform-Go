@@ -79,6 +79,7 @@ func (this *VectorToImageArrayRotationAnimationFactory) GetInstance(instanceId i
         } else {
             return AdjustedImageArrayRotationAnimation_CreateAnimation(this.ImageArray, AngleInfo_GetInstance(int16(this.AngleIncrement)), int(AngleFactory_GetInstance().TOTAL_ANGLE), this.AnimationBehaviorFactory.GetOrCreateInstance())
         }
+    panic("unreachable")
 }
 
 

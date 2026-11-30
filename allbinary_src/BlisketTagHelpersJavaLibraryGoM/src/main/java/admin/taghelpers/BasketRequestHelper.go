@@ -102,7 +102,7 @@ func (this *BasketRequestHelper) AddItemToBasket() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "addItemToBasket()", e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -115,7 +115,7 @@ func (this *BasketRequestHelper) AddItemToBasket() bool {
                 }
                 basket.AddItem(this.Id, this.Num)
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF("Successfully added item to Basket", this, "addItemToBasket()")
             }
             tryControl1, tryResult1 = 1, true; return
@@ -124,6 +124,7 @@ func (this *BasketRequestHelper) AddItemToBasket() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -133,7 +134,7 @@ func (this *BasketRequestHelper) RemoveItemFromBasket() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "removeItemFromBasket()", e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -143,7 +144,7 @@ func (this *BasketRequestHelper) RemoveItemFromBasket() bool {
                 var basket BasketInterface = this.WeblisketSession.GetOrder().GetBasket(); _ = basket
                 basket.RemoveItem(this.Id)
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF("Successfully removed item from Basket", this, "removeItemFromBasket()")
             }
             tryControl1, tryResult1 = 1, true; return
@@ -152,6 +153,7 @@ func (this *BasketRequestHelper) RemoveItemFromBasket() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -161,7 +163,7 @@ func (this *BasketRequestHelper) AdjustBasket() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "adjustBasket()", e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -171,7 +173,7 @@ func (this *BasketRequestHelper) AdjustBasket() bool {
             if this.Id != "" && this.Num != "" {
                 basket.AdjustItem(this.Id, this.Num)
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF("Successfull Adjusted Basket", this, "adjustBasket()")
             }
             tryControl1, tryResult1 = 1, true; return
@@ -180,5 +182,6 @@ func (this *BasketRequestHelper) AdjustBasket() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

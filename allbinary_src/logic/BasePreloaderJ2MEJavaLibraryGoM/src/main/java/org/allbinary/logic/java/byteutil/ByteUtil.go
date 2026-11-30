@@ -78,7 +78,7 @@ func (this *ByteUtil) Not(array []int8) []int8 {
         var size int = len(array); _ = size
         var index int = 0; _ = index
         for index < size {
-            bytes[index] = int8(^array[index])
+            bytes[index] = int8(^int(array[index]))
             index++
         }
         return bytes
@@ -109,7 +109,7 @@ func (this *ByteUtil) XorByte(array []int8, index int) []int8 {
             mask = 64
         }
         if index == 7 {
-            mask = int8(-127)
+            mask = int8(Java_Int(-127))
         }
         return this.Xor(array, mask)
 }

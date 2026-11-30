@@ -33,6 +33,7 @@
         <!-- Hand written runtime for generated Go code such as Any -->
         <go.runtime.source.path>G:/mnt/bc/mydev/workgo/j2me/J2SEForGoLibraryGoM/src/main/java</go.runtime.source.path>
         <go.jsinterop.source.path>G:/mnt/bc/mydev/workinggo/replace_these_stub_projects/allbinary_src/J2MEJsInteropCompatibilityJavaLibraryGoM/src/main/java</go.jsinterop.source.path>
+        <go.converter.source.path>G:/mnt/bc/mydev/work/allbinary_src/JavaAsXmlToLanguageLibraryM</go.converter.source.path>
     </properties>
 
     <dependencies>
@@ -260,186 +261,272 @@
                             <target>
                                 <macrodef name="copygo">
                                     <attribute name="dir" />
+                                    <attribute name="includes" default="**/*.go" />
                                     <sequential>
                                         <copy todir="${go.path}/src/org/allbinary" flatten="true" overwrite="true">
-                                            <fileset dir="@{dir}" includes="**/*.go" excludes="**/ag/**" erroronmissingdir="false" />
+                                            <fileset dir="@{dir}" includes="@{includes}" excludes="**/ag/**" erroronmissingdir="false" />
                                         </copy>
                                         <copy todir="${go.path}/src/org/allbinary/game/ag" flatten="true" overwrite="true">
                                             <fileset dir="@{dir}" includes="**/ag/**/*.go" erroronmissingdir="false" />
                                         </copy>
                                     </sequential>
                                 </macrodef>
+                                <!-- GoWithIntegrationPomFixer: the integration MicroEmulator 3.0 and its workinggo classes instead of the 2.0.4 microemulator, the Android fork and J2MEOnlyJavaLibraryGoM -->
                                 <delete dir="${go.path}/src" quiet="true" />
-                                <copygo dir="${go.runtime.source.path}" />
-                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/3.0.0/TempMIDPJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/replace_these_stub_projects/communication/YourXmlRpcJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/security/SimpleCryptLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/working_thirdpartygo/embedded/j2me/microemulator/2_0_4/microemu-cldc/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/3.0.0/microemulator/microemu-midp/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/graphics/opengl/min3d/Min3dBaseJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/OpenGLJ2MENoneJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/3.0.0/microemulator/microemu-cldc/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/animation/image/ImageJ2MEJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/security/BasicSecurityJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/data/BaseDataJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/logic/data/file/FileJ2SEJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/hardware/BaseSystemJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/lib/VectorThreeDimensionalLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/replace_these_stub_projects/security/YourSecurityJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/sound/NoPlayerJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/FormValidationJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/geography/map/LayerPlacementLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/working_thirdpartygo/embedded/j2me/microemulator/2_0_4/microemu-midp/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/hardware/AndroidSystemJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/android/VirtualKeyboardJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/logic/BasePreloaderFileJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/custom/MicroEmulatorCustomJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/OpenGLESFileConfigurationJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/Min3dForNullJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/OpenGLESNullImageJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/TokenizerJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/ImageCacheOpenGLESJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/3.0.0/microemulator/microemu-javase/microemu-javase-null/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/sound/BasicPlayerJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/NoGyroSensorJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/animation/image/AllBinaryImageAnimationJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/layer/AllBinaryTiledLayerJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/cache/BaseCacheJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/business/advertisement/AllBinaryAdvertisementClientJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/physics/MovementJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/TickableJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/weapon/WeaponPropertiesJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/working_thirdpartygo/embedded/j2me/microemulator/allbinary_custom_android_version/microemulator/microemu-extensions/microemu-jsr-135/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/J2SEExceptionLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/geography/map/GraphBaseJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/lib/TrigBaseLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/allbinary_src_designpatterns_srcGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/NullJ2MELibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/ScreenCaptureJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/hardware/BaseHardwareJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/hardware/NoHardwareJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/ImageCacheBaseJ2MEJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/GameResourceNoneJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/DebugJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/licensing/FileLicenseInitInfoJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/hardware/BaseOperatingSystemJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/licensing/ClientInfoBaseJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/logic/data/file/FileJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/MediaDataGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/GameResourceJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/game/behavior/ArtificialIntelligenceLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/GameScoresBaseJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/AllBinaryGyroSensorJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/GameInputPersistanceLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/sound/NotDeviceSpecificNoMediaMIDP1LibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/NoTouchButtonJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/GameScoresBaseJ2MELibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/ScreenCaptureNoneJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/J2MEForJ2MEJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/licensing/GameLicensingNullJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/PickupGameJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/sound/SoundJ2MELibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/AllBinarySensorJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/FormBaseJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/NoSWTJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/GameConfigurationJ2MEJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/animation/AnimationResourceJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/animation/RotationAnimationJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/logging/LoggingJ2MEExceptionGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/lib/BaseMathLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/LogNoPlatformJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/AndroidResourceLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workgo/j2me/android/AndroidToNullLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/statistics/ApplicationStatisticsJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/OpenGLESJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/J2MEWindowingJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/FormJMEJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/working_thirdpartygo/embedded/j2me/microemulator/allbinary_custom_android_version/microemulator/microemu-cldc/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/GameSoundsJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/TouchButtonMappingJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/NoSensorJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/PreGameSelectionJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/FormJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/geography/GeographicPathFindingLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/geography/map/GeographicMapLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/PickupLayerJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/physics/FrictionJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/PartsJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/TouchScreenJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/TouchButtonBaseJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/replace_these_stub_projects/allbinary_src/J2MEOnlyJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/EventJ2MELibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/time/TimeJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/logic/BasePreloaderJ2MEJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/logic/BasePreloaderJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/business/advertisement/AdvertisementClientNoneJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/DropJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/GameIntermissionLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/WeaponLayerJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/layer/CollisionLayerJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/GroupLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/CollisionLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/GameInputLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/physics/VelocityLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/lib/TrigJ2MELibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/animation/AnimationLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/layer/AllBinaryLayerJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/statistics/ApplicationStatisticsJ2MELibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/OpenGLESBaseJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/ThreadLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/TempJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/LogJ2SEJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/AllBinaryJ2MELibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/GameConfigurationJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/ProgressJ2MEJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/PreGameJ2MEJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/J2MEColorJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/hardware/NoSystemJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/ImageCacheJ2MEJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/licensing/HardCodedLicenseInitInfoJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/licensing/ClientInfoLicensingJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/PCResourceLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/content/ContentNoneJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/store/NoThirdPartyStoreJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/store/ThirdPartyStoreJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/GameNotificationJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/GameJ2MELibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/DamageGameJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/OpenGLNoneJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/GameConfigurationFormJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/animation/GameAnimationJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/SWTWithoutJOGLJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/lib/BasicMathLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/J2MEUtilJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/replace_these_stub_projects/allbinary_src/NoneOnlyJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/LogGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/J2MEExceptionLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/CommonJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/LogGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/3.0.0/microemulator/microemu-javase/microemu-javase-nullGo/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/logging/LoggingJ2MEAllGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/TempBaseJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/working_thirdpartygo/embedded/j2me/microemulator/allbinary_custom_android_version/microemulator/microemu-midp/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/strategy/rts/RTSGameSoundsJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/strategy/rts/RTSTouchJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/MapSelectionGameJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/geography/map/RaceTrackGeographicMapLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/TrackingEventJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/BasicWeaponPartsJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/3.0.0/TempMIDPJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/J2MEUtilJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/J2MEWindowingJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/LogJ2MEJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/3.0.0/microemulator/microemu-cldcGo/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/replace_these_stub_projects/allbinary_src/J2MEJsInteropCompatibilityJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/ScreenCaptureJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/allbinary_src_designpatterns_srcGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/logic/BasePreloaderJ2MEJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/replace_these_stub_projects/allbinary_src/NoneOnlyJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/lib/BasicMathLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/ThreadJ2MELibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/time/TimeJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/cache/BaseCacheJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/EventJ2MELibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/J2MEColorJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/ThreadLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/hardware/BaseHardwareJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/hardware/BaseOperatingSystemJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/hardware/NoHardwareJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/hardware/NoSystemJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/lib/TrigBaseLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/statistics/ApplicationStatisticsJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/statistics/ApplicationStatisticsJ2MELibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/geography/map/GraphBaseJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/hardware/BaseSystemJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/licensing/ClientInfoBaseJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/OpenGLNoneJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/TempJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/GameConfigurationJ2MEJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/GameConfigurationJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/NullJ2MELibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/sound/BasicPlayerJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/sound/NoPlayerJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/sound/SoundJ2MELibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/AllBinaryJ2MELibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/J2SEExceptionLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/LogJ2SEJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/OpenGLESBaseJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/J2SEForJ2MEJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/NullCustomUIPreJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/PreGameJ2MEJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/ProgressJ2MEJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/SWTWithoutJOGLJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/GroupLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/DebugJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/logic/data/file/FileJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/PCResourceLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/GameResourceNoneJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/ImageCacheBaseJ2MEJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/ImageCacheJ2MEJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/OpenGLNoneOtherJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/layer/AllBinaryLayerJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/GameInputLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/GameInputPersistanceLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/platform/me/GameInputMEJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/platform/me/GameInputMEKeyOnlyJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/OpenGLESNullImageJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/TouchButtonBaseJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/TouchScreenJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/animation/AnimationLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/lib/TrigJ2MELibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/animation/RotationAnimationJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/lib/VectorThreeDimensionalLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/geography/map/LayerPlacementLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/animation/AnimationResourceJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/animation/GameAnimationJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/TouchButtonJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/MotionGestureBaseJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/CommonHeadsUpDisplayLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/CombatGameJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/J2SEForJ2MEJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/licensing/GameLicensingOnlyDemoJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/NullCustomUIPreJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/NullCustomUIJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/OpenGLNoneOtherJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/licensing/GameLicensingBaseJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/multiplayer/AllBinaryGameClientBaseNullJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/FormJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/platform/me/TouchJ2MENoneJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/3.0.0/microemulator/microemu-extensions/microemu-jsr-135-no-javaxGo/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/3.0.0/microemulator/microemu-midpGo/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/custom/MicroEmulatorCustomUIPreJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/3.0.0/microemulator/microemu-extensions/microemu-jsr-135-no-javaxGo/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/3.0.0/TempMIDPJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/3.0.0/microemulator/microemu-javase/microemu-javase-nullGo/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/3.0.0/microemulator/microemu-cldcGo/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/3.0.0/microemulator/microemu-midpGo/src/main/java" />
+                                <!-- Assemble the declared dependency packages. A dependency is copied after the dependencies it includes and lazy-static packages are copied last so their classes win. -->
+                                <copy todir="${go.path}/src" overwrite="true">
+                                    <fileset dir="G:/mnt/bc/mydev/workinggo/allbinary_src/LogJ2MEJavaLibraryGoM/target/go/src" includes="**/*.go" />
+                                </copy>
+                                <copy todir="${go.path}/src" overwrite="true">
+                                    <fileset dir="G:/mnt/bc/mydev/workinggo/j2me/logging/LoggingJ2MEAllGoM/target/go/src" includes="**/*.go" />
+                                </copy>
+                                <copy todir="${go.path}/src" overwrite="true">
+                                    <fileset dir="G:/mnt/bc/mydev/workinggo/allbinary_src/ThreadJ2MELibraryGoM/target/go/src" includes="**/*.go" />
+                                </copy>
+                                <copy todir="${go.path}/src" overwrite="true">
+                                    <fileset dir="G:/mnt/bc/mydev/workinggo/j2me/J2SEForJ2MEJavaLibraryGoM/target/go/src" includes="**/*.go" />
+                                </copy>
+                                <copy todir="${go.path}/src" overwrite="true">
+                                    <fileset dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/NullCustomUIPreJavaLibraryGoM/target/go/src" includes="**/*.go" />
+                                </copy>
+                                <copy todir="${go.path}/src" overwrite="true">
+                                    <fileset dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/OpenGLNoneOtherJavaLibraryGoM/target/go/src" includes="**/*.go" />
+                                </copy>
+                                <copy todir="${go.path}/src" overwrite="true">
+                                    <fileset dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/NullCustomUIJavaLibraryGoM/target/go/src" includes="**/*.go" />
+                                </copy>
+                                <copy todir="${go.path}/src" overwrite="true">
+                                    <fileset dir="G:/mnt/bc/mydev/workinggo/j2me/games/licensing/GameLicensingOnlyDemoJavaLibraryGoM/target/go/src" includes="**/*.go" />
+                                </copy>
+                                <copy todir="${go.path}/src" overwrite="true">
+                                    <fileset dir="G:/mnt/bc/mydev/workinggo/j2me/input/MotionGestureBaseJavaLibraryGoM/target/go/src" includes="**/*.go" />
+                                </copy>
+                                <copy todir="${go.path}/src" overwrite="true">
+                                    <fileset dir="G:/mnt/bc/mydev/workinggo/j2me/input/TouchButtonJavaLibraryGoM/target/go/src" includes="**/*.go" />
+                                </copy>
+                                <!-- microemu-midpGo is not built by the reactor so its sources are copied -->
+                                <copy todir="${go.path}/src" overwrite="true">
+                                    <fileset dir="G:/mnt/bc/mydev/workinggo/j2me/FullScreenNoneJavaLibraryGoM/target/go/src" includes="**/*.go" />
+                                </copy>
+                                <copy todir="${go.path}/src" overwrite="true">
+                                    <fileset dir="G:/mnt/bc/mydev/workinggo/j2me/games/multiplayer/AllBinaryGameClientBaseNullJavaLibraryGoM/target/go/src" includes="**/*.go" />
+                                </copy>
+                                <copy todir="${go.path}/src" overwrite="true">
+                                    <fileset dir="G:/mnt/bc/mydev/workinggo/j2me/games/licensing/GameLicensingBaseJavaLibraryGoM/target/go/src" includes="**/*.go" />
+                                </copy>
+                                <copy todir="${go.path}/src" overwrite="true">
+                                    <fileset dir="G:/mnt/bc/mydev/workinggo/j2me/games/CombatGameJavaLibraryGoM/target/go/src" includes="**/*.go" />
+                                </copy>
+                                <copy todir="${go.path}/src" overwrite="true">
+                                    <fileset dir="G:/mnt/bc/mydev/workinggo/j2me/games/CommonHeadsUpDisplayLibraryGoM/target/go/src" includes="**/*.go" />
+                                </copy>
+                                <copy todir="${go.path}/src" overwrite="true">
+                                    <fileset dir="G:/mnt/bc/mydev/workinggo/j2me/games/BasicWeaponPartsJavaLibraryGoM/target/go/src" includes="**/*.go" />
+                                </copy>
+                                <copy todir="${go.path}/src" overwrite="true">
+                                    <fileset dir="G:/mnt/bc/mydev/workinggo/j2me/input/TrackingEventJavaLibraryGoM/target/go/src" includes="**/*.go" />
+                                </copy>
+                                <copy todir="${go.path}/src" overwrite="true">
+                                    <fileset dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/geography/map/RaceTrackGeographicMapLibraryGoM/target/go/src" includes="**/*.go" />
+                                </copy>
+                                <copy todir="${go.path}/src" overwrite="true">
+                                    <fileset dir="G:/mnt/bc/mydev/workinggo/j2me/games/MapSelectionGameJavaLibraryGoM/target/go/src" includes="**/*.go" />
+                                </copy>
+                                <copy todir="${go.path}/src" overwrite="true">
+                                    <fileset dir="G:/mnt/bc/mydev/workinggo/j2me/games/strategy/rts/RTSTouchJavaLibraryGoM/target/go/src" includes="**/*.go" />
+                                </copy>
+                                <copy todir="${go.path}/src" overwrite="true">
+                                    <fileset dir="G:/mnt/bc/mydev/workinggo/j2me/games/strategy/rts/RTSGameSoundsJavaLibraryGoM/target/go/src" includes="**/*.go" />
+                                </copy>
+                                <!-- GoWithIntegrationPomFixer: the Go closure of the modules the direct dependency variants take classes from -->
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/GameNotificationJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/GameIntermissionLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/AllBinarySensorJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/NoSWTJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/sound/NotDeviceSpecificNoMediaMIDP1LibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/GameSoundsJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/FormValidationJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/FormBaseJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/FormJMEJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/NoGyroSensorJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/NoSensorJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/GameConfigurationFormJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/FullScreenNoneJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/ThreadJ2MELibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/LogJ2MEJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/logging/LoggingJ2MEAllGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/ScreenCaptureNoneJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/MediaDataGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/licensing/GameLicensingNullJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/logic/BasePreloaderJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/logic/BasePreloaderFileJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/logic/data/file/FileJ2SEJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/data/BaseDataJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/replace_these_stub_projects/security/YourSecurityJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/TokenizerJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/security/SimpleCryptLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/replace_these_stub_projects/communication/YourXmlRpcJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/security/BasicSecurityJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/licensing/FileLicenseInitInfoJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/licensing/ClientInfoLicensingJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/store/ThirdPartyStoreJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/store/NoThirdPartyStoreJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/licensing/GameLicensingOnlyDemoJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/game/behavior/ArtificialIntelligenceLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/business/advertisement/AllBinaryAdvertisementClientJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/business/advertisement/AdvertisementClientNoneJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/NoTouchButtonJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/AllBinaryGyroSensorJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/GameScoresBaseJ2MELibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/GameScoresBaseJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/GameResourceJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/GameJ2MELibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/CollisionLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/PickupGameJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/DropJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/PartsJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/layer/CollisionLayerJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/DamageGameJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/multiplayer/AllBinaryGameClientBaseNullJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/TouchButtonMappingJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/licensing/HardCodedLicenseInitInfoJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/OpenGLESFileConfigurationJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/OpenGLJ2MENoneJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/animation/image/ImageJ2MEJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/Min3dForNullJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/ImageCacheOpenGLESJavaLibraryGoM/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/OpenGLESJavaLibraryGoM/src/main/java" />
+                                <!-- Direct dependency variants start: each class several modules define is copied from the first module on the Maven classpath like Java -->
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/logging/LoggingJ2MEAllGoM/src/main/java" includes="**/LogFactory.go,**/LogUtil.go" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/LogJ2MEJavaLibraryGoM/src/main/java" includes="**/ABHashtable.go,**/ABStack.go,**/ABVector.go,**/FilePathData.go,**/LogFormatUtil.go,**/PreLogUtil.go,**/SystemProperties.go,**/VectorUtil.go" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/multiplayer/AllBinaryGameClientBaseNullJavaLibraryGoM/src/main/java" includes="**/MultiPlayerGameFeatureFactory.go" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/OpenGLNoneOtherJavaLibraryGoM/src/main/java" includes="**/CompositeShaderUpdater.go,**/EmulatorViewInterface.go,**/ModelViewProjection.go,**/NullOpenGLProcessorFactory.go,**/NullOpenGLTextureProcessor.go,**/OpenGLImageCacheFactory.go,**/OpenGLObject3dProcessor.go,**/OpenGLProcessor.go,**/OpenGLSurfaceChangedInterface.go,**/RendererStrings.go,**/Shader.go,**/ShaderComposite.go,**/ShaderInitializer.go,**/ShaderManager.go,**/ShaderOpenGLProcessor.go,**/ShaderUpdater.go" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/licensing/GameLicensingOnlyDemoJavaLibraryGoM/src/main/java" includes="**/InApplicationPurchaseFactory.go,**/LockedUtil.go" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/J2SEForJ2MEJavaLibraryGoM/src/main/java" includes="**/AbFileSystem.go,**/AndroidUtil.go,**/AvianUtil.go,**/FontDebugFactory.go,**/J2MEUtil.go,**/J2SEMath.go,**/MIDPUtil.go,**/NullDisplayable.go,**/PlatformRecordIdUtil.go,**/PostGameCommandFactory.go,**/TsUtil.go" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/MotionGestureBaseJavaLibraryGoM/src/main/java" includes="**/BaseMotionGestureEventListener.go,**/BasicMotionGesturesHandler.go,**/CompleteMotionGestureInputEvent.go,**/CompleteMotionGestureInputEventListenerInterface.go,**/CompleteMotionGestureInputInterface.go,**/GameKeyCompleteMotionGestureInputEvent.go,**/MotionGestureEvent.go,**/MotionGestureInput.go,**/NoCompleteMotionGestureInputEventListener.go,**/ScrolledMotionGesturesHandler.go,**/TouchMotionGestureFactory.go" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/TouchButtonJavaLibraryGoM/src/main/java" includes="**/BasicTouchButtonCellPositionFactory.go,**/BasicTouchButtonsBuilder.go,**/BasicTouchInputFactory.go,**/CancelTouchButtonInputFactory.go,**/TouchButton.go" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/J2MEExceptionLibraryGoM/src/main/java" includes="**/ExceptionUtil.go" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/store/ThirdPartyStoreJavaLibraryGoM/src/main/java" includes="**/LockableFeature.go,**/LockableFeatureFactory.go,**/LockedUtilInterface.go" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/TouchScreenJavaLibraryGoM/src/main/java" includes="**/TouchScreenFactory.go,**/TouchScreenType.go,**/TouchScreenTypesFactory.go" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/TouchButtonMappingJavaLibraryGoM/src/main/java" includes="**/TouchButtonsPaintableCompositeFactory.go,**/TouchButtonsPaintableFactory.go" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/lib/BaseMathLibraryGoM/src/main/java" includes="**/PositionStrings.go" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/NullJ2MELibraryGoM/src/main/java" includes="**/NullCommandListener.go,**/NullImage.go" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/sound/BasicPlayerJavaLibraryGoM/src/main/java" includes="**/NullControl.go" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/SWTWithoutJOGLJavaLibraryGoM/src/main/java" includes="**/RatioProcessor.go,**/SWTJOGLProcessor.go" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/OpenGLNoneJavaLibraryGoM/src/main/java" includes="**/EGLConfig.go,**/GL.go,**/GL10.go,**/GL11.go,**/GL11Ext.go,**/NullGL10.go" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/PCResourceLibraryGoM/src/main/java" includes="**/PlatformAssetManager.go" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/licensing/HardCodedLicenseInitInfoJavaLibraryGoM/src/main/java" includes="**/LicenseInitInfo.go" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/hardware/NoSystemJavaLibraryGoM/src/main/java" includes="**/AndroidInfoFactory.go,**/OperatingSystemFactory.go" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/LogJ2SEJavaLibraryGoM/src/main/java" includes="**/ABHashMap.go,**/ABHashSet.go,**/ABPriorityQueue.go,**/AbPathData.go,**/StdUtil.go,**/TimeStampUtil.go" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/OpenGLESBaseJavaLibraryGoM/src/main/java" includes="**/FontDebugBase.go" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/OpenGLESJavaLibraryGoM/src/main/java" includes="**/OpenGLCapabilities.go,**/OpenGLESDeviceImageTranslate.go,**/OpenGLFeatureUtil.go,**/OpenGLUtil.go" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/AllBinaryGyroSensorJavaLibraryGoM/src/main/java" includes="**/AllBinaryOrientationSensor.go,**/NoGyroSensor.go" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/licensing/FileLicenseInitInfoJavaLibraryGoM/src/main/java" includes="**/LicenseInitInfoUtil.go,**/LicenseServerInitFileUtil.go" />
+                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/hardware/NoHardwareJavaLibraryGoM/src/main/java" includes="**/HardwareFactory.go" />
+                                <!-- Direct dependency variants end -->
+                                <!-- The current hand written runtime replaces the copies inside the dependency packages. -->
+                                <copygo dir="${go.runtime.source.path}" />
                                 <copygo dir="${go.jsinterop.source.path}" />
                                 <copygo dir="${project.basedir}/src/main/java" />
+                                <!-- Regenerate a coherent lazy-static package in target; source trees stay untouched. -->
+                                <mkdir dir="${project.build.directory}/go-converter-classes" />
+                                <javac srcdir="${go.converter.source.path}/src/main/java"
+                                       destdir="${project.build.directory}/go-converter-classes"
+                                       classpathref="maven.plugin.classpath"
+                                       includes="org/allbinary/converter/go/GoTypeIndex.java,org/allbinary/converter/go/GoLazyPackageConverter.java"
+                                       source="11" target="11" encoding="UTF-8" includeantruntime="false" />
+                                <java classname="org.allbinary.converter.go.GoLazyPackageConverter" fork="true" failonerror="true" maxmemory="4g">
+                                    <classpath><pathelement location="${project.build.directory}/go-converter-classes" /><path refid="maven.plugin.classpath" /></classpath>
+                                    <arg value="${project.basedir}/pom.xml" />
+                                    <arg value="${go.converter.source.path}" />
+                                    <arg value="${go.path}/src/org/allbinary" />
+                                </java>
                                 <!-- Shows what go build compiles -->
                                 <resourcecount property="go.file.count">
                                     <fileset dir="${go.path}/src" includes="**/*.go" />
@@ -449,6 +536,14 @@
                         </configuration>
                     </execution>
                 </executions>
+                <dependencies>
+                    <!-- The converter sources compiled above need the converter's dependencies -->
+                    <dependency>
+                        <groupId>org.allbinary</groupId>
+                        <artifactId>JavaAsXmlToLanguageLibrary</artifactId>
+                        <version>1.0.0-SNAPSHOT</version>
+                    </dependency>
+                </dependencies>
             </plugin>
 
             <plugin>

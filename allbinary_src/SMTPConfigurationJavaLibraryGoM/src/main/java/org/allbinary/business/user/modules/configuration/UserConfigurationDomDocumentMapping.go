@@ -63,9 +63,9 @@ func NewUserConfigurationDomDocumentMapping(userConfigurationInterface UserConfi
 
 
 // throws Exception
-func (this *UserConfigurationDomDocumentMapping) ToXmlDoc() *Document {
-        var document *Document = DomDocumentHelper_Create(); _ = document
-        var node *Node = NewUserConfigurationView(this.UserConfigurationInterface).ToXmlNode(document); _ = node
+func (this *UserConfigurationDomDocumentMapping) ToXmlDoc() Document {
+        var document Document = DomDocumentHelper_Create(); _ = document
+        var node Node = NewUserConfigurationView(this.UserConfigurationInterface).ToXmlNode(document); _ = node
         document.AppendChild(node)
         return document
 }

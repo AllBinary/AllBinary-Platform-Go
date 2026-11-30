@@ -89,7 +89,7 @@ func (this *BasicTransformer) SetEncryptedTemplateFileAsInputStream(file *AbFile
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORYERROR) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Failed to get Encrypted File: ")
                 stringBuffer.Append(file.GetPath())
@@ -107,7 +107,7 @@ func (this *BasicTransformer) SetEncryptedTemplateFileAsInputStream(file *AbFile
             outputStream = func() *ByteArrayOutputStream { value := any(this.StreamUtil.Get(inputStream, outputStream, make([]int8, 16384))); if value == nil { var zero *ByteArrayOutputStream; return zero }; return value.(*ByteArrayOutputStream) }()
             var abCrypt *AbCrypt = NewAbCrypt(KeySpecFactory_DESEDE, AbKeys_GetInstance().GetKey(this.AbeClientInformation, file.GetAbsolutePath())); _ = abCrypt
             var decrypted []int8 = abCrypt.Decrypt(outputStream.ToByteArray()); _ = decrypted
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORY) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORY) {
                 this.LogUtil.PutF("Decrypted Template: \n" + fmt.Sprint(Java_StringFromBytes(decrypted)), this, "setEncryptedTemplateFileAsInputStream(file)")
             }
             this.SetInputStream(func() IInputStream { value := any(NewByteArrayInputStream(decrypted)); if value == nil { var zero IInputStream; return zero }; return value.(IInputStream) }())
@@ -128,7 +128,7 @@ func (this *BasicTransformer) SetEncryptedTemplateAsInputStream() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORYERROR) {
                 this.LogUtil.Put("Failed to set with template: " + fmt.Sprint(this.GetTransformInfoInterface().GetTemplateFilePath()), this, "setEncryptedTemplateFileAsInputStream()", e)
             }
             panic(e)
@@ -141,7 +141,7 @@ func (this *BasicTransformer) SetEncryptedTemplateAsInputStream() {
             outputStream = func() *ByteArrayOutputStream { value := any(this.StreamUtil.Get(inputStream, outputStream, make([]int8, 16384))); if value == nil { var zero *ByteArrayOutputStream; return zero }; return value.(*ByteArrayOutputStream) }()
             var abCrypt *AbCrypt = NewAbCrypt(KeySpecFactory_DESEDE, AbKeys_GetInstance().GetKey(this.AbeClientInformation, this.GetTransformInfoInterface().GetName())); _ = abCrypt
             var decrypted []int8 = abCrypt.Decrypt(outputStream.ToByteArray()); _ = decrypted
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORY) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORY) {
                 this.LogUtil.PutF("Decrypted Template: \n" + fmt.Sprint(decrypted), this, "setEncryptedTemplateAsInputStream()")
             }
             this.SetInputStream(func() IInputStream { value := any(NewByteArrayInputStream(decrypted)); if value == nil { var zero IInputStream; return zero }; return value.(IInputStream) }())
@@ -162,7 +162,7 @@ func (this *BasicTransformer) SetTemplateAsInputStream() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORYERROR) {
                 this.LogUtil.Put("Failed to get Template Data", this, "setTemplateAsInputStream()", e)
             }
             panic(e)
@@ -170,7 +170,7 @@ func (this *BasicTransformer) SetTemplateAsInputStream() {
             this.StreamUtil.Close(outputStream)
             this.StreamUtil.Close(inputStream)
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORY) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORY) {
                 this.LogUtil.PutF(this.GetTransformInfoInterface().Log(), this, "setTemplateAsInputStream()")
             }
             var transformInfoTemplateData *TransformInfoTemplateData = TransformInfoTemplateData_GetInstance(); _ = transformInfoTemplateData
@@ -178,7 +178,7 @@ func (this *BasicTransformer) SetTemplateAsInputStream() {
             if this.GetTransformInfoInterface().GetTemplateFilePath() != nil {
                 var extension string = pathUtil.GetExtensionWithAbPath(this.GetTransformInfoInterface().GetTemplateFilePath()); _ = extension
                 var filePath string = pathUtil.GetWithoutExtensionWithAbPath(this.GetTransformInfoInterface().GetTemplateFilePath()); _ = filePath
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORY) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORY) {
                     this.LogUtil.PutF(this.GetTransformInfoInterface().Log(), this, "setTemplateAsInputStream()")
                 }
                 if strings.Compare(extension, transformInfoTemplateData.UNCRYPTED_EXTENSION) == 0 {
@@ -187,10 +187,10 @@ func (this *BasicTransformer) SetTemplateAsInputStream() {
                     stringBuffer.Append(AbPathData_GetInstance().EXTENSION_SEP)
                     stringBuffer.Append(transformInfoTemplateData.ENCRYPTED_EXTENSION)
                     var encFile *AbFile = AbFile_CreateAbFile(fmt.Sprint(stringBuffer)); _ = encFile
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORY) {
+                    if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORY) {
                         this.LogUtil.PutF(this.GetTransformInfoInterface().Log(), this, "setTemplateAsInputStream()")
                     }
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORY) {
+                    if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORY) {
                         stringBuffer = NewStringMaker()
                         stringBuffer.Append("Encrypted Template File isFile=")
                         stringBuffer.Appendboolean(encFile.IsFile())
@@ -203,17 +203,17 @@ func (this *BasicTransformer) SetTemplateAsInputStream() {
                         tryControl1 = 1; return
                     } else {
                         var file *AbFile = AbFile_CreateAbFileFromAbPath(this.GetTransformInfoInterface().GetTemplateFilePath()); _ = file
-                        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORY) {
+                        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORY) {
                             this.LogUtil.PutF(this.GetTransformInfoInterface().Log(), this, "setTemplateAsInputStream()")
                         }
-                        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORY) {
+                        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORY) {
                             this.LogUtil.PutF("Template File isFile=" + fmt.Sprint(file.IsFile()), this, "setTemplateAsInputStream()")
                         }
                         if file.IsFile() {
                             inputStream = AbFileInputStream_CreateFromAbFile(file)
                             outputStream = NewByteArrayOutputStream()
                             outputStream = func() *ByteArrayOutputStream { value := any(this.StreamUtil.Get(inputStream, outputStream, make([]int8, 16384))); if value == nil { var zero *ByteArrayOutputStream; return zero }; return value.(*ByteArrayOutputStream) }()
-                            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORY) {
+                            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORY) {
                                 this.LogUtil.PutF("Template: " + fmt.Sprint(outputStream), this, "getTemplateAsInputStream()")
                             }
                             this.SetInputStream(func() IInputStream { value := any(NewByteArrayInputStream(outputStream.ToByteArray())); if value == nil { var zero IInputStream; return zero }; return value.(IInputStream) }())

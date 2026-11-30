@@ -57,7 +57,7 @@ func NewClassLoaderUtil() *ClassLoaderUtil {
 func ClassLoaderUtil_GetName(anyType any) string {
         var classLoader *ClassLoader = Java_GetClassLoader(reflect.TypeOf(anyType)); _ = classLoader
         if classLoader != nil {
-            return "ClassLoader: " + reflect.TypeOf(classLoader).String()
+            return "ClassLoader: " + Java_ClassName(reflect.TypeOf(classLoader))
         }
         panic(errors.New(fmt.Sprint("Unable to get ClassLoader")))
 }

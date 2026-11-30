@@ -62,7 +62,7 @@ func PreLogUtil_Put(specialMessage string, anyType any, functionName string) {
 
 func PreLogUtil_PutOE(specialMessage string, anyType any, functionName string, exception any) {
         var className string = PreLogUtil_LABEL; _ = className
-        var actualClassName string = reflect.TypeOf(anyType).String(); _ = actualClassName
+        var actualClassName string = Java_ClassName(reflect.TypeOf(anyType)); _ = actualClassName
         if actualClassName != "" {
             className = actualClassName
         }

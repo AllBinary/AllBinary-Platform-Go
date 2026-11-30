@@ -93,13 +93,7 @@ func (this *WorkAreaJTreeJPanel) Add(treeNode *MutableTreeNode) {
 
 func (this *WorkAreaJTreeJPanel) UpdateTree() {
         this.WorkAreaJTree = NewJTree(this.RootTreeNode)
-        this.WorkAreaJTree.AddMouseListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *WorkAreaJTreeJPanel) MousePressed(evt *MouseEvent) {
-                this.WorkAreaJTreeMousePressed(evt)
-        }
-*/ NewMouseAdapter())
+        this.WorkAreaJTree.AddMouseListener(NewWorkAreaJTreeJPanel_Anonymous1(this, NewMouseAdapter()))
         this.WorkAreaPropertiesJPanel.RemoveAll()
         this.WorkAreaPropertiesJPanel.Add(this.WorkAreaJTree)
 }
@@ -174,7 +168,7 @@ func (this *WorkAreaJTreeJPanel) RemoveCanvas(node *DefaultMutableTreeNode) {
 
 // throws Exception
 func (this *WorkAreaJTreeJPanel) Remove(treePath *TreePath) {
-        var node *DefaultMutableTreeNode = this.GetNode(treePath).(IBasicArrayList); _ = node
+        var node *DefaultMutableTreeNode = this.GetNode(treePath).(*DefaultMutableTreeNode); _ = node
         if node != nil {
             if func() bool { _, ok := any(node.GetUserObject()).(*CanvasTreeLabel); return ok }() {
                 this.RemoveCanvas(node)
@@ -214,7 +208,7 @@ func (this *WorkAreaJTreeJPanel) Copy(args ...any) {
 
 // throws Exception
 func (this *WorkAreaJTreeJPanel) Copy_2(treePath *TreePath) {
-        var node *DefaultMutableTreeNode = this.GetNode(treePath).(IBasicArrayList); _ = node
+        var node *DefaultMutableTreeNode = this.GetNode(treePath).(*DefaultMutableTreeNode); _ = node
         if node != nil {
             if func() bool { _, ok := any(node.GetUserObject()).(*CanvasTreeLabel); return ok }() {
                 MyCanvasEventService_Fire(NewMyCanvasEvent(func() any { value := any(NewMyCanvasEventSource(MyCanvasEventService_DUPLICATE, node)); if value == nil { var zero any; return zero }; return value.(any) }()))
@@ -227,7 +221,7 @@ func (this *WorkAreaJTreeJPanel) Copy_2(treePath *TreePath) {
 
 // throws Exception
 func (this *WorkAreaJTreeJPanel) Rotate(treePath *TreePath, angle float64) {
-        var node *DefaultMutableTreeNode = this.GetNode(treePath).(IBasicArrayList); _ = node
+        var node *DefaultMutableTreeNode = this.GetNode(treePath).(*DefaultMutableTreeNode); _ = node
         if node != nil {
             if func() bool { _, ok := any(node.GetUserObject()).(*CanvasTreeLabel); return ok }() {
                 MyCanvasEventService_Fire(NewMyCanvasEvent(func() any { value := any(NewMyCanvasEventSource(MyCanvasEventService_ROTATE, angle, node)); if value == nil { var zero any; return zero }; return value.(any) }()))
@@ -276,57 +270,18 @@ func (this *WorkAreaJTreeJPanel) InitComponents() {
         this.RotateJMenuItem = NewJMenuItem()
         this.ItemJScrollPane1 = NewJScrollPane()
         this.WorkAreaPropertiesJPanel = NewJPanel()
-        this.ItemJPopupMenu.AddPopupMenuListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *WorkAreaJTreeJPanel) PopupMenuCanceled(evt *PopupMenuEvent) {
-        }
-            
-
-        func (this *WorkAreaJTreeJPanel) PopupMenuWillBecomeInvisible(evt *PopupMenuEvent) {
-                this.ItemJPopupMenuPopupMenuWillBecomeInvisible(evt)
-        }
-            
-
-        func (this *WorkAreaJTreeJPanel) PopupMenuWillBecomeVisible(evt *PopupMenuEvent) {
-                this.ItemJPopupMenuPopupMenuWillBecomeVisible(evt)
-        }
-*/ NewPopupMenuListener())
+        this.ItemJPopupMenu.AddPopupMenuListener(NewWorkAreaJTreeJPanel_Anonymous2(this, NewPopupMenuListener()))
         this.DeleteJMenuItem.SetText("Delete")
-        this.DeleteJMenuItem.AddMouseListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *WorkAreaJTreeJPanel) MousePressed(evt *MouseEvent) {
-                this.DeleteJMenuItemMousePressed(evt)
-        }
-*/ NewMouseAdapter())
+        this.DeleteJMenuItem.AddMouseListener(NewWorkAreaJTreeJPanel_Anonymous3(this, NewMouseAdapter()))
         this.ItemJPopupMenu.Add(this.DeleteJMenuItem)
         this.CopyJMenuItem.SetText("Copy")
-        this.CopyJMenuItem.AddMouseListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *WorkAreaJTreeJPanel) MousePressed(evt *MouseEvent) {
-                this.CopyJMenuItemMousePressed(evt)
-        }
-*/ NewMouseAdapter())
+        this.CopyJMenuItem.AddMouseListener(NewWorkAreaJTreeJPanel_Anonymous4(this, NewMouseAdapter()))
         this.ItemJPopupMenu.Add(this.CopyJMenuItem)
         this.RotateJMenuItem.SetText("Rotate 45*")
-        this.RotateJMenuItem.AddMouseListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *WorkAreaJTreeJPanel) MousePressed(evt *MouseEvent) {
-                this.RotateJMenuItemMousePressed(evt)
-        }
-*/ NewMouseAdapter())
+        this.RotateJMenuItem.AddMouseListener(NewWorkAreaJTreeJPanel_Anonymous5(this, NewMouseAdapter()))
         this.ItemJPopupMenu.Add(this.RotateJMenuItem)
         this.SetLayout(NewGridLayout(1, 1))
-        this.WorkAreaPropertiesJPanel.AddMouseListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *WorkAreaJTreeJPanel) MousePressed(evt *MouseEvent) {
-                this.WorkAreaPropertiesJPanelMousePressed(evt)
-        }
-*/ NewMouseAdapter())
+        this.WorkAreaPropertiesJPanel.AddMouseListener(NewWorkAreaJTreeJPanel_Anonymous6(this, NewMouseAdapter()))
         this.WorkAreaPropertiesJPanel.SetLayout(NewGridLayout(1, 0))
         this.ItemJScrollPane1.SetViewportView(this.WorkAreaPropertiesJPanel)
         this.Add(this.ItemJScrollPane1)
@@ -343,7 +298,7 @@ func (this *WorkAreaJTreeJPanel) RotateJMenuItemMousePressed(evt *MouseEvent) {
                 }
             }()
             var treePath *TreePath = this.WorkAreaJTree.GetSelectionPath(); _ = treePath
-            this.Rotate(treePath, 45)
+            this.Rotate(treePath, 45.0)
             this.UpdateTree()
             this.Expand()
             this.Repaint()
@@ -446,4 +401,129 @@ func (this *WorkAreaJTreeJPanel) DeleteJMenuItemMousePressed(evt *MouseEvent) {
 
 func (this *WorkAreaJTreeJPanel) WorkAreaPropertiesJPanelMousePressed(evt *MouseEvent) {
 }
+
+// Java anonymous class body: new MouseAdapter() { ... }
+type WorkAreaJTreeJPanel_Anonymous1 struct {
+    MouseAdapter
+    Outer *WorkAreaJTreeJPanel
+}
+
+func NewWorkAreaJTreeJPanel_Anonymous1(outer *WorkAreaJTreeJPanel, base *MouseAdapter) *WorkAreaJTreeJPanel_Anonymous1 {
+    this := &WorkAreaJTreeJPanel_Anonymous1{}
+    this.MouseAdapter = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *WorkAreaJTreeJPanel_Anonymous1) MousePressed(evt *MouseEvent) {
+            this := jself.Outer
+            _ = this
+                this.WorkAreaJTreeMousePressed(evt)
+        }
+
+// Java anonymous class body: new PopupMenuListener() { ... }
+type WorkAreaJTreeJPanel_Anonymous2 struct {
+    PopupMenuListener
+    Outer *WorkAreaJTreeJPanel
+}
+
+func NewWorkAreaJTreeJPanel_Anonymous2(outer *WorkAreaJTreeJPanel, base *PopupMenuListener) *WorkAreaJTreeJPanel_Anonymous2 {
+    this := &WorkAreaJTreeJPanel_Anonymous2{}
+    this.PopupMenuListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *WorkAreaJTreeJPanel_Anonymous2) PopupMenuCanceled(evt *PopupMenuEvent) {
+            this := jself.Outer
+            _ = this
+        }
+
+        func (jself *WorkAreaJTreeJPanel_Anonymous2) PopupMenuWillBecomeInvisible(evt *PopupMenuEvent) {
+            this := jself.Outer
+            _ = this
+                this.ItemJPopupMenuPopupMenuWillBecomeInvisible(evt)
+        }
+
+        func (jself *WorkAreaJTreeJPanel_Anonymous2) PopupMenuWillBecomeVisible(evt *PopupMenuEvent) {
+            this := jself.Outer
+            _ = this
+                this.ItemJPopupMenuPopupMenuWillBecomeVisible(evt)
+        }
+
+// Java anonymous class body: new MouseAdapter() { ... }
+type WorkAreaJTreeJPanel_Anonymous3 struct {
+    MouseAdapter
+    Outer *WorkAreaJTreeJPanel
+}
+
+func NewWorkAreaJTreeJPanel_Anonymous3(outer *WorkAreaJTreeJPanel, base *MouseAdapter) *WorkAreaJTreeJPanel_Anonymous3 {
+    this := &WorkAreaJTreeJPanel_Anonymous3{}
+    this.MouseAdapter = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *WorkAreaJTreeJPanel_Anonymous3) MousePressed(evt *MouseEvent) {
+            this := jself.Outer
+            _ = this
+                this.DeleteJMenuItemMousePressed(evt)
+        }
+
+// Java anonymous class body: new MouseAdapter() { ... }
+type WorkAreaJTreeJPanel_Anonymous4 struct {
+    MouseAdapter
+    Outer *WorkAreaJTreeJPanel
+}
+
+func NewWorkAreaJTreeJPanel_Anonymous4(outer *WorkAreaJTreeJPanel, base *MouseAdapter) *WorkAreaJTreeJPanel_Anonymous4 {
+    this := &WorkAreaJTreeJPanel_Anonymous4{}
+    this.MouseAdapter = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *WorkAreaJTreeJPanel_Anonymous4) MousePressed(evt *MouseEvent) {
+            this := jself.Outer
+            _ = this
+                this.CopyJMenuItemMousePressed(evt)
+        }
+
+// Java anonymous class body: new MouseAdapter() { ... }
+type WorkAreaJTreeJPanel_Anonymous5 struct {
+    MouseAdapter
+    Outer *WorkAreaJTreeJPanel
+}
+
+func NewWorkAreaJTreeJPanel_Anonymous5(outer *WorkAreaJTreeJPanel, base *MouseAdapter) *WorkAreaJTreeJPanel_Anonymous5 {
+    this := &WorkAreaJTreeJPanel_Anonymous5{}
+    this.MouseAdapter = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *WorkAreaJTreeJPanel_Anonymous5) MousePressed(evt *MouseEvent) {
+            this := jself.Outer
+            _ = this
+                this.RotateJMenuItemMousePressed(evt)
+        }
+
+// Java anonymous class body: new MouseAdapter() { ... }
+type WorkAreaJTreeJPanel_Anonymous6 struct {
+    MouseAdapter
+    Outer *WorkAreaJTreeJPanel
+}
+
+func NewWorkAreaJTreeJPanel_Anonymous6(outer *WorkAreaJTreeJPanel, base *MouseAdapter) *WorkAreaJTreeJPanel_Anonymous6 {
+    this := &WorkAreaJTreeJPanel_Anonymous6{}
+    this.MouseAdapter = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *WorkAreaJTreeJPanel_Anonymous6) MousePressed(evt *MouseEvent) {
+            this := jself.Outer
+            _ = this
+                this.WorkAreaPropertiesJPanelMousePressed(evt)
+        }
 

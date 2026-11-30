@@ -65,8 +65,8 @@ func (this *GenericProfileAction) initFields() {
 // Java overloads of new GenericProfileAction
 func NewGenericProfileAction(args ...any) *GenericProfileAction {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 2 && Java_IsArg[*GenericProfileActionJPanel](args[0], pass) && Java_IsArg[*Node](args[1], pass) {
-            return NewGenericProfileAction_1(Java_Arg[*GenericProfileActionJPanel](args[0]), Java_Arg[*Node](args[1]))
+        if len(args) == 2 && Java_IsArg[*GenericProfileActionJPanel](args[0], pass) && Java_IsArg[Node](args[1], pass) {
+            return NewGenericProfileAction_1(Java_Arg[*GenericProfileActionJPanel](args[0]), Java_Arg[Node](args[1]))
         }
         if len(args) == 1 && Java_IsArg[string](args[0], pass) {
             return NewGenericProfileAction_2(Java_Arg[string](args[0]))
@@ -74,10 +74,10 @@ func NewGenericProfileAction(args ...any) *GenericProfileAction {
     }
     panic("No Java overload of new GenericProfileAction for the arguments")
 }
-func NewGenericProfileAction_1(genericProfileActionJPanel *GenericProfileActionJPanel, node *Node) *GenericProfileAction {
+func NewGenericProfileAction_1(genericProfileActionJPanel *GenericProfileActionJPanel, node Node) *GenericProfileAction {
     this := &GenericProfileAction{}
     this.initFields()
-        var actionNameNode *Node = DomSearchHelper_GetNode(GenericProfileActionData_NAME, node.GetChildNodes()); _ = actionNameNode
+        var actionNameNode Node = DomSearchHelper_GetNode(GenericProfileActionData_NAME, node.GetChildNodes()); _ = actionNameNode
         if actionNameNode != nil {
             this.Name = DomNodeHelper_GetTextNodeValue(actionNameNode)
         } else {
@@ -116,8 +116,8 @@ func (this *GenericProfileAction) ToHashMap() *HashMap {
 
 
 // throws Exception
-func (this *GenericProfileAction) ToXmlNode(document *Document) *Node {
-        var node *Node = ModDomHelper_CreateNodeWithValueNodes(document, GenericProfileActionData_NAME, this.ToHashMap()); _ = node
+func (this *GenericProfileAction) ToXmlNode(document Document) Node {
+        var node Node = ModDomHelper_CreateNodeWithValueNodes(document, GenericProfileActionData_NAME, this.ToHashMap()); _ = node
         node.AppendChild(this.GetGenericProfileActionScript().ToXmlNode(document))
         return node
 }

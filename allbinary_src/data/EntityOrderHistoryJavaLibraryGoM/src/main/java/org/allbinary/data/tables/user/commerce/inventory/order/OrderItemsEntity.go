@@ -75,7 +75,7 @@ func (this *OrderItemsEntity) Insert_Java(userName string, order OrderInterface)
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put("Command Failed: " + fmt.Sprint(vector), this, this.INSERT, e)
             }
                 }
@@ -136,7 +136,7 @@ func (this *OrderItemsEntity) Insert_Java(userName string, order OrderInterface)
                 vector.Add(ZERO_STRING)
                 this.Insert(vector)
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.PutF("Command Success Added: " + fmt.Sprint(items.Size()), this, this.INSERT)
             }
             return
@@ -152,7 +152,7 @@ func (this *OrderItemsEntity) SetStatus(orderId string, groupId string, status s
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "setStatus", e)
             }
                 }
@@ -176,7 +176,7 @@ func (this *OrderItemsEntity) IsEverythingShipped(orderId string) bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "isEverythingShipped", e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -196,6 +196,7 @@ func (this *OrderItemsEntity) IsEverythingShipped(orderId string) bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -205,7 +206,7 @@ func (this *OrderItemsEntity) GetBasketReview(orderId string) *BasketReview {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "getBasketReview", e)
             }
             tryControl1, tryResult1 = 1, nil; return
@@ -230,7 +231,7 @@ func (this *OrderItemsEntity) GetBasketReview(orderId string) *BasketReview {
                     itemHashMap.Put(this.BasicItemData.OPTIONS, EMPTY_STRING)
                     itemHashMap.Put(this.BasicItemData.PERMISSIONS, EMPTY_STRING)
                     itemHashMap.Put(this.BasicItemData.SPECIALS, EMPTY_STRING)
-                    var item IItem = NewItem(itemHashMap); _ = item
+                    var item *Item = NewItem(itemHashMap); _ = item
                     basketReview.AddItem(item)
                 }
                 tryControl1, tryResult1 = 1, basketReview; return
@@ -242,6 +243,7 @@ func (this *OrderItemsEntity) GetBasketReview(orderId string) *BasketReview {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

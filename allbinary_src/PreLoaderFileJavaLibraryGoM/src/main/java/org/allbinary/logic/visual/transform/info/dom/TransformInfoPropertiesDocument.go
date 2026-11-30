@@ -44,7 +44,7 @@ var _ = unicode.IsDigit
 
 type TransformInfoPropertiesDocument struct {
     LogUtil *LogUtil
-    Document *Document
+    Document Document
 }
 
 
@@ -69,7 +69,7 @@ func (this *TransformInfoPropertiesDocument) ToTransformInfoPropertiesHashMap() 
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
                 this.LogUtil.Put(commonStrings.EXCEPTION, this, "toTransformInfoPropertiesHashMap()", e)
             }
@@ -77,17 +77,17 @@ func (this *TransformInfoPropertiesDocument) ToTransformInfoPropertiesHashMap() 
                 }
             }()
             var transformInfoPropertiesHashMap *HashMap = StdUtil_GetInstance().CreateHashMap(); _ = transformInfoPropertiesHashMap
-            var transformInfosNode *Node = this.Document.GetElementsByTagName(TransformInfosData_GetInstance().NAME).Item(0); _ = transformInfosNode
-            var transformInfosChildNodeList *NodeList = transformInfosNode.GetChildNodes(); _ = transformInfosChildNodeList
+            var transformInfosNode Node = this.Document.GetElementsByTagName(TransformInfosData_GetInstance().NAME).Item(0); _ = transformInfosNode
+            var transformInfosChildNodeList NodeList = transformInfosNode.GetChildNodes(); _ = transformInfosChildNodeList
             var transformInfoNodeVector IBasicArrayList = DomSearchHelper_GetAllNodes(TransformInfoData_GetInstance().NAME, transformInfosChildNodeList); _ = transformInfoNodeVector
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("Size: " + fmt.Sprint(transformInfoNodeVector.Size()), this, "toTransformInfoPropertiesHashMap()")
             }
             var size int = transformInfoNodeVector.Size(); _ = size
-            var node *Node; _ = node
+            var node Node; _ = node
             var transformInfoProperties *TransformInfoProperties; _ = transformInfoProperties
             for index := int(0); index < size; index++ {
-                node = func() *Node { value := any(transformInfoNodeVector.Get(index)); if value == nil { var zero *Node; return zero }; return value.(*Node) }()
+                node = func() Node { value := any(transformInfoNodeVector.Get(index)); if value == nil { var zero Node; return zero }; return value.(Node) }()
                 transformInfoProperties = TransformInfoPropertiesFactory_GetInstance().GetInstance(node)
                 transformInfoPropertiesHashMap.Put(transformInfoProperties.GetName(), transformInfoProperties)
             }
@@ -97,5 +97,6 @@ func (this *TransformInfoPropertiesDocument) ToTransformInfoPropertiesHashMap() 
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

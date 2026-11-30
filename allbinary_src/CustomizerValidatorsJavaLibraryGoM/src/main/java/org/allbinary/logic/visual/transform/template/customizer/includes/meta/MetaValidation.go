@@ -71,8 +71,8 @@ func NewMetaValidation(args ...any) *MetaValidation {
         if len(args) == 4 && Java_IsArg[*HtmlMetaAttributeData](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[string](args[2], pass) && Java_IsArg[string](args[3], pass) {
             return NewMetaValidation_1(Java_Arg[*HtmlMetaAttributeData](args[0]), Java_Arg[string](args[1]), Java_Arg[string](args[2]), Java_Arg[string](args[3]))
         }
-        if len(args) == 1 && Java_IsArg[*Document](args[0], pass) {
-            return NewMetaValidation_2(Java_Arg[*Document](args[0]))
+        if len(args) == 1 && Java_IsArg[Document](args[0], pass) {
+            return NewMetaValidation_2(Java_Arg[Document](args[0]))
         }
     }
     panic("No Java overload of new MetaValidation for the arguments")
@@ -92,7 +92,7 @@ func NewMetaValidation_1(htmlMetaAttributeData *HtmlMetaAttributeData, label str
 }
 
 
-func NewMetaValidation_2(document *Document) *MetaValidation {
+func NewMetaValidation_2(document Document) *MetaValidation {
     this := &MetaValidation{}
     this.Validation = *NewValidation()
     this.initFields()
@@ -107,7 +107,7 @@ func (this *MetaValidation) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put("Failed to validate form", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -120,6 +120,7 @@ func (this *MetaValidation) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -129,7 +130,7 @@ func (this *MetaValidation) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put("Failed to generate validation error info", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Validating Form"; return
@@ -142,15 +143,16 @@ func (this *MetaValidation) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *MetaValidation) ToValidationInfoDoc() *Document {
+func (this *MetaValidation) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *MetaValidation) ToValidationInfoNode(document *Document) *Node {
+func (this *MetaValidation) ToValidationInfoNode(document Document) Node {
         return nil
 }
 
@@ -167,8 +169,8 @@ func (this *MetaValidation) ToHashMap() *HashMap {
 
 
 // throws Exception
-func (this *MetaValidation) ToXmlNode(document *Document) *Node {
-        var node *Node = ModDomHelper_CreateNameValueNodes(document, HtmlMetaData_GetInstance().NAME, this.ToHashMap()); _ = node
+func (this *MetaValidation) ToXmlNode(document Document) Node {
+        var node Node = ModDomHelper_CreateNameValueNodes(document, HtmlMetaData_GetInstance().NAME, this.ToHashMap()); _ = node
         return node
 }
 

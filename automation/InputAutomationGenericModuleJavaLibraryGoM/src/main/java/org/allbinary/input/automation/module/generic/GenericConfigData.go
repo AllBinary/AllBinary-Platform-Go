@@ -47,9 +47,9 @@ type GenericConfigData struct {
 
 var GenericConfigData_RELATIVE_PATH string = "./"
 var GenericConfigData_CONFIG_PATH string = "modules/configs/"
-var GenericConfigData_MODULE_RELATIVE_PATH string = fmt.Sprint(GenericConfigData_RELATIVE_PATH + GenericConfigData_CONFIG_PATH) + "allbinary/input/automation/module/"
-var GenericConfigData_GAME_MODULE_RELATIVE_PATH string = fmt.Sprint(GenericConfigData_MODULE_RELATIVE_PATH) + "game/"
-var GenericConfigData_MMO_GAME_MODULE_RELATIVE_PATH string = fmt.Sprint(GenericConfigData_GAME_MODULE_RELATIVE_PATH) + "mmog/"
+var GenericConfigData_MODULE_RELATIVE_PATH string = GenericConfigData_RELATIVE_PATH + GenericConfigData_CONFIG_PATH + "allbinary/input/automation/module/"
+var GenericConfigData_GAME_MODULE_RELATIVE_PATH string = GenericConfigData_MODULE_RELATIVE_PATH + "game/"
+var GenericConfigData_MMO_GAME_MODULE_RELATIVE_PATH string = GenericConfigData_GAME_MODULE_RELATIVE_PATH + "mmog/"
 var GenericConfigData_FREE_MMO_GAME_MODULE_RELATIVE_PATH string = "free/"
 
 

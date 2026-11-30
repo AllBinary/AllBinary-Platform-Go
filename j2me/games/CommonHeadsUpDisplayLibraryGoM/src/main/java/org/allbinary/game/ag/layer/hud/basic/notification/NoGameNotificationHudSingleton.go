@@ -75,7 +75,7 @@ func NewNoGameNotificationHudSingleton() *NoGameNotificationHudSingleton {
                 }
             }()
             var basicHudFactory *BasicHudFactory = BasicHudFactory_GetInstance(); _ = basicHudFactory
-            this.GameNotificationHud = NewNoGameGameNotificationHud(this)
+            this.GameNotificationHud = NewNoGameGameNotificationHud()
             return
         }(); tryControl1 == 1 {
             return this
@@ -87,20 +87,4 @@ func NewNoGameNotificationHudSingleton() *NoGameNotificationHudSingleton {
 func (this *NoGameNotificationHudSingleton) GetGameNotificationHud() IGameNotificationHud {
         return this.GameNotificationHud
 }
-
-type NoGameGameNotificationHud struct {
-    Outer *NoGameNotificationHudSingleton
-    GameNotificationHud
-}
-
-    
-
-    func NewNoGameGameNotificationHud(outer *NoGameNotificationHudSingleton) *NoGameGameNotificationHud {
-        this := &NoGameGameNotificationHud{}
-        this.Outer = outer
-            this.GameNotificationHud = *NewGameNotificationHud(BasicHudFactory_GetInstance().TOPCENTER, BasicHudFactory_GetInstance().HORIZONTAL, 2, BasicColorFactory_GetInstance().RED)
-            this.UpdateMaxWidth = 40
-            this.UpdateMaxHeight = 14
-        return this
-    }
 

@@ -66,7 +66,7 @@ func NewInputAutomationModuleFactoryInterface() *InputAutomationModuleFactoryInt
 
 
 func (this *InputAutomationModuleFactoryInterface) GetName() string {
-        return nil
+        return ""
 }
 
 

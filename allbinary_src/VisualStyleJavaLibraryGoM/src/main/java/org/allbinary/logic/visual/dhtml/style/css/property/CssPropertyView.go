@@ -53,7 +53,7 @@ type CssPropertyView struct {
 type ICssPropertyView interface {
     CssPropertyView_() *CssPropertyView
     GetProperty() *CssProperty
-    ToXmlNode(document *Document) *Node
+    ToXmlNode(document Document) Node
 }
 
 func (this *CssPropertyView) CssPropertyView_() *CssPropertyView {
@@ -75,8 +75,11 @@ func NewCssPropertyView(args ...any) *CssPropertyView {
         if len(args) == 1 && Java_IsArg[string](args[0], pass) {
             return NewCssPropertyView_1(Java_Arg[string](args[0]))
         }
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewCssPropertyView_2(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewCssPropertyView_2(Java_Arg[Node](args[0]))
+        }
+        if len(args) == 1 && Java_IsArg[*CssProperty](args[0], pass) {
+            return NewCssPropertyView_3(Java_Arg[*CssProperty](args[0]))
         }
     }
     panic("No Java overload of new CssPropertyView for the arguments")
@@ -89,10 +92,18 @@ func NewCssPropertyView_1(name string) *CssPropertyView {
 }
 
 
-func NewCssPropertyView_2(node *Node) *CssPropertyView {
+func NewCssPropertyView_2(node Node) *CssPropertyView {
     this := &CssPropertyView{}
     this.initFields()
         this.CssProperty = NewCssProperty(node)
+    return this
+}
+
+
+func NewCssPropertyView_3(cssProperty *CssProperty) *CssPropertyView {
+    this := &CssPropertyView{}
+    this.initFields()
+        this.CssProperty = cssProperty
     return this
 }
 
@@ -103,7 +114,7 @@ func (this *CssPropertyView) GetProperty() *CssProperty {
 
 
 // throws Exception
-func (this *CssPropertyView) ToXmlNode(document *Document) *Node {
+func (this *CssPropertyView) ToXmlNode(document Document) Node {
         return this.CssProperty.ToXmlNode(document)
 }
 

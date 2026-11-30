@@ -132,6 +132,7 @@ func (this *InitDbCrypted) AddUsers() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -176,7 +177,7 @@ func (this *InitDbCrypted) AddDatabases() bool {
                 this.LogUtil.PutF(this.UNABLE_TO_CREATE_DATABASE + LOGDB, this, this.METHOD_ADD_DATABASES)
                 tryControl1, tryResult1 = 1, false; return
             }
-            var file *AbFile = FileFactory_GetInstance().GetInstance(this.SQL_FILE); _ = file
+            var file *AbFile = FileFactory_GetInstance(this.SQL_FILE); _ = file
             file.CreateNewFile()
             var idOutData *AbDataOutputStream = DataOutputStreamFactory_GetInstance().GetInstanceForAbFile(file); _ = idOutData
             idOutData.WriteBytes(fmt.Sprint(this.SqlCommandLog))
@@ -186,6 +187,7 @@ func (this *InitDbCrypted) AddDatabases() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -224,5 +226,6 @@ func (this *InitDbCrypted) AddTables() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

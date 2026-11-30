@@ -65,6 +65,7 @@ func (this *RectangleCollisionUtil) IsCollision(rectX1 int, rectY1 int, rectX2 i
         } else {
             return true
         }
+    panic("unreachable")
 }
 
 
@@ -74,5 +75,6 @@ func (this *RectangleCollisionUtil) IsInside(rectX1 int, rectY1 int, rectX2 int,
         } else {
             return true
         }
+    panic("unreachable")
 }
 

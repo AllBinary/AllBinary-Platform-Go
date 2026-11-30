@@ -98,7 +98,7 @@ func (this *InventoryHelper) ViewSummary() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to View Summary"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "viewSummary()", e)
             }
             tryControl1, tryResult1 = 1, error_ + "<br>" + "Exception: " + fmt.Sprint(e) + "<br>"; return
@@ -106,7 +106,7 @@ func (this *InventoryHelper) ViewSummary() string {
             }()
             var inventoryViewSearchInterface InventoryViewSearchInterface = InventoryViewFactory_GetInstance(this.SearchRequest); _ = inventoryViewSearchInterface
             var result string = inventoryViewSearchInterface.GetProduct(this.Id); _ = result
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF("Successfull Inventory View Summary", this, "viewSummary()")
             }
             tryControl1, tryResult1 = 1, result; return
@@ -115,6 +115,7 @@ func (this *InventoryHelper) ViewSummary() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -125,7 +126,7 @@ func (this *InventoryHelper) Search() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to search Inventory by keyword"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "searchSingleDynamicPage()", e)
             }
             tryControl1, tryResult1 = 1, error_ + "<br>" + "Exception: " + fmt.Sprint(e) + "<br>"; return
@@ -138,7 +139,7 @@ func (this *InventoryHelper) Search() string {
             }
             var inventoryViewSearchInterface InventoryViewSearchInterface = InventoryViewFactory_GetInstance(this.SearchRequest); _ = inventoryViewSearchInterface
             var result string = inventoryViewSearchInterface.SearchSingleDynamicPage(); _ = result
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF("Successful Inventory Dynamic Search", this, "searchSingleDynamicPage()")
             }
             tryControl1, tryResult1 = 1, result; return
@@ -147,5 +148,6 @@ func (this *InventoryHelper) Search() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

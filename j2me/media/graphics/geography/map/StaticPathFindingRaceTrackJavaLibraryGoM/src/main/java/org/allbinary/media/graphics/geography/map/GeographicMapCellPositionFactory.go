@@ -75,6 +75,7 @@ func (this *GeographicMapCellPositionFactory) GetInstance(geographicMapInterface
             this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Reusing GeographicMapCellPositionFactory for TileLayer: ").Appendint(int(allBinaryTiledLayer.GetDataId()))), this, commonStrings.GET_INSTANCE)
             return func() IBasicGeographicMapCellPositionFactory { value := any(geographicMapCellPositionFactoryCanBeNull); if value == nil { var zero IBasicGeographicMapCellPositionFactory; return zero }; return value.(IBasicGeographicMapCellPositionFactory) }()
         }
+    panic("unreachable")
 }
 
 

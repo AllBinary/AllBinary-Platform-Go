@@ -106,5 +106,6 @@ func (this *WindowsOperatingSystemFactory) GetOperatingSystemInstance() IGeneric
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

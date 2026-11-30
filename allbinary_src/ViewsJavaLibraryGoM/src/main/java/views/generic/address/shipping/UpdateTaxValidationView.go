@@ -89,12 +89,12 @@ func (this *UpdateTaxValidationView) ValidationInfo() string {
 }
 
 
-func (this *UpdateTaxValidationView) ToValidationInfoDoc() *Document {
+func (this *UpdateTaxValidationView) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *UpdateTaxValidationView) ToValidationInfoNode(document *Document) *Node {
+func (this *UpdateTaxValidationView) ToValidationInfoNode(document Document) Node {
         return nil
 }
 

@@ -71,7 +71,7 @@ func NewPropertiesTag() *PropertiesTag {
     this := &PropertiesTag{}
     this.CommandTag = *NewCommandTag()
     this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
             this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
         }
         this.PropertiesHashMap = StdUtil_GetInstance().CreateHashMap()
@@ -85,7 +85,7 @@ func (this *PropertiesTag) GetPropertiesHashMap() *HashMap {
 
 
 func (this *PropertiesTag) DoEndTag() int {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
             this.LogUtil.PutF("Tag Ended", this, "doEndTag")
         }
         this.PropertiesHashMap = StdUtil_GetInstance().CreateHashMap()

@@ -84,8 +84,8 @@ func (this *CategoryComponent) SetTransformDocumentInterface(viewDocumentInterfa
 
 
 // throws Exception
-func (this *CategoryComponent) ToXmlDoc() *Document {
-        var document *Document = DomDocumentHelper_Create(); _ = document
+func (this *CategoryComponent) ToXmlDoc() Document {
+        var document Document = DomDocumentHelper_Create(); _ = document
         document.AppendChild(NewCategoryView(this.GetCategoryInterface()).ToXmlNode(document))
         return document
 }
@@ -93,6 +93,6 @@ func (this *CategoryComponent) ToXmlDoc() *Document {
 
 // throws Exception
 func (this *CategoryComponent) View() string {
-        return nil
+        return ""
 }
 

@@ -92,7 +92,7 @@ func NewTransformInfoHttpStore_1(propertiesHashMap *HashMap, pageContext *PageCo
     this := &TransformInfoHttpStore{}
         this.TransformInfoHttp = *NewTransformInfoHttp(propertiesHashMap, pageContext, true)
         this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Properties HashMap: " + fmt.Sprint(propertiesHashMap), this, this.CommonStrings.CONSTRUCTOR)
         }
     return this
@@ -103,7 +103,7 @@ func NewTransformInfoHttpStore_2(databaseHashMap *HashMap, propertiesHashMap *Ha
     this := &TransformInfoHttpStore{}
         this.TransformInfoHttp = *NewTransformInfoHttp(databaseHashMap, propertiesHashMap, pageContext)
         this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             stringBuffer.Append("Database HashMap: ")
             stringBuffer.Append(fmt.Sprint(databaseHashMap))
@@ -120,7 +120,7 @@ func NewTransformInfoHttpStore_3(storeFrontInterface StoreFrontInterface, proper
     this := &TransformInfoHttpStore{}
         this.TransformInfoHttp = *NewTransformInfoHttp(propertiesHashMap, pageContext)
         this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Properties HashMap: " + fmt.Sprint(propertiesHashMap), this, this.CommonStrings.CONSTRUCTOR)
         }
         this.SetStoreName(storeFrontInterface.GetName())

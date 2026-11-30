@@ -72,7 +72,7 @@ func (this *DbWorkFlowFactory) GetInstance(abeClientInformation AbeClientInforma
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORYERROR) {
                 var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
                 this.LogUtil.Put(commonStrings.EXCEPTION, this, "getInstance(HashMap)", e)
             }
@@ -91,5 +91,6 @@ func (this *DbWorkFlowFactory) GetInstance(abeClientInformation AbeClientInforma
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

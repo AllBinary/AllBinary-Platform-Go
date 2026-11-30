@@ -63,9 +63,9 @@ func NewContextConfigurationDomDocumentMapping(contextConfigurationInterface Con
 
 
 // throws Exception
-func (this *ContextConfigurationDomDocumentMapping) ToXmlDoc() *Document {
-        var document *Document = DomDocumentHelper_Create(); _ = document
-        var node *Node = NewContextConfigurationView(this.ContextConfigurationInterface).ToXmlNode(document); _ = node
+func (this *ContextConfigurationDomDocumentMapping) ToXmlDoc() Document {
+        var document Document = DomDocumentHelper_Create(); _ = document
+        var node Node = NewContextConfigurationView(this.ContextConfigurationInterface).ToXmlNode(document); _ = node
         document.AppendChild(node)
         return document
 }

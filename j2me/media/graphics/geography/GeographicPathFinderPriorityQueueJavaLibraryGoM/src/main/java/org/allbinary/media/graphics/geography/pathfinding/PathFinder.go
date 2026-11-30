@@ -109,6 +109,7 @@ func (this *PathFinder) SearchTotalPath(startPathFindingNodeList IBasicArrayList
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -180,7 +181,7 @@ func (this *PathFinder) FindPath(start IGeographicMapCellPosition, target IGeogr
         var targetNode *PathFindingNodeCost = this.CostArray[target.GetColumn()][target.GetRow()]; _ = targetNode
         var current *PathFindingNodeCost; _ = current
         for {
-            current = this.OpenPriorityQueue.Poll()
+            current = Java_Arg[*PathFindingNodeCost](this.OpenPriorityQueue.Poll())
             this.ClosedSet.Add(current)
             if Java_Equals(current, targetNode) {
                 return this.ExtractPath(start, current)
@@ -250,7 +251,7 @@ func (this *PathFinder) FindPathEnd(start IGeographicMapCellPosition, target IGe
         var current *PathFindingNodeCost; _ = current
         var total int = 0; _ = total
         for {
-            current = this.OpenPriorityQueue.Poll()
+            current = Java_Arg[*PathFindingNodeCost](this.OpenPriorityQueue.Poll())
             this.ClosedSet.Add(current)
             if Java_Equals(current, targetNode) {
                 return this.ExtractPath(start, current)

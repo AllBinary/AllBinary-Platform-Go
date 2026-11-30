@@ -56,9 +56,9 @@ type ICssStyleValidation interface {
     CssStyleValidation_() *CssStyleValidation
     IsValid() bool
     ValidationInfo() string
-    ToValidationInfoDoc() *Document
-    ToValidationInfoNode(document *Document) *Node
-    ToXmlNode(document *Document) *Node
+    ToValidationInfoDoc() Document
+    ToValidationInfoNode(document Document) Node
+    ToXmlNode(document Document) Node
 }
 
 func (this *CssStyleValidation) CssStyleValidation_() *CssStyleValidation {
@@ -80,8 +80,8 @@ func NewCssStyleValidation(args ...any) *CssStyleValidation {
         if len(args) == 0 {
             return NewCssStyleValidation_1()
         }
-        if len(args) == 1 && Java_IsArg[*Document](args[0], pass) {
-            return NewCssStyleValidation_2(Java_Arg[*Document](args[0]))
+        if len(args) == 1 && Java_IsArg[Document](args[0], pass) {
+            return NewCssStyleValidation_2(Java_Arg[Document](args[0]))
         }
         if len(args) == 1 && Java_IsArg[*HashMap](args[0], pass) {
             return NewCssStyleValidation_3(Java_Arg[*HashMap](args[0]))
@@ -98,7 +98,7 @@ func NewCssStyleValidation_1() *CssStyleValidation {
 }
 
 
-func NewCssStyleValidation_2(document *Document) *CssStyleValidation {
+func NewCssStyleValidation_2(document Document) *CssStyleValidation {
     this := &CssStyleValidation{}
     this.Validation = *NewValidation()
     this.initFields()
@@ -111,7 +111,7 @@ func NewCssStyleValidation_3(hashMap *HashMap) *CssStyleValidation {
     this := &CssStyleValidation{}
     this.Validation = *NewValidation()
     this.initFields()
-        this.CssStyleElementVector = StylesValidationFactory_GetInstance(hashMap)
+        this.CssStyleElementVector = StylesValidationFactory_GetInstance(hashMap).(IBasicArrayList)
     return this
 }
 
@@ -122,14 +122,14 @@ func (this *CssStyleValidation) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put("Failed to validate form", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
             var isValid bool = true; _ = isValid
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.IS_VALID)
             }
             var size int = this.CssStyleElementVector.Size(); _ = size
@@ -139,7 +139,7 @@ func (this *CssStyleValidation) IsValid() bool {
                     isValid = false
                 }
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("End: " + fmt.Sprint(isValid), this, this.CommonStrings.IS_VALID)
             }
             tryControl1, tryResult1 = 1, isValid; return
@@ -148,6 +148,7 @@ func (this *CssStyleValidation) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -157,7 +158,7 @@ func (this *CssStyleValidation) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to generate validation error info", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Validating Form"; return
@@ -170,23 +171,24 @@ func (this *CssStyleValidation) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *CssStyleValidation) ToValidationInfoDoc() *Document {
+func (this *CssStyleValidation) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *CssStyleValidation) ToValidationInfoNode(document *Document) *Node {
+func (this *CssStyleValidation) ToValidationInfoNode(document Document) Node {
         return nil
 }
 
 
 // throws Exception
-func (this *CssStyleValidation) ToXmlNode(document *Document) *Node {
-        var node *Node = document.CreateElement(StylesData_GetInstance().NAME); _ = node
-        var styleNode *Node = document.CreateElement(StyleData_GetInstance().NAME); _ = styleNode
+func (this *CssStyleValidation) ToXmlNode(document Document) Node {
+        var node Node = document.CreateElement(StylesData_GetInstance().NAME); _ = node
+        var styleNode Node = document.CreateElement(StyleData_GetInstance().NAME); _ = styleNode
         node.AppendChild(styleNode)
         var size int = this.CssStyleElementVector.Size(); _ = size
         for i := int(0); i < size; i++ {

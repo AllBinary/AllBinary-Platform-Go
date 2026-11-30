@@ -84,7 +84,7 @@ func (this *LicenseInitInfoUtil) SetFilePath(filePath string) {
 // synchronized
 func (this *LicenseInitInfoUtil) Write(initData *LicenseInitInfo) {
         if this.FilePath == this.StringUtil.EMPTY_STRING {
-            this.FilePath = URLGLOBALS_GetMainPath() + fmt.Sprint(PATH_GLOBALS_GetInstance().INIT_PATH)
+            this.FilePath = URLGLOBALS_GetMainPath() + PATH_GLOBALS_GetInstance().INIT_PATH
         }
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -126,7 +126,7 @@ func (this *LicenseInitInfoUtil) Read() *LicenseInitInfo {
 func (this *LicenseInitInfoUtil) ReadAgain(initializeCounter int) *LicenseInitInfo {
         var METHOD_NAME string = "readAgain"; _ = METHOD_NAME
         if this.FilePath == this.StringUtil.EMPTY_STRING {
-            this.FilePath = URLGLOBALS_GetMainPath() + fmt.Sprint(PATH_GLOBALS_GetInstance().INIT_PATH)
+            this.FilePath = URLGLOBALS_GetMainPath() + PATH_GLOBALS_GetInstance().INIT_PATH
         }
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *LicenseInitInfo) {
             defer func() {
@@ -176,6 +176,7 @@ func (this *LicenseInitInfoUtil) ReadAgain(initializeCounter int) *LicenseInitIn
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

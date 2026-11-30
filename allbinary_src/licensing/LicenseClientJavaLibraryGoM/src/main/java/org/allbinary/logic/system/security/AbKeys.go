@@ -86,5 +86,6 @@ func (this *AbKeys) GetKey(abeClientInformation AbeClientInformationInterface, k
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

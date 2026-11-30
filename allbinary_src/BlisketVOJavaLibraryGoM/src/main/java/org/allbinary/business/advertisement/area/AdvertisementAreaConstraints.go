@@ -56,10 +56,10 @@ func (this *AdvertisementAreaConstraints) initFields() {
 }
 
 
-func NewAdvertisementAreaConstraints(document *Document) *AdvertisementAreaConstraints {
+func NewAdvertisementAreaConstraints(document Document) *AdvertisementAreaConstraints {
     this := &AdvertisementAreaConstraints{}
     this.initFields()
-        var node *Node = DomSearchHelper_GetNode(AdvertisementAreaData_GetInstance().NAME, document.GetChildNodes()); _ = node
+        var node Node = DomSearchHelper_GetNode(AdvertisementAreaData_GetInstance().NAME, document.GetChildNodes()); _ = node
         this.DisplayInBrowserContraintsInterface = NewDisplayInBrowserContraints(node)
         this.TwoDimensionConstraintsInterface = NewTwoDimensionalConstraint(node)
     return this

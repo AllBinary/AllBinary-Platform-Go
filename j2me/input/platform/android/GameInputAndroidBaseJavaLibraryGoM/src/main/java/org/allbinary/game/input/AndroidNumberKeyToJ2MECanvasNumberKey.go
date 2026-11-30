@@ -56,7 +56,7 @@ func NewAndroidNumberKeyToJ2MECanvasNumberKey() *AndroidNumberKeyToJ2MECanvasNum
 
 func AndroidNumberKeyToJ2MECanvasNumberKey_GetKey(key int) int {
         if key < len(AndroidNumberKeyToJ2MECanvasNumberKey_AndroidtoJavaMicroEditionKeyMap) {
-            var value int = AndroidNumberKeyToJ2MECanvasNumberKey_AndroidtoJavaMicroEditionKeyMap[key]; _ = value
+            var value int = int(AndroidNumberKeyToJ2MECanvasNumberKey_AndroidtoJavaMicroEditionKeyMap[key]); _ = value
             if value != 0 {
                 return value
             }

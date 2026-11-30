@@ -114,6 +114,7 @@ func (this *SpeedTechnology) IsUpgradeable() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

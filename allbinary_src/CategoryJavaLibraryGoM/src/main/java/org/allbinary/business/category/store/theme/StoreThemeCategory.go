@@ -68,11 +68,11 @@ func NewStoreThemeCategory(args ...any) *StoreThemeCategory {
         if len(args) == 4 && Java_IsArg[TransformInfoInterface](args[0], pass) && Java_IsArg[CategoryInterface](args[1], pass) && Java_IsArg[CategoryInterface](args[2], pass) && Java_IsArg[CategoryPropertiesFactoryInterface](args[3], pass) {
             return NewStoreThemeCategory_2(Java_Arg[TransformInfoInterface](args[0]), Java_Arg[CategoryInterface](args[1]), Java_Arg[CategoryInterface](args[2]), Java_Arg[CategoryPropertiesFactoryInterface](args[3]))
         }
-        if len(args) == 4 && Java_IsArg[TransformInfoInterface](args[0], pass) && Java_IsArg[*Node](args[1], pass) && Java_IsArg[CategoryPropertiesFactoryInterface](args[2], pass) && Java_IsArg[int](args[3], pass) {
-            return NewStoreThemeCategory_3(Java_Arg[TransformInfoInterface](args[0]), Java_Arg[*Node](args[1]), Java_Arg[CategoryPropertiesFactoryInterface](args[2]), Java_Arg[int](args[3]))
+        if len(args) == 4 && Java_IsArg[TransformInfoInterface](args[0], pass) && Java_IsArg[Node](args[1], pass) && Java_IsArg[CategoryPropertiesFactoryInterface](args[2], pass) && Java_IsArg[int](args[3], pass) {
+            return NewStoreThemeCategory_3(Java_Arg[TransformInfoInterface](args[0]), Java_Arg[Node](args[1]), Java_Arg[CategoryPropertiesFactoryInterface](args[2]), Java_Arg[int](args[3]))
         }
-        if len(args) == 5 && Java_IsArg[TransformInfoInterface](args[0], pass) && Java_IsArg[*Node](args[1], pass) && Java_IsArg[CategoryInterface](args[2], pass) && Java_IsArg[CategoryInterface](args[3], pass) && Java_IsArg[CategoryPropertiesFactoryInterface](args[4], pass) {
-            return NewStoreThemeCategory_4(Java_Arg[TransformInfoInterface](args[0]), Java_Arg[*Node](args[1]), Java_Arg[CategoryInterface](args[2]), Java_Arg[CategoryInterface](args[3]), Java_Arg[CategoryPropertiesFactoryInterface](args[4]))
+        if len(args) == 5 && Java_IsArg[TransformInfoInterface](args[0], pass) && Java_IsArg[Node](args[1], pass) && Java_IsArg[CategoryInterface](args[2], pass) && Java_IsArg[CategoryInterface](args[3], pass) && Java_IsArg[CategoryPropertiesFactoryInterface](args[4], pass) {
+            return NewStoreThemeCategory_4(Java_Arg[TransformInfoInterface](args[0]), Java_Arg[Node](args[1]), Java_Arg[CategoryInterface](args[2]), Java_Arg[CategoryInterface](args[3]), Java_Arg[CategoryPropertiesFactoryInterface](args[4]))
         }
     }
     panic("No Java overload of new StoreThemeCategory for the arguments")
@@ -97,7 +97,7 @@ func NewStoreThemeCategory_2(transformInfoInterface TransformInfoInterface, root
 }
 
 
-func NewStoreThemeCategory_3(transformInfoInterface TransformInfoInterface, node *Node, categoryPropertiesFactoryInterface CategoryPropertiesFactoryInterface, level int) *StoreThemeCategory {
+func NewStoreThemeCategory_3(transformInfoInterface TransformInfoInterface, node Node, categoryPropertiesFactoryInterface CategoryPropertiesFactoryInterface, level int) *StoreThemeCategory {
     this := &StoreThemeCategory{}
         this.Category = *NewCategory(categoryPropertiesFactoryInterface, level)
         this.initFields()
@@ -108,7 +108,7 @@ func NewStoreThemeCategory_3(transformInfoInterface TransformInfoInterface, node
 }
 
 
-func NewStoreThemeCategory_4(transformInfoInterface TransformInfoInterface, node *Node, rootCategoryInterface CategoryInterface, parentCategoryInterface CategoryInterface, categoryPropertiesFactoryInterface CategoryPropertiesFactoryInterface) *StoreThemeCategory {
+func NewStoreThemeCategory_4(transformInfoInterface TransformInfoInterface, node Node, rootCategoryInterface CategoryInterface, parentCategoryInterface CategoryInterface, categoryPropertiesFactoryInterface CategoryPropertiesFactoryInterface) *StoreThemeCategory {
     this := &StoreThemeCategory{}
         this.Category = *NewCategory(rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface)
         this.initFields()
@@ -125,12 +125,12 @@ func (this *StoreThemeCategory) GetTransformInfoInterface() TransformInfoInterfa
 
 
 // throws Exception
-func (this *StoreThemeCategory) AddThemes(node *Node) {
-        var themesNode *Node = DomSearchHelper_GetNode(ThemesData_GetInstance().NAME, node.GetChildNodes()); _ = themesNode
-        var nodeList *NodeList = themesNode.GetChildNodes(); _ = nodeList
+func (this *StoreThemeCategory) AddThemes(node Node) {
+        var themesNode Node = DomSearchHelper_GetNode(ThemesData_GetInstance().NAME, node.GetChildNodes()); _ = themesNode
+        var nodeList NodeList = themesNode.GetChildNodes(); _ = nodeList
         for index := int(0); index < nodeList.GetLength(); index++ {
-            var themeNode *Node = nodeList.Item(index); _ = themeNode
-            if themeNode.GetNodeName().CompareTo(ThemeData_GetInstance().NAME) == 0 {
+            var themeNode Node = nodeList.Item(index); _ = themeNode
+            if strings.Compare(themeNode.GetNodeName(), ThemeData_GetInstance().NAME) == 0 {
                 this.ThemeVector.Add(NewThemeValidation(this, themeNode))
             }
         }

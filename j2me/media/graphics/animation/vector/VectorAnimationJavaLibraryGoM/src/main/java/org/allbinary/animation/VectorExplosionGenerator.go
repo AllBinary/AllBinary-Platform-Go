@@ -124,6 +124,7 @@ func (this *VectorExplosionGenerator) GetInstanceStartFrame(points [][]int, howM
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -134,7 +135,7 @@ func (this *VectorExplosionGenerator) CreateListFromPoints(tempBasicArrayList IB
         var sectionBasicArrayList IBasicArrayList; _ = sectionBasicArrayList
         for index < len(points) {
             sectionBasicArrayList = NewBasicArrayListD()
-            for points[index][0] != 1000 {
+            for int(points[index][0]) != 1000 {
                 sectionBasicArrayList.Add(tempBasicArrayList.BasicArrayList_().ObjectArray[index])
                 index++
                 if index >= len(points) {
@@ -151,7 +152,7 @@ func (this *VectorExplosionGenerator) CreateListFromPoints(tempBasicArrayList IB
             }
             if index >= len(points) {
                 break
-            } else if points[index][0] == 1000 {
+            } else if int(points[index][0]) == 1000 {
                 pointBasicArrayList.Add(tempBasicArrayList.BasicArrayList_().ObjectArray[index])
                 index++
             }

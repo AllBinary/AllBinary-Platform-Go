@@ -74,7 +74,7 @@ func (this *UserEmailEventListenerModule) OnEmailSendFailure(emailEvent *EmailEv
 
 // throws Exception
 func (this *UserEmailEventListenerModule) OnEmailSendRequest(emailEvent *EmailEvent) {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
             this.LogUtil.PutF("Add Email To Que For Sending: " + fmt.Sprint(emailEvent), this, "onEmailSendRequest")
         }
         var to string = this.UserInterface.GetMainEmail(); _ = to

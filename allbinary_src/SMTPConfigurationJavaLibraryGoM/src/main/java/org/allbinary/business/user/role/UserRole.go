@@ -47,7 +47,7 @@ type UserRole struct {
     UserFactoryInterface UserFactoryInterface
 }
 
-// Implements *Serializable
+// Implements Serializable
 
 // The Java class UserRole has subclasses so its variables are this interface
 type IUserRole interface {

@@ -73,7 +73,7 @@ func (this *AcceptableResponseGenerator) Get(httpServletRequest *HttpServletRequ
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTPERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().HTTPERROR) {
                 this.LogUtil.Put(commonStrings.EXCEPTION, this, commonStrings.GET, e)
             }
             panic(e)
@@ -82,7 +82,7 @@ func (this *AcceptableResponseGenerator) Get(httpServletRequest *HttpServletRequ
             var acceptableResponseUtil *AcceptableResponseUtil = AcceptableResponseUtil_GetInstance(); _ = acceptableResponseUtil
             var acceptable string = httpServletRequest.GetHeader("accept"); _ = acceptable
             var result string = acceptableResponseUtil.GetTagName(0); _ = result
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTP) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().HTTP) {
                 this.LogUtil.PutF("Request Type: " + acceptable, this, commonStrings.GET)
             }
             if acceptable != "" {
@@ -93,7 +93,7 @@ func (this *AcceptableResponseGenerator) Get(httpServletRequest *HttpServletRequ
                     }
                 }
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTP) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().HTTP) {
                 this.LogUtil.PutF("Response Type: " + result, this, commonStrings.GET)
             }
             tryControl1, tryResult1 = 1, result; return
@@ -102,5 +102,6 @@ func (this *AcceptableResponseGenerator) Get(httpServletRequest *HttpServletRequ
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

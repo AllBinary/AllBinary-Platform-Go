@@ -89,7 +89,7 @@ func (this *InventorySearch) SearchSingleStaticPage() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PRODUCTSEARCHLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PRODUCTSEARCHLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "searchSingleStaticPage", e)
             }
             panic(errors.New(fmt.Sprint("Failed retrieve Single Product Page Static")))
@@ -100,7 +100,7 @@ func (this *InventorySearch) SearchSingleStaticPage() string {
             var columnValueHashMap *HashMap = searchParams.Get(); _ = columnValueHashMap
             var file string = NewStaticPagesEntity().GetFile(storeFront.GetName(), NewReplace("-", CommonSeps_GetInstance().SPACE).All(func() string { value := any(columnValueHashMap.Get(this.BasicItemData.KEYWORDS)); if value == nil { var zero string; return zero }; return value.(string) }())); _ = file
             if StringValidationUtil_GetInstance().IsEmpty(file) {
-                tryControl1, tryResult1 = 1, nil; return
+                tryControl1, tryResult1 = 1, ""; return
             } else {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append(storeFront.GetCurrentHostName())
@@ -118,6 +118,7 @@ func (this *InventorySearch) SearchSingleStaticPage() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -128,7 +129,7 @@ func (this *InventorySearch) SearchSingleDynamicPage() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PRODUCTSEARCHLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PRODUCTSEARCHLOGGINGERROR) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "searchSingleDynamicPage", e)
             }
             panic(errors.New(fmt.Sprint("Failed retrieve Single Product Page Dynamically")))
@@ -141,6 +142,7 @@ func (this *InventorySearch) SearchSingleDynamicPage() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

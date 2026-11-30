@@ -127,6 +127,7 @@ func (this *CommandFormInputProcessor) ProcessCommand() int {
         } else {
             return 1
         }
+    panic("unreachable")
 }
 
 
@@ -166,6 +167,7 @@ func (this *CommandFormInputProcessor) ProcessInputList() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

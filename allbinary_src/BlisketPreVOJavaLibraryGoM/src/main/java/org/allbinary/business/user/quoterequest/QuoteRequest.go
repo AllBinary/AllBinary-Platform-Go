@@ -93,7 +93,7 @@ func NewQuoteRequest_1(userName string, request *HttpServletRequest) *QuoteReque
         this.SetBudget(func() string { value := any(request.GetParameter(quoteRequestData.BUDGET)); if value == nil { var zero string; return zero }; return value.(string) }())
         this.SetTimeFrame(func() string { value := any(request.GetParameter(quoteRequestData.TIMEFRAME)); if value == nil { var zero string; return zero }; return value.(string) }())
         this.SetComments(func() string { value := any(request.GetParameter(quoteRequestData.COMMENTS)); if value == nil { var zero string; return zero }; return value.(string) }())
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPER) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPER) {
             this.LogUtil.PutF("Created with: " + fmt.Sprint(this.ToHashMap()), this, this.CommonStrings.CONSTRUCTOR)
         }
     return this
@@ -111,7 +111,7 @@ func NewQuoteRequest_2(hashMap *HashMap) *QuoteRequest {
         this.SetBudget(func() string { value := any(hashMap.Get(quoteRequestData.BUDGET)); if value == nil { var zero string; return zero }; return value.(string) }())
         this.SetTimeFrame(func() string { value := any(hashMap.Get(quoteRequestData.TIMEFRAME)); if value == nil { var zero string; return zero }; return value.(string) }())
         this.SetComments(func() string { value := any(hashMap.Get(quoteRequestData.COMMENTS)); if value == nil { var zero string; return zero }; return value.(string) }())
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPER) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPER) {
             this.LogUtil.PutF("Created with: " + fmt.Sprint(this.ToHashMap()), this, this.CommonStrings.CONSTRUCTOR)
         }
     return this
@@ -124,7 +124,7 @@ func (this *QuoteRequest) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put("Failed to validate form", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -155,6 +155,7 @@ func (this *QuoteRequest) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -164,7 +165,7 @@ func (this *QuoteRequest) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put("Failed to generate validation error info", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Validating Form"; return
@@ -195,6 +196,7 @@ func (this *QuoteRequest) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

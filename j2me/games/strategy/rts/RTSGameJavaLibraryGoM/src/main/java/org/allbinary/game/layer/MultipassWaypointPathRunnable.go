@@ -68,13 +68,7 @@ func (this *MultipassWaypointPathRunnable) initFields() {
     this.FIRST_RUNNABLE = NewFirstRunnable(this, this)
     this.SECOND_RUNNABLE = NewSecondRunnable(this, this)
     this.END_RUNNABLE = NewEndRunnable(this, this)
-    this.ALREADY_ENDED_RUNNABLE = /* Java anonymous class body: implement it as a named type
-        
-
-    func (this *MultipassWaypointPathRunnable) Run() {
-            panic(errors.New(fmt.Sprint()))
-    }
-*/ NewARunnable()
+    this.ALREADY_ENDED_RUNNABLE = NewMultipassWaypointPathRunnable_Anonymous1(this, NewARunnable())
     this.CurrentPassRunnable = this.FIRST_RUNNABLE
 }
 
@@ -221,6 +215,25 @@ func (this *MultipassWaypointPathRunnable) ProcessEndRunnable() {
         }
         this.Finish()
 }
+
+// Java anonymous class body: new ARunnable() { ... }
+type MultipassWaypointPathRunnable_Anonymous1 struct {
+    ARunnable
+    Outer *MultipassWaypointPathRunnable
+}
+
+func NewMultipassWaypointPathRunnable_Anonymous1(outer *MultipassWaypointPathRunnable, base *ARunnable) *MultipassWaypointPathRunnable_Anonymous1 {
+    this := &MultipassWaypointPathRunnable_Anonymous1{}
+    this.ARunnable = *base
+    this.Outer = outer
+    return this
+}
+
+    func (jself *MultipassWaypointPathRunnable_Anonymous1) Run() {
+        this := jself.Outer
+        _ = this
+            panic(errors.New(fmt.Sprint()))
+    }
 
 type FirstRunnable struct {
     Outer *MultipassWaypointPathRunnable

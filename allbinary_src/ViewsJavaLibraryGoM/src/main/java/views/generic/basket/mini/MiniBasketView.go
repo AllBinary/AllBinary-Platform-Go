@@ -53,7 +53,7 @@ type MiniBasketView struct {
 type IMiniBasketView interface {
     IHttpStoreComponentView
     MiniBasketView_() *MiniBasketView
-    ToXmlNode(document *Document) *Node
+    ToXmlNode(document Document) Node
     AddDomNodeInterfaces()
     View() string
 }
@@ -77,28 +77,28 @@ func NewMiniBasketView(transformInfoInterface TransformInfoInterface) *MiniBaske
 
 
 // throws Exception
-func (this *MiniBasketView) ToXmlNode(document *Document) *Node {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Node) {
+func (this *MiniBasketView) ToXmlNode(document Document) Node {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Node) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().XSLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().XSLLOGGINGERROR) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "toXmlNode", e)
             }
             panic(e)
                 }
             }()
             var basketInterface BasketInterface = this.GetWeblisketSession().GetOrder().GetBasket(); _ = basketInterface
-            var basketNode *Node = document.CreateElement(BasketData_BASKET); _ = basketNode
-            var totalNumberNode *Node = document.CreateElement(SearchData_TOTAL_NUMBER_ITEMS); _ = totalNumberNode
-            var totalNumberTextNode *Node = document.CreateTextNode(fmt.Sprint(basketInterface.GetNumberOfItems())); _ = totalNumberTextNode
+            var basketNode Node = document.CreateElement(BasketData_BASKET); _ = basketNode
+            var totalNumberNode Node = document.CreateElement(SearchData_TOTAL_NUMBER_ITEMS); _ = totalNumberNode
+            var totalNumberTextNode Node = document.CreateTextNode(fmt.Sprint(basketInterface.GetNumberOfItems())); _ = totalNumberTextNode
             totalNumberNode.AppendChild(totalNumberTextNode)
-            var totalWeightNode *Node = document.CreateElement(BasketData_TOTALWEIGHT); _ = totalWeightNode
-            var totalWeightTextNode *Node = document.CreateTextNode(basketInterface.GetTotalWeight()); _ = totalWeightTextNode
+            var totalWeightNode Node = document.CreateElement(BasketData_TOTALWEIGHT); _ = totalWeightNode
+            var totalWeightTextNode Node = document.CreateTextNode(basketInterface.GetTotalWeight()); _ = totalWeightTextNode
             totalWeightNode.AppendChild(totalWeightTextNode)
-            var subTotalNode *Node = document.CreateElement(BasketData_SUBTOTAL); _ = subTotalNode
-            var subTotalTextNode *Node = document.CreateTextNode(fmt.Sprint(basketInterface.GetSubTotal())); _ = subTotalTextNode
+            var subTotalNode Node = document.CreateElement(BasketData_SUBTOTAL); _ = subTotalNode
+            var subTotalTextNode Node = document.CreateTextNode(fmt.Sprint(basketInterface.GetSubTotal())); _ = subTotalTextNode
             subTotalNode.AppendChild(subTotalTextNode)
             basketNode.AppendChild(totalNumberNode)
             basketNode.AppendChild(totalWeightNode)
@@ -109,6 +109,7 @@ func (this *MiniBasketView) ToXmlNode(document *Document) *Node {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -124,7 +125,7 @@ func (this *MiniBasketView) View() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             panic(e)
@@ -137,5 +138,6 @@ func (this *MiniBasketView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

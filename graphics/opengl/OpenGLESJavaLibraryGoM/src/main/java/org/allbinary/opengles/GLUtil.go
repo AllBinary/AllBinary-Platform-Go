@@ -107,15 +107,15 @@ func (this *GLUtil) MakeFloatBuffer(byteBuffer *ByteBuffer) *FloatBuffer {
 }
 
 
-func (this *GLUtil) Position(buffer *Buffer, newPosition int) *Buffer {
-        return buffer.Position(newPosition)
+func (this *GLUtil) Position(buffer Buffer, newPosition int) Buffer {
+        return buffer.PositionTo(newPosition)
 }
 
 
 func (this *GLUtil) RotateUVs(uvs []float32, angleDegrees float32, pivotU float32, pivotV float32) {
         var angleRad float64 = (float64(float64(angleDegrees)) * math.Pi / 180); _ = angleRad
-        var cosA float64 = math.Cos(angleRad); _ = cosA
-        var sinA float64 = math.Sin(angleRad); _ = sinA
+        var cosA float64 = math.Cos(float64(angleRad)); _ = cosA
+        var sinA float64 = math.Sin(float64(angleRad)); _ = sinA
         for i := int(0); i < len(uvs); i += 2 {
             var u float32 = uvs[i]; _ = u
             var v float32 = uvs[i + 1]; _ = v

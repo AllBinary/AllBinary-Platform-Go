@@ -87,7 +87,7 @@ func (this *MultipartRequestParamForwardTag) DoStartTag() int {
                     e := Java_ToError(recovered)
                     _ = e
             AbResponseHandler_SendJspTagLicensingRedirect(this.PageContext, e)
-            tryControl1, tryResult1 = 1, Tag_SKIP_BODY; return
+            tryControl1, tryResult1 = 1, int(Tag_SKIP_BODY); return
                 }
             }()
             var parentTag IHelperTag = func() IHelperTag { value := any(this.GetParent()); if value == nil { var zero IHelperTag; return zero }; return value.(IHelperTag) }(); _ = parentTag
@@ -96,11 +96,12 @@ func (this *MultipartRequestParamForwardTag) DoStartTag() int {
             hashMap.Put(AbTagData_PARENT, parentTag)
             var multipartRequestParamForwardHelper *MultipartRequestParamForwardHelper = NewMultipartRequestParamForwardHelper(parentTag, this.Page, this.Command, this.ParamVector, this.PageContext); _ = multipartRequestParamForwardHelper
             multipartRequestParamForwardHelper.Forward()
-            tryControl1, tryResult1 = 1, Tag_SKIP_BODY; return
+            tryControl1, tryResult1 = 1, int(Tag_SKIP_BODY); return
             return
         }(); tryControl1 == 1 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

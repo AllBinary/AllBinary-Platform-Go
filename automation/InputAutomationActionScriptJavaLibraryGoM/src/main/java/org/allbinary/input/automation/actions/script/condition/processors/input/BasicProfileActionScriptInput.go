@@ -58,7 +58,7 @@ type IBasicProfileActionScriptInput interface {
     GetTime() int
     SetTime(time int)
     BasicProfileActionScriptInput_toHashMap() *HashMap
-    ToXmlNode(document *Document) *Node
+    ToXmlNode(document Document) Node
     SetInputRobotInterface(inputRobotInterface InputRobotInterface)
     GetInputRobotInterface() InputRobotInterface
     ToString() string
@@ -81,8 +81,8 @@ func (this *BasicProfileActionScriptInput) initFields() {
 // Java overloads of new BasicProfileActionScriptInput
 func NewBasicProfileActionScriptInput(args ...any) *BasicProfileActionScriptInput {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 2 && Java_IsArg[string](args[0], pass) && Java_IsArg[*Node](args[1], pass) {
-            return NewBasicProfileActionScriptInput_1(Java_Arg[string](args[0]), Java_Arg[*Node](args[1]))
+        if len(args) == 2 && Java_IsArg[string](args[0], pass) && Java_IsArg[Node](args[1], pass) {
+            return NewBasicProfileActionScriptInput_1(Java_Arg[string](args[0]), Java_Arg[Node](args[1]))
         }
         if len(args) == 1 && Java_IsArg[string](args[0], pass) {
             return NewBasicProfileActionScriptInput_2(Java_Arg[string](args[0]))
@@ -90,14 +90,14 @@ func NewBasicProfileActionScriptInput(args ...any) *BasicProfileActionScriptInpu
     }
     panic("No Java overload of new BasicProfileActionScriptInput for the arguments")
 }
-func NewBasicProfileActionScriptInput_1(label string, node *Node) *BasicProfileActionScriptInput {
+func NewBasicProfileActionScriptInput_1(label string, node Node) *BasicProfileActionScriptInput {
     this := &BasicProfileActionScriptInput{}
         this.BasicProfileActionScriptProcessor = *NewBasicProfileActionScriptProcessor(label, node)
         this.initFields()
-        this.LogUtil.PutF(fmt.Sprint(this.CommonStrings.START) + label, this, this.CommonStrings.CONSTRUCTOR)
-        var actionNode *Node = DomSearchHelper_GetNode(GenericProfileActionScriptInputData_TYPE, node.GetChildNodes()); _ = actionNode
+        this.LogUtil.PutF(this.CommonStrings.START + label, this, this.CommonStrings.CONSTRUCTOR)
+        var actionNode Node = DomSearchHelper_GetNode(GenericProfileActionScriptInputData_TYPE, node.GetChildNodes()); _ = actionNode
         var inputTypeString string = DomNodeHelper_GetTextNodeValue(actionNode); _ = inputTypeString
-        var timeNode *Node = DomSearchHelper_GetNodeNoThrow(GenericProfileActionScriptInputData_DELAY, node.GetChildNodes()); _ = timeNode
+        var timeNode Node = DomSearchHelper_GetNodeNoThrow(GenericProfileActionScriptInputData_DELAY, node.GetChildNodes()); _ = timeNode
         if timeNode != nil {
             var delayString string = DomNodeHelper_GetTextNodeValue(timeNode); _ = delayString
             this.SetTime(int(Java_ParseInt(delayString)))
@@ -113,7 +113,7 @@ func NewBasicProfileActionScriptInput_2(label string) *BasicProfileActionScriptI
     this := &BasicProfileActionScriptInput{}
         this.BasicProfileActionScriptProcessor = *NewBasicProfileActionScriptProcessor(label)
         this.initFields()
-        this.LogUtil.PutF(fmt.Sprint(this.CommonStrings.START) + label, this, this.CommonStrings.CONSTRUCTOR)
+        this.LogUtil.PutF(this.CommonStrings.START + label, this, this.CommonStrings.CONSTRUCTOR)
         var inputRobotFactory *InputRobotFactory = InputRobotFactory_GetInstance(); _ = inputRobotFactory
         var hashtable *ABHashtable[any, any] = func() *ABHashtable[any, any] { value := any(inputRobotFactory.Get().(*ABHashtable)); if value == nil { var zero *ABHashtable[any, any]; return zero }; return value.(*ABHashtable[any, any]) }(); _ = hashtable
         var set Set = hashtable.KeySet(); _ = set
@@ -144,8 +144,8 @@ func (this *BasicProfileActionScriptInput) BasicProfileActionScriptInput_toHashM
 
 
 // throws Exception
-func (this *BasicProfileActionScriptInput) ToXmlNode(document *Document) *Node {
-        var node *Node = ModDomHelper_CreateNodeWithValueNodes(document, GenericProfileActionScriptInputData_NAME, this.BasicProfileActionScriptInput_toHashMap()); _ = node
+func (this *BasicProfileActionScriptInput) ToXmlNode(document Document) Node {
+        var node Node = ModDomHelper_CreateNodeWithValueNodes(document, GenericProfileActionScriptInputData_NAME, this.BasicProfileActionScriptInput_toHashMap()); _ = node
         return node
 }
 

@@ -68,34 +68,34 @@ func (this *BasicWeightShippingModuleView) IsValid() bool {
 }
 
 
-func (this *BasicWeightShippingModuleView) ToValidationInfoDoc() *Document {
+func (this *BasicWeightShippingModuleView) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *BasicWeightShippingModuleView) ToValidationInfoNode(document *Document) *Node {
+func (this *BasicWeightShippingModuleView) ToValidationInfoNode(document Document) Node {
         return nil
 }
 
 
 func (this *BasicWeightShippingModuleView) ValidationInfo() string {
-        return nil
+        return ""
 }
 
 
-func (this *BasicWeightShippingModuleView) ToXmlNode(document *Document) *Node {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Node) {
+func (this *BasicWeightShippingModuleView) ToXmlNode(document Document) Node {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Node) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "toXmlNode", e)
             }
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            var shippingMethodNode *Node = document.CreateElement(ShippingMethodData_NAME); _ = shippingMethodNode
+            var shippingMethodNode Node = document.CreateElement(ShippingMethodData_NAME); _ = shippingMethodNode
             shippingMethodNode.AppendChild(ModDomHelper_CreateNameValueNodes(document, ShippingMethodData_NAME, this.GetName()))
             shippingMethodNode.AppendChild(ModDomHelper_CreateNameValueNodes(document, ShippingMethodData_DESCRIPTION, this.GetDescription()))
             tryControl1, tryResult1 = 1, shippingMethodNode; return
@@ -104,28 +104,30 @@ func (this *BasicWeightShippingModuleView) ToXmlNode(document *Document) *Node {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *BasicWeightShippingModuleView) ToXmlDoc() *Document {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Document) {
+func (this *BasicWeightShippingModuleView) ToXmlDoc() Document {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Document) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "toXmlDoc", e)
             }
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            var document *Document = DomDocumentHelper_Create(); _ = document
+            var document Document = DomDocumentHelper_Create(); _ = document
             tryControl1, tryResult1 = 1, document; return
             return
         }(); tryControl1 == 1 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -135,10 +137,10 @@ func (this *BasicWeightShippingModuleView) View() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view", e)
             }
-            tryControl1, tryResult1 = 1, nil; return
+            tryControl1, tryResult1 = 1, ""; return
                 }
             }()
             tryControl1, tryResult1 = 1, this.CommonStrings.NOT_IMPLEMENTED; return
@@ -147,5 +149,6 @@ func (this *BasicWeightShippingModuleView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

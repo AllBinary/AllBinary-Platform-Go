@@ -86,13 +86,13 @@ func (this *UserEntity) Insert(values IBasicArrayList) {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, this.INSERT, e)
             }
                 }
             }()
             this.AbSqlBean.Insert(values)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, this.INSERT)
             }
             return
@@ -176,6 +176,7 @@ func (this *UserEntity) GetUser(userName string) UserInterface {
         } else {
             return nil
         }
+    panic("unreachable")
 }
 
 
@@ -185,13 +186,13 @@ func (this *UserEntity) DeleteWhere_1(key string, value string) {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "deleteWhere", e)
             }
                 }
             }()
             this.AbSqlBean.DeleteWhere(key, value)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, "deleteWhere")
             }
             return
@@ -218,7 +219,7 @@ func (this *UserEntity) Login(userName string, password string) string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "login", e)
             }
             tryControl1, tryResult1 = 1, "Error"; return
@@ -230,13 +231,13 @@ func (this *UserEntity) Login(userName string, password string) string {
             if encryption != "" && strings.Compare(encryption, this.StringUtil.EMPTY_STRING) != 0 {
                 isUserNameAndPasswordCorrect = strings.Compare(result, NewSuperCrypt(int(Java_ParseInt(encryption))).Encrypt(password))
             } else {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                     this.LogUtil.PutF("Command Success but login failed for user: " + userName + " because user did not exist", this, "login")
                 }
                 tryControl1, tryResult1 = 1, GLOBALS2_LOGINFAILED; return
             }
             if isUserNameAndPasswordCorrect == 0 {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                     var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                     stringBuffer.Append(this.COMMAND_SUCCESS_FOR_USER)
                     stringBuffer.Append(userName)
@@ -248,7 +249,7 @@ func (this *UserEntity) Login(userName string, password string) string {
                 }
                 tryControl1, tryResult1 = 1, GLOBALS2_LOGINSUCCESS; return
             } else {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                     var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                     stringBuffer.Append(this.COMMAND_SUCCESS_BUT_LOGIN_FAILED)
                     stringBuffer.Append(userName)
@@ -266,6 +267,7 @@ func (this *UserEntity) Login(userName string, password string) string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

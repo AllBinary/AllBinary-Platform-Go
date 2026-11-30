@@ -67,7 +67,7 @@ func NewStoreCustomizerComponentUtil() *StoreCustomizerComponentUtil {
 
 // throws Exception
 func (this *StoreCustomizerComponentUtil) Generate_1(abeClientInformation AbeClientInformationInterface, transformInfoInterface TransformInfoInterface) string {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Generating Modified Views For: " + transformInfoInterface.GetName(), this, "generateModifiedViews()")
         }
         var customizerUtil *CustomizerUtil = CustomizerUtil_GetInstance(); _ = customizerUtil
@@ -76,7 +76,7 @@ func (this *StoreCustomizerComponentUtil) Generate_1(abeClientInformation AbeCli
         for index := int(0); index < size; index++ {
             var nextTransformInfoInterface ITransformInfo = func() ITransformInfo { value := any(allCustomizedViews.Get(index)); if value == nil { var zero ITransformInfo; return zero }; return value.(ITransformInfo) }(); _ = nextTransformInfoInterface
             var allViewsToBeModified IBasicArrayList = customizerUtil.GetTransformInfoObjectConfigComponentNodesToCustomize(transformInfoInterface, nextTransformInfoInterface); _ = allViewsToBeModified
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("View or component that was modified by a Customizer: " + nextTransformInfoInterface.GetName(), this, "generateModifiedViews()")
             }
             this.Generate(abeClientInformation, transformInfoInterface, allViewsToBeModified)
@@ -106,7 +106,7 @@ func (this *StoreCustomizerComponentUtil) Generate_2(abeClientInformation AbeCli
         for index := int(0); index < size; index++ {
             var nextTransformInfoInterface ITransformInfo = func() ITransformInfo { value := any(allViewsToBeModifiedVector.Get(index)); if value == nil { var zero ITransformInfo; return zero }; return value.(ITransformInfo) }(); _ = nextTransformInfoInterface
             var specifiedTransformInfoInterface TransformInfoInterface = customizerUtil.GetTransformInfoInterfaceToCustomize(transformInfoInterface, nextTransformInfoInterface); _ = specifiedTransformInfoInterface
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("Retrieved: " + specifiedTransformInfoInterface.GetName(), this, "generateModifiedViews()")
             }
             TransformGeneratorUtil_GetInstance().Generate(abeClientInformation, nextTransformInfoInterface, specifiedTransformInfoInterface)

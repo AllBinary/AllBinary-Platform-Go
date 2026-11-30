@@ -59,9 +59,9 @@ func (this *ColorAverage) initFields() {
 func NewColorAverage() *ColorAverage {
     this := &ColorAverage{}
     this.initFields()
-        this.SetAvgRed(0)
-        this.SetAvgGreen(0)
-        this.SetAvgBlue(0)
+        this.SetAvgRed(0.0)
+        this.SetAvgGreen(0.0)
+        this.SetAvgBlue(0.0)
     return this
 }
 

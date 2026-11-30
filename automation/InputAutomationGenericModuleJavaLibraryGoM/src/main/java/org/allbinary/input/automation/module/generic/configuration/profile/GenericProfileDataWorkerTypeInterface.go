@@ -46,7 +46,7 @@ type GenericProfileDataWorkerTypeInterface interface {
     GetName() string
     SetName(name string)
     ToString() string
-    ToXmlNode(document *Document) *Node
+    ToXmlNode(document Document) Node
 }
 
 

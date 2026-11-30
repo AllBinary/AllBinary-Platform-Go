@@ -90,6 +90,7 @@ func (this *CategoryTag) ViewCategory() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -113,6 +114,7 @@ func (this *CategoryTag) ViewCategories() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -132,12 +134,12 @@ func (this *CategoryTag) DoStartTag() int {
                     this.GetPropertiesHashMap().Put(TransformInfoData_GetInstance().TEMPLATEFILENAME, this.Xsl)
                     if strings.Compare(this.GetCommand(), CategoryData_GetInstance().VIEW) == 0 {
                         var output string = this.ViewCategory(); _ = output
-                        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAGEXTRAOUTPUT) {
+                        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAGEXTRAOUTPUT) {
                             this.PageContext.GetOut().Print(output)
                         }
                     } else if strings.Compare(this.GetCommand(), CategoryData_GetInstance().VIEW) == 0 {
                         var output string = this.ViewCategories(); _ = output
-                        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAGEXTRAOUTPUT) {
+                        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAGEXTRAOUTPUT) {
                             this.PageContext.GetOut().Print(output)
                         }
                     } else {
@@ -151,5 +153,6 @@ func (this *CategoryTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

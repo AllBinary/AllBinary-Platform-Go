@@ -44,12 +44,12 @@ var _ = unicode.IsDigit
 
 type GameOptionsForm struct {
     CommandForm
-    MeUtil *MEUtil
+    MeUtil *MIDPUtil
 }
 
 
 func (this *GameOptionsForm) initFields() {
-    this.MeUtil = MEUtil_GetInstance()
+    this.MeUtil = MIDPUtil_GetInstance()
 }
 
 
@@ -140,7 +140,7 @@ func (this *GameOptionsForm) Save(abeClientInformation AbeClientInformationInter
         var size int = this.Size(); _ = size
         var item ILcduiItem; _ = item
         for index := int(0); index < size; index++ {
-            item = this.Get(index)
+            item = Java_Arg[ILcduiItem](this.Get(index))
             if func() bool { _, ok := any(item).(*GameConfigurationGauge); return ok }() {
                 GameConfigurationUtil_GetInstance().Update(func() *GameConfigurationGauge { value := any(item); if value == nil { var zero *GameConfigurationGauge; return zero }; return value.(*GameConfigurationGauge) }())
             } else if func() bool { _, ok := any(item).(ITextField); return ok }() {

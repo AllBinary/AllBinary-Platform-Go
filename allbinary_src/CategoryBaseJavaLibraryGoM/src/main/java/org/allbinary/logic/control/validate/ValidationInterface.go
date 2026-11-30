@@ -44,8 +44,8 @@ var _ = unicode.IsDigit
 
 type ValidationInterface interface {
     IsValid() bool
-    ToValidationInfoNode(document *Document) *Node
-    ToValidationInfoDoc() *Document
+    ToValidationInfoNode(document Document) Node
+    ToValidationInfoDoc() Document
     ValidationInfo() string
 }
 

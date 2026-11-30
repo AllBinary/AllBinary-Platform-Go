@@ -76,7 +76,7 @@ func (this *GatewayView) View() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "edit()", e)
             }
             panic(e)
@@ -89,5 +89,6 @@ func (this *GatewayView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

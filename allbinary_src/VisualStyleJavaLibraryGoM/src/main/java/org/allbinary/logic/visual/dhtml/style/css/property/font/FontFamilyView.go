@@ -66,22 +66,22 @@ func NewFontFamilyView(args ...any) *FontFamilyView {
         if len(args) == 0 {
             return NewFontFamilyView_1()
         }
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewFontFamilyView_2(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewFontFamilyView_2(Java_Arg[Node](args[0]))
         }
     }
     panic("No Java overload of new FontFamilyView for the arguments")
 }
 func NewFontFamilyView_1() *FontFamilyView {
     this := &FontFamilyView{}
-        this.CssPropertyView = *NewCssPropertyView(FontFamilyData_GetInstance().VALUE)
+        this.CssPropertyView = *NewCssPropertyView(NewCssProperty(FontFamilyData_GetInstance().VALUE))
     return this
 }
 
 
-func NewFontFamilyView_2(node *Node) *FontFamilyView {
+func NewFontFamilyView_2(node Node) *FontFamilyView {
     this := &FontFamilyView{}
-        this.CssPropertyView = *NewCssPropertyView(node)
+        this.CssPropertyView = *NewCssPropertyView(NewCssProperty(node))
     return this
 }
 

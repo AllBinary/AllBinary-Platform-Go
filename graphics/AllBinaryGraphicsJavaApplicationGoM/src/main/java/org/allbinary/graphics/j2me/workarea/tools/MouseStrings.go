@@ -63,11 +63,11 @@ func (this *MouseStrings) initFields() {
     this.MOUSE_CLICKED = "mouseClicked"
     this.MOUSE_DRAGGED = "mouseDragged"
     this.MOUSE_MOVED = "mouseMoved"
-    this.MOUSE_PRESSED_LABEL = "MousePressed" + fmt.Sprint(CommonSeps_GetInstance().COLON_SEP)
-    this.MOUSE_RELEASED_LABEL = "MouseReleased" + fmt.Sprint(CommonSeps_GetInstance().COLON_SEP)
-    this.MOUSE_CLICKED_LABEL = "MouseClicked" + fmt.Sprint(CommonSeps_GetInstance().COLON_SEP)
-    this.MOUSE_DRAGGED_LABEL = "MouseDragged" + fmt.Sprint(CommonSeps_GetInstance().COLON_SEP)
-    this.MOUSE_MOVED_LABEL = "MouseMoved" + fmt.Sprint(CommonSeps_GetInstance().COLON_SEP)
+    this.MOUSE_PRESSED_LABEL = "MousePressed" + CommonSeps_GetInstance().COLON_SEP
+    this.MOUSE_RELEASED_LABEL = "MouseReleased" + CommonSeps_GetInstance().COLON_SEP
+    this.MOUSE_CLICKED_LABEL = "MouseClicked" + CommonSeps_GetInstance().COLON_SEP
+    this.MOUSE_DRAGGED_LABEL = "MouseDragged" + CommonSeps_GetInstance().COLON_SEP
+    this.MOUSE_MOVED_LABEL = "MouseMoved" + CommonSeps_GetInstance().COLON_SEP
 }
 
 func NewMouseStrings() *MouseStrings {

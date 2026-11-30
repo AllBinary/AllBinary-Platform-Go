@@ -55,7 +55,7 @@ type WorkAreaJPanelInterface interface {
     Play()
     Stop()
     IsPlaying() bool
-    ToDocument() *Document
+    ToDocument() Document
 }
 
 

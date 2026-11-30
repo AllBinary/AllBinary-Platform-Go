@@ -95,6 +95,7 @@ func (this *BasicCrypt) Encrypt(array []int8) []int8 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -114,6 +115,7 @@ func (this *BasicCrypt) Decrypt(array []int8) []int8 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

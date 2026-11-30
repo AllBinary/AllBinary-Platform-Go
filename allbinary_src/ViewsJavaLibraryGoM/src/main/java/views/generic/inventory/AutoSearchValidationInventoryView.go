@@ -60,17 +60,17 @@ func (this *AutoSearchValidationInventoryView) IsValid() bool {
 }
 
 
-func (this *AutoSearchValidationInventoryView) ToValidationInfoDoc() *Document {
+func (this *AutoSearchValidationInventoryView) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *AutoSearchValidationInventoryView) ToValidationInfoNode(document *Document) *Node {
+func (this *AutoSearchValidationInventoryView) ToValidationInfoNode(document Document) Node {
         return nil
 }
 
 
 func (this *AutoSearchValidationInventoryView) ValidationInfo() string {
-        return nil
+        return ""
 }
 

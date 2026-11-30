@@ -150,6 +150,7 @@ func (this *VisibleCellPositionsSingleton) ShouldProcess() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 
@@ -162,11 +163,12 @@ func (this *VisibleCellPositionsSingleton) AddCellPositions(list IBasicArrayList
 
 
 func (this *VisibleCellPositionsSingleton) IsVisible(cellPosition ICellPosition) bool {
-        if this.VisibleCellPositions[cellPosition.GetRow()][cellPosition.GetColumn()] > 0 {
+        if int(this.VisibleCellPositions[cellPosition.GetRow()][cellPosition.GetColumn()]) > 0 {
             return true
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

@@ -64,6 +64,6 @@ func (this *LifeLayer) Paint(graphics IGraphics) {
 
 
 func (this *LifeLayer) Visit(lifeInterface *Life) {
-        lifeInterface.Add(int16(1))
+        lifeInterface.Add(int16(Java_Int(1)))
 }
 

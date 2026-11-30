@@ -58,7 +58,7 @@ func NewBasicWorkFlowTag() *BasicWorkFlowTag {
     this := &BasicWorkFlowTag{}
     this.StoreWorkFlowTag = *NewStoreWorkFlowTag()
     this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
             this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
         }
     return this
@@ -76,7 +76,7 @@ func (this *BasicWorkFlowTag) DoStartTag() int {
             tryControl1, tryResult1 = 1, StoreWorkFlowTag_SKIP_BODY; return
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
                 this.LogUtil.PutF(this.CommonStrings.START, this, this.TagStrings.DO_START_TAG)
             }
             this.GetPropertiesHashMap().Put(DynamicObjectData_NAME, "workflows.template.data.BasicStoreWorkFlow")
@@ -86,5 +86,6 @@ func (this *BasicWorkFlowTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

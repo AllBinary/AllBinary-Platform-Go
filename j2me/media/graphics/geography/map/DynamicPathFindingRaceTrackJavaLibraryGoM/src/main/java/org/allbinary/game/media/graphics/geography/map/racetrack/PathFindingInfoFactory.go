@@ -107,7 +107,7 @@ func (this *PathFindingInfoFactory) Init(geographicMapInterface IBasicGeographic
 // throws Exception
 func (this *PathFindingInfoFactory) BuildPathFindingNodesForCellPosition(geographicMapInterface IBasicGeographicMap, pathFindingInfo *PathFindingInfo, mapArray [][]int, cellPosition IGeographicMapCellPosition) {
         var geographicMapCellPositionFactory IBasicGeographicMapCellPositionFactory = geographicMapInterface.GetGeographicMapCellPositionFactory(); _ = geographicMapCellPositionFactory
-        var cellTypeId int = mapArray[cellPosition.GetRow()][cellPosition.GetColumn()]; _ = cellTypeId
+        var cellTypeId int = int(mapArray[cellPosition.GetRow()][cellPosition.GetColumn()]); _ = cellTypeId
         var geographicMapCellType IGeographicMapCellType = GeographicMapCellTypeFactory_GetInstance().Get(geographicMapInterface.GetCellTypeFromMapCellTypeInt(cellTypeId)); _ = geographicMapCellType
         var raceTrackGeographicMapCellType *RaceTrackGeographicMapCellType = func() *RaceTrackGeographicMapCellType { value := any(geographicMapCellType); if value == nil { var zero *RaceTrackGeographicMapCellType; return zero }; return value.(*RaceTrackGeographicMapCellType) }(); _ = raceTrackGeographicMapCellType
         var allBinaryTiledLayer IAllBinaryTiledLayer = geographicMapInterface.GetAllBinaryTiledLayer(); _ = allBinaryTiledLayer

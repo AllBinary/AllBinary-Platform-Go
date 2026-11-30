@@ -70,7 +70,7 @@ func (this *NullReader) Read(args ...any) int {
             return this.Read_2(Java_Arg[[]rune](args[0]), Java_Arg[int](args[1]), Java_Arg[int](args[2]))
         }
     }
-    panic("No Java overload of NullReader.read for the arguments")
+    return this.Reader.Read(args...)
 }
 
 

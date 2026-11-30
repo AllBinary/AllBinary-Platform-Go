@@ -181,136 +181,52 @@ func (this *ImageToolJFrame) InitComponents() {
         this.GreenJLabel.SetText("Green:")
         this.BlueJLabel.SetText("Blue:")
         this.OkJButton.SetText("OK")
-        this.OkJButton.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *ImageToolJFrame) ActionPerformed(evt *ActionEvent) {
-                this.OkJButtonActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.OkJButton.AddActionListener(NewImageToolJFrame_Anonymous1(this, NewActionListener()))
         var analysisActionJDialogLayout *GroupLayout = NewGroupLayout(this.AnalysisActionJDialog.GetContentPane()); _ = analysisActionJDialogLayout
         this.AnalysisActionJDialog.GetContentPane().SetLayout(analysisActionJDialogLayout)
         analysisActionJDialogLayout.SetHorizontalGroup(analysisActionJDialogLayout.CreateParallelGroup(org_Jdesktop.Layout.GroupLayout.LEADING).Add(analysisActionJDialogLayout.CreateSequentialGroup().AddContainerGap().Add(analysisActionJDialogLayout.CreateParallelGroup(org_Jdesktop.Layout.GroupLayout.LEADING).Add(analysisActionJDialogLayout.CreateSequentialGroup().Add(analysisActionJDialogLayout.CreateParallelGroup(org_Jdesktop.Layout.GroupLayout.LEADING).Add(this.BlueJLabel).Add(this.GreenJLabel).Add(this.RedJLabel).Add(this.ColorRangeJLabel)).Add(29, 29, 29).Add(analysisActionJDialogLayout.CreateParallelGroup(org_Jdesktop.Layout.GroupLayout.LEADING).Add(org_Jdesktop.Layout.GroupLayout.TRAILING, this.MinJLabel, org_Jdesktop.Layout.GroupLayout.DEFAULT_SIZE, 58, Short_MAX_VALUE).Add(analysisActionJDialogLayout.CreateParallelGroup(org_Jdesktop.Layout.GroupLayout.TRAILING, false).Add(org_Jdesktop.Layout.GroupLayout.LEADING, this.MinBlueJTextField).Add(org_Jdesktop.Layout.GroupLayout.LEADING, this.MinGreenJTextField).Add(org_Jdesktop.Layout.GroupLayout.LEADING, this.MinRedJTextField, org_Jdesktop.Layout.GroupLayout.DEFAULT_SIZE, 42, Short_MAX_VALUE).Add(org_Jdesktop.Layout.GroupLayout.LEADING, this.OkJButton))).AddPreferredGap(org_Jdesktop.Layout.LayoutStyle.RELATED).Add(analysisActionJDialogLayout.CreateParallelGroup(org_Jdesktop.Layout.GroupLayout.TRAILING).Add(org_Jdesktop.Layout.GroupLayout.LEADING, analysisActionJDialogLayout.CreateSequentialGroup().Add(analysisActionJDialogLayout.CreateParallelGroup(org_Jdesktop.Layout.GroupLayout.TRAILING, false).Add(org_Jdesktop.Layout.GroupLayout.LEADING, this.MaxRedJTextField).Add(org_Jdesktop.Layout.GroupLayout.LEADING, analysisActionJDialogLayout.CreateSequentialGroup().Add(1, 1, 1).Add(analysisActionJDialogLayout.CreateParallelGroup(org_Jdesktop.Layout.GroupLayout.LEADING).Add(this.MaxBlueJTextField).Add(this.MaxGreenJTextField, org_Jdesktop.Layout.GroupLayout.PREFERRED_SIZE, 43, org_Jdesktop.Layout.GroupLayout.PREFERRED_SIZE)))).AddPreferredGap(org_Jdesktop.Layout.LayoutStyle.RELATED, 17, Short_MAX_VALUE)).Add(org_Jdesktop.Layout.GroupLayout.LEADING, this.MaxJLabel, org_Jdesktop.Layout.GroupLayout.DEFAULT_SIZE, 61, Short_MAX_VALUE)).AddContainerGap()).Add(org_Jdesktop.Layout.GroupLayout.TRAILING, analysisActionJDialogLayout.CreateSequentialGroup().Add(this.TitleJLabel).Add(25, 25, 25)))))
         analysisActionJDialogLayout.SetVerticalGroup(analysisActionJDialogLayout.CreateParallelGroup(org_Jdesktop.Layout.GroupLayout.LEADING).Add(analysisActionJDialogLayout.CreateSequentialGroup().Add(this.TitleJLabel).AddPreferredGap(org_Jdesktop.Layout.LayoutStyle.RELATED).Add(analysisActionJDialogLayout.CreateParallelGroup(org_Jdesktop.Layout.GroupLayout.BASELINE).Add(this.MinJLabel).Add(this.ColorRangeJLabel).Add(this.MaxJLabel)).AddPreferredGap(org_Jdesktop.Layout.LayoutStyle.RELATED).Add(analysisActionJDialogLayout.CreateParallelGroup(org_Jdesktop.Layout.GroupLayout.TRAILING).Add(this.RedJLabel).Add(analysisActionJDialogLayout.CreateParallelGroup(org_Jdesktop.Layout.GroupLayout.BASELINE).Add(this.MinRedJTextField, org_Jdesktop.Layout.GroupLayout.PREFERRED_SIZE, org_Jdesktop.Layout.GroupLayout.DEFAULT_SIZE, org_Jdesktop.Layout.GroupLayout.PREFERRED_SIZE).Add(this.MaxRedJTextField, org_Jdesktop.Layout.GroupLayout.PREFERRED_SIZE, org_Jdesktop.Layout.GroupLayout.DEFAULT_SIZE, org_Jdesktop.Layout.GroupLayout.PREFERRED_SIZE))).AddPreferredGap(org_Jdesktop.Layout.LayoutStyle.RELATED).Add(analysisActionJDialogLayout.CreateParallelGroup(org_Jdesktop.Layout.GroupLayout.TRAILING).Add(this.GreenJLabel).Add(analysisActionJDialogLayout.CreateParallelGroup(org_Jdesktop.Layout.GroupLayout.BASELINE).Add(this.MinGreenJTextField, org_Jdesktop.Layout.GroupLayout.PREFERRED_SIZE, org_Jdesktop.Layout.GroupLayout.DEFAULT_SIZE, org_Jdesktop.Layout.GroupLayout.PREFERRED_SIZE).Add(this.MaxGreenJTextField, org_Jdesktop.Layout.GroupLayout.PREFERRED_SIZE, org_Jdesktop.Layout.GroupLayout.DEFAULT_SIZE, org_Jdesktop.Layout.GroupLayout.PREFERRED_SIZE))).AddPreferredGap(org_Jdesktop.Layout.LayoutStyle.RELATED).Add(analysisActionJDialogLayout.CreateParallelGroup(org_Jdesktop.Layout.GroupLayout.TRAILING).Add(this.BlueJLabel).Add(analysisActionJDialogLayout.CreateParallelGroup(org_Jdesktop.Layout.GroupLayout.BASELINE).Add(this.MinBlueJTextField, org_Jdesktop.Layout.GroupLayout.PREFERRED_SIZE, org_Jdesktop.Layout.GroupLayout.DEFAULT_SIZE, org_Jdesktop.Layout.GroupLayout.PREFERRED_SIZE).Add(this.MaxBlueJTextField, org_Jdesktop.Layout.GroupLayout.PREFERRED_SIZE, org_Jdesktop.Layout.GroupLayout.DEFAULT_SIZE, org_Jdesktop.Layout.GroupLayout.PREFERRED_SIZE))).Add(16, 16, 16).Add(this.OkJButton).AddContainerGap(org_Jdesktop.Layout.GroupLayout.DEFAULT_SIZE, Short_MAX_VALUE)))
-        this.SetDefaultCloseOperation(javax_Swing.WindowConstants.EXIT_ON_CLOSE)
+        this.SetDefaultCloseOperation(WindowConstants_EXIT_ON_CLOSE)
         this.GetContentPane().SetLayout(NewGridLayout(1, 0))
         this.JPanel1.SetLayout(NewGridLayout(1, 0))
         this.GetContentPane().Add(this.JPanel1)
         this.FileJMenu.SetText("File")
-        this.FileJMenu.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *ImageToolJFrame) ActionPerformed(evt *ActionEvent) {
-                this.FileJMenuActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.FileJMenu.AddActionListener(NewImageToolJFrame_Anonymous2(this, NewActionListener()))
         this.OpenImageJMenuItem.SetText("Open")
-        this.OpenImageJMenuItem.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *ImageToolJFrame) ActionPerformed(evt *ActionEvent) {
-                this.OpenImageJMenuItemActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.OpenImageJMenuItem.AddActionListener(NewImageToolJFrame_Anonymous3(this, NewActionListener()))
         this.FileJMenu.Add(this.OpenImageJMenuItem)
         this.MainJMenuBar.Add(this.FileJMenu)
         this.ProcessingJMenu.SetText("Processing")
-        this.ProcessingJMenu.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *ImageToolJFrame) ActionPerformed(evt *ActionEvent) {
-                this.ProcessingJMenuActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.ProcessingJMenu.AddActionListener(NewImageToolJFrame_Anonymous4(this, NewActionListener()))
         this.AnalyzeJMenuItem.SetText("Image Analyze")
-        this.AnalyzeJMenuItem.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *ImageToolJFrame) ActionPerformed(evt *ActionEvent) {
-                this.AnalyzeJMenuItemActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.AnalyzeJMenuItem.AddActionListener(NewImageToolJFrame_Anonymous5(this, NewActionListener()))
         this.ProcessingJMenu.Add(this.AnalyzeJMenuItem)
         this.GenerateMirrorSpriteMenuItem.SetText("Mirror Sprite Generator")
-        this.GenerateMirrorSpriteMenuItem.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *ImageToolJFrame) ActionPerformed(evt *ActionEvent) {
-                this.GenerateMirrorSpriteMenuItemActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.GenerateMirrorSpriteMenuItem.AddActionListener(NewImageToolJFrame_Anonymous6(this, NewActionListener()))
         this.ProcessingJMenu.Add(this.GenerateMirrorSpriteMenuItem)
         this.GenerateRotationSpriteJMenuItem.SetText("Rotation Sprite Generator")
-        this.GenerateRotationSpriteJMenuItem.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *ImageToolJFrame) ActionPerformed(evt *ActionEvent) {
-                this.GenerateRotationSpriteJMenuItemActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.GenerateRotationSpriteJMenuItem.AddActionListener(NewImageToolJFrame_Anonymous7(this, NewActionListener()))
         this.ProcessingJMenu.Add(this.GenerateRotationSpriteJMenuItem)
         this.GenerateSpriteSplitterMenuItem.SetText("Sprite Splitter Generator")
-        this.GenerateSpriteSplitterMenuItem.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *ImageToolJFrame) ActionPerformed(evt *ActionEvent) {
-                this.GenerateSpriteSplitterMenuItemActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.GenerateSpriteSplitterMenuItem.AddActionListener(NewImageToolJFrame_Anonymous8(this, NewActionListener()))
         this.ProcessingJMenu.Add(this.GenerateSpriteSplitterMenuItem)
         this.GenerateRotationMenuItem.SetText("Rotate Image Generator")
-        this.GenerateRotationMenuItem.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *ImageToolJFrame) ActionPerformed(evt *ActionEvent) {
-                this.GenerateRotationMenuItemActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.GenerateRotationMenuItem.AddActionListener(NewImageToolJFrame_Anonymous9(this, NewActionListener()))
         this.ProcessingJMenu.Add(this.GenerateRotationMenuItem)
         this.CreateStripImageJMenuItem.SetText("Multi Image Unifier")
-        this.CreateStripImageJMenuItem.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *ImageToolJFrame) ActionPerformed(evt *ActionEvent) {
-                this.CreateStripImageJMenuItemActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.CreateStripImageJMenuItem.AddActionListener(NewImageToolJFrame_Anonymous10(this, NewActionListener()))
         this.ProcessingJMenu.Add(this.CreateStripImageJMenuItem)
         this.MirrorJMenuItem.SetText("Mirror Image(s)")
-        this.MirrorJMenuItem.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *ImageToolJFrame) ActionPerformed(evt *ActionEvent) {
-                this.MirrorJMenuItemActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.MirrorJMenuItem.AddActionListener(NewImageToolJFrame_Anonymous11(this, NewActionListener()))
         this.ProcessingJMenu.Add(this.MirrorJMenuItem)
         this.ScaleImagesJMenuItem.SetText("Scale Image(s)")
-        this.ScaleImagesJMenuItem.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *ImageToolJFrame) ActionPerformed(evt *ActionEvent) {
-                this.ScaleImagesJMenuItemActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.ScaleImagesJMenuItem.AddActionListener(NewImageToolJFrame_Anonymous12(this, NewActionListener()))
         this.ProcessingJMenu.Add(this.ScaleImagesJMenuItem)
         this.CanvasImagesJMenuItem.SetText("Canvas Image(s)")
-        this.CanvasImagesJMenuItem.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *ImageToolJFrame) ActionPerformed(evt *ActionEvent) {
-                this.CanvasImagesJMenuItemActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.CanvasImagesJMenuItem.AddActionListener(NewImageToolJFrame_Anonymous13(this, NewActionListener()))
         this.ProcessingJMenu.Add(this.CanvasImagesJMenuItem)
         this.CreateIconImagesJMenuItem.SetText("Create Icon Image(s)")
-        this.CreateIconImagesJMenuItem.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *ImageToolJFrame) ActionPerformed(evt *ActionEvent) {
-                this.CreateIconsJMenuItemActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.CreateIconImagesJMenuItem.AddActionListener(NewImageToolJFrame_Anonymous14(this, NewActionListener()))
         this.ProcessingJMenu.Add(this.CreateIconImagesJMenuItem)
         this.MainJMenuBar.Add(this.ProcessingJMenu)
         this.SetJMenuBar(this.MainJMenuBar)
@@ -394,37 +310,7 @@ func (this *ImageToolJFrame) OnFiles(files []*File) {
                 }
             }()
             this.LogUtil.PutF("Reading " + fmt.Sprint(len(files)) + " files.", this, "onFiles")
-            Arrays_Sort(files, /* Java anonymous class body: implement it as a named type
-                
-
-            func (this *ImageToolJFrame) Compare(file1 *File, file2 *File) int {
-                    var fileNameIndexValue1 int = this.ExtractIndexNumberIfAnyFromFileName(file1.GetName()); _ = fileNameIndexValue1
-                    var fileNameIndexValue2 int = this.ExtractIndexNumberIfAnyFromFileName(file2.GetName()); _ = fileNameIndexValue2
-                    return fileNameIndexValue1 - fileNameIndexValue2
-            }
-                
-
-            func (this *ImageToolJFrame) ExtractIndexNumberIfAnyFromFileName(name string) int {
-                    var i int = 0; _ = i
-                    if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 int) {
-                        defer func() {
-                            if recovered := recover(); recovered != nil {
-                                e := Java_ToError(recovered)
-                                _ = e
-                        i = 0
-                            }
-                        }()
-                        var start int = strings.LastIndex(name, string('_')) + 1; _ = start
-                        var end int = strings.LastIndex(name, string('.')); _ = end
-                        var number string = name[start:end]; _ = number
-                        i = Java_ParseInt(number)
-                        return
-                    }(); tryControl1 == 1 {
-                        return tryResult1
-                    }
-                    return i
-            }
-*/ NewComparator())
+            Arrays_Sort(files, NewImageToolJFrame_Anonymous15(this))
             var bufferedImageArray []*BufferedImage = make([]*BufferedImage, len(files)); _ = bufferedImageArray
             for index := int(0); index < len(files); index++ {
                 bufferedImageArray[index] = ImageIO_Read(files[index])
@@ -712,4 +598,312 @@ func (this *ImageToolJFrame) GetMinRedJTextField() *JTextField {
 func (this *ImageToolJFrame) SetMinRedJTextField(minRedJTextField *JTextField) {
         this.MinRedJTextField = this.MinRedJTextField
 }
+
+// Java anonymous class body: new ActionListener() { ... }
+type ImageToolJFrame_Anonymous1 struct {
+    ActionListener
+    Outer *ImageToolJFrame
+}
+
+func NewImageToolJFrame_Anonymous1(outer *ImageToolJFrame, base *ActionListener) *ImageToolJFrame_Anonymous1 {
+    this := &ImageToolJFrame_Anonymous1{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *ImageToolJFrame_Anonymous1) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.OkJButtonActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type ImageToolJFrame_Anonymous2 struct {
+    ActionListener
+    Outer *ImageToolJFrame
+}
+
+func NewImageToolJFrame_Anonymous2(outer *ImageToolJFrame, base *ActionListener) *ImageToolJFrame_Anonymous2 {
+    this := &ImageToolJFrame_Anonymous2{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *ImageToolJFrame_Anonymous2) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.FileJMenuActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type ImageToolJFrame_Anonymous3 struct {
+    ActionListener
+    Outer *ImageToolJFrame
+}
+
+func NewImageToolJFrame_Anonymous3(outer *ImageToolJFrame, base *ActionListener) *ImageToolJFrame_Anonymous3 {
+    this := &ImageToolJFrame_Anonymous3{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *ImageToolJFrame_Anonymous3) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.OpenImageJMenuItemActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type ImageToolJFrame_Anonymous4 struct {
+    ActionListener
+    Outer *ImageToolJFrame
+}
+
+func NewImageToolJFrame_Anonymous4(outer *ImageToolJFrame, base *ActionListener) *ImageToolJFrame_Anonymous4 {
+    this := &ImageToolJFrame_Anonymous4{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *ImageToolJFrame_Anonymous4) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.ProcessingJMenuActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type ImageToolJFrame_Anonymous5 struct {
+    ActionListener
+    Outer *ImageToolJFrame
+}
+
+func NewImageToolJFrame_Anonymous5(outer *ImageToolJFrame, base *ActionListener) *ImageToolJFrame_Anonymous5 {
+    this := &ImageToolJFrame_Anonymous5{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *ImageToolJFrame_Anonymous5) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.AnalyzeJMenuItemActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type ImageToolJFrame_Anonymous6 struct {
+    ActionListener
+    Outer *ImageToolJFrame
+}
+
+func NewImageToolJFrame_Anonymous6(outer *ImageToolJFrame, base *ActionListener) *ImageToolJFrame_Anonymous6 {
+    this := &ImageToolJFrame_Anonymous6{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *ImageToolJFrame_Anonymous6) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.GenerateMirrorSpriteMenuItemActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type ImageToolJFrame_Anonymous7 struct {
+    ActionListener
+    Outer *ImageToolJFrame
+}
+
+func NewImageToolJFrame_Anonymous7(outer *ImageToolJFrame, base *ActionListener) *ImageToolJFrame_Anonymous7 {
+    this := &ImageToolJFrame_Anonymous7{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *ImageToolJFrame_Anonymous7) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.GenerateRotationSpriteJMenuItemActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type ImageToolJFrame_Anonymous8 struct {
+    ActionListener
+    Outer *ImageToolJFrame
+}
+
+func NewImageToolJFrame_Anonymous8(outer *ImageToolJFrame, base *ActionListener) *ImageToolJFrame_Anonymous8 {
+    this := &ImageToolJFrame_Anonymous8{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *ImageToolJFrame_Anonymous8) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.GenerateSpriteSplitterMenuItemActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type ImageToolJFrame_Anonymous9 struct {
+    ActionListener
+    Outer *ImageToolJFrame
+}
+
+func NewImageToolJFrame_Anonymous9(outer *ImageToolJFrame, base *ActionListener) *ImageToolJFrame_Anonymous9 {
+    this := &ImageToolJFrame_Anonymous9{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *ImageToolJFrame_Anonymous9) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.GenerateRotationMenuItemActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type ImageToolJFrame_Anonymous10 struct {
+    ActionListener
+    Outer *ImageToolJFrame
+}
+
+func NewImageToolJFrame_Anonymous10(outer *ImageToolJFrame, base *ActionListener) *ImageToolJFrame_Anonymous10 {
+    this := &ImageToolJFrame_Anonymous10{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *ImageToolJFrame_Anonymous10) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.CreateStripImageJMenuItemActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type ImageToolJFrame_Anonymous11 struct {
+    ActionListener
+    Outer *ImageToolJFrame
+}
+
+func NewImageToolJFrame_Anonymous11(outer *ImageToolJFrame, base *ActionListener) *ImageToolJFrame_Anonymous11 {
+    this := &ImageToolJFrame_Anonymous11{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *ImageToolJFrame_Anonymous11) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.MirrorJMenuItemActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type ImageToolJFrame_Anonymous12 struct {
+    ActionListener
+    Outer *ImageToolJFrame
+}
+
+func NewImageToolJFrame_Anonymous12(outer *ImageToolJFrame, base *ActionListener) *ImageToolJFrame_Anonymous12 {
+    this := &ImageToolJFrame_Anonymous12{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *ImageToolJFrame_Anonymous12) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.ScaleImagesJMenuItemActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type ImageToolJFrame_Anonymous13 struct {
+    ActionListener
+    Outer *ImageToolJFrame
+}
+
+func NewImageToolJFrame_Anonymous13(outer *ImageToolJFrame, base *ActionListener) *ImageToolJFrame_Anonymous13 {
+    this := &ImageToolJFrame_Anonymous13{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *ImageToolJFrame_Anonymous13) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.CanvasImagesJMenuItemActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type ImageToolJFrame_Anonymous14 struct {
+    ActionListener
+    Outer *ImageToolJFrame
+}
+
+func NewImageToolJFrame_Anonymous14(outer *ImageToolJFrame, base *ActionListener) *ImageToolJFrame_Anonymous14 {
+    this := &ImageToolJFrame_Anonymous14{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *ImageToolJFrame_Anonymous14) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.CreateIconsJMenuItemActionPerformed(evt)
+        }
+
+// Java anonymous class body: new Comparator() { ... }
+type ImageToolJFrame_Anonymous15 struct {
+    Outer *ImageToolJFrame
+}
+
+func NewImageToolJFrame_Anonymous15(outer *ImageToolJFrame) *ImageToolJFrame_Anonymous15 {
+    this := &ImageToolJFrame_Anonymous15{}
+    this.Outer = outer
+    return this
+}
+
+            func (jself *ImageToolJFrame_Anonymous15) Compare(file1 *File, file2 *File) int {
+                this := jself.Outer
+                _ = this
+                    var fileNameIndexValue1 int = this.ExtractIndexNumberIfAnyFromFileName(file1.GetName()); _ = fileNameIndexValue1
+                    var fileNameIndexValue2 int = this.ExtractIndexNumberIfAnyFromFileName(file2.GetName()); _ = fileNameIndexValue2
+                    return fileNameIndexValue1 - fileNameIndexValue2
+            }
+
+            func (jself *ImageToolJFrame_Anonymous15) ExtractIndexNumberIfAnyFromFileName(name string) int {
+                this := jself.Outer
+                _ = this
+                    var i int = 0; _ = i
+                    if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 int) {
+                        defer func() {
+                            if recovered := recover(); recovered != nil {
+                                e := Java_ToError(recovered)
+                                _ = e
+                        i = 0
+                            }
+                        }()
+                        var start int = strings.LastIndex(name, string('_')) + 1; _ = start
+                        var end int = strings.LastIndex(name, string('.')); _ = end
+                        var number string = name[start:end]; _ = number
+                        i = Java_ParseInt(number)
+                        return
+                    }(); tryControl1 == 1 {
+                        return tryResult1
+                    }
+                    return i
+            }
 

@@ -102,12 +102,12 @@ func NewOpenGLESImage(image IImage, bitmapFactory IPlatformBitmapBaseFactory, te
 
 
 func (this *OpenGLESImage) GetHeight() int {
-        return int((float32(this.OpenGLBitmap.GetHeight()) * this.OpenGLESImageProperties.ScaleY2))
+        return int((this.OpenGLBitmap.GetHeight() * this.OpenGLESImageProperties.ScaleY2))
 }
 
 
 func (this *OpenGLESImage) GetWidth() int {
-        return int((float32(this.OpenGLBitmap.GetWidth()) * this.OpenGLESImageProperties.ScaleX2))
+        return int((this.OpenGLBitmap.GetWidth() * this.OpenGLESImageProperties.ScaleX2))
 }
 
 

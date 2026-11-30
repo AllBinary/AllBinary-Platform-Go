@@ -61,5 +61,6 @@ func (this *HealthBarFactory) GetInstance(layerInterface IAllBinaryLayer, health
         } else {
             return NewHealthBar(layerInterface, healthInterface, NewHealthBarTwodAnimation(layerInterface, location), direction)
         }
+    panic("unreachable")
 }
 

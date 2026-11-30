@@ -137,6 +137,7 @@ func (this *AndroidGameStatistics) ToString() string {
         } else {
             return this.NOT
         }
+    panic("unreachable")
 }
 
 func (this *AndroidGameStatistics) String() string {

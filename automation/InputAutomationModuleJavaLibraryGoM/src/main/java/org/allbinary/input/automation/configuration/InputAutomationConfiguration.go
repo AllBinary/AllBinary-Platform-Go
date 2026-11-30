@@ -88,7 +88,7 @@ func (this *InputAutomationConfiguration) GetInputAutomationModuleConfigurationL
 
 // throws Exception
 func (this *InputAutomationConfiguration) Save() {
-        var document *Document = DomDocumentHelper_Create(); _ = document
+        var document Document = DomDocumentHelper_Create(); _ = document
         var file *File = NewFile(InputAutomationConfiguration_FILENAME); _ = file
         FileUtil_GetInstance().Copy(NewAbPath(file.GetAbsolutePath(), StringUtil_GetInstance().EMPTY_STRING), NewAbPath(fmt.Sprint(file.GetAbsolutePath()) + ".bak.xml", StringUtil_GetInstance().EMPTY_STRING))
         var jaxbContext *JAXBContext = JAXBContext_NewInstance(reflect.TypeOf((*InputAutomationConfiguration)(nil)).Elem()); _ = jaxbContext

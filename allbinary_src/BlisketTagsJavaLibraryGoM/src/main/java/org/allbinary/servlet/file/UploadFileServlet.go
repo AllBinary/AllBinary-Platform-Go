@@ -75,7 +75,7 @@ func (this *UploadFileServlet) ProcessRequest(request *HttpServletRequest, respo
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "processRequest()", e)
             }
             isError = true
@@ -126,14 +126,14 @@ func (this *UploadFileServlet) SaveFile(filePath string) {
                 fileOutputStream.Close()
             }
             }()
-            var fileItem *FileItem = func() *FileItem { value := any(this.RequestHashMap.Get(FileUploadData_GetInstance().FILE_DATA)); if value == nil { var zero *FileItem; return zero }; return value.(*FileItem) }(); _ = fileItem
+            var fileItem FileItem = func() FileItem { value := any(this.RequestHashMap.Get(FileUploadData_GetInstance().FILE_DATA)); if value == nil { var zero FileItem; return zero }; return value.(FileItem) }(); _ = fileItem
             if fileItem != nil && fileItem.GetSize() > 1 {
                 this.FileName = HttpRequestUtil_GetInstance().GenerateFileName(fileItem.GetName())
                 if strings.HasSuffix(filePath, "/") || strings.HasSuffix(filePath, "\\") {
                     filePath = filePath + this.FileName
                 }
                 var file *AbFile = AbFile_CreateAbFile(URLGLOBALS_GetWebappPath() + filePath); _ = file
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTPREQUEST) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().HTTPREQUEST) {
                     var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                     stringBuffer.Append("Uploaded File: ")
                     stringBuffer.Append(this.FileName)

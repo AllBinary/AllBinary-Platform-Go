@@ -71,5 +71,6 @@ func (this *LimitCommandsVisitor) Visit(anyType any) any {
         } else {
             return booleanFactory.FALSE
         }
+    panic("unreachable")
 }
 

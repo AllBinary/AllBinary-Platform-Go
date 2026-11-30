@@ -45,7 +45,7 @@ var _ = unicode.IsDigit
 //ImageCacheOpenGLESJavaLibrary
 type OpenGLImageCache struct {
     ImageCache
-    ImageCache IImageCache
+    ImageCacheField IImageCache
     PreResourceImageUtil *PreResourceImageUtil
     Gl GL10
     Lock *SynchObject
@@ -55,7 +55,7 @@ type OpenGLImageCache struct {
 
 
 func (this *OpenGLImageCache) initFields() {
-    this.ImageCache = ImageCacheFactory_GetInstance()
+    this.ImageCacheField = ImageCacheFactory_GetInstance()
     this.PreResourceImageUtil = PreResourceImageUtil_GetInstance()
     this.Gl = NullGL10_NULL_GL10
     this.Lock = NewSynchObject()
@@ -102,7 +102,7 @@ func (this *OpenGLImageCache) CreateImage(caller string, width int, height int) 
         }
         width = textureSize
         height = textureSize
-        var image2 IImage = this.ImageCache.Get(caller, width, height); _ = image2
+        var image2 IImage = this.ImageCacheField.Get(caller, width, height); _ = image2
         var image IImage = this.PreResourceImageUtil.Encapsulate(image2); _ = image
         { // synchronized (this.Lock)
             if image != NullImage_NULL_IMAGE {
@@ -115,7 +115,7 @@ func (this *OpenGLImageCache) CreateImage(caller string, width int, height int) 
 
 // throws Exception
 func (this *OpenGLImageCache) CreateImageFromInputStream(key any, inputStream IInputStream) IImage {
-        var cachedImage IImage = this.ImageCache.GetWithKey(key); _ = cachedImage
+        var cachedImage IImage = this.ImageCacheField.GetWithKey(key); _ = cachedImage
         var image IImage = this.PreResourceImageUtil.Encapsulate(cachedImage); _ = image
         { // synchronized (this.Lock)
             if image != NullImage_NULL_IMAGE {

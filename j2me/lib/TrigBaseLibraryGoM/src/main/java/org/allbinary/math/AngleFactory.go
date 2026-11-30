@@ -63,7 +63,7 @@ func (this *AngleFactory) initFields() {
     this.TOTAL_ANGLE = 360
     this.QUARTER_TOTAL_ANGLE = 90
     this.AngleArray = make([]IAngle, int(this.TOTAL_ANGLE))
-    this.NEGATIVE_ONE = int16(-1)
+    this.NEGATIVE_ONE = int16(Java_Int(-1))
     this.NOT_ANGLE = NewNamedAngle(this.NEGATIVE_ONE, CommonStrings_GetInstance().EMPTY)
     
     
@@ -83,22 +83,22 @@ func NewAngleFactory() *AngleFactory {
     this.initFields()
         var commonPhoneStrings *CommonPhoneStrings = CommonPhoneStrings_GetInstance(); _ = commonPhoneStrings
         var total int16 = int16(len(this.AngleArray)); _ = total
-        this.UP = NewNamedAngle(int16(0), commonPhoneStrings.UP)
+        this.UP = NewNamedAngle(int16(Java_Int(0)), commonPhoneStrings.UP)
         this.AngleArray[0] = this.UP
         for index := int(1); index < 90; index++ {
             this.AngleArray[index] = NewAngle(int16(index))
         }
-        this.RIGHT = NewNamedAngle(int16(90), commonPhoneStrings.RIGHT)
+        this.RIGHT = NewNamedAngle(int16(Java_Int(90)), commonPhoneStrings.RIGHT)
         this.AngleArray[90] = this.RIGHT
         for index := int(91); index < 180; index++ {
             this.AngleArray[index] = NewAngle(int16(index))
         }
-        this.DOWN = NewNamedAngle(int16(180), commonPhoneStrings.DOWN)
+        this.DOWN = NewNamedAngle(int16(Java_Int(180)), commonPhoneStrings.DOWN)
         this.AngleArray[180] = this.DOWN
         for index := int(181); index < 270; index++ {
             this.AngleArray[index] = NewAngle(int16(index))
         }
-        this.LEFT = NewNamedAngle(int16(270), commonPhoneStrings.LEFT)
+        this.LEFT = NewNamedAngle(int16(Java_Int(270)), commonPhoneStrings.LEFT)
         this.AngleArray[270] = this.LEFT
         for index := int(271); index < int(total); index++ {
             this.AngleArray[index] = NewAngle(int16(index))

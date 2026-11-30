@@ -69,13 +69,13 @@ func (this *PaymentGatewayInterfaceFactory) GetInstance_1(httpServletRequest *Ht
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PAYMENTERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PAYMENTERROR) {
                 this.LogUtil.Put(commonStrings.EXCEPTION, this, "getInstance(HttpServletRequest)", e)
             }
             panic(e)
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PAYMENT) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PAYMENT) {
                 this.LogUtil.PutF("Getting", this, commonStrings.GET_INSTANCE)
             }
             tryControl1, tryResult1 = 1, this.GetInstance(NewRequestParams(httpServletRequest).ToHashMap()); return
@@ -84,6 +84,7 @@ func (this *PaymentGatewayInterfaceFactory) GetInstance_1(httpServletRequest *Ht
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 // Java overloads of PaymentGatewayInterfaceFactory.getInstance
@@ -119,7 +120,7 @@ func (this *PaymentGatewayInterfaceFactory) GetInstance_3(hashMap *HashMap) Paym
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PAYMENTERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PAYMENTERROR) {
                 this.LogUtil.Put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
             }
             panic(e)
@@ -127,7 +128,7 @@ func (this *PaymentGatewayInterfaceFactory) GetInstance_3(hashMap *HashMap) Paym
             }()
             var gatewayName string = func() string { value := any(hashMap.Get(fmt.Sprint(PaymentGatewayData_NAME))); if value == nil { var zero string; return zero }; return value.(string) }(); _ = gatewayName
             var paymentType *BasicPaymentType = BasicPaymentTypeUtil_GetInstance().Get(gatewayName); _ = paymentType
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PAYMENT) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PAYMENT) {
                 this.LogUtil.PutF("Getting PaymentGatewayInterface for PaymentType: " + paymentType.GetName() + " with: " + fmt.Sprint(hashMap), this, commonStrings.GET_INSTANCE)
             }
             var paymentGatewayInterfaceFactoryInterface PaymentGatewayInterfaceFactoryInterface = paymentType.GetPaymentGatewayInterfaceFactoryInterface(); _ = paymentGatewayInterfaceFactoryInterface
@@ -137,5 +138,6 @@ func (this *PaymentGatewayInterfaceFactory) GetInstance_3(hashMap *HashMap) Paym
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

@@ -50,7 +50,7 @@ type SimpleStateTaxModule struct {
     ALL string
     STATETAXPATH string
     STATETAXFILE string
-    Document *Document
+    Document Document
 }
 
 // Implements TaxModuleInterface
@@ -79,25 +79,25 @@ func NewSimpleStateTaxModule() *SimpleStateTaxModule {
 func (this *SimpleStateTaxModule) GetTaxRate(streetAddress *StreetAddress, storeFrontInterface StoreFrontInterface) float32 {
         this.StreetAddress = streetAddress
         this.StoreFrontInterface = storeFrontInterface
-        var fileAbPath IAbPath = NewAbPath(URLGLOBALS_GetMainPath() + fmt.Sprint(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH) + this.StoreFrontInterface.GetName() + this.STATETAXPATH, this.STATETAXFILE); _ = fileAbPath
+        var fileAbPath IAbPath = NewAbPath(URLGLOBALS_GetMainPath() + FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH + this.StoreFrontInterface.GetName() + this.STATETAXPATH, this.STATETAXFILE); _ = fileAbPath
         var data string = NewCryptFileReader(TransformInfoObjectConfigData_GetInstance().UNCRYPTED_EXTENSION, TransformInfoObjectConfigData_GetInstance().ENCRYPTED_EXTENSION).Get(fileAbPath); _ = data
         this.Document = DomDocumentHelper_Create(data)
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAX) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAX) {
             this.LogUtil.PutF("Tax Doc: " + XmlDocumentHelper_ToString(this.Document), this, "getTaxRate")
         }
         var state string = this.StreetAddress.GetState(); _ = state
         var country string = this.StreetAddress.GetCountry(); _ = country
         state = strings.ToUpper(state)
-        var nodeList *NodeList = this.Document.GetElementsByTagName(TaxData_NAME); _ = nodeList
+        var nodeList NodeList = this.Document.GetElementsByTagName(TaxData_NAME); _ = nodeList
         for index := int(0); index < nodeList.GetLength(); index++ {
-            var node *Node = nodeList.Item(index); _ = node
-            var taxNodeChildren *NodeList = node.GetChildNodes(); _ = taxNodeChildren
-            var streetAddressNode *Node = DomSearchHelper_GetNode(StreetAddressData_NAME, taxNodeChildren); _ = streetAddressNode
+            var node Node = nodeList.Item(index); _ = node
+            var taxNodeChildren NodeList = node.GetChildNodes(); _ = taxNodeChildren
+            var streetAddressNode Node = DomSearchHelper_GetNode(StreetAddressData_NAME, taxNodeChildren); _ = streetAddressNode
             var taxableStreetAddress *StreetAddress = NewStreetAddress(streetAddressNode); _ = taxableStreetAddress
             var stringValidationUtil *StringValidationUtil = StringValidationUtil_GetInstance(); _ = stringValidationUtil
             if !stringValidationUtil.IsEmpty(country) && !stringValidationUtil.IsEmpty(taxableStreetAddress.GetCountry()) && strings.Compare(country, taxableStreetAddress.GetCountry()) == 0 {
                 if state != "" && taxableStreetAddress.GetState() != "" && strings.Compare(state, taxableStreetAddress.GetState()) == 0 {
-                    var rateNode *Node = DomSearchHelper_GetNode(TaxData_RATE, taxNodeChildren); _ = rateNode
+                    var rateNode Node = DomSearchHelper_GetNode(TaxData_RATE, taxNodeChildren); _ = rateNode
                     var taxRate string = DomNodeHelper_GetTextNodeValue(rateNode); _ = taxRate
                     var taxRateFloat float32 = float32(float64(float32(Java_ParseFloat(taxRate))) * .01); _ = taxRateFloat
                     return taxRateFloat
@@ -114,7 +114,7 @@ func (this *SimpleStateTaxModule) IsValid(streetAddress *StreetAddress, storeFro
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to validate", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -122,27 +122,27 @@ func (this *SimpleStateTaxModule) IsValid(streetAddress *StreetAddress, storeFro
             }()
             this.StreetAddress = streetAddress
             this.StoreFrontInterface = storeFrontInterface
-            var fileAbPath IAbPath = NewAbPath(URLGLOBALS_GetMainPath() + fmt.Sprint(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH) + this.StoreFrontInterface.GetName() + this.STATETAXPATH, this.STATETAXFILE); _ = fileAbPath
+            var fileAbPath IAbPath = NewAbPath(URLGLOBALS_GetMainPath() + FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH + this.StoreFrontInterface.GetName() + this.STATETAXPATH, this.STATETAXFILE); _ = fileAbPath
             var data string = NewCryptFileReader(TransformInfoObjectConfigData_GetInstance().UNCRYPTED_EXTENSION, TransformInfoObjectConfigData_GetInstance().ENCRYPTED_EXTENSION).Get(fileAbPath); _ = data
             this.Document = DomDocumentHelper_Create(data)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAX) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAX) {
                 this.LogUtil.PutF("Tax Doc: " + XmlDocumentHelper_ToString(this.Document), this, this.CommonStrings.IS_VALID)
             }
             var country string = this.StreetAddress.GetCountry(); _ = country
-            var rootNode *Node = this.Document.GetElementsByTagName(TransformInfoObjectConfigData_GetInstance().NAME).Item(0); _ = rootNode
-            var nodeList *NodeList = this.Document.GetElementsByTagName(TaxData_NAME); _ = nodeList
+            var rootNode Node = this.Document.GetElementsByTagName(TransformInfoObjectConfigData_GetInstance().NAME).Item(0); _ = rootNode
+            var nodeList NodeList = this.Document.GetElementsByTagName(TaxData_NAME); _ = nodeList
             for index := int(0); index < nodeList.GetLength(); index++ {
-                var node *Node = nodeList.Item(index); _ = node
-                var taxNodeChildren *NodeList = node.GetChildNodes(); _ = taxNodeChildren
-                var streetAddressNode *Node = DomSearchHelper_GetNode(StreetAddressData_NAME, taxNodeChildren); _ = streetAddressNode
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAX) {
+                var node Node = nodeList.Item(index); _ = node
+                var taxNodeChildren NodeList = node.GetChildNodes(); _ = taxNodeChildren
+                var streetAddressNode Node = DomSearchHelper_GetNode(StreetAddressData_NAME, taxNodeChildren); _ = streetAddressNode
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAX) {
                     var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                     stringBuffer.Append("StreetAddress Node: ")
                     stringBuffer.Append(streetAddressNode.GetNodeName())
                     stringBuffer.Append(" Value: ")
                     stringBuffer.Append(streetAddressNode.GetNodeValue())
                     stringBuffer.Append(" Number Of Children: ")
-                    stringBuffer.Appendint(int(streetAddressNode.GetChildNodes().GetLength()))
+                    stringBuffer.Appendint(streetAddressNode.GetChildNodes().GetLength())
                     this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, this.CommonStrings.IS_VALID)
                 }
                 var taxableStreetAddress *StreetAddress = NewStreetAddress(streetAddressNode); _ = taxableStreetAddress
@@ -163,5 +163,6 @@ func (this *SimpleStateTaxModule) IsValid(streetAddress *StreetAddress, storeFro
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

@@ -67,8 +67,8 @@ func (this *GenericProfileActionScript) initFields() {
 // Java overloads of new GenericProfileActionScript
 func NewGenericProfileActionScript(args ...any) *GenericProfileActionScript {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 2 && Java_IsArg[*GenericProfileActionJPanel](args[0], pass) && Java_IsArg[*Node](args[1], pass) {
-            return NewGenericProfileActionScript_1(Java_Arg[*GenericProfileActionJPanel](args[0]), Java_Arg[*Node](args[1]))
+        if len(args) == 2 && Java_IsArg[*GenericProfileActionJPanel](args[0], pass) && Java_IsArg[Node](args[1], pass) {
+            return NewGenericProfileActionScript_1(Java_Arg[*GenericProfileActionJPanel](args[0]), Java_Arg[Node](args[1]))
         }
         if len(args) == 1 && Java_IsArg[*GenericProfileActionJPanel](args[0], pass) {
             return NewGenericProfileActionScript_2(Java_Arg[*GenericProfileActionJPanel](args[0]))
@@ -76,18 +76,18 @@ func NewGenericProfileActionScript(args ...any) *GenericProfileActionScript {
     }
     panic("No Java overload of new GenericProfileActionScript for the arguments")
 }
-func NewGenericProfileActionScript_1(genericProfileActionJPanel *GenericProfileActionJPanel, node *Node) *GenericProfileActionScript {
+func NewGenericProfileActionScript_1(genericProfileActionJPanel *GenericProfileActionJPanel, node Node) *GenericProfileActionScript {
     this := &GenericProfileActionScript{}
         this.DefaultMutableTreeNode = *NewDefaultMutableTreeNode(GenericProfileActionScript_NAME)
         this.initFields()
         this.GenericProfileActionJPanel = genericProfileActionJPanel
         this.SetProfileActionConditionInterfaceVector(NewBasicArrayListD())
-        var actionScriptNode *Node = DomSearchHelper_GetNode(GenericProfileActionData_SCRIPT, node.GetChildNodes()); _ = actionScriptNode
+        var actionScriptNode Node = DomSearchHelper_GetNode(GenericProfileActionData_SCRIPT, node.GetChildNodes()); _ = actionScriptNode
         if actionScriptNode != nil {
-            var nodeList *NodeList = actionScriptNode.GetChildNodes(); _ = nodeList
+            var nodeList NodeList = actionScriptNode.GetChildNodes(); _ = nodeList
             for index := int(0); index < nodeList.GetLength(); index++ {
-                var actionConditionNode *Node = nodeList.Item(index); _ = actionConditionNode
-                if actionConditionNode.GetNodeType() == Node_ELEMENT_NODE {
+                var actionConditionNode Node = nodeList.Item(index); _ = actionConditionNode
+                if int(actionConditionNode.GetNodeType()) == int(Node_ELEMENT_NODE) {
                     this.AddCondition(ProfileActionScriptConditionFactory_GetInstance(actionConditionNode))
                 }
             }
@@ -140,8 +140,8 @@ func (this *GenericProfileActionScript) SetProfileActionConditionInterfaceVector
 
 
 // throws Exception
-func (this *GenericProfileActionScript) ToXmlNode(document *Document) *Node {
-        var node *Node = document.CreateElement(GenericProfileActionData_SCRIPT); _ = node
+func (this *GenericProfileActionScript) ToXmlNode(document Document) Node {
+        var node Node = document.CreateElement(GenericProfileActionData_SCRIPT); _ = node
         var vector IBasicArrayList = this.GetProfileActionConditionInterfaceVector(); _ = vector
         var size int = vector.Size(); _ = size
         for index := int(0); index < size; index++ {

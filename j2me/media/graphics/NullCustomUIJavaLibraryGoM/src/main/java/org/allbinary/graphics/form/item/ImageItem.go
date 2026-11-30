@@ -31,15 +31,6 @@ var _ = unicode.IsDigit
 type ImageItem struct {
 }
 
-// The Java class ImageItem has subclasses so its variables are this interface
-type IImageItem interface {
-    ImageItem_() *ImageItem
-}
-
-func (this *ImageItem) ImageItem_() *ImageItem {
-    return this
-}
-
 
 func NewImageItem() *ImageItem {
     this := &ImageItem{}

@@ -71,9 +71,9 @@ func (this *JarUtil) Show() {
             fmt.Println(ex)
                 }
             }()
-            var conn *URLConnection = this.JarURL.OpenConnection(); _ = conn
+            var conn IURLConnection = this.JarURL.OpenConnection(); _ = conn
             var jis *JarInputStream = NewJarInputStream(conn.GetInputStream()); _ = jis
-            for true {
+            for {
                 var entry *JarEntry = jis.GetNextJarEntry(); _ = entry
                 if entry != nil {
                     if !entry.IsDirectory() {

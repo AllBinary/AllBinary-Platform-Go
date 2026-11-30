@@ -121,14 +121,14 @@ func (this *AbSqlTableUtil) GetOutputStream(backupPath string, tableName string)
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGERROR) {
                 this.LogUtil.Put("Create File", this, this.METHOD_GET_OUTPUT_STREAM, e)
             }
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
             var fileName string = tableName + this.EXTENSION; _ = fileName
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.PutF(this.SAVING + tableName, this, this.METHOD_GET_OUTPUT_STREAM)
             }
             var backupFilePath IAbPath = NewAbPath(backupPath, fileName); _ = backupFilePath
@@ -145,6 +145,7 @@ func (this *AbSqlTableUtil) GetOutputStream(backupPath string, tableName string)
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -155,7 +156,7 @@ func (this *AbSqlTableUtil) BackupFile(path IAbPath, backupPath string, tableNam
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.METHOD_BACKUP_FILE, e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -170,7 +171,7 @@ func (this *AbSqlTableUtil) BackupFile(path IAbPath, backupPath string, tableNam
             stringBuffer.Append(AbPathData_GetInstance().SEPARATOR)
             stringBuffer.Append(time)
             var backupAbPath IAbPath = NewAbPath(fmt.Sprint(stringBuffer)); _ = backupAbPath
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 stringBuffer.Delete(0, stringBuffer.Length())
                 stringBuffer.Append(this.SAVING_BACKUP_PATH)
                 stringBuffer.Append(backupAbPath.ToFileSystemString())
@@ -188,6 +189,7 @@ func (this *AbSqlTableUtil) BackupFile(path IAbPath, backupPath string, tableNam
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -221,24 +223,24 @@ func (this *AbSqlTableUtil) BackupTable(abSqlTable IAbSqlTable) string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGERROR) {
                 this.LogUtil.Put("Backup Table Failed\nSQL Statement", this, this.METHOD_BACKUP_TABLE, e)
             }
             tryControl1, tryResult1 = 1, this.TABLE_LABEL + tableName + " Backup Failed"; return
                 }
             }()
             var count int = 0; _ = count
-            var sqlStatement string = fmt.Sprint(this.SqlStrings.SELECT_ALL_FROM) + tableName; _ = sqlStatement
-            var path string = org_Allbinary.Globals.URLGLOBALS.GetMainPath() + PATH_GLOBALS_GetInstance().BACKUP_PATH; _ = path
+            var sqlStatement string = this.SqlStrings.SELECT_ALL_FROM + tableName; _ = sqlStatement
+            var path string = URLGLOBALS_GetMainPath() + PATH_GLOBALS_GetInstance().BACKUP_PATH; _ = path
             if !Directory_Create(NewAbPath(path)) {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                     this.LogUtil.PutF(this.ERROR_CREATING + path, this, this.METHOD_BACKUP_TABLE)
                 }
             }
             var rset *ResultSet = abSqlTable.ExecuteSQLStatement(sqlStatement); _ = rset
             var rsmd *ResultSetMetaData = rset.GetMetaData(); _ = rsmd
             var colNum int = rsmd.GetColumnCount(); _ = colNum
-            var QUERY_START string = fmt.Sprint(&strings.Builder{}.Append(this.SqlStrings.INSERT_INTO).Append(tableName).Append(this.SqlStrings.VALUES)); _ = QUERY_START
+            var QUERY_START string = Java_StringBuilderAppend(Java_StringBuilderAppend(Java_StringBuilderAppend(&strings.Builder{}, this.SqlStrings.INSERT_INTO), tableName), this.SqlStrings.VALUES).String(); _ = QUERY_START
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             var outputStream IOutputStream = this.GetOutputStream(path, tableName); _ = outputStream
             for rset.Next() {
@@ -252,7 +254,7 @@ func (this *AbSqlTableUtil) BackupTable(abSqlTable IAbSqlTable) string {
                 stringBuffer.Append(rset.GetString(colNum))
                 stringBuffer.Append(this.END)
                 var sqlStatementLine string = fmt.Sprint(stringBuffer); _ = sqlStatementLine
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                     this.LogUtil.PutF(this.APPENDING + sqlStatementLine, this, this.METHOD_BACKUP_TABLE)
                 }
                 outputStream.Write(Java_GetBytes(sqlStatementLine))
@@ -264,6 +266,7 @@ func (this *AbSqlTableUtil) BackupTable(abSqlTable IAbSqlTable) string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -275,7 +278,7 @@ func (this *AbSqlTableUtil) RestoreTable(abSqlTable IAbSqlTable, portion *Portio
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGERROR) {
                 this.LogUtil.Put("Restore Table Failed\nSQL Statement", this, this.METHOD_RESTORE_TABLE, e)
             }
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
@@ -285,11 +288,11 @@ func (this *AbSqlTableUtil) RestoreTable(abSqlTable IAbSqlTable, portion *Portio
             tryControl1, tryResult1 = 1, fmt.Sprint(stringBuffer); return
                 }
             }()
-            var path string = org_Allbinary.Globals.URLGLOBALS.GetMainPath() + PATH_GLOBALS_GetInstance().BACKUP_PATH; _ = path
+            var path string = URLGLOBALS_GetMainPath() + PATH_GLOBALS_GetInstance().BACKUP_PATH; _ = path
             var current int = int(portion.GetCurrent()); _ = current
             if current == 0 {
                 if Directory_Create(NewAbPath(path)) {
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+                    if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                         this.LogUtil.PutF(this.ERROR_CREATING + path, this, this.METHOD_RESTORE_TABLE)
                     }
                 }
@@ -310,7 +313,7 @@ func (this *AbSqlTableUtil) RestoreTable(abSqlTable IAbSqlTable, portion *Portio
             stringBuffer.Append(start)
             stringBuffer.Append(this.DASH)
             stringBuffer.Append(end)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, this.METHOD_RESTORE_TABLE)
             }
             bufferedLineReader.ReadUpToLines(start)
@@ -331,5 +334,6 @@ func (this *AbSqlTableUtil) RestoreTable(abSqlTable IAbSqlTable, portion *Portio
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

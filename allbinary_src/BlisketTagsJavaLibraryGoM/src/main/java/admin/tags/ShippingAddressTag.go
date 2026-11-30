@@ -90,6 +90,7 @@ func (this *ShippingAddressTag) Set() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -113,6 +114,7 @@ func (this *ShippingAddressTag) SetToBillingAddress() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -145,5 +147,6 @@ func (this *ShippingAddressTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

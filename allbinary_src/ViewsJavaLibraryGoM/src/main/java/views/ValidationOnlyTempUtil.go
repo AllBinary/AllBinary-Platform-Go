@@ -74,13 +74,13 @@ func (this *ValidationOnlyTempUtil) View(validationComponentInterface Validation
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put(commonStrings.EXCEPTION, this, "view()", e)
             }
             panic(e)
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("View Name: " + validationComponentInterface.GetTransformInfoInterface().GetName(), this, "view()")
             }
             tryControl1, tryResult1 = 1, StringUtil_GetInstance().EMPTY_STRING; return
@@ -89,5 +89,6 @@ func (this *ValidationOnlyTempUtil) View(validationComponentInterface Validation
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

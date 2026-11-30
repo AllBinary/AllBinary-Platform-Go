@@ -59,6 +59,20 @@ type InputMappingHelpPaintable struct {
     UpdateMyFontProperties *UpdateMyFontProperties
 }
 
+// The Java class InputMappingHelpPaintable has subclasses so its variables are this interface
+type IInputMappingHelpPaintable interface {
+    IHelpPaintable
+    InputMappingHelpPaintable_() *InputMappingHelpPaintable
+    UpdateMeasurement(graphics IGraphics)
+    Update(selectedGameKey *GameKey, selectedInput IInput)
+    Get(keyList IBasicArrayList) string
+    Paint(graphics IGraphics)
+}
+
+func (this *InputMappingHelpPaintable) InputMappingHelpPaintable_() *InputMappingHelpPaintable {
+    return this
+}
+
 var InputMappingHelpPaintable_AND string = " and "
 var InputMappingHelpPaintable_SEP string = ", "
 var InputMappingHelpPaintable_MORE_THAN_TWO_IN_LIST_AND string = ", and "
@@ -76,7 +90,7 @@ func (this *InputMappingHelpPaintable) initFields() {
     this.ActionBasicColor = BasicColorUtil_GetInstance().ZERO_ARRAY
     this.InputBasicColorArray = func() [][]*BasicColor { array := make([][]*BasicColor, 0); for index := range array { array[index] = make([]*BasicColor, 0) }; return array }()
     
-    this.UpdateMyFontProperties = NewUpdateMyFontProperties(this)
+    this.UpdateMyFontProperties = NewUpdateMyFontProperties()
 }
 
 
@@ -96,8 +110,8 @@ func NewInputMappingHelpPaintable(gameInputMappingArray []*GameInputMapping, bac
 
 
 func (this *InputMappingHelpPaintable) UpdateMeasurement(graphics IGraphics) {
-        var font *Font = graphics.GetFont(); _ = font
-        var updateMyFontProperties *UpdateMyFontProperties = NewUpdateMyFontProperties(this); _ = updateMyFontProperties
+        var font IFont = graphics.GetFont(); _ = font
+        var updateMyFontProperties *UpdateMyFontProperties = NewUpdateMyFontProperties(); _ = updateMyFontProperties
         updateMyFontProperties.CharHeight = font.GetHeight()
         var stringMaker *StringMaker = NewStringMaker(); _ = stringMaker
         var inputInfo []string = this.InputInfo; _ = inputInfo
@@ -239,50 +253,21 @@ func (this *InputMappingHelpPaintable) Paint(graphics IGraphics) {
             deltaX = 0
             list = this.KeyMappingArray[index]
             size2 = list.Size()
-            beginWidth = this.UpdateMyFontProperties.KeymappingBeginWidthArray[index]
+            beginWidth = int(this.UpdateMyFontProperties.KeymappingBeginWidthArray[index])
             graphics.SetColor(this.ActionBasicColor[index].IntValue())
             actionString = this.UpdateMyFontProperties.ActionStringArray[index]
             graphics.DrawString(actionString, halfWidth - beginWidth + deltaX, y, this.Anchor)
-            deltaX += this.UpdateMyFontProperties.ActionStringDeltaXArray[index]
+            deltaX += int(this.UpdateMyFontProperties.ActionStringDeltaXArray[index])
             for index2 := int(0); index2 < size2; index2++ {
                 input = func() IInput { value := any(list.BasicArrayList_().ObjectArray[index2]); if value == nil { var zero IInput; return zero }; return value.(IInput) }()
                 graphics.SetColor(this.InputBasicColorArray[index][index2].IntValue())
                 graphics.DrawString(input.GetName(), halfWidth - beginWidth + deltaX, y, this.Anchor)
-                deltaX += this.UpdateMyFontProperties.InputDeltaXArray[index][index2]
+                deltaX += int(this.UpdateMyFontProperties.InputDeltaXArray[index][index2])
                 sep = this.UpdateMyFontProperties.SepArray[index][index2]
                 graphics.SetColor(this.BasicColor.IntValue())
                 graphics.DrawString(sep, halfWidth - beginWidth + deltaX, y, this.Anchor)
-                deltaX += this.UpdateMyFontProperties.SepWidthArray[index][index2]
+                deltaX += int(this.UpdateMyFontProperties.SepWidthArray[index][index2])
             }
         }
-}
-
-type UpdateMyFontProperties struct {
-    Outer *InputMappingHelpPaintable
-    ActionStringArray []string
-    KeymappingBeginWidthArray []int
-    ActionStringDeltaXArray []int
-    InputDeltaXArray [][]int
-    SepArray [][]string
-    SepWidthArray [][]int
-    CharHeight int
-}
-
-
-func (this *UpdateMyFontProperties) initFields() {
-        this.ActionStringArray = StringUtil_GetInstance().GetArrayInstance()
-        this.KeymappingBeginWidthArray = NullUtil_GetInstance().NULL_INT_ARRAY
-        this.ActionStringDeltaXArray = NullUtil_GetInstance().NULL_INT_ARRAY
-        this.InputDeltaXArray = NullUtil_GetInstance().NULL_INT_ARRAY_ARRAY
-        this.SepArray = StringUtil_GetInstance().ONE_EMPTY_STRING_ARRAY_OF_ARRAYS
-        this.SepWidthArray = NullUtil_GetInstance().NULL_INT_ARRAY_ARRAY
-        
-}
-
-func NewUpdateMyFontProperties(outer *InputMappingHelpPaintable) *UpdateMyFontProperties {
-    this := &UpdateMyFontProperties{}
-    this.Outer = outer
-    this.initFields()
-    return this
 }
 

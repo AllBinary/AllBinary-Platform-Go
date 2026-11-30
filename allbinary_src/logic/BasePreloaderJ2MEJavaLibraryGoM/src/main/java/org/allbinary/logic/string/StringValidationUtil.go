@@ -149,5 +149,6 @@ func (this *StringValidationUtil) IsEmpty(string_ string) bool {
         } else {
             return true
         }
+    panic("unreachable")
 }
 

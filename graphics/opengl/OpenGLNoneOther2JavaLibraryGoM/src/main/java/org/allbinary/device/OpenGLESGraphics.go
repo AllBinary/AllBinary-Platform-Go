@@ -47,7 +47,7 @@ type IOpenGLESGraphics interface {
     SetOrthoginalMode()
     SetCameraMode()
     GetGl10() GL10
-    SetFontDebug(font *Font, fontDebug IFontDebugBase)
+    SetFontDebug(font IFont, fontDebug IFontDebugBase)
 }
 
 func (this *OpenGLESGraphics) OpenGLESGraphics_() *OpenGLESGraphics {
@@ -100,7 +100,7 @@ func (this *OpenGLESGraphics) GetGl10() GL10 {
 }
 
 
-func (this *OpenGLESGraphics) SetFontDebug(font *Font, fontDebug IFontDebugBase) {
+func (this *OpenGLESGraphics) SetFontDebug(font IFont, fontDebug IFontDebugBase) {
         panic(errors.New(fmt.Sprint()))
 }
 

@@ -97,6 +97,7 @@ func (this *AllBinaryJ2SEImageRotationAnimationFactory) GetCanvasImage() IImage 
         } else {
             return this.GetImage()
         }
+    panic("unreachable")
 }
 
 
@@ -114,6 +115,7 @@ func (this *AllBinaryJ2SEImageRotationAnimationFactory) GetInstance(instanceId i
         } else {
             return NewAllBinaryJ2SEImageRotationAnimation(scaledImage, copyOfScaledImage, AngleInfo_GetInstance(this.AngleIncrementP), AngleFactory_GetInstance().TOTAL_ANGLE, this.AnimationBehaviorFactory.GetOrCreateInstance())
         }
+    panic("unreachable")
 }
 
 

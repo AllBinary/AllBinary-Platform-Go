@@ -74,8 +74,8 @@ func (this *PlayerGameNotificationHud) initFields() {
     
     this.GameNotification = NewGameNotification()
     this.PermanentGameNotification = NewGameNotification()
-    this.SetAndRemoveProcessor = NewSetAndRemoveProcessor(this, this)
-    this.NextUnremoveableProcessor = NewNextUnremoveableProcessor(this, this)
+    this.SetAndRemoveProcessor = NewSetAndRemoveProcessor(this)
+    this.NextUnremoveableProcessor = NewNextUnremoveableProcessor(this)
     this.Processor = Processor_GetInstance()
     this.PERMANENT_GAME_NOTIFICATION = "Permanent Game Notification: "
     this.LastString = StringUtil_GetInstance().EMPTY_STRING
@@ -109,7 +109,7 @@ func (this *PlayerGameNotificationHud) UpdateMeasurement(graphics IGraphics) {
                 }
             }()
             this.GameNotificationHud.UpdateMeasurement(graphics)
-            var font *Font = graphics.GetFont(); _ = font
+            var font IFont = graphics.GetFont(); _ = font
             this.Width = font.StringWidth(this.String_)
             this.Processor.Process()
             this.Processor = Processor_GetInstance()
@@ -215,58 +215,4 @@ func (this *PlayerGameNotificationHud) Paint(graphics IGraphics) {
         this.MyFontProcessor.Process(graphics)
         this.GameNotificationHud.PaintString(graphics, this.String_)
 }
-
-type SetAndRemoveProcessor struct {
-    Outer *PlayerGameNotificationHud
-    Processor
-    UpdateMeasurementProcessor *PlayerGameNotificationHud
-}
-
-
-func (this *SetAndRemoveProcessor) initFields() {
-        
-}
-    
-
-    func NewSetAndRemoveProcessor(outer *PlayerGameNotificationHud, updateMeasurementProcessor *PlayerGameNotificationHud) *SetAndRemoveProcessor {
-        this := &SetAndRemoveProcessor{}
-        this.Outer = outer
-        this.Processor = *NewProcessor()
-        this.initFields()
-            this.UpdateMeasurementProcessor = updateMeasurementProcessor
-        return this
-    }
-    
-
-    // throws Exception
-    func (this *SetAndRemoveProcessor) Process() {
-            this.UpdateMeasurementProcessor.SetAndRemoveProcess()
-    }
-
-type NextUnremoveableProcessor struct {
-    Outer *PlayerGameNotificationHud
-    Processor
-    UpdateMeasurementProcessor *PlayerGameNotificationHud
-}
-
-
-func (this *NextUnremoveableProcessor) initFields() {
-        
-}
-    
-
-    func NewNextUnremoveableProcessor(outer *PlayerGameNotificationHud, updateMeasurementProcessor *PlayerGameNotificationHud) *NextUnremoveableProcessor {
-        this := &NextUnremoveableProcessor{}
-        this.Outer = outer
-        this.Processor = *NewProcessor()
-        this.initFields()
-            this.UpdateMeasurementProcessor = updateMeasurementProcessor
-        return this
-    }
-    
-
-    // throws Exception
-    func (this *NextUnremoveableProcessor) Process() {
-            this.UpdateMeasurementProcessor.SetNextUnremoveableProcess()
-    }
 

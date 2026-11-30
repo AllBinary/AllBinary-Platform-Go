@@ -64,7 +64,7 @@ func (this *DirectoryFileVisitor) Visit(anyType any) any {
         var file *File = func() *File { value := any(anyType); if value == nil { var zero *File; return zero }; return value.(*File) }(); _ = file
         var index int = 1; _ = index
         var aFile *File = file.GetParentFile(); _ = aFile
-        for (func() any { aFile = aFile.GetParentFile(); return aFile }()) != nil {
+        for (func() *File { aFile = aFile.GetParentFile(); return aFile }()) != nil {
             index++
         }
         if file.IsDirectory() && index < 5 {

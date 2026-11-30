@@ -89,8 +89,8 @@ func NewLinesGraphicItem(args ...any) *LinesGraphicItem {
         if len(args) == 0 {
             return NewLinesGraphicItem_1()
         }
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewLinesGraphicItem_2(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewLinesGraphicItem_2(Java_Arg[Node](args[0]))
         }
     }
     panic("No Java overload of new LinesGraphicItem for the arguments")
@@ -117,7 +117,7 @@ func NewLinesGraphicItem_1() *LinesGraphicItem {
 }
 
 
-func NewLinesGraphicItem_2(linesNode *Node) *LinesGraphicItem {
+func NewLinesGraphicItem_2(linesNode Node) *LinesGraphicItem {
     this := &LinesGraphicItem{}
     this.initFields()
         this.Points = NewPoints()
@@ -126,12 +126,12 @@ func NewLinesGraphicItem_2(linesNode *Node) *LinesGraphicItem {
         var lineNodes IBasicArrayList = DomHelper_GetInstance().GetWithoutTextNodes(linesNode.GetChildNodes()); _ = lineNodes
         var numberOfLines int = lineNodes.Size(); _ = numberOfLines
         for index := int(0); index < numberOfLines; index++ {
-            var lineNode *Node = func() *Node { value := any(lineNodes.Get(index)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = lineNode
+            var lineNode Node = func() Node { value := any(lineNodes.Get(index)); if value == nil { var zero Node; return zero }; return value.(Node) }(); _ = lineNode
             var pointNodes IBasicArrayList = DomHelper_GetInstance().GetWithoutTextNodes(lineNode.GetChildNodes()); _ = pointNodes
-            var pointOneNode *Node = DomHelper_GetInstance().SearchNodeList(PointsDomUtil_GetInstance().POINTONE, pointNodes); _ = pointOneNode
+            var pointOneNode Node = DomHelper_GetInstance().SearchNodeList(PointsDomUtil_GetInstance().POINTONE, pointNodes); _ = pointOneNode
             this.AddPoint(pointOneNode.GetChildNodes())
             if index == numberOfLines - 1 {
-                var pointTwoNode *Node = DomHelper_GetInstance().SearchNodeList(PointsDomUtil_GetInstance().POINTTWO, pointNodes); _ = pointTwoNode
+                var pointTwoNode Node = DomHelper_GetInstance().SearchNodeList(PointsDomUtil_GetInstance().POINTTWO, pointNodes); _ = pointTwoNode
                 this.AddPoint(pointTwoNode.GetChildNodes())
             }
         }
@@ -144,7 +144,7 @@ func NewLinesGraphicItem_2(linesNode *Node) *LinesGraphicItem {
 
 // throws Exception
 func (this *LinesGraphicItem) Init() {
-        this.TreeNode = NewDefaultMutableTreeNode(PointsDomUtil_GetInstance().LINES + LinesGraphicItem_Item)
+        this.TreeNode = NewDefaultMutableTreeNode(PointsDomUtil_GetInstance().LINES + fmt.Sprint(LinesGraphicItem_Item))
         LinesGraphicItem_Item++
         this.Points.Init()
         this.PointTreeNodeVector = NewBasicArrayListD()
@@ -163,11 +163,11 @@ func (this *LinesGraphicItem) Translate(x int, y int) {
 
 
 func (this *LinesGraphicItem) SetRotate(theta float64) {
-        for theta > 2 * Math_PI {
-            theta -= 2 * Math_PI
+        for theta > 2.0 * Math_PI {
+            theta -= 2.0 * Math_PI
         }
         for theta < 0.0 {
-            theta += 2 * Math_PI
+            theta += 2.0 * Math_PI
         }
         this.Theta = theta
 }
@@ -205,14 +205,14 @@ func LinesGraphicItem_GetStaticName() string {
 
 // throws Exception
 // synchronized
-func (this *LinesGraphicItem) AddPoint_1(pointNodes *NodeList) {
+func (this *LinesGraphicItem) AddPoint_1(pointNodes NodeList) {
         var list IBasicArrayList = DomHelper_GetInstance().GetWithoutTextNodes(pointNodes); _ = list
-        var xNode *Node = DomHelper_GetInstance().SearchNodeList(PositionStrings_GetInstance().X, list); _ = xNode
-        var xTextNode *Node = xNode.GetFirstChild(); _ = xTextNode
-        var xInteger int = int(xTextNode.GetNodeValue()); _ = xInteger
-        var yNode *Node = DomHelper_GetInstance().SearchNodeList(PositionStrings_GetInstance().Y, list); _ = yNode
-        var yTextNode *Node = yNode.GetFirstChild(); _ = yTextNode
-        var yInteger int = int(yTextNode.GetNodeValue()); _ = yInteger
+        var xNode Node = DomHelper_GetInstance().SearchNodeList(PositionStrings_GetInstance().X, list); _ = xNode
+        var xTextNode Node = xNode.GetFirstChild(); _ = xTextNode
+        var xInteger int = Java_ParseInt(xTextNode.GetNodeValue()); _ = xInteger
+        var yNode Node = DomHelper_GetInstance().SearchNodeList(PositionStrings_GetInstance().Y, list); _ = yNode
+        var yTextNode Node = yNode.GetFirstChild(); _ = yTextNode
+        var yInteger int = Java_ParseInt(yTextNode.GetNodeValue()); _ = yInteger
         var point IGPoint = PointFactory_GetInstance().CreateXY(int(xInteger), int(yInteger)); _ = point
         this.AddPoint(point)
 }
@@ -220,8 +220,8 @@ func (this *LinesGraphicItem) AddPoint_1(pointNodes *NodeList) {
 // Java overloads of LinesGraphicItem.addPoint
 func (this *LinesGraphicItem) AddPoint(args ...any) {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 1 && Java_IsArg[*NodeList](args[0], pass) {
-            this.AddPoint_1(Java_Arg[*NodeList](args[0]))
+        if len(args) == 1 && Java_IsArg[NodeList](args[0], pass) {
+            this.AddPoint_1(Java_Arg[NodeList](args[0]))
             return
         }
         if len(args) == 1 && Java_IsArg[IGPoint](args[0], pass) {
@@ -343,7 +343,7 @@ func (this *LinesGraphicItem) Paint(g IGraphics, canvasAngle float64, dimension 
 
 
 // throws Exception
-func (this *LinesGraphicItem) ToDom(canvasDom *CanvasDom) *Node {
+func (this *LinesGraphicItem) ToDom(canvasDom *CanvasDom) Node {
         return PointsDomUtil_GetInstance().ToDom(canvasDom, this.Points.GetPoints())
 }
 

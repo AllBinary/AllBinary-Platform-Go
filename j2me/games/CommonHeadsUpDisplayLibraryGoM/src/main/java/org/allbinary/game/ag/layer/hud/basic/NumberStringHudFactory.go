@@ -87,5 +87,6 @@ func (this *NumberStringHudFactory) CreateHud() INumberStringHud {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

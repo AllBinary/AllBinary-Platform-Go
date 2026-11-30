@@ -176,7 +176,7 @@ func (this *AndroidBasicTitleProgressBar) OnDisplayChangeEvent(displayChangeEven
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            this.LogUtil.PutF(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + ExceptionUtil_GetInstance().GetStackTrace(e), this, this.CanvasStrings.ON_DISPLAY_CHANGE_EVENT)
+            this.LogUtil.PutF(this.CommonStrings.EXCEPTION_LABEL + ExceptionUtil_GetInstance().GetStackTrace(e), this, this.CanvasStrings.ON_DISPLAY_CHANGE_EVENT)
             this.Animation = NullAnimationFactory_GetFactoryInstance().GetInstance(0)
                 }
             }()
@@ -220,6 +220,7 @@ func (this *AndroidBasicTitleProgressBar) IsInitialized() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

@@ -62,11 +62,11 @@ var FREEBLISKET_PATH_GLOBALS_Instance *FREEBLISKET_PATH_GLOBALS = NewFREEBLISKET
 func (this *FREEBLISKET_PATH_GLOBALS) initFields() {
     
     
-    this.TEMPLATEPATH = "template" + fmt.Sprint(AbPathData_GetInstance().SEPARATOR)
-    this.STYLEPATH = this.TEMPLATEPATH + "style" + fmt.Sprint(AbPathData_GetInstance().SEPARATOR)
-    this.THEMEPATH = this.STYLEPATH + "theme" + fmt.Sprint(AbPathData_GetInstance().SEPARATOR)
-    this.DBINITPATH = fmt.Sprint(PATH_GLOBALS_GetInstance().INIT_PATH) + "db" + fmt.Sprint(AbPathData_GetInstance().SEPARATOR)
-    this.LINEDATAPATH = fmt.Sprint(PATH_GLOBALS_GetInstance().INIT_PATH) + "lineData" + fmt.Sprint(AbPathData_GetInstance().SEPARATOR)
+    this.TEMPLATEPATH = "template" + AbPathData_GetInstance().SEPARATOR
+    this.STYLEPATH = this.TEMPLATEPATH + "style" + AbPathData_GetInstance().SEPARATOR
+    this.THEMEPATH = this.STYLEPATH + "theme" + AbPathData_GetInstance().SEPARATOR
+    this.DBINITPATH = PATH_GLOBALS_GetInstance().INIT_PATH + "db" + AbPathData_GetInstance().SEPARATOR
+    this.LINEDATAPATH = PATH_GLOBALS_GetInstance().INIT_PATH + "lineData" + AbPathData_GetInstance().SEPARATOR
     
     
     

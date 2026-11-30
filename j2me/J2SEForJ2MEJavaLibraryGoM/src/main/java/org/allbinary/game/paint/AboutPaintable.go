@@ -94,7 +94,7 @@ func NewAboutPaintable(info []string, developers []string) *AboutPaintable {
 
 
 func (this *AboutPaintable) UpdateMeasurement(graphics IGraphics) {
-        var font *Font = graphics.GetFont(); _ = font
+        var font IFont = graphics.GetFont(); _ = font
         this.CharHeight = font.GetHeight()
         this.AboutBeginWidth = (font.StringWidth(this.ABOUT) >> 1)
         var infoSize int = len(this.Info); _ = infoSize

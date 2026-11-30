@@ -47,5 +47,6 @@ func ActivityFractureControllerUtilFactory_GetInstance() IAndroidKeyFactory {
         } else {
             return AndroidAPI12KeyFactory_GetAPI12Instance()
         }
+    panic("unreachable")
 }
 

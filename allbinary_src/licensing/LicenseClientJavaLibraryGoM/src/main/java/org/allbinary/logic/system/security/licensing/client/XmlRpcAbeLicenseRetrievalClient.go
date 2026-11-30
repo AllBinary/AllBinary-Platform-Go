@@ -84,7 +84,7 @@ func (this *XmlRpcAbeLicenseRetrievalClient) Get_Java(anyType any, cryptInterfac
             stringBuffer.Appendint(this.GetServer())
             stringBuffer.Append(this.SEP)
             stringBuffer.Append(server)
-            this.LogUtil.PutF(fmt.Sprint(CommonLabels_GetInstance().START_LABEL) + fmt.Sprint(stringBuffer), this, this.CommonStrings.GET)
+            this.LogUtil.PutF(CommonLabels_GetInstance().START_LABEL + fmt.Sprint(stringBuffer), this, this.CommonStrings.GET)
             var param IBasicArrayList = NewBasicArrayListD(); _ = param
             var xmlRpcClient IXmlRpcClient = NewXmlRpcClient(server); _ = xmlRpcClient
             this.SetClient(xmlRpcClient)
@@ -100,7 +100,7 @@ func (this *XmlRpcAbeLicenseRetrievalClient) Get_Java(anyType any, cryptInterfac
                 tryControl1, tryResult1 = 1, this.TryAnother(anyType); return
             }
             var abeLicenseInterface AbeLicenseInterface = NewAbeClientLicense(resultHashtable); _ = abeLicenseInterface
-            this.LogUtil.PutF(fmt.Sprint(this.CommonStrings.END) + fmt.Sprint(stringBuffer), this, this.CommonStrings.GET)
+            this.LogUtil.PutF(this.CommonStrings.END + fmt.Sprint(stringBuffer), this, this.CommonStrings.GET)
             XmlRpcAbeClient_IsOnline = true
             tryControl1, tryResult1 = 1, abeLicenseInterface; return
             return
@@ -108,5 +108,6 @@ func (this *XmlRpcAbeLicenseRetrievalClient) Get_Java(anyType any, cryptInterfac
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

@@ -51,14 +51,14 @@ type AbeClassLoader struct {
     Key string
 }
 
-var AbeClassLoader_Classes interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] } = StdUtil_GetInstance().CreateHashMap()
+var AbeClassLoader_Classes interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] } = StdUtil_GetInstance().CreateHashMap()
 var AbeClassLoader_PATH string
 
 func (this *AbeClassLoader) initFields() {
     this.LogUtil = LogUtil_GetInstance()
     this.AbCryptUtil = AbCryptUtil_GetInstance()
     this.LOAD_CLASS = "loadClass"
-    this.ENCRYPTED_EXTENSION = fmt.Sprint(AbPathData_GetInstance().EXTENSION_SEP) + "abc"
+    this.ENCRYPTED_EXTENSION = AbPathData_GetInstance().EXTENSION_SEP + "abc"
     
 }
 
@@ -68,7 +68,7 @@ func NewAbeClassLoader(parent *ClassLoader, key string) *AbeClassLoader {
         this.ClassLoader = *NewClassLoader(parent)
         this.initFields()
         this.Key = key
-        AbeClassLoader_PATH = fmt.Sprint(org_Allbinary.Globals.URLGLOBALS.GetWebappPath()) + "WEB-INF/classes/"
+        AbeClassLoader_PATH = URLGLOBALS_GetWebappPath() + "WEB-INF/classes/"
     return this
 }
 
@@ -108,7 +108,7 @@ func (this *AbeClassLoader) LoadClass_2(name string, resolve bool) reflect.Type 
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().LOADERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().LOADERERROR) {
                 logBuffer.LogAll()
                 this.LogUtil.Put("Failure loading: " + name + "\nwith: " + loadedWith, this, this.LOAD_CLASS, e)
             }
@@ -153,6 +153,7 @@ func (this *AbeClassLoader) LoadClass_2(name string, resolve bool) reflect.Type 
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -164,13 +165,13 @@ func (this *AbeClassLoader) LoadClassBytesFromFile(name string) []int8 {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().LOADERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().LOADERERROR) {
                 this.LogUtil.Put("(Before LogBuffer Output) Failure loading Encrypted: " + name + " File: " + cname, "AbeClassLoader", "loadClassBytes", e)
             }
             StreamUtil_GetInstance().Close(in)
                 }
             }()
-            cname = fmt.Sprint(AbeClassLoader_PATH) + strings.ReplaceAll(name, string('.'), string(AbPathData_GetInstance().SEPARATORCHAR)) + this.ENCRYPTED_EXTENSION
+            cname = AbeClassLoader_PATH + strings.ReplaceAll(name, string('.'), string(AbPathData_GetInstance().SEPARATORCHAR)) + this.ENCRYPTED_EXTENSION
             in = NewFileInputStream(cname)
             var decrypted []int8 = this.AbCryptUtil.Decrypt(in, this.Key); _ = decrypted
             tryControl1, tryResult1 = 1, decrypted; return
@@ -191,7 +192,7 @@ func (this *AbeClassLoader) OldLoadClass(name string, resolve bool) reflect.Type
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().LOADERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().LOADERERROR) {
                 this.LogUtil.Put("Failure loading: " + name, "AbeClassLoader", this.LOAD_CLASS, e)
             }
             tryControl1, tryResult1 = 1, nil; return
@@ -204,7 +205,7 @@ func (this *AbeClassLoader) OldLoadClass(name string, resolve bool) reflect.Type
                         if recovered := recover(); recovered != nil {
                             e := Java_ToError(recovered)
                             _ = e
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().LOADER) {
+                    if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().LOADER) {
                         this.LogUtil.PutF("Failed Loaded Class: " + name + " with: " + loadedWith, this, this.LOAD_CLASS)
                     }
                         }
@@ -229,7 +230,7 @@ func (this *AbeClassLoader) OldLoadClass(name string, resolve bool) reflect.Type
                 }
                 AbeClassLoader_Classes.Put(name, myClass)
             } else {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().LOADER) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().LOADER) {
                     this.LogUtil.PutF("Already Loaded: " + name + " with: " + loadedWith, this, this.LOAD_CLASS)
                 }
             }
@@ -240,5 +241,6 @@ func (this *AbeClassLoader) OldLoadClass(name string, resolve bool) reflect.Type
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

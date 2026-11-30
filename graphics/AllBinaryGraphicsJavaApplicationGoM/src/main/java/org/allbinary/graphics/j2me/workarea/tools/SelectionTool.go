@@ -197,7 +197,7 @@ func (this *SelectionTool) Paint(g IGraphics, canvasAngle float64, dimension *In
 
 
 // throws Exception
-func (this *SelectionTool) ToDom(canvasDom *CanvasDom) *Node {
+func (this *SelectionTool) ToDom(canvasDom *CanvasDom) Node {
         return nil
 }
 

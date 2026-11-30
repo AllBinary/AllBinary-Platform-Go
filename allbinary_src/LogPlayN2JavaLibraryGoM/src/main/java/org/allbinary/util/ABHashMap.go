@@ -79,7 +79,7 @@ func (this *ABHashMap[K, V]) Put(key K, value IV) IV {
 }
 
 
-func (this *ABHashMap[K, V]) PutAll(map_ interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] }) {
+func (this *ABHashMap[K, V]) PutAll(map_ interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }) {
         this.HashMap.PutAll(map_)
 }
 
@@ -104,7 +104,7 @@ func (this *ABHashMap[K, V]) KeySet() Set[K] {
 }
 
 
-func (this *ABHashMap[K, V]) EntrySet() Set[*Entry[K, IV]] {
+func (this *ABHashMap[K, V]) EntrySet() Set[Entry[K, IV]] {
         return this.HashMap.EntrySet()
 }
 

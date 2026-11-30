@@ -74,7 +74,7 @@ func NewPooledThread(threadPool IThreadPool) *PooledThread {
 
 func (this *PooledThread) Run() {
         this.ThreadPool.ThreadStarted()
-        for true {
+        for {
             var task2 Runnable = this.ThreadObjectUtil.NULL_PRIORITY_RUNNABLE; _ = task2
             if tryControl1 := func() (tryControl1 int) {
                 defer func() {

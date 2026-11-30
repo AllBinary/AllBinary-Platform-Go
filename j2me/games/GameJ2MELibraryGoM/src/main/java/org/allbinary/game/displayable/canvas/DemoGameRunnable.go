@@ -45,7 +45,7 @@ var _ = unicode.IsDigit
 type DemoGameRunnable struct {
     GameRunnable
     LogUtil *LogUtil
-    DemoCanvas *DemoCanvas
+    DemoCanvas IDemoCanvas
     GameTickTimeDelayHelper *GameTickTimeDelayHelper
 }
 
@@ -57,7 +57,7 @@ func (this *DemoGameRunnable) initFields() {
 }
 
 
-func NewDemoGameRunnable(demoCanvas *DemoCanvas) *DemoGameRunnable {
+func NewDemoGameRunnable(demoCanvas IDemoCanvas) *DemoGameRunnable {
     this := &DemoGameRunnable{}
     this.GameRunnable = *NewGameRunnable()
     this.initFields()

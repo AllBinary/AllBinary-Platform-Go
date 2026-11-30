@@ -55,7 +55,7 @@ type Order struct {
     StoreCancelComment string
 }
 
-// Implements OrderInterface, *Serializable
+// Implements OrderInterface, Serializable
 
 // The Java class Order has subclasses so its variables are this interface
 type IOrder interface {
@@ -86,7 +86,7 @@ type IOrder interface {
     ViewOrder(paymentMethod string) string
     EmailOrder(userName string, paymentMethod string, storeFrontInterface StoreFrontInterface) string
     ToHashMapOrder() *HashMap
-    ToXmlNode(document *Document) *Node
+    ToXmlNode(document Document) Node
 }
 
 func (this *Order) Order_() *Order {
@@ -126,7 +126,7 @@ func NewOrder_1(basket BasketInterface) *Order {
     this := &Order{}
     this.initFields()
         this.Basket = basket
-        this.Id = nil
+        this.Id = ""
         this.ShippingType = StringUtil_GetInstance().EMPTY_STRING
     return this
 }
@@ -293,12 +293,12 @@ func (this *Order) ToHashMapOrder() *HashMap {
 
 
 // throws Exception
-func (this *Order) ToXmlNode(document *Document) *Node {
+func (this *Order) ToXmlNode(document Document) Node {
         var hashMap *HashMap = this.ToHashMapOrder(); _ = hashMap
         var keySet Set = hashMap.KeySet(); _ = keySet
         var keyArray []any = keySet.ToArray(); _ = keyArray
         var size int = len(keyArray); _ = size
-        var node *Node = document.CreateElement(OrderData_ORDER); _ = node
+        var node Node = document.CreateElement(OrderData_ORDER); _ = node
         for i := int(0); i < size; i++ {
             var name string = func() string { value := any(keyArray[i]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = name
             var value string = func() string { value := any(hashMap.Get(name)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = value

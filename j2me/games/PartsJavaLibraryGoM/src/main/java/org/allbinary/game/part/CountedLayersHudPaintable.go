@@ -82,7 +82,7 @@ func NewCountedLayersHudPaintable(partInterfaceArray []PartInterface, dropSize i
 
 
 func (this *CountedLayersHudPaintable) UpdateMeasurement(graphics IGraphics) {
-        var font *Font = graphics.GetFont(); _ = font
+        var font IFont = graphics.GetFont(); _ = font
         this.Height = font.GetHeight()
         if this.DropSize > font.GetHeight() {
             this.Height = this.DropSize

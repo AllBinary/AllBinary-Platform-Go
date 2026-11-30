@@ -96,6 +96,7 @@ func (this *BasketTag) IsBasketEmpty() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -118,6 +119,7 @@ func (this *BasketTag) AddItemToBasket() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -140,6 +142,7 @@ func (this *BasketTag) RemoveItemFromBasket() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -162,6 +165,7 @@ func (this *BasketTag) AdjustBasket() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -201,5 +205,6 @@ func (this *BasketTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

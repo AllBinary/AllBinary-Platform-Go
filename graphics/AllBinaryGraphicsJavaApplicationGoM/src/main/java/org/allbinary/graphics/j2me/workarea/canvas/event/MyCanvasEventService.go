@@ -63,13 +63,13 @@ func NewMyCanvasEventService() *MyCanvasEventService {
 
 // synchronized
 func MyCanvasEventService_AddListener(listener MyCanvasEventListener) {
-        MyCanvasEventService_ListenerList.Add(func() reflect.Type { value := any(reflect.TypeOf(listener)); if value == nil { var zero reflect.Type; return zero }; return value.(reflect.Type) }(), func() *EventListener { value := any(listener); if value == nil { var zero *EventListener; return zero }; return value.(*EventListener) }())
+        MyCanvasEventService_ListenerList.Add(func() reflect.Type { value := any(func() reflect.Type { value := any(reflect.TypeOf(listener)); if value == nil { var zero reflect.Type; return zero }; return value.(reflect.Type) }()); if value == nil { var zero reflect.Type; return zero }; return value.(reflect.Type) }(), func() *EventListener { value := any(listener); if value == nil { var zero *EventListener; return zero }; return value.(*EventListener) }())
 }
 
 
 // synchronized
 func MyCanvasEventService_RemoveListener(listener MyCanvasEventListener) {
-        MyCanvasEventService_ListenerList.Remove(func() reflect.Type { value := any(reflect.TypeOf(listener)); if value == nil { var zero reflect.Type; return zero }; return value.(reflect.Type) }(), func() *EventListener { value := any(listener); if value == nil { var zero *EventListener; return zero }; return value.(*EventListener) }())
+        MyCanvasEventService_ListenerList.Remove(func() reflect.Type { value := any(func() reflect.Type { value := any(reflect.TypeOf(listener)); if value == nil { var zero reflect.Type; return zero }; return value.(reflect.Type) }()); if value == nil { var zero reflect.Type; return zero }; return value.(reflect.Type) }(), func() *EventListener { value := any(listener); if value == nil { var zero *EventListener; return zero }; return value.(*EventListener) }())
 }
 
 

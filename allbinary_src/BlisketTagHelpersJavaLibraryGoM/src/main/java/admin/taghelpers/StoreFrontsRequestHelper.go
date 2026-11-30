@@ -94,7 +94,7 @@ func (this *StoreFrontsRequestHelper) Update() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to update storefronts table"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "update()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -103,7 +103,7 @@ func (this *StoreFrontsRequestHelper) Update() string {
             var success string = "Updated Successfully"; _ = success
             var hashMapData *HashMap = this.ModifyingStoreFrontInterface.ToHashMap(); _ = hashMapData
             StoreFrontsEntityFactory_GetInstance().GetStoreFrontsEntityInstance().Update(hashMapData)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "update()")
             }
             tryControl1, tryResult1 = 1, success; return
@@ -112,6 +112,7 @@ func (this *StoreFrontsRequestHelper) Update() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -153,7 +154,7 @@ func (this *StoreFrontsRequestHelper) Install() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to Install storefront"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "install()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -166,7 +167,7 @@ func (this *StoreFrontsRequestHelper) Install() string {
             stringBuffer.Appendint(int(this.Portion.GetTotal()))
             var success string = fmt.Sprint(stringBuffer); _ = success
             this.ModifyingStoreFrontInterface.Install(int(this.Portion.GetCurrent()), int(this.Portion.GetTotal()))
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "install()")
             }
             tryControl1, tryResult1 = 1, success; return
@@ -175,6 +176,7 @@ func (this *StoreFrontsRequestHelper) Install() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -186,7 +188,7 @@ func (this *StoreFrontsRequestHelper) Insert() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to add storefront"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "insert()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -195,7 +197,7 @@ func (this *StoreFrontsRequestHelper) Insert() string {
             var success string = "Added Successfully"; _ = success
             var values IBasicArrayList = this.ModifyingStoreFrontInterface.ToVector(); _ = values
             StoreFrontsEntityFactory_GetInstance().GetStoreFrontsEntityInstance().Insert(values)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "insert()")
             }
             tryControl1, tryResult1 = 1, success; return
@@ -204,6 +206,7 @@ func (this *StoreFrontsRequestHelper) Insert() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -214,7 +217,7 @@ func (this *StoreFrontsRequestHelper) Delete() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to delete storefronts table"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "delete()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -222,7 +225,7 @@ func (this *StoreFrontsRequestHelper) Delete() string {
             }()
             var success string = "Delete Successfully"; _ = success
             StoreFrontsEntityFactory_GetInstance().GetStoreFrontsEntityInstance().Delete(this.StoreName)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "delete()")
             }
             tryControl1, tryResult1 = 1, success; return
@@ -231,5 +234,6 @@ func (this *StoreFrontsRequestHelper) Delete() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

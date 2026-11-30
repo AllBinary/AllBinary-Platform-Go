@@ -59,8 +59,8 @@ func (this *ContextConfigurationView) initFields() {
 // Java overloads of new ContextConfigurationView
 func NewContextConfigurationView(args ...any) *ContextConfigurationView {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewContextConfigurationView_1(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewContextConfigurationView_1(Java_Arg[Node](args[0]))
         }
         if len(args) == 1 && Java_IsArg[ContextConfigurationInterface](args[0], pass) {
             return NewContextConfigurationView_2(Java_Arg[ContextConfigurationInterface](args[0]))
@@ -68,12 +68,12 @@ func NewContextConfigurationView(args ...any) *ContextConfigurationView {
     }
     panic("No Java overload of new ContextConfigurationView for the arguments")
 }
-func NewContextConfigurationView_1(node *Node) *ContextConfigurationView {
+func NewContextConfigurationView_1(node Node) *ContextConfigurationView {
     this := &ContextConfigurationView{}
     this.initFields()
-        var childNodeList *NodeList = node.GetChildNodes(); _ = childNodeList
+        var childNodeList NodeList = node.GetChildNodes(); _ = childNodeList
         this.ContextConfigurationInterface = NewContextConfiguration()
-        var emailConfigurationNode *Node = DomSearchHelper_GetNode(EmailServerConfigurationData_NAME, childNodeList); _ = emailConfigurationNode
+        var emailConfigurationNode Node = DomSearchHelper_GetNode(EmailServerConfigurationData_NAME, childNodeList); _ = emailConfigurationNode
         var emailServerConfigurationView *EmailServerConfigurationView = NewEmailServerConfigurationView(emailConfigurationNode); _ = emailServerConfigurationView
         this.ContextConfigurationInterface.SetEmailServerConfigurationInterface(func() EmailServerConfigurationInterface { value := any(emailServerConfigurationView.GetEmailConfigurationInterface()); if value == nil { var zero EmailServerConfigurationInterface; return zero }; return value.(EmailServerConfigurationInterface) }())
     return this
@@ -94,8 +94,8 @@ func (this *ContextConfigurationView) GetContextConfigurationInterface() Context
 
 
 // throws Exception
-func (this *ContextConfigurationView) ToXmlNode(document *Document) *Node {
-        var node *Node = document.CreateElement(ContextConfigurationData_GetInstance().NAME); _ = node
+func (this *ContextConfigurationView) ToXmlNode(document Document) Node {
+        var node Node = document.CreateElement(ContextConfigurationData_GetInstance().NAME); _ = node
         var emailServerConfigurationView *EmailServerConfigurationView = NewEmailServerConfigurationView(this.GetContextConfigurationInterface().GetEmailServerConfigurationInterface()); _ = emailServerConfigurationView
         node.AppendChild(emailServerConfigurationView.ToXmlNode(document))
         return node

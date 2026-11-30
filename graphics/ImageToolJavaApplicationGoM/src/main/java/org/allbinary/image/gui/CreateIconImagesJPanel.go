@@ -83,10 +83,51 @@ func NewCreateIconImagesJPanel(imageProcessorInput *ImageProcessorInput) *Create
 
 
 func (this *CreateIconImagesJPanel) Process() {
-        /* Java anonymous class body: implement it as a named type
-            
+        NewCreateIconImagesJPanel_Anonymous1(this, NewThread()).Start()
+}
 
-        func (this *CreateIconImagesJPanel) Run() {
+
+func (this *CreateIconImagesJPanel) GetImageProcessorInput() *ImageProcessorInput {
+        return this.ImageProcessorInput
+}
+
+
+func (this *CreateIconImagesJPanel) SetImageProcessorInput(imageProcessorInput *ImageProcessorInput) {
+        this.ImageProcessorInput = imageProcessorInput
+}
+
+
+func (this *CreateIconImagesJPanel) InitComponents() {
+        this.AboveJButton = NewJButton()
+        this.AboveJButton.SetText("Process")
+        this.AboveJButton.AddActionListener(NewCreateIconImagesJPanel_Anonymous2(this, NewActionListener()))
+        var layout *GroupLayout = NewGroupLayout(this); _ = layout
+        this.SetLayout(layout)
+        layout.SetHorizontalGroup(layout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGroup(layout.CreateSequentialGroup().AddComponent(this.AboveJButton).AddGap(0, 335, Short_MAX_VALUE)))
+        layout.SetVerticalGroup(layout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGroup(layout.CreateSequentialGroup().AddContainerGap().AddComponent(this.AboveJButton).AddContainerGap(286, Short_MAX_VALUE)))
+}
+
+
+func (this *CreateIconImagesJPanel) AboveJButtonActionPerformed(evt *ActionEvent) {
+        this.Process()
+}
+
+// Java anonymous class body: new Thread() { ... }
+type CreateIconImagesJPanel_Anonymous1 struct {
+    Thread
+    Outer *CreateIconImagesJPanel
+}
+
+func NewCreateIconImagesJPanel_Anonymous1(outer *CreateIconImagesJPanel, base *Thread) *CreateIconImagesJPanel_Anonymous1 {
+    this := &CreateIconImagesJPanel_Anonymous1{}
+    this.Thread = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *CreateIconImagesJPanel_Anonymous1) Run() {
+            this := jself.Outer
+            _ = this
                 var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
                 if tryControl1 := func() (tryControl1 int) {
                     defer func() {
@@ -134,38 +175,23 @@ func (this *CreateIconImagesJPanel) Process() {
                     return
                 }
         }
-*/ NewThread().Start()
+
+// Java anonymous class body: new ActionListener() { ... }
+type CreateIconImagesJPanel_Anonymous2 struct {
+    ActionListener
+    Outer *CreateIconImagesJPanel
 }
 
-
-func (this *CreateIconImagesJPanel) GetImageProcessorInput() *ImageProcessorInput {
-        return this.ImageProcessorInput
+func NewCreateIconImagesJPanel_Anonymous2(outer *CreateIconImagesJPanel, base *ActionListener) *CreateIconImagesJPanel_Anonymous2 {
+    this := &CreateIconImagesJPanel_Anonymous2{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
 }
 
-
-func (this *CreateIconImagesJPanel) SetImageProcessorInput(imageProcessorInput *ImageProcessorInput) {
-        this.ImageProcessorInput = imageProcessorInput
-}
-
-
-func (this *CreateIconImagesJPanel) InitComponents() {
-        this.AboveJButton = NewJButton()
-        this.AboveJButton.SetText("Process")
-        this.AboveJButton.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *CreateIconImagesJPanel) ActionPerformed(evt *ActionEvent) {
+        func (jself *CreateIconImagesJPanel_Anonymous2) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
                 this.AboveJButtonActionPerformed(evt)
         }
-*/ NewActionListener())
-        var layout *GroupLayout = NewGroupLayout(this); _ = layout
-        this.SetLayout(layout)
-        layout.SetHorizontalGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGroup(layout.CreateSequentialGroup().AddComponent(this.AboveJButton).AddGap(0, 335, Short_MAX_VALUE)))
-        layout.SetVerticalGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGroup(layout.CreateSequentialGroup().AddContainerGap().AddComponent(this.AboveJButton).AddContainerGap(286, Short_MAX_VALUE)))
-}
-
-
-func (this *CreateIconImagesJPanel) AboveJButtonActionPerformed(evt *ActionEvent) {
-        this.Process()
-}
 

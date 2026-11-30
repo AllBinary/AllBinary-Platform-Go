@@ -59,5 +59,6 @@ func GameInputMotionEventProcessorFactory_GetInstance() IBaseGameInputMotionEven
         } else {
             return GameInputMotionEventProcessorAPI5_GetInstance()
         }
+    panic("unreachable")
 }
 

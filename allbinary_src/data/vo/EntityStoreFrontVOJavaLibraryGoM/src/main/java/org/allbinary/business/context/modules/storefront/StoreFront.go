@@ -85,7 +85,7 @@ type StoreFront struct {
 
 // Implements StoreFrontInterface
 
-var StoreFront_RESOURCES string = " Resources" + fmt.Sprint(AbPathData_GetInstance().SEPARATOR)
+var StoreFront_RESOURCES string = " Resources" + AbPathData_GetInstance().SEPARATOR
 
 func (this *StoreFront) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -158,7 +158,7 @@ func NewStoreFront_2(request *HttpServletRequest) *StoreFront {
     this := &StoreFront{}
     this.initFields()
         this.GetFormData(NewRequestParams(request).ToHashMap())
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
             this.LogUtil.PutF("TWB- needs update for adding and updating context configuration - currently defaults to admin context config", this, "StoreFront")
         }
         this.SetContextConfigurationInterface(ContextConfigurationInterfaceFactory_GetInstance().GetInstance("Admin"))
@@ -172,7 +172,7 @@ func NewStoreFront_3(hashMap *HashMap) *StoreFront {
         this.GetFormData(hashMap)
         var domDocumentString string = func() string { value := any(hashMap.Get(StoreFrontData_GetInstance().CONFIGURATION)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = domDocumentString
         if domDocumentString == "" {
-            var document *Document = DomDocumentHelper_Create(domDocumentString); _ = document
+            var document Document = DomDocumentHelper_Create(domDocumentString); _ = document
             this.SetContextConfigurationInterface(ContextConfigurationInterfaceFactory_GetInstance().GetInstance(document))
         }
     return this
@@ -185,6 +185,7 @@ func (this *StoreFront) IsColumn(columnName string) bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 
@@ -229,6 +230,7 @@ func (this *StoreFront) Create(append_ string, key string, hashMap *HashMap) str
                 return path
             }
         }
+    panic("unreachable")
 }
 
 
@@ -246,7 +248,7 @@ func (this *StoreFront) GetFormData(storeHashMap *HashMap) {
         this.TestHostName = func() string { value := any(storeHashMap.Get(storeFrontData.TESTHOSTNAME)); if value == nil { var zero string; return zero }; return value.(string) }()
         this.TestHostNamePath = this.CreatePath(storeFrontData.TESTHOSTNAMEPATH, storeHashMap)
         this.ImagePath = this.CreatePath(StoreFront_RESOURCES, storeFrontData.IMAGEPATH, storeHashMap)
-        this.StaticPath = this.CreatePath(" Products" + fmt.Sprint(AbPathData_GetInstance().SEPARATOR), storeFrontData.STATICPATH, storeHashMap)
+        this.StaticPath = this.CreatePath(" Products" + AbPathData_GetInstance().SEPARATOR, storeFrontData.STATICPATH, storeHashMap)
         this.CategoryPath = this.CreatePath(StoreFront_RESOURCES, storeFrontData.CATEGORYPATH, storeHashMap)
         this.InventoryControl = func() string { value := any(storeHashMap.Get(storeFrontData.INVENTORYCONTROL)); if value == nil { var zero string; return zero }; return value.(string) }()
         this.SubStores = func() string { value := any(storeHashMap.Get(storeFrontData.SUBSTORES)); if value == nil { var zero string; return zero }; return value.(string) }()
@@ -370,6 +372,7 @@ func (this *StoreFront) IsValid() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 
@@ -392,7 +395,7 @@ func (this *StoreFront) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put("Failed to generate validation error info", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Validating Form"; return
@@ -489,17 +492,18 @@ func (this *StoreFront) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
 func (this *StoreFront) GetTestHtmlPath() string {
-        return fmt.Sprint(org_Allbinary.Globals.URLGLOBALS.GetTestHtmlPath()) + this.GetCurrentHostNamePath()
+        return URLGLOBALS_GetTestHtmlPath() + this.GetCurrentHostNamePath()
 }
 
 
 func (this *StoreFront) GetCurrentHostName() string {
         var location string = this.EMPTY_STRING; _ = location
-        if org_Allbinary.Globals.URLGLOBALS.IsTestingMode() {
+        if URLGLOBALS_IsTestingMode() {
             location = this.GetTestHostName()
         } else {
             location = this.GetHostName()
@@ -510,7 +514,7 @@ func (this *StoreFront) GetCurrentHostName() string {
 
 func (this *StoreFront) GetCurrentHostNamePath() string {
         var location string = this.EMPTY_STRING; _ = location
-        if org_Allbinary.Globals.URLGLOBALS.IsTestingMode() {
+        if URLGLOBALS_IsTestingMode() {
             location = this.GetTestHostNamePath()
         } else {
             location = this.GetHostNamePath()
@@ -521,7 +525,7 @@ func (this *StoreFront) GetCurrentHostNamePath() string {
 
 func (this *StoreFront) GetCurrentHomeHostName() string {
         var location string = this.EMPTY_STRING; _ = location
-        if org_Allbinary.Globals.URLGLOBALS.IsTestingMode() {
+        if URLGLOBALS_IsTestingMode() {
             location = this.GetTestHomeHostName()
         } else {
             location = this.GetHomeHostName()
@@ -532,7 +536,7 @@ func (this *StoreFront) GetCurrentHomeHostName() string {
 
 func (this *StoreFront) GetCurrentHomeHostNamePath() string {
         var location string = this.EMPTY_STRING; _ = location
-        if org_Allbinary.Globals.URLGLOBALS.IsTestingMode() {
+        if URLGLOBALS_IsTestingMode() {
             location = this.GetTestHomeHostNamePath()
         } else {
             location = this.GetHomeHostNamePath()
@@ -624,6 +628,7 @@ func (this *StoreFront) GetSubStores() IBasicArrayList {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -873,7 +878,7 @@ func (this *StoreFront) Install(current int, total int) {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "install()", e)
             }
             panic(e)

@@ -85,7 +85,7 @@ func (this *ShippingMethods) GetShippingInterface(name string) ShippingInterface
             }
         }
         var error_ string = "Error Finding Shipping: " + name; _ = error_
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SHIPPINGERROR) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SHIPPINGERROR) {
             this.LogUtil.PutF(this.CommonStrings.EXCEPTION, this, "getShippingInterface(String name)")
         }
         panic(errors.New(fmt.Sprint(error_)))

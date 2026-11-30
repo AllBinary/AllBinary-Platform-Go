@@ -73,7 +73,7 @@ func (this *ResourceUtil) SetLoadingPaths(path string, ext string) {
 
 
 func (this *ResourceUtil) SetClassLoader(classLoader *ClassLoader) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Resource Loader: ").Append(reflect.TypeOf(classLoader).String())), this, "setClassLoader")
+        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Resource Loader: ").Append(Java_ClassName(reflect.TypeOf(classLoader)))), this, "setClassLoader")
         ResourceUtil_ClassLoader = classLoader
 }
 

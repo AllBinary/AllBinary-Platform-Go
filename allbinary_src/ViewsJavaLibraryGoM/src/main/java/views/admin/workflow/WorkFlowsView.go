@@ -56,7 +56,7 @@ type IWorkFlowsView interface {
     WorkFlowsView_() *WorkFlowsView
     AddDomNodeInterfaces()
     View() string
-    ToXmlNode(document *Document) *Node
+    ToXmlNode(document Document) Node
 }
 
 func (this *WorkFlowsView) WorkFlowsView_() *WorkFlowsView {
@@ -91,7 +91,7 @@ func (this *WorkFlowsView) View() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             panic(e)
@@ -104,22 +104,23 @@ func (this *WorkFlowsView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *WorkFlowsView) ToXmlNode(document *Document) *Node {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Node) {
+func (this *WorkFlowsView) ToXmlNode(document Document) Node {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Node) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "toXmlNode()", e)
             }
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            var node *Node = document.CreateElement(WorkFlowData_GetInstance().WORKFLOWS); _ = node
+            var node Node = document.CreateElement(WorkFlowData_GetInstance().WORKFLOWS); _ = node
             var size int = this.WorkFlowsVector.Size(); _ = size
             for index := int(0); index < size; index++ {
                 var workFlowInterface WorkFlowInterface = func() WorkFlowInterface { value := any(this.WorkFlowsVector.Get(index)); if value == nil { var zero WorkFlowInterface; return zero }; return value.(WorkFlowInterface) }(); _ = workFlowInterface
@@ -130,5 +131,6 @@ func (this *WorkFlowsView) ToXmlNode(document *Document) *Node {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

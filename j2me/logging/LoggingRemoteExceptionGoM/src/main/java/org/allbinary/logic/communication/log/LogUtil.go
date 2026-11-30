@@ -96,17 +96,17 @@ func (this *LogUtil) PutFS(specialMessage string, className string, functionName
 
 func (this *LogUtil) Put(specialMessage string, anyType any, functionName string, exception any) {
         if exception != nil {
-            if strings.Compare(reflect.TypeOf(exception).String(), reflect.TypeOf((*XmlRpcException)(nil)).Elem().GetName()) == 0 {
+            if strings.Compare(Java_ClassName(reflect.TypeOf(exception)), reflect.TypeOf((*XmlRpcException)(nil)).Elem().GetName()) == 0 {
                 return
             }
-            if strings.Compare(reflect.TypeOf(exception).String(), reflect.TypeOf((*IOException)(nil)).Elem().GetName()) == 0 {
+            if strings.Compare(Java_ClassName(reflect.TypeOf(exception)), reflect.TypeOf((*IOException)(nil)).Elem().GetName()) == 0 {
                 return
             }
             if this.IsFirstException || this.TimeDelayHelper.IsTimeTNT() {
                 var className string = CommonStrings_GetInstance().EMPTY; _ = className
                 this.IsFirstException = false
-                if anyType != nil && reflect.TypeOf(anyType).String() != "" {
-                    className = reflect.TypeOf(anyType).String()
+                if anyType != nil && Java_ClassName(reflect.TypeOf(anyType)) != "" {
+                    className = Java_ClassName(reflect.TypeOf(anyType))
                 }
                 var message string = LogFormatUtil_GetInstance().Get(className, functionName, specialMessage, exception); _ = message
                 if tryControl1 := func() (tryControl1 int) {

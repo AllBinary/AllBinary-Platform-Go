@@ -57,7 +57,7 @@ func (this *AbEmail) initFields() {
 func NewAbEmail(server string, from string, to string, subject string, textBody string, htmlAttachment string, contentBase string) *AbEmail {
     this := &AbEmail{}
     this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGINGERROR) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGINGERROR) {
             this.Email = NewEmail(from, to, subject, server, textBody, htmlAttachment, contentBase, true)
         } else {
             this.Email = NewEmail(from, to, subject, server, textBody, htmlAttachment, contentBase)
@@ -89,7 +89,7 @@ func (this *AbEmail) ToHashMap() *HashMap {
 
 
 // throws Exception
-func (this *AbEmail) ToXmlNode(document *Document) *Node {
+func (this *AbEmail) ToXmlNode(document Document) Node {
         return this.Email.ToXmlNode(document)
 }
 
@@ -100,7 +100,7 @@ func (this *AbEmail) GetEmail() *Email {
 
 
 // throws Exception
-func (this *AbEmail) ToXmlDoc() *Document {
+func (this *AbEmail) ToXmlDoc() Document {
         return this.Email.ToXmlDoc()
 }
 

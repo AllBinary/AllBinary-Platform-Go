@@ -132,7 +132,17 @@ func (this *TestableTimeTypeUtil) initFields() {
     }
     
 
-    func (this *TestableTimeTypeUtil) GetHourOfDay() int {
+    func (this *TestableTimeTypeUtil) GetHourOfDay_1() int {
             return this.Hour
     }
+
+// Java overloads of TestableTimeTypeUtil.getHourOfDay
+func (this *TestableTimeTypeUtil) GetHourOfDay(args ...any) int {
+    for pass := 0; pass < 2; pass++ {
+        if len(args) == 0 {
+            return this.GetHourOfDay_1()
+        }
+    }
+    return this.TimeTypeUtil.GetHourOfDay(args...)
+}
 

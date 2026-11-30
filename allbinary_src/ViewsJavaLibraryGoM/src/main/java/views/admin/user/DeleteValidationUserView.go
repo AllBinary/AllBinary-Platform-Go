@@ -64,7 +64,7 @@ func NewDeleteValidationUserView(transformInfoInterface TransformInfoInterface) 
         var httpServletRequest *HttpServletRequest = func() *HttpServletRequest { value := any(this.GetPageContext().GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }(); _ = httpServletRequest
         var hashMap *HashMap = NewRequestParams(httpServletRequest).ToHashMap(); _ = hashMap
         this.UserName = NewUserName(hashMap).Get()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("User Name: " + this.UserName, this, this.CommonStrings.CONSTRUCTOR)
         }
     return this
@@ -77,7 +77,7 @@ func (this *DeleteValidationUserView) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to validate form", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -97,6 +97,7 @@ func (this *DeleteValidationUserView) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -106,7 +107,7 @@ func (this *DeleteValidationUserView) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to generate validation error info", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Validating Form"; return
@@ -127,15 +128,16 @@ func (this *DeleteValidationUserView) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *DeleteValidationUserView) ToValidationInfoDoc() *Document {
+func (this *DeleteValidationUserView) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *DeleteValidationUserView) ToValidationInfoNode(document *Document) *Node {
+func (this *DeleteValidationUserView) ToValidationInfoNode(document Document) Node {
         return nil
 }
 

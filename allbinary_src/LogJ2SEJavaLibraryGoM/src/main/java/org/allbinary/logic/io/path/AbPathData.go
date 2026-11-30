@@ -117,6 +117,7 @@ func (this *AbPathData) GetNameFromPath(path string) string {
             var categoryName string = path[endIndex + 1:]; _ = categoryName
             return categoryName
         }
+    panic("unreachable")
 }
 
 
@@ -134,5 +135,6 @@ func (this *AbPathData) RemoveNameFromPath(path string) string {
             var pathWithoutName string = path[0:endIndex]; _ = pathWithoutName
             return pathWithoutName
         }
+    panic("unreachable")
 }
 

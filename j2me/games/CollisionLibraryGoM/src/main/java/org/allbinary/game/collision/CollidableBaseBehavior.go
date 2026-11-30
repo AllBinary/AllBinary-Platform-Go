@@ -92,7 +92,7 @@ func (this *CollidableBaseBehavior) Update() {
 
 
 func (this *CollidableBaseBehavior) GetName() string {
-        return reflect.TypeOf(this).String()
+        return Java_ClassName(reflect.TypeOf(this))
 }
 
 
@@ -108,7 +108,7 @@ func (this *CollidableBaseBehavior) IsCollidable(ownerLayer ICollidableComposite
 
 // throws Exception
 func (this *CollidableBaseBehavior) Collide(ownerLayer ICollidableCompositeLayer, allbinaryCollidableLayer ICollidableCompositeLayer) {
-        panic(errors.New(fmt.Sprint(fmt.Sprint(NewStringMaker().Append(this.CommonStrings.NOT_IMPLEMENTED).Append(CommonLabels_GetInstance().COLON_SEP).Append(reflect.TypeOf(this).String())))))
+        panic(errors.New(fmt.Sprint(fmt.Sprint(NewStringMaker().Append(this.CommonStrings.NOT_IMPLEMENTED).Append(CommonLabels_GetInstance().COLON_SEP).Append(Java_ClassName(reflect.TypeOf(this)))))))
 }
 
 

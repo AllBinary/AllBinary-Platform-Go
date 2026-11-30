@@ -65,8 +65,8 @@ func NewGenericBodyValidation(args ...any) *GenericBodyValidation {
         if len(args) == 0 {
             return NewGenericBodyValidation_1()
         }
-        if len(args) == 1 && Java_IsArg[*Document](args[0], pass) {
-            return NewGenericBodyValidation_2(Java_Arg[*Document](args[0]))
+        if len(args) == 1 && Java_IsArg[Document](args[0], pass) {
+            return NewGenericBodyValidation_2(Java_Arg[Document](args[0]))
         }
         if len(args) == 1 && Java_IsArg[*HashMap](args[0], pass) {
             return NewGenericBodyValidation_3(Java_Arg[*HashMap](args[0]))
@@ -83,14 +83,14 @@ func NewGenericBodyValidation_1() *GenericBodyValidation {
 }
 
 
-func NewGenericBodyValidation_2(document *Document) *GenericBodyValidation {
+func NewGenericBodyValidation_2(document Document) *GenericBodyValidation {
     this := &GenericBodyValidation{}
     this.Validation = *NewValidation()
     this.initFields()
-        var nodeList *NodeList = document.GetElementsByTagName(BodyData_GetInstance().NAME); _ = nodeList
+        var nodeList NodeList = document.GetElementsByTagName(BodyData_GetInstance().NAME); _ = nodeList
         for index := int(0); index < nodeList.GetLength(); index++ {
-            var aBodyNode *Node = nodeList.Item(index); _ = aBodyNode
-            var aBodyValueNode *Node = DomSearchHelper_GetNode(DomData_VALUE, aBodyNode.GetChildNodes()); _ = aBodyValueNode
+            var aBodyNode Node = nodeList.Item(index); _ = aBodyNode
+            var aBodyValueNode Node = DomSearchHelper_GetNode(DomData_VALUE, aBodyNode.GetChildNodes()); _ = aBodyValueNode
             this.Body = DomNodeHelper_GetTextNodeValue(aBodyValueNode)
         }
     return this
@@ -118,20 +118,20 @@ func (this *GenericBodyValidation) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put("Failed to validate form", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
             var isValid bool = true; _ = isValid
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.IS_VALID)
             }
             if !StringValidationUtil_GetInstance().IsValidNotRequired(this.Body, BodyData_GetInstance().MIN, AbSqlData_MAXBLOB) {
                 isValid = false
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("BodyValidation: " + fmt.Sprint(isValid), this, this.CommonStrings.IS_VALID)
             }
             tryControl1, tryResult1 = 1, isValid; return
@@ -140,6 +140,7 @@ func (this *GenericBodyValidation) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -149,7 +150,7 @@ func (this *GenericBodyValidation) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put("Failed to generate validation error info", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Validating Form"; return
@@ -168,22 +169,23 @@ func (this *GenericBodyValidation) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *GenericBodyValidation) ToValidationInfoDoc() *Document {
+func (this *GenericBodyValidation) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *GenericBodyValidation) ToValidationInfoNode(document *Document) *Node {
+func (this *GenericBodyValidation) ToValidationInfoNode(document Document) Node {
         return nil
 }
 
 
 // throws Exception
-func (this *GenericBodyValidation) ToXmlNode(document *Document) *Node {
-        var node *Node = ModDomHelper_CreateNameValueNodes(document, BodyData_GetInstance().NAME, this.Body); _ = node
+func (this *GenericBodyValidation) ToXmlNode(document Document) Node {
+        var node Node = ModDomHelper_CreateNameValueNodes(document, BodyData_GetInstance().NAME, this.Body); _ = node
         return node
 }
 

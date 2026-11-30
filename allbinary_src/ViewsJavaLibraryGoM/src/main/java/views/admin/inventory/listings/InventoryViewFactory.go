@@ -61,7 +61,7 @@ func InventoryViewFactory_GetInstance(searchRequest *SearchRequest) InventoryVie
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORYERROR) {
                 var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
                 logUtil.Put(commonStrings.EXCEPTION, "InventoryViewFactory", "getInstance(SearchRequest)", e)
             }
@@ -74,5 +74,6 @@ func InventoryViewFactory_GetInstance(searchRequest *SearchRequest) InventoryVie
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

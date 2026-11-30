@@ -126,32 +126,20 @@ func (this *TimeIntervalActionScriptConditionJPanel) InitComponents() {
         this.TimeIntervalActionJDialog.SetMinimumSize(NewDimension(250, 150))
         this.TitleJLabel.SetText("Time Interval Condition Options")
         this.OkJButton.SetText("OK")
-        this.OkJButton.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *TimeIntervalActionScriptConditionJPanel) ActionPerformed(evt *ActionEvent) {
-                this.OkJButtonActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.OkJButton.AddActionListener(NewTimeIntervalActionScriptConditionJPanel_Anonymous1(this, NewActionListener()))
         this.JLabel2.SetText("Time (ms):")
         var timeIntervalActionJDialogLayout *GroupLayout = NewGroupLayout(this.TimeIntervalActionJDialog.GetContentPane()); _ = timeIntervalActionJDialogLayout
         this.TimeIntervalActionJDialog.GetContentPane().SetLayout(timeIntervalActionJDialogLayout)
-        timeIntervalActionJDialogLayout.SetHorizontalGroup(timeIntervalActionJDialogLayout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGroup(timeIntervalActionJDialogLayout.CreateSequentialGroup().AddGroup(timeIntervalActionJDialogLayout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.TRAILING).AddGroup(javax_Swing.GroupLayout.Alignment.LEADING, timeIntervalActionJDialogLayout.CreateSequentialGroup().AddGap(82, 82, 82).AddComponent(this.OkJButton)).AddGroup(javax_Swing.GroupLayout.Alignment.LEADING, timeIntervalActionJDialogLayout.CreateSequentialGroup().AddGap(32, 32, 32).AddGroup(timeIntervalActionJDialogLayout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGroup(timeIntervalActionJDialogLayout.CreateSequentialGroup().AddComponent(this.JLabel2).AddGap(16, 16, 16).AddComponent(this.TimeIntervalJTextField, javax_Swing.GroupLayout.DEFAULT_SIZE, 85, Short_MAX_VALUE)).AddComponent(this.TitleJLabel)))).AddContainerGap(36, Short_MAX_VALUE)))
-        timeIntervalActionJDialogLayout.SetVerticalGroup(timeIntervalActionJDialogLayout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGroup(timeIntervalActionJDialogLayout.CreateSequentialGroup().AddContainerGap().AddComponent(this.TitleJLabel).AddGap(20, 20, 20).AddGroup(timeIntervalActionJDialogLayout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.BASELINE).AddComponent(this.JLabel2).AddComponent(this.TimeIntervalJTextField, javax_Swing.GroupLayout.PREFERRED_SIZE, javax_Swing.GroupLayout.DEFAULT_SIZE, javax_Swing.GroupLayout.PREFERRED_SIZE)).AddGap(15, 15, 15).AddComponent(this.OkJButton).AddContainerGap()))
+        timeIntervalActionJDialogLayout.SetHorizontalGroup(timeIntervalActionJDialogLayout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGroup(timeIntervalActionJDialogLayout.CreateSequentialGroup().AddGroup(timeIntervalActionJDialogLayout.CreateParallelGroup(GroupLayout_Alignment.TRAILING).AddGroup(GroupLayout_Alignment.LEADING, timeIntervalActionJDialogLayout.CreateSequentialGroup().AddGap(82, 82, 82).AddComponent(this.OkJButton)).AddGroup(GroupLayout_Alignment.LEADING, timeIntervalActionJDialogLayout.CreateSequentialGroup().AddGap(32, 32, 32).AddGroup(timeIntervalActionJDialogLayout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGroup(timeIntervalActionJDialogLayout.CreateSequentialGroup().AddComponent(this.JLabel2).AddGap(16, 16, 16).AddComponent(this.TimeIntervalJTextField, GroupLayout_DEFAULT_SIZE, 85, Short_MAX_VALUE)).AddComponent(this.TitleJLabel)))).AddContainerGap(36, Short_MAX_VALUE)))
+        timeIntervalActionJDialogLayout.SetVerticalGroup(timeIntervalActionJDialogLayout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGroup(timeIntervalActionJDialogLayout.CreateSequentialGroup().AddContainerGap().AddComponent(this.TitleJLabel).AddGap(20, 20, 20).AddGroup(timeIntervalActionJDialogLayout.CreateParallelGroup(GroupLayout_Alignment.BASELINE).AddComponent(this.JLabel2).AddComponent(this.TimeIntervalJTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE)).AddGap(15, 15, 15).AddComponent(this.OkJButton).AddContainerGap()))
         this.SetMinimumSize(NewDimension(100, 0))
         this.TimeIntervalActionJButton.SetText("Edit")
-        this.TimeIntervalActionJButton.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *TimeIntervalActionScriptConditionJPanel) ActionPerformed(evt *ActionEvent) {
-                this.TimeIntervalActionJButtonActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.TimeIntervalActionJButton.AddActionListener(NewTimeIntervalActionScriptConditionJPanel_Anonymous2(this, NewActionListener()))
         this.JLabel1.SetText("Time Interval:")
         var layout *GroupLayout = NewGroupLayout(this); _ = layout
         this.SetLayout(layout)
-        layout.SetHorizontalGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGroup(layout.CreateSequentialGroup().AddComponent(this.JLabel1).AddPreferredGap(javax_Swing.LayoutStyle.ComponentPlacement.RELATED, javax_Swing.GroupLayout.DEFAULT_SIZE, Short_MAX_VALUE).AddComponent(this.TimeIntervalActionJButton)))
-        layout.SetVerticalGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.BASELINE).AddComponent(this.JLabel1).AddComponent(this.TimeIntervalActionJButton)))
+        layout.SetHorizontalGroup(layout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGroup(layout.CreateSequentialGroup().AddComponent(this.JLabel1).AddPreferredGap(LayoutStyle_ComponentPlacement.RELATED, GroupLayout_DEFAULT_SIZE, Short_MAX_VALUE).AddComponent(this.TimeIntervalActionJButton)))
+        layout.SetVerticalGroup(layout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGroup(layout.CreateParallelGroup(GroupLayout_Alignment.BASELINE).AddComponent(this.JLabel1).AddComponent(this.TimeIntervalActionJButton)))
 }
 
 
@@ -164,4 +152,42 @@ func (this *TimeIntervalActionScriptConditionJPanel) OkJButtonActionPerformed(ev
 func (this *TimeIntervalActionScriptConditionJPanel) TimeIntervalActionJButtonActionPerformed(evt *ActionEvent) {
         this.GetTimeIntervalActionJDialog().SetVisible(true)
 }
+
+// Java anonymous class body: new ActionListener() { ... }
+type TimeIntervalActionScriptConditionJPanel_Anonymous1 struct {
+    ActionListener
+    Outer *TimeIntervalActionScriptConditionJPanel
+}
+
+func NewTimeIntervalActionScriptConditionJPanel_Anonymous1(outer *TimeIntervalActionScriptConditionJPanel, base *ActionListener) *TimeIntervalActionScriptConditionJPanel_Anonymous1 {
+    this := &TimeIntervalActionScriptConditionJPanel_Anonymous1{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *TimeIntervalActionScriptConditionJPanel_Anonymous1) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.OkJButtonActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type TimeIntervalActionScriptConditionJPanel_Anonymous2 struct {
+    ActionListener
+    Outer *TimeIntervalActionScriptConditionJPanel
+}
+
+func NewTimeIntervalActionScriptConditionJPanel_Anonymous2(outer *TimeIntervalActionScriptConditionJPanel, base *ActionListener) *TimeIntervalActionScriptConditionJPanel_Anonymous2 {
+    this := &TimeIntervalActionScriptConditionJPanel_Anonymous2{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *TimeIntervalActionScriptConditionJPanel_Anonymous2) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.TimeIntervalActionJButtonActionPerformed(evt)
+        }
 

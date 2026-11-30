@@ -72,7 +72,7 @@ func (this *AbFileUploadFactory) GetFileItemStreamList(httpServletRequest *HttpS
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTPERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().HTTPERROR) {
                 var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
                 this.LogUtil.Put(commonStrings.EXCEPTION, this, "get()", e)
             }
@@ -80,10 +80,10 @@ func (this *AbFileUploadFactory) GetFileItemStreamList(httpServletRequest *HttpS
                 }
             }()
             var fileUpload *AbFileUpload = NewAbFileUpload(NewAbFileItemFactory()); _ = fileUpload
-            var iterator *FileItemIterator = fileUpload.GetItemIterator(httpServletRequest); _ = iterator
+            var iterator FileItemIterator = fileUpload.GetItemIterator_Java(httpServletRequest); _ = iterator
             var items List = NewArrayList(); _ = items
             for iterator.HasNext() {
-                var fileItemStream *FileItemStream = iterator.Next(); _ = fileItemStream
+                var fileItemStream FileItemStream = iterator.Next(); _ = fileItemStream
                 HttpFileUploadUtil_Log(fileItemStream)
                 var fileItem *AbFileItem = NewAbFileItem(fileItemStream.GetName(), fileItemStream.GetFieldName(), FileItemUtil_GetInstance().GetBytes(fileItemStream)); _ = fileItem
                 items.Add(fileItem)
@@ -94,6 +94,7 @@ func (this *AbFileUploadFactory) GetFileItemStreamList(httpServletRequest *HttpS
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -105,7 +106,7 @@ func (this *AbFileUploadFactory) GetFileItemList(httpServletRequest *HttpServlet
                     e := Java_ToError(recovered)
                     _ = e
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTPERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().HTTPERROR) {
                 this.LogUtil.Put(commonStrings.EXCEPTION, this, "get()", e)
             }
             panic(e)
@@ -118,5 +119,6 @@ func (this *AbFileUploadFactory) GetFileItemList(httpServletRequest *HttpServlet
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

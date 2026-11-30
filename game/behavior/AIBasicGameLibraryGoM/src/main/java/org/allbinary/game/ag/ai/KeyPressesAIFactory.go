@@ -64,5 +64,6 @@ func (this *KeyPressesAIFactory) GetInstance(hashtable *ABHashtable[any, any], o
         } else {
             return NewMultiKeyPressesAI(hashtable, ownerLayerInterface, gameInput)
         }
+    panic("unreachable")
 }
 

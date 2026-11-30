@@ -55,7 +55,7 @@ func NewPaintableToImageUtil() *PaintableToImageUtil {
 
 // throws Exception
 func PaintableToImageUtil_GetImage(paintableInterface PaintableInterface, width int, height int) IImage {
-        var image IImage = GameFeatureImageCacheFactory_GetInstance().Get(reflect.TypeOf(PaintableToImageUtil_Instance).String(), width, height); _ = image
+        var image IImage = GameFeatureImageCacheFactory_GetInstance().Get(Java_ClassName(reflect.TypeOf(PaintableToImageUtil_Instance)), width, height); _ = image
         var graphics IGraphics = image.GetGraphics(); _ = graphics
         paintableInterface.Paint(graphics)
         return image

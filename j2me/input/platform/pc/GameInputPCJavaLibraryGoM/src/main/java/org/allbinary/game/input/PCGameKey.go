@@ -75,5 +75,6 @@ func PCGameKey_GetString(keyCode int) string {
         } else {
             return StringUtil_GetInstance().EMPTY_STRING
         }
+    panic("unreachable")
 }
 

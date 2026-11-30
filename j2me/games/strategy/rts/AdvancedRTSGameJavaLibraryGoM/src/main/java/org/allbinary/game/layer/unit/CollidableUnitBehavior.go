@@ -198,5 +198,6 @@ func NewSimpleSteeringVisitor(outer *CollidableUnitBehavior) *SimpleSteeringVisi
                 return tryResult1
             }
             panic("unreachable")
+        panic("unreachable")
     }
 

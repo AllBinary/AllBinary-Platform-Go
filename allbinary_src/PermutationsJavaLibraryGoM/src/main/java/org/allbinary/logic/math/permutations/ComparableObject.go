@@ -45,7 +45,7 @@ var _ = unicode.IsDigit
 type ComparableObject struct {
 }
 
-// Implements Comparable[any]
+// Implements Comparable
 
 
 func NewComparableObject() *ComparableObject {

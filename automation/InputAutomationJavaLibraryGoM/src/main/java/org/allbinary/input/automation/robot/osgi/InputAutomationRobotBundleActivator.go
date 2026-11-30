@@ -113,6 +113,7 @@ func (this *InputAutomationRobotBundleActivator) GetInputAutomationRobotChangeLi
             this.LogUtil.PutF("No ServiceReference: " + reflect.TypeOf((*InputAutomationRobotChangeListener)(nil)).Elem().GetName(), this, "getInputAutomationRobotChangeListener")
             return nil
         }
+    panic("unreachable")
 }
 
 

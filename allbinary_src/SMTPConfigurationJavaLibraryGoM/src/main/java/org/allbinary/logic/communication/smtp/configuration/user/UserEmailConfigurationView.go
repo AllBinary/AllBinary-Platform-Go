@@ -63,8 +63,8 @@ func (this *UserEmailConfigurationView) initFields() {
 // Java overloads of new UserEmailConfigurationView
 func NewUserEmailConfigurationView(args ...any) *UserEmailConfigurationView {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewUserEmailConfigurationView_1(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewUserEmailConfigurationView_1(Java_Arg[Node](args[0]))
         }
         if len(args) == 1 && Java_IsArg[UserEmailConfigurationInterface](args[0], pass) {
             return NewUserEmailConfigurationView_2(Java_Arg[UserEmailConfigurationInterface](args[0]))
@@ -72,15 +72,15 @@ func NewUserEmailConfigurationView(args ...any) *UserEmailConfigurationView {
     }
     panic("No Java overload of new UserEmailConfigurationView for the arguments")
 }
-func NewUserEmailConfigurationView_1(node *Node) *UserEmailConfigurationView {
+func NewUserEmailConfigurationView_1(node Node) *UserEmailConfigurationView {
     this := &UserEmailConfigurationView{}
     this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
             this.LogUtil.PutF(this.CommonStrings.CONSTRUCTOR, this, this.CommonStrings.CONSTRUCTOR)
         }
         this.UserEmailConfigurationInterface = func() UserEmailConfigurationInterface { value := any(NewUserEmailConfiguration()); if value == nil { var zero UserEmailConfigurationInterface; return zero }; return value.(UserEmailConfigurationInterface) }()
-        var childNodeList *NodeList = node.GetChildNodes(); _ = childNodeList
-        var userEmailEventsConfigurationNode *Node = DomSearchHelper_GetNodeNoThrow(UserEmailEventsConfigurationData_NAME, childNodeList); _ = userEmailEventsConfigurationNode
+        var childNodeList NodeList = node.GetChildNodes(); _ = childNodeList
+        var userEmailEventsConfigurationNode Node = DomSearchHelper_GetNodeNoThrow(UserEmailEventsConfigurationData_NAME, childNodeList); _ = userEmailEventsConfigurationNode
         var userEmailEventsConfigurationView *UserEmailEventsConfigurationView = NewUserEmailEventsConfigurationView(userEmailEventsConfigurationNode); _ = userEmailEventsConfigurationView
         this.UserEmailConfigurationInterface.SetUserEmailEventsConfigurationInterface(userEmailEventsConfigurationView.GetUserEmailEventsConfigurationInterface())
     return this
@@ -101,10 +101,10 @@ func (this *UserEmailConfigurationView) GetEmailConfigurationInterface() UserEma
 
 
 // throws Exception
-func (this *UserEmailConfigurationView) ToXmlNode(document *Document) *Node {
+func (this *UserEmailConfigurationView) ToXmlNode(document Document) Node {
         var emailConfigurationMapping *UserEmailConfigurationMapping = NewUserEmailConfigurationMapping(this.UserEmailConfigurationInterface); _ = emailConfigurationMapping
         var hashMap *HashMap = emailConfigurationMapping.ToHashMap(); _ = hashMap
-        var node *Node = ModDomHelper_CreateNameValueNodes(document, UserEmailConfigurationData_NAME, hashMap); _ = node
+        var node Node = ModDomHelper_CreateNameValueNodes(document, UserEmailConfigurationData_NAME, hashMap); _ = node
         var userEmailConfigurationInterface UserEmailConfigurationInterface = this.GetEmailConfigurationInterface(); _ = userEmailConfigurationInterface
         var userEmailEventsConfigurationInterface UserEmailEventsConfigurationInterface = userEmailConfigurationInterface.GetUserEmailEventsConfigurationInterface(); _ = userEmailEventsConfigurationInterface
         var userEmailEventsConfigurationView *UserEmailEventsConfigurationView = NewUserEmailEventsConfigurationView(userEmailEventsConfigurationInterface); _ = userEmailEventsConfigurationView

@@ -91,7 +91,7 @@ func (this *LogUtil) PutFS(specialMessage string, className string, functionName
 
 func (this *LogUtil) Put(specialMessage string, anyType any, functionName string, exception any) {
         var className string = this.LABEL; _ = className
-        className = reflect.TypeOf(anyType).String()
+        className = Java_ClassName(reflect.TypeOf(anyType))
         var message string = this.LogFormatUtil.Get(className, functionName, specialMessage, exception); _ = message
         android_Util.Log.I(this.LABEL, this.LOG_SUCCESS + message)
 }

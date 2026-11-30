@@ -59,7 +59,7 @@ func (this *ExcludeFileExtensionsBooleanFileVisitor) Visit_1(file *AbFile) bool 
         if this.GetFilterStringBasicArrayList().Size() == 0 {
             return true
         }
-        return this.BooleanFileVisitor.Visit(file).(any)
+        return this.BooleanFileVisitor.Visit(file).(bool)
 }
 
 // Java overloads of ExcludeFileExtensionsBooleanFileVisitor.visit

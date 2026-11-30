@@ -106,63 +106,33 @@ func (this *GenericProfileActionsJPanel) InitComponents() {
         this.NewProfileActionJDialog.SetResizable(false)
         this.NewProfileActionJLabel.SetText("New Action Name")
         this.OkNewProfileActionJButton.SetText("Ok")
-        this.OkNewProfileActionJButton.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *GenericProfileActionsJPanel) ActionPerformed(evt *ActionEvent) {
-                this.OkNewProfileActionJButtonActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.OkNewProfileActionJButton.AddActionListener(NewGenericProfileActionsJPanel_Anonymous1(this, NewActionListener()))
         var newProfileActionJDialogLayout *GroupLayout = NewGroupLayout(this.NewProfileActionJDialog.GetContentPane()); _ = newProfileActionJDialogLayout
         this.NewProfileActionJDialog.GetContentPane().SetLayout(newProfileActionJDialogLayout)
-        newProfileActionJDialogLayout.SetHorizontalGroup(newProfileActionJDialogLayout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGroup(newProfileActionJDialogLayout.CreateSequentialGroup().AddGroup(newProfileActionJDialogLayout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGroup(newProfileActionJDialogLayout.CreateSequentialGroup().AddGap(93, 93, 93).AddComponent(this.OkNewProfileActionJButton)).AddGroup(newProfileActionJDialogLayout.CreateSequentialGroup().AddGap(75, 75, 75).AddComponent(this.NewProfileActionJLabel)).AddGroup(newProfileActionJDialogLayout.CreateSequentialGroup().AddGap(29, 29, 29).AddComponent(this.NewProfileActionJTextField, javax_Swing.GroupLayout.PREFERRED_SIZE, 178, javax_Swing.GroupLayout.PREFERRED_SIZE))).AddContainerGap(34, Short_MAX_VALUE)))
-        newProfileActionJDialogLayout.SetVerticalGroup(newProfileActionJDialogLayout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGroup(javax_Swing.GroupLayout.Alignment.TRAILING, newProfileActionJDialogLayout.CreateSequentialGroup().AddContainerGap().AddComponent(this.NewProfileActionJLabel).AddGap(21, 21, 21).AddComponent(this.NewProfileActionJTextField, javax_Swing.GroupLayout.PREFERRED_SIZE, javax_Swing.GroupLayout.DEFAULT_SIZE, javax_Swing.GroupLayout.PREFERRED_SIZE).AddPreferredGap(javax_Swing.LayoutStyle.ComponentPlacement.RELATED, 20, Short_MAX_VALUE).AddComponent(this.OkNewProfileActionJButton).AddContainerGap()))
+        newProfileActionJDialogLayout.SetHorizontalGroup(newProfileActionJDialogLayout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGroup(newProfileActionJDialogLayout.CreateSequentialGroup().AddGroup(newProfileActionJDialogLayout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGroup(newProfileActionJDialogLayout.CreateSequentialGroup().AddGap(93, 93, 93).AddComponent(this.OkNewProfileActionJButton)).AddGroup(newProfileActionJDialogLayout.CreateSequentialGroup().AddGap(75, 75, 75).AddComponent(this.NewProfileActionJLabel)).AddGroup(newProfileActionJDialogLayout.CreateSequentialGroup().AddGap(29, 29, 29).AddComponent(this.NewProfileActionJTextField, GroupLayout_PREFERRED_SIZE, 178, GroupLayout_PREFERRED_SIZE))).AddContainerGap(34, Short_MAX_VALUE)))
+        newProfileActionJDialogLayout.SetVerticalGroup(newProfileActionJDialogLayout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGroup(GroupLayout_Alignment.TRAILING, newProfileActionJDialogLayout.CreateSequentialGroup().AddContainerGap().AddComponent(this.NewProfileActionJLabel).AddGap(21, 21, 21).AddComponent(this.NewProfileActionJTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE).AddPreferredGap(LayoutStyle_ComponentPlacement.RELATED, 20, Short_MAX_VALUE).AddComponent(this.OkNewProfileActionJButton).AddContainerGap()))
         this.GenericProfileActionsJPanel.SetPreferredSize(NewDimension(10000, 10000))
-        this.GenericProfileActionsJList.AddListSelectionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *GenericProfileActionsJPanel) ValueChanged(evt *ListSelectionEvent) {
-                this.GenericProfileActionsJListValueChanged(evt)
-        }
-*/ NewListSelectionListener())
+        this.GenericProfileActionsJList.AddListSelectionListener(NewGenericProfileActionsJPanel_Anonymous2(this, NewListSelectionListener()))
         this.GenericProfileActionsJScrollPane.SetViewportView(this.GenericProfileActionsJList)
         this.NewActionJButton.SetText("New")
-        this.NewActionJButton.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *GenericProfileActionsJPanel) ActionPerformed(evt *ActionEvent) {
-                this.NewActionJButtonActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.NewActionJButton.AddActionListener(NewGenericProfileActionsJPanel_Anonymous3(this, NewActionListener()))
         this.DeleteActionJButton.SetText("Delete")
-        this.DeleteActionJButton.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *GenericProfileActionsJPanel) ActionPerformed(evt *ActionEvent) {
-                this.DeleteActionJButtonActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.DeleteActionJButton.AddActionListener(NewGenericProfileActionsJPanel_Anonymous4(this, NewActionListener()))
         this.SaveJButton.SetText("Save")
-        this.SaveJButton.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *GenericProfileActionsJPanel) ActionPerformed(evt *ActionEvent) {
-                this.SaveJButtonActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.SaveJButton.AddActionListener(NewGenericProfileActionsJPanel_Anonymous5(this, NewActionListener()))
         this.BlankGenericProfileActionJPanel.SetMinimumSize(NewDimension(500, 300))
         var blankGenericProfileActionJPanelLayout *GroupLayout = NewGroupLayout(this.BlankGenericProfileActionJPanel); _ = blankGenericProfileActionJPanelLayout
         this.BlankGenericProfileActionJPanel.SetLayout(blankGenericProfileActionJPanelLayout)
-        blankGenericProfileActionJPanelLayout.SetHorizontalGroup(blankGenericProfileActionJPanelLayout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGap(0, 500, Short_MAX_VALUE))
-        blankGenericProfileActionJPanelLayout.SetVerticalGroup(blankGenericProfileActionJPanelLayout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGap(0, 296, Short_MAX_VALUE))
+        blankGenericProfileActionJPanelLayout.SetHorizontalGroup(blankGenericProfileActionJPanelLayout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGap(0, 500, Short_MAX_VALUE))
+        blankGenericProfileActionJPanelLayout.SetVerticalGroup(blankGenericProfileActionJPanelLayout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGap(0, 296, Short_MAX_VALUE))
         var genericProfileActionsJPanelLayout *GroupLayout = NewGroupLayout(this.GenericProfileActionsJPanel); _ = genericProfileActionsJPanelLayout
         this.GenericProfileActionsJPanel.SetLayout(genericProfileActionsJPanelLayout)
-        genericProfileActionsJPanelLayout.SetHorizontalGroup(genericProfileActionsJPanelLayout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGroup(genericProfileActionsJPanelLayout.CreateSequentialGroup().AddComponent(this.GenericProfileActionsJScrollPane, javax_Swing.GroupLayout.PREFERRED_SIZE, 95, javax_Swing.GroupLayout.PREFERRED_SIZE).AddPreferredGap(javax_Swing.LayoutStyle.ComponentPlacement.RELATED).AddComponent(this.BlankGenericProfileActionJPanel, javax_Swing.GroupLayout.DEFAULT_SIZE, javax_Swing.GroupLayout.DEFAULT_SIZE, Short_MAX_VALUE)).AddGroup(genericProfileActionsJPanelLayout.CreateSequentialGroup().AddComponent(this.NewActionJButton).AddPreferredGap(javax_Swing.LayoutStyle.ComponentPlacement.RELATED).AddComponent(this.DeleteActionJButton).AddPreferredGap(javax_Swing.LayoutStyle.ComponentPlacement.RELATED).AddComponent(this.SaveJButton).AddContainerGap()))
-        genericProfileActionsJPanelLayout.SetVerticalGroup(genericProfileActionsJPanelLayout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGroup(genericProfileActionsJPanelLayout.CreateSequentialGroup().AddGroup(genericProfileActionsJPanelLayout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.BASELINE).AddComponent(this.NewActionJButton).AddComponent(this.DeleteActionJButton).AddComponent(this.SaveJButton)).AddPreferredGap(javax_Swing.LayoutStyle.ComponentPlacement.RELATED).AddGroup(genericProfileActionsJPanelLayout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING, false).AddComponent(this.BlankGenericProfileActionJPanel, 0, 296, Short_MAX_VALUE).AddComponent(this.GenericProfileActionsJScrollPane, javax_Swing.GroupLayout.DEFAULT_SIZE, 296, Short_MAX_VALUE)).AddContainerGap(javax_Swing.GroupLayout.DEFAULT_SIZE, Short_MAX_VALUE)))
+        genericProfileActionsJPanelLayout.SetHorizontalGroup(genericProfileActionsJPanelLayout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGroup(genericProfileActionsJPanelLayout.CreateSequentialGroup().AddComponent(this.GenericProfileActionsJScrollPane, GroupLayout_PREFERRED_SIZE, 95, GroupLayout_PREFERRED_SIZE).AddPreferredGap(LayoutStyle_ComponentPlacement.RELATED).AddComponent(this.BlankGenericProfileActionJPanel, GroupLayout_DEFAULT_SIZE, GroupLayout_DEFAULT_SIZE, Short_MAX_VALUE)).AddGroup(genericProfileActionsJPanelLayout.CreateSequentialGroup().AddComponent(this.NewActionJButton).AddPreferredGap(LayoutStyle_ComponentPlacement.RELATED).AddComponent(this.DeleteActionJButton).AddPreferredGap(LayoutStyle_ComponentPlacement.RELATED).AddComponent(this.SaveJButton).AddContainerGap()))
+        genericProfileActionsJPanelLayout.SetVerticalGroup(genericProfileActionsJPanelLayout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGroup(genericProfileActionsJPanelLayout.CreateSequentialGroup().AddGroup(genericProfileActionsJPanelLayout.CreateParallelGroup(GroupLayout_Alignment.BASELINE).AddComponent(this.NewActionJButton).AddComponent(this.DeleteActionJButton).AddComponent(this.SaveJButton)).AddPreferredGap(LayoutStyle_ComponentPlacement.RELATED).AddGroup(genericProfileActionsJPanelLayout.CreateParallelGroup(GroupLayout_Alignment.LEADING, false).AddComponent(this.BlankGenericProfileActionJPanel, 0, 296, Short_MAX_VALUE).AddComponent(this.GenericProfileActionsJScrollPane, GroupLayout_DEFAULT_SIZE, 296, Short_MAX_VALUE)).AddContainerGap(GroupLayout_DEFAULT_SIZE, Short_MAX_VALUE)))
         var layout *GroupLayout = NewGroupLayout(this); _ = layout
         this.SetLayout(layout)
-        layout.SetHorizontalGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGroup(layout.CreateSequentialGroup().AddComponent(this.GenericProfileActionsJPanel, javax_Swing.GroupLayout.PREFERRED_SIZE, 596, javax_Swing.GroupLayout.PREFERRED_SIZE).AddContainerGap(javax_Swing.GroupLayout.DEFAULT_SIZE, Short_MAX_VALUE)))
-        layout.SetVerticalGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddComponent(this.GenericProfileActionsJPanel, javax_Swing.GroupLayout.PREFERRED_SIZE, 336, javax_Swing.GroupLayout.PREFERRED_SIZE))
+        layout.SetHorizontalGroup(layout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGroup(layout.CreateSequentialGroup().AddComponent(this.GenericProfileActionsJPanel, GroupLayout_PREFERRED_SIZE, 596, GroupLayout_PREFERRED_SIZE).AddContainerGap(GroupLayout_DEFAULT_SIZE, Short_MAX_VALUE)))
+        layout.SetVerticalGroup(layout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddComponent(this.GenericProfileActionsJPanel, GroupLayout_PREFERRED_SIZE, 336, GroupLayout_PREFERRED_SIZE))
 }
 
 
@@ -199,8 +169,8 @@ func (this *GenericProfileActionsJPanel) UpdateProfileActionUI(profileActionName
             this.GetGenericProfileActionJPanel().SetGenericProfileAction(genericProfileAction)
             this.GetGenericProfileActionJPanel().UpdateProfileActionUI()
             var layout *GroupLayout = func() *GroupLayout { value := any(this.BlankGenericProfileActionJPanel.GetLayout()); if value == nil { var zero *GroupLayout; return zero }; return value.(*GroupLayout) }(); _ = layout
-            layout.SetHorizontalGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGap(0, 395, Short_MAX_VALUE).AddComponent(this.GetGenericProfileActionJPanel(), javax_Swing.GroupLayout.PREFERRED_SIZE, javax_Swing.GroupLayout.DEFAULT_SIZE, javax_Swing.GroupLayout.PREFERRED_SIZE))
-            layout.SetVerticalGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGap(0, 256, Short_MAX_VALUE).AddComponent(this.GetGenericProfileActionJPanel(), javax_Swing.GroupLayout.PREFERRED_SIZE, javax_Swing.GroupLayout.DEFAULT_SIZE, javax_Swing.GroupLayout.PREFERRED_SIZE))
+            layout.SetHorizontalGroup(layout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGap(0, 395, Short_MAX_VALUE).AddComponent(this.GetGenericProfileActionJPanel(), GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE))
+            layout.SetVerticalGroup(layout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGap(0, 256, Short_MAX_VALUE).AddComponent(this.GetGenericProfileActionJPanel(), GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE))
             this.LogUtil.PutF("Setting Configuration Profile Actions JPanel", this, "genericProfileActionsJListValueChanged")
         }
 }
@@ -304,4 +274,99 @@ func (this *GenericProfileActionsJPanel) SetGenericProfileActions(genericProfile
 func (this *GenericProfileActionsJPanel) NewActionJButtonActionPerformed(evt *ActionEvent) {
         this.NewProfileActionJDialog.SetVisible(true)
 }
+
+// Java anonymous class body: new ActionListener() { ... }
+type GenericProfileActionsJPanel_Anonymous1 struct {
+    ActionListener
+    Outer *GenericProfileActionsJPanel
+}
+
+func NewGenericProfileActionsJPanel_Anonymous1(outer *GenericProfileActionsJPanel, base *ActionListener) *GenericProfileActionsJPanel_Anonymous1 {
+    this := &GenericProfileActionsJPanel_Anonymous1{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *GenericProfileActionsJPanel_Anonymous1) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.OkNewProfileActionJButtonActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ListSelectionListener() { ... }
+type GenericProfileActionsJPanel_Anonymous2 struct {
+    ListSelectionListener
+    Outer *GenericProfileActionsJPanel
+}
+
+func NewGenericProfileActionsJPanel_Anonymous2(outer *GenericProfileActionsJPanel, base *ListSelectionListener) *GenericProfileActionsJPanel_Anonymous2 {
+    this := &GenericProfileActionsJPanel_Anonymous2{}
+    this.ListSelectionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *GenericProfileActionsJPanel_Anonymous2) ValueChanged(evt *ListSelectionEvent) {
+            this := jself.Outer
+            _ = this
+                this.GenericProfileActionsJListValueChanged(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type GenericProfileActionsJPanel_Anonymous3 struct {
+    ActionListener
+    Outer *GenericProfileActionsJPanel
+}
+
+func NewGenericProfileActionsJPanel_Anonymous3(outer *GenericProfileActionsJPanel, base *ActionListener) *GenericProfileActionsJPanel_Anonymous3 {
+    this := &GenericProfileActionsJPanel_Anonymous3{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *GenericProfileActionsJPanel_Anonymous3) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.NewActionJButtonActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type GenericProfileActionsJPanel_Anonymous4 struct {
+    ActionListener
+    Outer *GenericProfileActionsJPanel
+}
+
+func NewGenericProfileActionsJPanel_Anonymous4(outer *GenericProfileActionsJPanel, base *ActionListener) *GenericProfileActionsJPanel_Anonymous4 {
+    this := &GenericProfileActionsJPanel_Anonymous4{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *GenericProfileActionsJPanel_Anonymous4) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.DeleteActionJButtonActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type GenericProfileActionsJPanel_Anonymous5 struct {
+    ActionListener
+    Outer *GenericProfileActionsJPanel
+}
+
+func NewGenericProfileActionsJPanel_Anonymous5(outer *GenericProfileActionsJPanel, base *ActionListener) *GenericProfileActionsJPanel_Anonymous5 {
+    this := &GenericProfileActionsJPanel_Anonymous5{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *GenericProfileActionsJPanel_Anonymous5) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.SaveJButtonActionPerformed(evt)
+        }
 

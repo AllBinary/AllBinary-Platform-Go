@@ -46,6 +46,20 @@ type BasicArrayListPool struct {
     AbstractArrayListPool
 }
 
+// The Java class BasicArrayListPool has subclasses so its variables are this interface
+type IBasicArrayListPool interface {
+    IAbstractArrayListPool
+    BasicArrayListPool_() *BasicArrayListPool
+    Clear()
+    Remove(key any) CacheableInterface
+    AddAll(usedList IBasicArrayList)
+    ReleaseUsedBackToPool(usedList IBasicArrayList)
+}
+
+func (this *BasicArrayListPool) BasicArrayListPool_() *BasicArrayListPool {
+    return this
+}
+
 
 
 func NewBasicArrayListPool(cacheableInterfaceFactoryInterface CacheableInterfaceFactoryInterface) *BasicArrayListPool {
@@ -68,6 +82,7 @@ func (this *BasicArrayListPool) Remove(key any) CacheableInterface {
         } else {
             return this.CacheableInterfaceFactoryInterface.GetInstance(key)
         }
+    panic("unreachable")
 }
 
 

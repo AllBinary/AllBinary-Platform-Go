@@ -79,7 +79,7 @@ func NewRTSLayerHudPaintable() *RTSLayerHudPaintable {
 
 func (this *RTSLayerHudPaintable) UpdateMeasurement(graphics IGraphics) {
         this.SelectionHudPaintable.UpdateMeasurement(graphics)
-        var font *Font = graphics.GetFont(); _ = font
+        var font IFont = graphics.GetFont(); _ = font
         this.FontHeight = font.GetHeight()
         this.CostY1 = (this.Y + ((len(this.WeaponProperties) + 1) * this.FontHeight))
         if !AndroidUtil_IsAndroid() {

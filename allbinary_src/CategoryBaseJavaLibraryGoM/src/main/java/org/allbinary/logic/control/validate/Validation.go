@@ -52,8 +52,8 @@ type Validation struct {
 type IValidation interface {
     Validation_() *Validation
     IsValid() bool
-    ToValidationInfoNode(document *Document) *Node
-    ToValidationInfoDoc() *Document
+    ToValidationInfoNode(document Document) Node
+    ToValidationInfoDoc() Document
     ValidationInfo() string
 }
 
@@ -80,13 +80,13 @@ func (this *Validation) IsValid() bool {
 
 
 // throws Exception
-func (this *Validation) ToValidationInfoNode(document *Document) *Node {
+func (this *Validation) ToValidationInfoNode(document Document) Node {
         panic(errors.New(fmt.Sprint()))
 }
 
 
 // throws Exception
-func (this *Validation) ToValidationInfoDoc() *Document {
+func (this *Validation) ToValidationInfoDoc() Document {
         panic(errors.New(fmt.Sprint()))
 }
 

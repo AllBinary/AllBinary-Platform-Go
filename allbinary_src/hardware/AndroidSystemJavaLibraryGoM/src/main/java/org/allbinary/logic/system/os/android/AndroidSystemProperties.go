@@ -186,7 +186,7 @@ func (this *AndroidSystemProperties) GetTags() string {
 
 
 func (this *AndroidSystemProperties) GetTime() int64 {
-        return Build_TIME
+        return int64(Build_TIME)
 }
 
 

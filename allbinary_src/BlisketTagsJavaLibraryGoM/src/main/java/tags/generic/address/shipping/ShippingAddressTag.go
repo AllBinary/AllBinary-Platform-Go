@@ -73,13 +73,13 @@ func (this *ShippingAddressTag) DoStartTag() int {
                 }
             }()
             if this.GetCommand() != "" {
-                if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.VIEW) == 0 {
+                if strings.Compare(this.GetCommand(), GLOBALS2_VIEW) == 0 {
                     this.SetName("Basic Shipping Address View")
                     this.SetObjectFile("views.generic.address.shipping.ViewShippingAddressesView")
-                } else if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.EDIT) == 0 {
+                } else if strings.Compare(this.GetCommand(), GLOBALS2_EDIT) == 0 {
                     this.SetName("Basic Shipping Address View")
                     this.SetObjectFile("views.generic.address.shipping.EditShippingAddressesView")
-                } else if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.NEW) == 0 {
+                } else if strings.Compare(this.GetCommand(), GLOBALS2_NEW) == 0 {
                     this.SetName("Basic Shipping Address View")
                     this.SetObjectFile("views.generic.address.shipping.NewShippingAddressesView")
                 } else if strings.Compare(this.GetCommand(), this.CommonStrings.INSERT) == 0 {
@@ -105,5 +105,6 @@ func (this *ShippingAddressTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

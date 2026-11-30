@@ -94,5 +94,6 @@ func HardwareFactory_GetInstance_2(os IGenericOperatingSystem) HardwareInterface
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

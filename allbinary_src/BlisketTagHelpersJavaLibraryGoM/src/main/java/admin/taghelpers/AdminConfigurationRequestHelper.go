@@ -59,7 +59,7 @@ func NewAdminConfigurationRequestHelper(hashMap *HashMap, pageContext *PageConte
     this := &AdminConfigurationRequestHelper{}
     this.ModifyTable = *NewModifyTable()
     this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
             this.LogUtil.PutF(this.CommonStrings.CONSTRUCTOR, this, this.CommonStrings.CONSTRUCTOR)
         }
         this.Request = func() *HttpServletRequest { value := any(pageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()
@@ -74,19 +74,19 @@ func (this *AdminConfigurationRequestHelper) Insert() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to created AdminConfiguration"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "insert()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(this.CommonStrings.START, this, "insert()")
             }
             var success string = "Successfully inserted AdminConfiguration"; _ = success
             var adminConfigurationInterface AdminConfigurationInterface = func() AdminConfigurationInterface { value := any(NewAdminConfiguration(this.Request)); if value == nil { var zero AdminConfigurationInterface; return zero }; return value.(AdminConfigurationInterface) }(); _ = adminConfigurationInterface
             adminConfigurationInterface.Write()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "insert()")
             }
             tryControl1, tryResult1 = 1, success; return
@@ -95,6 +95,7 @@ func (this *AdminConfigurationRequestHelper) Insert() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -105,14 +106,14 @@ func (this *AdminConfigurationRequestHelper) Delete() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to delete"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "delete()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
                 }
             }()
             var success string = "Successfully deleted AdminConfiguration"; _ = success
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "delete()")
             }
             tryControl1, tryResult1 = 1, success; return
@@ -121,6 +122,7 @@ func (this *AdminConfigurationRequestHelper) Delete() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -131,7 +133,7 @@ func (this *AdminConfigurationRequestHelper) Update() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to update"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "update()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -139,7 +141,7 @@ func (this *AdminConfigurationRequestHelper) Update() string {
             }()
             var success string = "Updated AdminConfiguration Successful"; _ = success
             var adminConfigurationInterface AdminConfigurationInterface = func() AdminConfigurationInterface { value := any(NewAdminConfiguration(this.Request)); if value == nil { var zero AdminConfigurationInterface; return zero }; return value.(AdminConfigurationInterface) }(); _ = adminConfigurationInterface
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "update()")
             }
             tryControl1, tryResult1 = 1, success; return
@@ -148,5 +150,6 @@ func (this *AdminConfigurationRequestHelper) Update() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

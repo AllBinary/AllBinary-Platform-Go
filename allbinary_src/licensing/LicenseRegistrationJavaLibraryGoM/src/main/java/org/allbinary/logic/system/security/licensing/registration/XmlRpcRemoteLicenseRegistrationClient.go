@@ -85,7 +85,7 @@ func (this *XmlRpcRemoteLicenseRegistrationClient) Get_Java(anyType any, cryptIn
             stringBuffer.Appendint(this.GetServer())
             stringBuffer.Append(this.SEP)
             stringBuffer.Append(server)
-            this.LogUtil.PutF(fmt.Sprint(CommonLabels_GetInstance().START_LABEL) + fmt.Sprint(stringBuffer), this, this.CommonStrings.GET)
+            this.LogUtil.PutF(CommonLabels_GetInstance().START_LABEL + fmt.Sprint(stringBuffer), this, this.CommonStrings.GET)
             var param IBasicArrayList = NewBasicArrayListD(); _ = param
             var serverUrl string = this.GetClientInfo().GetLicenseServer(this.GetServer()); _ = serverUrl
             var index int = strings.LastIndex(serverUrl, string("/")); _ = index
@@ -105,5 +105,6 @@ func (this *XmlRpcRemoteLicenseRegistrationClient) Get_Java(anyType any, cryptIn
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

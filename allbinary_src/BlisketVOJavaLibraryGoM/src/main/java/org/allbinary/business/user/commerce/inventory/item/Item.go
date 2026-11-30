@@ -55,30 +55,6 @@ type Item struct {
 
 // Implements OrderItemInterface
 
-// The Java class Item has subclasses so its variables are this interface
-type IItem interface {
-    IBasicItem
-    Item_() *Item
-    SetData(itemHashMap *HashMap)
-    SetGroup(value string)
-    SetTax(value string)
-    SetShippingType(value string)
-    SetShippingCost(value string)
-    SetShippingAddress(value *StreetAddress)
-    SetSpecial(value string)
-    GetGroup() string
-    GetTax() string
-    GetShippingType() string
-    GetShippingCost() string
-    GetShippingAddress() *StreetAddress
-    GetSpecial() string
-    ToHashMap() *HashMap
-}
-
-func (this *Item) Item_() *Item {
-    return this
-}
-
 
 func (this *Item) initFields() {
     

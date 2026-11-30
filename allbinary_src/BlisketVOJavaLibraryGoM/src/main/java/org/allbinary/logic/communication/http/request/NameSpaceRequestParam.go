@@ -71,7 +71,7 @@ func NewNameSpaceRequestParam(nameSpace string, value string) *NameSpaceRequestP
         var packages string = nameSpace[beginIndex + len(NameSpaceRequestParamData_NAME) + len(NameSpaceRequestParamData_SEP):]; _ = packages
         var sepTokenizer *Tokenizer = NewTokenizer(NameSpaceRequestParamData_SEP); _ = sepTokenizer
         var nameSpaceWithPropertiesVector IBasicArrayList = sepTokenizer.GetTokensFromString(packages, NewBasicArrayListD()); _ = nameSpaceWithPropertiesVector
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTPREQUEST) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().HTTPREQUEST) {
             this.LogUtil.PutF("\nSep Tokens: " + fmt.Sprint(nameSpaceWithPropertiesVector), this, "NameSpaceRequestParam()")
         }
         var nameSpaceAndPropertiesTokenizer *Tokenizer = NewTokenizer(NameSpaceRequestParamData_PROPERTIES); _ = nameSpaceAndPropertiesTokenizer
@@ -83,7 +83,7 @@ func NewNameSpaceRequestParam(nameSpace string, value string) *NameSpaceRequestP
             var nameSpaceWithProperties string = func() string { value := any(nameSpaceWithPropertiesVector.Get(Java_PostIncrement(&index))); if value == nil { var zero string; return zero }; return value.(string) }(); _ = nameSpaceWithProperties
             list.Clear()
             var nameSpaceAndPropertiesVector IBasicArrayList = nameSpaceAndPropertiesTokenizer.GetTokensFromString(nameSpaceWithProperties, list); _ = nameSpaceAndPropertiesVector
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTPREQUEST) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().HTTPREQUEST) {
                 this.LogUtil.PutF("\nPackageName and PackageName Properties Tokens: " + fmt.Sprint(nameSpaceAndPropertiesVector), this, "NameSpaceRequestParam()")
             }
             if nameSpaceAndPropertiesVector.Size() > 0 {
@@ -100,7 +100,7 @@ func NewNameSpaceRequestParam(nameSpace string, value string) *NameSpaceRequestP
                 packageIndex++
             }
         }
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTPREQUEST) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().HTTPREQUEST) {
             this.LogUtil.PutF("NameSpace: " + fmt.Sprint(this.NameSpaceVector), this, "NameSpaceRequestParam()")
         }
     return this
@@ -108,7 +108,7 @@ func NewNameSpaceRequestParam(nameSpace string, value string) *NameSpaceRequestP
 
 
 func (this *NameSpaceRequestParam) GetPackages() IBasicArrayList {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTPREQUEST) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().HTTPREQUEST) {
             this.LogUtil.PutF("NameSpace: " + fmt.Sprint(this.NameSpaceVector), this, "getPackages()")
         }
         return this.NameSpaceVector
@@ -120,7 +120,7 @@ func (this *NameSpaceRequestParam) GetPackageProperties(packageIndex int) *HashM
         if packagePropertiesHashMap == nil {
             packagePropertiesHashMap = StdUtil_GetInstance().CreateHashMap()
         }
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTPREQUEST) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().HTTPREQUEST) {
             this.LogUtil.PutF("Package Properties: " + fmt.Sprint(packagePropertiesHashMap), this, "getPackagesProperties()")
         }
         return packagePropertiesHashMap
@@ -128,7 +128,7 @@ func (this *NameSpaceRequestParam) GetPackageProperties(packageIndex int) *HashM
 
 
 func (this *NameSpaceRequestParam) GetValue() string {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTPREQUEST) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().HTTPREQUEST) {
             this.LogUtil.PutF("\nValue: " + this.Value, this, "getValue()")
         }
         return this.Value
@@ -153,7 +153,7 @@ func (this *NameSpaceRequestParam) GeneratePackagePropertiesHashMap(properties s
                 var propertyName string = func() string { value := any(propertyNameValueVector.Get(Java_PostIncrement(&index2))); if value == nil { var zero string; return zero }; return value.(string) }(); _ = propertyName
                 if propertyNameValueVector.Size() > 1 {
                     var propertyValue string = func() string { value := any(propertyNameValueVector.Get(Java_PostIncrement(&index2))); if value == nil { var zero string; return zero }; return value.(string) }(); _ = propertyValue
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTPREQUEST) {
+                    if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().HTTPREQUEST) {
                         this.LogUtil.PutF("\nProperty Name: " + propertyName + "\nProperty Value: " + propertyValue, this, "generatePackagePropertiesHashMap()")
                     }
                     packagePropertiesHashMap.Put(propertyName, propertyValue)

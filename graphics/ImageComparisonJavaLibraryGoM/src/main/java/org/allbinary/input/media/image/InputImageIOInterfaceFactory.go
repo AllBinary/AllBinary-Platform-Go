@@ -64,5 +64,6 @@ func InputImageIOInterfaceFactory_GetInstance(imageType *InputImageType) ImageIO
         } else {
             panic(errors.New(fmt.Sprint("No ImageIOInterface for: " + fmt.Sprint(imageType))))
         }
+    panic("unreachable")
 }
 

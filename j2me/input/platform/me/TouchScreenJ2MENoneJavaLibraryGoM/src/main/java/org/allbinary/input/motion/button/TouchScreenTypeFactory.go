@@ -47,19 +47,16 @@ type TouchScreenTypeFactory struct {
 
 var TouchScreenTypeFactory_Instance *TouchScreenTypeFactory = NewTouchScreenTypeFactory()
 
-func NewTouchScreenTypeFactory() *TouchScreenTypeFactory {
-    this := &TouchScreenTypeFactory{}
-    return this
-}
-
 
 func TouchScreenTypeFactory_GetInstance() *TouchScreenTypeFactory {
         return TouchScreenTypeFactory_Instance
 }
 
 
-func (this *TouchScreenTypeFactory) TouchScreenTypeFactory() {
+func NewTouchScreenTypeFactory() *TouchScreenTypeFactory {
+    this := &TouchScreenTypeFactory{}
         var touchScreenFactory *TouchScreenFactory = TouchScreenFactory_GetInstance(); _ = touchScreenFactory
         touchScreenFactory.SetTouch(false)
+    return this
 }
 

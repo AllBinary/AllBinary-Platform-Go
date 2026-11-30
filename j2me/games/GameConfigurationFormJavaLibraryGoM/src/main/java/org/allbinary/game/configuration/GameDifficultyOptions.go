@@ -44,13 +44,13 @@ var _ = unicode.IsDigit
 
 type GameDifficultyOptions struct {
     CommandForm
-    MeUtil *MEUtil
+    MeUtil *MIDPUtil
     List IBasicArrayList
 }
 
 
 func (this *GameDifficultyOptions) initFields() {
-    this.MeUtil = MEUtil_GetInstance()
+    this.MeUtil = MIDPUtil_GetInstance()
     
 }
 

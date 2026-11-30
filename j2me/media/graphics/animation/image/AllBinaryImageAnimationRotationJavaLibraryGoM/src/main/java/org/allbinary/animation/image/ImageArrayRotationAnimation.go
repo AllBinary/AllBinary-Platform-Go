@@ -51,7 +51,7 @@ type ImageArrayRotationAnimation struct {
 type IImageArrayRotationAnimation interface {
     IImageArrayBaseRotationAnimation
     ImageArrayRotationAnimation_() *ImageArrayRotationAnimation
-    Init(imageArray []IImage, angleInfo *AngleInfo, totalAngle int)
+    InitImageArray(imageArray []IImage, angleInfo *AngleInfo, totalAngle int)
     SetImageArray(imageArray []IImage)
 }
 
@@ -76,13 +76,13 @@ func NewImageArrayRotationAnimation(imageArray []IImage, angleInfo *AngleInfo, t
     this := &ImageArrayRotationAnimation{}
         this.ImageArrayBaseRotationAnimation = *NewImageArrayBaseRotationAnimation(imageArray, angleInfo, animationBehavior)
         this.initFields()
-        this.Init(imageArray, angleInfo, totalAngle)
+        this.InitImageArray(imageArray, angleInfo, totalAngle)
     return this
 }
 
 
 // throws Exception
-func (this *ImageArrayRotationAnimation) Init(imageArray []IImage, angleInfo *AngleInfo, totalAngle int) {
+func (this *ImageArrayRotationAnimation) InitImageArray(imageArray []IImage, angleInfo *AngleInfo, totalAngle int) {
         this.ExpectedTotalFrames = totalAngle / int(this.AngleInfo.GetAngleIncrementInfo().GetAngleIncrement())
         this.AngleInfo.AdjustAngle(0)
         if this.ExpectedTotalFrames != this.GetSize() {

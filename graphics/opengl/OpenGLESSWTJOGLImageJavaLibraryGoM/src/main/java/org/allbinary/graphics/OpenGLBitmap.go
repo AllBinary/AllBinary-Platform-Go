@@ -61,6 +61,7 @@ func (this *OpenGLBitmap) GetDepth() int {
             var immutableImage *SwtImmutableImage = func() *SwtImmutableImage { value := any(this.Image); if value == nil { var zero *SwtImmutableImage; return zero }; return value.(*SwtImmutableImage) }(); _ = immutableImage
             return immutableImage.GetDepth()
         }
+    panic("unreachable")
 }
 
 

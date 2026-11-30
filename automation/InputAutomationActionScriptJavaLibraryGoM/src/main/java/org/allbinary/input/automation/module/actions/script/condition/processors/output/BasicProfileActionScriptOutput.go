@@ -52,7 +52,7 @@ type BasicProfileActionScriptOutput struct {
 type IBasicProfileActionScriptOutput interface {
     IBasicProfileActionScriptProcessor
     BasicProfileActionScriptOutput_() *BasicProfileActionScriptOutput
-    ToXmlNode(document *Document) *Node
+    ToXmlNode(document Document) Node
 }
 
 func (this *BasicProfileActionScriptOutput) BasicProfileActionScriptOutput_() *BasicProfileActionScriptOutput {
@@ -66,8 +66,8 @@ func (this *BasicProfileActionScriptOutput) BasicProfileActionScriptOutput_() *B
 // Java overloads of new BasicProfileActionScriptOutput
 func NewBasicProfileActionScriptOutput(args ...any) *BasicProfileActionScriptOutput {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 2 && Java_IsArg[string](args[0], pass) && Java_IsArg[*Node](args[1], pass) {
-            return NewBasicProfileActionScriptOutput_1(Java_Arg[string](args[0]), Java_Arg[*Node](args[1]))
+        if len(args) == 2 && Java_IsArg[string](args[0], pass) && Java_IsArg[Node](args[1], pass) {
+            return NewBasicProfileActionScriptOutput_1(Java_Arg[string](args[0]), Java_Arg[Node](args[1]))
         }
         if len(args) == 1 && Java_IsArg[string](args[0], pass) {
             return NewBasicProfileActionScriptOutput_2(Java_Arg[string](args[0]))
@@ -75,7 +75,7 @@ func NewBasicProfileActionScriptOutput(args ...any) *BasicProfileActionScriptOut
     }
     panic("No Java overload of new BasicProfileActionScriptOutput for the arguments")
 }
-func NewBasicProfileActionScriptOutput_1(label string, node *Node) *BasicProfileActionScriptOutput {
+func NewBasicProfileActionScriptOutput_1(label string, node Node) *BasicProfileActionScriptOutput {
     this := &BasicProfileActionScriptOutput{}
         this.BasicProfileActionScriptProcessor = *NewBasicProfileActionScriptProcessor(label, node)
     return this
@@ -90,8 +90,8 @@ func NewBasicProfileActionScriptOutput_2(label string) *BasicProfileActionScript
 
 
 // throws Exception
-func (this *BasicProfileActionScriptOutput) ToXmlNode(document *Document) *Node {
-        var node *Node = document.CreateElement(GenericProfileActionScriptOutputData_NAME); _ = node
+func (this *BasicProfileActionScriptOutput) ToXmlNode(document Document) Node {
+        var node Node = document.CreateElement(GenericProfileActionScriptOutputData_NAME); _ = node
         return node
 }
 

@@ -62,7 +62,7 @@ func PaymentGatewayEntityFactory_GetInstance() *PaymentGatewayEntity {
                     e := Java_ToError(recovered)
                     _ = e
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().ENTITYFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().ENTITYFACTORYERROR) {
                 logUtil.Put(commonStrings.EXCEPTION, "PaymentGatewayEntityFactory", commonStrings.GET_INSTANCE, e)
             }
             panic(e)
@@ -74,5 +74,6 @@ func PaymentGatewayEntityFactory_GetInstance() *PaymentGatewayEntity {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

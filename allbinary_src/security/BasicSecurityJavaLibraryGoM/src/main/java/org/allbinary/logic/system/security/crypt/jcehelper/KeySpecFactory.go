@@ -93,5 +93,6 @@ func (this *KeySpecFactory) GetInstance(algorithm string, keyData []int8) KeySpe
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

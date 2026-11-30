@@ -59,7 +59,7 @@ type OrderHistoryView struct {
 type IOrderHistoryView interface {
     IHttpStoreComponentView
     OrderHistoryView_() *OrderHistoryView
-    ToXmlNode(document *Document) *Node
+    ToXmlNode(document Document) Node
     AddDomNodeInterfaces()
     View() string
 }
@@ -95,29 +95,29 @@ func NewOrderHistoryView(transformInfoInterface TransformInfoInterface) *OrderHi
 
 
 // throws Exception
-func (this *OrderHistoryView) ToXmlNode(document *Document) *Node {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Node) {
+func (this *OrderHistoryView) ToXmlNode(document Document) Node {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Node) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().XSLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().XSLLOGGINGERROR) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "toXmlNode", e)
             }
             panic(e)
                 }
             }()
-            var node *Node = document.CreateElement(OrderData_ORDERS); _ = node
+            var node Node = document.CreateElement(OrderData_ORDERS); _ = node
             var orderHistoryEntity *OrderHistoryEntity = NewOrderHistoryEntity(); _ = orderHistoryEntity
             var orderReviewVector IBasicArrayList = orderHistoryEntity.GetOrders(this.GetWeblisketSession().GetUserName()); _ = orderReviewVector
             var size int = orderReviewVector.Size(); _ = size
             for index := int(0); index < size; index++ {
                 var orderHistory *OrderHistory = func() *OrderHistory { value := any(orderReviewVector.Get(index)); if value == nil { var zero *OrderHistory; return zero }; return value.(*OrderHistory) }(); _ = orderHistory
-                var orderHistoryNode *Node = orderHistory.ToXmlNode(document); _ = orderHistoryNode
-                var orderNode *Node = document.CreateElement(orderHistory.GetPaymentMethod()); _ = orderNode
+                var orderHistoryNode Node = orderHistory.ToXmlNode(document); _ = orderHistoryNode
+                var orderNode Node = document.CreateElement(orderHistory.GetPaymentMethod()); _ = orderNode
                 node.AppendChild(orderHistory.ToXmlNode(document))
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("Attempt to View a users order history", this, "view")
             }
             node.AppendChild(ModDomHelper_CreateNameValueNodes(document, OrderHistoryData_PREPROCESSINGNAME, OrderHistoryData_PREPROCESSING))
@@ -132,6 +132,7 @@ func (this *OrderHistoryView) ToXmlNode(document *Document) *Node {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -147,7 +148,7 @@ func (this *OrderHistoryView) View() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             panic(e)
@@ -160,5 +161,6 @@ func (this *OrderHistoryView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

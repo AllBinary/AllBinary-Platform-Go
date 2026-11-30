@@ -60,5 +60,6 @@ func KeyUtil_IsNormallyDisplayed(keyCode int) bool {
             default:
                 return false
         }
+    panic("unreachable")
 }
 

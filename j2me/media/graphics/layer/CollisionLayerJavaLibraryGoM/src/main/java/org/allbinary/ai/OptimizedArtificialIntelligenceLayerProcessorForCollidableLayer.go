@@ -69,5 +69,6 @@ func (this *OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer) IsP
         } else {
             return false
         }
+    panic("unreachable")
 }
 

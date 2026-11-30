@@ -102,6 +102,7 @@ func (this *ImageArraySpecialAnimation) IsComplete() bool {
         } else {
             return true
         }
+    panic("unreachable")
 }
 
 

@@ -71,7 +71,7 @@ func NewModifyTag(tagHelperFactoryInterface TagHelperFactoryInterface) *ModifyTa
     this := &ModifyTag{}
         this.HelperTag = *NewHelperTag(tagHelperFactoryInterface)
         this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
             this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
         }
     return this
@@ -86,7 +86,7 @@ func (this *ModifyTag) Insert() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to insert"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "insert()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -101,6 +101,7 @@ func (this *ModifyTag) Insert() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -112,7 +113,7 @@ func (this *ModifyTag) Delete() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to delete"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "delete()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -127,6 +128,7 @@ func (this *ModifyTag) Delete() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -138,7 +140,7 @@ func (this *ModifyTag) Update() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to update"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "update()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -153,6 +155,7 @@ func (this *ModifyTag) Update() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -167,7 +170,7 @@ func (this *ModifyTag) DoStartTag() int {
             tryControl1, tryResult1 = 1, HelperTag_SKIP_BODY; return
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
                 var request *HttpServletRequest = func() *HttpServletRequest { value := any(this.PageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }(); _ = request
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Command: ")
@@ -176,24 +179,24 @@ func (this *ModifyTag) DoStartTag() int {
                 stringBuffer.Append(request.GetRequestURI())
                 this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, this.TagStrings.DO_START_TAG)
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
             }
             if this.GetCommand() != "" {
                 this.SetHelper()
                 var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
                 if strings.Compare(this.GetCommand(), commonStrings.INSERT) == 0 {
                     var output string = this.Insert(); _ = output
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAGEXTRAOUTPUT) {
+                    if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAGEXTRAOUTPUT) {
                         this.PageContext.GetOut().Print(output + "<br />")
                     }
                 } else if strings.Compare(this.GetCommand(), commonStrings.DELETE) == 0 {
                     var output string = this.Delete(); _ = output
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAGEXTRAOUTPUT) {
+                    if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAGEXTRAOUTPUT) {
                         this.PageContext.GetOut().Print(output + "<br />")
                     }
                 } else if strings.Compare(this.GetCommand(), commonStrings.UPDATE) == 0 {
                     var output string = this.Update(); _ = output
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAGEXTRAOUTPUT) {
+                    if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAGEXTRAOUTPUT) {
                         this.PageContext.GetOut().Print(output + "<br />")
                     }
                 }
@@ -204,5 +207,6 @@ func (this *ModifyTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

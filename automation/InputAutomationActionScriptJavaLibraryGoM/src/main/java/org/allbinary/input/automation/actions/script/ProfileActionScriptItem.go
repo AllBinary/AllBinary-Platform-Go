@@ -91,8 +91,8 @@ func (this *ProfileActionScriptItem) initFields() {
 // Java overloads of new ProfileActionScriptItem
 func NewProfileActionScriptItem(args ...any) *ProfileActionScriptItem {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 2 && Java_IsArg[string](args[0], pass) && Java_IsArg[*Node](args[1], pass) {
-            return NewProfileActionScriptItem_1(Java_Arg[string](args[0]), Java_Arg[*Node](args[1]))
+        if len(args) == 2 && Java_IsArg[string](args[0], pass) && Java_IsArg[Node](args[1], pass) {
+            return NewProfileActionScriptItem_1(Java_Arg[string](args[0]), Java_Arg[Node](args[1]))
         }
         if len(args) == 1 && Java_IsArg[string](args[0], pass) {
             return NewProfileActionScriptItem_2(Java_Arg[string](args[0]))
@@ -100,7 +100,7 @@ func NewProfileActionScriptItem(args ...any) *ProfileActionScriptItem {
     }
     panic("No Java overload of new ProfileActionScriptItem for the arguments")
 }
-func NewProfileActionScriptItem_1(label string, node *Node) *ProfileActionScriptItem {
+func NewProfileActionScriptItem_1(label string, node Node) *ProfileActionScriptItem {
     this := &ProfileActionScriptItem{}
         this.DefaultMutableTreeNode = *NewDefaultMutableTreeNode(label)
         this.initFields()

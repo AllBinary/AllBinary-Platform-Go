@@ -79,6 +79,7 @@ func (this *LazyImageRotationAnimationFactory) GetInstance(instanceId int) IAnim
         } else {
             return NewLazyImageRotationAnimation(this.LayoutIndex, instanceId, this.ScaleProperties, this.AnimationInterfaceFactoryInterface, this.AnimationInterfaceFactoryInterface.BaseImageAnimationFactory_().AnimationBehaviorFactory.GetOrCreateInstance())
         }
+    panic("unreachable")
 }
 
 

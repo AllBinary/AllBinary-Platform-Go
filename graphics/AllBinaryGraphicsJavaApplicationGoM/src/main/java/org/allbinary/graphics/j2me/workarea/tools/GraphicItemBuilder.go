@@ -54,12 +54,13 @@ func NewGraphicItemBuilder() *GraphicItemBuilder {
 
 
 // throws Exception
-func GraphicItemBuilder_GetInstance(node *Node) GraphicItemInterface {
+func GraphicItemBuilder_GetInstance(node Node) GraphicItemInterface {
         var graphicItemName string = node.GetNodeName(); _ = graphicItemName
         if strings.Compare(graphicItemName, PointsDomUtil_GetInstance().LINES) == 0 {
             return NewLinesGraphicItem(node)
         } else {
             panic(errors.New(fmt.Sprint("Graphic Item Does Not Exist: " + graphicItemName)))
         }
+    panic("unreachable")
 }
 

@@ -61,8 +61,8 @@ func NewInsertTemplateCustomizerTransformInfoObjectConfig(args ...any) *InsertTe
         if len(args) == 1 && Java_IsArg[TransformInfoInterface](args[0], pass) {
             return NewInsertTemplateCustomizerTransformInfoObjectConfig_1(Java_Arg[TransformInfoInterface](args[0]))
         }
-        if len(args) == 2 && Java_IsArg[TransformInfoInterface](args[0], pass) && Java_IsArg[*Document](args[1], pass) {
-            return NewInsertTemplateCustomizerTransformInfoObjectConfig_2(Java_Arg[TransformInfoInterface](args[0]), Java_Arg[*Document](args[1]))
+        if len(args) == 2 && Java_IsArg[TransformInfoInterface](args[0], pass) && Java_IsArg[Document](args[1], pass) {
+            return NewInsertTemplateCustomizerTransformInfoObjectConfig_2(Java_Arg[TransformInfoInterface](args[0]), Java_Arg[Document](args[1]))
         }
         if len(args) == 3 && Java_IsArg[TransformInfoInterface](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[string](args[2], pass) {
             return NewInsertTemplateCustomizerTransformInfoObjectConfig_3(Java_Arg[TransformInfoInterface](args[0]), Java_Arg[string](args[1]), Java_Arg[string](args[2]))
@@ -78,7 +78,7 @@ func NewInsertTemplateCustomizerTransformInfoObjectConfig_1(transformInfoInterfa
 }
 
 
-func NewInsertTemplateCustomizerTransformInfoObjectConfig_2(transformInfoInterface TransformInfoInterface, document *Document) *InsertTemplateCustomizerTransformInfoObjectConfig {
+func NewInsertTemplateCustomizerTransformInfoObjectConfig_2(transformInfoInterface TransformInfoInterface, document Document) *InsertTemplateCustomizerTransformInfoObjectConfig {
     this := &InsertTemplateCustomizerTransformInfoObjectConfig{}
         this.NoTemplateTransformInfoObjectConfig = *NewNoTemplateTransformInfoObjectConfig(transformInfoInterface, document)
         this.initFields()
@@ -98,26 +98,26 @@ func NewInsertTemplateCustomizerTransformInfoObjectConfig_3(transformInfoInterfa
 
 // throws Exception
 func (this *InsertTemplateCustomizerTransformInfoObjectConfig) Set(aParentViewName string) {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Setting: " + aParentViewName, this, "set()")
         }
-        var document *Document = this.ToXmlDoc(); _ = document
-        var parentComponentsNodeList *NodeList = document.GetElementsByTagName(TransformInfosData_GetInstance().NAME); _ = parentComponentsNodeList
+        var document Document = this.ToXmlDoc(); _ = document
+        var parentComponentsNodeList NodeList = document.GetElementsByTagName(TransformInfosData_GetInstance().NAME); _ = parentComponentsNodeList
         if parentComponentsNodeList != nil && parentComponentsNodeList.GetLength() > 0 {
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("Replacing", this, "set()")
             }
-            var componentNode *Node = parentComponentsNodeList.Item(0).GetChildNodes().Item(0); _ = componentNode
+            var componentNode Node = parentComponentsNodeList.Item(0).GetChildNodes().Item(0); _ = componentNode
             if componentNode != nil {
                 document.RemoveChild(componentNode)
             }
             parentComponentsNodeList.Item(0).AppendChild(NewTransformInfoDomNodeView(aParentViewName).ToXmlNode(document))
         } else {
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("Setting", this, "set()")
             }
-            var objectConfigNode *Node = document.GetElementsByTagName(TransformInfoObjectConfigData_GetInstance().NAME).Item(0); _ = objectConfigNode
-            var parentComponentsNode *Node = document.CreateElement(TransformInfosData_GetInstance().NAME); _ = parentComponentsNode
+            var objectConfigNode Node = document.GetElementsByTagName(TransformInfoObjectConfigData_GetInstance().NAME).Item(0); _ = objectConfigNode
+            var parentComponentsNode Node = document.CreateElement(TransformInfosData_GetInstance().NAME); _ = parentComponentsNode
             objectConfigNode.AppendChild(parentComponentsNode)
             var transformInfoDomNodeView *TransformInfoDomNodeView = NewTransformInfoDomNodeView(aParentViewName); _ = transformInfoDomNodeView
             parentComponentsNode.AppendChild(transformInfoDomNodeView.ToXmlNode(document))

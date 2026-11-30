@@ -85,7 +85,7 @@ func NewVelocityWidget(powerOfTenVelocity int, location int, direction int, basi
 
 
 func (this *VelocityWidget) UpdateMeasurement(graphics IGraphics) {
-        var font *Font = graphics.GetFont(); _ = font
+        var font IFont = graphics.GetFont(); _ = font
         this.UpdateMaxWidth = font.GetSize() * (5 + MathUtil_GetInstance().GetTotalDigits(this.PowerOfTenVelocity) + 1)
         this.BasicHud.UpdateMeasurement(graphics)
         this.Offset = MyFontProcessor_DefaultStringWidth(font, this.PrimitiveLongUtil.GetMaxDigits()) + MyFontProcessor_DefaultStringWidth(font, 2)

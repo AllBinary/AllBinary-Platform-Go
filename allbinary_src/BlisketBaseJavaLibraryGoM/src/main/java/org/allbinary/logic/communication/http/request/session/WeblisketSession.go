@@ -149,7 +149,7 @@ func (this *WeblisketSession) SetStoreName(value string) {
 
 
 func (this *WeblisketSession) GetWebAppPath() string {
-        return func() string { value := any(this.Session.GetAttribute(org_Allbinary.Globals.GLOBALS2.WEBAPPPATH)); if value == nil { var zero string; return zero }; return value.(string) }()
+        return func() string { value := any(this.Session.GetAttribute(GLOBALS2_WEBAPPPATH)); if value == nil { var zero string; return zero }; return value.(string) }()
 }
 
 
@@ -196,6 +196,7 @@ func (this *WeblisketSession) GetRole() IUserRole {
         } else {
             return nil
         }
+    panic("unreachable")
 }
 
 
@@ -213,6 +214,7 @@ func (this *WeblisketSession) GetOrder() OrderInterface {
         } else {
             panic(errors.New(fmt.Sprint("Basket Name Not Found")))
         }
+    panic("unreachable")
 }
 
 

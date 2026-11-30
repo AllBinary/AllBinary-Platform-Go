@@ -70,7 +70,7 @@ func NewTransformInfoObjectConfigGeneratorFactory() *TransformInfoObjectConfigGe
 // throws Exception
 func (this *TransformInfoObjectConfigGeneratorFactory) GetInstance(transformInfoInterface TransformInfoInterface) ITransformInfoObjectConfigGenerator {
         var type_ string = func() string { value := any(transformInfoInterface.GetObjectConfigInterface().GetOutputTypeName()); if value == nil { var zero string; return zero }; return value.(string) }(); _ = type_
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
             this.LogUtil.PutF("Generating Instance for type: " + type_, this, commonStrings.GET_INSTANCE)
         }
@@ -81,5 +81,6 @@ func (this *TransformInfoObjectConfigGeneratorFactory) GetInstance(transformInfo
         } else {
             panic(errors.New(fmt.Sprint("No Such TransformInfoObjectConfigGenerator Type")))
         }
+    panic("unreachable")
 }
 

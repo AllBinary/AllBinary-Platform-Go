@@ -65,5 +65,6 @@ func (this *ColorFillPaintableFactory) GetInstance(basicColor *BasicColor, forTh
         } else {
             return NewColorFillPaintable(basicColor)
         }
+    panic("unreachable")
 }
 

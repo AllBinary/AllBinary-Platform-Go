@@ -54,7 +54,7 @@ type UnitGameResources struct {
 var UnitGameResources_ICON string = "_icon"
 var UnitGameResources_BUILD string = "_build"
 var UnitGameResources_DESTROY string = "_destroy"
-var UnitGameResources_ICON_BUILD string = "_icon" + fmt.Sprint(UnitGameResources_BUILD)
+var UnitGameResources_ICON_BUILD string = "_icon" + UnitGameResources_BUILD
 
 func (this *UnitGameResources) initFields() {
     this.NAME = StringUtil_GetInstance().EMPTY_STRING
@@ -109,5 +109,6 @@ func (this *UnitGameResources) GetString() string {
         } else {
             return this.BasicGameResources.GetString()
         }
+    panic("unreachable")
 }
 

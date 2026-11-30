@@ -109,7 +109,7 @@ func (this *ScreenCaptureImagesWorker) Run() {
                 CapturedBufferedImagesCacheSingleton_GetInstance().Add(NewBufferedImageFrameCacheable(bufferedImage, frame))
                 var capturedImageEvent *CapturedImageWorkerResultsEvent = NewCapturedImageWorkerResultsEvent(this, frame, bufferedImage); _ = capturedImageEvent
                 this.FireEvent(capturedImageEvent)
-                this.LogUtil.PutF(CommonLabels_GetInstance().ELAPSED + timeHelper.GetElapsedTNT(), this, this.CommonStrings.RUN)
+                this.LogUtil.PutF(CommonLabels_GetInstance().ELAPSED + fmt.Sprint(timeHelper.GetElapsedTNT()), this, this.CommonStrings.RUN)
                 this.SetRunning(false)
             }
             this.LogUtil.PutF(this.CommonStrings.END, this, this.CommonStrings.RUN)

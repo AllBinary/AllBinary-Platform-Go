@@ -75,11 +75,11 @@ func NewEmailInfo(args ...any) *EmailInfo {
 func NewEmailInfo_1(basicEmailInfo IBasicEmailInfo) *EmailInfo {
     this := &EmailInfo{}
     this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
             this.LogUtil.PutF(commonStrings.START, this, commonStrings.CONSTRUCTOR)
         }
-        this.Init(basicEmailInfo, nil, nil)
+        this.Init(basicEmailInfo, "", "")
     return this
 }
 
@@ -87,11 +87,11 @@ func NewEmailInfo_1(basicEmailInfo IBasicEmailInfo) *EmailInfo {
 func NewEmailInfo_2(basicEmailInfo IBasicEmailInfo, htmlAttachment string, contentBase string) *EmailInfo {
     this := &EmailInfo{}
     this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
             this.LogUtil.PutF(commonStrings.START, this, commonStrings.CONSTRUCTOR)
         }
-        this.Init(basicEmailInfo, nil, nil)
+        this.Init(basicEmailInfo, "", "")
     return this
 }
 

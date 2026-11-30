@@ -40,7 +40,7 @@ func NewEncoder() *Encoder {
 
 
 func Encoder_Encode(value []int8) string {
-        return nil
+        return ""
 }
 
 

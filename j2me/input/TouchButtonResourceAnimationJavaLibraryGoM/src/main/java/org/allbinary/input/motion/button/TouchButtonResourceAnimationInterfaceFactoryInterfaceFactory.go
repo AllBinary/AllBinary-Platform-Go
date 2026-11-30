@@ -86,7 +86,7 @@ func (this *TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory) InitIm
             return
         }
         var portion int = 140; _ = portion
-        var loadingString string = fmt.Sprint(NewStringMaker().Append(this.ToString()).Append(" Loading: ")); _ = loadingString
+        var loadingString string = fmt.Sprint(NewStringMaker().Append(Java_ObjectToString(this)).Append(" Loading: ")); _ = loadingString
         var index int = 0; _ = index
         var progressCanvas IProgressCanvas = ProgressCanvasFactory_GetInstance(); _ = progressCanvas
         progressCanvas.AddPortion(portion, loadingString, Java_PostIncrement(&index))
@@ -166,6 +166,7 @@ func (this *TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory) IsLoad
         } else {
             return this.BaseResourceAnimationInterfaceFactoryInterfaceFactory.IsLoadingLevel(level)
         }
+    panic("unreachable")
 }
 
 
@@ -175,5 +176,6 @@ func (this *TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory) IsFeat
         } else {
             return false
         }
+    panic("unreachable")
 }
 

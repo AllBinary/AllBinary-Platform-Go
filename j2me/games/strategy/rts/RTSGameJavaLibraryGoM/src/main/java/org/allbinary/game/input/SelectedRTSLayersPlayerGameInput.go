@@ -106,6 +106,7 @@ func (this *SelectedRTSLayersPlayerGameInput) IsSelected(rtsLayer IRTSLayer) boo
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 
@@ -257,6 +258,7 @@ func (this *SelectedRTSLayersPlayerGameInput) GetLastSelectedRtsLayer() ICollida
         } else {
             return CollidableDestroyableDamageableLayer_GetNullInstance()
         }
+    panic("unreachable")
 }
 
 

@@ -91,13 +91,13 @@ func (this *BasicEmail) ToHashMap() *HashMap {
 
 
 // throws Exception
-func (this *BasicEmail) ToXmlNode(document *Document) *Node {
+func (this *BasicEmail) ToXmlNode(document Document) Node {
         return this.Email.ToXmlNode(document)
 }
 
 
 // throws Exception
-func (this *BasicEmail) ToXmlDoc() *Document {
+func (this *BasicEmail) ToXmlDoc() Document {
         return this.Email.ToXmlDoc()
 }
 

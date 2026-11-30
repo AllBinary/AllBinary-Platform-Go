@@ -94,7 +94,7 @@ func (this *AbSqlBean) GetField_1(key string, value string, requestedField strin
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGERROR) {
                 this.LogUtil.Put(this.FAILED_SQL_STATEMENT + sqlStatement, this, this.METHOD_GET_FIELD, e)
             }
             tryControl1, tryResult1 = 1, this.FAILED_SQL_STATEMENT + sqlStatement; return
@@ -104,7 +104,7 @@ func (this *AbSqlBean) GetField_1(key string, value string, requestedField strin
             var rset *ResultSet = this.ExecuteSQLStatement(sqlStatement); _ = rset
             for rset.Next() {
                 field = rset.GetString(requestedField)
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                     stringBuffer.Delete(0, stringBuffer.Length())
                     stringBuffer.Append(this.SqlStrings.SQL_STATEMENT_LABEL)
                     stringBuffer.Append(sqlStatement)
@@ -114,12 +114,13 @@ func (this *AbSqlBean) GetField_1(key string, value string, requestedField strin
                 }
                 tryControl1, tryResult1 = 1, field; return
             }
-            tryControl1, tryResult1 = 1, nil; return
+            tryControl1, tryResult1 = 1, ""; return
             return
         }(); tryControl1 == 1 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 // Java overloads of AbSqlBean.getField
@@ -149,7 +150,7 @@ func (this *AbSqlBean) GetField_2(keysAndValues *HashMap, requestedField string)
                     e := Java_ToError(recovered)
                     _ = e
             var sqlStatement string = fmt.Sprint(stringBuffer); _ = sqlStatement
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGERROR) {
                 this.LogUtil.Put(this.FAILED_SQL_STATEMENT + sqlStatement, this, this.METHOD_GET_FIELD, e)
             }
             tryControl1, tryResult1 = 1, this.FAILED_SQL_STATEMENT + sqlStatement; return
@@ -176,7 +177,7 @@ func (this *AbSqlBean) GetField_2(keysAndValues *HashMap, requestedField string)
             var rset *ResultSet = this.ExecuteSQLStatement(sqlStatement); _ = rset
             for rset.Next() {
                 field = rset.GetString(requestedField)
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                     stringBuffer.Delete(0, stringBuffer.Length())
                     stringBuffer.Append(this.SqlStrings.SQL_STATEMENT_LABEL)
                     stringBuffer.Append(sqlStatement)
@@ -186,12 +187,13 @@ func (this *AbSqlBean) GetField_2(keysAndValues *HashMap, requestedField string)
                 }
                 tryControl1, tryResult1 = 1, field; return
             }
-            tryControl1, tryResult1 = 1, nil; return
+            tryControl1, tryResult1 = 1, ""; return
             return
         }(); tryControl1 == 1 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -204,7 +206,7 @@ func (this *AbSqlBean) IsSubsetOfEntry(key string, value string, columnsAndValue
                     e := Java_ToError(recovered)
                     _ = e
             var sqlStatement string = fmt.Sprint(stringBuffer); _ = sqlStatement
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGERROR) {
                 this.LogUtil.Put(this.FAILED_SQL_STATEMENT + sqlStatement, this, this.METHOD_IS_SUBSET_OF_ENTRY, e)
             }
             tryControl1, tryResult1 = 1, this.FAILED_SQL_STATEMENT + sqlStatement; return
@@ -236,19 +238,20 @@ func (this *AbSqlBean) IsSubsetOfEntry(key string, value string, columnsAndValue
                     columnName = fmt.Sprint(keyArray2[i])
                     field = fmt.Sprint(rset.GetObject(columnName))
                     if strings.Compare(field, func() string { value := any(columnsAndValues.Get(columnName)); if value == nil { var zero string; return zero }; return value.(string) }()) != 0 {
-                        tryControl1, tryResult1 = 1, org_Allbinary.Globals.GLOBALS2.NOTASUBSET; return
+                        tryControl1, tryResult1 = 1, GLOBALS2_NOTASUBSET; return
                     }
                 }
             }
             if rset.GetRow() != 1 {
-                tryControl1, tryResult1 = 1, org_Allbinary.Globals.GLOBALS2.NOTASUBSET; return
+                tryControl1, tryResult1 = 1, GLOBALS2_NOTASUBSET; return
             } else {
-                tryControl1, tryResult1 = 1, org_Allbinary.Globals.GLOBALS2.ISASUBSET; return
+                tryControl1, tryResult1 = 1, GLOBALS2_ISASUBSET; return
             }
             return
         }(); tryControl1 == 1 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

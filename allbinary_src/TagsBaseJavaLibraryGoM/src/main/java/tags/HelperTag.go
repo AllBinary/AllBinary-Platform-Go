@@ -74,7 +74,7 @@ func NewHelperTag(tagHelperFactoryInterface TagHelperFactoryInterface) *HelperTa
     this := &HelperTag{}
     this.PropertiesTag = *NewPropertiesTag()
     this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
             this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
         }
         this.TagHelperFactoryInterface = tagHelperFactoryInterface
@@ -85,7 +85,7 @@ func NewHelperTag(tagHelperFactoryInterface TagHelperFactoryInterface) *HelperTa
 // throws Exception
 func (this *HelperTag) SetHelper() {
         if this.AnyType == nil {
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
                 this.LogUtil.PutF("Creating TagHelper with: \n" + fmt.Sprint(this.GetPropertiesHashMap()), this, "doStartTag")
             }
             this.AnyType = this.TagHelperFactoryInterface.GetInstance(this.GetPropertiesHashMap(), this.PageContext)
@@ -99,7 +99,7 @@ func (this *HelperTag) GetHelper() any {
 
 
 func (this *HelperTag) DoEndTag() int {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
             this.LogUtil.PutF("Tag Ended", this, "doEndTag")
         }
         this.AnyType = nil

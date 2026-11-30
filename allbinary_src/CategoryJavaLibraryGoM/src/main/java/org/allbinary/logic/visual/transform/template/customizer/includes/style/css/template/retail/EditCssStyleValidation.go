@@ -58,8 +58,8 @@ func NewEditCssStyleValidation(args ...any) *EditCssStyleValidation {
         if len(args) == 0 {
             return NewEditCssStyleValidation_1()
         }
-        if len(args) == 1 && Java_IsArg[*Document](args[0], pass) {
-            return NewEditCssStyleValidation_2(Java_Arg[*Document](args[0]))
+        if len(args) == 1 && Java_IsArg[Document](args[0], pass) {
+            return NewEditCssStyleValidation_2(Java_Arg[Document](args[0]))
         }
         if len(args) == 1 && Java_IsArg[*HashMap](args[0], pass) {
             return NewEditCssStyleValidation_3(Java_Arg[*HashMap](args[0]))
@@ -74,7 +74,7 @@ func NewEditCssStyleValidation_1() *EditCssStyleValidation {
 }
 
 
-func NewEditCssStyleValidation_2(document *Document) *EditCssStyleValidation {
+func NewEditCssStyleValidation_2(document Document) *EditCssStyleValidation {
     this := &EditCssStyleValidation{}
         this.CssStyleValidation = *NewCssStyleValidation(document)
     return this
@@ -98,20 +98,20 @@ func (this *EditCssStyleValidation) ValidationInfo() string {
 }
 
 
-func (this *EditCssStyleValidation) ToValidationInfoDoc() *Document {
+func (this *EditCssStyleValidation) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *EditCssStyleValidation) ToValidationInfoNode(document *Document) *Node {
+func (this *EditCssStyleValidation) ToValidationInfoNode(document Document) Node {
         return nil
 }
 
 
 // throws Exception
-func (this *EditCssStyleValidation) ToXmlNode(document *Document) *Node {
-        var node *Node = document.CreateElement(StylesData_GetInstance().NAME); _ = node
-        var styleNode *Node = document.CreateElement(StyleData_GetInstance().NAME); _ = styleNode
+func (this *EditCssStyleValidation) ToXmlNode(document Document) Node {
+        var node Node = document.CreateElement(StylesData_GetInstance().NAME); _ = node
+        var styleNode Node = document.CreateElement(StyleData_GetInstance().NAME); _ = styleNode
         node.AppendChild(styleNode)
         styleNode.AppendChild(NewColorsView().ToXmlNode(document))
         var size int = this.CssStyleElementVector.Size(); _ = size

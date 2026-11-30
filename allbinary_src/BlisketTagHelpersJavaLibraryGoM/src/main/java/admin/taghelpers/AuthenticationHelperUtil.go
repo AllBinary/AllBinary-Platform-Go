@@ -66,8 +66,8 @@ func AuthenticationHelperUtil_GetInstance() *AuthenticationHelperUtil {
 
 // throws Exception
 func (this *AuthenticationHelperUtil) IsAuthorized(authenticationHelper *AuthenticationHelper, filePath string) bool {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
-            this.LogUtil.PutF(fmt.Sprint(CommonLabels_GetInstance().START) + filePath, this, "isAuthorized()")
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
+            this.LogUtil.PutF(CommonLabels_GetInstance().START + filePath, this, "isAuthorized()")
         }
         var endIndex int = HttpRequestUtil_GetInstance().GetLastSeparatorIndex(filePath); _ = endIndex
         var fullPath IAbPath = NewAbPath(URLGLOBALS_GetWebappPath() + filePath[0:endIndex], StringUtil_GetInstance().EMPTY_STRING); _ = fullPath
@@ -76,15 +76,16 @@ func (this *AuthenticationHelperUtil) IsAuthorized(authenticationHelper *Authent
         var userRole IUserRole = authenticationHelper.GetRole(); _ = userRole
         var basicUserRole *BasicUserRole = userRole.GetBasicUserRole(); _ = basicUserRole
         if userRoles.Contains(basicUserRole) {
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("Authorized", this, "isAuthorized()")
             }
             return true
         } else {
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("Not Authorized: " + fmt.Sprint(basicUserRole), this, "isAuthorized()")
             }
             return false
         }
+    panic("unreachable")
 }
 

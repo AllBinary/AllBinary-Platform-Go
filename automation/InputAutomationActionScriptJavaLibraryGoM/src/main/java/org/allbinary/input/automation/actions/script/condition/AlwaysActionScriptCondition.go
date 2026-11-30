@@ -65,8 +65,8 @@ func (this *AlwaysActionScriptCondition) initFields() {
 // Java overloads of new AlwaysActionScriptCondition
 func NewAlwaysActionScriptCondition(args ...any) *AlwaysActionScriptCondition {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewAlwaysActionScriptCondition_1(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewAlwaysActionScriptCondition_1(Java_Arg[Node](args[0]))
         }
         if len(args) == 0 {
             return NewAlwaysActionScriptCondition_2()
@@ -74,16 +74,16 @@ func NewAlwaysActionScriptCondition(args ...any) *AlwaysActionScriptCondition {
     }
     panic("No Java overload of new AlwaysActionScriptCondition for the arguments")
 }
-func NewAlwaysActionScriptCondition_1(node *Node) *AlwaysActionScriptCondition {
+func NewAlwaysActionScriptCondition_1(node Node) *AlwaysActionScriptCondition {
     this := &AlwaysActionScriptCondition{}
         this.BasicProfileActionScriptCondition = *NewBasicProfileActionScriptCondition(AlwaysActionScriptCondition_NAME, node)
         this.initFields()
-        var actionNode *Node = DomSearchHelper_GetNode(AlwaysActionScriptConditionData_NAME, node.GetChildNodes()); _ = actionNode
+        var actionNode Node = DomSearchHelper_GetNode(AlwaysActionScriptConditionData_NAME, node.GetChildNodes()); _ = actionNode
         if actionNode != nil {
-            var nodeList *NodeList = actionNode.GetChildNodes(); _ = nodeList
+            var nodeList NodeList = actionNode.GetChildNodes(); _ = nodeList
             for index := int(0); index < nodeList.GetLength(); index++ {
-                var childNode *Node = nodeList.Item(index); _ = childNode
-                if childNode.GetNodeName().CompareTo(AlwaysActionScriptConditionData_IS_ON) == 0 {
+                var childNode Node = nodeList.Item(index); _ = childNode
+                if strings.Compare(childNode.GetNodeName(), AlwaysActionScriptConditionData_IS_ON) == 0 {
                     var booleanString string = DomNodeHelper_GetTextNodeValue(childNode); _ = booleanString
                     this.SetIsOn(booleanString)
                 } else {
@@ -136,8 +136,8 @@ func (this *AlwaysActionScriptCondition) ToHashMap() *HashMap {
 
 
 // throws Exception
-func (this *AlwaysActionScriptCondition) ToXmlNode(document *Document) *Node {
-        var node *Node = this.BasicProfileActionScriptCondition.ToXmlNode(document); _ = node
+func (this *AlwaysActionScriptCondition) ToXmlNode(document Document) Node {
+        var node Node = this.BasicProfileActionScriptCondition.ToXmlNode(document); _ = node
         node.AppendChild(ModDomHelper_CreateNodeWithValueNodes(document, AlwaysActionScriptConditionData_NAME, this.ToHashMap()))
         return node
 }

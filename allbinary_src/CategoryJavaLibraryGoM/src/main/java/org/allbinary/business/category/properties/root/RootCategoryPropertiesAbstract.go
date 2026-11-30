@@ -52,7 +52,7 @@ type RootCategoryPropertiesAbstract struct {
 
 func (this *RootCategoryPropertiesAbstract) initFields() {
     this.Category = CategoryData_GetInstance().ROOTCATEGORY
-    this.FileName = this.Category + fmt.Sprint(AbPathData_GetInstance().EXTENSION_SEP) + fmt.Sprint(CategoryData_GetInstance().UNCRYPTED_EXTENSION)
+    this.FileName = this.Category + AbPathData_GetInstance().EXTENSION_SEP + CategoryData_GetInstance().UNCRYPTED_EXTENSION
 }
 
 
@@ -160,19 +160,19 @@ func (this *RootCategoryPropertiesAbstract) ToVector() IBasicArrayList {
 
 
 // throws Exception
-func (this *RootCategoryPropertiesAbstract) ToValidationInfoDoc() *Document {
+func (this *RootCategoryPropertiesAbstract) ToValidationInfoDoc() Document {
         return nil
 }
 
 
 // throws Exception
-func (this *RootCategoryPropertiesAbstract) ToValidationInfoNode(document *Document) *Node {
+func (this *RootCategoryPropertiesAbstract) ToValidationInfoNode(document Document) Node {
         return nil
 }
 
 
 // throws Exception
 func (this *RootCategoryPropertiesAbstract) ValidationInfo() string {
-        return nil
+        return ""
 }
 

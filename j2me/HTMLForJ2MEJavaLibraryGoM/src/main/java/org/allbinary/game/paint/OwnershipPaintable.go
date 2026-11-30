@@ -84,7 +84,7 @@ func NewOwnershipPaintable() *OwnershipPaintable {
 
 
 func (this *OwnershipPaintable) UpdateMeasurement(graphics IGraphics) {
-        var font *Font = graphics.GetFont(); _ = font
+        var font IFont = graphics.GetFont(); _ = font
         this.COPYRIGHT_Y = 2 * font.GetHeight()
         this.BeginWidth = (font.StringWidth(this.COPYRIGHT) >> 1)
         this.MyFontProcessor = MyFontProcessor_GetInstance()

@@ -60,8 +60,8 @@ func NewImageTypes(args ...any) *ImageTypes {
         if len(args) == 0 {
             return NewImageTypes_1()
         }
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewImageTypes_2(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewImageTypes_2(Java_Arg[Node](args[0]))
         }
     }
     panic("No Java overload of new ImageTypes for the arguments")
@@ -73,13 +73,13 @@ func NewImageTypes_1() *ImageTypes {
 }
 
 
-func NewImageTypes_2(node *Node) *ImageTypes {
+func NewImageTypes_2(node Node) *ImageTypes {
     this := &ImageTypes{}
     this.initFields()
-        var nodeList *NodeList = node.GetChildNodes(); _ = nodeList
+        var nodeList NodeList = node.GetChildNodes(); _ = nodeList
         for index := int(0); index < nodeList.GetLength(); index++ {
-            var childNode *Node = nodeList.Item(index); _ = childNode
-            if childNode.GetNodeName().CompareTo(ImageActionScriptOutputData_TYPE) == 0 {
+            var childNode Node = nodeList.Item(index); _ = childNode
+            if strings.Compare(childNode.GetNodeName(), ImageActionScriptOutputData_TYPE) == 0 {
                 var nextImageTypeString string = DomNodeHelper_GetTextNodeValue(childNode); _ = nextImageTypeString
                 this.GetVector().Add(InputImageType_GetInstance(nextImageTypeString))
             } else {
@@ -106,8 +106,8 @@ func (this *ImageTypes) GetVector() IBasicArrayList {
 
 
 // throws Exception
-func (this *ImageTypes) ToXmlNode(document *Document) *Node {
-        var newNode *Node = document.CreateElement(ImageActionScriptOutputData_TYPES); _ = newNode
+func (this *ImageTypes) ToXmlNode(document Document) Node {
+        var newNode Node = document.CreateElement(ImageActionScriptOutputData_TYPES); _ = newNode
         var size int = this.Vector.Size(); _ = size
         for index := int(0); index < size; index++ {
             var imageType *InputImageType = func() *InputImageType { value := any(this.Vector.Get(index)); if value == nil { var zero *InputImageType; return zero }; return value.(*InputImageType) }(); _ = imageType

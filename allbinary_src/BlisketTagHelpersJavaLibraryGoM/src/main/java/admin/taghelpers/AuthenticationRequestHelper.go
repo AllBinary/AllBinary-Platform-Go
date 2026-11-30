@@ -105,6 +105,7 @@ func (this *AuthenticationRequestHelper) GenerateNewPassword() string {
         } else {
             panic(errors.New(fmt.Sprint("No Session Available For Generating New Password")))
         }
+    panic("unreachable")
 }
 
 
@@ -114,7 +115,7 @@ func (this *AuthenticationRequestHelper) NewPassword() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "newPassword()", e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -122,14 +123,14 @@ func (this *AuthenticationRequestHelper) NewPassword() bool {
             }()
             var userName string = this.Request.GetParameter(WeblisketSessionData_REMOVABLEUSERNAME); _ = userName
             var email string = this.Request.GetParameter(UserData_MAINEMAIL); _ = email
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPER) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPER) {
                 this.LogUtil.PutF("Generating New Password For: " + userName, this, "newPassword()")
             }
             var userEntityInterface UserEntityInterface = UserEntityFactory_GetInstance(); _ = userEntityInterface
             var userInterface UserInterface = userEntityInterface.GetUser(userName); _ = userInterface
             if strings.Compare(userInterface.GetMainEmail(), email) != 0 {
                 if userInterface.GetSecondaryEmail() != "" && strings.Compare(userInterface.GetSecondaryEmail(), email) != 0 {
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPER) {
+                    if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPER) {
                         this.LogUtil.PutF("Requested Email Is Not In User Profile", this, "newPassword()")
                     }
                     tryControl1, tryResult1 = 1, false; return
@@ -140,7 +141,7 @@ func (this *AuthenticationRequestHelper) NewPassword() bool {
             var newPasswordHashMap *HashMap = userInterface.ToPasswordHashMap(); _ = newPasswordHashMap
             UserEntityFactory_GetInstance().Update(userName, newPasswordHashMap)
             NewNewPasswordEmail(this.AbeClientInformation, userInterface, newPassword).Process()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPER) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPER) {
                 this.LogUtil.PutF("Generated New Password For: " + userName, this, "newPassword()")
             }
             tryControl1, tryResult1 = 1, true; return
@@ -149,6 +150,7 @@ func (this *AuthenticationRequestHelper) NewPassword() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -158,7 +160,7 @@ func (this *AuthenticationRequestHelper) ChangePassword() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.Put("Authentication Failed", this, "changePassword()", e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -168,18 +170,18 @@ func (this *AuthenticationRequestHelper) ChangePassword() bool {
             var passwordString string = this.Request.GetParameter(WeblisketSessionData_REMOVABLEPASSWORD); _ = passwordString
             var newPassword string = this.Request.GetParameter(WeblisketSessionData_REMOVABLENEWPASSWORD); _ = newPassword
             var newReenteredPassword string = this.Request.GetParameter(WeblisketSessionData_REMOVABLEREENTERNEWPASSWORD); _ = newReenteredPassword
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPER) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPER) {
                 this.LogUtil.PutF("Changing Password For User: " + userName, this, "changePassword()")
             }
             var password *Password = NewPassword(newPassword); _ = password
             if !password.IsValid() {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPER) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPER) {
                     this.LogUtil.PutF("New Password Is Not Valid", this, "changePassword()")
                 }
                 tryControl1, tryResult1 = 1, false; return
             }
             if strings.Compare(newPassword, newReenteredPassword) != 0 {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPER) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPER) {
                     this.LogUtil.PutF("New Password Fields Do Not Match", this, "changePassword()")
                 }
                 tryControl1, tryResult1 = 1, false; return
@@ -189,15 +191,15 @@ func (this *AuthenticationRequestHelper) ChangePassword() bool {
             var userInterface UserInterface = userEntityInterface.GetUser(userName); _ = userInterface
             var login string = userEntityInterface.Login(userName, passwordString); _ = login
             if strings.Compare(login, GLOBALS2_LOGINSUCCESS) == 0 {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPER) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPER) {
                     this.LogUtil.PutF("Authentication Successful", this, "changePassword()")
                 }
-                var newPasswordHashMap *HashMap = password.ToHashMap(nil); _ = newPasswordHashMap
+                var newPasswordHashMap *HashMap = password.ToHashMap(""); _ = newPasswordHashMap
                 UserEntityFactory_GetInstance().Update(userName, newPasswordHashMap)
                 NewNewPasswordEmail(this.AbeClientInformation, userInterface, newPassword).Process()
                 tryControl1, tryResult1 = 1, true; return
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPER) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPER) {
                 this.LogUtil.PutF("Authentication Failed", this, "changePassword()")
             }
             tryControl1, tryResult1 = 1, false; return
@@ -206,6 +208,7 @@ func (this *AuthenticationRequestHelper) ChangePassword() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -215,7 +218,7 @@ func (this *AuthenticationRequestHelper) IsRoleValid(userName string, password s
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "isRoleValid()", e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -224,7 +227,7 @@ func (this *AuthenticationRequestHelper) IsRoleValid(userName string, password s
             var userEntityInterface UserEntityInterface = UserEntityFactory_GetInstance(); _ = userEntityInterface
             var userInterface UserInterface = userEntityInterface.GetUser(userName); _ = userInterface
             if userInterface.GetRole() == nil {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPER) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPER) {
                     this.LogUtil.PutF("Role is null: " + fmt.Sprint(userInterface.GetRole()) + " Valid Roles: " + fmt.Sprint(roles), this, "isRoleValid()")
                 }
                 tryControl1, tryResult1 = 1, false; return
@@ -240,7 +243,7 @@ func (this *AuthenticationRequestHelper) IsRoleValid(userName string, password s
                     tryControl1, tryResult1 = 1, true; return
                 }
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPER) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPER) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Role is not valid: ")
                 stringBuffer.Append(fmt.Sprint(userInterface.GetRole()))
@@ -254,5 +257,6 @@ func (this *AuthenticationRequestHelper) IsRoleValid(userName string, password s
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

@@ -68,7 +68,7 @@ func NewColorCompositeSpriteIndexedAnimationFactory(image IImage, basicColorArra
 
 // throws Exception
 func (this *ColorCompositeSpriteIndexedAnimationFactory) GetInstance(instanceId int) IAnimation {
-        var sprite *Sprite = this.AnimationFactorySpriteScaleUtil.CreateImage(this.GetImage(), this.AnimationFactoryInitializationVisitor.Width, this.AnimationFactoryInitializationVisitor.Height, this.ScaleProperties.ScaleWidth, this.ScaleProperties.ScaleHeight); _ = sprite
+        var sprite ISprite = this.AnimationFactorySpriteScaleUtil.CreateImage(this.GetImage(), this.AnimationFactoryInitializationVisitor.Width, this.AnimationFactoryInitializationVisitor.Height, this.ScaleProperties.ScaleWidth, this.ScaleProperties.ScaleHeight); _ = sprite
         return NewSpriteIndexedAnimation(sprite, this.GetImage(), this.BasicColorArray, this.AnimationBehaviorFactory.GetOrCreateInstance())
 }
 

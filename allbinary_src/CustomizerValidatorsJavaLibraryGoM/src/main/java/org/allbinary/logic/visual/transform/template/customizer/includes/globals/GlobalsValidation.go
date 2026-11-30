@@ -65,8 +65,8 @@ func NewGlobalsValidation(args ...any) *GlobalsValidation {
         if len(args) == 1 && Java_IsArg[string](args[0], pass) {
             return NewGlobalsValidation_1(Java_Arg[string](args[0]))
         }
-        if len(args) == 1 && Java_IsArg[*Document](args[0], pass) {
-            return NewGlobalsValidation_2(Java_Arg[*Document](args[0]))
+        if len(args) == 1 && Java_IsArg[Document](args[0], pass) {
+            return NewGlobalsValidation_2(Java_Arg[Document](args[0]))
         }
     }
     panic("No Java overload of new GlobalsValidation for the arguments")
@@ -80,7 +80,7 @@ func NewGlobalsValidation_1(storeName string) *GlobalsValidation {
 }
 
 
-func NewGlobalsValidation_2(document *Document) *GlobalsValidation {
+func NewGlobalsValidation_2(document Document) *GlobalsValidation {
     this := &GlobalsValidation{}
     this.Validation = *NewValidation()
     this.initFields()
@@ -95,7 +95,7 @@ func (this *GlobalsValidation) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put("Failed to validate form", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -108,6 +108,7 @@ func (this *GlobalsValidation) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -117,7 +118,7 @@ func (this *GlobalsValidation) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put("Failed to generate validation error info", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Validating Form"; return
@@ -130,22 +131,23 @@ func (this *GlobalsValidation) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *GlobalsValidation) ToValidationInfoDoc() *Document {
+func (this *GlobalsValidation) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *GlobalsValidation) ToValidationInfoNode(document *Document) *Node {
+func (this *GlobalsValidation) ToValidationInfoNode(document Document) Node {
         return nil
 }
 
 
 // throws Exception
-func (this *GlobalsValidation) ToXmlNode(document *Document) *Node {
-        var node *Node = document.CreateElement(GlobalsData_NAME); _ = node
+func (this *GlobalsValidation) ToXmlNode(document Document) Node {
+        var node Node = document.CreateElement(GlobalsData_NAME); _ = node
         node.AppendChild(NewStoreFrontView(this.StoreFrontInterface).ToXmlNode(document))
         return node
 }

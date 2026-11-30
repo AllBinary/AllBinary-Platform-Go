@@ -64,7 +64,7 @@ func NewTimeLastModified(args ...any) *TimeLastModified {
 }
 func NewTimeLastModified_1(time string) *TimeLastModified {
     this := &TimeLastModified{}
-        this.Time = *NewTime(time)
+        this.Time = *NewTime(Java_ParseLong(time))
     return this
 }
 

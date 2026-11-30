@@ -125,11 +125,11 @@ func (this *SimpleFileUtil) LoadFileAsListReturnLine(inputStream IInputStream, m
         var returnLine int = 0; _ = returnLine
         for index < size {
             startIndex = index
-            for index < size - 1 && int(byteArray[index]) != int(int8('\n')) {
+            for index < size - 1 && int(byteArray[index]) != int(int8(Java_Int('\n'))) {
                 index++
             }
             if includeReturnLine == 0 {
-                if index > 0 && int(byteArray[index - 1]) == int(int8('\r')) {
+                if index > 0 && int(byteArray[index - 1]) == int(int8(Java_Int('\r'))) {
                     returnLine = 1
                 } else {
                     returnLine = 0

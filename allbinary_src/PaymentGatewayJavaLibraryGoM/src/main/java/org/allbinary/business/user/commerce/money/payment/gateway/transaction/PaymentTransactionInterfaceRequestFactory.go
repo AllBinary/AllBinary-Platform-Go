@@ -74,7 +74,7 @@ func (this *PaymentTransactionInterfaceRequestFactory) GetInstance(transformInfo
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PAYMENTERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PAYMENTERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "getPaymentTransactionInterface()", e)
             }
             panic(e)
@@ -83,8 +83,8 @@ func (this *PaymentTransactionInterfaceRequestFactory) GetInstance(transformInfo
             var httpTransformInfoInterface TransformInfoHttpInterface = func() TransformInfoHttpInterface { value := any(transformInfoInterface); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }(); _ = httpTransformInfoInterface
             var pageContext *PageContext = httpTransformInfoInterface.GetPageContext(); _ = pageContext
             var httpServletRequest *HttpServletRequest = func() *HttpServletRequest { value := any(pageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }(); _ = httpServletRequest
-            var command string = httpServletRequest.GetParameter(org_Allbinary.Globals.GLOBALS2.ADMINCOMMAND); _ = command
-            if command != "" && strings.Compare(command, org_Allbinary.Globals.GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0 {
+            var command string = httpServletRequest.GetParameter(GLOBALS2_ADMINCOMMAND); _ = command
+            if command != "" && strings.Compare(command, GLOBALS2_AUTHORIZEFORMEVALBODYONERROR) == 0 {
                 tryControl1, tryResult1 = 1, this.GenerateFromTestData(transformInfoInterface); return
             } else {
                 var propertiesHashMap *HashMap = httpTransformInfoInterface.GetPropertiesHashMap(); _ = propertiesHashMap
@@ -98,7 +98,7 @@ func (this *PaymentTransactionInterfaceRequestFactory) GetInstance(transformInfo
                 orderPaymentInfo.SetTransactionType(fmt.Sprint(TransactionTypeFactory_GetInstance().SALE))
                 orderPaymentInfo.SetTenderType(fmt.Sprint(TenderTypeFactory_GetInstance().CREDITCARD))
                 orderReview.SetPaymentInfo(orderPaymentInfo)
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PAYMENT) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PAYMENT) {
                     this.LogUtil.PutF(orderReview.GetId(), this, "getPaymentTransactionInterface()")
                 }
                 var paymentTransactionInterface PaymentTransactionInterface = PaymentTransactionInterfaceFactory_GetInstance().GetInstance(orderReview); _ = paymentTransactionInterface
@@ -109,6 +109,7 @@ func (this *PaymentTransactionInterfaceRequestFactory) GetInstance(transformInfo
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -119,7 +120,7 @@ func (this *PaymentTransactionInterfaceRequestFactory) GenerateFromTestData(tran
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PAYMENTERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PAYMENTERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "generatePaymentTransactionInterfaceFromTestData()", e)
             }
             panic(e)
@@ -189,5 +190,6 @@ func (this *PaymentTransactionInterfaceRequestFactory) GenerateFromTestData(tran
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

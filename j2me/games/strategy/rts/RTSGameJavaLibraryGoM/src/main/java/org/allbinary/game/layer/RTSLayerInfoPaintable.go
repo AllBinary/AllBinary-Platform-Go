@@ -44,12 +44,12 @@ var _ = unicode.IsDigit
 
 type RTSLayerInfoPaintable struct {
     InitUpdatePaintable
-    InitUpdatePaintable IInitUpdatePaintable
+    InitUpdatePaintableField IInitUpdatePaintable
 }
 
 
 func (this *RTSLayerInfoPaintable) initFields() {
-    this.InitUpdatePaintable = NullInitUpdatePaintable_GetInstance()
+    this.InitUpdatePaintableField = NullInitUpdatePaintable_GetInstance()
 }
 
 
@@ -62,22 +62,22 @@ func NewRTSLayerInfoPaintable() *RTSLayerInfoPaintable {
 
 
 func (this *RTSLayerInfoPaintable) Update() {
-        this.InitUpdatePaintable.Update()
+        this.InitUpdatePaintableField.Update()
 }
 
 
 func (this *RTSLayerInfoPaintable) Paint(graphics IGraphics) {
-        this.InitUpdatePaintable.Paint(graphics)
+        this.InitUpdatePaintableField.Paint(graphics)
 }
 
 
 func (this *RTSLayerInfoPaintable) UpdateRTSLayerInfoInit(hudPaintable IInitUpdatePaintable) {
-        this.InitUpdatePaintable = hudPaintable
+        this.InitUpdatePaintableField = hudPaintable
 }
 
 
 func (this *RTSLayerInfoPaintable) UpdateRTSLayerInfoSelection(hudPaintable ISelectionHudPaintable) {
         hudPaintable.UpdateSelectionInfo()
-        this.InitUpdatePaintable = hudPaintable
+        this.InitUpdatePaintableField = hudPaintable
 }
 

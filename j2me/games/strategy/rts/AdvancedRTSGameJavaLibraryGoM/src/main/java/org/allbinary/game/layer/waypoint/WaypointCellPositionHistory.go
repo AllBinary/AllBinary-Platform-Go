@@ -128,5 +128,6 @@ func (this *WaypointCellPositionHistory) GetLayerInterface(cellPosition ICellPos
         } else {
             return AllBinaryLayer_NULL_ALLBINARY_LAYER
         }
+    panic("unreachable")
 }
 

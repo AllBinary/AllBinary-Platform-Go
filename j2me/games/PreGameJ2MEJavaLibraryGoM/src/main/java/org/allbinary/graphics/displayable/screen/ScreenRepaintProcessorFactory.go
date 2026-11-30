@@ -65,5 +65,6 @@ func (this *ScreenRepaintProcessorFactory) Create(displayable IDisplayable) IPro
         } else {
             return Processor_GetInstance()
         }
+    panic("unreachable")
 }
 

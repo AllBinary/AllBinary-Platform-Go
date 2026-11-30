@@ -64,14 +64,14 @@ func NewUserDbInitInfo(args ...any) *UserDbInitInfo {
 }
 func NewUserDbInitInfo_1() *UserDbInitInfo {
     this := &UserDbInitInfo{}
-        this.DbInitInfo = *NewDbInitInfo(nil, false)
+        this.DbInitInfo = *NewDbInitInfo("", false)
     return this
 }
 
 
 func NewUserDbInitInfo_2(read bool) *UserDbInitInfo {
     this := &UserDbInitInfo{}
-        this.DbInitInfo = *NewDbInitInfo(nil, false)
+        this.DbInitInfo = *NewDbInitInfo("", false)
     return this
 }
 

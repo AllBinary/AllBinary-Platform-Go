@@ -63,9 +63,9 @@ func NewStoreFrontAdvertisementsStatisticsView(storeFrontAdvertisementsStatistic
 
 
 // throws Exception
-func (this *StoreFrontAdvertisementsStatisticsView) ToXmlNode(document *Document) *Node {
+func (this *StoreFrontAdvertisementsStatisticsView) ToXmlNode(document Document) Node {
         var hashMap *HashMap = this.StoreFrontAdvertisementsStatisticsInterface.ToHashMap(); _ = hashMap
-        var node *Node = ModDomHelper_CreateNameValueNodes(document, StoreFrontAdvertisementsStatisticsData_GetInstance().NAME, hashMap); _ = node
+        var node Node = ModDomHelper_CreateNameValueNodes(document, StoreFrontAdvertisementsStatisticsData_GetInstance().NAME, hashMap); _ = node
         return node
 }
 

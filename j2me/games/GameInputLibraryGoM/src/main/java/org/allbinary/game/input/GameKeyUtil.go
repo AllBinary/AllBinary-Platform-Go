@@ -59,6 +59,7 @@ func (this *GameKeyUtil) IsDirectionKey(key int) bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

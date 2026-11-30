@@ -85,5 +85,6 @@ func (this *GeologicalGameResources) GetString() string {
         } else {
             return this.BasicGameResources.GetString()
         }
+    panic("unreachable")
 }
 

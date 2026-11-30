@@ -59,8 +59,8 @@ func NewRootStoreThemeCategoryProperties(args ...any) *RootStoreThemeCategoryPro
         if len(args) == 2 && Java_IsArg[TransformInfoInterface](args[0], pass) && Java_IsArg[IAbPath](args[1], pass) {
             return NewRootStoreThemeCategoryProperties_2(Java_Arg[TransformInfoInterface](args[0]), Java_Arg[IAbPath](args[1]))
         }
-        if len(args) == 2 && Java_IsArg[TransformInfoInterface](args[0], pass) && Java_IsArg[*Node](args[1], pass) {
-            return NewRootStoreThemeCategoryProperties_3(Java_Arg[TransformInfoInterface](args[0]), Java_Arg[*Node](args[1]))
+        if len(args) == 2 && Java_IsArg[TransformInfoInterface](args[0], pass) && Java_IsArg[Node](args[1], pass) {
+            return NewRootStoreThemeCategoryProperties_3(Java_Arg[TransformInfoInterface](args[0]), Java_Arg[Node](args[1]))
         }
         if len(args) == 2 && Java_IsArg[TransformInfoInterface](args[0], pass) && Java_IsArg[*HashMap](args[1], pass) {
             return NewRootStoreThemeCategoryProperties_4(Java_Arg[TransformInfoInterface](args[0]), Java_Arg[*HashMap](args[1]))
@@ -82,7 +82,7 @@ func NewRootStoreThemeCategoryProperties_2(transformInfoInterface TransformInfoI
 }
 
 
-func NewRootStoreThemeCategoryProperties_3(transformInfoInterface TransformInfoInterface, node *Node) *RootStoreThemeCategoryProperties {
+func NewRootStoreThemeCategoryProperties_3(transformInfoInterface TransformInfoInterface, node Node) *RootStoreThemeCategoryProperties {
     this := &RootStoreThemeCategoryProperties{}
         this.RootStoreCategoryProperties = *NewRootStoreCategoryProperties(transformInfoInterface, node)
     return this

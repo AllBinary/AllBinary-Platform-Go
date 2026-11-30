@@ -80,24 +80,7 @@ func NewNewWorkAreaJDialog(parent *MyFrame, modal bool, dimension *Dimension, ne
             this.NameJTextField = NewJTextField(newName)
             this.Dimension = dimension
             var submitButton *JButton = NewJButton("Ok"); _ = submitButton
-            submitButton.AddActionListener(/* Java anonymous class body: implement it as a named type
-                
-
-            func (this *NewWorkAreaJDialog) ActionPerformed(evt *ActionEvent) {
-                    if tryControl1 := func() (tryControl1 int) {
-                        defer func() {
-                            if recovered := recover(); recovered != nil {
-                                e := Java_ToError(recovered)
-                                _ = e
-                            }
-                        }()
-                        this.DisposeNewDialog()
-                        return
-                    }(); tryControl1 == 1 {
-                        return
-                    }
-            }
-*/ NewActionListener())
+            submitButton.AddActionListener(NewNewWorkAreaJDialog_Anonymous1(this, NewActionListener()))
             this.SetSize(150, 100)
             this.GetContentPane().SetLayout(NewGridLayout(5, 2))
             this.GetContentPane().Add(NewJLabel("Please enter"))
@@ -146,13 +129,7 @@ func (this *NewWorkAreaJDialog) DisposeNewDialog() {
 
 
 func (this *NewWorkAreaJDialog) InitComponents() {
-        this.AddWindowListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *NewWorkAreaJDialog) WindowClosing(evt *WindowEvent) {
-                this.CloseDialog(evt)
-        }
-*/ NewWindowAdapter())
+        this.AddWindowListener(NewNewWorkAreaJDialog_Anonymous2(this, NewWindowAdapter()))
         this.Pack()
 }
 
@@ -177,4 +154,53 @@ func NewWorkAreaJDialog_Main(args []string) {
             return
         }
 }
+
+// Java anonymous class body: new ActionListener() { ... }
+type NewWorkAreaJDialog_Anonymous1 struct {
+    ActionListener
+    Outer *NewWorkAreaJDialog
+}
+
+func NewNewWorkAreaJDialog_Anonymous1(outer *NewWorkAreaJDialog, base *ActionListener) *NewWorkAreaJDialog_Anonymous1 {
+    this := &NewWorkAreaJDialog_Anonymous1{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+            func (jself *NewWorkAreaJDialog_Anonymous1) ActionPerformed(evt *ActionEvent) {
+                this := jself.Outer
+                _ = this
+                    if tryControl1 := func() (tryControl1 int) {
+                        defer func() {
+                            if recovered := recover(); recovered != nil {
+                                e := Java_ToError(recovered)
+                                _ = e
+                            }
+                        }()
+                        this.DisposeNewDialog()
+                        return
+                    }(); tryControl1 == 1 {
+                        return
+                    }
+            }
+
+// Java anonymous class body: new WindowAdapter() { ... }
+type NewWorkAreaJDialog_Anonymous2 struct {
+    WindowAdapter
+    Outer *NewWorkAreaJDialog
+}
+
+func NewNewWorkAreaJDialog_Anonymous2(outer *NewWorkAreaJDialog, base *WindowAdapter) *NewWorkAreaJDialog_Anonymous2 {
+    this := &NewWorkAreaJDialog_Anonymous2{}
+    this.WindowAdapter = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *NewWorkAreaJDialog_Anonymous2) WindowClosing(evt *WindowEvent) {
+            this := jself.Outer
+            _ = this
+                this.CloseDialog(evt)
+        }
 

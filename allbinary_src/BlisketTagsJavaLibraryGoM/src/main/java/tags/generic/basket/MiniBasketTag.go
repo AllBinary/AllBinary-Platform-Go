@@ -69,7 +69,7 @@ func (this *MiniBasketTag) DoStartTag() int {
             this.SetName("Mini Basket View")
             this.SetObjectFile("views.generic.basket.mini.ValidationView")
             if this.GetCommand() != "" {
-                if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.VIEW) == 0 {
+                if strings.Compare(this.GetCommand(), GLOBALS2_VIEW) == 0 {
                 } else {
                     panic(errors.New(fmt.Sprint("No Such View Command: " + this.GetCommand())))
                 }
@@ -81,5 +81,6 @@ func (this *MiniBasketTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

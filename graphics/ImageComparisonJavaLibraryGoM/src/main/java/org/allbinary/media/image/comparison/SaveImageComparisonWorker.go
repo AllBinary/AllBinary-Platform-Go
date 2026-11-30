@@ -108,7 +108,7 @@ func (this *SaveImageComparisonWorker) Run() {
             this.LogUtil.PutF(fmt.Sprint(imageComparisonInfo), this, this.CommonStrings.RUN)
             NewComparisonImageInputOutput().Save(imageComparisonInfo, imageComparisonInfo.GetFrameTwo())
             this.ImageComparisonInfoVector.Remove(imageComparisonInfo)
-            this.LogUtil.PutF(CommonLabels_GetInstance().ELAPSED + timeHelper.GetElapsedTNT(), this, this.CommonStrings.RUN)
+            this.LogUtil.PutF(CommonLabels_GetInstance().ELAPSED + fmt.Sprint(timeHelper.GetElapsedTNT()), this, this.CommonStrings.RUN)
             this.LogUtil.PutF(this.CommonStrings.END, this, this.CommonStrings.RUN)
             return
         }(); tryControl1 == 1 {

@@ -67,6 +67,6 @@ func (this *GameCanvasPaintHelper) Process() {
 
 
 func (this *GameCanvasPaintHelper) Paint(graphics IGraphics) {
-        this.GameCanvas.Draw(graphics)
+        this.GameCanvas.Draw_Java(graphics)
 }
 

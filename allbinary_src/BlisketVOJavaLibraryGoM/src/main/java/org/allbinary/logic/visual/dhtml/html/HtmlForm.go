@@ -121,18 +121,18 @@ func (this *HtmlForm) ToString() string {
         var inputArray []any = this.Inputs.ToArray(); _ = inputArray
         var inputSize int = len(inputArray); _ = inputSize
         result = this.FORMBEGIN
-        result += this.METHOD
-        result += this.Method
+        result += fmt.Sprint(this.METHOD)
+        result += fmt.Sprint(this.Method)
         result += "\" "
-        result += this.ACTION
-        result += this.Action
+        result += fmt.Sprint(this.ACTION)
+        result += fmt.Sprint(this.Action)
         result += "\" "
-        result += this.END
+        result += fmt.Sprint(this.END)
         for i := int(0); i < inputSize; i++ {
             result += fmt.Sprint(inputArray[i])
             result += " "
         }
-        result += this.FORMEND
+        result += fmt.Sprint(this.FORMEND)
         return result
 }
 

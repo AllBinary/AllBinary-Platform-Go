@@ -48,7 +48,7 @@ type PathFindingNodeCost struct {
     PathFindingNodeCostInfoP *PathFindingNodeCostInfo
 }
 
-// Implements Comparable[*PathFindingNodeCost]
+// Implements Comparable
 
 var PathFindingNodeCost_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY [][]*PathFindingNodeCost = func() [][]*PathFindingNodeCost { array := make([][]*PathFindingNodeCost, 0); for index := range array { array[index] = make([]*PathFindingNodeCost, 0) }; return array }()
 
@@ -90,7 +90,7 @@ func (this *PathFindingNodeCost) CompareTo(pathFindingNodeCost *PathFindingNodeC
 
 func (this *PathFindingNodeCost) ToString() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-        stringBuffer.Append(reflect.TypeOf(this).String())
+        stringBuffer.Append(Java_ClassName(reflect.TypeOf(this)))
         stringBuffer.Append(CommonLabels_GetInstance().COLON_SEP)
         stringBuffer.Append(fmt.Sprint(this.GetPathFindingNodeCostInfo()))
         stringBuffer.Append(" Path: ")

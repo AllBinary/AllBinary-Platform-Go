@@ -59,11 +59,11 @@ func NewLoggingInitInfo() *LoggingInitInfo {
 
 // throws Exception
 // synchronized
-func LoggingInitInfo_GetDoc() *Document {
-        var path string = URLGLOBALS_GetWebappPath() + fmt.Sprint(LoggingInitInfo_PACKAGE); _ = path
+func LoggingInitInfo_GetDoc() Document {
+        var path string = URLGLOBALS_GetWebappPath() + LoggingInitInfo_PACKAGE; _ = path
         var FILEABPATH IAbPath = NewAbPath(path, LoggingInitInfo_INITFILENAME); _ = FILEABPATH
         var file *AbFile = AbFile_CreateAbFileFromAbPath(FILEABPATH); _ = file
-        var document *Document = DomDocumentHelper_Create(NewAbFileLocalInputStream(file)); _ = document
+        var document Document = DomDocumentHelper_Create(NewAbFileLocalInputStream(file)); _ = document
         return document
 }
 
@@ -98,14 +98,14 @@ func LoggingInitInfo_Read() {
             panic(e)
                 }
             }()
-            var document *Document = LoggingInitInfo_GetDoc(); _ = document
-            var logConfigsNodeList *NodeList = document.GetElementsByTagName(LogConfigsData_GetInstance().NAME); _ = logConfigsNodeList
-            var logConfigsNode *Node = logConfigsNodeList.Item(0); _ = logConfigsNode
+            var document Document = LoggingInitInfo_GetDoc(); _ = document
+            var logConfigsNodeList NodeList = document.GetElementsByTagName(LogConfigsData_GetInstance().NAME); _ = logConfigsNodeList
+            var logConfigsNode Node = logConfigsNodeList.Item(0); _ = logConfigsNode
             var logConfigNodeVector IBasicArrayList = DomSearchHelper_GetAllNodes(LogConfigData_GetInstance().NAME, logConfigsNode.GetChildNodes()); _ = logConfigNodeVector
             LoggingInitInfo_LogConfigInfoList = NewBasicArrayListD()
             var size int = logConfigNodeVector.Size(); _ = size
             for i := int(0); i < size; i++ {
-                var node *Node = func() *Node { value := any(logConfigNodeVector.Get(i)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = node
+                var node Node = func() Node { value := any(logConfigNodeVector.Get(i)); if value == nil { var zero Node; return zero }; return value.(Node) }(); _ = node
                 var logConfigInfo *LogConfig = NewLogConfig(node); _ = logConfigInfo
                 LoggingInitInfo_LogConfigInfoList.Add(logConfigInfo)
             }
@@ -150,6 +150,7 @@ func (this *LoggingInitInfo) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -213,13 +214,14 @@ func (this *LoggingInitInfo) ToString() string {
             tryControl1, tryResult1 = 1, "Error"; return
                 }
             }()
-            var document *Document = LoggingInitInfo_GetDoc(); _ = document
+            var document Document = LoggingInitInfo_GetDoc(); _ = document
             tryControl1, tryResult1 = 1, XmlDocumentHelper_ToString(document); return
             return
         }(); tryControl1 == 1 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 func (this *LoggingInitInfo) String() string {

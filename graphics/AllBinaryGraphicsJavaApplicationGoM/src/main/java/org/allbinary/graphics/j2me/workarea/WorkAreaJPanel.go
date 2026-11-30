@@ -51,13 +51,13 @@ type WorkAreaJPanel struct {
     SelectedFrame int
     PropertiesJPanel *PropertiesJPanel
     WorkAreaJTreeJPanel *WorkAreaJTreeJPanel
-    IsPlaying bool
+    IsPlayingField bool
     InnerJPanel *JPanel
 }
 
 // Implements WorkAreaJPanelInterface, MyCanvasEventListener, *EventListener, Runnable
 
-var WorkAreaJPanel_Document *Document
+var WorkAreaJPanel_Document Document
 
 func (this *WorkAreaJPanel) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -67,7 +67,7 @@ func (this *WorkAreaJPanel) initFields() {
     
     
     
-    this.IsPlaying = false
+    this.IsPlayingField = false
     
 }
 
@@ -106,7 +106,7 @@ func NewWorkAreaJPanel_1(name string, dimension *Dimension, x int, y int) *WorkA
             this.CanvasJPanelList.Add(canvasJPanel)
             this.SelectedFrame = 0
             this.PropertiesJPanel.Set(this.WorkAreaJTreeJPanel)
-            this.CanvasHolderJPanel.Add(func() *Component { value := any(canvasJPanel); if value == nil { var zero *Component; return zero }; return value.(*Component) }())
+            this.CanvasHolderJPanel.Add(func() IComponent { value := any(canvasJPanel); if value == nil { var zero IComponent; return zero }; return value.(IComponent) }())
             return
         }(); tryControl1 == 1 {
             return this
@@ -136,12 +136,12 @@ func NewWorkAreaJPanel_2(workAreaDom *WorkAreaDom, dimension *Dimension) *WorkAr
             var canvasNodeList IBasicArrayList = workAreaDom.GetCanvasNodes(); _ = canvasNodeList
             var numberOfFrames int = canvasNodeList.Size(); _ = numberOfFrames
             for index := int(0); index < numberOfFrames; index++ {
-                var node *Node = func() *Node { value := any(canvasNodeList.Get(index)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = node
+                var node Node = func() Node { value := any(canvasNodeList.Get(index)); if value == nil { var zero Node; return zero }; return value.(Node) }(); _ = node
                 var canvasJPanel *CanvasJPanel = NewCanvasJPanel(this.WorkAreaJTreeJPanel, this.GetSize(), NewCanvasDom(node)); _ = canvasJPanel
                 this.CanvasJPanelList.Add(canvasJPanel)
             }
             this.SelectedFrame = 0
-            this.CanvasHolderJPanel.Add(func() *Component { value := any(this.GetCurrentFrame()); if value == nil { var zero *Component; return zero }; return value.(*Component) }())
+            this.CanvasHolderJPanel.Add(func() IComponent { value := any(this.GetCurrentFrame()); if value == nil { var zero IComponent; return zero }; return value.(IComponent) }())
             this.PropertiesJPanel.Set(this.WorkAreaJTreeJPanel)
             return
         }(); tryControl1 == 1 {
@@ -164,7 +164,7 @@ func (this *WorkAreaJPanel) InitMyComponents(dimension *Dimension) {
         gridBagConstraints.Gridx = 0
         gridBagConstraints.Gridy = 0
         gridBagConstraints.Gridwidth = 1
-        gridBagConstraints.Fill = java_Awt.GridBagConstraints.BOTH
+        gridBagConstraints.Fill = GridBagConstraints_BOTH
         gridBagConstraints.Weightx = .05
         gridBagConstraints.Weighty = .05
         var toolJPanel *ToolJPanel = NewToolJPanel(); _ = toolJPanel
@@ -174,7 +174,7 @@ func (this *WorkAreaJPanel) InitMyComponents(dimension *Dimension) {
         gridBagConstraints.Gridx = 1
         gridBagConstraints.Gridy = 0
         gridBagConstraints.Gridwidth = 6
-        gridBagConstraints.Fill = java_Awt.GridBagConstraints.BOTH
+        gridBagConstraints.Fill = GridBagConstraints_BOTH
         gridBagConstraints.Weightx = 1
         gridBagConstraints.Weighty = 1
         gridBagLayout.SetConstraints(this.CanvasHolderJPanel, gridBagConstraints)
@@ -182,8 +182,8 @@ func (this *WorkAreaJPanel) InitMyComponents(dimension *Dimension) {
         gridBagConstraints = NewGridBagConstraints()
         gridBagConstraints.Gridx = 8
         gridBagConstraints.Gridy = 0
-        gridBagConstraints.Gridwidth = java_Awt.GridBagConstraints.REMAINDER
-        gridBagConstraints.Fill = java_Awt.GridBagConstraints.BOTH
+        gridBagConstraints.Gridwidth = GridBagConstraints_REMAINDER
+        gridBagConstraints.Fill = GridBagConstraints_BOTH
         gridBagConstraints.Weightx = .1
         gridBagConstraints.Weighty = .1
         this.PropertiesJPanel = NewPropertiesJPanel()
@@ -206,19 +206,19 @@ func (this *WorkAreaJPanel) GetCanvasHashMap() *HashMap {
 
 // synchronized
 func (this *WorkAreaJPanel) Play() {
-        this.IsPlaying = true
+        this.IsPlayingField = true
 }
 
 
 // synchronized
 func (this *WorkAreaJPanel) Stop() {
-        this.IsPlaying = false
+        this.IsPlayingField = false
 }
 
 
 // synchronized
 func (this *WorkAreaJPanel) IsPlaying() bool {
-        return this.IsPlaying
+        return this.IsPlayingField
 }
 
 
@@ -238,7 +238,7 @@ func (this *WorkAreaJPanel) DisableCanvas() {
 
 
 func (this *WorkAreaJPanel) EnableCanvas() {
-        this.CanvasHolderJPanel.Add(func() *Component { value := any(this.GetCurrentFrame()); if value == nil { var zero *Component; return zero }; return value.(*Component) }())
+        this.CanvasHolderJPanel.Add(func() IComponent { value := any(this.GetCurrentFrame()); if value == nil { var zero IComponent; return zero }; return value.(IComponent) }())
 }
 
 
@@ -250,7 +250,7 @@ func (this *WorkAreaJPanel) Deselect() {
 func (this *WorkAreaJPanel) Select_1() {
         this.JPanel.SetVisible(true)
         if this.CanvasHolderJPanel.GetComponentCount() == 1 {
-            var component *Component = this.CanvasHolderJPanel.GetComponent(0); _ = component
+            var component IComponent = this.CanvasHolderJPanel.GetComponent(0); _ = component
             if component != nil {
                 component.Repaint()
             }
@@ -407,19 +407,19 @@ func (this *WorkAreaJPanel) Select_3(treeNode *MutableTreeNode) {
 }
 
 
-func WorkAreaJPanel_GetDocument() *Document {
+func WorkAreaJPanel_GetDocument() Document {
         return WorkAreaJPanel_Document
 }
 
 
 // throws Exception
-func (this *WorkAreaJPanel) ToDocument() *Document {
+func (this *WorkAreaJPanel) ToDocument() Document {
         WorkAreaJPanel_Document = DomHelper_GetInstance().CreateDocument()
-        var workAreaNode *Node = WorkAreaJPanel_Document.CreateElement(WorkAreaDom_WORKAREA); _ = workAreaNode
-        var nameNode *Node = WorkAreaJPanel_Document.CreateElement(WorkAreaDom_NAME); _ = nameNode
-        var nameTextNode *Node = WorkAreaJPanel_Document.CreateTextNode(this.Name); _ = nameTextNode
+        var workAreaNode Node = WorkAreaJPanel_Document.CreateElement(WorkAreaDom_WORKAREA); _ = workAreaNode
+        var nameNode Node = WorkAreaJPanel_Document.CreateElement(WorkAreaDom_NAME); _ = nameNode
+        var nameTextNode Node = WorkAreaJPanel_Document.CreateTextNode(this.Name); _ = nameTextNode
         nameNode.AppendChild(nameTextNode)
-        var framesNode *Node = WorkAreaJPanel_Document.CreateElement(WorkAreaDom_FRAMES); _ = framesNode
+        var framesNode Node = WorkAreaJPanel_Document.CreateElement(WorkAreaDom_FRAMES); _ = framesNode
         var size int = this.CanvasJPanelList.Size(); _ = size
         for index := int(0); index < size; index++ {
             var canvasJPanel *CanvasJPanel = func() *CanvasJPanel { value := any(this.CanvasJPanelList.Get(index)); if value == nil { var zero *CanvasJPanel; return zero }; return value.(*CanvasJPanel) }(); _ = canvasJPanel
@@ -435,23 +435,7 @@ func (this *WorkAreaJPanel) ToDocument() *Document {
 func (this *WorkAreaJPanel) InitComponents() {
         this.InnerJPanel = NewJPanel()
         this.SetLayout(NewGridLayout(1, 1))
-        this.InnerJPanel.AddKeyListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *WorkAreaJPanel) KeyTyped(evt *KeyEvent) {
-                this.InnerJPanelKeyTyped(evt)
-        }
-            
-
-        func (this *WorkAreaJPanel) KeyPressed(evt *KeyEvent) {
-                this.InnerJPanelKeyPressed(evt)
-        }
-            
-
-        func (this *WorkAreaJPanel) KeyReleased(evt *KeyEvent) {
-                this.InnerJPanelKeyReleased(evt)
-        }
-*/ NewKeyAdapter())
+        this.InnerJPanel.AddKeyListener(NewWorkAreaJPanel_Anonymous1(this, NewKeyAdapter()))
         this.Add(this.InnerJPanel)
 }
 
@@ -567,7 +551,7 @@ func (this *WorkAreaJPanel) Run() {
                     _ = e
                 }
             }()
-            for true {
+            for {
                 if this.IsPlaying() {
                     var size int = this.CanvasJPanelList.Size(); _ = size
                     for index := int(0); index < size; index++ {
@@ -587,4 +571,35 @@ func (this *WorkAreaJPanel) Run() {
             return
         }
 }
+
+// Java anonymous class body: new KeyAdapter() { ... }
+type WorkAreaJPanel_Anonymous1 struct {
+    KeyAdapter
+    Outer *WorkAreaJPanel
+}
+
+func NewWorkAreaJPanel_Anonymous1(outer *WorkAreaJPanel, base *KeyAdapter) *WorkAreaJPanel_Anonymous1 {
+    this := &WorkAreaJPanel_Anonymous1{}
+    this.KeyAdapter = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *WorkAreaJPanel_Anonymous1) KeyTyped(evt *KeyEvent) {
+            this := jself.Outer
+            _ = this
+                this.InnerJPanelKeyTyped(evt)
+        }
+
+        func (jself *WorkAreaJPanel_Anonymous1) KeyPressed(evt *KeyEvent) {
+            this := jself.Outer
+            _ = this
+                this.InnerJPanelKeyPressed(evt)
+        }
+
+        func (jself *WorkAreaJPanel_Anonymous1) KeyReleased(evt *KeyEvent) {
+            this := jself.Outer
+            _ = this
+                this.InnerJPanelKeyReleased(evt)
+        }
 

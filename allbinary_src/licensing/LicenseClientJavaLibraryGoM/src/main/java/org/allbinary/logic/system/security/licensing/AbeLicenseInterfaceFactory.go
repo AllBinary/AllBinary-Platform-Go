@@ -82,6 +82,7 @@ func (this *AbeLicenseInterfaceFactory) GetLicenseInstance(abeClientInformation 
         } else {
             return this.AbeLicenseInterface
         }
+    panic("unreachable")
 }
 
 
@@ -109,6 +110,7 @@ func (this *AbeLicenseInterfaceFactory) Get(abeClientInformation AbeClientInform
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -122,6 +124,7 @@ func (this *AbeLicenseInterfaceFactory) IsTimeToGetKey() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

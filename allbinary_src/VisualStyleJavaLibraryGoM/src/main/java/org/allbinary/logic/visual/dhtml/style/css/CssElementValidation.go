@@ -63,8 +63,8 @@ func NewCssElementValidation(args ...any) *CssElementValidation {
         if len(args) == 0 {
             return NewCssElementValidation_1()
         }
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewCssElementValidation_2(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewCssElementValidation_2(Java_Arg[Node](args[0]))
         }
     }
     panic("No Java overload of new CssElementValidation for the arguments")
@@ -77,7 +77,7 @@ func NewCssElementValidation_1() *CssElementValidation {
 }
 
 
-func NewCssElementValidation_2(node *Node) *CssElementValidation {
+func NewCssElementValidation_2(node Node) *CssElementValidation {
     this := &CssElementValidation{}
         this.CssElementView = *NewCssElementView(node)
         this.initFields()
@@ -91,17 +91,17 @@ func (this *CssElementValidation) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to validate data", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
             var valid bool = true; _ = valid
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("CssElementValidation", this, this.CommonStrings.IS_VALID)
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("CssElementValidation: " + fmt.Sprint(valid), this, this.CommonStrings.IS_VALID)
             }
             tryControl1, tryResult1 = 1, valid; return
@@ -110,6 +110,7 @@ func (this *CssElementValidation) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -119,7 +120,7 @@ func (this *CssElementValidation) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to generate validation info error", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Validating Data"; return
@@ -134,15 +135,16 @@ func (this *CssElementValidation) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *CssElementValidation) ToValidationInfoDoc() *Document {
+func (this *CssElementValidation) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *CssElementValidation) ToValidationInfoNode(document *Document) *Node {
+func (this *CssElementValidation) ToValidationInfoNode(document Document) Node {
         return nil
 }
 

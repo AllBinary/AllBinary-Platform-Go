@@ -68,6 +68,7 @@ func (this *BasicGameInfoFactory) IsPeaked() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

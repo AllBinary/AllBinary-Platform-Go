@@ -74,5 +74,6 @@ func (this *ViewCustomizersTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

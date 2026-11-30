@@ -75,18 +75,19 @@ func (this *AbeFactory) GetInstance_1(abeClientInformation AbeClientInformationI
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().LOADERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().LOADERERROR) {
                 this.LogUtil.Put("Failure for: " + className, this, "getInstance(classname)", e)
             }
             panic(e)
                 }
             }()
-            tryControl1, tryResult1 = 1, this.GetClass(abeClientInformation, className).NewInstance(); return
+            tryControl1, tryResult1 = 1, Java_ClassNewInstance(this.GetClass(abeClientInformation, className)); return
             return
         }(); tryControl1 == 1 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 // Java overloads of AbeFactory.getInstance
@@ -112,7 +113,7 @@ func (this *AbeFactory) GetInstance_2(abeClientInformation AbeClientInformationI
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().LOADERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().LOADERERROR) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Failure for: ")
                 stringBuffer.Append(className)
@@ -139,6 +140,7 @@ func (this *AbeFactory) GetInstance_2(abeClientInformation AbeClientInformationI
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -150,7 +152,7 @@ func (this *AbeFactory) GetClass(abeClientInformation AbeClientInformationInterf
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().LOADERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().LOADERERROR) {
                 this.LogUtil.Put("Failure for: " + className, this, "getClass(className)", e)
             }
             panic(e)
@@ -170,5 +172,6 @@ func (this *AbeFactory) GetClass(abeClientInformation AbeClientInformationInterf
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

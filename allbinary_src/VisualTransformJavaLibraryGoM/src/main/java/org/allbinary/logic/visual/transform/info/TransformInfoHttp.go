@@ -102,7 +102,7 @@ func NewTransformInfoHttp_1(propertiesHashMap *HashMap, pageContext *PageContext
         this.TransformInfo = *NewTransformInfo()
         this.initFields()
         this.AbContext = NewAbContext(propertiesHashMap, pageContext)
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Properties HashMap: " + fmt.Sprint(propertiesHashMap), this, "Constructor(HashMap, PageContext, boolean)")
         }
         this.Override(propertiesHashMap)
@@ -115,7 +115,7 @@ func NewTransformInfoHttp_2(request *HttpServletRequest, propertiesHashMap *Hash
         this.TransformInfo = *NewTransformInfo()
         this.initFields()
         this.AbContext = NewAbContext(propertiesHashMap, pageContext)
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Properties HashMap: " + fmt.Sprint(propertiesHashMap), this, "Constructor(HttpServletRequest, HashMap, PageContext)")
         }
         this.Set(NewRequestParams(func() *HttpServletRequest { value := any(request); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()).ToHashMap())
@@ -129,7 +129,7 @@ func NewTransformInfoHttp_3(databaseHashMap *HashMap, propertiesHashMap *HashMap
         this.TransformInfo = *NewTransformInfo()
         this.initFields()
         this.AbContext = NewAbContext(propertiesHashMap, pageContext)
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Properties HashMap: " + fmt.Sprint(propertiesHashMap), this, "Constructor(HashMap, HashMap, PageContext)")
         }
         this.Set(databaseHashMap)
@@ -142,7 +142,7 @@ func NewTransformInfoHttp_4(propertiesHashMap *HashMap, pageContext *PageContext
         this.TransformInfo = *NewTransformInfo()
         this.initFields()
         this.AbContext = NewAbContext(propertiesHashMap, pageContext)
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Properties HashMap: " + fmt.Sprint(propertiesHashMap), this, "Constructor(HashMap, PageContext)")
         }
         this.Set(propertiesHashMap)
@@ -161,7 +161,7 @@ func NewTransformInfoHttp_5(parentViewOfThisTransformInfoInterface ITransformInf
 
 // throws Exception
 func (this *TransformInfoHttp) Set(hashMap *HashMap) {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Properties HashMap: " + fmt.Sprint(hashMap), this, "set()")
         }
         var transformInfoData *TransformInfoData = TransformInfoData_GetInstance(); _ = transformInfoData
@@ -183,7 +183,7 @@ func (this *TransformInfoHttp) Set(hashMap *HashMap) {
         this.SetTemplate(func() string { value := any(hashMap.Get(transformInfoData.TEMPLATE)); if value == nil { var zero string; return zero }; return value.(string) }())
         this.SetDataFile(func() string { value := any(hashMap.Get(transformInfoData.DATAFILENAME)); if value == nil { var zero string; return zero }; return value.(string) }())
         this.SetData(func() string { value := any(hashMap.Get(transformInfoData.DATA)); if value == nil { var zero string; return zero }; return value.(string) }())
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORY) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORY) {
             this.LogUtil.PutF(this.Log(), this, "set()")
         }
 }
@@ -206,18 +206,18 @@ func (this *TransformInfoHttp) GetPropertiesHashMap() *HashMap {
 
 // throws Exception
 func (this *TransformInfoHttp) GetTemplateFilePath() IAbPath {
-        return NewAbPath(URLGLOBALS_GetMainPath() + fmt.Sprint(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH), this.GetTemplateFile())
+        return NewAbPath(URLGLOBALS_GetMainPath() + FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH, this.GetTemplateFile())
 }
 
 
 // throws Exception
 func (this *TransformInfoHttp) GetObjectConfigFilePath() IAbPath {
-        return NewAbPath(URLGLOBALS_GetMainPath() + fmt.Sprint(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH), this.GetObjectConfigFile())
+        return NewAbPath(URLGLOBALS_GetMainPath() + FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH, this.GetObjectConfigFile())
 }
 
 
 // throws Exception
 func (this *TransformInfoHttp) GetDataFilePath() IAbPath {
-        return NewAbPath(URLGLOBALS_GetMainPath() + fmt.Sprint(FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH), this.GetDataFile())
+        return NewAbPath(URLGLOBALS_GetMainPath() + FREEBLISKET_PATH_GLOBALS_GetInstance().XSLPATH, this.GetDataFile())
 }
 

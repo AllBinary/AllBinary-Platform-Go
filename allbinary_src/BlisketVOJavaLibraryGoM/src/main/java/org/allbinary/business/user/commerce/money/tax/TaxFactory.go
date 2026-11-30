@@ -83,23 +83,23 @@ func (this *TaxFactory) GetInstance(abeClientInformation AbeClientInformationInt
         var abPath IAbPath = NewAbPath(fmt.Sprint(stringBuffer), this.TAXATIONFILENAME); _ = abPath
         var transformInfoObjectConfigData *TransformInfoObjectConfigData = TransformInfoObjectConfigData_GetInstance(); _ = transformInfoObjectConfigData
         var data string = NewCryptFileReader(transformInfoObjectConfigData.UNCRYPTED_EXTENSION, transformInfoObjectConfigData.ENCRYPTED_EXTENSION).Get(abPath); _ = data
-        var document *Document = DomDocumentHelper_Create(data); _ = document
-        var taxNameNodeList *NodeList = document.GetElementsByTagName(TaxData_NAME); _ = taxNameNodeList
+        var document Document = DomDocumentHelper_Create(data); _ = document
+        var taxNameNodeList NodeList = document.GetElementsByTagName(TaxData_NAME); _ = taxNameNodeList
         for index := int(0); index < taxNameNodeList.GetLength(); index++ {
-            var node *Node = taxNameNodeList.Item(index); _ = node
-            var nodeList *NodeList = node.GetChildNodes(); _ = nodeList
+            var node Node = taxNameNodeList.Item(index); _ = node
+            var nodeList NodeList = node.GetChildNodes(); _ = nodeList
             if nodeList != nil {
-                var classNameNode *Node = DomSearchHelper_GetNode(DynamicObjectData_NAME, nodeList); _ = classNameNode
+                var classNameNode Node = DomSearchHelper_GetNode(DynamicObjectData_NAME, nodeList); _ = classNameNode
                 if classNameNode != nil {
                     var className string = DomNodeHelper_GetTextNodeValue(classNameNode); _ = className
                     return func() TaxModuleInterface { value := any(AbeFactory_GetInstance().GetInstance(abeClientInformation, className)); if value == nil { var zero TaxModuleInterface; return zero }; return value.(TaxModuleInterface) }()
                 } else {
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAX) {
+                    if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAX) {
                         this.LogUtil.PutF("Class Node Null", this, this.CommonStrings.GET_INSTANCE)
                     }
                 }
             } else {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAX) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAX) {
                     this.LogUtil.PutF("Tax Name Node Node Children", this, this.CommonStrings.GET_INSTANCE)
                 }
             }

@@ -79,18 +79,18 @@ func (this *Password) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VALIDATIONERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VALIDATIONERROR) {
                 this.LogUtil.Put("Failed to validate form", "Password", commonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
             var valid bool = true; _ = valid
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VALIDATION) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VALIDATION) {
                 this.LogUtil.PutF("Password: " + this.Password, this, commonStrings.IS_VALID)
             }
             if !StringValidationUtil_GetInstance().IsValidRequired(this.Password, 6, UserData_MAXLEN) {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VALIDATION) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VALIDATION) {
                     this.LogUtil.PutF("Password is invalid", this, commonStrings.IS_VALID)
                 }
                 valid = false
@@ -101,6 +101,7 @@ func (this *Password) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

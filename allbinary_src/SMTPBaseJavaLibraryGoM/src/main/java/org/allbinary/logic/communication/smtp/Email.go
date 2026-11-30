@@ -109,7 +109,7 @@ func (this *Email) Init_1(from string, to string, subject string, server string,
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGINGERROR) {
                 var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
                 this.LogUtil.Put(commonStrings.EXCEPTION, this, "emailConstructor", e)
             }
@@ -160,7 +160,7 @@ func (this *Email) Init_2(server string, authenticator *Authenticator, addresses
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGINGERROR) {
                 this.LogUtil.Put("Continuing on Exception: Unable to get HostName", this, "init()", e)
             }
             this.Properties.Put(Email_SMTP_LOCAL_HOST, "FakeHostName")
@@ -168,7 +168,7 @@ func (this *Email) Init_2(server string, authenticator *Authenticator, addresses
             }()
             var hostName string = StringUtil_GetInstance().EMPTY_STRING; _ = hostName
             if StringValidationUtil_GetInstance().IsEmpty(hostName) {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGINGERROR) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGINGERROR) {
                     this.LogUtil.PutF("Unable to get HostName so using fake", this, "init()")
                 }
                 this.Properties.Put(Email_SMTP_LOCAL_HOST, "FakeHostName")
@@ -212,6 +212,7 @@ func (this *Email) GetDebugInfo() string {
         } else {
             return "Debugging Is Off"
         }
+    panic("unreachable")
 }
 
 
@@ -228,7 +229,7 @@ func (this *Email) ToHashMap() *HashMap {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGINGERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "toHashMap()", e)
             }
             panic(e)
@@ -274,18 +275,19 @@ func (this *Email) ToHashMap() *HashMap {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
 // throws Exception
-func (this *Email) ToXmlNode(document *Document) *Node {
-        var node *Node = ModDomHelper_CreateNameValueNodes(document, EmailData_NAME, this.ToHashMap()); _ = node
+func (this *Email) ToXmlNode(document Document) Node {
+        var node Node = ModDomHelper_CreateNameValueNodes(document, EmailData_NAME, this.ToHashMap()); _ = node
         return node
 }
 
 
 // throws Exception
-func (this *Email) ToXmlDoc() *Document {
+func (this *Email) ToXmlDoc() Document {
         panic(errors.New(fmt.Sprint(CommonStrings_GetInstance().NOT_IMPLEMENTED)))
 }
 

@@ -123,12 +123,13 @@ func (this *AllBinarySpriteRotationAnimationFactory) InitWH(dx int, dy int) {
 
 // throws Exception
 func (this *AllBinarySpriteRotationAnimationFactory) GetInstance(instanceId int) IAnimation {
-        var sprite *Sprite = this.AnimationFactorySpriteScaleUtil.CreateImage(this.GetImage(), this.AnimationFactoryInitializationVisitor.Width, this.AnimationFactoryInitializationVisitor.Height, this.ScaleProperties.ScaleWidth, this.ScaleProperties.ScaleHeight); _ = sprite
+        var sprite ISprite = this.AnimationFactorySpriteScaleUtil.CreateImage(this.GetImage(), this.AnimationFactoryInitializationVisitor.Width, this.AnimationFactoryInitializationVisitor.Height, this.ScaleProperties.ScaleWidth, this.ScaleProperties.ScaleHeight); _ = sprite
         if this.AnimationFactoryInitializationVisitor.Dx != 0 || this.AnimationFactoryInitializationVisitor.Dy != 0 {
             return NewAllBinaryAdjustedSpriteRotationAnimation(sprite, this.GetImage(), this.AnimationFactoryInitializationVisitor.Dx, this.AnimationFactoryInitializationVisitor.Dy, this.AnimationBehaviorFactory.GetOrCreateInstance())
         } else {
             return NewAllBinarySpriteRotationAnimation(sprite, this.GetImage(), this.AnimationBehaviorFactory.GetOrCreateInstance())
         }
+    panic("unreachable")
 }
 
 

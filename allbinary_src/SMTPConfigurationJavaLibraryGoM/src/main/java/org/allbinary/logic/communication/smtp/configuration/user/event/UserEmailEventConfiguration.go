@@ -77,7 +77,7 @@ func NewUserEmailEventConfiguration_1() *UserEmailEventConfiguration {
     this.initFields()
         this.SetName(StringUtil_GetInstance().EMPTY_STRING)
         this.SetEventListenerClassPath(StringUtil_GetInstance().EMPTY_STRING)
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
             this.LogUtil.PutF("New", this, " Constructor")
         }
     return this
@@ -89,7 +89,7 @@ func NewUserEmailEventConfiguration_2(hashMap *HashMap) *UserEmailEventConfigura
     this.initFields()
         this.SetName(func() string { value := any(hashMap.Get(UserEmailEventConfigurationData_NAME)); if value == nil { var zero string; return zero }; return value.(string) }())
         this.SetEventListenerClassPath(func() string { value := any(hashMap.Get(UserEmailEventConfigurationData_LISTENER_CLASSPATH)); if value == nil { var zero string; return zero }; return value.(string) }())
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
             this.LogUtil.PutF("Log: " + this.Log(), this, " Constructor")
         }
     return this

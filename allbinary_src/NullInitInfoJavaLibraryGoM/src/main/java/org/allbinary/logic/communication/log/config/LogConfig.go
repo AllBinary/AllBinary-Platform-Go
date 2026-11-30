@@ -43,7 +43,7 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type LogConfig struct {
-    IsEnabled bool
+    IsEnabledField bool
     Name string
     Description string
     Path string
@@ -68,8 +68,8 @@ func NewLogConfig(args ...any) *LogConfig {
         if len(args) == 4 && Java_IsArg[string](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[string](args[2], pass) && Java_IsArg[string](args[3], pass) {
             return NewLogConfig_1(Java_Arg[string](args[0]), Java_Arg[string](args[1]), Java_Arg[string](args[2]), Java_Arg[string](args[3]))
         }
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewLogConfig_2(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewLogConfig_2(Java_Arg[Node](args[0]))
         }
     }
     panic("No Java overload of new LogConfig for the arguments")
@@ -77,7 +77,7 @@ func NewLogConfig(args ...any) *LogConfig {
 func NewLogConfig_1(aName string, aDescription string, aPath string, aFileName string) *LogConfig {
     this := &LogConfig{}
     this.initFields()
-        this.IsEnabled = false
+        this.IsEnabledField = false
         this.Name = aName
         this.Description = aDescription
         this.Path = aPath
@@ -86,18 +86,18 @@ func NewLogConfig_1(aName string, aDescription string, aPath string, aFileName s
 }
 
 
-func NewLogConfig_2(node *Node) *LogConfig {
+func NewLogConfig_2(node Node) *LogConfig {
     this := &LogConfig{}
     this.initFields()
-        var enabledValueNode *Node = DomSearchHelper_GetNode(EntryData_GetInstance().ENABLE, node.GetChildNodes()); _ = enabledValueNode
+        var enabledValueNode Node = DomSearchHelper_GetNode(EntryData_GetInstance().ENABLE, node.GetChildNodes()); _ = enabledValueNode
         var isEnabledString string = DomNodeHelper_GetTextNodeValue(enabledValueNode); _ = isEnabledString
-        this.IsEnabled = BooleanUtil_GetInstance().GetFromString(isEnabledString)
+        this.IsEnabledField = BooleanUtil_GetInstance().GetFromString(isEnabledString)
         var logConfigData *LogConfigData = LogConfigData_GetInstance(); _ = logConfigData
-        var nameValueNode *Node = DomSearchHelper_GetNode(logConfigData.NAME, node.GetChildNodes()); _ = nameValueNode
+        var nameValueNode Node = DomSearchHelper_GetNode(logConfigData.NAME, node.GetChildNodes()); _ = nameValueNode
         this.Name = DomNodeHelper_GetTextNodeValue(nameValueNode)
-        var descriptionValueNode *Node = DomSearchHelper_GetNode(logConfigData.DESCRIPTION, node.GetChildNodes()); _ = descriptionValueNode
+        var descriptionValueNode Node = DomSearchHelper_GetNode(logConfigData.DESCRIPTION, node.GetChildNodes()); _ = descriptionValueNode
         this.Description = DomNodeHelper_GetTextNodeValue(descriptionValueNode)
-        var fileValueNode *Node = DomSearchHelper_GetNode(logConfigData.FILE, node.GetChildNodes()); _ = fileValueNode
+        var fileValueNode Node = DomSearchHelper_GetNode(logConfigData.FILE, node.GetChildNodes()); _ = fileValueNode
         this.FileName = DomNodeHelper_GetTextNodeValue(fileValueNode)
     return this
 }
@@ -109,17 +109,17 @@ func (this *LogConfig) GetName() string {
 
 
 func (this *LogConfig) IsEnabled() bool {
-        return this.IsEnabled
+        return this.IsEnabledField
 }
 
 
 func (this *LogConfig) Enable() {
-        this.IsEnabled = true
+        this.IsEnabledField = true
 }
 
 
 func (this *LogConfig) Disable() {
-        this.IsEnabled = false
+        this.IsEnabledField = false
 }
 
 

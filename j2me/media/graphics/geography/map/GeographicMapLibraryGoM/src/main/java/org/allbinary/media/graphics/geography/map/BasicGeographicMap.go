@@ -117,6 +117,7 @@ func (this *BasicGeographicMap) GetCellPosition(direction int, oldGeographicMapC
             default:
                 panic(errors.New(fmt.Sprint("Only Four Directions")))
         }
+    panic("unreachable")
 }
 
 
@@ -154,6 +155,7 @@ func (this *BasicGeographicMap) GetCellPositionNoThrow(direction int, oldGeograp
             default:
                 return SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION
         }
+    panic("unreachable")
 }
 
 
@@ -198,6 +200,7 @@ func (this *BasicGeographicMap) GetCellPositionAtXYNoThrow(x int, y int) IGeogra
         } else {
             return SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION
         }
+    panic("unreachable")
 }
 
 
@@ -211,6 +214,7 @@ func (this *BasicGeographicMap) IsOnMap(geographicMapCellPosition IGeographicMap
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

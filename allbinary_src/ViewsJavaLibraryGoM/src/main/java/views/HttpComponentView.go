@@ -61,8 +61,8 @@ type IHttpComponentView interface {
     GetTransformDocumentInterface() TransformDocumentInterface
     SetTransformDocumentInterface(transformDocumentInterface TransformDocumentInterface)
     AddDomNodeInterface(domNodeInterface DomNodeInterface)
-    ToXmlDoc() *Document
-    GetDoc() *Document
+    ToXmlDoc() Document
+    GetDoc() Document
     View() string
     GetTransformInfoInterface() TransformInfoInterface
 }
@@ -85,7 +85,7 @@ func NewHttpComponentView(transformInfoInterface TransformInfoInterface) *HttpCo
     this := &HttpComponentView{}
         this.TransformInfoHttpComposite = *NewTransformInfoHttpComposite(transformInfoInterface)
         this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("View Name: " + transformInfoInterface.GetName(), this, this.CommonStrings.CONSTRUCTOR)
         }
         this.DomNodeInterfaceVector = NewBasicArrayListD()
@@ -115,13 +115,13 @@ func (this *HttpComponentView) AddDomNodeInterface(domNodeInterface DomNodeInter
 
 
 // throws Exception
-func (this *HttpComponentView) ToXmlDoc() *Document {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Document) {
+func (this *HttpComponentView) ToXmlDoc() Document {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Document) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "toXmlDoc()", e)
             }
             panic(e)
@@ -138,15 +138,16 @@ func (this *HttpComponentView) ToXmlDoc() *Document {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
 // throws Exception
-func (this *HttpComponentView) GetDoc() *Document {
-        var document *Document = this.GetTransformInfoInterface().GetDataDocument(); _ = document
-        var node *Node = DomNodeHelper_GetFirstChildElement(document); _ = node
+func (this *HttpComponentView) GetDoc() Document {
+        var document Document = this.GetTransformInfoInterface().GetDataDocument(); _ = document
+        var node Node = DomNodeHelper_GetFirstChildElement(document); _ = node
         if node != nil {
-            var dataNode *Node = this.GetTransformDocumentInterface().GetDoc().ImportNode(node, true); _ = dataNode
+            var dataNode Node = this.GetTransformDocumentInterface().GetDoc().ImportNode(node, true); _ = dataNode
             if dataNode != nil {
                 this.GetTransformDocumentInterface().GetBaseNode().AppendChild(dataNode)
             }
@@ -162,7 +163,7 @@ func (this *HttpComponentView) View() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             panic(e)
@@ -177,6 +178,7 @@ func (this *HttpComponentView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

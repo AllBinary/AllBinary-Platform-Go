@@ -59,8 +59,8 @@ func (this *EmailServerConfigurationView) initFields() {
 // Java overloads of new EmailServerConfigurationView
 func NewEmailServerConfigurationView(args ...any) *EmailServerConfigurationView {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewEmailServerConfigurationView_1(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewEmailServerConfigurationView_1(Java_Arg[Node](args[0]))
         }
         if len(args) == 1 && Java_IsArg[EmailServerConfigurationInterface](args[0], pass) {
             return NewEmailServerConfigurationView_2(Java_Arg[EmailServerConfigurationInterface](args[0]))
@@ -68,10 +68,10 @@ func NewEmailServerConfigurationView(args ...any) *EmailServerConfigurationView 
     }
     panic("No Java overload of new EmailServerConfigurationView for the arguments")
 }
-func NewEmailServerConfigurationView_1(node *Node) *EmailServerConfigurationView {
+func NewEmailServerConfigurationView_1(node Node) *EmailServerConfigurationView {
     this := &EmailServerConfigurationView{}
     this.initFields()
-        var childNodeList *NodeList = node.GetChildNodes(); _ = childNodeList
+        var childNodeList NodeList = node.GetChildNodes(); _ = childNodeList
         var server string = DomNodeHelper_GetTextNodeValue(EmailServerConfigurationData_SERVER, childNodeList); _ = server
         var accountName string = DomNodeHelper_GetTextNodeValue(EmailServerConfigurationData_ACCOUNT, childNodeList); _ = accountName
         var password string = DomNodeHelper_GetTextNodeValue(EmailServerConfigurationData_PASSWORD, childNodeList); _ = password
@@ -94,10 +94,10 @@ func (this *EmailServerConfigurationView) GetEmailConfigurationInterface() Email
 
 
 // throws Exception
-func (this *EmailServerConfigurationView) ToXmlNode(document *Document) *Node {
+func (this *EmailServerConfigurationView) ToXmlNode(document Document) Node {
         var emailConfigurationMapping *EmailServerConfigurationMapping = NewEmailServerConfigurationMapping(this.EmailServerConfigurationInterface); _ = emailConfigurationMapping
         var hashMap *HashMap = emailConfigurationMapping.ToHashMap(); _ = hashMap
-        var node *Node = ModDomHelper_CreateNodeWithValueNodes(document, EmailServerConfigurationData_NAME, hashMap); _ = node
+        var node Node = ModDomHelper_CreateNodeWithValueNodes(document, EmailServerConfigurationData_NAME, hashMap); _ = node
         return node
 }
 

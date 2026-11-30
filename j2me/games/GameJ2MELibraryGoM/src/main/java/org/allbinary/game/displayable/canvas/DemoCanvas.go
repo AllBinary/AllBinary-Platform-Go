@@ -68,7 +68,7 @@ type DemoCanvas struct {
     HighScoresFactoryInterface HighScoresFactoryInterface
     MenuInputProcessor IBasicMenuInputProcessor
     MenuForm IScrollSelectionForm
-    GameInitializationInterfaceFactoryInterface *BasicBuildGameInitializerFactory
+    GameInitializationInterfaceFactoryInterface IBasicBuildGameInitializerFactory
     Initialized bool
     DemoGameRunnable *DemoGameStartupRunnable
     DefaultPaintableInterface IPaintable
@@ -87,6 +87,95 @@ type DemoCanvas struct {
 }
 
 // Implements GameCanvasRunnableInterface, MenuListener, DisplayChangeEventListener, DemoPaintableInterface
+
+// The Java class DemoCanvas has subclasses so its variables are this interface
+type IDemoCanvas interface {
+    IRunnableCanvas
+    DemoCanvas_() *DemoCanvas
+    OnEvent(eventObject IAllBinaryEventObject)
+    OnDisplayChangeEvent(displayChangeEvent *DisplayChangeEvent)
+    GetCustomCommands() []any
+    InitCommands(cmdListener CommandListener)
+    InitPostPaint()
+    MediaInit()
+    ItemStateChanged(item ILcduiItem)
+    InitMenu()
+    Open()
+    Close()
+    GetSourceId() int
+    KeyPressed(keyCode int)
+    KeyReleased(keyCode int)
+    KeyRepeated(keyCode int)
+    KeyPressedByDevice(keyCode int, deviceId int)
+    KeyReleasedByDevice(keyCode int, deviceId int)
+    KeyRepeatedByDevice(keyCode int, deviceId int)
+    AddGameKeyEvent(keyCode int, repeated bool)
+    RemoveGameKeyEvent(keyCode int, repeated bool)
+    Pause()
+    UnPause()
+    IsPausable() bool
+    IsGameOver() bool
+    SetLoadStateHashtable(hashtable *ABHashtable[any, any])
+    GetLoadStateHashtable() *ABHashtable[any, any]
+    GetCurrentStateHashtable() *ABHashtable[any, any]
+    SetHighScoreSubmitted(isNotUsed bool)
+    Paint(graphics IGraphics)
+    PaintThreed(graphics IGraphics)
+    ProcessGameOver()
+    DemoStateChange()
+    UpdateDemoState()
+    GetNextRandom() int
+    CreateGameLayerManager(randomValue int) IAllBinaryGameLayerManager
+    CreateRunnable(randomLevel int) GameCanvasRunnableInterface
+    Create()
+    Start()
+    PreDemoProcess()
+    Process()
+    StartDemoGame()
+    StopGameDemo()
+    ShowGamePaintable()
+    IsReadyForStateChange() bool
+    ProcessGame()
+    Run()
+    Run3()
+    SetRunning(running bool)
+    End()
+    SetGameState(gameState *GameState)
+    GetGameState() *GameState
+    GetGameCanvasRunnableInterface() IAllBinaryGameCanvas
+    IsDemoLoading() bool
+    GetState() int
+    SetState(state int)
+    IsHighScoreSubmitted() bool
+    GetRealHighScoresPaintable() *HighScoresPaintable
+    SetSpecialAnimationInterface(specialAnimationInterface ISpecialAnimation)
+    GetSpecialAnimationInterface() ISpecialAnimation
+    SetPaintableInterface(paintableInterface PaintableInterface)
+    GetPaintableInterface() PaintableInterface
+    SetDefaultPaintableInterface(defaultPaintableInterface IPaintable)
+    GetDefaultPaintableInterface() IPaintable
+    GetHighScoresFactoryInterface() HighScoresFactoryInterface
+    SetMenuInputProcessor(menuInputProcessor IBasicMenuInputProcessor)
+    GetMenuInputProcessor() IBasicMenuInputProcessor
+    GetMenuForm() IScrollSelectionForm
+    SetMenuForm(menuForm IScrollSelectionForm)
+    IsInitialized() bool
+    GetOverlayPaintable() IPaintable
+    SetBasicGameDemoPaintable(basicGameDemoPaintable IStatePaintable)
+    GetBasicGameDemoPaintable() IStatePaintable
+    SetTempWait(tempWait int)
+    GetTempWait() int
+    IsSingleThread() bool
+    IsRunningInAnotherThread() bool
+    GetGameInitializationInterfaceFactoryInterface() IBasicBuildGameInitializerFactory
+    GetType() int
+    GetTitle() string
+    IsPaused() bool
+}
+
+func (this *DemoCanvas) DemoCanvas_() *DemoCanvas {
+    return this
+}
 
 var DemoCanvas_Id int = 0
 var DemoCanvas_BOT_GAME_STATS string = "Bot Game Statistics: "
@@ -136,7 +225,7 @@ func (this *DemoCanvas) initFields() {
 }
 
 
-func NewDemoCanvas(abeClientInformation AbeClientInformationInterface, commandListener CommandListener, highScoresFactoryInterface HighScoresFactoryInterface, paintable IPaintable, overlayPaintable IInitUpdatePaintable, gameInitializationInterfaceFactoryInterface *BasicBuildGameInitializerFactory, isContinue bool) *DemoCanvas {
+func NewDemoCanvas(abeClientInformation AbeClientInformationInterface, commandListener CommandListener, highScoresFactoryInterface HighScoresFactoryInterface, paintable IPaintable, overlayPaintable IInitUpdatePaintable, gameInitializationInterfaceFactoryInterface IBasicBuildGameInitializerFactory, isContinue bool) *DemoCanvas {
     this := &DemoCanvas{}
         this.RunnableCanvas = *NewRunnableCanvas(commandListener, CurrentDisplayableFactory_GetInstance().DEFAULT_CHILD_NAME_LIST, true)
         this.initFields()
@@ -229,6 +318,7 @@ func (this *DemoCanvas) GetCustomCommands() []any {
             var commandArray []any = commandList.ToArray(); _ = commandArray
             return commandArray
         }
+    panic("unreachable")
 }
 
 
@@ -402,6 +492,7 @@ func (this *DemoCanvas) IsPausable() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 
@@ -889,10 +980,11 @@ func (this *DemoCanvas) IsRunningInAnotherThread() bool {
         } else {
             return this.IsRunning()
         }
+    panic("unreachable")
 }
 
 
-func (this *DemoCanvas) GetGameInitializationInterfaceFactoryInterface() *BasicBuildGameInitializerFactory {
+func (this *DemoCanvas) GetGameInitializationInterfaceFactoryInterface() IBasicBuildGameInitializerFactory {
         return this.GameInitializationInterfaceFactoryInterface
 }
 

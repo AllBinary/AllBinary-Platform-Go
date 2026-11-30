@@ -68,7 +68,7 @@ func (this *ParentInventoryTagHelper) IsValid(tagClass any, parentTag *Tag) {
             stringBuffer.Append("tags.HelperTag")
             stringBuffer.Append(" as parent")
             stringBuffer.Append("and not: ")
-            stringBuffer.Append(reflect.TypeOf(parentTag).String())
+            stringBuffer.Append(Java_ClassName(reflect.TypeOf(parentTag)))
             panic(errors.New(fmt.Sprint(fmt.Sprint(stringBuffer))))
         }
 }

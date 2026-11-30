@@ -80,5 +80,6 @@ func (this *BooleanFactory) ToStringb(bool_ bool) string {
         } else {
             return this.FALSE_STRING
         }
+    panic("unreachable")
 }
 

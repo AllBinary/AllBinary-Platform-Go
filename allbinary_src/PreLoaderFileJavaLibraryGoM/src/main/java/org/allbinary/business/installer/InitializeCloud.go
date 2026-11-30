@@ -115,5 +115,6 @@ func (this *InitializeCloud) Initialize(cloud string, overwriteNewer bool, overw
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

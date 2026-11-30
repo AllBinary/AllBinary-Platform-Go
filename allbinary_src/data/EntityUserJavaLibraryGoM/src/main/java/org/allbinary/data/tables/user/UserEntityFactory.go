@@ -61,7 +61,7 @@ func UserEntityFactory_GetInstance() *UserEntity {
                     e := Java_ToError(recovered)
                     _ = e
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().ENTITYFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().ENTITYFACTORYERROR) {
                 logUtil.Put(commonStrings.EXCEPTION, "UserEntityFactory", commonStrings.GET_INSTANCE, e)
             }
             tryControl1, tryResult1 = 1, nil; return
@@ -73,5 +73,6 @@ func UserEntityFactory_GetInstance() *UserEntity {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

@@ -60,7 +60,7 @@ func NewGameInitializationUtil() *GameInitializationUtil {
 
 
 // throws Exception
-func (this *GameInitializationUtil) InitDemo(abeClientInformation AbeClientInformationInterface, canvas IMyCanvas, gameInitializationInterfaceFactoryInterface *BasicBuildGameInitializerFactory) {
+func (this *GameInitializationUtil) InitDemo(abeClientInformation AbeClientInformationInterface, canvas IMyCanvas, gameInitializationInterfaceFactoryInterface IBasicBuildGameInitializerFactory) {
         var mainFeatureFactory *MainFeatureFactory = MainFeatureFactory_GetInstance(); _ = mainFeatureFactory
         if ChangedGameFeatureListener_GetInstance().IsChangedFeature(mainFeatureFactory.STATIC) {
             var gameInitializationInterface GameInitializationInterface = gameInitializationInterfaceFactoryInterface.GetInstance(); _ = gameInitializationInterface
@@ -80,7 +80,7 @@ func (this *GameInitializationUtil) InitDemo(abeClientInformation AbeClientInfor
 
 
 // throws Exception
-func (this *GameInitializationUtil) InitGame(abeClientInformation AbeClientInformationInterface, canvas IMyCanvas, gameInitializationInterfaceFactoryInterface *BasicBuildGameInitializerFactory) {
+func (this *GameInitializationUtil) InitGame(abeClientInformation AbeClientInformationInterface, canvas IMyCanvas, gameInitializationInterfaceFactoryInterface IBasicBuildGameInitializerFactory) {
         if ChangedGameFeatureListener_GetInstance().IsChangedFeature(MainFeatureFactory_GetInstance().STATIC) {
             var gameInitializationInterface GameInitializationInterface = gameInitializationInterfaceFactoryInterface.GetInstance(); _ = gameInitializationInterface
             var resourceLoadingLevelFactory *ResourceLoadingLevelFactory = ResourceLoadingLevelFactory_GetInstance(); _ = resourceLoadingLevelFactory

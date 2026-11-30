@@ -82,6 +82,7 @@ func (this *StoreFrontsTag) GenerateSelect() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -104,6 +105,7 @@ func (this *StoreFrontsTag) Install() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -126,6 +128,7 @@ func (this *StoreFrontsTag) SendStoreCreatedEmails() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -149,7 +152,7 @@ func (this *StoreFrontsTag) DoStartTag() int {
                         this.GetPropertiesHashMap().Put("current", this.GetCurrent())
                         this.GetPropertiesHashMap().Put("total", this.GetTotal())
                         if int(this.GetCurrent()) == int(this.GetTotal()) {
-                            tryControl1, tryResult1 = 1, TagSupport_EVAL_BODY_INCLUDE; return
+                            tryControl1, tryResult1 = 1, int(TagSupport_EVAL_BODY_INCLUDE); return
                         }
                         this.Install()
                     } else if strings.Compare(this.GetCommand(), storeFrontData.INSTALL_COMPLETE) == 0 {
@@ -165,5 +168,6 @@ func (this *StoreFrontsTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

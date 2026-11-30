@@ -96,7 +96,7 @@ func (this *RaceTrackDropCellPositionGenerator) Init() {
 func (this *RaceTrackDropCellPositionGenerator) IsDropAllowedAt(geographicMapCellPosition IGeographicMapCellPosition) bool {
         var raceTrackGeographicMapCellType *RaceTrackGeographicMapCellType = func() *RaceTrackGeographicMapCellType { value := any(this.RaceTrackGeographicMap.GetCellTypeAt(geographicMapCellPosition)); if value == nil { var zero *RaceTrackGeographicMapCellType; return zero }; return value.(*RaceTrackGeographicMapCellType) }(); _ = raceTrackGeographicMapCellType
         var raceTrackGeographicMapCellTypeFactory IRaceTrackGeographicMapCellTypeFactory = func() IRaceTrackGeographicMapCellTypeFactory { value := any(this.RaceTrackGeographicMapCellTypeFactory); if value == nil { var zero IRaceTrackGeographicMapCellTypeFactory; return zero }; return value.(IRaceTrackGeographicMapCellTypeFactory) }(); _ = raceTrackGeographicMapCellTypeFactory
-        if raceTrackGeographicMapCellType == raceTrackGeographicMapCellTypeFactory.GeographicMapCellTypeFactory_().HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE || raceTrackGeographicMapCellType == raceTrackGeographicMapCellTypeFactory.GeographicMapCellTypeFactory_().VERTICAL_STRAIGHT_ROAD_CELL_TYPE {
+        if raceTrackGeographicMapCellType == raceTrackGeographicMapCellTypeFactory.RaceTrackGeographicMapCellTypeFactory_().HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE || raceTrackGeographicMapCellType == raceTrackGeographicMapCellTypeFactory.RaceTrackGeographicMapCellTypeFactory_().VERTICAL_STRAIGHT_ROAD_CELL_TYPE {
             return true
         }
         return false

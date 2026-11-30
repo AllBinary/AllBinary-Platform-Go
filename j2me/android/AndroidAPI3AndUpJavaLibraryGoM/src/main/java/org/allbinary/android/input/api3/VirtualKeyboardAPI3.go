@@ -44,7 +44,7 @@ var _ = unicode.IsDigit
 
 type VirtualKeyboardAPI3 struct {
     VirtualKeyboard
-    VirtualKeyboard bool
+    VirtualKeyboardField bool
     Activity *Activity
     ShowVirtualKeyboardRunnable Runnable
     HideVirtualKeyboardRunnable Runnable
@@ -98,7 +98,7 @@ func (this *VirtualKeyboardAPI3) ForceHide() {
 
 
 func (this *VirtualKeyboardAPI3) Hide() {
-        if this.VirtualKeyboard {
+        if this.VirtualKeyboardField {
             this.ForceHide()
         }
 }
@@ -106,12 +106,12 @@ func (this *VirtualKeyboardAPI3) Hide() {
 
 func (this *VirtualKeyboardAPI3) ShowVirtualKeyboard() {
         this.Activity.RunOnUiThread(this.ShowVirtualKeyboardRunnable)
-        this.VirtualKeyboard = true
+        this.VirtualKeyboardField = true
 }
 
 
 func (this *VirtualKeyboardAPI3) HideVirtualKeyboard() {
         this.Activity.RunOnUiThread(this.HideVirtualKeyboardRunnable)
-        this.VirtualKeyboard = false
+        this.VirtualKeyboardField = false
 }
 

@@ -63,8 +63,8 @@ func NewTitleNotRequiredValidation(args ...any) *TitleNotRequiredValidation {
         if len(args) == 0 {
             return NewTitleNotRequiredValidation_1()
         }
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewTitleNotRequiredValidation_2(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewTitleNotRequiredValidation_2(Java_Arg[Node](args[0]))
         }
         if len(args) == 1 && Java_IsArg[*HashMap](args[0], pass) {
             return NewTitleNotRequiredValidation_3(Java_Arg[*HashMap](args[0]))
@@ -80,7 +80,7 @@ func NewTitleNotRequiredValidation_1() *TitleNotRequiredValidation {
 }
 
 
-func NewTitleNotRequiredValidation_2(node *Node) *TitleNotRequiredValidation {
+func NewTitleNotRequiredValidation_2(node Node) *TitleNotRequiredValidation {
     this := &TitleNotRequiredValidation{}
         this.TitleView = *NewTitleView(node)
         this.initFields()
@@ -102,20 +102,20 @@ func (this *TitleNotRequiredValidation) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to validate form", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.IS_VALID)
             }
             var valid bool = true; _ = valid
             if !StringValidationUtil_GetInstance().IsValidNotRequired(this.GetTitle(), 0, TitleData_GetInstance().MAXLEN) {
                 valid = false
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Title: ")
                 stringBuffer.Append(this.GetTitle())
@@ -129,6 +129,7 @@ func (this *TitleNotRequiredValidation) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -138,7 +139,7 @@ func (this *TitleNotRequiredValidation) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to generate validation error info", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Validating Form"; return
@@ -152,15 +153,16 @@ func (this *TitleNotRequiredValidation) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *TitleNotRequiredValidation) ToValidationInfoDoc() *Document {
+func (this *TitleNotRequiredValidation) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *TitleNotRequiredValidation) ToValidationInfoNode(document *Document) *Node {
+func (this *TitleNotRequiredValidation) ToValidationInfoNode(document Document) Node {
         return nil
 }
 

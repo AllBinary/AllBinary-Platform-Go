@@ -68,7 +68,7 @@ func (this *PaymentProcessTag) Process() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().LICENSINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().LICENSINGERROR) {
                 this.LogUtil.Put("LicensingException", this, this.CommonStrings.PROCESS, e)
             }
             panic(e)
@@ -84,6 +84,7 @@ func (this *PaymentProcessTag) Process() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -98,9 +99,9 @@ func (this *PaymentProcessTag) DoStartTag() int {
             tryControl1, tryResult1 = 1, StoreValidationTransformTag_SKIP_BODY; return
                 }
             }()
-            if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0 || strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.AUTHORIZEORDERANDEVALBODY) == 0 || strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0 {
+            if strings.Compare(this.GetCommand(), GLOBALS2_AUTHORIZEORDEREVALBODYONERROR) == 0 || strings.Compare(this.GetCommand(), GLOBALS2_AUTHORIZEORDERANDEVALBODY) == 0 || strings.Compare(this.GetCommand(), GLOBALS2_AUTHORIZEFORMEVALBODYONERROR) == 0 {
                 this.PageContext.GetOut().Print(this.Process() + "<br />")
-                if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0 {
+                if strings.Compare(this.GetCommand(), GLOBALS2_AUTHORIZEORDEREVALBODYONERROR) == 0 {
                     tryControl1, tryResult1 = 1, this.SKIP_BODY; return
                 } else {
                     tryControl1, tryResult1 = 1, this.EVAL_BODY_INCLUDE; return
@@ -113,5 +114,6 @@ func (this *PaymentProcessTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

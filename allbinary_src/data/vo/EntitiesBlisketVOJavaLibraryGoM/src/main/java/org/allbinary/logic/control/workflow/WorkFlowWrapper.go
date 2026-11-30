@@ -92,7 +92,7 @@ func (this *WorkFlowWrapper) GetName() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Reflection Exception"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "getName()", e)
             }
             panic(errors.New(fmt.Sprint(error_)))
@@ -107,6 +107,7 @@ func (this *WorkFlowWrapper) GetName() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -118,7 +119,7 @@ func (this *WorkFlowWrapper) GetStoreName() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Reflection Exception"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "getStoreName()", e)
             }
             panic(errors.New(fmt.Sprint(error_)))
@@ -133,6 +134,7 @@ func (this *WorkFlowWrapper) GetStoreName() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -144,7 +146,7 @@ func (this *WorkFlowWrapper) Process() int {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Reflection Exception"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.PROCESS, e)
             }
             panic(errors.New(fmt.Sprint(error_)))
@@ -159,5 +161,6 @@ func (this *WorkFlowWrapper) Process() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

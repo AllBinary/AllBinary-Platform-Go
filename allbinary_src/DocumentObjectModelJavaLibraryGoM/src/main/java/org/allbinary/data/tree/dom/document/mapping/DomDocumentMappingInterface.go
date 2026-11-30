@@ -43,7 +43,7 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type DomDocumentMappingInterface interface {
-    ToXmlDoc() *Document
+    ToXmlDoc() Document
 }
 
 

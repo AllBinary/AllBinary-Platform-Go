@@ -46,12 +46,7 @@ type NullShaderComposite struct {
     ShaderComposite
 }
 
-var NullShaderComposite_Instance *NullShaderComposite = /* Java anonymous class body: implement it as a named type
-        
-
-    func (this *NullShaderComposite) Init(gl GL10) {
-    }
-*/ NewNullShaderComposite(OpenGLCapabilities_GetInstance().VERSION_2_0, []*Shader{NewShader(), NewShader()}, CompositeShaderUpdater_GetInstance(), ShaderInitializer_GetInstance(), ModelViewProjection_GetInstance(), NullOpenGLProcessorFactory_GetInstance(), NullOpenGLProcessorFactory_GetInstance(), NullOpenGLProcessorFactory_GetInstance())
+var NullShaderComposite_Instance *NullShaderComposite = &NewNullShaderComposite_Anonymous1(NewNullShaderComposite(OpenGLCapabilities_GetInstance().VERSION_2_0, []*Shader{NewShader(), NewShader()}, CompositeShaderUpdater_GetInstance(), ShaderInitializer_GetInstance(), ModelViewProjection_GetInstance(), NullOpenGLProcessorFactory_GetInstance(), NullOpenGLProcessorFactory_GetInstance(), NullOpenGLProcessorFactory_GetInstance())).NullShaderComposite
 
 
 func NullShaderComposite_GetInstance() IShaderComposite {
@@ -65,4 +60,18 @@ func NewNullShaderComposite(requiresOpenGLVersion string, shaderArray []*Shader,
         this.UseProgramShaderOpenGLProcessor = NullOpenGLProcessorFactory_GetInstance()
     return this
 }
+
+// Java anonymous class body: new NullShaderComposite() { ... }
+type NullShaderComposite_Anonymous1 struct {
+    NullShaderComposite
+}
+
+func NewNullShaderComposite_Anonymous1(base *NullShaderComposite) *NullShaderComposite_Anonymous1 {
+    this := &NullShaderComposite_Anonymous1{}
+    this.NullShaderComposite = *base
+    return this
+}
+
+    func (this *NullShaderComposite_Anonymous1) Init(gl GL10) {
+    }
 

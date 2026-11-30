@@ -72,6 +72,7 @@ func FileWrapperUtil_WrapFiles(files []any) []*AbFile {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -91,5 +92,6 @@ func FileWrapperUtil_WrapFile(file *File) *AbFile {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

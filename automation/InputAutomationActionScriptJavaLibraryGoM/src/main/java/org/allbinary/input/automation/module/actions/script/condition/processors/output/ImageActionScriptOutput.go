@@ -69,8 +69,8 @@ func (this *ImageActionScriptOutput) initFields() {
 // Java overloads of new ImageActionScriptOutput
 func NewImageActionScriptOutput(args ...any) *ImageActionScriptOutput {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewImageActionScriptOutput_1(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewImageActionScriptOutput_1(Java_Arg[Node](args[0]))
         }
         if len(args) == 0 {
             return NewImageActionScriptOutput_2()
@@ -78,23 +78,23 @@ func NewImageActionScriptOutput(args ...any) *ImageActionScriptOutput {
     }
     panic("No Java overload of new ImageActionScriptOutput for the arguments")
 }
-func NewImageActionScriptOutput_1(node *Node) *ImageActionScriptOutput {
+func NewImageActionScriptOutput_1(node Node) *ImageActionScriptOutput {
     this := &ImageActionScriptOutput{}
         this.BasicProfileActionScriptOutput = *NewBasicProfileActionScriptOutput(ImageActionScriptOutput_NAME, node)
         this.initFields()
         this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
-        var actionNode *Node = DomSearchHelper_GetNode(ImageActionScriptOutputData_NAME, node.GetChildNodes()); _ = actionNode
+        var actionNode Node = DomSearchHelper_GetNode(ImageActionScriptOutputData_NAME, node.GetChildNodes()); _ = actionNode
         if actionNode != nil {
-            var nodeList *NodeList = actionNode.GetChildNodes(); _ = nodeList
+            var nodeList NodeList = actionNode.GetChildNodes(); _ = nodeList
             for index := int(0); index < nodeList.GetLength(); index++ {
-                var childNode *Node = nodeList.Item(index); _ = childNode
-                if childNode.GetNodeName().CompareTo(ImageActionScriptOutputData_SAVE) == 0 {
+                var childNode Node = nodeList.Item(index); _ = childNode
+                if strings.Compare(childNode.GetNodeName(), ImageActionScriptOutputData_SAVE) == 0 {
                     var booleanString string = DomNodeHelper_GetTextNodeValue(childNode); _ = booleanString
                     this.SetSaved(booleanString)
-                } else if childNode.GetNodeName().CompareTo(ImageActionScriptOutputData_DISPLAY) == 0 {
+                } else if strings.Compare(childNode.GetNodeName(), ImageActionScriptOutputData_DISPLAY) == 0 {
                     var booleanString string = DomNodeHelper_GetTextNodeValue(childNode); _ = booleanString
                     this.SetSaved(booleanString)
-                } else if childNode.GetNodeName().CompareTo(ImageActionScriptOutputData_TYPES) == 0 {
+                } else if strings.Compare(childNode.GetNodeName(), ImageActionScriptOutputData_TYPES) == 0 {
                     this.SetImageTypes(NewImageTypes(childNode))
                 } else {
                     panic(errors.New(fmt.Sprint("Action Script Output Unknown Node")))
@@ -135,9 +135,9 @@ func (this *ImageActionScriptOutput) ToHashMap() *HashMap {
 
 
 // throws Exception
-func (this *ImageActionScriptOutput) ToXmlNode(document *Document) *Node {
-        var node *Node = this.BasicProfileActionScriptOutput.ToXmlNode(document); _ = node
-        var newNode *Node = ModDomHelper_CreateNodeWithValueNodes(document, ImageActionScriptOutputData_NAME, this.ToHashMap()); _ = newNode
+func (this *ImageActionScriptOutput) ToXmlNode(document Document) Node {
+        var node Node = this.BasicProfileActionScriptOutput.ToXmlNode(document); _ = node
+        var newNode Node = ModDomHelper_CreateNodeWithValueNodes(document, ImageActionScriptOutputData_NAME, this.ToHashMap()); _ = newNode
         newNode.AppendChild(this.GetImageTypes().ToXmlNode(document))
         node.AppendChild(newNode)
         return node

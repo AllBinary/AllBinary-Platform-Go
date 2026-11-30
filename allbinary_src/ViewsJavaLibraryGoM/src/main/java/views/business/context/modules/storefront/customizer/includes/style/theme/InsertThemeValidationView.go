@@ -61,11 +61,11 @@ func NewInsertThemeValidationView(transformInfoInterface TransformInfoInterface)
     this := &InsertThemeValidationView{}
         this.ThemeCustomizerView = *NewThemeCustomizerView(transformInfoInterface)
         this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF(this.CommonStrings.CONSTRUCTOR, this, "started")
         }
         this.RequestHashMap = NewNameSpaceRequestParams(this.GetPageContext()).ToHashMap()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF(this.CommonStrings.CONSTRUCTOR, this, "begin loading theme")
         }
     return this
@@ -73,7 +73,7 @@ func NewInsertThemeValidationView(transformInfoInterface TransformInfoInterface)
 
 
 // throws Exception
-func (this *InsertThemeValidationView) ToXmlDoc() *Document {
+func (this *InsertThemeValidationView) ToXmlDoc() Document {
         return nil
 }
 
@@ -84,14 +84,14 @@ func (this *InsertThemeValidationView) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to validate", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
             var isValid bool = true; _ = isValid
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("Started Validation", this, this.CommonStrings.IS_VALID)
             }
             var themeValidation *ThemeValidation = NewThemeValidation(this.GetTransformInfoInterface(), this.RequestHashMap); _ = themeValidation
@@ -109,6 +109,7 @@ func (this *InsertThemeValidationView) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -118,7 +119,7 @@ func (this *InsertThemeValidationView) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to generate validation error info", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Getting Validation Info"; return
@@ -131,15 +132,16 @@ func (this *InsertThemeValidationView) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *InsertThemeValidationView) ToValidationInfoDoc() *Document {
+func (this *InsertThemeValidationView) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *InsertThemeValidationView) ToValidationInfoNode(document *Document) *Node {
+func (this *InsertThemeValidationView) ToValidationInfoNode(document Document) Node {
         return nil
 }
 
@@ -151,7 +153,7 @@ func (this *InsertThemeValidationView) View() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             panic(e)
@@ -163,6 +165,7 @@ func (this *InsertThemeValidationView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

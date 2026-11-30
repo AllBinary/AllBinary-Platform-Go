@@ -85,7 +85,7 @@ func (this *OrderHelper) SetPaymentGateway() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Failed to set PaymentGateway for Order: ")
                 if tryControl2, tryResult2 := func() (tryControl2 int, tryResult2 bool) {
@@ -129,7 +129,7 @@ func (this *OrderHelper) SetPaymentGateway() bool {
                 orderInterface.SetPaymentMethod(paymentGateway)
                 paymentGatewayBoolean = true
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Successfully set PaymentGateway Order: ")
                 stringBuffer.Append(orderInterface.GetId())
@@ -143,6 +143,7 @@ func (this *OrderHelper) SetPaymentGateway() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -168,7 +169,7 @@ func (this *OrderHelper) Process() string {
                 tryControl1, tryResult1 = 1, tryResult2; return
             }
             var error_ string = fmt.Sprint(stringBuffer); _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.PROCESS, e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -177,7 +178,7 @@ func (this *OrderHelper) Process() string {
             var order OrderInterface = this.WeblisketSession.GetOrder(); _ = order
             order.SetStoreName(this.StoreFrontInterface.GetName())
             var result string = OrderProcessorUtil_GetInstance().Process(this.WeblisketSession.GetUserName(), func() IOrder { value := any(order); if value == nil { var zero IOrder; return zero }; return value.(IOrder) }()); _ = result
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF("Successfully Processed Order: " + result, this, "processOrder()")
             }
             tryControl1, tryResult1 = 1, result; return
@@ -186,5 +187,6 @@ func (this *OrderHelper) Process() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

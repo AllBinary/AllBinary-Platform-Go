@@ -123,7 +123,7 @@ func (this *SavedCaptureImagesWorker) Run() {
                 } else {
                     this.LogUtil.PutF("Could Not Load File: " + filePath, this, this.CommonStrings.RUN)
                 }
-                this.LogUtil.PutF(CommonLabels_GetInstance().ELAPSED + timeHelper.GetElapsedTNT(), this, this.CommonStrings.RUN)
+                this.LogUtil.PutF(CommonLabels_GetInstance().ELAPSED + fmt.Sprint(timeHelper.GetElapsedTNT()), this, this.CommonStrings.RUN)
                 this.SetRunning(false)
             }
             this.LogUtil.PutF(this.CommonStrings.END, this, this.CommonStrings.RUN)

@@ -72,7 +72,7 @@ func NewRTSLayerTextAnimation(text string, image IImage) *RTSLayerTextAnimation 
 
 
 func (this *RTSLayerTextAnimation) UpdateMeasurement(graphics IGraphics) {
-        var font *Font = graphics.GetFont(); _ = font
+        var font IFont = graphics.GetFont(); _ = font
         this.FontHeight = font.GetHeight()
         this.MyFontProcessor = MyFontProcessor_GetInstance()
 }

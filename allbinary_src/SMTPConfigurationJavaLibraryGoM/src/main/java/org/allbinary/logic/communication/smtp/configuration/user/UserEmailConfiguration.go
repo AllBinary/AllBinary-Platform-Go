@@ -75,7 +75,7 @@ func NewUserEmailConfiguration(args ...any) *UserEmailConfiguration {
 func NewUserEmailConfiguration_1() *UserEmailConfiguration {
     this := &UserEmailConfiguration{}
     this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
             this.LogUtil.PutF(this.CommonStrings.CONSTRUCTOR, this, this.CommonStrings.CONSTRUCTOR)
         }
         this.SetUserEmailEventsConfigurationInterface(NewUserEmailEventsConfiguration())
@@ -86,7 +86,7 @@ func NewUserEmailConfiguration_1() *UserEmailConfiguration {
 func NewUserEmailConfiguration_2(hashMap *HashMap) *UserEmailConfiguration {
     this := &UserEmailConfiguration{}
     this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
             this.LogUtil.PutF(this.CommonStrings.CONSTRUCTOR, this, this.CommonStrings.CONSTRUCTOR)
         }
         this.SetUserEmailEventsConfigurationInterface(NewUserEmailEventsConfiguration(hashMap))

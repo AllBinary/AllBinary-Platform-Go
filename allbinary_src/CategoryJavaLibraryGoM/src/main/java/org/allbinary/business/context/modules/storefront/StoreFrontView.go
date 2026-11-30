@@ -59,7 +59,7 @@ func (this *StoreFrontView) initFields() {
 func NewStoreFrontView(storeFrontInterface StoreFrontInterface) *StoreFrontView {
     this := &StoreFrontView{}
     this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
             this.LogUtil.PutF("Constructing: StoreFrontView for: " + storeFrontInterface.GetName(), this, commonStrings.GET_INSTANCE)
         }
@@ -69,7 +69,7 @@ func NewStoreFrontView(storeFrontInterface StoreFrontInterface) *StoreFrontView 
 
 
 // throws Exception
-func (this *StoreFrontView) ToXmlNode(document *Document) *Node {
+func (this *StoreFrontView) ToXmlNode(document Document) Node {
         var hashMap *HashMap = this.StoreFrontInterface.ToHashMap(); _ = hashMap
         var storeFrontData *StoreFrontData = StoreFrontData_GetInstance(); _ = storeFrontData
         hashMap.Put(storeFrontData.CURRENTHOMEHOSTNAME, this.StoreFrontInterface.GetCurrentHomeHostName())
@@ -77,7 +77,7 @@ func (this *StoreFrontView) ToXmlNode(document *Document) *Node {
         hashMap.Put(storeFrontData.CURRENTHOSTNAME, this.StoreFrontInterface.GetCurrentHostName())
         hashMap.Put(storeFrontData.CURRENTHOSTNAMEPATH, this.StoreFrontInterface.GetCurrentHostNamePath())
         hashMap.Put(BasketData_NAME, this.StoreFrontInterface.GetBasketName())
-        var node *Node = ModDomHelper_CreateNameValueNodes(document, storeFrontData.NAME, hashMap); _ = node
+        var node Node = ModDomHelper_CreateNameValueNodes(document, storeFrontData.NAME, hashMap); _ = node
         return node
 }
 

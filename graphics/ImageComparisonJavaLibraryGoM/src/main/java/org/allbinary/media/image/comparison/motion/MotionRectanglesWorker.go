@@ -123,7 +123,7 @@ func (this *MotionRectanglesWorker) Run() {
             this.FireEvent(NewMotionRectanglesResultsEvent(this, imageComparisonInfo.GetFrameTwo(), func() IMotionRectangles { value := any(constrainedMotionRectangles); if value == nil { var zero IMotionRectangles; return zero }; return value.(IMotionRectangles) }()))
             this.ImageComparisonInfoVector.Remove(imageComparisonResultsEvent)
             this.Index++
-            this.LogUtil.PutF(CommonLabels_GetInstance().ELAPSED + timeHelper.GetElapsedTNT(), this, this.CommonStrings.RUN)
+            this.LogUtil.PutF(CommonLabels_GetInstance().ELAPSED + fmt.Sprint(timeHelper.GetElapsedTNT()), this, this.CommonStrings.RUN)
             this.SetRunning(false)
             this.LogUtil.PutF(this.CommonStrings.END, this, this.CommonStrings.RUN)
             return

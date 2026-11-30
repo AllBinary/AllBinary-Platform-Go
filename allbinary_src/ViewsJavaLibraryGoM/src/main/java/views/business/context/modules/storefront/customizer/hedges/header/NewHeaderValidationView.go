@@ -65,7 +65,7 @@ func NewNewHeaderValidationView(transformInfoInterface TransformInfoInterface) *
 
 
 // throws Exception
-func (this *NewHeaderValidationView) ToXmlDoc() *Document {
+func (this *NewHeaderValidationView) ToXmlDoc() Document {
         return nil
 }
 
@@ -76,7 +76,7 @@ func (this *NewHeaderValidationView) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to validate", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -89,6 +89,7 @@ func (this *NewHeaderValidationView) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -98,7 +99,7 @@ func (this *NewHeaderValidationView) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to generate validation error info", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Getting Validation Info"; return
@@ -112,15 +113,16 @@ func (this *NewHeaderValidationView) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *NewHeaderValidationView) ToValidationInfoDoc() *Document {
+func (this *NewHeaderValidationView) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *NewHeaderValidationView) ToValidationInfoNode(document *Document) *Node {
+func (this *NewHeaderValidationView) ToValidationInfoNode(document Document) Node {
         return nil
 }
 

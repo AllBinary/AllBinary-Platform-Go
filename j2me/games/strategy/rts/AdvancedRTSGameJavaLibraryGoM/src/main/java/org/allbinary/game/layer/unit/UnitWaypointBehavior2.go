@@ -93,7 +93,7 @@ func NewUnitWaypointBehavior2(ownerAdvancedRTSGameLayer *UnitLayer, fakeWaypoint
         this.ProgressTimeDelayHelper = NewTimeDelayHelper(5000)
         this.WanderPathsList = NewBasicArrayListD()
         var features *Features = Features_GetInstance(); _ = features
-        this.WaypointPathRunnable = func() any { if J2MEUtil_IsHTML() { return NewMultipassWaypointPathRunnable() }; return NewWaypointPathRunnable() }()
+        this.WaypointPathRunnable = func() IWaypointPathRunnableBase { if J2MEUtil_IsHTML() { return NewMultipassWaypointPathRunnable() }; return NewWaypointPathRunnable() }()
     return this
 }
 
@@ -117,6 +117,7 @@ func (this *UnitWaypointBehavior2) IsRunning() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 
@@ -228,7 +229,7 @@ func (this *UnitWaypointBehavior2) SetTargetPath() {
                 this.ClearTarget()
                 return
             }
-            if this.CurrentTargetLayerInterfaceP == this.WaypointPathRunnable.GetTargetLayer() {
+            if any(this.CurrentTargetLayerInterfaceP) == any(this.WaypointPathRunnable.GetTargetLayer()) {
                 this.AssociatedAdvancedRTSGameLayer.Waypoint2LogHelperP.SetTargetPathIgnoreNewPath(this.AssociatedAdvancedRTSGameLayer, this)
                 this.InsertWaypoint(0, this.CurrentTargetLayerInterfaceP)
                 this.SetRandomGeographicMapCellHistory(this.WaypointPathsListP)
@@ -568,6 +569,7 @@ func NewBuildingSteeringVisitor(outer *UnitWaypointBehavior2) *BuildingSteeringV
                 return tryResult1
             }
             panic("unreachable")
+        panic("unreachable")
     }
     
 

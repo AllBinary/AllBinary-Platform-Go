@@ -99,5 +99,6 @@ func (this *ImageScaleUtil) CreateImageInternal(originalImage IImage, scaleX flo
         } else {
             panic(errors.New(fmt.Sprint("Not Mutable")))
         }
+    panic("unreachable")
 }
 

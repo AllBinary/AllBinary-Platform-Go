@@ -92,6 +92,7 @@ func (this *BasicDirectionAIHelper) GetAIKeyPressed(frame int) int {
         } else {
             return Canvas_UP
         }
+    panic("unreachable")
 }
 
 

@@ -147,14 +147,14 @@ func (this *MotionGestureRecognizer) ProcessDraggedMotionEvent(current IGPoint, 
             diagonalToleranceHigher = float64((90 - conf.GetDiagonalTolerance()))
             diagonalToleranceLower = float64(conf.GetDiagonalTolerance())
         }
-        if absGradient > math.Tan((float64(diagonalToleranceHigher) * math.Pi / 180)) {
+        if absGradient > math.Tan(float64((float64(diagonalToleranceHigher) * math.Pi / 180))) {
             if this.Line.GetDeltaY() > 0.0 {
                 newMotionGesture = touchMotionGestureFactory.UP
             } else {
                 newMotionGesture = touchMotionGestureFactory.DOWN
             }
         } else {
-            if absGradient < math.Tan((float64(diagonalToleranceLower) * math.Pi / 180)) {
+            if absGradient < math.Tan(float64((float64(diagonalToleranceLower) * math.Pi / 180))) {
                 if this.Line.GetDeltaX() > 0.0 {
                     newMotionGesture = touchMotionGestureFactory.LEFT
                 } else {

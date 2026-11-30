@@ -64,7 +64,7 @@ func (this *RuntimeEnvironmentVariables) Get() *Properties {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().OSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().OSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "get()", e)
             }
             tryControl1, tryResult1 = 1, nil; return
@@ -90,7 +90,7 @@ func (this *RuntimeEnvironmentVariables) Get() *Properties {
             var processInputStreamReader *InputStreamReader = NewInputStreamReader(process.GetInputStream()); _ = processInputStreamReader
             var bufferedReader *BufferedReader = NewBufferedReader(processInputStreamReader); _ = bufferedReader
             var keyValuePair string; _ = keyValuePair
-            for (func() any { keyValuePair = bufferedReader.ReadLine(); return keyValuePair }()) != nil {
+            for (func() string { keyValuePair = bufferedReader.ReadLine(); return keyValuePair }()) != "" {
                 var index int = strings.Index(keyValuePair, string('=')); _ = index
                 var key string = keyValuePair[0:index]; _ = key
                 var value string = keyValuePair[index + 1:]; _ = value
@@ -102,6 +102,7 @@ func (this *RuntimeEnvironmentVariables) Get() *Properties {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -111,10 +112,10 @@ func (this *RuntimeEnvironmentVariables) GetTempDir() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().OSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().OSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "getTempDir()", e)
             }
-            tryControl1, tryResult1 = 1, nil; return
+            tryControl1, tryResult1 = 1, ""; return
                 }
             }()
             tryControl1, tryResult1 = 1, System_GetProperty("java.io.tmpdir"); return
@@ -123,6 +124,7 @@ func (this *RuntimeEnvironmentVariables) GetTempDir() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -132,10 +134,10 @@ func (this *RuntimeEnvironmentVariables) GetLibraryPath() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().OSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().OSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "getLibraryPath()", e)
             }
-            tryControl1, tryResult1 = 1, nil; return
+            tryControl1, tryResult1 = 1, ""; return
                 }
             }()
             tryControl1, tryResult1 = 1, System_GetProperty("java.library.path"); return
@@ -144,6 +146,7 @@ func (this *RuntimeEnvironmentVariables) GetLibraryPath() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -153,10 +156,10 @@ func (this *RuntimeEnvironmentVariables) GetClassPath() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().OSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().OSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "getClassPath()", e)
             }
-            tryControl1, tryResult1 = 1, nil; return
+            tryControl1, tryResult1 = 1, ""; return
                 }
             }()
             tryControl1, tryResult1 = 1, System_GetProperty("java.class.path"); return
@@ -165,6 +168,7 @@ func (this *RuntimeEnvironmentVariables) GetClassPath() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -174,7 +178,7 @@ func (this *RuntimeEnvironmentVariables) UpdateLibraryPath(libPath string) {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().OSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().OSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "updateLibraryPath()", e)
             }
                 }
@@ -194,10 +198,10 @@ func (this *RuntimeEnvironmentVariables) GetUserHome() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().OSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().OSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "getUserHome()", e)
             }
-            tryControl1, tryResult1 = 1, nil; return
+            tryControl1, tryResult1 = 1, ""; return
                 }
             }()
             tryControl1, tryResult1 = 1, System_GetProperty("user.home"); return
@@ -206,6 +210,7 @@ func (this *RuntimeEnvironmentVariables) GetUserHome() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -215,10 +220,10 @@ func (this *RuntimeEnvironmentVariables) GetUserDir() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().OSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().OSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "getUserDir()", e)
             }
-            tryControl1, tryResult1 = 1, nil; return
+            tryControl1, tryResult1 = 1, ""; return
                 }
             }()
             tryControl1, tryResult1 = 1, System_GetProperty("user.dir"); return
@@ -227,6 +232,7 @@ func (this *RuntimeEnvironmentVariables) GetUserDir() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -236,7 +242,7 @@ func (this *RuntimeEnvironmentVariables) Set() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().OSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().OSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "get()", e)
             }
                 }
@@ -254,7 +260,7 @@ func (this *RuntimeEnvironmentVariables) SetVariable(var_ string, val string) {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().OSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().OSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "setVariable()", e)
             }
                 }

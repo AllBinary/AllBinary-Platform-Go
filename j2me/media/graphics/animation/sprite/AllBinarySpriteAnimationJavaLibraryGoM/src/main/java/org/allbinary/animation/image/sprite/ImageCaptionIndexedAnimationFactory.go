@@ -105,7 +105,7 @@ func NewImageCaptionIndexedAnimationFactory(captionImage IImage, spriteMovieImag
 func (this *ImageCaptionIndexedAnimationFactory) GetInstance(instanceId int) IAnimation {
         var scaledImage IImage = this.AnimationFactoryImageScaleUtil.CreateImage(this.CaptionImage, this.CaptionImage.GetWidth(), this.CaptionImage.GetHeight(), this.ScaleProperties.ScaleWidth, this.ScaleProperties.ScaleHeight); _ = scaledImage
         var animationInterface IAnimation = NewImageAnimation(scaledImage, this.AnimationBehaviorFactory.GetOrCreateInstance()); _ = animationInterface
-        var sprite *Sprite = this.AnimationFactorySpriteScaleUtil.CreateImage(this.SpriteMovieImage, this.FrameWidth, this.FrameHeight, this.ScaleProperties.ScaleWidth, this.ScaleProperties.ScaleHeight); _ = sprite
+        var sprite ISprite = this.AnimationFactorySpriteScaleUtil.CreateImage(this.SpriteMovieImage, this.FrameWidth, this.FrameHeight, this.ScaleProperties.ScaleWidth, this.ScaleProperties.ScaleHeight); _ = sprite
         var movieIndexedAnimationInterface IIndexedAnimation = NewSpriteIndexedAnimation(sprite, this.SpriteMovieImage, BasicColorUtil_GetInstance().ZERO_ARRAY, this.AnimationBehaviorFactory.GetOrCreateInstance()); _ = movieIndexedAnimationInterface
         var player Player = this.SoundInterface.GetPlayerP(); _ = player
         if player == nil {

@@ -64,13 +64,13 @@ func (this *StoreThemeCategoryPathValidationView) IsValid() bool {
 
 
 // throws Exception
-func (this *StoreThemeCategoryPathValidationView) ToValidationInfoDoc() *Document {
+func (this *StoreThemeCategoryPathValidationView) ToValidationInfoDoc() Document {
         return nil
 }
 
 
 // throws Exception
-func (this *StoreThemeCategoryPathValidationView) ToValidationInfoNode(document *Document) *Node {
+func (this *StoreThemeCategoryPathValidationView) ToValidationInfoNode(document Document) Node {
         return nil
 }
 

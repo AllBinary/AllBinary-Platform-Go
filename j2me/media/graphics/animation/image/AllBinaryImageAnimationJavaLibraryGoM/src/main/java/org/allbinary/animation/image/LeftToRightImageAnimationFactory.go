@@ -64,5 +64,6 @@ func (this *LeftToRightImageAnimationFactory) GetInstance(instanceId int) IAnima
         } else {
             return NewLeftToRightImageAnimation(scaledImage, this.GetSequenceArray(), this.AnimationBehaviorFactory.GetOrCreateInstance())
         }
+    panic("unreachable")
 }
 

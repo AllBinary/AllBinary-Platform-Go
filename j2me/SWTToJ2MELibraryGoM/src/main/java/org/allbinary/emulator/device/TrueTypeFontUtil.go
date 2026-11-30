@@ -96,17 +96,17 @@ func (this *TrueTypeFontUtil) GetFontBitmapGL(gl GL10, filename string, cellSize
                 var openGLCapabilities *OpenGLCapabilities = OpenGLCapabilities_GetInstance(); _ = openGLCapabilities
                 if openGLCapabilities.IsTextureSizeValid(1024) && this.Scale == 2 {
                     var FONT_ATLAS_1024 string = "/font_1024.png"; _ = FONT_ATLAS_1024
-                    var image IImage = Image_CreateImage(ResourceUtil_GetInstance().GetResourceAsStream(FONT_ATLAS_1024)); _ = image
+                    var image IImage = Image_CreateImageFromInputStream(ResourceUtil_GetInstance().GetResourceAsStream(FONT_ATLAS_1024)); _ = image
                     image.SetName(canvasStrings.FONT_ATLAS)
                     this.FontImage = func() IOpenGLESImage { value := any(this.PreResourceImageUtil.Encapsulate(image)); if value == nil { var zero IOpenGLESImage; return zero }; return value.(IOpenGLESImage) }()
                 } else if openGLCapabilities.IsTextureSizeValid(512) {
                     var FONT_ATLAS_512 string = "/font_512.png"; _ = FONT_ATLAS_512
-                    var image IImage = Image_CreateImage(ResourceUtil_GetInstance().GetResourceAsStream(FONT_ATLAS_512)); _ = image
+                    var image IImage = Image_CreateImageFromInputStream(ResourceUtil_GetInstance().GetResourceAsStream(FONT_ATLAS_512)); _ = image
                     image.SetName(canvasStrings.FONT_ATLAS)
                     this.FontImage = func() IOpenGLESImage { value := any(this.PreResourceImageUtil.Encapsulate(image)); if value == nil { var zero IOpenGLESImage; return zero }; return value.(IOpenGLESImage) }()
                 } else {
                     var FONT_ATLAS_512 string = "/font_512.png"; _ = FONT_ATLAS_512
-                    var image IImage = Image_CreateImage(ResourceUtil_GetInstance().GetResourceAsStream(FONT_ATLAS_512)); _ = image
+                    var image IImage = Image_CreateImageFromInputStream(ResourceUtil_GetInstance().GetResourceAsStream(FONT_ATLAS_512)); _ = image
                     image.SetName(canvasStrings.FONT_ATLAS)
                     this.FontImage = func() IOpenGLESImage { value := any(this.PreResourceImageUtil.Encapsulate(image)); if value == nil { var zero IOpenGLESImage; return zero }; return value.(IOpenGLESImage) }()
                 }
@@ -119,13 +119,24 @@ func (this *TrueTypeFontUtil) GetFontBitmapGL(gl GL10, filename string, cellSize
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
 func (this *TrueTypeFontUtil) SaveFontAtlasAsFile() {
-        var image IImage = this.GetFontBitmap(nil, this.CellSize, BasicColorFactory_GetInstance().WHITE); _ = image
+        var image IImage = this.GetFontBitmap("", this.CellSize, BasicColorFactory_GetInstance().WHITE); _ = image
         var imageLoader *EclipseImageLoader = NewEclipseImageLoader(); _ = imageLoader
-        var imageData *EclipseImageData = (func() *SwtMutableImage { value := any(image); if value == nil { var zero *SwtMutableImage; return zero }; return value.(*SwtMutableImage) }()).Image.GetImageData(); _ = imageData
+        var width int = image.GetWidth(); _ = width
+        var height int = image.GetHeight(); _ = height
+        var pixels []int = make([]int, width * height); _ = pixels
+        image.GetRGB(pixels, 0, width, 0, 0, width, height)
+        var imageData *EclipseImageData = NewEclipseImageData(width, height, 32, NewEclipsePaletteData(0xFF0000, 0xFF00, 0xFF)); _ = imageData
+        for index := int(0); index < len(pixels); index++ {
+            pixels[index] &= 0xFFFFFF
+        }
+        for row := int(0); row < height; row++ {
+            imageData.SetPixels(0, row, width, pixels, row * width)
+        }
         imageData.TransparentPixel = imageData.GetPixel(0, 0)
         imageLoader.Data = []*EclipseImageData{imageData}
         imageLoader.Save(CommonSeps_GetInstance().PERIOD + CanvasStrings_GetInstance().FONT_ATLAS, EclipseSWT_IMAGE_PNG)
@@ -214,7 +225,7 @@ func (this *TrueTypeFontUtil) GetFontWidths(filename string, fontSize int) []int
                     this._characterWidth[index] -= 2
                 }
             }
-            this._characterWidth[index] *= this.WidthScale
+            this._characterWidth[index] = int((float32(this._characterWidth[index]) * this.WidthScale))
         }
         return this._characterWidth
 }

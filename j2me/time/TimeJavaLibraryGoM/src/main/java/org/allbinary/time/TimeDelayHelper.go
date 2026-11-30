@@ -152,6 +152,7 @@ func (this *TimeDelayHelper) IsElapsed(currentTime int64, time int64) bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 
@@ -161,6 +162,7 @@ func (this *TimeDelayHelper) IsElapsedTNT(time int64) bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 
@@ -205,6 +207,7 @@ func (this *TimeDelayHelper) ToStringAt(currentTime int64) string {
         } else {
             return StringUtil_GetInstance().EMPTY_STRING
         }
+    panic("unreachable")
 }
 
 
@@ -218,6 +221,7 @@ func (this *TimeDelayHelper) ToString() string {
         } else {
             return StringUtil_GetInstance().EMPTY_STRING
         }
+    panic("unreachable")
 }
 
 func (this *TimeDelayHelper) String() string {

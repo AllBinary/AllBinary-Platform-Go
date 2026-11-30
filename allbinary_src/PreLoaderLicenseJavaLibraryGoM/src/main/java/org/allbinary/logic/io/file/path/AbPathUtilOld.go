@@ -106,7 +106,7 @@ func (this *AbPathUtilOld) GetExtension_3(filePath string) string {
         }
         var beginIndex int = len(filePath) - AbPathUtilOld_MIN; _ = beginIndex
         var extension string = filePath[beginIndex + 1:]; _ = extension
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("FileExtension: " + extension, this, "getExtension()")
         }
         return extension
@@ -148,7 +148,7 @@ func (this *AbPathUtilOld) GetWithoutExtension_3(filePath string) string {
         }
         var endIndex int = len(filePath) - AbPathUtilOld_MIN; _ = endIndex
         var pathWithoutExtension string = filePath[0:endIndex]; _ = pathWithoutExtension
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("FileWithoutExtension: " + pathWithoutExtension, this, "getWithoutExtension()")
         }
         return pathWithoutExtension
@@ -171,6 +171,7 @@ func (this *AbPathUtilOld) IsValidStart(path string) bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 
@@ -183,12 +184,13 @@ func (this *AbPathUtilOld) IsValidEnd(path string) bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 
 func (this *AbPathUtilOld) AdjustStart(path string) string {
         if !this.IsValidStart(path) {
-            path = fmt.Sprint(this.AbPathData.SEPARATOR) + path
+            path = this.AbPathData.SEPARATOR + path
         }
         return path
 }
@@ -196,7 +198,7 @@ func (this *AbPathUtilOld) AdjustStart(path string) string {
 
 func (this *AbPathUtilOld) AdjustEnd(path string) string {
         if !this.IsValidEnd(path) {
-            path = path + fmt.Sprint(this.AbPathData.SEPARATOR)
+            path = path + this.AbPathData.SEPARATOR
         }
         return path
 }
@@ -229,6 +231,7 @@ func (this *AbPathUtilOld) GetNameFromPath(categoryPath string) string {
             var categoryName string = categoryPath[endIndex + 1:]; _ = categoryName
             return categoryName
         }
+    panic("unreachable")
 }
 
 
@@ -248,5 +251,6 @@ func (this *AbPathUtilOld) RemoveNameFromPath(categoryPath string) IAbPath {
             var categoryName string = categoryPath[0:endIndex]; _ = categoryName
             return NewAbPath(categoryName, StringUtil_GetInstance().EMPTY_STRING)
         }
+    panic("unreachable")
 }
 

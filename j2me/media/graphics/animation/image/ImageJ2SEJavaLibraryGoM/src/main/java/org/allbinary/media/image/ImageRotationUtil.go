@@ -103,5 +103,6 @@ func (this *ImageRotationUtil) CreateRotatedImage(originalImage IImage, rotation
         } else {
             panic(errors.New(fmt.Sprint("Not Mutable")))
         }
+    panic("unreachable")
 }
 

@@ -72,7 +72,7 @@ func BasicCryptUtil_GetInstance() *BasicCryptUtil {
 func (this *BasicCryptUtil) GetDecryptedInputStream(inputStream IInputStream, cryptInterface CryptInterface) IInputStream {
         var buffer *ByteArrayOutputStream = NewByteArrayOutputStream(); _ = buffer
         var ch int; _ = ch
-        for true {
+        for {
             ch = inputStream.Read()
             if ch == -1 {
                 break

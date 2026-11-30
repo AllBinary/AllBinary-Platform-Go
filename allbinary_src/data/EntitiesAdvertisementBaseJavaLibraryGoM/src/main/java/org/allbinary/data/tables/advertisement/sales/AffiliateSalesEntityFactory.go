@@ -61,7 +61,7 @@ func AffiliateSalesEntityFactory_GetInstance() AffiliateSalesEntityInterface {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().ENTITYFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().ENTITYFACTORYERROR) {
                 var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
                 logUtil.Put(commonStrings.EXCEPTION, "AffiliateEntityFactory", commonStrings.GET_INSTANCE, e)
             }
@@ -74,5 +74,6 @@ func AffiliateSalesEntityFactory_GetInstance() AffiliateSalesEntityInterface {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

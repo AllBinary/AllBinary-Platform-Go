@@ -63,13 +63,13 @@ func NewStoreThemeCategoriesView(categoryInterface StoreThemeCategoryInterface) 
 
 
 // throws Exception
-func (this *StoreThemeCategoriesView) ToXmlNode(document *Document) *Node {
-        var node *Node = NewStoreThemeCategoryView(this.CategoryInterface).ToXmlNode(document); _ = node
+func (this *StoreThemeCategoriesView) ToXmlNode(document Document) Node {
+        var node Node = NewStoreThemeCategoryView(this.CategoryInterface).ToXmlNode(document); _ = node
         var childArray []any = this.CategoryInterface.GetChildNodes().ToArray(); _ = childArray
         var size int = len(childArray); _ = size
         for i := int(0); i < size; i++ {
             var childCategoryInterface CategoryInterface = func() CategoryInterface { value := any(childArray[i]); if value == nil { var zero CategoryInterface; return zero }; return value.(CategoryInterface) }(); _ = childCategoryInterface
-            var childCategoryNode *Node = NewStoreThemeCategoriesView(func() StoreThemeCategoryInterface { value := any(childCategoryInterface); if value == nil { var zero StoreThemeCategoryInterface; return zero }; return value.(StoreThemeCategoryInterface) }()).ToXmlNode(document); _ = childCategoryNode
+            var childCategoryNode Node = NewStoreThemeCategoriesView(func() StoreThemeCategoryInterface { value := any(childCategoryInterface); if value == nil { var zero StoreThemeCategoryInterface; return zero }; return value.(StoreThemeCategoryInterface) }()).ToXmlNode(document); _ = childCategoryNode
             node.AppendChild(childCategoryNode)
         }
         return node

@@ -53,7 +53,7 @@ type CategoryAbstractFactory struct {
 type ICategoryAbstractFactory interface {
     CategoryAbstractFactory_() *CategoryAbstractFactory
     GetRootInstance(args ...any) CategoryInterface
-    GetRootInstanceFromNode(node *Node) CategoryInterface
+    GetRootInstanceFromNode(node Node) CategoryInterface
     GetInstance(args ...any) CategoryInterface
 }
 
@@ -98,7 +98,7 @@ func (this *CategoryAbstractFactory) GetRootInstance_2(categoryAbPath IAbPath) C
 }
 
 
-func (this *CategoryAbstractFactory) GetRootInstanceFromNode(node *Node) CategoryInterface {
+func (this *CategoryAbstractFactory) GetRootInstanceFromNode(node Node) CategoryInterface {
         panic(errors.New(fmt.Sprint()))
 }
 
@@ -109,13 +109,13 @@ func (this *CategoryAbstractFactory) GetInstance_1(categoryName string) Category
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().ENTITYFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().ENTITYFACTORYERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "getInstance(String, int)", e)
             }
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().CATEGORY) {
                 this.LogUtil.PutF(this.CommonStrings.START, this, "getInstance(String)")
             }
             var categoryPropertiesFactoryInterface CategoryPropertiesFactoryInterface = func() CategoryPropertiesFactoryInterface { value := any(NewCategoryPropertiesFactory(categoryName)); if value == nil { var zero CategoryPropertiesFactoryInterface; return zero }; return value.(CategoryPropertiesFactoryInterface) }(); _ = categoryPropertiesFactoryInterface
@@ -125,6 +125,7 @@ func (this *CategoryAbstractFactory) GetInstance_1(categoryName string) Category
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 // Java overloads of CategoryAbstractFactory.getInstance
@@ -136,11 +137,11 @@ func (this *CategoryAbstractFactory) GetInstance(args ...any) CategoryInterface 
         if len(args) == 3 && Java_IsArg[CategoryInterface](args[0], pass) && Java_IsArg[CategoryInterface](args[1], pass) && Java_IsArg[string](args[2], pass) {
             return this.GetInstance_2(Java_Arg[CategoryInterface](args[0]), Java_Arg[CategoryInterface](args[1]), Java_Arg[string](args[2]))
         }
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return this.GetInstance_3(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return this.GetInstance_3(Java_Arg[Node](args[0]))
         }
-        if len(args) == 3 && Java_IsArg[CategoryInterface](args[0], pass) && Java_IsArg[CategoryInterface](args[1], pass) && Java_IsArg[*Node](args[2], pass) {
-            return this.GetInstance_4(Java_Arg[CategoryInterface](args[0]), Java_Arg[CategoryInterface](args[1]), Java_Arg[*Node](args[2]))
+        if len(args) == 3 && Java_IsArg[CategoryInterface](args[0], pass) && Java_IsArg[CategoryInterface](args[1], pass) && Java_IsArg[Node](args[2], pass) {
+            return this.GetInstance_4(Java_Arg[CategoryInterface](args[0]), Java_Arg[CategoryInterface](args[1]), Java_Arg[Node](args[2]))
         }
         if len(args) == 3 && Java_IsArg[CategoryInterface](args[0], pass) && Java_IsArg[CategoryInterface](args[1], pass) && Java_IsArg[*HashMap](args[2], pass) {
             return this.GetInstance_5(Java_Arg[CategoryInterface](args[0]), Java_Arg[CategoryInterface](args[1]), Java_Arg[*HashMap](args[2]))
@@ -156,13 +157,13 @@ func (this *CategoryAbstractFactory) GetInstance_2(rootCategoryInterface Categor
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().ENTITYFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().ENTITYFACTORYERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "getInstance(CategoryInterface, CategoryInterface , String, int)", e)
             }
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().CATEGORY) {
                 this.LogUtil.PutF(this.CommonStrings.START, this, "getInstance(CategoryInterface, CategoryInterface, String)")
             }
             var categoryPropertiesFactoryInterface CategoryPropertiesFactoryInterface = func() CategoryPropertiesFactoryInterface { value := any(NewCategoryPropertiesFactory(categoryName)); if value == nil { var zero CategoryPropertiesFactoryInterface; return zero }; return value.(CategoryPropertiesFactoryInterface) }(); _ = categoryPropertiesFactoryInterface
@@ -172,22 +173,23 @@ func (this *CategoryAbstractFactory) GetInstance_2(rootCategoryInterface Categor
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *CategoryAbstractFactory) GetInstance_3(node *Node) CategoryInterface {
+func (this *CategoryAbstractFactory) GetInstance_3(node Node) CategoryInterface {
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 CategoryInterface) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().ENTITYFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().ENTITYFACTORYERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "getInstance(Node, int)", e)
             }
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().CATEGORY) {
                 this.LogUtil.PutF(this.CommonStrings.START, this, "getInstance(Node)")
             }
             var categoryPropertiesFactoryInterface CategoryPropertiesFactoryInterface = func() CategoryPropertiesFactoryInterface { value := any(NewCategoryPropertiesFactory(node)); if value == nil { var zero CategoryPropertiesFactoryInterface; return zero }; return value.(CategoryPropertiesFactoryInterface) }(); _ = categoryPropertiesFactoryInterface
@@ -197,22 +199,23 @@ func (this *CategoryAbstractFactory) GetInstance_3(node *Node) CategoryInterface
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *CategoryAbstractFactory) GetInstance_4(rootCategoryInterface CategoryInterface, parentCategoryInterface CategoryInterface, node *Node) CategoryInterface {
+func (this *CategoryAbstractFactory) GetInstance_4(rootCategoryInterface CategoryInterface, parentCategoryInterface CategoryInterface, node Node) CategoryInterface {
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 CategoryInterface) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().ENTITYFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().ENTITYFACTORYERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "getInstance(CategoryInterface, CategoryInterface, Node, int)", e)
             }
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().CATEGORY) {
                 this.LogUtil.PutF(this.CommonStrings.START, this, "getInstance(CategoryInterface, CategoryInterface, Node)")
             }
             var categoryPropertiesFactoryInterface CategoryPropertiesFactoryInterface = func() CategoryPropertiesFactoryInterface { value := any(NewCategoryPropertiesFactory(node)); if value == nil { var zero CategoryPropertiesFactoryInterface; return zero }; return value.(CategoryPropertiesFactoryInterface) }(); _ = categoryPropertiesFactoryInterface
@@ -222,6 +225,7 @@ func (this *CategoryAbstractFactory) GetInstance_4(rootCategoryInterface Categor
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -231,13 +235,13 @@ func (this *CategoryAbstractFactory) GetInstance_5(rootCategoryInterface Categor
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().CATEGORYERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "getInstance(CategoryInterface, CategoryInterface, HashMap)", e)
             }
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().CATEGORY) {
                 this.LogUtil.PutF(this.CommonStrings.START, this, "getInstance(CategoryInterface, CategoryInterface, HashMap)")
             }
             var categoryPropertiesFactoryInterface CategoryPropertiesFactoryInterface = func() CategoryPropertiesFactoryInterface { value := any(NewCategoryPropertiesFactory(categoryPropertiesHashMap)); if value == nil { var zero CategoryPropertiesFactoryInterface; return zero }; return value.(CategoryPropertiesFactoryInterface) }(); _ = categoryPropertiesFactoryInterface
@@ -247,5 +251,6 @@ func (this *CategoryAbstractFactory) GetInstance_5(rootCategoryInterface Categor
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

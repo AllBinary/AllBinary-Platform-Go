@@ -69,6 +69,7 @@ func (this *HtmlMetaAttributeData) Equals(htmlMetaAttributeData *HtmlMetaAttribu
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

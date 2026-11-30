@@ -48,7 +48,7 @@ type AbFileUpload struct {
 
 
 
-func NewAbFileUpload(fileItemFactory *FileItemFactory) *AbFileUpload {
+func NewAbFileUpload(fileItemFactory FileItemFactory) *AbFileUpload {
     this := &AbFileUpload{}
         this.FileUpload = *NewFileUpload(fileItemFactory)
     return this
@@ -56,7 +56,7 @@ func NewAbFileUpload(fileItemFactory *FileItemFactory) *AbFileUpload {
 
 
 // throws FileUploadException, IOException
-func (this *AbFileUpload) GetItemIterator(request *HttpServletRequest) *FileItemIterator {
+func (this *AbFileUpload) GetItemIterator_Java(request *HttpServletRequest) FileItemIterator {
         return this.FileUpload.GetItemIterator(NewServletRequestContext(request))
 }
 

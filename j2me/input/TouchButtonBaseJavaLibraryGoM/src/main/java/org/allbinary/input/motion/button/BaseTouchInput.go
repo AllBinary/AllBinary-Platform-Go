@@ -78,7 +78,7 @@ func (this *BaseTouchInput) GetList() IBasicArrayList {
 
 
 func (this *BaseTouchInput) ToString() string {
-        return reflect.TypeOf(this).String()
+        return Java_ClassName(reflect.TypeOf(this))
 }
 
 func (this *BaseTouchInput) String() string {

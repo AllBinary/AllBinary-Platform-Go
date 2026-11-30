@@ -125,7 +125,7 @@ func (this *SearchRequest) GetContentType() string {
 
 
 // throws Exception
-func (this *SearchRequest) GetFileBaseNameNode(document *Document) *Node {
+func (this *SearchRequest) GetFileBaseNameNode(document Document) Node {
         return ModDomHelper_CreateNameValueNodes(document, SearchData_FILENAME, this.GetFileBaseName())
 }
 

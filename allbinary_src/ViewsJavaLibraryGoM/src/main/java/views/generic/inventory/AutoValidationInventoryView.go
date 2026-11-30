@@ -62,18 +62,18 @@ func (this *AutoValidationInventoryView) IsValid() bool {
 }
 
 
-func (this *AutoValidationInventoryView) ToValidationInfoDoc() *Document {
+func (this *AutoValidationInventoryView) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *AutoValidationInventoryView) ToValidationInfoNode(document *Document) *Node {
+func (this *AutoValidationInventoryView) ToValidationInfoNode(document Document) Node {
         return nil
 }
 
 
 func (this *AutoValidationInventoryView) ValidationInfo() string {
-        return nil
+        return ""
 }
 
 

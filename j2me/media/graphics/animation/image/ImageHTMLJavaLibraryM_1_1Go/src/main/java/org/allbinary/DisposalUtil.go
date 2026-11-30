@@ -62,7 +62,7 @@ func (this *DisposalUtil) DisposeImage(image IImage) {
 }
 
 
-func (this *DisposalUtil) DisposeResource(resource *EclipseResource) {
+func (this *DisposalUtil) DisposeResource(resource IEclipseResource) {
         if !resource.IsDisposed() {
             resource.Dispose()
         }

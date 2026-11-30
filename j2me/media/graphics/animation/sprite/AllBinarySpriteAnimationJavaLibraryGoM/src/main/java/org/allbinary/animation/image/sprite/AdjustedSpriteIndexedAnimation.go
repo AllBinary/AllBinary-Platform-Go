@@ -55,7 +55,7 @@ func (this *AdjustedSpriteIndexedAnimation) initFields() {
 }
 
 
-func NewAdjustedSpriteIndexedAnimation(sprite *Sprite, image IImage, basicColorArray []*BasicColor, dx int, dy int, animationBehavior IAnimationBehavior) *AdjustedSpriteIndexedAnimation {
+func NewAdjustedSpriteIndexedAnimation(sprite ISprite, image IImage, basicColorArray []*BasicColor, dx int, dy int, animationBehavior IAnimationBehavior) *AdjustedSpriteIndexedAnimation {
     this := &AdjustedSpriteIndexedAnimation{}
         this.SpriteIndexedAnimation = *NewSpriteIndexedAnimation(sprite, image, basicColorArray, animationBehavior)
         this.initFields()

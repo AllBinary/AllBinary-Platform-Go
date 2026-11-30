@@ -102,7 +102,7 @@ func NewStoreFileGenerator(transformInfoInterface TransformInfoInterface) *Store
         abPath = NewAbPath(fmt.Sprint(abPath), fmt.Sprint(stringBuffer))
         this.FileAbPath = abPath
         this.File = AbFile_CreateAbFileFromAbPath(this.FileAbPath)
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("File: " + fmt.Sprint(this.FileAbPath), this, this.CommonStrings.CONSTRUCTOR)
         }
     return this
@@ -111,7 +111,7 @@ func NewStoreFileGenerator(transformInfoInterface TransformInfoInterface) *Store
 
 // throws Exception
 func (this *StoreFileGenerator) Process(input string) string {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Processing", this, this.CommonStrings.PROCESS)
         }
         if !this.File.Exists() {
@@ -123,7 +123,7 @@ func (this *StoreFileGenerator) Process(input string) string {
         } else {
             panic(errors.New(fmt.Sprint("Could Not Create: " + fmt.Sprint(this.FileAbPath))))
         }
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Processed", this, this.CommonStrings.PROCESS)
         }
         return StringUtil_GetInstance().EMPTY_STRING

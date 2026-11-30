@@ -57,10 +57,10 @@ func NewCssElementsValidationFactory() *CssElementsValidationFactory {
 func CssElementsValidationFactory_GetInstance_1(cssElementStyleNodeList IBasicArrayList) IBasicArrayList {
         var styles IBasicArrayList = NewBasicArrayListD(); _ = styles
         var size int = cssElementStyleNodeList.Size(); _ = size
-        var cssElementStyleNode *Node; _ = cssElementStyleNode
+        var cssElementStyleNode Node; _ = cssElementStyleNode
         var cssValidationInterface ValidationInterface; _ = cssValidationInterface
         for index := int(0); index < size; index++ {
-            cssElementStyleNode = func() *Node { value := any(cssElementStyleNodeList.Get(index)); if value == nil { var zero *Node; return zero }; return value.(*Node) }()
+            cssElementStyleNode = func() Node { value := any(cssElementStyleNodeList.Get(index)); if value == nil { var zero Node; return zero }; return value.(Node) }()
             cssValidationInterface = func() ValidationInterface { value := any(CssElementValidationFactory_GetInstance(cssElementStyleNode)); if value == nil { var zero ValidationInterface; return zero }; return value.(ValidationInterface) }()
             styles.Add(cssValidationInterface)
         }

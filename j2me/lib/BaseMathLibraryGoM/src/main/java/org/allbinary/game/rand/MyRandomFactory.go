@@ -91,6 +91,7 @@ func (this *MyRandomFactory) GetAbsoluteNextIntAllowZero(range_ int) int {
         } else {
             return this.MathUtil.Abs(this.GetNextInt(range_))
         }
+    panic("unreachable")
 }
 
 

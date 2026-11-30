@@ -59,5 +59,6 @@ func MotionGestureReceiveInterfaceFactory_GetInstance() CompleteMotionGestureLis
         } else {
             return NewResolveCompleteMotionGestureListener()
         }
+    panic("unreachable")
 }
 

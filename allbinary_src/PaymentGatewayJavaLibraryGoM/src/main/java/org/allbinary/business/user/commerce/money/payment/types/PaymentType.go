@@ -114,10 +114,10 @@ func (this *PaymentType) ToVector() IBasicArrayList {
         var vector IBasicArrayList = NewBasicArrayListD(); _ = vector
         vector.AddAllList(this.GetBasicPaymentType().ToVector())
         if this.PaymentTransactionInterfaceFactoryInterface != nil {
-            vector.Add(reflect.TypeOf(this.PaymentTransactionInterfaceFactoryInterface).String())
+            vector.Add(Java_ClassName(reflect.TypeOf(this.PaymentTransactionInterfaceFactoryInterface)))
         }
         if this.PaymentProcessorInterfaceFactoryInterface != nil {
-            vector.Add(reflect.TypeOf(this.PaymentProcessorInterfaceFactoryInterface).String())
+            vector.Add(Java_ClassName(reflect.TypeOf(this.PaymentProcessorInterfaceFactoryInterface)))
         }
         return vector
 }
@@ -127,10 +127,10 @@ func (this *PaymentType) ToHashMap() *HashMap {
         var hashMap *HashMap = StdUtil_GetInstance().CreateHashMap(); _ = hashMap
         hashMap.PutAll(this.GetBasicPaymentType().ToHashMap())
         if this.PaymentTransactionInterfaceFactoryInterface != nil {
-            hashMap.Put(fmt.Sprint(PaymentGatewayData_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE), reflect.TypeOf(this.PaymentTransactionInterfaceFactoryInterface).String())
+            hashMap.Put(fmt.Sprint(PaymentGatewayData_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE), Java_ClassName(reflect.TypeOf(this.PaymentTransactionInterfaceFactoryInterface)))
         }
         if this.PaymentProcessorInterfaceFactoryInterface != nil {
-            hashMap.Put(fmt.Sprint(PaymentGatewayData_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE), reflect.TypeOf(this.PaymentProcessorInterfaceFactoryInterface).String())
+            hashMap.Put(fmt.Sprint(PaymentGatewayData_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE), Java_ClassName(reflect.TypeOf(this.PaymentProcessorInterfaceFactoryInterface)))
         }
         return hashMap
 }

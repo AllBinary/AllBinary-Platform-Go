@@ -53,7 +53,7 @@ type GenericProfileActions struct {
 
 // Implements DomNodeInterface, DomDocumentMappingInterface
 
-var GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATH string = fmt.Sprint(GenericProfiles_DEFAULT_PROFILES_PATH) + "actions/"
+var GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATH string = GenericProfiles_DEFAULT_PROFILES_PATH + "actions/"
 
 func (this *GenericProfileActions) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -122,14 +122,14 @@ func (this *GenericProfileActions) Init(genericProfileActionsJPanel *GenericProf
 
 // throws Exception
 func (this *GenericProfileActions) Save() {
-        var idFile *FileOutputStream = NewFileOutputStream(fmt.Sprint(GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATH) + this.GetName() + fmt.Sprint(this.CommonFileStrings._XML)); _ = idFile
+        var idFile *FileOutputStream = NewFileOutputStream(GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATH + this.GetName() + this.CommonFileStrings._XML); _ = idFile
         var idOutData IDataOutputStream = NewDataOutputStream(idFile); _ = idOutData
         idOutData.WriteBytes(XmlDocumentHelper_ToString(this.ToXmlDoc()))
 }
 
 
 func (this *GenericProfileActions) GetFile(name string) *File {
-        var fileName string = GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATH + name + fmt.Sprint(this.CommonFileStrings._XML); _ = fileName
+        var fileName string = GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATH + name + this.CommonFileStrings._XML; _ = fileName
         return NewFile(fileName)
 }
 
@@ -152,16 +152,16 @@ func (this *GenericProfileActions) FileInit(fileInputStream *FileInputStream) {
         var length int = fileInputStream.Read(bytes); _ = length
         var data string = Java_StringFromBytes(bytes); _ = data
         var endIndex int = strings.LastIndex(data, string('>')); _ = endIndex
-        var document *Document = DomDocumentHelper_Create(data[0:endIndex + 1]); _ = document
-        var nameNodeList *NodeList = document.GetElementsByTagName(GenericProfileActionsData_NAME); _ = nameNodeList
+        var document Document = DomDocumentHelper_Create(data[0:endIndex + 1]); _ = document
+        var nameNodeList NodeList = document.GetElementsByTagName(GenericProfileActionsData_NAME); _ = nameNodeList
         this.LogUtil.PutF("Number Of Profiles Specified: " + fmt.Sprint(nameNodeList.GetLength()), this, "Contructor")
         for index := int(0); index < nameNodeList.GetLength(); index++ {
-            var node *Node = nameNodeList.Item(index); _ = node
-            var nodeList *NodeList = node.GetChildNodes(); _ = nodeList
+            var node Node = nameNodeList.Item(index); _ = node
+            var nodeList NodeList = node.GetChildNodes(); _ = nodeList
             if nodeList != nil {
                 this.InitActions(nodeList)
             } else {
-                panic(errors.New(fmt.Sprint(fmt.Sprint(GenericProfileActionData_NAME) + " Name Node Node Children")))
+                panic(errors.New(fmt.Sprint(GenericProfileActionData_NAME + " Name Node Node Children")))
             }
         }
         this.LogUtil.PutF("Loaded: " + fmt.Sprint(this.GetHashMap().Size()) + " Configuration Profile Action(s)", this, "Contructor")
@@ -170,15 +170,15 @@ func (this *GenericProfileActions) FileInit(fileInputStream *FileInputStream) {
 
 
 // throws Exception
-func (this *GenericProfileActions) InitActions(nodeList *NodeList) {
+func (this *GenericProfileActions) InitActions(nodeList NodeList) {
         for index := int(0); index < nodeList.GetLength(); index++ {
-            var actionNode *Node = nodeList.Item(index); _ = actionNode
+            var actionNode Node = nodeList.Item(index); _ = actionNode
             if actionNode != nil {
                 var genericConfigurationProfileAction *GenericProfileAction = NewGenericProfileAction(this.GetGenericProfileActionsJPanel().GetGenericProfileActionJPanel(), actionNode); _ = genericConfigurationProfileAction
                 this.GetHashMap().Put(genericConfigurationProfileAction.GetName(), genericConfigurationProfileAction)
                 this.GetDefaultListModelHelper().Add(genericConfigurationProfileAction.GetName())
             } else {
-                panic(errors.New(fmt.Sprint(fmt.Sprint(GenericProfileActionData_NAME) + " Node Null")))
+                panic(errors.New(fmt.Sprint(GenericProfileActionData_NAME + " Node Null")))
             }
         }
 }
@@ -221,8 +221,8 @@ func (this *GenericProfileActions) ToHashMap() *HashMap {
 
 
 // throws Exception
-func (this *GenericProfileActions) ToXmlNode(document *Document) *Node {
-        var node *Node = document.CreateElement(GenericProfileActionsData_NAME); _ = node
+func (this *GenericProfileActions) ToXmlNode(document Document) Node {
+        var node Node = document.CreateElement(GenericProfileActionsData_NAME); _ = node
         var set Set = this.GetHashMap().KeySet(); _ = set
         var actionNameArray []any = set.ToArray(); _ = actionNameArray
         var size int = len(actionNameArray); _ = size
@@ -236,9 +236,9 @@ func (this *GenericProfileActions) ToXmlNode(document *Document) *Node {
 
 
 // throws Exception
-func (this *GenericProfileActions) ToXmlDoc() *Document {
-        var document *Document = DomDocumentHelper_Create(); _ = document
-        var node *Node = this.ToXmlNode(document); _ = node
+func (this *GenericProfileActions) ToXmlDoc() Document {
+        var document Document = DomDocumentHelper_Create(); _ = document
+        var node Node = this.ToXmlNode(document); _ = node
         document.AppendChild(node)
         return document
 }

@@ -74,7 +74,7 @@ func (this *DownloadItemsRequestHelper) Insert() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to insert " + this.DownloadableItem.GetId() + " into downloaditems table"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "inserts()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -83,7 +83,7 @@ func (this *DownloadItemsRequestHelper) Insert() string {
             var vector IBasicArrayList = this.DownloadableItem.ToVector(); _ = vector
             DownloadItemsEntityFactory_GetInstance().GetDownloadItemsEntityInstance().Insert(vector)
             var success string = "Successfully inserted " + this.DownloadableItem.GetId() + " into downloaditems table"; _ = success
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "insert()")
             }
             tryControl1, tryResult1 = 1, success; return
@@ -92,6 +92,7 @@ func (this *DownloadItemsRequestHelper) Insert() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -102,7 +103,7 @@ func (this *DownloadItemsRequestHelper) Delete() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to delete"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "delete()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -110,7 +111,7 @@ func (this *DownloadItemsRequestHelper) Delete() string {
             }()
             DownloadItemsEntityFactory_GetInstance().GetDownloadItemsEntityInstance().Delete(this.DownloadableItem.GetId())
             var success string = "Successfully deleted"; _ = success
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "delete()")
             }
             tryControl1, tryResult1 = 1, success; return
@@ -119,6 +120,7 @@ func (this *DownloadItemsRequestHelper) Delete() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -129,7 +131,7 @@ func (this *DownloadItemsRequestHelper) Update() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to update: " + this.DownloadableItem.GetId(); _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "update()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -138,8 +140,8 @@ func (this *DownloadItemsRequestHelper) Update() string {
             var success string = "Update Successful"; _ = success
             var values *HashMap = this.DownloadableItem.ToHashMap(); _ = values
             DownloadItemsEntityFactory_GetInstance().GetDownloadItemsEntityInstance().Update(values)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
-                this.LogUtil.PutF(this.DownloadableItem.GetId() + fmt.Sprint(CommonSeps_GetInstance().SPACE) + success, this, "update()")
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
+                this.LogUtil.PutF(this.DownloadableItem.GetId() + CommonSeps_GetInstance().SPACE + success, this, "update()")
             }
             tryControl1, tryResult1 = 1, success; return
             return
@@ -147,5 +149,6 @@ func (this *DownloadItemsRequestHelper) Update() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

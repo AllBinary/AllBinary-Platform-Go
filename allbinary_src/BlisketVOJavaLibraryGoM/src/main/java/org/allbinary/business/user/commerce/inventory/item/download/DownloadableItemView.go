@@ -67,8 +67,8 @@ func NewDownloadableItemView(downloadableItem *DownloadableItem) *DownloadableIt
 
 
 // throws Exception
-func (this *DownloadableItemView) ToXmlNode(document *Document) *Node {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PRODUCTSEARCHLOGGING) {
+func (this *DownloadableItemView) ToXmlNode(document Document) Node {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PRODUCTSEARCHLOGGING) {
             this.LogUtil.PutF(this.CommonStrings.START, this, "toXmlNode")
         }
         var hashMap *HashMap = this.DownloadableItem.ToHashMap(); _ = hashMap
@@ -94,7 +94,7 @@ func (this *DownloadableItemView) ToXmlNode(document *Document) *Node {
         hashMap.Put(DownloadItemData_VALID_TIME_MINUTES, int(minuteDelta - minute))
         hashMap.Put(DownloadItemData_VALID_TIME_SECONDS, int(secondDelta - second))
         var keySet Set = hashMap.KeySet(); _ = keySet
-        var node *Node = document.CreateElement(DownloadItemData_NAME); _ = node
+        var node Node = document.CreateElement(DownloadItemData_NAME); _ = node
         var stringUtil *StringUtil = StringUtil_GetInstance(); _ = stringUtil
         var nameArray []any = keySet.ToArray(); _ = nameArray
         var size int = len(nameArray); _ = size
@@ -108,12 +108,12 @@ func (this *DownloadableItemView) ToXmlNode(document *Document) *Node {
 }
 
 
-func (this *DownloadableItemView) ToXmlDoc() *Document {
+func (this *DownloadableItemView) ToXmlDoc() Document {
         return nil
 }
 
 
 func (this *DownloadableItemView) View() string {
-        return nil
+        return ""
 }
 

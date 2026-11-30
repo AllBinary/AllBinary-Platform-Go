@@ -78,8 +78,8 @@ func (this *LogUtil) PutL(log *Log) {
 
 func (this *LogUtil) PutF(specialMessage string, anyType any, functionName string) {
         var className string = CommonStrings_GetInstance().EMPTY; _ = className
-        if reflect.TypeOf(anyType).String() != "" {
-            className = fmt.Sprint(NewStringMaker().Append(reflect.TypeOf(anyType).String()).Append(CommonSeps_GetInstance().COLON).Append(strconv.FormatInt(int64(TsUtil_GetInstance().HashCode(anyType)), 16)))
+        if Java_ClassName(reflect.TypeOf(anyType)) != "" {
+            className = fmt.Sprint(NewStringMaker().Append(Java_ClassName(reflect.TypeOf(anyType))).Append(CommonSeps_GetInstance().COLON).Append(strconv.FormatInt(int64(TsUtil_GetInstance().HashCode(anyType)), 16)))
         }
         var message string = this.LogFormatUtil.GetS(className, functionName, specialMessage); _ = message
         fmt.Print(LogUtil_LOG_SUCCESS)
@@ -97,8 +97,8 @@ func (this *LogUtil) PutFS(specialMessage string, className string, functionName
 
 func (this *LogUtil) Put(specialMessage string, anyType any, functionName string, exception any) {
         var className string = CommonStrings_GetInstance().EMPTY; _ = className
-        if reflect.TypeOf(anyType).String() != "" {
-            className = fmt.Sprint(NewStringMaker().Append(reflect.TypeOf(anyType).String()).Append(CommonSeps_GetInstance().COLON).Append(strconv.FormatInt(int64(TsUtil_GetInstance().HashCode(anyType)), 16)))
+        if Java_ClassName(reflect.TypeOf(anyType)) != "" {
+            className = fmt.Sprint(NewStringMaker().Append(Java_ClassName(reflect.TypeOf(anyType))).Append(CommonSeps_GetInstance().COLON).Append(strconv.FormatInt(int64(TsUtil_GetInstance().HashCode(anyType)), 16)))
         }
         var message string = this.LogFormatUtil.Get(className, functionName, specialMessage, exception); _ = message
         fmt.Print(LogUtil_LOG_SUCCESS)

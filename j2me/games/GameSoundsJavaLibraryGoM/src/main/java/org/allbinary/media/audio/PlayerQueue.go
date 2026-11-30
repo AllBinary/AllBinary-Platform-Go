@@ -116,6 +116,7 @@ func (this *PlayerQueue) Process() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

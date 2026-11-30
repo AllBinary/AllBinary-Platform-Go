@@ -92,40 +92,12 @@ func NewRotationImageJPanel(imageProcessorInput *ImageProcessorInput) *RotationI
 
 
 func (this *RotationImageJPanel) Process() {
-        /* Java anonymous class body: implement it as a named type
-            
-
-        func (this *RotationImageJPanel) Run() {
-                var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
-                if tryControl1 := func() (tryControl1 int) {
-                    defer func() {
-                        if recovered := recover(); recovered != nil {
-                            e := Java_ToError(recovered)
-                            _ = e
-                    logUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.RUN, e)
-                        }
-                    }()
-                    var angleAsString string = func() string { value := any(this.TotalAngleJComboBox.GetSelectedItem()); if value == nil { var zero string; return zero }; return value.(string) }(); _ = angleAsString
-                    ImageArrayRotationUtil_GetInstance().Process(this.GetImageProcessorInput(), angleAsString, this)
-                    return
-                }(); tryControl1 == 1 {
-                    return
-                }
-        }
-*/ NewThread().Start()
+        NewRotationImageJPanel_Anonymous1(this, NewThread()).Start()
 }
 
 
 func (this *RotationImageJPanel) InitComponents() {
-        this.JPanel1 = /* Java anonymous class body: implement it as a named type
-            
-
-        func (this *RotationImageJPanel) Paint(graphics IGraphics) {
-                if this.Result != nil {
-                    graphics.DrawImage(this.Result, 0, 0, this.Result.GetWidth(nil), this.Result.GetHeight(nil), nil)
-                }
-        }
-*/ NewJPanel()
+        this.JPanel1 = NewRotationImageJPanel_Anonymous2(this, NewJPanel())
         this.JPanel2 = NewJPanel()
         this.JLabel1 = NewJLabel()
         this.GenerateJButton = NewJButton()
@@ -139,21 +111,9 @@ func (this *RotationImageJPanel) InitComponents() {
         jPanel1Layout.SetHorizontalGroup(jPanel1Layout.CreateParallelGroup(org_Jdesktop.Layout.GroupLayout.LEADING).Add(0, 436, Short_MAX_VALUE))
         jPanel1Layout.SetVerticalGroup(jPanel1Layout.CreateParallelGroup(org_Jdesktop.Layout.GroupLayout.LEADING).Add(0, 227, Short_MAX_VALUE))
         this.GenerateJButton.SetText("Generate")
-        this.GenerateJButton.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *RotationImageJPanel) ActionPerformed(evt *ActionEvent) {
-                this.GenerateJButtonActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.GenerateJButton.AddActionListener(NewRotationImageJPanel_Anonymous3(this, NewActionListener()))
         this.TotalAngleJComboBox.SetModel(NewDefaultComboBoxModel([]string{this.CommonStrings.UP, this.CommonStrings.DOWN, "-90", "90"}))
-        this.TotalAngleJComboBox.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *RotationImageJPanel) ActionPerformed(evt *ActionEvent) {
-                this.TotalAngleJComboBoxActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.TotalAngleJComboBox.AddActionListener(NewRotationImageJPanel_Anonymous4(this, NewActionListener()))
         this.JLabel3.SetText("Total Angle:")
         this.WriteOverOriginalJCheckBox.SetText("Write Over Original")
         var jPanel2Layout *GroupLayout = NewGroupLayout(this.JPanel2); _ = jPanel2Layout
@@ -205,4 +165,96 @@ func (this *RotationImageJPanel) Visit(generatedBufferedImage *BufferedImage, na
         var isWritten bool = ImageIO_Write(func() *RenderedImage { value := any(this.Result); if value == nil { var zero *RenderedImage; return zero }; return value.(*RenderedImage) }(), this.ImageStrings.PNG, file); _ = isWritten
         this.LogUtil.PutF("File: " + fmt.Sprint(file) + " Wrote: " + fmt.Sprint(isWritten), this, this.CommonStrings.RUN)
 }
+
+// Java anonymous class body: new Thread() { ... }
+type RotationImageJPanel_Anonymous1 struct {
+    Thread
+    Outer *RotationImageJPanel
+}
+
+func NewRotationImageJPanel_Anonymous1(outer *RotationImageJPanel, base *Thread) *RotationImageJPanel_Anonymous1 {
+    this := &RotationImageJPanel_Anonymous1{}
+    this.Thread = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *RotationImageJPanel_Anonymous1) Run() {
+            this := jself.Outer
+            _ = this
+                var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
+                if tryControl1 := func() (tryControl1 int) {
+                    defer func() {
+                        if recovered := recover(); recovered != nil {
+                            e := Java_ToError(recovered)
+                            _ = e
+                    logUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.RUN, e)
+                        }
+                    }()
+                    var angleAsString string = func() string { value := any(this.TotalAngleJComboBox.GetSelectedItem()); if value == nil { var zero string; return zero }; return value.(string) }(); _ = angleAsString
+                    ImageArrayRotationUtil_GetInstance().Process(this.GetImageProcessorInput(), angleAsString, this)
+                    return
+                }(); tryControl1 == 1 {
+                    return
+                }
+        }
+
+// Java anonymous class body: new JPanel() { ... }
+type RotationImageJPanel_Anonymous2 struct {
+    JPanel
+    Outer *RotationImageJPanel
+}
+
+func NewRotationImageJPanel_Anonymous2(outer *RotationImageJPanel, base *JPanel) *RotationImageJPanel_Anonymous2 {
+    this := &RotationImageJPanel_Anonymous2{}
+    this.JPanel = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *RotationImageJPanel_Anonymous2) Paint(graphics IGraphics) {
+            this := jself.Outer
+            _ = this
+                if this.Result != nil {
+                    graphics.DrawImage(this.Result, 0, 0, this.Result.GetWidth(nil), this.Result.GetHeight(nil), nil)
+                }
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type RotationImageJPanel_Anonymous3 struct {
+    ActionListener
+    Outer *RotationImageJPanel
+}
+
+func NewRotationImageJPanel_Anonymous3(outer *RotationImageJPanel, base *ActionListener) *RotationImageJPanel_Anonymous3 {
+    this := &RotationImageJPanel_Anonymous3{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *RotationImageJPanel_Anonymous3) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.GenerateJButtonActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type RotationImageJPanel_Anonymous4 struct {
+    ActionListener
+    Outer *RotationImageJPanel
+}
+
+func NewRotationImageJPanel_Anonymous4(outer *RotationImageJPanel, base *ActionListener) *RotationImageJPanel_Anonymous4 {
+    this := &RotationImageJPanel_Anonymous4{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *RotationImageJPanel_Anonymous4) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.TotalAngleJComboBoxActionPerformed(evt)
+        }
 

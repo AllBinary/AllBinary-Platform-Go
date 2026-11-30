@@ -58,11 +58,12 @@ func ParamsUtil_ViewParams(params []reflect.Type) string {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             for index := int(0); index < len(params); index++ {
                 stringBuffer.Append(" ")
-                stringBuffer.Append(params[index].String())
+                stringBuffer.Append(Java_ClassName(params[index]))
             }
             return fmt.Sprint(stringBuffer)
         } else {
             return "Params Null"
         }
+    panic("unreachable")
 }
 

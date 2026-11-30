@@ -223,7 +223,7 @@
                                 <!-- Direct dependency variants start: each class several modules define is copied from the first module on the Maven classpath like Java -->
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/logging/LoggingJ2MEAllGoM/src/main/java" includes="**/LogFactory.go,**/LogUtil.go" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/J2SEForJ2MEJavaLibraryGoM/src/main/java" includes="**/AbFileSystem.go,**/AndroidUtil.go,**/AvianUtil.go,**/J2MEUtil.go,**/J2SEMath.go,**/NullDisplayable.go,**/PlatformRecordIdUtil.go,**/PostGameCommandFactory.go,**/TsUtil.go" />
-                                <copygo dir="G:/mnt/bc/mydev/working_thirdpartygo/embedded/j2me/microemulator/2_0_4/microemu-midpGo/src/main/java" includes="**/NullCanvas.go,**/NullCommandListener.go,**/NullImage.go,**/TimeBase.go" />
+                                <copygo dir="G:/mnt/bc/mydev/working_thirdpartygo/embedded/j2me/microemulator/2_0_4/microemu-midpGo/src/main/java" includes="**/NullCanvas.go,**/NullCommandListener.go,**/NullControl.go,**/NullImage.go,**/TimeBase.go" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/TouchButtonJavaLibraryGoM/src/main/java" includes="**/BasicTouchButtonCellPositionFactory.go,**/BasicTouchButtonsBuilder.go,**/BasicTouchInputFactory.go,**/CancelTouchButtonInputFactory.go,**/TouchButton.go" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/input/MotionGestureBaseJavaLibraryGoM/src/main/java" includes="**/BaseMotionGestureEventListener.go,**/BasicMotionGesturesHandler.go,**/CompleteMotionGestureInputEvent.go,**/CompleteMotionGestureInputEventListenerInterface.go,**/CompleteMotionGestureInputInterface.go,**/GameKeyCompleteMotionGestureInputEvent.go,**/MotionGestureEvent.go,**/MotionGestureInput.go,**/NoCompleteMotionGestureInputEventListener.go,**/ScrolledMotionGesturesHandler.go,**/TouchMotionGestureFactory.go" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/lib/TrigBaseLibraryGoM/src/main/java" includes="**/PositionStrings.go" />
@@ -244,10 +244,11 @@
                                 <mkdir dir="${project.build.directory}/go-converter-classes" />
                                 <javac srcdir="${go.converter.source.path}/src/main/java"
                                        destdir="${project.build.directory}/go-converter-classes"
+                                       classpathref="maven.plugin.classpath"
                                        includes="org/allbinary/converter/go/GoTypeIndex.java,org/allbinary/converter/go/GoLazyPackageConverter.java"
                                        source="11" target="11" encoding="UTF-8" includeantruntime="false" />
                                 <java classname="org.allbinary.converter.go.GoLazyPackageConverter" fork="true" failonerror="true" maxmemory="4g">
-                                    <classpath><pathelement location="${project.build.directory}/go-converter-classes" /></classpath>
+                                    <classpath><pathelement location="${project.build.directory}/go-converter-classes" /><path refid="maven.plugin.classpath" /></classpath>
                                     <arg value="${project.basedir}/pom.xml" />
                                     <arg value="${go.converter.source.path}" />
                                     <arg value="${go.path}/src/org/allbinary" />
@@ -261,6 +262,14 @@
                         </configuration>
                     </execution>
                 </executions>
+                <dependencies>
+                    <!-- The converter sources compiled above need the converter's dependencies -->
+                    <dependency>
+                        <groupId>org.allbinary</groupId>
+                        <artifactId>JavaAsXmlToLanguageLibrary</artifactId>
+                        <version>1.0.0-SNAPSHOT</version>
+                    </dependency>
+                </dependencies>
             </plugin>
 
             <plugin>

@@ -62,7 +62,7 @@ func PreLogUtil_Put(specialMessage string, anyType any, functionName string) {
         }
         className = fmt.Sprint(NewStringMaker().Append(className).Append(CommonSeps_GetInstance().FORWARD_SLASH).Append(StringUtil_GetInstance().ToString(anyType)))
         var message string = LogFormatUtil_GetInstance().GetS(className, functionName, specialMessage); _ = message
-        PlayN_GetInstance().Log().Debug(fmt.Sprint(PreLogUtil_LOG_SUCCESS) + message)
+        PlayN_GetInstance().Log().Debug(PreLogUtil_LOG_SUCCESS + message)
 }
 
 
@@ -73,19 +73,19 @@ func PreLogUtil_PutOE(specialMessage string, anyType any, functionName string, e
         }
         className = fmt.Sprint(NewStringMaker().Append(className).Append(CommonSeps_GetInstance().FORWARD_SLASH).Append(StringUtil_GetInstance().ToString(anyType)))
         var message string = LogFormatUtil_GetInstance().Get(className, functionName, specialMessage, exception); _ = message
-        PlayN_GetInstance().Log().Error(fmt.Sprint(PreLogUtil_LOG_SUCCESS) + message, func() error { value := any(exception); if value == nil { var zero error; return zero }; return value.(error) }())
+        PlayN_GetInstance().Log().Error(PreLogUtil_LOG_SUCCESS + message, func() error { value := any(exception); if value == nil { var zero error; return zero }; return value.(error) }())
 }
 
 
 func PreLogUtil_PutS(specialMessage string, className string, functionName string) {
         var message string = LogFormatUtil_GetInstance().GetS(className, functionName, specialMessage); _ = message
-        PlayN_GetInstance().Log().Debug(fmt.Sprint(PreLogUtil_LOG_SUCCESS) + message)
+        PlayN_GetInstance().Log().Debug(PreLogUtil_LOG_SUCCESS + message)
 }
 
 
 func PreLogUtil_PutSE(specialMessage string, className string, functionName string, exception any) {
         var message string = LogFormatUtil_GetInstance().Get(className, functionName, specialMessage, exception); _ = message
-        PlayN_GetInstance().Log().Error(fmt.Sprint(PreLogUtil_LOG_SUCCESS) + message, func() error { value := any(exception); if value == nil { var zero error; return zero }; return value.(error) }())
+        PlayN_GetInstance().Log().Error(PreLogUtil_LOG_SUCCESS + message, func() error { value := any(exception); if value == nil { var zero error; return zero }; return value.(error) }())
 }
 
 

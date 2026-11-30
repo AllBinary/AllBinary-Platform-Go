@@ -80,7 +80,7 @@ func (this *BasicWorkFlow) initFields() {
 func NewBasicWorkFlow(propertiesHashMap *HashMap, pageContext *PageContext) *BasicWorkFlow {
     this := &BasicWorkFlow{}
     this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().WORKFLOW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().WORKFLOW) {
             this.LogUtil.PutF("Properties: " + fmt.Sprint(propertiesHashMap), this, "BasicWorkFlow()")
         }
         this.PropertiesHashMap = propertiesHashMap
@@ -108,7 +108,7 @@ func (this *BasicWorkFlow) GetPageContext() *PageContext {
 
 // throws Exception
 func (this *BasicWorkFlow) Process() int {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().WORKFLOW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().WORKFLOW) {
             this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.PROCESS)
         }
         if this.ValidationDomNodeInterface.IsValid() {
@@ -118,5 +118,6 @@ func (this *BasicWorkFlow) Process() int {
             this.PageContext.GetOut().Print(this.ValidationDomNodeInterface.ValidationInfo())
             return Java_ParseInt(TagSupport_SKIP_BODY)
         }
+    panic("unreachable")
 }
 

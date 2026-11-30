@@ -66,8 +66,8 @@ func NewRealTimeStoreFrontStatisticsView(storeFrontStatisticsInterface StoreFron
 
 
 // throws Exception
-func (this *RealTimeStoreFrontStatisticsView) ToXmlNode(document *Document) *Node {
-        var node *Node = document.CreateElement(StoreFrontStatisticsData_GetInstance().NAME); _ = node
+func (this *RealTimeStoreFrontStatisticsView) ToXmlNode(document Document) Node {
+        var node Node = document.CreateElement(StoreFrontStatisticsData_GetInstance().NAME); _ = node
         var storeFrontAdvertisementsStatisticsInterface StoreFrontAdvertisementsStatisticsInterface = this.StoreFrontStatisticsInterface.GetAdvertisements(); _ = storeFrontAdvertisementsStatisticsInterface
         var storeFrontAdvertisementsStatisticsDomNodeInterface DomNodeInterface = NewStoreFrontAdvertisementsStatisticsView(storeFrontAdvertisementsStatisticsInterface); _ = storeFrontAdvertisementsStatisticsDomNodeInterface
         node.AppendChild(storeFrontAdvertisementsStatisticsDomNodeInterface.ToXmlNode(document))

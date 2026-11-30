@@ -68,7 +68,7 @@ func NewColorsView() *ColorsView {
 
 
 // throws Exception
-func (this *ColorsView) GetColorNode(document *Document, redIndex int, greenIndex int, blueIndex int) *Node {
+func (this *ColorsView) GetColorNode(document Document, redIndex int, greenIndex int, blueIndex int) Node {
         var hexColorStringBuffer *StringMaker = NewStringMaker(); _ = hexColorStringBuffer
         if redIndex < this.HEXRADIX {
             hexColorStringBuffer.Append(this.CommonPhoneStrings.ZERO)
@@ -82,15 +82,15 @@ func (this *ColorsView) GetColorNode(document *Document, redIndex int, greenInde
             hexColorStringBuffer.Append(this.CommonPhoneStrings.ZERO)
         }
         hexColorStringBuffer.Append(Integer_ToString(blueIndex, this.HEXRADIX))
-        var colorNode *Node = ModDomHelper_CreateNameValueNodes(document, ColorData_GetInstance().NAME, fmt.Sprint(hexColorStringBuffer)); _ = colorNode
+        var colorNode Node = ModDomHelper_CreateNameValueNodes(document, ColorData_GetInstance().NAME, fmt.Sprint(hexColorStringBuffer)); _ = colorNode
         return colorNode
 }
 
 
 // throws Exception
-func (this *ColorsView) ToXmlNode(document *Document) *Node {
-        var node *Node = ModDomHelper_CreateNameValueNodes(document, ColorsData_GetInstance().NAME, "RGB Colors In Hex"); _ = node
-        var blackNode *Node = ModDomHelper_CreateNameValueNodes(document, ColorData_GetInstance().NAME, "000000"); _ = blackNode
+func (this *ColorsView) ToXmlNode(document Document) Node {
+        var node Node = ModDomHelper_CreateNameValueNodes(document, ColorsData_GetInstance().NAME, "RGB Colors In Hex"); _ = node
+        var blackNode Node = ModDomHelper_CreateNameValueNodes(document, ColorData_GetInstance().NAME, "000000"); _ = blackNode
         node.AppendChild(blackNode)
         for index := int(0); index < this.MAX; index += this.Delta {
             var hexColorStringBuffer *StringMaker = NewStringMaker(); _ = hexColorStringBuffer
@@ -106,10 +106,10 @@ func (this *ColorsView) ToXmlNode(document *Document) *Node {
                 hexColorStringBuffer.Append(this.CommonPhoneStrings.ZERO)
             }
             hexColorStringBuffer.Append(Integer_ToString(index, this.HEXRADIX))
-            var colorNode *Node = ModDomHelper_CreateNameValueNodes(document, ColorData_GetInstance().NAME, fmt.Sprint(hexColorStringBuffer)); _ = colorNode
+            var colorNode Node = ModDomHelper_CreateNameValueNodes(document, ColorData_GetInstance().NAME, fmt.Sprint(hexColorStringBuffer)); _ = colorNode
             node.AppendChild(colorNode)
         }
-        var whiteNode *Node = ModDomHelper_CreateNameValueNodes(document, ColorData_GetInstance().NAME, "FFFFFF"); _ = whiteNode
+        var whiteNode Node = ModDomHelper_CreateNameValueNodes(document, ColorData_GetInstance().NAME, "FFFFFF"); _ = whiteNode
         node.AppendChild(whiteNode)
         for blueIndex := int(this.MAX / 2); blueIndex < this.MAX; blueIndex += this.Delta {
             for greenIndex := int(0); greenIndex < this.MAX / 2; greenIndex += this.Delta {

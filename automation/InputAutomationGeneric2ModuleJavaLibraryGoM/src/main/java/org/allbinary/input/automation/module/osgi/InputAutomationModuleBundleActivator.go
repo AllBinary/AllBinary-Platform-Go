@@ -107,6 +107,7 @@ func (this *InputAutomationModuleBundleActivator) GetInputAutomationConfiguratio
             this.LogUtil.PutF("No ServiceReference: " + reflect.TypeOf((*InputAutomationConfigurationModuleChangeListener)(nil)).Elem().GetName(), this, "addModules")
             return nil
         }
+    panic("unreachable")
 }
 
 

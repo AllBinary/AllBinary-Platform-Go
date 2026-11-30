@@ -78,6 +78,7 @@ func (this *ImageArrayAnimationFactory) GetInstance(instanceId int) IAnimation {
         } else {
             return NewImageArrayAnimation(this.ImageArray, AnimationBehavior_GetInstance())
         }
+    panic("unreachable")
 }
 
 

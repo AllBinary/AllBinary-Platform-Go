@@ -63,8 +63,8 @@ func NewFontFamilyValidation(args ...any) *FontFamilyValidation {
         if len(args) == 0 {
             return NewFontFamilyValidation_1()
         }
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewFontFamilyValidation_2(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewFontFamilyValidation_2(Java_Arg[Node](args[0]))
         }
     }
     panic("No Java overload of new FontFamilyValidation for the arguments")
@@ -77,7 +77,7 @@ func NewFontFamilyValidation_1() *FontFamilyValidation {
 }
 
 
-func NewFontFamilyValidation_2(node *Node) *FontFamilyValidation {
+func NewFontFamilyValidation_2(node Node) *FontFamilyValidation {
     this := &FontFamilyValidation{}
         this.FontFamilyView = *NewFontFamilyView(node)
         this.initFields()
@@ -92,17 +92,17 @@ func (this *FontFamilyValidation) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to validate data", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
             var valid bool = true; _ = valid
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("FontFamilyValidation", this, this.CommonStrings.IS_VALID)
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("CssValidation: " + fmt.Sprint(valid), this, this.CommonStrings.IS_VALID)
             }
             tryControl1, tryResult1 = 1, valid; return
@@ -111,6 +111,7 @@ func (this *FontFamilyValidation) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -121,7 +122,7 @@ func (this *FontFamilyValidation) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to generate validation info error", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Validating Data"; return
@@ -135,17 +136,18 @@ func (this *FontFamilyValidation) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
 // throws Exception
-func (this *FontFamilyValidation) ToValidationInfoDoc() *Document {
+func (this *FontFamilyValidation) ToValidationInfoDoc() Document {
         return nil
 }
 
 
 // throws Exception
-func (this *FontFamilyValidation) ToValidationInfoNode(document *Document) *Node {
+func (this *FontFamilyValidation) ToValidationInfoNode(document Document) Node {
         return nil
 }
 

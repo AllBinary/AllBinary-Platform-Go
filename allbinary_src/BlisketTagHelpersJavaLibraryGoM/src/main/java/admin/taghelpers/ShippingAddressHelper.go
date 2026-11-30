@@ -93,14 +93,14 @@ func (this *ShippingAddressHelper) Drop() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to drop Admin table"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.DROP, e)
             }
             tryControl1, tryResult1 = 1, error_; return
                 }
             }()
             var success string = NewShippingAddressesEntity(this.StringUtil.EMPTY_STRING).Drop(); _ = success
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, this.CommonStrings.DROP)
             }
             tryControl1, tryResult1 = 1, success; return
@@ -109,6 +109,7 @@ func (this *ShippingAddressHelper) Drop() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -119,14 +120,14 @@ func (this *ShippingAddressHelper) Create() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to create user table"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "create()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
                 }
             }()
             var success string = NewShippingAddressesEntity(this.StringUtil.EMPTY_STRING).CreateTable(); _ = success
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "create()")
             }
             tryControl1, tryResult1 = 1, success; return
@@ -135,6 +136,7 @@ func (this *ShippingAddressHelper) Create() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -145,7 +147,7 @@ func (this *ShippingAddressHelper) Restore() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to restore backup"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "restore()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -153,7 +155,7 @@ func (this *ShippingAddressHelper) Restore() string {
             }()
             var success string = "Restore Successful"; _ = success
             var result string = AbSqlTableUtil_GetInstance().RestoreTable(NewShippingAddressesEntity(StringUtil_GetInstance().EMPTY_STRING), this.Portion); _ = result
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "restore()")
             }
             tryControl1, tryResult1 = 1, result; return
@@ -162,6 +164,7 @@ func (this *ShippingAddressHelper) Restore() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -172,7 +175,7 @@ func (this *ShippingAddressHelper) Backup() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to make backup"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "backup()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -180,7 +183,7 @@ func (this *ShippingAddressHelper) Backup() string {
             }()
             var success string = "Backup Successful"; _ = success
             var result string = AbSqlTableUtil_GetInstance().BackupTable(NewShippingAddressesEntity(StringUtil_GetInstance().EMPTY_STRING)); _ = result
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "backup()")
             }
             tryControl1, tryResult1 = 1, result; return
@@ -189,6 +192,7 @@ func (this *ShippingAddressHelper) Backup() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -199,7 +203,7 @@ func (this *ShippingAddressHelper) Insert() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to add Shipping streetAddress"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "insert", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -207,7 +211,7 @@ func (this *ShippingAddressHelper) Insert() string {
             }()
             var success string = "Successfully Added Shipping Address"; _ = success
             ShippingAddressesEntityFactory_GetInstance().GetInstance(this.WeblisketSession.GetUserName()).Add(this.StreetAddress)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "insert")
             }
             tryControl1, tryResult1 = 1, success; return
@@ -216,6 +220,7 @@ func (this *ShippingAddressHelper) Insert() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -226,7 +231,7 @@ func (this *ShippingAddressHelper) Update() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed update of a Users Shipping Address Table"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "update", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -234,7 +239,7 @@ func (this *ShippingAddressHelper) Update() string {
             }()
             var success string = "Successfully Updated Shipping Address"; _ = success
             ShippingAddressesEntityFactory_GetInstance().GetInstance(this.WeblisketSession.GetUserName()).Update(this.StreetAddress)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF("Successfull update of a Users Shipping Address table", this, "update()")
             }
             tryControl1, tryResult1 = 1, success; return
@@ -243,6 +248,7 @@ func (this *ShippingAddressHelper) Update() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -253,7 +259,7 @@ func (this *ShippingAddressHelper) SetToBillingAddress() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed Setting Shipping address to Billing Address"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "setToBillingAddress()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -271,6 +277,7 @@ func (this *ShippingAddressHelper) SetToBillingAddress() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -281,7 +288,7 @@ func (this *ShippingAddressHelper) Delete() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to remove Shipping Address"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "remove()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -289,7 +296,7 @@ func (this *ShippingAddressHelper) Delete() string {
             }()
             var success string = "Successfully Removed Shipping Address"; _ = success
             ShippingAddressesEntityFactory_GetInstance().GetInstance(this.WeblisketSession.GetUserName()).Remove(Java_ParseInt(this.StreetAddress.GetId()))
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "remove()")
             }
             tryControl1, tryResult1 = 1, success; return
@@ -298,6 +305,7 @@ func (this *ShippingAddressHelper) Delete() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -308,7 +316,7 @@ func (this *ShippingAddressHelper) Set() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to set Shipping Address"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "set()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -316,7 +324,7 @@ func (this *ShippingAddressHelper) Set() string {
             }()
             var success string = "Successfully Set Shipping Address"; _ = success
             ShippingAddressesEntityFactory_GetInstance().GetInstance(this.WeblisketSession.GetUserName()).SetDefault(this.StreetAddress.GetId())
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "set()")
             }
             tryControl1, tryResult1 = 1, success; return
@@ -325,5 +333,6 @@ func (this *ShippingAddressHelper) Set() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

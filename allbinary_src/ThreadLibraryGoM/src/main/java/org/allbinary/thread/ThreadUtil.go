@@ -72,6 +72,7 @@ func (this *ThreadUtil) IsRunning(thread IThread) bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

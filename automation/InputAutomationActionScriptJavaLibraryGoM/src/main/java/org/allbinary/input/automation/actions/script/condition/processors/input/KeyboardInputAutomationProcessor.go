@@ -57,7 +57,7 @@ func NewKeyboardInputAutomationProcessor() *KeyboardInputAutomationProcessor {
 func KeyboardInputAutomationProcessor_Process(keyActionScriptInputInterface KeyboardActionScriptInputInterface) {
         var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-        logUtil.PutF(fmt.Sprint(CommonLabels_GetInstance().START) + fmt.Sprint(keyActionScriptInputInterface), "KeyInputAutomationProcessor", commonStrings.PROCESS)
+        logUtil.PutF(CommonLabels_GetInstance().START + fmt.Sprint(keyActionScriptInputInterface), "KeyInputAutomationProcessor", commonStrings.PROCESS)
         var inputRobotInterface InputRobotInterface = keyActionScriptInputInterface.GetInputRobotInterface(); _ = inputRobotInterface
         var integer []int = keyActionScriptInputInterface.GetKeyArray(); _ = integer
         if keyActionScriptInputInterface.GetDelayBetweenKeys() == 0 {

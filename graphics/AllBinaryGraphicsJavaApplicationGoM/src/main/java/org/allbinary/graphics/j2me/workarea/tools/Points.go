@@ -83,6 +83,7 @@ func (this *Points) IsValid() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

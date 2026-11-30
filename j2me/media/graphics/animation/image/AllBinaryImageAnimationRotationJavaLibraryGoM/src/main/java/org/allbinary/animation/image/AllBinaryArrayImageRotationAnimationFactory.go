@@ -109,6 +109,7 @@ func (this *AllBinaryArrayImageRotationAnimationFactory) GetInstance(instanceId 
         } else {
             return NewImageArrayRotationAnimation(scaledImageArray, AngleInfo_GetInstance(int16(this.GetAngleIncrement())), int(AngleFactory_GetInstance().TOTAL_ANGLE), this.AnimationBehaviorFactory.GetOrCreateInstance())
         }
+    panic("unreachable")
 }
 
 

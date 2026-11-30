@@ -64,7 +64,7 @@ type StartCanvas struct {
     HighScoresFactoryInterface HighScoresFactoryInterface
     MenuInputProcessor IBasicMenuInputProcessor
     MenuForm IScrollSelectionForm
-    GameInitializationInterfaceFactoryInterface *BasicBuildGameInitializerFactory
+    GameInitializationInterfaceFactoryInterface IBasicBuildGameInitializerFactory
     Initialized bool
     DefaultPaintableInterface IPaintable
     PaintableInterface PaintableInterface
@@ -123,7 +123,7 @@ func (this *StartCanvas) initFields() {
 }
 
 
-func NewStartCanvas(abeClientInformation AbeClientInformationInterface, commandListener CommandListener, highScoresFactoryInterface HighScoresFactoryInterface, paintable IPaintable, overlayPaintable IInitUpdatePaintable, gameInitializationInterfaceFactoryInterface *BasicBuildGameInitializerFactory, isContinue bool) *StartCanvas {
+func NewStartCanvas(abeClientInformation AbeClientInformationInterface, commandListener CommandListener, highScoresFactoryInterface HighScoresFactoryInterface, paintable IPaintable, overlayPaintable IInitUpdatePaintable, gameInitializationInterfaceFactoryInterface IBasicBuildGameInitializerFactory, isContinue bool) *StartCanvas {
     this := &StartCanvas{}
         this.RunnableCanvas = *NewRunnableCanvas(commandListener, CurrentDisplayableFactory_GetInstance().DEFAULT_CHILD_NAME_LIST, true)
         this.initFields()
@@ -213,6 +213,7 @@ func (this *StartCanvas) GetCustomCommands() []any {
             var commandArray []any = commandList.ToArray(); _ = commandArray
             return commandArray
         }
+    panic("unreachable")
 }
 
 
@@ -366,6 +367,7 @@ func (this *StartCanvas) IsPausable() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 
@@ -729,10 +731,11 @@ func (this *StartCanvas) IsRunningInAnotherThread() bool {
         } else {
             return this.IsRunning()
         }
+    panic("unreachable")
 }
 
 
-func (this *StartCanvas) GetGameInitializationInterfaceFactoryInterface() *BasicBuildGameInitializerFactory {
+func (this *StartCanvas) GetGameInitializationInterfaceFactoryInterface() IBasicBuildGameInitializerFactory {
         return this.GameInitializationInterfaceFactoryInterface
 }
 

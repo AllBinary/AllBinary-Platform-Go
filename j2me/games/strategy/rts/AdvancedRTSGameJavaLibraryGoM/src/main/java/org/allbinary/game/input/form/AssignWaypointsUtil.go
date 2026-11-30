@@ -79,8 +79,8 @@ func (this *AssignWaypointsUtil) Set(unitLayer *UnitLayer, ownerAdvancedRTSGameL
             var list IBasicArrayList = ownerAdvancedRTSGameLayer.GetWaypointBehavior().GetOwnedWaypointList(); _ = list
             var unitWaypointBehavior IUnitWaypointBehavior = func() IUnitWaypointBehavior { value := any(unitLayer.GetWaypointBehavior()); if value == nil { var zero IUnitWaypointBehavior; return zero }; return value.(IUnitWaypointBehavior) }(); _ = unitWaypointBehavior
             for index := int(list.Size() - 1); index >= 0; index-- {
-                var waypointLayer IRTSLayer = func() IRTSLayer { value := any(list.Get(index)); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = waypointLayer
-                this.WAYPOINT_EVENT.SetRtsLayer(waypointLayer)
+                var ownedWaypointLayer IRTSLayer = func() IRTSLayer { value := any(list.Get(index)); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = ownedWaypointLayer
+                this.WAYPOINT_EVENT.SetRtsLayer(ownedWaypointLayer)
                 unitWaypointBehavior.OnWaypointEvent(this.WAYPOINT_EVENT)
             }
             var waypointLayer PathFindingLayerInterface = PrimaryWaypointHelper_GetInstance().GetWaypointLayer(); _ = waypointLayer

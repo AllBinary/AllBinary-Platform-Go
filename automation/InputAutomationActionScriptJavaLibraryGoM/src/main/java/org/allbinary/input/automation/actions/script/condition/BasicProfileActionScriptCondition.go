@@ -55,7 +55,7 @@ type BasicProfileActionScriptCondition struct {
 type IBasicProfileActionScriptCondition interface {
     IProfileActionScriptItem
     BasicProfileActionScriptCondition_() *BasicProfileActionScriptCondition
-    AddProcessorNodes(node *Node)
+    AddProcessorNodes(node Node)
     Init()
     GetConditionJPopupMenu() *JMenu
     GetInputJPopupMenu() *JMenu
@@ -64,7 +64,7 @@ type IBasicProfileActionScriptCondition interface {
     RemoveProcessor(profileActionProcessorInterface ProfileActionScriptProcessorInterface)
     RemoveCondition(profileActionScriptNodeInterface ProfileActionScriptNodeInterface)
     AddCondition(profileActionScriptNodeInterface ProfileActionScriptNodeInterface)
-    ToXmlNode(document *Document) *Node
+    ToXmlNode(document Document) Node
     GetProfileActionConditionInterfaceVector() IBasicArrayList
     SetProfileActionConditionInterfaceVector(profileActionConditionInterfaceVector IBasicArrayList)
     ActionPerformed(actionEvent *ActionEvent)
@@ -92,8 +92,8 @@ func (this *BasicProfileActionScriptCondition) initFields() {
 // Java overloads of new BasicProfileActionScriptCondition
 func NewBasicProfileActionScriptCondition(args ...any) *BasicProfileActionScriptCondition {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 2 && Java_IsArg[string](args[0], pass) && Java_IsArg[*Node](args[1], pass) {
-            return NewBasicProfileActionScriptCondition_1(Java_Arg[string](args[0]), Java_Arg[*Node](args[1]))
+        if len(args) == 2 && Java_IsArg[string](args[0], pass) && Java_IsArg[Node](args[1], pass) {
+            return NewBasicProfileActionScriptCondition_1(Java_Arg[string](args[0]), Java_Arg[Node](args[1]))
         }
         if len(args) == 1 && Java_IsArg[string](args[0], pass) {
             return NewBasicProfileActionScriptCondition_2(Java_Arg[string](args[0]))
@@ -101,20 +101,20 @@ func NewBasicProfileActionScriptCondition(args ...any) *BasicProfileActionScript
     }
     panic("No Java overload of new BasicProfileActionScriptCondition for the arguments")
 }
-func NewBasicProfileActionScriptCondition_1(label string, node *Node) *BasicProfileActionScriptCondition {
+func NewBasicProfileActionScriptCondition_1(label string, node Node) *BasicProfileActionScriptCondition {
     this := &BasicProfileActionScriptCondition{}
         this.ProfileActionScriptItem = *NewProfileActionScriptItem(label, node)
         this.initFields()
         this.Init()
-        var nodeList *NodeList = node.GetChildNodes(); _ = nodeList
+        var nodeList NodeList = node.GetChildNodes(); _ = nodeList
         for index := int(0); index < nodeList.GetLength(); index++ {
-            var actionItemNode *Node = nodeList.Item(index); _ = actionItemNode
-            if actionItemNode.GetNodeType() == Node_ELEMENT_NODE {
-                if actionItemNode.GetNodeName().CompareTo(GenericProfileActionScriptConditionData_NAME) == 0 {
+            var actionItemNode Node = nodeList.Item(index); _ = actionItemNode
+            if int(actionItemNode.GetNodeType()) == int(Node_ELEMENT_NODE) {
+                if strings.Compare(actionItemNode.GetNodeName(), GenericProfileActionScriptConditionData_NAME) == 0 {
                     this.AddCondition(ProfileActionScriptConditionFactory_GetInstance(actionItemNode))
-                } else if actionItemNode.GetNodeName().CompareTo(GenericProfileActionScriptInputData_NAME) == 0 {
+                } else if strings.Compare(actionItemNode.GetNodeName(), GenericProfileActionScriptInputData_NAME) == 0 {
                     this.AddProcessor(ProfileActionScriptInputFactory_GetInstance(actionItemNode))
-                } else if actionItemNode.GetNodeName().CompareTo(GenericProfileActionScriptOutputData_NAME) == 0 {
+                } else if strings.Compare(actionItemNode.GetNodeName(), GenericProfileActionScriptOutputData_NAME) == 0 {
                     this.AddProcessor(ProfileActionScriptOutputFactory_GetInstance(actionItemNode))
                 }
             }
@@ -124,13 +124,13 @@ func NewBasicProfileActionScriptCondition_1(label string, node *Node) *BasicProf
 
 
 // throws Exception
-func (this *BasicProfileActionScriptCondition) AddProcessorNodes(node *Node) {
-        var nodeList *NodeList = node.GetChildNodes(); _ = nodeList
+func (this *BasicProfileActionScriptCondition) AddProcessorNodes(node Node) {
+        var nodeList NodeList = node.GetChildNodes(); _ = nodeList
         for index := int(0); index < nodeList.GetLength(); index++ {
-            var processorActionItemNode *Node = nodeList.Item(index); _ = processorActionItemNode
-            if processorActionItemNode.GetNodeName().CompareTo(GenericProfileActionScriptInputData_NAME) == 0 {
+            var processorActionItemNode Node = nodeList.Item(index); _ = processorActionItemNode
+            if strings.Compare(processorActionItemNode.GetNodeName(), GenericProfileActionScriptInputData_NAME) == 0 {
                 this.AddProcessor(ProfileActionScriptInputFactory_GetInstance(processorActionItemNode))
-            } else if processorActionItemNode.GetNodeName().CompareTo(GenericProfileActionScriptOutputData_NAME) == 0 {
+            } else if strings.Compare(processorActionItemNode.GetNodeName(), GenericProfileActionScriptOutputData_NAME) == 0 {
                 this.AddProcessor(ProfileActionScriptOutputFactory_GetInstance(processorActionItemNode))
             }
         }
@@ -223,8 +223,8 @@ func (this *BasicProfileActionScriptCondition) AddCondition(profileActionScriptN
 
 
 // throws Exception
-func (this *BasicProfileActionScriptCondition) ToXmlNode(document *Document) *Node {
-        var node *Node = document.CreateElement(GenericProfileActionScriptConditionData_NAME); _ = node
+func (this *BasicProfileActionScriptCondition) ToXmlNode(document Document) Node {
+        var node Node = document.CreateElement(GenericProfileActionScriptConditionData_NAME); _ = node
         var profileActionConditionInterfaceVector IBasicArrayList = this.GetProfileActionConditionInterfaceVector(); _ = profileActionConditionInterfaceVector
         var size int = profileActionConditionInterfaceVector.Size(); _ = size
         for index := int(0); index < size; index++ {

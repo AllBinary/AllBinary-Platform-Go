@@ -74,7 +74,7 @@ func (this *TransformInfoObjectConfigAndManipulatorFactory) GetInstance_1(abeCli
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Could Not Load Object Config", TransformInfoObjectConfigAndManipulatorFactory_GetInstance(), this.CommonStrings.GET_INSTANCE, e)
             }
             panic(e)
@@ -87,6 +87,7 @@ func (this *TransformInfoObjectConfigAndManipulatorFactory) GetInstance_1(abeCli
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 // Java overloads of TransformInfoObjectConfigAndManipulatorFactory.getInstance
@@ -98,11 +99,11 @@ func (this *TransformInfoObjectConfigAndManipulatorFactory) GetInstance(args ...
         if len(args) == 2 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[TransformInfoInterface](args[1], pass) {
             return this.GetInstance_2(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[TransformInfoInterface](args[1]))
         }
-        if len(args) == 3 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[TransformInfoInterface](args[1], pass) && Java_IsArg[*Document](args[2], pass) {
-            return this.GetInstance_3(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[TransformInfoInterface](args[1]), Java_Arg[*Document](args[2]))
+        if len(args) == 3 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[TransformInfoInterface](args[1], pass) && Java_IsArg[Document](args[2], pass) {
+            return this.GetInstance_3(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[TransformInfoInterface](args[1]), Java_Arg[Document](args[2]))
         }
     }
-    panic("No Java overload of TransformInfoObjectConfigAndManipulatorFactory.getInstance for the arguments")
+    return this.TransformInfoObjectConfigAndManipulatorFactoryBase.GetInstance(args...)
 }
 
 
@@ -117,7 +118,7 @@ func (this *TransformInfoObjectConfigAndManipulatorFactory) GetInstance_2(abeCli
             if transformInfoInterface != nil {
                 error_ = error_ + transformInfoInterface.GetName()
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORYERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, TransformInfoObjectConfigAndManipulatorFactory_GetInstance(), this.CommonStrings.GET_INSTANCE, e)
             }
             panic(e)
@@ -134,11 +135,12 @@ func (this *TransformInfoObjectConfigAndManipulatorFactory) GetInstance_2(abeCli
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
 // throws Exception
-func (this *TransformInfoObjectConfigAndManipulatorFactory) GetInstance_3(abeClientInformation AbeClientInformationInterface, transformInfoInterface TransformInfoInterface, document *Document) TransformInfoObjectConfigInterface {
+func (this *TransformInfoObjectConfigAndManipulatorFactory) GetInstance_3(abeClientInformation AbeClientInformationInterface, transformInfoInterface TransformInfoInterface, document Document) TransformInfoObjectConfigInterface {
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 TransformInfoObjectConfigInterface) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -148,7 +150,7 @@ func (this *TransformInfoObjectConfigAndManipulatorFactory) GetInstance_3(abeCli
             if transformInfoInterface != nil {
                 error_ = error_ + transformInfoInterface.GetName()
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORYERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, TransformInfoObjectConfigAndManipulatorFactory_GetInstance(), "getInstance(document)", e)
             }
             panic(e)
@@ -165,5 +167,6 @@ func (this *TransformInfoObjectConfigAndManipulatorFactory) GetInstance_3(abeCli
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

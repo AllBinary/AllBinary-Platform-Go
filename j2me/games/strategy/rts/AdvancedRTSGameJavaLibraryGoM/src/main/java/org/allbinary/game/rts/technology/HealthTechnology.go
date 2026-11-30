@@ -114,6 +114,7 @@ func (this *HealthTechnology) IsUpgradeable() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

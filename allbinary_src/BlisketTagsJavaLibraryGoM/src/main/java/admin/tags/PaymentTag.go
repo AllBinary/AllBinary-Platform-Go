@@ -92,6 +92,7 @@ func (this *PaymentTag) Select() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -112,7 +113,7 @@ func (this *PaymentTag) DoStartTag() int {
                 if this.GetCommand() != "" {
                     if strings.Compare(this.GetCommand(), PaymentData_SELECT) == 0 {
                         var output string = this.Select(); _ = output
-                        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAGEXTRAOUTPUT) {
+                        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAGEXTRAOUTPUT) {
                             this.PageContext.GetOut().Print(output + "<br />")
                         }
                         tryControl1, tryResult1 = 1, this.EVAL_BODY_INCLUDE; return
@@ -127,5 +128,6 @@ func (this *PaymentTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

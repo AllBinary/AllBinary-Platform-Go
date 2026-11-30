@@ -178,7 +178,7 @@ func (this *AbstractInputAutomationWorker) Run() {
                 timeHelper.SetStartTimeTNT()
                 this.Process()
                 this.Index++
-                this.LogUtil.PutF(fmt.Sprint(CommonLabels_GetInstance().ELAPSED + timeHelper.GetElapsedTNT()) + " Index: " + fmt.Sprint(this.Index), this, this.CommonStrings.RUN)
+                this.LogUtil.PutF(CommonLabels_GetInstance().ELAPSED + fmt.Sprint(timeHelper.GetElapsedTNT()) + " Index: " + fmt.Sprint(this.Index), this, this.CommonStrings.RUN)
             }
             this.StopDataWorkers()
             this.WaitForDataWorkers()

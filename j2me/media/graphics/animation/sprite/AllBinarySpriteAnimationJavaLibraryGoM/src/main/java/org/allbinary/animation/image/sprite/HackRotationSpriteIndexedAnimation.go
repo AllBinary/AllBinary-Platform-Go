@@ -44,7 +44,7 @@ var _ = unicode.IsDigit
 
 type HackRotationSpriteIndexedAnimation struct {
     RotationAnimation
-    Sprite *Sprite
+    Sprite ISprite
     Image IImage
 }
 
@@ -76,7 +76,7 @@ func (this *HackRotationSpriteIndexedAnimation) initFields() {
 }
 
 
-func NewHackRotationSpriteIndexedAnimation(sprite *Sprite, image IImage, angleInfo *AngleInfo, animationBehavior IAnimationBehavior) *HackRotationSpriteIndexedAnimation {
+func NewHackRotationSpriteIndexedAnimation(sprite ISprite, image IImage, angleInfo *AngleInfo, animationBehavior IAnimationBehavior) *HackRotationSpriteIndexedAnimation {
     this := &HackRotationSpriteIndexedAnimation{}
         this.RotationAnimation = *NewRotationAnimation(angleInfo, CircularIndexUtil_CreateInstance(360 / int(angleInfo.GetAngleIncrementInfo().GetAngleIncrement())), animationBehavior)
         this.initFields()

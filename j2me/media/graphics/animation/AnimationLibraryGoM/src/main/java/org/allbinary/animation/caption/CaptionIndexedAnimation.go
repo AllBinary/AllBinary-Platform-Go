@@ -108,6 +108,7 @@ func (this *CaptionIndexedAnimation) IsLastFrame() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

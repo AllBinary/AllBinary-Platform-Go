@@ -119,5 +119,6 @@ func (this *DeleteCloud) Delete(prePath string, current int, total int) bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

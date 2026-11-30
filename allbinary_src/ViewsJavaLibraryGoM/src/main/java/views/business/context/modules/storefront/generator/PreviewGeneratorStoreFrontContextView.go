@@ -62,13 +62,13 @@ func NewPreviewGeneratorStoreFrontContextView(transformInfoInterface TransformIn
 
 
 // throws Exception
-func (this *PreviewGeneratorStoreFrontContextView) View() string {
+func (this *PreviewGeneratorStoreFrontContextView) View_1() string {
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 string) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             panic(e)
@@ -82,5 +82,16 @@ func (this *PreviewGeneratorStoreFrontContextView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
+}
+
+// Java overloads of PreviewGeneratorStoreFrontContextView.view
+func (this *PreviewGeneratorStoreFrontContextView) View(args ...any) string {
+    for pass := 0; pass < 2; pass++ {
+        if len(args) == 0 {
+            return this.View_1()
+        }
+    }
+    return this.GeneratorStoreFrontContextView.View(args...)
 }
 

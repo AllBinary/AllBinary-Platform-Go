@@ -89,11 +89,11 @@ func (this *DirectoryDataModel) GetTransformDocumentInterface() TransformDocumen
 
 
 // throws Exception
-func (this *DirectoryDataModel) ToXmlNode(document *Document) *Node {
-        var dirNode *Node = document.CreateElement("dir"); _ = dirNode
+func (this *DirectoryDataModel) ToXmlNode(document Document) Node {
+        var dirNode Node = document.CreateElement("dir"); _ = dirNode
         var size int = this.FileBasicArrayList.Size(); _ = size
         var nextFile *AbFile; _ = nextFile
-        var fileNode *Node; _ = fileNode
+        var fileNode Node; _ = fileNode
         for index := int(0); index < size; index++ {
             nextFile = func() *AbFile { value := any(this.FileBasicArrayList.Get(index)); if value == nil { var zero *AbFile; return zero }; return value.(*AbFile) }()
             fileNode = NewFileDomDataModel(nextFile).ToXmlNode(document)
@@ -104,14 +104,14 @@ func (this *DirectoryDataModel) ToXmlNode(document *Document) *Node {
 
 
 // throws Exception
-func (this *DirectoryDataModel) ToXmlDoc() *Document {
+func (this *DirectoryDataModel) ToXmlDoc() Document {
         return this.GetTransformDocumentInterface().GetDoc()
 }
 
 
 // throws Exception
 func (this *DirectoryDataModel) View() string {
-        var node *Node = this.ToXmlNode(this.GetTransformDocumentInterface().GetDoc()); _ = node
+        var node Node = this.ToXmlNode(this.GetTransformDocumentInterface().GetDoc()); _ = node
         this.GetTransformDocumentInterface().GetBaseNode().AppendChild(node)
         return XmlDocumentHelper_ToString(this.GetTransformDocumentInterface().GetDoc())
 }

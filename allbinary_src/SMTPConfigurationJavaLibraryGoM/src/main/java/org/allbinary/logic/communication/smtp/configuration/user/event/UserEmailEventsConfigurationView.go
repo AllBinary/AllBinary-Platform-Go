@@ -63,8 +63,8 @@ func (this *UserEmailEventsConfigurationView) initFields() {
 // Java overloads of new UserEmailEventsConfigurationView
 func NewUserEmailEventsConfigurationView(args ...any) *UserEmailEventsConfigurationView {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewUserEmailEventsConfigurationView_1(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewUserEmailEventsConfigurationView_1(Java_Arg[Node](args[0]))
         }
         if len(args) == 1 && Java_IsArg[UserEmailEventsConfigurationInterface](args[0], pass) {
             return NewUserEmailEventsConfigurationView_2(Java_Arg[UserEmailEventsConfigurationInterface](args[0]))
@@ -72,15 +72,15 @@ func NewUserEmailEventsConfigurationView(args ...any) *UserEmailEventsConfigurat
     }
     panic("No Java overload of new UserEmailEventsConfigurationView for the arguments")
 }
-func NewUserEmailEventsConfigurationView_1(node *Node) *UserEmailEventsConfigurationView {
+func NewUserEmailEventsConfigurationView_1(node Node) *UserEmailEventsConfigurationView {
     this := &UserEmailEventsConfigurationView{}
     this.initFields()
         this.UserEmailEventsConfigurationInterface = func() UserEmailEventsConfigurationInterface { value := any(NewUserEmailEventsConfiguration()); if value == nil { var zero UserEmailEventsConfigurationInterface; return zero }; return value.(UserEmailEventsConfigurationInterface) }()
-        var childNodeList *NodeList = node.GetChildNodes(); _ = childNodeList
+        var childNodeList NodeList = node.GetChildNodes(); _ = childNodeList
         var emailEventConfigurationNodeVector IBasicArrayList = DomSearchHelper_GetAllNodesNoThrow(UserEmailEventConfigurationData_NAME, childNodeList); _ = emailEventConfigurationNodeVector
         var size int = emailEventConfigurationNodeVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var userEmailConfigurationNode *Node = func() *Node { value := any(emailEventConfigurationNodeVector.Get(index)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = userEmailConfigurationNode
+            var userEmailConfigurationNode Node = func() Node { value := any(emailEventConfigurationNodeVector.Get(index)); if value == nil { var zero Node; return zero }; return value.(Node) }(); _ = userEmailConfigurationNode
             var userEmailEventConfigurationView *UserEmailEventConfigurationView = NewUserEmailEventConfigurationView(userEmailConfigurationNode); _ = userEmailEventConfigurationView
             this.UserEmailEventsConfigurationInterface.AddUserEmailEventConfiguration(userEmailEventConfigurationView.GetUserEmailEventConfigurationInterface())
         }
@@ -102,12 +102,12 @@ func (this *UserEmailEventsConfigurationView) GetUserEmailEventsConfigurationInt
 
 
 // throws Exception
-func (this *UserEmailEventsConfigurationView) ToXmlNode(document *Document) *Node {
+func (this *UserEmailEventsConfigurationView) ToXmlNode(document Document) Node {
         var userEmailConfigurationMapping *UserEmailEventsConfigurationMapping = NewUserEmailEventsConfigurationMapping(this.UserEmailEventsConfigurationInterface); _ = userEmailConfigurationMapping
-        var node *Node = document.CreateElement(UserEmailEventsConfigurationData_NAME); _ = node
+        var node Node = document.CreateElement(UserEmailEventsConfigurationData_NAME); _ = node
         var emailEventHashMap *HashMap = this.GetUserEmailEventsConfigurationInterface().GetEventConfigurationHashMap(); _ = emailEventHashMap
         var set Set = emailEventHashMap.KeySet(); _ = set
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
             this.LogUtil.PutF("Number Of Email Events Specified in file: " + fmt.Sprint(set.Size()), this, this.CommonStrings.CONSTRUCTOR)
         }
         var eventNameArray []any = set.ToArray(); _ = eventNameArray

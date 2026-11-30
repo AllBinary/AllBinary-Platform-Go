@@ -95,6 +95,7 @@ func AbeClientLicense_HasRequiredKeys(resultHashtable *ABHashtable[any, any]) bo
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

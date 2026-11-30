@@ -132,6 +132,7 @@ func (this *IndexedAnimation) IsLastFrame() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

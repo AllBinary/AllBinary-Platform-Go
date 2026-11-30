@@ -54,10 +54,10 @@ type BasePathFinderGraphVisitor[V any, E any] struct {
 type IBasePathFinderGraphVisitor[V any, E any] interface {
     IPathFinderGraphVisitorBase
     BasePathFinderGraphVisitor_() *BasePathFinderGraphVisitor[V, E]
-    Visit(graph *SimpleWeightedGraph, startPathFindingNodeList IBasicArrayList, endPathFindingNodeList IBasicArrayList)
+    Visit_Java(graph *SimpleWeightedGraph, startPathFindingNodeList IBasicArrayList, endPathFindingNodeList IBasicArrayList)
     FixPath(startPathFindingNodeList IBasicArrayList, endPathFindingNodeList IBasicArrayList, pathList IBasicArrayList)
-    IsValid(graphPath IGraphPath) bool
-    GetInvalidReason(graphPath IGraphPath) string
+    IsValid_Java(graphPath IGraphPath) bool
+    GetInvalidReason_Java(graphPath IGraphPath) string
 }
 
 func (this *BasePathFinderGraphVisitor[V, E]) BasePathFinderGraphVisitor_() *BasePathFinderGraphVisitor[V, E] {
@@ -86,7 +86,7 @@ func NewBasePathFinderGraphVisitor[V any, E any](geographicMapInterface IBasicGe
 
 
 // throws Exception
-func (this *BasePathFinderGraphVisitor[V, E]) Visit(graph *SimpleWeightedGraph, startPathFindingNodeList IBasicArrayList, endPathFindingNodeList IBasicArrayList) {
+func (this *BasePathFinderGraphVisitor[V, E]) Visit_Java(graph *SimpleWeightedGraph, startPathFindingNodeList IBasicArrayList, endPathFindingNodeList IBasicArrayList) {
 }
 
 
@@ -100,16 +100,17 @@ func (this *BasePathFinderGraphVisitor[V, E]) FixPath(startPathFindingNodeList I
 }
 
 
-func (this *BasePathFinderGraphVisitor[V, E]) IsValid(graphPath IGraphPath) bool {
+func (this *BasePathFinderGraphVisitor[V, E]) IsValid_Java(graphPath IGraphPath) bool {
         if graphPath.GetEdgeList().Size() > this.EdgeMinimum && graphPath.GetWeight() < int64(this.MaxPathWeight) && graphPath.GetWeight() > int64(this.MinPathWeight) {
             return true
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 
-func (this *BasePathFinderGraphVisitor[V, E]) GetInvalidReason(graphPath IGraphPath) string {
+func (this *BasePathFinderGraphVisitor[V, E]) GetInvalidReason_Java(graphPath IGraphPath) string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         if graphPath.GetEdgeList().Size() < this.EdgeMinimum {
             stringBuffer.Append("Ignoring Small: " + fmt.Sprint(graphPath.GetEdgeList().Size()))

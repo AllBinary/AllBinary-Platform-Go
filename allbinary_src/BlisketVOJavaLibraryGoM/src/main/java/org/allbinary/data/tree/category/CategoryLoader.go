@@ -59,7 +59,7 @@ func NewCategoryLoader(categoryFactoryInterface CategoryFactoryInterface) *Categ
     this := &CategoryLoader{}
         this.CategoryModifierTree = *NewCategoryModifierTree(categoryFactoryInterface)
         this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().CATEGORY) {
             this.LogUtil.PutF(this.CommonStrings.START, this, "CategoryLoader(CategoryFactoryInterface categoryFactoryInterface)")
         }
     return this
@@ -67,14 +67,14 @@ func NewCategoryLoader(categoryFactoryInterface CategoryFactoryInterface) *Categ
 
 
 // synchronized
-func (this *CategoryLoader) GetDoc(categoryInterface CategoryInterface) *Document {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Document) {
+func (this *CategoryLoader) GetDoc(categoryInterface CategoryInterface) Document {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Document) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
-                if tryControl2, tryResult2 := func() (tryControl2 int, tryResult2 *Document) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
+                if tryControl2, tryResult2 := func() (tryControl2 int, tryResult2 Document) {
                     defer func() {
                         if recovered := recover(); recovered != nil {
                             e2 := Java_ToError(recovered)
@@ -105,7 +105,7 @@ func (this *CategoryLoader) GetDoc(categoryInterface CategoryInterface) *Documen
                 }
                 var fileAbPath IAbPath = categoryInterface.GetFilePath(); _ = fileAbPath
                 var cryptFileReader *CryptFileReader = NewCryptFileReader(CategoryData_GetInstance().UNCRYPTED_EXTENSION, CategoryData_GetInstance().ENCRYPTED_EXTENSION); _ = cryptFileReader
-                var document *Document = DomDocumentHelper_Create(cryptFileReader.Get(fileAbPath)); _ = document
+                var document Document = DomDocumentHelper_Create(cryptFileReader.Get(fileAbPath)); _ = document
                 tryControl1, tryResult1 = 1, document; return
             } else {
                 panic(errors.New(fmt.Sprint("Null Category")))
@@ -115,6 +115,7 @@ func (this *CategoryLoader) GetDoc(categoryInterface CategoryInterface) *Documen
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -125,20 +126,21 @@ func (this *CategoryLoader) Get_1(categoryInterface CategoryInterface) CategoryI
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, this.CommonStrings.GET, e)
             }
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            var document *Document = this.GetDoc(categoryInterface); _ = document
-            var categoryNode *Node = DomSearchHelper_GetNode(CategoryData_GetInstance().NAME, document.GetChildNodes()); _ = categoryNode
+            var document Document = this.GetDoc(categoryInterface); _ = document
+            var categoryNode Node = DomSearchHelper_GetNode(CategoryData_GetInstance().NAME, document.GetChildNodes()); _ = categoryNode
             tryControl1, tryResult1 = 1, this.AddProperties(categoryInterface, categoryNode.GetChildNodes()); return
             return
         }(); tryControl1 == 1 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 // Java overloads of CategoryLoader.get
@@ -147,8 +149,8 @@ func (this *CategoryLoader) Get(args ...any) CategoryInterface {
         if len(args) == 1 && Java_IsArg[CategoryInterface](args[0], pass) {
             return this.Get_1(Java_Arg[CategoryInterface](args[0]))
         }
-        if len(args) == 1 && Java_IsArg[*Document](args[0], pass) {
-            return this.Get_2(Java_Arg[*Document](args[0]))
+        if len(args) == 1 && Java_IsArg[Document](args[0], pass) {
+            return this.Get_2(Java_Arg[Document](args[0]))
         }
     }
     panic("No Java overload of CategoryLoader.get for the arguments")
@@ -156,19 +158,19 @@ func (this *CategoryLoader) Get(args ...any) CategoryInterface {
 
 
 // synchronized
-func (this *CategoryLoader) Get_2(document *Document) CategoryInterface {
+func (this *CategoryLoader) Get_2(document Document) CategoryInterface {
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 CategoryInterface) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, this.CommonStrings.GET, e)
             }
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            var categoryNode *Node = DomSearchHelper_GetNode(CategoryData_GetInstance().NAME, document.GetChildNodes()); _ = categoryNode
+            var categoryNode Node = DomSearchHelper_GetNode(CategoryData_GetInstance().NAME, document.GetChildNodes()); _ = categoryNode
             var loadedCategoryInterface CategoryInterface = this.CategoryFactoryInterface.GetRootInstanceFromNode(categoryNode); _ = loadedCategoryInterface
             tryControl1, tryResult1 = 1, this.AddProperties(loadedCategoryInterface, categoryNode.GetChildNodes()); return
             return
@@ -176,6 +178,7 @@ func (this *CategoryLoader) Get_2(document *Document) CategoryInterface {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -186,19 +189,20 @@ func (this *CategoryLoader) GetAll_1(categoryInterface CategoryInterface) Catego
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, this.CommonStrings.GET, e)
             }
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            var document *Document = this.GetDoc(categoryInterface); _ = document
+            var document Document = this.GetDoc(categoryInterface); _ = document
             tryControl1, tryResult1 = 1, this.GetAll(document); return
             return
         }(); tryControl1 == 1 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 // Java overloads of CategoryLoader.getAll
@@ -207,11 +211,11 @@ func (this *CategoryLoader) GetAll(args ...any) CategoryInterface {
         if len(args) == 1 && Java_IsArg[CategoryInterface](args[0], pass) {
             return this.GetAll_1(Java_Arg[CategoryInterface](args[0]))
         }
-        if len(args) == 1 && Java_IsArg[*Document](args[0], pass) {
-            return this.GetAll_2(Java_Arg[*Document](args[0]))
+        if len(args) == 1 && Java_IsArg[Document](args[0], pass) {
+            return this.GetAll_2(Java_Arg[Document](args[0]))
         }
-        if len(args) == 2 && Java_IsArg[CategoryInterface](args[0], pass) && Java_IsArg[*NodeList](args[1], pass) {
-            return this.GetAll_3(Java_Arg[CategoryInterface](args[0]), Java_Arg[*NodeList](args[1]))
+        if len(args) == 2 && Java_IsArg[CategoryInterface](args[0], pass) && Java_IsArg[NodeList](args[1], pass) {
+            return this.GetAll_3(Java_Arg[CategoryInterface](args[0]), Java_Arg[NodeList](args[1]))
         }
     }
     panic("No Java overload of CategoryLoader.getAll for the arguments")
@@ -219,19 +223,19 @@ func (this *CategoryLoader) GetAll(args ...any) CategoryInterface {
 
 
 // synchronized
-func (this *CategoryLoader) GetAll_2(document *Document) CategoryInterface {
+func (this *CategoryLoader) GetAll_2(document Document) CategoryInterface {
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 CategoryInterface) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, this.CommonStrings.GET, e)
             }
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            var categoryNode *Node = DomSearchHelper_GetNode(CategoryData_GetInstance().NAME, document.GetChildNodes()); _ = categoryNode
+            var categoryNode Node = DomSearchHelper_GetNode(CategoryData_GetInstance().NAME, document.GetChildNodes()); _ = categoryNode
             var loadedCategoryInterface CategoryInterface = this.CategoryFactoryInterface.GetRootInstanceFromNode(categoryNode); _ = loadedCategoryInterface
             tryControl1, tryResult1 = 1, this.AddProperties(loadedCategoryInterface, categoryNode.GetChildNodes()); return
             return
@@ -239,17 +243,18 @@ func (this *CategoryLoader) GetAll_2(document *Document) CategoryInterface {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
 // synchronized
-func (this *CategoryLoader) GetAll_3(parentCategoryInterface CategoryInterface, categoryNodeList *NodeList) CategoryInterface {
+func (this *CategoryLoader) GetAll_3(parentCategoryInterface CategoryInterface, categoryNodeList NodeList) CategoryInterface {
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 CategoryInterface) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, this.CommonStrings.GET, e)
             }
             tryControl1, tryResult1 = 1, nil; return
@@ -257,8 +262,8 @@ func (this *CategoryLoader) GetAll_3(parentCategoryInterface CategoryInterface, 
             }()
             if categoryNodeList != nil {
                 for index := int(0); index < categoryNodeList.GetLength(); index++ {
-                    var categoryNode *Node = categoryNodeList.Item(index); _ = categoryNode
-                    if categoryNode != nil && categoryNode.GetNodeName().CompareTo(CategoryData_GetInstance().NAME) == 0 {
+                    var categoryNode Node = categoryNodeList.Item(index); _ = categoryNode
+                    if categoryNode != nil && strings.Compare(categoryNode.GetNodeName(), CategoryData_GetInstance().NAME) == 0 {
                         var categoryInterface CategoryInterface = func() CategoryInterface { value := any(this.CategoryFactoryInterface.GetInstance(parentCategoryInterface.GetHierarchy().GetRoot(), parentCategoryInterface, categoryNode)); if value == nil { var zero CategoryInterface; return zero }; return value.(CategoryInterface) }(); _ = categoryInterface
                         parentCategoryInterface.AddChild(categoryInterface)
                     }
@@ -270,17 +275,18 @@ func (this *CategoryLoader) GetAll_3(parentCategoryInterface CategoryInterface, 
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
 // synchronized
-func (this *CategoryLoader) AddProperties(loadedCategoryInterface CategoryInterface, categoryNodeList *NodeList) CategoryInterface {
+func (this *CategoryLoader) AddProperties(loadedCategoryInterface CategoryInterface, categoryNodeList NodeList) CategoryInterface {
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 CategoryInterface) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, this.CommonStrings.GET, e)
             }
             tryControl1, tryResult1 = 1, nil; return
@@ -288,8 +294,8 @@ func (this *CategoryLoader) AddProperties(loadedCategoryInterface CategoryInterf
             }()
             if categoryNodeList != nil {
                 for index := int(0); index < categoryNodeList.GetLength(); index++ {
-                    var categoryNode *Node = categoryNodeList.Item(index); _ = categoryNode
-                    if categoryNode != nil && categoryNode.GetNodeName().CompareTo(CategoryData_GetInstance().NAME) == 0 {
+                    var categoryNode Node = categoryNodeList.Item(index); _ = categoryNode
+                    if categoryNode != nil && strings.Compare(categoryNode.GetNodeName(), CategoryData_GetInstance().NAME) == 0 {
                         var categoryPropertiesInterface CategoryPropertiesInterface = func() CategoryPropertiesInterface { value := any(NewCategoryProperties(categoryNode)); if value == nil { var zero CategoryPropertiesInterface; return zero }; return value.(CategoryPropertiesInterface) }(); _ = categoryPropertiesInterface
                         loadedCategoryInterface.AddChildProperty(categoryPropertiesInterface)
                     }
@@ -301,5 +307,6 @@ func (this *CategoryLoader) AddProperties(loadedCategoryInterface CategoryInterf
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

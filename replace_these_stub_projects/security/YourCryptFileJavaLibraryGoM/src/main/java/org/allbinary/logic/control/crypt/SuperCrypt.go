@@ -41,11 +41,11 @@ func NewSuperCrypt(key int) *SuperCrypt {
 
 
 func (this *SuperCrypt) Encrypt(value string) string {
-        return nil
+        return ""
 }
 
 
 func (this *SuperCrypt) Decrypt(value string) string {
-        return nil
+        return ""
 }
 

@@ -55,7 +55,7 @@ var MineCountedPickedUpLayerInterfaceFactory_PickedUpLayerInterfaceFactoryInterf
 
 func (this *MineCountedPickedUpLayerInterfaceFactory) initFields() {
     this.WeaponLayerCircularStaticPool = MineLayerCircularStaticPool_GetInstance()
-    this.WeaponProperties = NewWeaponProperties(-1, -1, 0, 8000, int16(10))
+    this.WeaponProperties = NewWeaponProperties(-1, -1, 0, 8000, int16(Java_Int(10)))
     this.SmallIntegerSingletonFactory = SmallIntegerSingletonFactory_GetInstance()
 }
 

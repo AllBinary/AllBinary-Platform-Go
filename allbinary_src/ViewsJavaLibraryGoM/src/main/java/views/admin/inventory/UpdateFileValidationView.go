@@ -70,7 +70,7 @@ func (this *UpdateFileValidationView) IsValid_1() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.Put("Exception in validation", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -78,13 +78,13 @@ func (this *UpdateFileValidationView) IsValid_1() bool {
             }()
             var command string = func() string { value := any(this.GetRequestHashMap().Get(GLOBALS2_ADMINCOMMAND)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = command
             if command == "" || strings.Compare(command, UpdateFileValidationView_UPDATEPRODUCT) != 0 {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     this.LogUtil.PutF("Invalid AdminCommand=" + command, this, this.CommonStrings.IS_VALID)
                 }
                 tryControl1, tryResult1 = 1, false; return
             }
             if NewBasicItemValidation(this.ItemInterface).IsValid() == false {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     this.LogUtil.PutF("BasicItem is not valid", this, this.CommonStrings.IS_VALID)
                 }
                 tryControl1, tryResult1 = 1, false; return
@@ -97,7 +97,7 @@ func (this *UpdateFileValidationView) IsValid_1() bool {
             var fullCategory string = fmt.Sprint(stringBuffer); _ = fullCategory
             var categoryFile *AbFile = AbFile_CreateAbFile(fullCategory); _ = categoryFile
             if !categoryFile.IsDirectory() {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     this.LogUtil.PutF("Category Does Not Exist: " + fullCategory, this, this.CommonStrings.IS_VALID)
                 }
                 tryControl1, tryResult1 = 1, false; return
@@ -108,7 +108,7 @@ func (this *UpdateFileValidationView) IsValid_1() bool {
             }
             var anyType any = this.GetRequestHashMap().Get(this.BasicItemData.IMAGE); _ = anyType
             if HttpFileUploadUtil_GetInstance().IsValid(anyType) {
-                var fileItem *FileItem = func() *FileItem { value := any(anyType); if value == nil { var zero *FileItem; return zero }; return value.(*FileItem) }(); _ = fileItem
+                var fileItem FileItem = func() FileItem { value := any(anyType); if value == nil { var zero FileItem; return zero }; return value.(FileItem) }(); _ = fileItem
                 var size int64 = fileItem.GetSize(); _ = size
                 var fileName string = fileItem.GetName(); _ = fileName
                 HttpFileUploadUtil_Log(fileItem)
@@ -122,6 +122,7 @@ func (this *UpdateFileValidationView) IsValid_1() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 // Java overloads of UpdateFileValidationView.isValid
@@ -138,12 +139,12 @@ func (this *UpdateFileValidationView) IsValid(args ...any) bool {
 }
 
 
-func (this *UpdateFileValidationView) ToValidationInfoDoc() *Document {
+func (this *UpdateFileValidationView) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *UpdateFileValidationView) ToValidationInfoNode(document *Document) *Node {
+func (this *UpdateFileValidationView) ToValidationInfoNode(document Document) Node {
         return nil
 }
 
@@ -158,7 +159,7 @@ func (this *UpdateFileValidationView) ValidationInfo_1() string {
         stringBuffer.Append(NewBasicItemValidation(this.ItemInterface).ValidationInfo())
         var storeFrontInterface StoreFrontInterface = StoreFrontFactory_GetInstance(this.GetWeblisketSession().GetStoreName()); _ = storeFrontInterface
         var fullCategory string = fmt.Sprint(func() string { value := any(URLGLOBALS_GetWebappPath()); if value == nil { var zero string; return zero }; return value.(string) }()) + storeFrontInterface.GetCurrentHostNamePath() + this.ItemInterface.GetCategory(); _ = fullCategory
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Category: " + fullCategory, this, "validationInfo()")
         }
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 string) {
@@ -166,7 +167,7 @@ func (this *UpdateFileValidationView) ValidationInfo_1() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("Existing Item With MoneyException", this, "validationInfo()")
             }
                 }
@@ -180,7 +181,7 @@ func (this *UpdateFileValidationView) ValidationInfo_1() string {
         }
         var anyType any = this.GetRequestHashMap().Get(this.BasicItemData.IMAGE); _ = anyType
         if HttpFileUploadUtil_GetInstance().IsValid(anyType) {
-            var fileItem *FileItem = func() *FileItem { value := any(anyType); if value == nil { var zero *FileItem; return zero }; return value.(*FileItem) }(); _ = fileItem
+            var fileItem FileItem = func() FileItem { value := any(anyType); if value == nil { var zero FileItem; return zero }; return value.(FileItem) }(); _ = fileItem
             var size int64 = fileItem.GetSize(); _ = size
             var fileName string = fileItem.GetName(); _ = fileName
             var fileItemFieldName string = fileItem.GetFieldName(); _ = fileItemFieldName
@@ -213,7 +214,7 @@ func (this *UpdateFileValidationView) IsValid_2(fileName string, size int64) boo
                     return false
                 }
             } else {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                     stringBuffer.Append("File Size To Large: ")
                     stringBuffer.Appendlong(size)

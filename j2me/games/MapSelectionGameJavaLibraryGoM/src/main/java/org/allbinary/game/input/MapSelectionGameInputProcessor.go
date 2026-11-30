@@ -127,7 +127,7 @@ func (this *MapSelectionGameInputProcessor) InitInputProcessors() {
 
 
 func (this *MapSelectionGameInputProcessor) GetName() string {
-        return this.ToString()
+        return Java_ObjectToString(this)
 }
 
 

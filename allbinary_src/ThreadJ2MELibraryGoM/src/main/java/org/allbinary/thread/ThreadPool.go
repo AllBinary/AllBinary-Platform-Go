@@ -81,7 +81,7 @@ func (this *ThreadPool) ThreadPool_() *ThreadPool {
 }
 
 var ThreadPool_ROOT_NAME string = "-PooledThread-"
-var ThreadPool_NORMAL_PRIORITY int = Thread_NORM_PRIORITY
+var ThreadPool_NORMAL_PRIORITY int = int(Thread_NORM_PRIORITY)
 
 func (this *ThreadPool) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -182,6 +182,7 @@ func (this *ThreadPool) GetTask() Runnable {
             var runnable Runnable = func() Runnable { value := any(this.TaskQueue.RemoveAt(0)); if value == nil { var zero Runnable; return zero }; return value.(Runnable) }(); _ = runnable
             return runnable
         }
+    panic("unreachable")
 }
 
 

@@ -134,7 +134,7 @@ func (this *BaseMusicService) OnStart(intent *Intent, startid int) {
 
 func (this *BaseMusicService) OnStartCommand(intent *Intent, flags int, startId int) int {
         this.OnStartCommandIntent(intent)
-        return Service_START_STICKY
+        return int(Service_START_STICKY)
 }
 
 
@@ -143,7 +143,7 @@ func (this *BaseMusicService) OnStartCommandIntent(intent *Intent) {
         var musicStrings *MusicStrings = MusicStrings_GetInstance(); _ = musicStrings
         if intent != nil {
             var command int = intent.GetIntExtra(this.CommonStateStrings.ON_START_COMMAND, -1); _ = command
-            this.LogUtil.PutF(CommonLabels_GetInstance().COMMAND_LABEL + command, this, this.CommonStateStrings.ON_START_COMMAND)
+            this.LogUtil.PutF(CommonLabels_GetInstance().COMMAND_LABEL + fmt.Sprint(command), this, this.CommonStateStrings.ON_START_COMMAND)
             if command == 1 {
                 this.Pause()
                 return
@@ -163,51 +163,7 @@ func (this *BaseMusicService) OnStartCommandIntent(intent *Intent) {
             if this.Player != NullAndroidCanvas_NULL_MEDIA_PLAYER && this.Player.IsPlaying() {
                 var player *MediaPlayer = this.Player; _ = player
                 this.LogUtil.PutF(this.ALREADY_PLAYING, this, this.CommonStateStrings.ON_START_COMMAND)
-                /* Java local class: move it out of the function
-type MusicRunnable struct {
-    ARunnable
-    BaseMusicService IBaseMusicService
-}
-
-
-func (this *MusicRunnable) initFields() {
-                    
-}
-                
-
-                func NewMusicRunnable(baseMusicService IBaseMusicService) *MusicRunnable {
-                    this := &MusicRunnable{}
-                    this.ARunnable = *NewARunnable()
-                    this.initFields()
-                        this.BaseMusicService = baseMusicService
-                    return this
-                }
-                
-
-                func (this *MusicRunnable) Run() {
-                        var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
-                        var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-                        var commonStateStrings *CommonStateStrings = CommonStateStrings_GetInstance(); _ = commonStateStrings
-                        if tryControl1 := func() (tryControl1 int) {
-                            defer func() {
-                                if recovered := recover(); recovered != nil {
-                                    e := Java_ToError(recovered)
-                                    _ = e
-                            logUtil.Put(commonStrings.EXCEPTION, this, commonStateStrings.ON_START_COMMAND, e)
-                                }
-                            }()
-                            for this.Player.IsPlaying() {
-                                logUtil.PutF(this.BaseMusicService.WAITING_FOR_MUSIC_TO_END, this, commonStateStrings.ON_START_COMMAND)
-                                time.Sleep(time.Duration(1200) * time.Millisecond)
-                            }
-                            this.BaseMusicService.OnStartCommandIntent(this.Intent)
-                            return
-                        }(); tryControl1 == 1 {
-                            return
-                        }
-                }
-*/
-                var runnable Runnable = NewMusicRunnable(this); _ = runnable
+                var runnable Runnable = NewMusicRunnable(this, player, intent); _ = runnable
                 var thread IThread = NewThread(runnable); _ = thread
                 thread.Start()
                 return
@@ -215,4 +171,54 @@ func (this *MusicRunnable) initFields() {
             this.Start()
         }
 }
+
+//A member class instead of a local class using the method's player and intent since most of the converted languages do not have local classes.
+type MusicRunnable struct {
+    ARunnable
+    BaseMusicService IBaseMusicService
+    Player *MediaPlayer
+    Intent *Intent
+}
+
+
+func (this *MusicRunnable) initFields() {
+        
+        
+        
+}
+    
+
+    func NewMusicRunnable(baseMusicService IBaseMusicService, player *MediaPlayer, intent *Intent) *MusicRunnable {
+        this := &MusicRunnable{}
+        this.ARunnable = *NewARunnable()
+        this.initFields()
+            this.BaseMusicService = baseMusicService
+            this.Player = player
+            this.Intent = intent
+        return this
+    }
+    
+
+    func (this *MusicRunnable) Run() {
+            var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
+            var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
+            var commonStateStrings *CommonStateStrings = CommonStateStrings_GetInstance(); _ = commonStateStrings
+            if tryControl1 := func() (tryControl1 int) {
+                defer func() {
+                    if recovered := recover(); recovered != nil {
+                        e := Java_ToError(recovered)
+                        _ = e
+                logUtil.Put(commonStrings.EXCEPTION, this, commonStateStrings.ON_START_COMMAND, e)
+                    }
+                }()
+                for this.Player.IsPlaying() {
+                    logUtil.PutF(this.BaseMusicService.BaseMusicService_().WAITING_FOR_MUSIC_TO_END, this, commonStateStrings.ON_START_COMMAND)
+                    time.Sleep(time.Duration(1200) * time.Millisecond)
+                }
+                this.BaseMusicService.OnStartCommandIntent(this.Intent)
+                return
+            }(); tryControl1 == 1 {
+                return
+            }
+    }
 

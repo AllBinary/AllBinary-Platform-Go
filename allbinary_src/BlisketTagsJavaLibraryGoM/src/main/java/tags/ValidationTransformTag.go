@@ -100,7 +100,7 @@ func (this *ValidationTransformTag) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.IS_VALID, e)
             }
             panic(e)
@@ -115,6 +115,7 @@ func (this *ValidationTransformTag) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -125,7 +126,7 @@ func (this *ValidationTransformTag) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "validationInfo()", e)
             }
             panic(e)
@@ -140,6 +141,7 @@ func (this *ValidationTransformTag) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -154,7 +156,7 @@ func (this *ValidationTransformTag) DoStartTag() int {
             tryControl1, tryResult1 = 1, TransformTag_SKIP_BODY; return
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 var request *HttpServletRequest = func() *HttpServletRequest { value := any(this.PageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }(); _ = request
                 stringBuffer.Append("ValidationViewTag Start For: ")
@@ -168,7 +170,7 @@ func (this *ValidationTransformTag) DoStartTag() int {
             this.SetHelper()
             if this.IsValid() {
                 this.TransformTag.DoStartTag()
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
                     var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                     stringBuffer.Append("View File: ")
                     stringBuffer.Append(this.GetObjectFile())
@@ -183,7 +185,7 @@ func (this *ValidationTransformTag) DoStartTag() int {
                 }
             } else {
                 this.PageContext.GetOut().Print(this.ValidationInfo())
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
                     var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                     stringBuffer.Append("View File: ")
                     stringBuffer.Append(this.GetObjectFile())
@@ -203,11 +205,12 @@ func (this *ValidationTransformTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
 func (this *ValidationTransformTag) DoEndTag() int {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
             this.LogUtil.PutF("Tag Ended", this, "doEndTag")
         }
         this.Logic = true

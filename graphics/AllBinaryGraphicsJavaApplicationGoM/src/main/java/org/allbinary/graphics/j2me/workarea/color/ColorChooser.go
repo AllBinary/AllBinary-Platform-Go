@@ -65,6 +65,6 @@ func NewColorChooser() *ColorChooser {
 func (this *ColorChooser) InitComponents() {
         this.JColorChooser1 = NewJColorChooser()
         this.SetLayout(NewBorderLayout())
-        this.Add(this.JColorChooser1, java_Awt.BorderLayout.CENTER)
+        this.Add(this.JColorChooser1, BorderLayout_CENTER)
 }
 

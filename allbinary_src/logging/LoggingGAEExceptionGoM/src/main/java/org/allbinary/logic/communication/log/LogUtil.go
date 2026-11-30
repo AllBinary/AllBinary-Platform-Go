@@ -88,8 +88,8 @@ func (this *LogUtil) PutL(log *Log) {
                 var functionName string = log.GetFunctionName(); _ = functionName
                 var className string = CommonStrings_GetInstance().EMPTY; _ = className
                 var clazz reflect.Type = reflect.TypeOf(anyType); _ = clazz
-                if clazz.String() != "" {
-                    className = clazz.String()
+                if Java_ClassName(clazz) != "" {
+                    className = Java_ClassName(clazz)
                 }
                 var message string = this.LogFormatUtil.Get(className, functionName, specialMessage, exception); _ = message
                 this.Logger.Log(Level_INFO, message)
@@ -111,8 +111,8 @@ func (this *LogUtil) Put(specialMessage string, anyType any, functionName string
             }()
             var className string = CommonStrings_GetInstance().EMPTY; _ = className
             var clazz reflect.Type = reflect.TypeOf(anyType); _ = clazz
-            if clazz.String() != "" {
-                className = clazz.String()
+            if Java_ClassName(clazz) != "" {
+                className = Java_ClassName(clazz)
             }
             var message string = this.LogFormatUtil.GetS(className, functionName, specialMessage); _ = message
             if exception != nil {

@@ -52,8 +52,8 @@ type BasicProfileActionScriptOutputNode struct {
 // Java overloads of new BasicProfileActionScriptOutputNode
 func NewBasicProfileActionScriptOutputNode(args ...any) *BasicProfileActionScriptOutputNode {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewBasicProfileActionScriptOutputNode_1(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewBasicProfileActionScriptOutputNode_1(Java_Arg[Node](args[0]))
         }
         if len(args) == 0 {
             return NewBasicProfileActionScriptOutputNode_2()
@@ -61,9 +61,9 @@ func NewBasicProfileActionScriptOutputNode(args ...any) *BasicProfileActionScrip
     }
     panic("No Java overload of new BasicProfileActionScriptOutputNode for the arguments")
 }
-func NewBasicProfileActionScriptOutputNode_1(node *Node) *BasicProfileActionScriptOutputNode {
+func NewBasicProfileActionScriptOutputNode_1(node Node) *BasicProfileActionScriptOutputNode {
     this := &BasicProfileActionScriptOutputNode{}
-        var actionNode *Node = DomSearchHelper_GetNode(GenericProfileActionScriptOutputData_NAME, node.GetChildNodes()); _ = actionNode
+        var actionNode Node = DomSearchHelper_GetNode(GenericProfileActionScriptOutputData_NAME, node.GetChildNodes()); _ = actionNode
     return this
 }
 
@@ -75,8 +75,8 @@ func NewBasicProfileActionScriptOutputNode_2() *BasicProfileActionScriptOutputNo
 
 
 // throws Exception
-func (this *BasicProfileActionScriptOutputNode) ToXmlNode(document *Document) *Node {
-        var node *Node = document.CreateElement(GenericProfileActionScriptOutputData_NAME); _ = node
+func (this *BasicProfileActionScriptOutputNode) ToXmlNode(document Document) Node {
+        var node Node = document.CreateElement(GenericProfileActionScriptOutputData_NAME); _ = node
         return node
 }
 

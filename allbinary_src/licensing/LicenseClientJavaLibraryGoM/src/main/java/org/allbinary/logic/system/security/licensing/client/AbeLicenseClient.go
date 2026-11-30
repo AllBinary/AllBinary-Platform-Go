@@ -102,5 +102,6 @@ func (this *AbeLicenseClient) Get(abeClientInformation AbeClientInformationInter
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

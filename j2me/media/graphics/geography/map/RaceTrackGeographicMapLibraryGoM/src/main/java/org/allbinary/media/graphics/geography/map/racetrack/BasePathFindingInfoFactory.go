@@ -73,73 +73,7 @@ func NewBasePathFindingInfoFactory() *BasePathFindingInfoFactory {
 
 // throws Exception
 func (this *BasePathFindingInfoFactory) Init(geographicMapInterface IBasicGeographicMap, pathFindingInfo *PathFindingInfo, mapArray [][]int) {
-        /* Java local class: move it out of the function
-type RaceTrackGeographicMapCellPositionFactoryInitVisitor struct {
-    StartLineId int
-    FinishLineId int
-    PathFindingInfoFactory IBasePathFindingInfoFactory
-}
-
-// Implements GeographicMapCellPositionFactoryInitVisitorInterface
-
-
-func (this *RaceTrackGeographicMapCellPositionFactoryInitVisitor) initFields() {
-            
-            
-            
-}
-        
-
-        func NewRaceTrackGeographicMapCellPositionFactoryInitVisitor(pathFindingInfoFactory IBasePathFindingInfoFactory) *RaceTrackGeographicMapCellPositionFactoryInitVisitor {
-            this := &RaceTrackGeographicMapCellPositionFactoryInitVisitor{}
-            this.initFields()
-                this.PathFindingInfoFactory = pathFindingInfoFactory
-                var raceTrackGeographicMapCellTypeFactory IGeographicMapCellTypeFactory = this.GeographicMapInterface.GetGeographicMapCellTypeFactory(); _ = raceTrackGeographicMapCellTypeFactory
-                this.StartLineId = raceTrackGeographicMapCellTypeFactory.GetStartType()
-                this.FinishLineId = raceTrackGeographicMapCellTypeFactory.GetEndType()
-            return this
-        }
-        
-
-        // throws Exception
-        func (this *RaceTrackGeographicMapCellPositionFactoryInitVisitor) Visit(tiledLayer IAllBinaryTiledLayer, cellPosition IGeographicMapCellPosition) {
-                var row int = cellPosition.GetRow(); _ = row
-                var column int = cellPosition.GetColumn(); _ = column
-                if tryControl1 := func() (tryControl1 int) {
-                    defer func() {
-                        if recovered := recover(); recovered != nil {
-                            e := Java_ToError(recovered)
-                            _ = e
-                    var commonSeps *CommonSeps = CommonSeps_GetInstance(); _ = commonSeps
-                    this.PathFindingInfoFactory.LogUtil.Put(fmt.Sprint(NewStringMaker().Append(commonSeps.BRACKET_OPEN).Appendint(row).Append(commonSeps.BRACKET_CLOSE).Append(commonSeps.BRACKET_OPEN).Appendint(column).Append("] in [").Appendint(len(this.MapArray)).Append(commonSeps.BRACKET_CLOSE).Append(commonSeps.BRACKET_OPEN).Appendint(len(this.MapArray[0])).Append(commonSeps.BRACKET_CLOSE)), this, "visit", e)
-                    panic(e)
-                        }
-                    }()
-                    var cellTypeId int = this.MapArray[row][column]; _ = cellTypeId
-                    var geographicCellType int = this.GeographicMapInterface.GetCellTypeFromMapCellTypeInt(cellTypeId); _ = geographicCellType
-                    if geographicCellType == this.StartLineId {
-                        this.PathFindingInfoFactory.AddStartPathFindingNode(this.PathFindingInfo, cellPosition)
-                    }
-                    if geographicCellType == this.FinishLineId {
-                        if geographicCellType == this.StartLineId {
-                            this.PathFindingInfoFactory.AddEndPathFindingNode(this.PathFindingInfo, this.GeographicMapInterface.GetGeographicMapCellPositionFactoryInterface().GetInstance(this.GeographicMapInterface, cellPosition.GetColumn(), cellPosition.GetRow(), tiledLayer.GetColumns(), tiledLayer.GetRows(), tiledLayer.GetCellWidth(), tiledLayer.GetCellHeight()))
-                        } else {
-                            this.PathFindingInfoFactory.AddEndPathFindingNode(this.PathFindingInfo, cellPosition)
-                        }
-                    }
-                    var raceTrackGeographicMapCellTypeFactory IGeographicMapCellTypeFactory = this.GeographicMapInterface.GetGeographicMapCellTypeFactory(); _ = raceTrackGeographicMapCellTypeFactory
-                    var geographicMapCellTypeFactory IGeographicMapCellTypeFactory = GeographicMapCellTypeFactory_GetInstance(); _ = geographicMapCellTypeFactory
-                    if raceTrackGeographicMapCellTypeFactory.IsPath(geographicMapCellTypeFactory.Get(geographicCellType)) {
-                        RaceTrackRoadsGeographicMapCellHistoryFactory_GetInstance().Track(cellPosition)
-                    } else {
-                    }
-                    return
-                }(); tryControl1 == 1 {
-                    return
-                }
-        }
-*/
-        geographicMapInterface.GetGeographicMapCellPositionFactory().Visit(NewRaceTrackGeographicMapCellPositionFactoryInitVisitor(this))
+        geographicMapInterface.GetGeographicMapCellPositionFactory().Visit(NewRaceTrackGeographicMapCellPositionFactoryInitVisitor(this, this, geographicMapInterface, pathFindingInfo, mapArray))
 }
 
 
@@ -159,4 +93,80 @@ func (this *BasePathFindingInfoFactory) AddEndPathFindingNode(pathFindingInfo *P
 func (this *BasePathFindingInfoFactory) GetInstancePathFindingInfo(geographicMapInterface IBasicGeographicMap, graphArray [][]int) *PathFindingInfo {
         panic(errors.New(fmt.Sprint()))
 }
+
+type RaceTrackGeographicMapCellPositionFactoryInitVisitor struct {
+    Outer *BasePathFindingInfoFactory
+    StartLineId int
+    FinishLineId int
+    PathFindingInfoFactory IBasePathFindingInfoFactory
+    GeographicMapInterface IBasicGeographicMap
+    PathFindingInfo *PathFindingInfo
+    MapArray [][]int
+}
+
+// Implements GeographicMapCellPositionFactoryInitVisitorInterface
+
+
+func (this *RaceTrackGeographicMapCellPositionFactoryInitVisitor) initFields() {
+        
+        
+        
+        
+        
+        
+}
+    
+
+    func NewRaceTrackGeographicMapCellPositionFactoryInitVisitor(outer *BasePathFindingInfoFactory, pathFindingInfoFactory IBasePathFindingInfoFactory, geographicMapInterface IBasicGeographicMap, pathFindingInfo *PathFindingInfo, mapArray [][]int) *RaceTrackGeographicMapCellPositionFactoryInitVisitor {
+        this := &RaceTrackGeographicMapCellPositionFactoryInitVisitor{}
+        this.Outer = outer
+        this.initFields()
+            this.PathFindingInfoFactory = pathFindingInfoFactory
+            this.GeographicMapInterface = geographicMapInterface
+            this.PathFindingInfo = pathFindingInfo
+            this.MapArray = mapArray
+            var raceTrackGeographicMapCellTypeFactory IGeographicMapCellTypeFactory = geographicMapInterface.GetGeographicMapCellTypeFactory(); _ = raceTrackGeographicMapCellTypeFactory
+            this.StartLineId = raceTrackGeographicMapCellTypeFactory.GetStartType()
+            this.FinishLineId = raceTrackGeographicMapCellTypeFactory.GetEndType()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *RaceTrackGeographicMapCellPositionFactoryInitVisitor) Visit(tiledLayer IAllBinaryTiledLayer, cellPosition IGeographicMapCellPosition) {
+            var row int = cellPosition.GetRow(); _ = row
+            var column int = cellPosition.GetColumn(); _ = column
+            if tryControl1 := func() (tryControl1 int) {
+                defer func() {
+                    if recovered := recover(); recovered != nil {
+                        e := Java_ToError(recovered)
+                        _ = e
+                var commonSeps *CommonSeps = CommonSeps_GetInstance(); _ = commonSeps
+                this.PathFindingInfoFactory.BasePathFindingInfoFactory_().LogUtil.Put(fmt.Sprint(NewStringMaker().Append(commonSeps.BRACKET_OPEN).Appendint(row).Append(commonSeps.BRACKET_CLOSE).Append(commonSeps.BRACKET_OPEN).Appendint(column).Append("] in [").Appendint(len(this.MapArray)).Append(commonSeps.BRACKET_CLOSE).Append(commonSeps.BRACKET_OPEN).Appendint(len(this.MapArray[0])).Append(commonSeps.BRACKET_CLOSE)), this, "visit", e)
+                panic(e)
+                    }
+                }()
+                var cellTypeId int = int(this.MapArray[row][column]); _ = cellTypeId
+                var geographicCellType int = this.GeographicMapInterface.GetCellTypeFromMapCellTypeInt(cellTypeId); _ = geographicCellType
+                if geographicCellType == this.StartLineId {
+                    this.PathFindingInfoFactory.AddStartPathFindingNode(this.PathFindingInfo, cellPosition)
+                }
+                if geographicCellType == this.FinishLineId {
+                    if geographicCellType == this.StartLineId {
+                        this.PathFindingInfoFactory.AddEndPathFindingNode(this.PathFindingInfo, this.GeographicMapInterface.GetGeographicMapCellPositionFactoryInterface().GetInstance(this.GeographicMapInterface, cellPosition.GetColumn(), cellPosition.GetRow(), tiledLayer.GetColumns(), tiledLayer.GetRows(), tiledLayer.GetCellWidth(), tiledLayer.GetCellHeight()))
+                    } else {
+                        this.PathFindingInfoFactory.AddEndPathFindingNode(this.PathFindingInfo, cellPosition)
+                    }
+                }
+                var raceTrackGeographicMapCellTypeFactory IGeographicMapCellTypeFactory = this.GeographicMapInterface.GetGeographicMapCellTypeFactory(); _ = raceTrackGeographicMapCellTypeFactory
+                var geographicMapCellTypeFactory IGeographicMapCellTypeFactory = GeographicMapCellTypeFactory_GetInstance(); _ = geographicMapCellTypeFactory
+                if raceTrackGeographicMapCellTypeFactory.IsPath(geographicMapCellTypeFactory.Get(geographicCellType)) {
+                    RaceTrackRoadsGeographicMapCellHistoryFactory_GetInstance().Track(cellPosition)
+                } else {
+                }
+                return
+            }(); tryControl1 == 1 {
+                return
+            }
+    }
 

@@ -281,6 +281,7 @@ func (this *RecordStoreHighScores) IsTooManyHighScores() bool {
             this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("HighScores RecordStore Max Reached: ").Appendint(this.MAXHIGHSCORES)), this, "isTooManyHighScores")
             return true
         }
+    panic("unreachable")
 }
 
 
@@ -317,6 +318,7 @@ func (this *RecordStoreHighScores) IsBestScore(newHighScore *HighScore) bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

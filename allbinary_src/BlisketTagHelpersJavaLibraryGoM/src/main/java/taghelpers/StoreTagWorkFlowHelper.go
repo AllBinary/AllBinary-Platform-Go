@@ -61,7 +61,7 @@ func NewStoreTagWorkFlowHelper(hashMap *HashMap, pageContext *PageContext) *Stor
     this := &StoreTagWorkFlowHelper{}
     this.TagHelper = *NewTagHelper()
     this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPER) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPER) {
             this.LogUtil.PutF("Properties: " + fmt.Sprint(hashMap), this, "StoreTagWorkFlowHelper()")
         }
         this.StoreWorkFlowInterface = StoreTagWorkFlowFactory_GetInstance().GetInstance(this.AbeClientInformation, hashMap, pageContext)
@@ -77,13 +77,13 @@ func (this *StoreTagWorkFlowHelper) Process() int {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to process workflow: "; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             panic(e)
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPER) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPER) {
                 this.LogUtil.PutF("Process", this, this.CommonStrings.PROCESS)
             }
             tryControl1, tryResult1 = 1, this.StoreWorkFlowInterface.Process(); return
@@ -92,5 +92,6 @@ func (this *StoreTagWorkFlowHelper) Process() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

@@ -80,5 +80,6 @@ func (this *InputFeatureFactory) IsSingleKeyProcessing() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 

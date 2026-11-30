@@ -53,11 +53,11 @@ func NewDomSearchHelper() *DomSearchHelper {
 }
 
 
-func DomSearchHelper_GetNodeNoThrow(nodeName string, nodeList *NodeList) *Node {
+func DomSearchHelper_GetNodeNoThrow(nodeName string, nodeList NodeList) Node {
         var numberOfNodes int = nodeList.GetLength(); _ = numberOfNodes
         for index := int(0); index < numberOfNodes; index++ {
-            var node *Node = nodeList.Item(index); _ = node
-            if node.GetNodeName().CompareTo(nodeName) == 0 {
+            var node Node = nodeList.Item(index); _ = node
+            if strings.Compare(node.GetNodeName(), nodeName) == 0 {
                 return node
             }
         }
@@ -66,40 +66,42 @@ func DomSearchHelper_GetNodeNoThrow(nodeName string, nodeList *NodeList) *Node {
 
 
 // throws Exception
-func DomSearchHelper_GetNode(nodeName string, nodeList *NodeList) *Node {
-        var node *Node = DomSearchHelper_GetNodeNoThrow(nodeName, nodeList); _ = node
+func DomSearchHelper_GetNode(nodeName string, nodeList NodeList) Node {
+        var node Node = DomSearchHelper_GetNodeNoThrow(nodeName, nodeList); _ = node
         if node != nil {
             return node
         } else {
             panic(errors.New(fmt.Sprint(nodeName + " Node Not Found in search")))
         }
+    panic("unreachable")
 }
 
 
 // throws Exception
-func DomSearchHelper_GetChildNodeList(nodeName string, nodeList *NodeList) *NodeList {
-        var node *Node = DomSearchHelper_GetNode(nodeName, nodeList); _ = node
+func DomSearchHelper_GetChildNodeList(nodeName string, nodeList NodeList) NodeList {
+        var node Node = DomSearchHelper_GetNode(nodeName, nodeList); _ = node
         return node.GetChildNodes()
 }
 
 
 // throws Exception
-func DomSearchHelper_GetAllNodes(nodeName string, nodeList *NodeList) IBasicArrayList {
+func DomSearchHelper_GetAllNodes(nodeName string, nodeList NodeList) IBasicArrayList {
         var vector IBasicArrayList = DomSearchHelper_GetAllNodesNoThrow(nodeName, nodeList); _ = vector
         if vector == nil {
             panic(errors.New(fmt.Sprint(nodeName + " Node Not Found in search")))
         } else {
             return vector
         }
+    panic("unreachable")
 }
 
 
-func DomSearchHelper_GetAllNodesNoThrow(nodeName string, nodeList *NodeList) IBasicArrayList {
+func DomSearchHelper_GetAllNodesNoThrow(nodeName string, nodeList NodeList) IBasicArrayList {
         var nodeVector IBasicArrayList = NewBasicArrayListD(); _ = nodeVector
         var numberOfNodes int = nodeList.GetLength(); _ = numberOfNodes
         for index := int(0); index < numberOfNodes; index++ {
-            var node *Node = nodeList.Item(index); _ = node
-            if node.GetNodeName().CompareTo(nodeName) == 0 {
+            var node Node = nodeList.Item(index); _ = node
+            if strings.Compare(node.GetNodeName(), nodeName) == 0 {
                 nodeVector.Add(node)
             }
         }

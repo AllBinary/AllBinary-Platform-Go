@@ -201,7 +201,7 @@ func (this *AndroidMediaPlayerOnBufferingUpdateListener) initFields() {
     func NewAndroidMediaPlayerOnBufferingUpdateListener(outer *AndroidMediaPlayerWrapperListener, androidMediaPlayerWrapperListener *AndroidMediaPlayerWrapperListener) *AndroidMediaPlayerOnBufferingUpdateListener {
         this := &AndroidMediaPlayerOnBufferingUpdateListener{}
         this.Outer = outer
-        this.MediaPlayerOnBufferingUpdateListener = *NewMediaPlayerOnBufferingUpdateListener()
+        this.MediaPlayerOnBufferingUpdateListener = *NewMediaPlayerOnBufferingUpdateListener(outer)
         this.initFields()
             this.AndroidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener
         return this
@@ -231,7 +231,7 @@ func (this *AndroidMediaPlayerOnPreparedListener) initFields() {
     func NewAndroidMediaPlayerOnPreparedListener(outer *AndroidMediaPlayerWrapperListener, androidMediaPlayerWrapperListener *AndroidMediaPlayerWrapperListener) *AndroidMediaPlayerOnPreparedListener {
         this := &AndroidMediaPlayerOnPreparedListener{}
         this.Outer = outer
-        this.MediaPlayerOnPreparedListener = *NewMediaPlayerOnPreparedListener()
+        this.MediaPlayerOnPreparedListener = *NewMediaPlayerOnPreparedListener(outer)
         this.initFields()
             this.AndroidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener
         return this
@@ -262,7 +262,7 @@ func (this *AndroidMediaPlayerOnErrorListener) initFields() {
     func NewAndroidMediaPlayerOnErrorListener(outer *AndroidMediaPlayerWrapperListener, androidMediaPlayerWrapperListener *AndroidMediaPlayerWrapperListener) *AndroidMediaPlayerOnErrorListener {
         this := &AndroidMediaPlayerOnErrorListener{}
         this.Outer = outer
-        this.MediaPlayerOnErrorListener = *NewMediaPlayerOnErrorListener()
+        this.MediaPlayerOnErrorListener = *NewMediaPlayerOnErrorListener(outer)
         this.initFields()
             this.AndroidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener
         return this
@@ -293,7 +293,7 @@ func (this *AndroidMediaPlayerOnCompletionListener) initFields() {
     func NewAndroidMediaPlayerOnCompletionListener(outer *AndroidMediaPlayerWrapperListener, androidMediaPlayerWrapperListener *AndroidMediaPlayerWrapperListener) *AndroidMediaPlayerOnCompletionListener {
         this := &AndroidMediaPlayerOnCompletionListener{}
         this.Outer = outer
-        this.MediaPlayerOnCompletionListener = *NewMediaPlayerOnCompletionListener()
+        this.MediaPlayerOnCompletionListener = *NewMediaPlayerOnCompletionListener(outer)
         this.initFields()
             this.AndroidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener
         return this

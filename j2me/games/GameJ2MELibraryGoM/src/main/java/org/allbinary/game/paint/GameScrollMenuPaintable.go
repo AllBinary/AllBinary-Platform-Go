@@ -48,6 +48,19 @@ type GameScrollMenuPaintable struct {
 
 // Implements ColorChangeListener
 
+// The Java class GameScrollMenuPaintable has subclasses so its variables are this interface
+type IGameScrollMenuPaintable interface {
+    IBasicGameDemoPaintable
+    GameScrollMenuPaintable_() *GameScrollMenuPaintable
+    SetState(state int)
+    OnEvent(eventObject IAllBinaryEventObject)
+    SetColor(basicColor *BasicColor)
+}
+
+func (this *GameScrollMenuPaintable) GameScrollMenuPaintable_() *GameScrollMenuPaintable {
+    return this
+}
+
 
 
 func NewGameScrollMenuPaintable(mainDemoStatePaintable IPaintable, ownershipPaintable IPaintable, helpPaintableInterface IPaintable, basicColor *BasicColor) *GameScrollMenuPaintable {

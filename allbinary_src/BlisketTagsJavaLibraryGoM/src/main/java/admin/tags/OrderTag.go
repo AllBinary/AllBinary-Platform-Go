@@ -97,6 +97,7 @@ func (this *OrderTag) Process() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -120,6 +121,7 @@ func (this *OrderTag) SetPaymentGateway() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -137,19 +139,20 @@ func (this *OrderTag) DoStartTag() int {
             if this.Command != "" {
                 this.PropertiesHashMap = StdUtil_GetInstance().CreateHashMap()
                 this.PropertiesHashMap.Put(StoreFrontData_GetInstance().NAME, this.StoreName)
-                if strings.Compare(this.Command, org_Allbinary.Globals.GLOBALS2.PROCESS) == 0 {
+                if strings.Compare(this.Command, GLOBALS2_PROCESS) == 0 {
                     this.Process()
                 } else if strings.Compare(this.Command, fmt.Sprint(PaymentGatewayData_NAME)) == 0 {
                     if this.SetPaymentGateway() == true {
-                        tryControl1, tryResult1 = 1, TagSupport_EVAL_BODY_INCLUDE; return
+                        tryControl1, tryResult1 = 1, int(TagSupport_EVAL_BODY_INCLUDE); return
                     }
                 }
             }
-            tryControl1, tryResult1 = 1, TagSupport_SKIP_BODY; return
+            tryControl1, tryResult1 = 1, int(TagSupport_SKIP_BODY); return
             return
         }(); tryControl1 == 1 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

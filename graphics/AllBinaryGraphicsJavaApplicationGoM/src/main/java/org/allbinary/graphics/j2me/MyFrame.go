@@ -106,8 +106,8 @@ type MyFrame struct {
 var MyFrame_MAXWORKAREAS int = 10
 var MyFrame_NumberOfWorkAreas int = 0
 var MyFrame_PATH string = "G:/mnt/bc/mydev/work/graphics/AllBinaryGraphicsJavaApplication"
-var MyFrame_SAVE_PATH string = fmt.Sprint(MyFrame_PATH) + "/save"
-var MyFrame_TEMPLATE_EXPORT_PATH string = fmt.Sprint(MyFrame_PATH) + "/templates/export"
+var MyFrame_SAVE_PATH string = MyFrame_PATH + "/save"
+var MyFrame_TEMPLATE_EXPORT_PATH string = MyFrame_PATH + "/templates/export"
 var MyFrame_StatusJLabel *JLabel
 
 func (this *MyFrame) initFields() {
@@ -232,48 +232,18 @@ func (this *MyFrame) InitComponents() {
         this.AutoSheildMenuItem = NewJMenuItem()
         this.AutoShrinkJMenuItem = NewJMenuItem()
         this.JMenu1 = NewJMenu()
-        this.AddWindowListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MyFrame) WindowClosing(evt *WindowEvent) {
-                this.ExitForm(evt)
-        }
-*/ NewWindowAdapter())
+        this.AddWindowListener(NewMyFrame_Anonymous1(this, NewWindowAdapter()))
         this.JButton2.SetText("New")
-        this.JButton2.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MyFrame) ActionPerformed(evt *ActionEvent) {
-                this.JButton2ActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.JButton2.AddActionListener(NewMyFrame_Anonymous2(this, NewActionListener()))
         this.JToolBar1.Add(this.JButton2)
         this.SaveJButton.SetText("Save")
-        this.SaveJButton.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MyFrame) ActionPerformed(evt *ActionEvent) {
-                this.SaveJButtonActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.SaveJButton.AddActionListener(NewMyFrame_Anonymous3(this, NewActionListener()))
         this.JToolBar1.Add(this.SaveJButton)
         this.JButton1.SetText("Export")
-        this.JButton1.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MyFrame) ActionPerformed(evt *ActionEvent) {
-                this.JButton1ActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.JButton1.AddActionListener(NewMyFrame_Anonymous4(this, NewActionListener()))
         this.JToolBar1.Add(this.JButton1)
         this.OpenJButton.SetText("Open")
-        this.OpenJButton.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MyFrame) ActionPerformed(evt *ActionEvent) {
-                this.OpenJButtonActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.OpenJButton.AddActionListener(NewMyFrame_Anonymous5(this, NewActionListener()))
         this.JToolBar1.Add(this.OpenJButton)
         this.JButton3.SetText("Copy")
         this.JToolBar1.Add(this.JButton3)
@@ -286,136 +256,58 @@ func (this *MyFrame) InitComponents() {
         this.AnimateJButton.SetText("AnimateEdit")
         this.JToolBar1.Add(this.AnimateJButton)
         this.PlayJButton.SetText("Play")
-        this.PlayJButton.AddMouseListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MyFrame) MousePressed(evt *MouseEvent) {
-                this.PlayJButtonMousePressed(evt)
-        }
-*/ NewMouseAdapter())
+        this.PlayJButton.AddMouseListener(NewMyFrame_Anonymous6(this, NewMouseAdapter()))
         this.JToolBar1.Add(this.PlayJButton)
         this.StopJjButton.SetText("Stop")
-        this.StopJjButton.AddMouseListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MyFrame) MousePressed(evt *MouseEvent) {
-                this.StopJjButtonMousePressed(evt)
-        }
-*/ NewMouseAdapter())
+        this.StopJjButton.AddMouseListener(NewMyFrame_Anonymous7(this, NewMouseAdapter()))
         this.JToolBar1.Add(this.StopJjButton)
-        this.GetContentPane().Add(this.JToolBar1, java_Awt.BorderLayout.NORTH)
+        this.GetContentPane().Add(this.JToolBar1, BorderLayout_NORTH)
         this.JPanel1.SetLayout(NewGridLayout(1, 0))
         this.MainJPanel.SetLayout(NewGridLayout(1, 0))
         this.JTabbedPane.SetMinimumSize(NewDimension(550, 400))
-        this.JTabbedPane.AddChangeListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MyFrame) StateChanged(evt *ChangeEvent) {
-                this.JTabbedPaneStateChanged(evt)
-        }
-*/ NewChangeListener())
+        this.JTabbedPane.AddChangeListener(NewMyFrame_Anonymous8(this, NewChangeListener()))
         this.MainJPanel.Add(this.JTabbedPane)
         this.JPanel1.Add(this.MainJPanel)
-        this.GetContentPane().Add(this.JPanel1, java_Awt.BorderLayout.CENTER)
+        this.GetContentPane().Add(this.JPanel1, BorderLayout_CENTER)
         this.StatusJPanel.SetLayout(NewGridLayout(1, 0))
         MyFrame_StatusJLabel.SetText("Status Bar")
         this.StatusJPanel.Add(MyFrame_StatusJLabel)
-        this.GetContentPane().Add(this.StatusJPanel, java_Awt.BorderLayout.SOUTH)
+        this.GetContentPane().Add(this.StatusJPanel, BorderLayout_SOUTH)
         this.FileJMenu.SetText("File")
-        this.FileJMenu.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MyFrame) ActionPerformed(evt *ActionEvent) {
-                this.FileJMenuActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.FileJMenu.AddActionListener(NewMyFrame_Anonymous9(this, NewActionListener()))
         this.NewJMenuItem.SetText("New")
-        this.NewJMenuItem.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MyFrame) ActionPerformed(evt *ActionEvent) {
-                this.NewJMenuItemActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.NewJMenuItem.AddActionListener(NewMyFrame_Anonymous10(this, NewActionListener()))
         this.FileJMenu.Add(this.NewJMenuItem)
         this.OpenJMenuItem.SetText("Open")
-        this.OpenJMenuItem.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MyFrame) ActionPerformed(evt *ActionEvent) {
-                this.OpenJMenuItemActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.OpenJMenuItem.AddActionListener(NewMyFrame_Anonymous11(this, NewActionListener()))
         this.FileJMenu.Add(this.OpenJMenuItem)
         this.SaveJMenuItem.SetText("Save")
-        this.SaveJMenuItem.AddMouseListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MyFrame) MousePressed(evt *MouseEvent) {
-                this.SaveJMenuItemMousePressed(evt)
-        }
-*/ NewMouseAdapter())
+        this.SaveJMenuItem.AddMouseListener(NewMyFrame_Anonymous12(this, NewMouseAdapter()))
         this.FileJMenu.Add(this.SaveJMenuItem)
         this.SaveAsJMenuItem.SetText("SaveAs")
         this.FileJMenu.Add(this.SaveAsJMenuItem)
         this.ExportJMenuItem1.SetText("Export")
-        this.ExportJMenuItem1.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MyFrame) ActionPerformed(evt *ActionEvent) {
-                this.ExportJMenuItem1ActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.ExportJMenuItem1.AddActionListener(NewMyFrame_Anonymous13(this, NewActionListener()))
         this.FileJMenu.Add(this.ExportJMenuItem1)
         this.ExitJMenuItem.SetText("Exit")
-        this.ExitJMenuItem.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MyFrame) ActionPerformed(evt *ActionEvent) {
-                this.ExitJMenuItemActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.ExitJMenuItem.AddActionListener(NewMyFrame_Anonymous14(this, NewActionListener()))
         this.FileJMenu.Add(this.ExitJMenuItem)
         this.MenuJMenuBar.Add(this.FileJMenu)
         this.ViewJMenu.SetText("View")
         this.ZoomInJMenuItem.SetText("Zoom In")
-        this.ZoomInJMenuItem.AddMouseListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MyFrame) MousePressed(evt *MouseEvent) {
-                this.ZoomInJMenuItemMousePressed(evt)
-        }
-*/ NewMouseAdapter())
+        this.ZoomInJMenuItem.AddMouseListener(NewMyFrame_Anonymous15(this, NewMouseAdapter()))
         this.ViewJMenu.Add(this.ZoomInJMenuItem)
         this.ZoomOutJMenuItem.SetText("Zoom Out")
-        this.ZoomOutJMenuItem.AddMouseListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MyFrame) MousePressed(evt *MouseEvent) {
-                this.ZoomOutJMenuItemMousePressed(evt)
-        }
-*/ NewMouseAdapter())
+        this.ZoomOutJMenuItem.AddMouseListener(NewMyFrame_Anonymous16(this, NewMouseAdapter()))
         this.ViewJMenu.Add(this.ZoomOutJMenuItem)
         this.MenuJMenuBar.Add(this.ViewJMenu)
         this.ObjectJMenu.SetText("Objects")
         this.ExplodeAllJMenuItem.SetText("Explode All")
-        this.ExplodeAllJMenuItem.AddMouseListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MyFrame) MousePressed(evt *MouseEvent) {
-                this.ExplodeAllJMenuItemMousePressed(evt)
-        }
-*/ NewMouseAdapter())
+        this.ExplodeAllJMenuItem.AddMouseListener(NewMyFrame_Anonymous17(this, NewMouseAdapter()))
         this.ObjectJMenu.Add(this.ExplodeAllJMenuItem)
         this.MenuJMenuBar.Add(this.ObjectJMenu)
         this.FrameJMenu.SetText("Frame")
-        this.FrameJMenu.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MyFrame) ActionPerformed(evt *ActionEvent) {
-                this.FrameJMenuActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.FrameJMenu.AddActionListener(NewMyFrame_Anonymous18(this, NewActionListener()))
         this.PreviousFrameJMenuItem.SetText("Previous")
         this.FrameJMenu.Add(this.PreviousFrameJMenuItem)
         this.NextFrameJMenuItem.SetText(CommonLabels_GetInstance().NEXT)
@@ -431,44 +323,20 @@ func (this *MyFrame) InitComponents() {
         this.MenuJMenuBar.Add(this.FrameJMenu)
         this.GenerateJMenu.SetText("Generate")
         this.CenterJMenuItem.SetText("Center")
-        this.CenterJMenuItem.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MyFrame) ActionPerformed(evt *ActionEvent) {
-                this.CenterJMenuItemActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.CenterJMenuItem.AddActionListener(NewMyFrame_Anonymous19(this, NewActionListener()))
         this.GenerateJMenu.Add(this.CenterJMenuItem)
         this.AutoDamageJMenuItem.SetText("Damage")
         this.GenerateJMenu.Add(this.AutoDamageJMenuItem)
         this.AutoExplodeJMenuItem.SetText("Explode")
-        this.AutoExplodeJMenuItem.AddMouseListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MyFrame) MousePressed(evt *MouseEvent) {
-                this.AutoExplodeJMenuItemMousePressed(evt)
-        }
-*/ NewMouseAdapter())
+        this.AutoExplodeJMenuItem.AddMouseListener(NewMyFrame_Anonymous20(this, NewMouseAdapter()))
         this.GenerateJMenu.Add(this.AutoExplodeJMenuItem)
         this.AutoGrowJMenuItem.SetText("Grow")
         this.GenerateJMenu.Add(this.AutoGrowJMenuItem)
         this.JMenuItem1.SetText("Mirror")
-        this.JMenuItem1.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MyFrame) ActionPerformed(evt *ActionEvent) {
-                this.JMenuItem1ActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.JMenuItem1.AddActionListener(NewMyFrame_Anonymous21(this, NewActionListener()))
         this.GenerateJMenu.Add(this.JMenuItem1)
         this.AutoRotateGenerationJMenuItem.SetText("Rotate")
-        this.AutoRotateGenerationJMenuItem.AddMouseListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MyFrame) MousePressed(evt *MouseEvent) {
-                this.AutoRotateGenerationJMenuItemMousePressed(evt)
-        }
-*/ NewMouseAdapter())
+        this.AutoRotateGenerationJMenuItem.AddMouseListener(NewMyFrame_Anonymous22(this, NewMouseAdapter()))
         this.GenerateJMenu.Add(this.AutoRotateGenerationJMenuItem)
         this.AutoSheildMenuItem.SetText("Shield")
         this.GenerateJMenu.Add(this.AutoSheildMenuItem)
@@ -649,7 +517,7 @@ func (this *MyFrame) OnFiles(files []*File) {
             }()
             this.LogUtil.PutF("Reading: " + fmt.Sprint(files), this, "onFiles")
             for index := int(0); index < len(files); index++ {
-                var document *Document = DomHelper_GetInstance().CreateDocument(files[index]); _ = document
+                var document Document = DomHelper_GetInstance().CreateDocument(files[index]); _ = document
                 var workAreaJPanel *WorkAreaJPanel = NewWorkAreaJPanel(NewWorkAreaDom(document), this.GetSize()); _ = workAreaJPanel
                 workAreaJPanel.SetLayout(NewGridLayout(1, 1))
                 this.Add(func() WorkAreaJPanelInterface { value := any(workAreaJPanel); if value == nil { var zero WorkAreaJPanelInterface; return zero }; return value.(WorkAreaJPanelInterface) }())
@@ -716,9 +584,9 @@ func (this *MyFrame) Export() {
             }()
             var workAreaJPanel WorkAreaJPanelInterface = func() WorkAreaJPanelInterface { value := any(this.JTabbedPane.GetSelectedComponent()); if value == nil { var zero WorkAreaJPanelInterface; return zero }; return value.(WorkAreaJPanelInterface) }(); _ = workAreaJPanel
             var file *File = NewFile(MyFrame_SAVE_PATH + "/" + workAreaJPanel.GetName() + this.JAVAEXTENSION); _ = file
-            var document *Document = workAreaJPanel.ToDocument(); _ = document
+            var document Document = workAreaJPanel.ToDocument(); _ = document
             this.LogUtil.PutF("Export: " + DomHelper_GetInstance().ToString(document), this, "exportJMenuItem1ActionPerformed")
-            this.XslHelper.Export(file, fmt.Sprint(MyFrame_TEMPLATE_EXPORT_PATH) + "/" + this.JAVA_TEMPLATE, document)
+            this.XslHelper.Export(file, MyFrame_TEMPLATE_EXPORT_PATH + "/" + this.JAVA_TEMPLATE, document)
             return
         }(); tryControl1 == 1 {
             return
@@ -831,4 +699,422 @@ func MyFrame_Main(args []string) {
             return
         }
 }
+
+// Java anonymous class body: new WindowAdapter() { ... }
+type MyFrame_Anonymous1 struct {
+    WindowAdapter
+    Outer *MyFrame
+}
+
+func NewMyFrame_Anonymous1(outer *MyFrame, base *WindowAdapter) *MyFrame_Anonymous1 {
+    this := &MyFrame_Anonymous1{}
+    this.WindowAdapter = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MyFrame_Anonymous1) WindowClosing(evt *WindowEvent) {
+            this := jself.Outer
+            _ = this
+                this.ExitForm(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type MyFrame_Anonymous2 struct {
+    ActionListener
+    Outer *MyFrame
+}
+
+func NewMyFrame_Anonymous2(outer *MyFrame, base *ActionListener) *MyFrame_Anonymous2 {
+    this := &MyFrame_Anonymous2{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MyFrame_Anonymous2) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.JButton2ActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type MyFrame_Anonymous3 struct {
+    ActionListener
+    Outer *MyFrame
+}
+
+func NewMyFrame_Anonymous3(outer *MyFrame, base *ActionListener) *MyFrame_Anonymous3 {
+    this := &MyFrame_Anonymous3{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MyFrame_Anonymous3) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.SaveJButtonActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type MyFrame_Anonymous4 struct {
+    ActionListener
+    Outer *MyFrame
+}
+
+func NewMyFrame_Anonymous4(outer *MyFrame, base *ActionListener) *MyFrame_Anonymous4 {
+    this := &MyFrame_Anonymous4{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MyFrame_Anonymous4) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.JButton1ActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type MyFrame_Anonymous5 struct {
+    ActionListener
+    Outer *MyFrame
+}
+
+func NewMyFrame_Anonymous5(outer *MyFrame, base *ActionListener) *MyFrame_Anonymous5 {
+    this := &MyFrame_Anonymous5{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MyFrame_Anonymous5) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.OpenJButtonActionPerformed(evt)
+        }
+
+// Java anonymous class body: new MouseAdapter() { ... }
+type MyFrame_Anonymous6 struct {
+    MouseAdapter
+    Outer *MyFrame
+}
+
+func NewMyFrame_Anonymous6(outer *MyFrame, base *MouseAdapter) *MyFrame_Anonymous6 {
+    this := &MyFrame_Anonymous6{}
+    this.MouseAdapter = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MyFrame_Anonymous6) MousePressed(evt *MouseEvent) {
+            this := jself.Outer
+            _ = this
+                this.PlayJButtonMousePressed(evt)
+        }
+
+// Java anonymous class body: new MouseAdapter() { ... }
+type MyFrame_Anonymous7 struct {
+    MouseAdapter
+    Outer *MyFrame
+}
+
+func NewMyFrame_Anonymous7(outer *MyFrame, base *MouseAdapter) *MyFrame_Anonymous7 {
+    this := &MyFrame_Anonymous7{}
+    this.MouseAdapter = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MyFrame_Anonymous7) MousePressed(evt *MouseEvent) {
+            this := jself.Outer
+            _ = this
+                this.StopJjButtonMousePressed(evt)
+        }
+
+// Java anonymous class body: new ChangeListener() { ... }
+type MyFrame_Anonymous8 struct {
+    ChangeListener
+    Outer *MyFrame
+}
+
+func NewMyFrame_Anonymous8(outer *MyFrame, base *ChangeListener) *MyFrame_Anonymous8 {
+    this := &MyFrame_Anonymous8{}
+    this.ChangeListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MyFrame_Anonymous8) StateChanged(evt *ChangeEvent) {
+            this := jself.Outer
+            _ = this
+                this.JTabbedPaneStateChanged(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type MyFrame_Anonymous9 struct {
+    ActionListener
+    Outer *MyFrame
+}
+
+func NewMyFrame_Anonymous9(outer *MyFrame, base *ActionListener) *MyFrame_Anonymous9 {
+    this := &MyFrame_Anonymous9{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MyFrame_Anonymous9) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.FileJMenuActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type MyFrame_Anonymous10 struct {
+    ActionListener
+    Outer *MyFrame
+}
+
+func NewMyFrame_Anonymous10(outer *MyFrame, base *ActionListener) *MyFrame_Anonymous10 {
+    this := &MyFrame_Anonymous10{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MyFrame_Anonymous10) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.NewJMenuItemActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type MyFrame_Anonymous11 struct {
+    ActionListener
+    Outer *MyFrame
+}
+
+func NewMyFrame_Anonymous11(outer *MyFrame, base *ActionListener) *MyFrame_Anonymous11 {
+    this := &MyFrame_Anonymous11{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MyFrame_Anonymous11) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.OpenJMenuItemActionPerformed(evt)
+        }
+
+// Java anonymous class body: new MouseAdapter() { ... }
+type MyFrame_Anonymous12 struct {
+    MouseAdapter
+    Outer *MyFrame
+}
+
+func NewMyFrame_Anonymous12(outer *MyFrame, base *MouseAdapter) *MyFrame_Anonymous12 {
+    this := &MyFrame_Anonymous12{}
+    this.MouseAdapter = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MyFrame_Anonymous12) MousePressed(evt *MouseEvent) {
+            this := jself.Outer
+            _ = this
+                this.SaveJMenuItemMousePressed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type MyFrame_Anonymous13 struct {
+    ActionListener
+    Outer *MyFrame
+}
+
+func NewMyFrame_Anonymous13(outer *MyFrame, base *ActionListener) *MyFrame_Anonymous13 {
+    this := &MyFrame_Anonymous13{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MyFrame_Anonymous13) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.ExportJMenuItem1ActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type MyFrame_Anonymous14 struct {
+    ActionListener
+    Outer *MyFrame
+}
+
+func NewMyFrame_Anonymous14(outer *MyFrame, base *ActionListener) *MyFrame_Anonymous14 {
+    this := &MyFrame_Anonymous14{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MyFrame_Anonymous14) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.ExitJMenuItemActionPerformed(evt)
+        }
+
+// Java anonymous class body: new MouseAdapter() { ... }
+type MyFrame_Anonymous15 struct {
+    MouseAdapter
+    Outer *MyFrame
+}
+
+func NewMyFrame_Anonymous15(outer *MyFrame, base *MouseAdapter) *MyFrame_Anonymous15 {
+    this := &MyFrame_Anonymous15{}
+    this.MouseAdapter = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MyFrame_Anonymous15) MousePressed(evt *MouseEvent) {
+            this := jself.Outer
+            _ = this
+                this.ZoomInJMenuItemMousePressed(evt)
+        }
+
+// Java anonymous class body: new MouseAdapter() { ... }
+type MyFrame_Anonymous16 struct {
+    MouseAdapter
+    Outer *MyFrame
+}
+
+func NewMyFrame_Anonymous16(outer *MyFrame, base *MouseAdapter) *MyFrame_Anonymous16 {
+    this := &MyFrame_Anonymous16{}
+    this.MouseAdapter = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MyFrame_Anonymous16) MousePressed(evt *MouseEvent) {
+            this := jself.Outer
+            _ = this
+                this.ZoomOutJMenuItemMousePressed(evt)
+        }
+
+// Java anonymous class body: new MouseAdapter() { ... }
+type MyFrame_Anonymous17 struct {
+    MouseAdapter
+    Outer *MyFrame
+}
+
+func NewMyFrame_Anonymous17(outer *MyFrame, base *MouseAdapter) *MyFrame_Anonymous17 {
+    this := &MyFrame_Anonymous17{}
+    this.MouseAdapter = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MyFrame_Anonymous17) MousePressed(evt *MouseEvent) {
+            this := jself.Outer
+            _ = this
+                this.ExplodeAllJMenuItemMousePressed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type MyFrame_Anonymous18 struct {
+    ActionListener
+    Outer *MyFrame
+}
+
+func NewMyFrame_Anonymous18(outer *MyFrame, base *ActionListener) *MyFrame_Anonymous18 {
+    this := &MyFrame_Anonymous18{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MyFrame_Anonymous18) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.FrameJMenuActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type MyFrame_Anonymous19 struct {
+    ActionListener
+    Outer *MyFrame
+}
+
+func NewMyFrame_Anonymous19(outer *MyFrame, base *ActionListener) *MyFrame_Anonymous19 {
+    this := &MyFrame_Anonymous19{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MyFrame_Anonymous19) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.CenterJMenuItemActionPerformed(evt)
+        }
+
+// Java anonymous class body: new MouseAdapter() { ... }
+type MyFrame_Anonymous20 struct {
+    MouseAdapter
+    Outer *MyFrame
+}
+
+func NewMyFrame_Anonymous20(outer *MyFrame, base *MouseAdapter) *MyFrame_Anonymous20 {
+    this := &MyFrame_Anonymous20{}
+    this.MouseAdapter = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MyFrame_Anonymous20) MousePressed(evt *MouseEvent) {
+            this := jself.Outer
+            _ = this
+                this.AutoExplodeJMenuItemMousePressed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type MyFrame_Anonymous21 struct {
+    ActionListener
+    Outer *MyFrame
+}
+
+func NewMyFrame_Anonymous21(outer *MyFrame, base *ActionListener) *MyFrame_Anonymous21 {
+    this := &MyFrame_Anonymous21{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MyFrame_Anonymous21) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.JMenuItem1ActionPerformed(evt)
+        }
+
+// Java anonymous class body: new MouseAdapter() { ... }
+type MyFrame_Anonymous22 struct {
+    MouseAdapter
+    Outer *MyFrame
+}
+
+func NewMyFrame_Anonymous22(outer *MyFrame, base *MouseAdapter) *MyFrame_Anonymous22 {
+    this := &MyFrame_Anonymous22{}
+    this.MouseAdapter = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MyFrame_Anonymous22) MousePressed(evt *MouseEvent) {
+            this := jself.Outer
+            _ = this
+                this.AutoRotateGenerationJMenuItemMousePressed(evt)
+        }
 

@@ -292,6 +292,7 @@ func (this *DiveAndDirectionalTrackingAI) IsBeyondTarget() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

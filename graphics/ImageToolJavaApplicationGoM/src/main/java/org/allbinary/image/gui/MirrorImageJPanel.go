@@ -97,57 +97,14 @@ func NewMirrorImageJPanel(imageProcessorInput *ImageProcessorInput) *MirrorImage
 
 
 func (this *MirrorImageJPanel) Process() {
-        /* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MirrorImageJPanel) Run() {
-                var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
-                if tryControl1 := func() (tryControl1 int) {
-                    defer func() {
-                        if recovered := recover(); recovered != nil {
-                            e := Java_ToError(recovered)
-                            _ = e
-                    logUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.RUN, e)
-                        }
-                    }()
-                    var imageProcessorInput *ImageProcessorInput = this.GetImageProcessorInput(); _ = imageProcessorInput
-                    var bufferedImageArray []*BufferedImage = imageProcessorInput.GetBufferedImageArray(); _ = bufferedImageArray
-                    for index := int(0); index < len(bufferedImageArray); index++ {
-                        this.Result = MirrorImageUtil_GetInstance().GetImage(bufferedImageArray[index], this.VerticleJCheckBox.IsSelected(), this.HorizontalJCheckBox.IsSelected())
-                        var file *File = imageProcessorInput.GetFiles()[index]; _ = file
-                        if this.WriteOverOriginalJRadioButton.IsSelected() {
-                        } else if this.RenameJRadioButton.IsSelected() {
-                            var filePath string = file.GetAbsolutePath(); _ = filePath
-                            var extensionIndex int = strings.Index(filePath, string(this.ImageStrings.PNG_EXTENSION)); _ = extensionIndex
-                            filePath = filePath[0:extensionIndex] + "_mirror" + fmt.Sprint(this.ImageStrings.PNG_EXTENSION)
-                            logUtil.PutF("Renamed File: " + filePath, this, this.CommonStrings.RUN)
-                            file = NewFile(filePath)
-                        }
-                        var isWritten bool = ImageIO_Write(func() *RenderedImage { value := any(this.Result); if value == nil { var zero *RenderedImage; return zero }; return value.(*RenderedImage) }(), this.ImageStrings.PNG, file); _ = isWritten
-                        logUtil.PutF("File: " + fmt.Sprint(file) + " Wrote: " + fmt.Sprint(isWritten), this, this.CommonStrings.RUN)
-                        this.GetParent().Repaint()
-                    }
-                    return
-                }(); tryControl1 == 1 {
-                    return
-                }
-        }
-*/ NewThread().Start()
+        NewMirrorImageJPanel_Anonymous1(this, NewThread()).Start()
 }
 
 
 func (this *MirrorImageJPanel) InitComponents() {
         this.JLayeredPane1 = NewJLayeredPane()
         this.ButtonGroup = NewButtonGroup()
-        this.JPanel1 = /* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MirrorImageJPanel) Paint(graphics IGraphics) {
-                if this.Result != nil {
-                    graphics.DrawImage(this.Result, 0, 0, this.Result.GetWidth(nil), this.Result.GetHeight(nil), nil)
-                }
-        }
-*/ NewJPanel()
+        this.JPanel1 = NewMirrorImageJPanel_Anonymous2(this, NewJPanel())
         this.JPanel2 = NewJPanel()
         this.HorizontalJCheckBox = NewJCheckBox()
         this.VerticleJCheckBox = NewJCheckBox()
@@ -166,21 +123,9 @@ func (this *MirrorImageJPanel) InitComponents() {
         this.VerticleJCheckBox.SetText("Verticle")
         this.VerticleJCheckBox.SetEnabled(false)
         this.GenerateJButton.SetText("Generate")
-        this.GenerateJButton.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MirrorImageJPanel) ActionPerformed(evt *ActionEvent) {
-                this.GenerateJButtonActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.GenerateJButton.AddActionListener(NewMirrorImageJPanel_Anonymous3(this, NewActionListener()))
         this.RenameJRadioButton.SetText("Save As filename_mirror")
-        this.RenameJRadioButton.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MirrorImageJPanel) ActionPerformed(evt *ActionEvent) {
-                this.RenameJRadioButtonActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.RenameJRadioButton.AddActionListener(NewMirrorImageJPanel_Anonymous4(this, NewActionListener()))
         this.WriteOverOriginalJRadioButton.SetText("Write Over Original")
         var jPanel2Layout *GroupLayout = NewGroupLayout(this.JPanel2); _ = jPanel2Layout
         this.JPanel2.SetLayout(jPanel2Layout)
@@ -215,4 +160,111 @@ func (this *MirrorImageJPanel) GetImageProcessorInput() *ImageProcessorInput {
 func (this *MirrorImageJPanel) SetImageProcessorInput(imageProcessorInput *ImageProcessorInput) {
         this.ImageProcessorInput = imageProcessorInput
 }
+
+// Java anonymous class body: new Thread() { ... }
+type MirrorImageJPanel_Anonymous1 struct {
+    Thread
+    Outer *MirrorImageJPanel
+}
+
+func NewMirrorImageJPanel_Anonymous1(outer *MirrorImageJPanel, base *Thread) *MirrorImageJPanel_Anonymous1 {
+    this := &MirrorImageJPanel_Anonymous1{}
+    this.Thread = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MirrorImageJPanel_Anonymous1) Run() {
+            this := jself.Outer
+            _ = this
+                var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
+                if tryControl1 := func() (tryControl1 int) {
+                    defer func() {
+                        if recovered := recover(); recovered != nil {
+                            e := Java_ToError(recovered)
+                            _ = e
+                    logUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.RUN, e)
+                        }
+                    }()
+                    var imageProcessorInput *ImageProcessorInput = this.GetImageProcessorInput(); _ = imageProcessorInput
+                    var bufferedImageArray []*BufferedImage = imageProcessorInput.GetBufferedImageArray(); _ = bufferedImageArray
+                    for index := int(0); index < len(bufferedImageArray); index++ {
+                        this.Result = MirrorImageUtil_GetInstance().GetImage(bufferedImageArray[index], this.VerticleJCheckBox.IsSelected(), this.HorizontalJCheckBox.IsSelected())
+                        var file *File = imageProcessorInput.GetFiles()[index]; _ = file
+                        if this.WriteOverOriginalJRadioButton.IsSelected() {
+                        } else if this.RenameJRadioButton.IsSelected() {
+                            var filePath string = file.GetAbsolutePath(); _ = filePath
+                            var extensionIndex int = strings.Index(filePath, string(this.ImageStrings.PNG_EXTENSION)); _ = extensionIndex
+                            filePath = filePath[0:extensionIndex] + "_mirror" + this.ImageStrings.PNG_EXTENSION
+                            logUtil.PutF("Renamed File: " + filePath, this, this.CommonStrings.RUN)
+                            file = NewFile(filePath)
+                        }
+                        var isWritten bool = ImageIO_Write(func() *RenderedImage { value := any(this.Result); if value == nil { var zero *RenderedImage; return zero }; return value.(*RenderedImage) }(), this.ImageStrings.PNG, file); _ = isWritten
+                        logUtil.PutF("File: " + fmt.Sprint(file) + " Wrote: " + fmt.Sprint(isWritten), this, this.CommonStrings.RUN)
+                        this.GetParent().Repaint()
+                    }
+                    return
+                }(); tryControl1 == 1 {
+                    return
+                }
+        }
+
+// Java anonymous class body: new JPanel() { ... }
+type MirrorImageJPanel_Anonymous2 struct {
+    JPanel
+    Outer *MirrorImageJPanel
+}
+
+func NewMirrorImageJPanel_Anonymous2(outer *MirrorImageJPanel, base *JPanel) *MirrorImageJPanel_Anonymous2 {
+    this := &MirrorImageJPanel_Anonymous2{}
+    this.JPanel = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MirrorImageJPanel_Anonymous2) Paint(graphics IGraphics) {
+            this := jself.Outer
+            _ = this
+                if this.Result != nil {
+                    graphics.DrawImage(this.Result, 0, 0, this.Result.GetWidth(nil), this.Result.GetHeight(nil), nil)
+                }
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type MirrorImageJPanel_Anonymous3 struct {
+    ActionListener
+    Outer *MirrorImageJPanel
+}
+
+func NewMirrorImageJPanel_Anonymous3(outer *MirrorImageJPanel, base *ActionListener) *MirrorImageJPanel_Anonymous3 {
+    this := &MirrorImageJPanel_Anonymous3{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MirrorImageJPanel_Anonymous3) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.GenerateJButtonActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type MirrorImageJPanel_Anonymous4 struct {
+    ActionListener
+    Outer *MirrorImageJPanel
+}
+
+func NewMirrorImageJPanel_Anonymous4(outer *MirrorImageJPanel, base *ActionListener) *MirrorImageJPanel_Anonymous4 {
+    this := &MirrorImageJPanel_Anonymous4{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MirrorImageJPanel_Anonymous4) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.RenameJRadioButtonActionPerformed(evt)
+        }
 

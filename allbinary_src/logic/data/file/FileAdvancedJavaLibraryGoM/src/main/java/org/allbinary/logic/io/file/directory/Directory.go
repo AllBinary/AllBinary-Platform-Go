@@ -108,7 +108,7 @@ func (this *Directory) Create_2(directory string) bool {
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
-            var directoryFile *AbFile = FileFactory_GetInstance().GetInstance(directory); _ = directoryFile
+            var directoryFile *AbFile = FileFactory_GetInstance(directory); _ = directoryFile
             if !directoryFile.IsDirectory() {
                 PreLogUtil_Put("Creating Directories: " + directory, this, "create")
                 if !directoryFile.Mkdirs() {
@@ -121,12 +121,13 @@ func (this *Directory) Create_2(directory string) bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
 // throws Exception
 func (this *Directory) Remove_2(existingDirectory string) {
-        var existingDirectoryFile *AbFile = FileFactory_GetInstance().GetInstance(existingDirectory); _ = existingDirectoryFile
+        var existingDirectoryFile *AbFile = FileFactory_GetInstance(existingDirectory); _ = existingDirectoryFile
         if existingDirectoryFile.IsDirectory() {
             if len(existingDirectoryFile.List()) > 0 {
                 panic(errors.New(fmt.Sprint("Did not remove category: " + existingDirectory + " because files exist")))

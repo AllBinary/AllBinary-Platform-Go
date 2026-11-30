@@ -50,7 +50,7 @@ type BasicUserRole struct {
     SessionInactivityTimeout int64
 }
 
-// Implements *Serializable
+// Implements Serializable
 
 
 func (this *BasicUserRole) initFields() {

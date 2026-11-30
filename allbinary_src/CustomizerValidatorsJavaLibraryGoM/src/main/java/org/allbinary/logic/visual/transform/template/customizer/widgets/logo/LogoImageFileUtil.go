@@ -66,7 +66,7 @@ func NewLogoImageFileUtil(imageAbPath IAbPath, imageFile string) *LogoImageFileU
 
 
 // throws Exception
-func (this *LogoImageFileUtil) SaveFiles(fileItem *FileItem) {
+func (this *LogoImageFileUtil) SaveFiles(fileItem FileItem) {
         if this.FileName == "" {
             panic(errors.New(fmt.Sprint("Image File Name Was Null")))
         }

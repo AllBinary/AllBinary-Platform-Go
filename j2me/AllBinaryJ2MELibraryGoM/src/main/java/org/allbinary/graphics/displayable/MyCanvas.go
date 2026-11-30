@@ -80,7 +80,7 @@ type IMyCanvas interface {
     UnPause()
     Process()
     Paint(graphics IGraphics)
-    Draw(graphics IGraphics)
+    Draw_Java(graphics IGraphics)
     HasChild(displayable IMyCanvas) bool
     Destroy()
     SetPaused(isPaused bool)
@@ -233,7 +233,7 @@ func (this *MyCanvas) Paint(graphics IGraphics) {
 }
 
 
-func (this *MyCanvas) Draw(graphics IGraphics) {
+func (this *MyCanvas) Draw_Java(graphics IGraphics) {
 }
 
 

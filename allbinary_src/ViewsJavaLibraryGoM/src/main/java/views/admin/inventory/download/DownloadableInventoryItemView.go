@@ -63,8 +63,8 @@ type IDownloadableInventoryItemView interface {
     GetFormData()
     AddDomNodeInterfaces()
     View() string
-    ProcessFile(fileItem *FileItem)
-    Unzip(fileItem *FileItem)
+    ProcessFile(fileItem FileItem)
+    Unzip(fileItem FileItem)
     GetItemFilePath() string
     SetRequestHashMap(requestHashMap *HashMap)
     GetRequestHashMap() *HashMap
@@ -149,7 +149,7 @@ func (this *DownloadableInventoryItemView) View() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             panic(e)
@@ -162,11 +162,12 @@ func (this *DownloadableInventoryItemView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
 // throws Exception
-func (this *DownloadableInventoryItemView) ProcessFile(fileItem *FileItem) {
+func (this *DownloadableInventoryItemView) ProcessFile(fileItem FileItem) {
         var fileName string = fileItem.GetName(); _ = fileName
         var fullPath string = this.GetItemFilePath(); _ = fullPath
         var itemResourceFile *AbFile = AbFile_CreateAbFile(fullPath); _ = itemResourceFile
@@ -184,7 +185,7 @@ func (this *DownloadableInventoryItemView) ProcessFile(fileItem *FileItem) {
 
 
 // throws Exception
-func (this *DownloadableInventoryItemView) Unzip(fileItem *FileItem) {
+func (this *DownloadableInventoryItemView) Unzip(fileItem FileItem) {
         var fileName string = fileItem.GetName(); _ = fileName
         var fullPath string = this.GetItemFilePath(); _ = fullPath
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer

@@ -83,7 +83,7 @@ func NewUploadMediaSingleton() *UploadMediaSingleton {
         for index := int(0); index < len(writerFileTypes); index++ {
             this.WriterFileTypesHashMap.Put(writerFileTypes[index], RESIZABLE_MEDIA)
         }
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTPREQUEST) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().HTTPREQUEST) {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             stringBuffer.Append("Supported Media Readers: ")
             stringBuffer.Append(fmt.Sprint(this.ReaderFileTypesHashMap))
@@ -158,5 +158,6 @@ func (this *UploadMediaSingleton) IsMedia_2(mediaFileType string, aMediaType str
         } else {
             return false
         }
+    panic("unreachable")
 }
 

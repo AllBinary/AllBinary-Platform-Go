@@ -97,5 +97,6 @@ func (this *AndroidOperatingSystemFactory) GetOperatingSystemInstance() IGeneric
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

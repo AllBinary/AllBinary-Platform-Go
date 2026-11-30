@@ -78,7 +78,7 @@ func (this *OrderHistoryTag) SetOrderStatus() string {
             panic(e)
                 }
             }()
-            var anyType any = NewOrderHistoryHelperFactory().GetInstance(this.GetPropertiesHashMap(), this.PageContext); _ = anyType
+            var anyType any = OrderHistoryHelperFactory_GetInstance(this.GetPropertiesHashMap(), this.PageContext); _ = anyType
             var helperClass reflect.Type = reflect.TypeOf(anyType); _ = helperClass
             var method *Method = helperClass.GetMethod("setOrderStatus", nil); _ = method
             var result string = func() string { value := any(method.Invoke(anyType, nil)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = result
@@ -88,6 +88,7 @@ func (this *OrderHistoryTag) SetOrderStatus() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -108,7 +109,7 @@ func (this *OrderHistoryTag) DoStartTag() int {
                 if strings.Compare(this.GetCommand(), OrderHistoryData_SETSTATUS) == 0 {
                     this.GetPropertiesHashMap().Put(OrderHistoryData_STATUS, this.Status)
                     this.PageContext.GetOut().Print(this.SetOrderStatus())
-                } else if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.VIEW) == 0 {
+                } else if strings.Compare(this.GetCommand(), GLOBALS2_VIEW) == 0 {
                 } else {
                     panic(errors.New(fmt.Sprint("No Such View Command: " + this.GetCommand())))
                 }
@@ -120,5 +121,6 @@ func (this *OrderHistoryTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

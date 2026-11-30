@@ -36,7 +36,7 @@ type TempExplosionWeaponLayer struct {
 
 
 func (this *TempExplosionWeaponLayer) initFields() {
-    this.WeaponProperties = NewWeaponProperties(-1, -1, 0, 1000, int16(0))
+    this.WeaponProperties = NewWeaponProperties(-1, -1, 0, 1000, int16(Java_Int(0)))
     this.TimeDelayHelper = NewTimeDelayHelper(0)
 }
 

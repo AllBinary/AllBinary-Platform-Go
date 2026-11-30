@@ -71,7 +71,7 @@ func NewTransformInfoHttpContext_1(databaseHashMap *HashMap, propertiesHashMap *
     this := &TransformInfoHttpContext{}
         this.TransformInfoHttp = *NewTransformInfoHttp(databaseHashMap, propertiesHashMap, pageContext)
         this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             stringBuffer.Append("Database HashMap: ")
             stringBuffer.Append(fmt.Sprint(databaseHashMap))
@@ -88,7 +88,7 @@ func NewTransformInfoHttpContext_2(propertiesHashMap *HashMap, pageContext *Page
     this := &TransformInfoHttpContext{}
         this.TransformInfoHttp = *NewTransformInfoHttp(propertiesHashMap, pageContext)
         this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Properties HashMap: " + fmt.Sprint(propertiesHashMap), this, this.CommonStrings.CONSTRUCTOR)
         }
         this.SetStoreName(StringUtil_GetInstance().EMPTY_STRING)

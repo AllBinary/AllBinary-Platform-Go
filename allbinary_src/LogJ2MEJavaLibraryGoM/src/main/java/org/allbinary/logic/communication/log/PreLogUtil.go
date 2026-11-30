@@ -62,8 +62,8 @@ func PreLogUtil_Put(specialMessage string, anyType any, functionName string) {
 
 func PreLogUtil_PutOE(specialMessage string, anyType any, functionName string, exception any) {
         var className string = CommonStrings_GetInstance().EMPTY; _ = className
-        if reflect.TypeOf(anyType).String() != "" {
-            className = reflect.TypeOf(anyType).String()
+        if Java_ClassName(reflect.TypeOf(anyType)) != "" {
+            className = Java_ClassName(reflect.TypeOf(anyType))
         }
         var message string = LogFormatUtil_GetInstance().Get(className, functionName, specialMessage, exception); _ = message
         fmt.Print(PreLogUtil_LOG_SUCCESS)
@@ -84,6 +84,6 @@ func PreLogUtil_PutSE(specialMessage string, className string, functionName stri
 
 
 func PreLogUtil_GetClassName(anyType any) string {
-        return reflect.TypeOf(anyType).String()
+        return Java_ClassName(reflect.TypeOf(anyType))
 }
 

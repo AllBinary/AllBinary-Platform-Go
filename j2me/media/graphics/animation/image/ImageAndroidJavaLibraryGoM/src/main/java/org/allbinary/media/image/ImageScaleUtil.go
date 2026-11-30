@@ -118,6 +118,7 @@ func (this *ImageScaleUtil) CreateImage(imageCache IImageCache, originalImage II
             this.ScaleYBasicArrayList.Add(scaleY)
             return scaledImage
         }
+    panic("unreachable")
 }
 
 
@@ -125,7 +126,7 @@ func (this *ImageScaleUtil) CreateImage(imageCache IImageCache, originalImage II
 func (this *ImageScaleUtil) GetScaledImage(imageCache IImageCache, originalImage IImage, scaleX float32, scaleY float32, width int, height int, cached bool) IImage {
         var image IImage = NullImage_NULL_IMAGE; _ = image
         if cached {
-            image = imageCache.Get(reflect.TypeOf(this).String(), width, height)
+            image = imageCache.Get(Java_ClassName(reflect.TypeOf(this)), width, height)
         } else {
             image = imageCache.Get(this.CommonStrings.CREATE_IMAGE, width, height)
         }
@@ -137,6 +138,7 @@ func (this *ImageScaleUtil) GetScaledImage(imageCache IImageCache, originalImage
         } else {
             panic(errors.New(fmt.Sprint("Not Mutable")))
         }
+    panic("unreachable")
 }
 
 

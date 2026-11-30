@@ -94,5 +94,6 @@ func (this *WebAppUrlGlobals) GetMainPath() string {
         } else {
             panic(errors.New(fmt.Sprint("Webapp Path is not set")))
         }
+    panic("unreachable")
 }
 

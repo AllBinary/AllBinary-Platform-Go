@@ -95,57 +95,13 @@ func NewMirrorSpriteImageJPanel(imageProcessorInput *ImageProcessorInput) *Mirro
 
 
 func (this *MirrorSpriteImageJPanel) Process() {
-        /* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MirrorSpriteImageJPanel) Run() {
-                var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
-                if tryControl1 := func() (tryControl1 int) {
-                    defer func() {
-                        if recovered := recover(); recovered != nil {
-                            e := Java_ToError(recovered)
-                            _ = e
-                    logUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.RUN, e)
-                        }
-                    }()
-                    var generatedBufferedImageArray []*BufferedImage; _ = generatedBufferedImageArray
-                    var imageProcessorInput *ImageProcessorInput = this.GetImageProcessorInput(); _ = imageProcessorInput
-                    var bufferedImageArray []*BufferedImage = imageProcessorInput.GetBufferedImageArray(); _ = bufferedImageArray
-                    for index := int(0); index < len(bufferedImageArray); index++ {
-                        generatedBufferedImageArray = MirrorImageUtil_GetInstance().GetImages(bufferedImageArray[index], this.VerticleJCheckBox.IsSelected(), this.HorizontalJCheckBox.IsSelected())
-                        this.Result = BufferedImageUtil2_GetInstance().CreateSpriteImage(generatedBufferedImageArray)
-                        this.GetParent().Repaint()
-                        var file *File = imageProcessorInput.GetFiles()[index]; _ = file
-                        if !this.WriteOverOriginalJCheckBox.IsSelected() {
-                            var filePath string = file.GetAbsolutePath(); _ = filePath
-                            var extensionIndex int = strings.Index(filePath, string(this.ImageStrings.PNG_EXTENSION)); _ = extensionIndex
-                            filePath = filePath[0:extensionIndex] + "_mirror" + fmt.Sprint(this.ImageStrings.PNG_EXTENSION)
-                            logUtil.PutF("Renamed File: " + filePath, this, this.CommonStrings.RUN)
-                            file = NewFile(filePath)
-                        }
-                        var isWritten bool = ImageIO_Write(func() *RenderedImage { value := any(this.Result); if value == nil { var zero *RenderedImage; return zero }; return value.(*RenderedImage) }(), this.ImageStrings.PNG, file); _ = isWritten
-                        logUtil.PutF("File: " + fmt.Sprint(file) + " Wrote: " + fmt.Sprint(isWritten), this, this.CommonStrings.RUN)
-                    }
-                    return
-                }(); tryControl1 == 1 {
-                    return
-                }
-        }
-*/ NewThread().Start()
+        NewMirrorSpriteImageJPanel_Anonymous1(this, NewThread()).Start()
 }
 
 
 func (this *MirrorSpriteImageJPanel) InitComponents() {
         this.JLayeredPane1 = NewJLayeredPane()
-        this.JPanel1 = /* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MirrorSpriteImageJPanel) Paint(graphics IGraphics) {
-                if this.Result != nil {
-                    graphics.DrawImage(this.Result, 0, 0, this.Result.GetWidth(nil), this.Result.GetHeight(nil), nil)
-                }
-        }
-*/ NewJPanel()
+        this.JPanel1 = NewMirrorSpriteImageJPanel_Anonymous2(this, NewJPanel())
         this.JPanel2 = NewJPanel()
         this.ImageHeightIsFrameSizeJCheckBox = NewJCheckBox()
         this.HorizontalJCheckBox = NewJCheckBox()
@@ -161,13 +117,7 @@ func (this *MirrorSpriteImageJPanel) InitComponents() {
         this.ImageHeightIsFrameSizeJCheckBox.SetSelected(true)
         this.ImageHeightIsFrameSizeJCheckBox.SetText("Image Height Is Frame Size")
         this.ImageHeightIsFrameSizeJCheckBox.SetEnabled(false)
-        this.ImageHeightIsFrameSizeJCheckBox.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MirrorSpriteImageJPanel) ActionPerformed(evt *ActionEvent) {
-                this.ImageHeightIsFrameSizeJCheckBoxActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.ImageHeightIsFrameSizeJCheckBox.AddActionListener(NewMirrorSpriteImageJPanel_Anonymous3(this, NewActionListener()))
         this.HorizontalJCheckBox.SetSelected(true)
         this.HorizontalJCheckBox.SetText("Horizontal")
         this.HorizontalJCheckBox.SetEnabled(false)
@@ -175,13 +125,7 @@ func (this *MirrorSpriteImageJPanel) InitComponents() {
         this.VerticleJCheckBox.SetEnabled(false)
         this.WriteOverOriginalJCheckBox.SetText("Write Over Original")
         this.GenerateJButton.SetText("Generate")
-        this.GenerateJButton.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *MirrorSpriteImageJPanel) ActionPerformed(evt *ActionEvent) {
-                this.GenerateJButtonActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.GenerateJButton.AddActionListener(NewMirrorSpriteImageJPanel_Anonymous4(this, NewActionListener()))
         var jPanel2Layout *GroupLayout = NewGroupLayout(this.JPanel2); _ = jPanel2Layout
         this.JPanel2.SetLayout(jPanel2Layout)
         jPanel2Layout.SetHorizontalGroup(jPanel2Layout.CreateParallelGroup(org_Jdesktop.Layout.GroupLayout.LEADING).Add(jPanel2Layout.CreateSequentialGroup().AddContainerGap(org_Jdesktop.Layout.GroupLayout.DEFAULT_SIZE, Short_MAX_VALUE).Add(this.VerticleJCheckBox).AddPreferredGap(org_Jdesktop.Layout.LayoutStyle.UNRELATED).Add(this.HorizontalJCheckBox).AddPreferredGap(org_Jdesktop.Layout.LayoutStyle.RELATED).Add(this.ImageHeightIsFrameSizeJCheckBox).AddPreferredGap(org_Jdesktop.Layout.LayoutStyle.RELATED).Add(this.WriteOverOriginalJCheckBox).AddPreferredGap(org_Jdesktop.Layout.LayoutStyle.RELATED).Add(this.GenerateJButton)))
@@ -215,4 +159,112 @@ func (this *MirrorSpriteImageJPanel) GetImageProcessorInput() *ImageProcessorInp
 func (this *MirrorSpriteImageJPanel) SetImageProcessorInput(imageProcessorInput *ImageProcessorInput) {
         this.ImageProcessorInput = imageProcessorInput
 }
+
+// Java anonymous class body: new Thread() { ... }
+type MirrorSpriteImageJPanel_Anonymous1 struct {
+    Thread
+    Outer *MirrorSpriteImageJPanel
+}
+
+func NewMirrorSpriteImageJPanel_Anonymous1(outer *MirrorSpriteImageJPanel, base *Thread) *MirrorSpriteImageJPanel_Anonymous1 {
+    this := &MirrorSpriteImageJPanel_Anonymous1{}
+    this.Thread = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MirrorSpriteImageJPanel_Anonymous1) Run() {
+            this := jself.Outer
+            _ = this
+                var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
+                if tryControl1 := func() (tryControl1 int) {
+                    defer func() {
+                        if recovered := recover(); recovered != nil {
+                            e := Java_ToError(recovered)
+                            _ = e
+                    logUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.RUN, e)
+                        }
+                    }()
+                    var generatedBufferedImageArray []*BufferedImage; _ = generatedBufferedImageArray
+                    var imageProcessorInput *ImageProcessorInput = this.GetImageProcessorInput(); _ = imageProcessorInput
+                    var bufferedImageArray []*BufferedImage = imageProcessorInput.GetBufferedImageArray(); _ = bufferedImageArray
+                    for index := int(0); index < len(bufferedImageArray); index++ {
+                        generatedBufferedImageArray = MirrorImageUtil_GetInstance().GetImages(bufferedImageArray[index], this.VerticleJCheckBox.IsSelected(), this.HorizontalJCheckBox.IsSelected())
+                        this.Result = BufferedImageUtil2_GetInstance().CreateSpriteImage(generatedBufferedImageArray)
+                        this.GetParent().Repaint()
+                        var file *File = imageProcessorInput.GetFiles()[index]; _ = file
+                        if !this.WriteOverOriginalJCheckBox.IsSelected() {
+                            var filePath string = file.GetAbsolutePath(); _ = filePath
+                            var extensionIndex int = strings.Index(filePath, string(this.ImageStrings.PNG_EXTENSION)); _ = extensionIndex
+                            filePath = filePath[0:extensionIndex] + "_mirror" + this.ImageStrings.PNG_EXTENSION
+                            logUtil.PutF("Renamed File: " + filePath, this, this.CommonStrings.RUN)
+                            file = NewFile(filePath)
+                        }
+                        var isWritten bool = ImageIO_Write(func() *RenderedImage { value := any(this.Result); if value == nil { var zero *RenderedImage; return zero }; return value.(*RenderedImage) }(), this.ImageStrings.PNG, file); _ = isWritten
+                        logUtil.PutF("File: " + fmt.Sprint(file) + " Wrote: " + fmt.Sprint(isWritten), this, this.CommonStrings.RUN)
+                    }
+                    return
+                }(); tryControl1 == 1 {
+                    return
+                }
+        }
+
+// Java anonymous class body: new JPanel() { ... }
+type MirrorSpriteImageJPanel_Anonymous2 struct {
+    JPanel
+    Outer *MirrorSpriteImageJPanel
+}
+
+func NewMirrorSpriteImageJPanel_Anonymous2(outer *MirrorSpriteImageJPanel, base *JPanel) *MirrorSpriteImageJPanel_Anonymous2 {
+    this := &MirrorSpriteImageJPanel_Anonymous2{}
+    this.JPanel = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MirrorSpriteImageJPanel_Anonymous2) Paint(graphics IGraphics) {
+            this := jself.Outer
+            _ = this
+                if this.Result != nil {
+                    graphics.DrawImage(this.Result, 0, 0, this.Result.GetWidth(nil), this.Result.GetHeight(nil), nil)
+                }
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type MirrorSpriteImageJPanel_Anonymous3 struct {
+    ActionListener
+    Outer *MirrorSpriteImageJPanel
+}
+
+func NewMirrorSpriteImageJPanel_Anonymous3(outer *MirrorSpriteImageJPanel, base *ActionListener) *MirrorSpriteImageJPanel_Anonymous3 {
+    this := &MirrorSpriteImageJPanel_Anonymous3{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MirrorSpriteImageJPanel_Anonymous3) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.ImageHeightIsFrameSizeJCheckBoxActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type MirrorSpriteImageJPanel_Anonymous4 struct {
+    ActionListener
+    Outer *MirrorSpriteImageJPanel
+}
+
+func NewMirrorSpriteImageJPanel_Anonymous4(outer *MirrorSpriteImageJPanel, base *ActionListener) *MirrorSpriteImageJPanel_Anonymous4 {
+    this := &MirrorSpriteImageJPanel_Anonymous4{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *MirrorSpriteImageJPanel_Anonymous4) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.GenerateJButtonActionPerformed(evt)
+        }
 

@@ -65,7 +65,7 @@ func (this *AllBinarySpriteRotationAnimation) AllBinarySpriteRotationAnimation_(
 
 
 
-func NewAllBinarySpriteRotationAnimation(sprite *Sprite, image IImage, animationBehavior IAnimationBehavior) *AllBinarySpriteRotationAnimation {
+func NewAllBinarySpriteRotationAnimation(sprite ISprite, image IImage, animationBehavior IAnimationBehavior) *AllBinarySpriteRotationAnimation {
     this := &AllBinarySpriteRotationAnimation{}
         this.HackRotationSpriteIndexedAnimation = *NewHackRotationSpriteIndexedAnimation(sprite, image, AngleInfo_GetInstance(int16((int(AngleFactory_GetInstance().TOTAL_ANGLE) / sprite.GetRawFrameCount()))), animationBehavior)
         this.AngleInfo.AdjustAngle(this.Sprite.GetFrame())

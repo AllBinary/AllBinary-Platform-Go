@@ -82,5 +82,6 @@ func (this *AbCryptUtil) Decrypt(inputStream IInputStream, key string) []int8 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

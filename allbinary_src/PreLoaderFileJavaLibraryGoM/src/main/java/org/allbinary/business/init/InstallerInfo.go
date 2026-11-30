@@ -68,13 +68,13 @@ func NewInstallerInfo() *InstallerInfo {
 // throws Exception
 // synchronized
 func (this *InstallerInfo) Write() {
-        var FILEABPATH IAbPath = NewAbPath(URLGLOBALS_GetMainPath() + fmt.Sprint(InstallerInfo_PACKAGE), InstallerInfo_INITFILENAME); _ = FILEABPATH
+        var FILEABPATH IAbPath = NewAbPath(URLGLOBALS_GetMainPath() + InstallerInfo_PACKAGE, InstallerInfo_INITFILENAME); _ = FILEABPATH
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PRELOADERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PRELOADERERROR) {
                 this.LogUtil.PutF("Failed", this, "write")
             }
             panic(e)
@@ -98,13 +98,13 @@ func (this *InstallerInfo) Write() {
 // throws Exception
 // synchronized
 func (this *InstallerInfo) Read() {
-        var FILEABPATH IAbPath = NewAbPath(URLGLOBALS_GetMainPath() + fmt.Sprint(InstallerInfo_PACKAGE), InstallerInfo_INITFILENAME); _ = FILEABPATH
+        var FILEABPATH IAbPath = NewAbPath(URLGLOBALS_GetMainPath() + InstallerInfo_PACKAGE, InstallerInfo_INITFILENAME); _ = FILEABPATH
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PRELOADERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PRELOADERERROR) {
                 this.LogUtil.PutF("Failed", this, "read")
             }
                 }
@@ -118,7 +118,7 @@ func (this *InstallerInfo) Read() {
                 this.SetUserName(NewWeakCrypt(1).Decrypt(decryptedUserName))
                 this.SetPassword(NewWeakCrypt(2).Decrypt(decryptedPassword))
             } else {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PRELOADER) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PRELOADER) {
                     this.LogUtil.PutF("Not a File - Failed Loading: " + fmt.Sprint(FILEABPATH), this, "read")
                 }
             }
@@ -151,8 +151,8 @@ func (this *InstallerInfo) UpdateIfNeeded() {
         if !InstallerInfo_HasRead {
             InstallerInfo_HasRead = true
             this.Read()
-            if InstallerInfo_UserName == nil || InstallerInfo_Password == nil {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PRELOADER) {
+            if InstallerInfo_UserName == "" || InstallerInfo_Password == "" {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PRELOADER) {
                     this.LogUtil.PutF("Failed", this, "updateIfNeeded")
                 }
             }

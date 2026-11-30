@@ -126,17 +126,17 @@ func (this *NullGL10) GlColorMask(red bool, green bool, blue bool, alpha bool) {
 }
 
 
-func (this *NullGL10) GlColorPointer(size int, type_ int, stride int, pointer *Buffer) {
+func (this *NullGL10) GlColorPointer(size int, type_ int, stride int, pointer Buffer) {
         return
 }
 
 
-func (this *NullGL10) GlCompressedTexImage2D(target int, level int, internalformat int, width int, height int, border int, imageSize int, data *Buffer) {
+func (this *NullGL10) GlCompressedTexImage2D(target int, level int, internalformat int, width int, height int, border int, imageSize int, data Buffer) {
         return
 }
 
 
-func (this *NullGL10) GlCompressedTexSubImage2D(target int, level int, xoffset int, yoffset int, width int, height int, format int, imageSize int, data *Buffer) {
+func (this *NullGL10) GlCompressedTexSubImage2D(target int, level int, xoffset int, yoffset int, width int, height int, format int, imageSize int, data Buffer) {
         return
 }
 
@@ -215,7 +215,7 @@ func (this *NullGL10) GlDrawArrays(mode int, first int, count int) {
 }
 
 
-func (this *NullGL10) GlDrawElements(mode int, count int, type_ int, indices *Buffer) {
+func (this *NullGL10) GlDrawElements(mode int, count int, type_ int, indices Buffer) {
         return
 }
 
@@ -685,7 +685,7 @@ func (this *NullGL10) GlNormal3x(nx int, ny int, nz int) {
 }
 
 
-func (this *NullGL10) GlNormalPointer(type_ int, stride int, pointer *Buffer) {
+func (this *NullGL10) GlNormalPointer(type_ int, stride int, pointer Buffer) {
         return
 }
 
@@ -732,7 +732,7 @@ func (this *NullGL10) GlPushMatrix() {
 }
 
 
-func (this *NullGL10) GlReadPixels(x int, y int, width int, height int, format int, type_ int, pixels *Buffer) {
+func (this *NullGL10) GlReadPixels(x int, y int, width int, height int, format int, type_ int, pixels Buffer) {
         return
 }
 
@@ -791,7 +791,7 @@ func (this *NullGL10) GlStencilOp(fail int, zfail int, zpass int) {
 }
 
 
-func (this *NullGL10) GlTexCoordPointer(size int, type_ int, stride int, pointer *Buffer) {
+func (this *NullGL10) GlTexCoordPointer(size int, type_ int, stride int, pointer Buffer) {
         return
 }
 
@@ -853,7 +853,7 @@ func (this *NullGL10) GlTexEnvxv_2(target int, pname int, params *IntBuffer) {
 }
 
 
-func (this *NullGL10) GlTexImage2D(target int, level int, internalformat int, width int, height int, border int, format int, type_ int, pixels *Buffer) {
+func (this *NullGL10) GlTexImage2D(target int, level int, internalformat int, width int, height int, border int, format int, type_ int, pixels Buffer) {
         return
 }
 
@@ -867,7 +867,7 @@ func (this *NullGL10) GlTexParameterx(target int, pname int, param int) {
 }
 
 
-func (this *NullGL10) GlTexSubImage2D(target int, level int, xoffset int, yoffset int, width int, height int, format int, type_ int, pixels *Buffer) {
+func (this *NullGL10) GlTexSubImage2D(target int, level int, xoffset int, yoffset int, width int, height int, format int, type_ int, pixels Buffer) {
         return
 }
 
@@ -881,7 +881,7 @@ func (this *NullGL10) GlTranslatex(x int, y int, z int) {
 }
 
 
-func (this *NullGL10) GlVertexPointer(size int, type_ int, stride int, pointer *Buffer) {
+func (this *NullGL10) GlVertexPointer(size int, type_ int, stride int, pointer Buffer) {
         return
 }
 

@@ -54,11 +54,11 @@ func NewCssPropertiesValidationFactory() *CssPropertiesValidationFactory {
 
 
 // throws Exception
-func CssPropertiesValidationFactory_GetInstance_1(nodeList *NodeList) IBasicArrayList {
+func CssPropertiesValidationFactory_GetInstance_1(nodeList NodeList) IBasicArrayList {
         var propertiesVector IBasicArrayList = NewBasicArrayListD(); _ = propertiesVector
         for index := int(0); index < nodeList.GetLength(); index++ {
-            var node *Node = nodeList.Item(index); _ = node
-            if node.GetNodeName().CompareTo(CssPropertyData_GetInstance().NAME) == 0 {
+            var node Node = nodeList.Item(index); _ = node
+            if strings.Compare(node.GetNodeName(), CssPropertyData_GetInstance().NAME) == 0 {
                 var cssPropertyValidationInterface ValidationInterface = func() ValidationInterface { value := any(CssPropertyValidationFactory_GetInstance(node)); if value == nil { var zero ValidationInterface; return zero }; return value.(ValidationInterface) }(); _ = cssPropertyValidationInterface
                 propertiesVector.Add(cssPropertyValidationInterface)
             }
@@ -69,8 +69,8 @@ func CssPropertiesValidationFactory_GetInstance_1(nodeList *NodeList) IBasicArra
 // Java overloads of CssPropertiesValidationFactory.getInstance
 func CssPropertiesValidationFactory_GetInstance(args ...any) IBasicArrayList {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 1 && Java_IsArg[*NodeList](args[0], pass) {
-            return CssPropertiesValidationFactory_GetInstance_1(Java_Arg[*NodeList](args[0]))
+        if len(args) == 1 && Java_IsArg[NodeList](args[0], pass) {
+            return CssPropertiesValidationFactory_GetInstance_1(Java_Arg[NodeList](args[0]))
         }
         if len(args) == 1 && Java_IsArg[*HashMap](args[0], pass) {
             return CssPropertiesValidationFactory_GetInstance_2(Java_Arg[*HashMap](args[0]))

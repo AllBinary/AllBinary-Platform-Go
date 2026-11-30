@@ -68,34 +68,34 @@ func (this *NoShippingModuleView) IsValid() bool {
 }
 
 
-func (this *NoShippingModuleView) ToValidationInfoDoc() *Document {
+func (this *NoShippingModuleView) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *NoShippingModuleView) ToValidationInfoNode(document *Document) *Node {
+func (this *NoShippingModuleView) ToValidationInfoNode(document Document) Node {
         return nil
 }
 
 
-func (this *NoShippingModuleView) ToXmlDoc() *Document {
+func (this *NoShippingModuleView) ToXmlDoc() Document {
         return nil
 }
 
 
-func (this *NoShippingModuleView) ToXmlNode(document *Document) *Node {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Node) {
+func (this *NoShippingModuleView) ToXmlNode(document Document) Node {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Node) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "toXmlNode", e)
             }
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            var shippingMethodNode *Node = document.CreateElement(ShippingMethodData_NAME); _ = shippingMethodNode
+            var shippingMethodNode Node = document.CreateElement(ShippingMethodData_NAME); _ = shippingMethodNode
             shippingMethodNode.AppendChild(ModDomHelper_CreateNameValueNodes(document, ShippingMethodData_NAME, this.GetName()))
             shippingMethodNode.AppendChild(ModDomHelper_CreateNameValueNodes(document, ShippingMethodData_DESCRIPTION, this.GetDescription()))
             tryControl1, tryResult1 = 1, shippingMethodNode; return
@@ -104,15 +104,16 @@ func (this *NoShippingModuleView) ToXmlNode(document *Document) *Node {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
 func (this *NoShippingModuleView) ValidationInfo() string {
-        return nil
+        return ""
 }
 
 
 func (this *NoShippingModuleView) View() string {
-        return nil
+        return ""
 }
 

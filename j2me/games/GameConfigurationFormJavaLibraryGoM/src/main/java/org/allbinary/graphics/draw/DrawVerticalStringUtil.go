@@ -74,7 +74,7 @@ func DrawVerticalStringUtil_GetInstance() *DrawVerticalStringUtil {
 
 func (this *DrawVerticalStringUtil) UpdateMeasurement(graphics IGraphics, string_ string) {
         var openGLFeatureUtil *OpenGLFeatureUtil = OpenGLFeatureUtil_GetInstance(); _ = openGLFeatureUtil
-        var font *Font = graphics.GetFont(); _ = font
+        var font IFont = graphics.GetFont(); _ = font
         this.CharHeight = font.GetHeight()
         this.OffsetY = 0
         if J2MEUtil_IsHTML() {

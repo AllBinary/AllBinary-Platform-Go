@@ -55,7 +55,7 @@ type IGlobalsView interface {
     IHttpStoreComponentView
     GlobalsView_() *GlobalsView
     AddDomNodeInterfaces()
-    ToXmlNode(document *Document) *Node
+    ToXmlNode(document Document) Node
     View() string
 }
 
@@ -85,13 +85,13 @@ func (this *GlobalsView) AddDomNodeInterfaces() {
 
 
 // throws Exception
-func (this *GlobalsView) ToXmlNode(document *Document) *Node {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Node) {
+func (this *GlobalsView) ToXmlNode(document Document) Node {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Node) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().XSLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().XSLLOGGINGERROR) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "toXmlNode", e)
             }
             panic(e)
@@ -103,6 +103,7 @@ func (this *GlobalsView) ToXmlNode(document *Document) *Node {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -113,7 +114,7 @@ func (this *GlobalsView) View() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             panic(e)
@@ -126,5 +127,6 @@ func (this *GlobalsView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

@@ -84,7 +84,7 @@ func (this *CustomUriResolver) Resolve(href string, base string) *Source {
             stringBuffer.Append(AbPathData_GetInstance().SEPARATOR)
             stringBuffer.Append(href)
             var fileAbPath IAbPath = func() IAbPath { value := any(NewAbFilePath(fmt.Sprint(stringBuffer))); if value == nil { var zero IAbPath; return zero }; return value.(IAbPath) }(); _ = fileAbPath
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().XMLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().XMLLOGGING) {
                 stringBuffer.Delete(0, stringBuffer.Length())
                 stringBuffer.Append(this.UriResolverStrings.ATTEMPT)
                 stringBuffer.Append(href)
@@ -104,6 +104,7 @@ func (this *CustomUriResolver) Resolve(href string, base string) *Source {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

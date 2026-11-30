@@ -85,7 +85,7 @@ type IRunnableCanvas interface {
     SetCurrentThreadFake()
     ShowNotify()
     StopWaiting()
-    WaitOnNotify(wait int64)
+    WaitOnNotify_Java(wait int64)
     ProcessSleep()
     IsPausable() bool
     ProcessGameSleep(sleep int64)
@@ -152,6 +152,7 @@ func (this *RunnableCanvas) IsMainCanvas() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 
@@ -189,6 +190,7 @@ func (this *RunnableCanvas) IsRunning() bool {
             this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, this.IS_RUNNING)
             return false
         }
+    panic("unreachable")
 }
 
 
@@ -248,7 +250,7 @@ func (this *RunnableCanvas) StopWaiting() {
 
 // throws Exception
 // synchronized
-func (this *RunnableCanvas) WaitOnNotify(wait int64) {
+func (this *RunnableCanvas) WaitOnNotify_Java(wait int64) {
         if !this.Notified {
             if wait > 0 {
                 this.ThreadObjectUtil.WaitObjectFor(this, wait)

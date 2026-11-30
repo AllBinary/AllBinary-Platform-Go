@@ -83,27 +83,21 @@ func (this *RotateJDialog) InitComponents() {
         this.JLabel2 = NewJLabel()
         this.JPanel1 = NewJPanel()
         this.JButton1 = NewJButton()
-        this.SetDefaultCloseOperation(javax_Swing.WindowConstants.DISPOSE_ON_CLOSE)
+        this.SetDefaultCloseOperation(WindowConstants_DISPOSE_ON_CLOSE)
         this.AngleIncrementJTextField.SetText("36")
         this.JLabel1.SetText("Angle Increment:")
         this.TotalRotationJTextField.SetText("360")
         this.JLabel2.SetText("Total Angular Rotation:")
         this.JButton1.SetText("OK")
-        this.JButton1.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *RotateJDialog) ActionPerformed(evt *ActionEvent) {
-                this.JButton1ActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.JButton1.AddActionListener(NewRotateJDialog_Anonymous1(this, NewActionListener()))
         var jPanel1Layout *GroupLayout = NewGroupLayout(this.JPanel1); _ = jPanel1Layout
         this.JPanel1.SetLayout(jPanel1Layout)
-        jPanel1Layout.SetHorizontalGroup(jPanel1Layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGroup(jPanel1Layout.CreateSequentialGroup().AddGap(62, 62, 62).AddComponent(this.JButton1).AddContainerGap(62, Short_MAX_VALUE)))
-        jPanel1Layout.SetVerticalGroup(jPanel1Layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddComponent(this.JButton1))
+        jPanel1Layout.SetHorizontalGroup(jPanel1Layout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGroup(jPanel1Layout.CreateSequentialGroup().AddGap(62, 62, 62).AddComponent(this.JButton1).AddContainerGap(62, Short_MAX_VALUE)))
+        jPanel1Layout.SetVerticalGroup(jPanel1Layout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddComponent(this.JButton1))
         var layout *GroupLayout = NewGroupLayout(this.GetContentPane()); _ = layout
         this.GetContentPane().SetLayout(layout)
-        layout.SetHorizontalGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGroup(layout.CreateSequentialGroup().AddContainerGap().AddGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.TRAILING).AddComponent(this.JLabel1).AddComponent(this.JLabel2)).AddPreferredGap(javax_Swing.LayoutStyle.ComponentPlacement.UNRELATED).AddGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddComponent(this.TotalRotationJTextField, javax_Swing.GroupLayout.Alignment.TRAILING, javax_Swing.GroupLayout.DEFAULT_SIZE, 31, Short_MAX_VALUE).AddComponent(this.AngleIncrementJTextField, javax_Swing.GroupLayout.Alignment.TRAILING, javax_Swing.GroupLayout.PREFERRED_SIZE, 31, javax_Swing.GroupLayout.PREFERRED_SIZE)).AddContainerGap()).AddComponent(this.JPanel1, javax_Swing.GroupLayout.Alignment.TRAILING, javax_Swing.GroupLayout.DEFAULT_SIZE, javax_Swing.GroupLayout.DEFAULT_SIZE, Short_MAX_VALUE))
-        layout.SetVerticalGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGroup(layout.CreateSequentialGroup().AddContainerGap().AddGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.BASELINE).AddComponent(this.AngleIncrementJTextField, javax_Swing.GroupLayout.PREFERRED_SIZE, javax_Swing.GroupLayout.DEFAULT_SIZE, javax_Swing.GroupLayout.PREFERRED_SIZE).AddComponent(this.JLabel1)).AddPreferredGap(javax_Swing.LayoutStyle.ComponentPlacement.RELATED).AddGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.BASELINE).AddComponent(this.TotalRotationJTextField, javax_Swing.GroupLayout.PREFERRED_SIZE, javax_Swing.GroupLayout.DEFAULT_SIZE, javax_Swing.GroupLayout.PREFERRED_SIZE).AddComponent(this.JLabel2)).AddPreferredGap(javax_Swing.LayoutStyle.ComponentPlacement.RELATED, 16, Short_MAX_VALUE).AddComponent(this.JPanel1, javax_Swing.GroupLayout.PREFERRED_SIZE, javax_Swing.GroupLayout.DEFAULT_SIZE, javax_Swing.GroupLayout.PREFERRED_SIZE).AddContainerGap()))
+        layout.SetHorizontalGroup(layout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGroup(layout.CreateSequentialGroup().AddContainerGap().AddGroup(layout.CreateParallelGroup(GroupLayout_Alignment.TRAILING).AddComponent(this.JLabel1).AddComponent(this.JLabel2)).AddPreferredGap(LayoutStyle_ComponentPlacement.UNRELATED).AddGroup(layout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddComponent(this.TotalRotationJTextField, GroupLayout_Alignment.TRAILING, GroupLayout_DEFAULT_SIZE, 31, Short_MAX_VALUE).AddComponent(this.AngleIncrementJTextField, GroupLayout_Alignment.TRAILING, GroupLayout_PREFERRED_SIZE, 31, GroupLayout_PREFERRED_SIZE)).AddContainerGap()).AddComponent(this.JPanel1, GroupLayout_Alignment.TRAILING, GroupLayout_DEFAULT_SIZE, GroupLayout_DEFAULT_SIZE, Short_MAX_VALUE))
+        layout.SetVerticalGroup(layout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGroup(layout.CreateSequentialGroup().AddContainerGap().AddGroup(layout.CreateParallelGroup(GroupLayout_Alignment.BASELINE).AddComponent(this.AngleIncrementJTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE).AddComponent(this.JLabel1)).AddPreferredGap(LayoutStyle_ComponentPlacement.RELATED).AddGroup(layout.CreateParallelGroup(GroupLayout_Alignment.BASELINE).AddComponent(this.TotalRotationJTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE).AddComponent(this.JLabel2)).AddPreferredGap(LayoutStyle_ComponentPlacement.RELATED, 16, Short_MAX_VALUE).AddComponent(this.JPanel1, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE).AddContainerGap()))
         this.Pack()
 }
 
@@ -130,20 +124,57 @@ func (this *RotateJDialog) JButton1ActionPerformed(evt *ActionEvent) {
 
 
 func RotateJDialog_Main(args []string) {
-        java_Awt.EventQueue.InvokeLater(/* Java anonymous class body: implement it as a named type
-            
+        EventQueue_InvokeLater(NewRotateJDialog_Anonymous2(NewARunnable()))
+}
 
-        func (this *RotateJDialog) Run() {
+// Java anonymous class body: new ActionListener() { ... }
+type RotateJDialog_Anonymous1 struct {
+    ActionListener
+    Outer *RotateJDialog
+}
+
+func NewRotateJDialog_Anonymous1(outer *RotateJDialog, base *ActionListener) *RotateJDialog_Anonymous1 {
+    this := &RotateJDialog_Anonymous1{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *RotateJDialog_Anonymous1) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.JButton1ActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ARunnable() { ... }
+type RotateJDialog_Anonymous2 struct {
+    ARunnable
+}
+
+func NewRotateJDialog_Anonymous2(base *ARunnable) *RotateJDialog_Anonymous2 {
+    this := &RotateJDialog_Anonymous2{}
+    this.ARunnable = *base
+    return this
+}
+
+        func (this *RotateJDialog_Anonymous2) Run() {
                 var dialog *RotateJDialog = NewRotateJDialog(NewJFrame(), true); _ = dialog
-                dialog.AddWindowListener(/* Java anonymous class body: implement it as a named type
-                    
-
-                func (this *RotateJDialog) WindowClosing(e *WindowEvent) {
-                        os.Exit(0)
-                }
-* / NewWindowAdapter())
+                dialog.AddWindowListener(NewRotateJDialog_Anonymous3(NewWindowAdapter()))
                 dialog.SetVisible(true)
         }
-*/ NewARunnable())
+
+// Java anonymous class body: new WindowAdapter() { ... }
+type RotateJDialog_Anonymous3 struct {
+    WindowAdapter
 }
+
+func NewRotateJDialog_Anonymous3(base *WindowAdapter) *RotateJDialog_Anonymous3 {
+    this := &RotateJDialog_Anonymous3{}
+    this.WindowAdapter = *base
+    return this
+}
+
+                func (this *RotateJDialog_Anonymous3) WindowClosing(e *WindowEvent) {
+                        os.Exit(0)
+                }
 

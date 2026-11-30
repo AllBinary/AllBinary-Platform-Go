@@ -131,8 +131,8 @@ func (this *Initializer) initFields() {
 // Java overloads of new Initializer
 func NewInitializer(args ...any) *Initializer {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 1 && Java_IsArg[interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] }](args[0], pass) {
-            return NewInitializer_1(Java_Arg[interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] }](args[0]))
+        if len(args) == 1 && Java_IsArg[interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }](args[0], pass) {
+            return NewInitializer_1(Java_Arg[interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }](args[0]))
         }
         if len(args) == 1 && Java_IsArg[*HashMap](args[0], pass) {
             return NewInitializer_2(Java_Arg[*HashMap](args[0]))
@@ -140,7 +140,7 @@ func NewInitializer(args ...any) *Initializer {
     }
     panic("No Java overload of new Initializer for the arguments")
 }
-func NewInitializer_1(map_ interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] }) *Initializer {
+func NewInitializer_1(map_ interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }) *Initializer {
     this := &Initializer{}
     this.initFields()
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
@@ -230,20 +230,21 @@ func (this *Initializer) IsJdbcDriverValid(jdbcDriverClassPathString string) boo
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PRELOADERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PRELOADERERROR) {
                 var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
                 this.LogUtil.Put(commonStrings.EXCEPTION, this, commonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
-            Class_ForName(jdbcDriverClassPathString).NewInstance()
+            Java_ClassNewInstance(Class_ForName(jdbcDriverClassPathString))
             tryControl1, tryResult1 = 1, true; return
             return
         }(); tryControl1 == 1 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

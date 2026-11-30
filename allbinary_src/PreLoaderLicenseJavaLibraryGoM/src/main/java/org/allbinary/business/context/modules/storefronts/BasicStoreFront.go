@@ -166,13 +166,13 @@ func NewBasicStoreFront_2(storeHashMap *HashMap) *BasicStoreFront {
 
 
 func (this *BasicStoreFront) GetTestHtmlPath() string {
-        return fmt.Sprint(org_Allbinary.Globals.URLGLOBALS.GetTestHtmlPath()) + this.GetCurrentHostNamePath()
+        return URLGLOBALS_GetTestHtmlPath() + this.GetCurrentHostNamePath()
 }
 
 
 func (this *BasicStoreFront) GetCurrentHostName() string {
-        var location string = nil; _ = location
-        if org_Allbinary.Globals.URLGLOBALS.IsTestingMode() {
+        var location string = ""; _ = location
+        if URLGLOBALS_IsTestingMode() {
             location = this.GetTestHostName()
         } else {
             location = this.GetHostName()
@@ -182,8 +182,8 @@ func (this *BasicStoreFront) GetCurrentHostName() string {
 
 
 func (this *BasicStoreFront) GetCurrentHostNamePath() string {
-        var location string = nil; _ = location
-        if org_Allbinary.Globals.URLGLOBALS.IsTestingMode() {
+        var location string = ""; _ = location
+        if URLGLOBALS_IsTestingMode() {
             location = this.GetTestHostNamePath()
         } else {
             location = this.GetHostNamePath()
@@ -193,8 +193,8 @@ func (this *BasicStoreFront) GetCurrentHostNamePath() string {
 
 
 func (this *BasicStoreFront) GetCurrentHomeHostName() string {
-        var location string = nil; _ = location
-        if org_Allbinary.Globals.URLGLOBALS.IsTestingMode() {
+        var location string = ""; _ = location
+        if URLGLOBALS_IsTestingMode() {
             location = this.GetTestHomeHostName()
         } else {
             location = this.GetHomeHostName()
@@ -204,8 +204,8 @@ func (this *BasicStoreFront) GetCurrentHomeHostName() string {
 
 
 func (this *BasicStoreFront) GetCurrentHomeHostNamePath() string {
-        var location string = nil; _ = location
-        if org_Allbinary.Globals.URLGLOBALS.IsTestingMode() {
+        var location string = ""; _ = location
+        if URLGLOBALS_IsTestingMode() {
             location = this.GetTestHomeHostNamePath()
         } else {
             location = this.GetHomeHostNamePath()
@@ -302,6 +302,7 @@ func (this *BasicStoreFront) GetSubStores() IBasicArrayList {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

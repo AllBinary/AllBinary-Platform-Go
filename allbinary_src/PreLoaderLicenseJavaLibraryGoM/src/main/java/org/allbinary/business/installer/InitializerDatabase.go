@@ -75,8 +75,8 @@ func (this *InitializerDatabase) initFields() {
 // Java overloads of new InitializerDatabase
 func NewInitializerDatabase(args ...any) *InitializerDatabase {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 2 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] }](args[1], pass) {
-            return NewInitializerDatabase_1(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] }](args[1]))
+        if len(args) == 2 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }](args[1], pass) {
+            return NewInitializerDatabase_1(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }](args[1]))
         }
         if len(args) == 2 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[*HashMap](args[1], pass) {
             return NewInitializerDatabase_2(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[*HashMap](args[1]))
@@ -84,7 +84,7 @@ func NewInitializerDatabase(args ...any) *InitializerDatabase {
     }
     panic("No Java overload of new InitializerDatabase for the arguments")
 }
-func NewInitializerDatabase_1(abeClientInformation AbeClientInformationInterface, map_ interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] }) *InitializerDatabase {
+func NewInitializerDatabase_1(abeClientInformation AbeClientInformationInterface, map_ interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }) *InitializerDatabase {
     this := &InitializerDatabase{}
     this.initFields()
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
@@ -155,20 +155,21 @@ func (this *InitializerDatabase) IsJdbcDriverValid(jdbcDriverClassPathString str
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PRELOADERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PRELOADERERROR) {
                 var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
                 this.LogUtil.Put(commonStrings.EXCEPTION, this, commonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
-            Class_ForName(jdbcDriverClassPathString).NewInstance()
+            Java_ClassNewInstance(Class_ForName(jdbcDriverClassPathString))
             tryControl1, tryResult1 = 1, true; return
             return
         }(); tryControl1 == 1 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -236,6 +237,7 @@ func (this *InitializerDatabase) CreateUsers() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -256,6 +258,7 @@ func (this *InitializerDatabase) CreateDatabases() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -276,6 +279,7 @@ func (this *InitializerDatabase) CreateTables() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

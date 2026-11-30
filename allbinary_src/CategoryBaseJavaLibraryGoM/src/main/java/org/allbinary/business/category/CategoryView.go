@@ -53,7 +53,7 @@ type CategoryView struct {
 type ICategoryView interface {
     CategoryView_() *CategoryView
     GetCategoryInterface() CategoryInterface
-    ToXmlNode(document *Document) *Node
+    ToXmlNode(document Document) Node
 }
 
 func (this *CategoryView) CategoryView_() *CategoryView {
@@ -81,10 +81,10 @@ func (this *CategoryView) GetCategoryInterface() CategoryInterface {
 
 
 // throws Exception
-func (this *CategoryView) ToXmlNode(document *Document) *Node {
-        var node *Node = document.CreateElement(CategoryData_GetInstance().NAME); _ = node
+func (this *CategoryView) ToXmlNode(document Document) Node {
+        var node Node = document.CreateElement(CategoryData_GetInstance().NAME); _ = node
         var childCategoryVector IBasicArrayList = this.CategoryInterface.GetChildNodes(); _ = childCategoryVector
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().CATEGORY) {
             this.LogUtil.PutF("Number Of Children: " + fmt.Sprint(childCategoryVector.Size()), this, "toXmlNode")
         }
         var size int = childCategoryVector.Size(); _ = size
@@ -100,7 +100,7 @@ func (this *CategoryView) ToXmlNode(document *Document) *Node {
                 var isImpl string = InterfaceUtil_ViewAll(reflect.TypeOf(anyType), CommonSeps_GetInstance().NEW_LINE); _ = isImpl
                 panic(errors.New(fmt.Sprint("CategoryView found unknown object.\n" + "Show Testing:" + isImpl)))
             }
-            var childCategoryNode *Node = NewCategoryPropertiesView(categoryPropertiesInterface).ToXmlNode(document); _ = childCategoryNode
+            var childCategoryNode Node = NewCategoryPropertiesView(categoryPropertiesInterface).ToXmlNode(document); _ = childCategoryNode
             node.AppendChild(childCategoryNode)
         }
         return node

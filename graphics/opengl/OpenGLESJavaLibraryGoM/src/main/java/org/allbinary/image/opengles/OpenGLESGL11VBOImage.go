@@ -107,12 +107,12 @@ func (this *OpenGLESGL11VBOImage) DrawRegion(gl GL10, viewHeight int, x_src floa
         this.RegionRectangleFloatArray[6] = float32(x)
         this.RegionRectangleFloatArray[9] = this.RegionRectangleFloatArray[3]
         this.RegionRectangleFloatArray[10] = this.RegionRectangleFloatArray[7]
-        this.RegionTextureRectangleFloatArray[0] = x_src / float32(this.GetWidth())
-        this.RegionTextureRectangleFloatArray[1] = (y_src + height) / float32(this.GetHeight())
-        this.RegionTextureRectangleFloatArray[2] = (x_src + width) / float32(this.GetWidth())
+        this.RegionTextureRectangleFloatArray[0] = x_src / this.GetWidth()
+        this.RegionTextureRectangleFloatArray[1] = (y_src + height) / this.GetHeight()
+        this.RegionTextureRectangleFloatArray[2] = (x_src + width) / this.GetWidth()
         this.RegionTextureRectangleFloatArray[3] = this.RegionTextureRectangleFloatArray[1]
         this.RegionTextureRectangleFloatArray[4] = this.RegionTextureRectangleFloatArray[0]
-        this.RegionTextureRectangleFloatArray[5] = y_src / float32(this.GetHeight())
+        this.RegionTextureRectangleFloatArray[5] = y_src / this.GetHeight()
         this.RegionTextureRectangleFloatArray[6] = this.RegionTextureRectangleFloatArray[2]
         this.RegionTextureRectangleFloatArray[7] = this.RegionTextureRectangleFloatArray[5]
         this.GlUtil.Position(this.RegionRectangleVertexFloatBuffer, 0)
@@ -133,7 +133,7 @@ func (this *OpenGLESGL11VBOImage) DrawRegion(gl GL10, viewHeight int, x_src floa
 func (this *OpenGLESGL11VBOImage) Draw(gl GL10, x int, y int, z int) {
         this.RegionRectangleFloatArray[0] = float32(x)
         this.RegionRectangleFloatArray[7] = float32((DisplayInfoSingleton_GetInstance().GetLastHeight() - y))
-        this.RegionRectangleFloatArray[1] = this.RegionRectangleFloatArray[7] - float32(this.GetHeight())
+        this.RegionRectangleFloatArray[1] = this.RegionRectangleFloatArray[7] - this.GetHeight()
         this.RegionRectangleFloatArray[3] = float32((x + this.GetWidth()))
         this.RegionRectangleFloatArray[4] = this.RegionRectangleFloatArray[1]
         this.RegionRectangleFloatArray[6] = float32(x)

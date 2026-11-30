@@ -55,7 +55,7 @@ type ITitleBodyCustomizerView interface {
     IHttpStoreComponentView
     TitleBodyCustomizerView_() *TitleBodyCustomizerView
     AddDomNodeInterfaces()
-    ToXmlNode(document *Document) *Node
+    ToXmlNode(document Document) Node
     View() string
 }
 
@@ -87,7 +87,7 @@ func (this *TitleBodyCustomizerView) AddDomNodeInterfaces() {
 
 
 // throws Exception
-func (this *TitleBodyCustomizerView) ToXmlNode(document *Document) *Node {
+func (this *TitleBodyCustomizerView) ToXmlNode(document Document) Node {
         var pageName string = TransformTemplateCustomizerUtil_GetInstance().GetPageNameHack(this.GetTransformInfoInterface().GetName(), this.GetWeblisketSession().GetStoreName()); _ = pageName
         if StringValidationUtil_GetInstance().IsEmpty(pageName) {
             pageName = TitleBodyCustomizerView_NAME
@@ -103,7 +103,7 @@ func (this *TitleBodyCustomizerView) View() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             panic(e)
@@ -117,5 +117,6 @@ func (this *TitleBodyCustomizerView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

@@ -163,7 +163,7 @@ func (this *GameCommandCanvas) UpdateMeasurement(graphics IGraphics) {
             this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CanvasStrings.ON_DISPLAY_CHANGE_EVENT, e)
                 }
             }()
-            var font *Font = graphics.GetFont(); _ = font
+            var font IFont = graphics.GetFont(); _ = font
             this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.CommonStrings.START).Append(this.CanvasStrings.FD_WIDTH).Appendint(MyFontProcessor_DefaultCharWidth(font)).Append(this.CanvasStrings.FD_HEIGHT).Appendint(font.GetHeight())), this, this.CanvasStrings.UPDATE_MEASUREMENT)
             this.FontHeight = font.GetHeight()
             var rectangle *Rectangle = this.CreateRectangle(this.MenuForm.Size()); _ = rectangle

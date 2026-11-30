@@ -44,25 +44,25 @@ func PathParser_Tokenize(d string) []string {
         for i := int(0); i < len(d); i++ {
             var c rune = rune(d[i]); _ = c
             if c == ' ' || c == ',' || c == '\t' || c == '\n' || c == '\r' {
-                if sb.Len() > 0 {
+                if Java_StringBuilderLength(sb) > 0 {
                     tokens.Add(sb.String())
-                    sb.SetLength(0)
+                    Java_StringBuilderSetLength(sb, 0)
                 }
             } else if c == 'M' || c == 'm' || c == 'L' || c == 'l' || c == 'V' || c == 'v' || c == 'C' || c == 'c' || c == 'Z' || c == 'z' {
-                if sb.Len() > 0 {
+                if Java_StringBuilderLength(sb) > 0 {
                     tokens.Add(sb.String())
-                    sb.SetLength(0)
+                    Java_StringBuilderSetLength(sb, 0)
                 }
                 tokens.Add(fmt.Sprint(c))
             } else {
-                sb.Append(c)
+                Java_StringBuilderAppend(sb, c)
             }
         }
-        if sb.Len() > 0 {
+        if Java_StringBuilderLength(sb) > 0 {
             tokens.Add(sb.String())
         }
         var res []string = make([]string, tokens.Size()); _ = res
-        tokens.ToArrayType(res)
+        Java_CopyAnyInto(res, tokens.ToArrayType(Java_ToAnySlice(res)))
         return res
 }
 

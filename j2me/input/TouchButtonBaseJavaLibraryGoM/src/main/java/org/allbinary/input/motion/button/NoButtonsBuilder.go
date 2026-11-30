@@ -78,5 +78,6 @@ func (this *NoButtonsBuilder) GetList() IBasicArrayList {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

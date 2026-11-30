@@ -28,12 +28,29 @@ var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
 
+func init() { Java_RegisterClassName(reflect.TypeOf((*EclipseResource)(nil)).Elem(), "org.eclipse.swt.graphics.Resource") }
+
+func init() { Java_RegisterClassConstructor(reflect.TypeOf((*EclipseResource)(nil)).Elem(), func() any { return NewEclipseResource() }) }
+
 type EclipseResource struct {
+    JavaSelf any
+}
+
+// The Java class EclipseResource has subclasses so its variables are this interface
+type IEclipseResource interface {
+    EclipseResource_() *EclipseResource
+    Dispose()
+    IsDisposed() bool
+}
+
+func (this *EclipseResource) EclipseResource_() *EclipseResource {
+    return this
 }
 
 
 func NewEclipseResource() *EclipseResource {
-    this := &EclipseResource{}
+    this, jfresh := JavaConstructTarget[EclipseResource]()
+    if jfresh { this.JavaSelf = this }
     return this
 }
 

@@ -104,7 +104,7 @@ func (this *LicenseServerInitFileUtil) Write() {
             fileOutputStream = fileStreamFactory.GetFileOutputStreamInstance(StringUtil_GetInstance().EMPTY_STRING, filePath)
             var b int; _ = b
             var index int = 0; _ = index
-            for true {
+            for {
                 b = inputStream.Read()
                 if b == -1 {
                     break

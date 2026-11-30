@@ -114,6 +114,7 @@ func (this *ReloadTechnology) IsUpgradeable() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

@@ -53,7 +53,13 @@ func (this *BasicPaymentTypeUtil) initFields() {
 }
 
 
-func init() {
+func init() { BasicPaymentTypeUtil_StaticBlock1() }
+
+var BasicPaymentTypeUtil_StaticBlock1Done bool
+
+func BasicPaymentTypeUtil_StaticBlock1() {
+    if BasicPaymentTypeUtil_StaticBlock1Done { return }
+    BasicPaymentTypeUtil_StaticBlock1Done = true
 }
 
 

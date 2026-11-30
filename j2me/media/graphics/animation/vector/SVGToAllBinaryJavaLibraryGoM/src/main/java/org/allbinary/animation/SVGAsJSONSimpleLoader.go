@@ -115,7 +115,7 @@ func (this *SVGAsJSONSimpleLoader) Load(svgAsJson string) [][]int {
             }()
             var root *JSONObject = NewJSONObject(svgAsJson); _ = root
             var svgValue any = root.Opt(this.KEY_SVG); _ = svgValue
-            var svg *JSONObject = func() any { if svgValue == nil { return root }; return this.AsObject(svgValue, this.KEY_SVG) }(); _ = svg
+            var svg *JSONObject = func() *JSONObject { if svgValue == nil { return root }; return this.AsObject(svgValue, this.KEY_SVG) }(); _ = svg
             var pointVector IBasicArrayList = NewBasicArrayListD(); _ = pointVector
             var objectArray []any = svg.KeysAsArray(); _ = objectArray
             var size int = len(objectArray); _ = size
@@ -136,6 +136,7 @@ func (this *SVGAsJSONSimpleLoader) Load(svgAsJson string) [][]int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -180,9 +181,9 @@ func (this *SVGAsJSONSimpleLoader) AddCircle(pointVector IBasicArrayList, circle
         var cy int = this.ReadInt(circle, this.KEY_CY); _ = cy
         var radius int = this.ReadInt(circle, this.KEY_R); _ = radius
         for index := int(0); index <= this.CIRCLE_SEGMENTS; index++ {
-            var angle float64 = (Math_PI * 2.0 * index) / this.CIRCLE_SEGMENTS; _ = angle
-            var x int = int(int64(math.Floor(float64(cx + (math.Cos(angle) * radius)) + 0.5))); _ = x
-            var y int = int(int64(math.Floor(float64(cy + (math.Sin(angle) * radius)) + 0.5))); _ = y
+            var angle float64 = (Math_PI * 2.0 * float64(index)) / float64(this.CIRCLE_SEGMENTS); _ = angle
+            var x int = int(int64(math.Floor(float64(float64(cx) + (math.Cos(float64(angle)) * float64(radius))) + 0.5))); _ = x
+            var y int = int(int64(math.Floor(float64(float64(cy) + (math.Sin(float64(angle)) * float64(radius))) + 0.5))); _ = y
             this.AddPoint(pointVector, x, y)
         }
         this.AddSeparator(pointVector)
@@ -259,8 +260,8 @@ func (this *SVGAsJSONSimpleLoader) ReadInt_2(anyType *JSONObject, key string, de
 
 
 func (this *SVGAsJSONSimpleLoader) ToInt(value any, key string) int {
-        if func() bool { _, ok := any(value).(*Number); return ok }() {
-            return int(int64(math.Floor(float64(float64((func() *Number { value := any(value); if value == nil { var zero *Number; return zero }; return value.(*Number) }()))) + 0.5)))
+        if Java_IsNumber(value) {
+            return int(int64(math.Floor(float64(Java_NumberDoubleValue((func() any { value := any(value); if value == nil { var zero any; return zero }; return value.(any) }()))) + 0.5)))
         }
         if func() bool { _, ok := any(value).(string); return ok }() {
             return int(int64(math.Floor(float64(Java_ParseDouble(func() string { value := any(value); if value == nil { var zero string; return zero }; return value.(string) }())) + 0.5)))

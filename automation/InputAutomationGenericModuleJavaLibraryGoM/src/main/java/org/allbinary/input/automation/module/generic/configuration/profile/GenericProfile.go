@@ -63,8 +63,8 @@ func (this *GenericProfile) initFields() {
 // Java overloads of new GenericProfile
 func NewGenericProfile(args ...any) *GenericProfile {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewGenericProfile_1(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewGenericProfile_1(Java_Arg[Node](args[0]))
         }
         if len(args) == 1 && Java_IsArg[string](args[0], pass) {
             return NewGenericProfile_2(Java_Arg[string](args[0]))
@@ -72,16 +72,16 @@ func NewGenericProfile(args ...any) *GenericProfile {
     }
     panic("No Java overload of new GenericProfile for the arguments")
 }
-func NewGenericProfile_1(node *Node) *GenericProfile {
+func NewGenericProfile_1(node Node) *GenericProfile {
     this := &GenericProfile{}
     this.initFields()
         this.SetName(DomNodeHelper_GetTextNodeValue(node))
         this.Vector = NewBasicArrayListD()
-        var nodeList *NodeList = node.GetChildNodes(); _ = nodeList
+        var nodeList NodeList = node.GetChildNodes(); _ = nodeList
         this.LogUtil.PutF("Name: " + this.GetName() + " Child Nodes: " + fmt.Sprint(nodeList.GetLength()), this, "Contructor")
         for index := int(0); index < nodeList.GetLength(); index++ {
-            var profileNode *Node = nodeList.Item(index); _ = profileNode
-            if profileNode.GetNodeName().CompareTo(GenericProfileDataWorkerData_NAME) == 0 {
+            var profileNode Node = nodeList.Item(index); _ = profileNode
+            if strings.Compare(profileNode.GetNodeName(), GenericProfileDataWorkerData_NAME) == 0 {
                 var genericProfileDataWorkerType IGenericProfileDataWorkerType = GenericProfileDataWorkerType_GetInstance(profileNode); _ = genericProfileDataWorkerType
                 this.LogUtil.PutF("Adding GenericProfileDataWorkerType: " + fmt.Sprint(genericProfileDataWorkerType), this, "Contructor")
                 this.Vector.Add(genericProfileDataWorkerType)
@@ -118,8 +118,8 @@ func (this *GenericProfile) Remove(genericProfileDataWorkerType IGenericProfileD
 
 
 // throws Exception
-func (this *GenericProfile) ToXmlNode(document *Document) *Node {
-        var node *Node = ModDomHelper_CreateTextNode(document, GenericProfileData_NAME, this.Name); _ = node
+func (this *GenericProfile) ToXmlNode(document Document) Node {
+        var node Node = ModDomHelper_CreateTextNode(document, GenericProfileData_NAME, this.Name); _ = node
         var size int = this.Vector.Size(); _ = size
         for index := int(0); index < size; index++ {
             var genericProfileDataWorkerType IGenericProfileDataWorkerType = func() IGenericProfileDataWorkerType { value := any(this.Vector.Get(index)); if value == nil { var zero IGenericProfileDataWorkerType; return zero }; return value.(IGenericProfileDataWorkerType) }(); _ = genericProfileDataWorkerType

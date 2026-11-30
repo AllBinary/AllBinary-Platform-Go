@@ -105,6 +105,7 @@ func (this *PCComponentFactory) GetInstance(component string, componentData stri
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

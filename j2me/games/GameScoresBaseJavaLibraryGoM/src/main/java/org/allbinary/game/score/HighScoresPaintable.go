@@ -74,7 +74,7 @@ func NewHighScoresPaintable() *HighScoresPaintable {
 
 
 func (this *HighScoresPaintable) UpdateMeasurement(graphics IGraphics) {
-        var font *Font = graphics.GetFont(); _ = font
+        var font IFont = graphics.GetFont(); _ = font
         this.CharHeight = font.GetHeight()
         this.MyFontProcessor = MyFontProcessor_GetInstance()
 }

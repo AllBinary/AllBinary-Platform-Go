@@ -90,7 +90,7 @@ func NewUserEmailEventsConfiguration_2(hashMap *HashMap) *UserEmailEventsConfigu
 
 func (this *UserEmailEventsConfiguration) Init() {
         this.EmailEventHashMap = StdUtil_GetInstance().CreateHashMap()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
             this.LogUtil.PutF(this.CommonStrings.CONSTRUCTOR, this, " Constructor")
         }
 }
@@ -102,7 +102,7 @@ func (this *UserEmailEventsConfiguration) GetEventConfigurationHashMap() *HashMa
 
 
 func (this *UserEmailEventsConfiguration) AddUserEmailEventConfiguration(userEmailEventConfigurationInterface UserEmailEventConfigurationInterface) {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
             this.LogUtil.PutF("Adding: " + userEmailEventConfigurationInterface.Log(), this, "addUserEmailEventConfiguration")
         }
         this.EmailEventHashMap.Put(userEmailEventConfigurationInterface.GetName(), userEmailEventConfigurationInterface)

@@ -296,7 +296,7 @@ func (this *GameMidlet) StartApp() {
                 this.SetDemo()
             } else {
                 this.LogUtil.PutF("GameCanvasRunnableInterface is available", this, START_APP)
-                if gameCanvasRunnableInterface == this.GetCurrentDisplayable() {
+                if any(gameCanvasRunnableInterface) == any(this.GetCurrentDisplayable()) {
                     this.UnPauseAppBackground(false)
                 } else {
                     this.LogUtil.PutF("GameCanvasRunnableInterface is not current displayable", this, START_APP)
@@ -335,7 +335,7 @@ func (this *GameMidlet) CommandAction(command ICommand, displayable IDisplayable
             var allbinaryGameCanvasRunnableInterface GameCanvasRunnableInterface = this.AllbinaryGameCanvasRunnableInterface; _ = allbinaryGameCanvasRunnableInterface
             var gameCanvasRunnableInterface any = allbinaryGameCanvasRunnableInterface; _ = gameCanvasRunnableInterface
             if command == gameCommandsFactory.SHOW_GAME_CANVAS {
-                if this.GetDisplay().GetCurrent() != gameCanvasRunnableInterface && allbinaryGameCanvasRunnableInterface.GetType() != NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLE.GetType() {
+                if any(this.GetDisplay().GetCurrent()) != any(gameCanvasRunnableInterface) && allbinaryGameCanvasRunnableInterface.GetType() != NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLE.GetType() {
                     this.SetDisplay(func() IDisplayable { value := any(gameCanvasRunnableInterface); if value == nil { var zero IDisplayable; return zero }; return value.(IDisplayable) }())
                 }
                 this.UnPauseAppBackground(false)
@@ -703,8 +703,8 @@ func (this *GameMidlet) IsDemoLoading() bool {
             return false
         }
         var displayable IDisplayable = this.GetDisplay().GetCurrent(); _ = displayable
-        if func() bool { _, ok := any(displayable).(*DemoCanvas); return ok }() {
-            var demoCanvas *DemoCanvas = func() *DemoCanvas { value := any(displayable); if value == nil { var zero *DemoCanvas; return zero }; return value.(*DemoCanvas) }(); _ = demoCanvas
+        if func() bool { _, ok := any(displayable).(IDemoCanvas); return ok }() {
+            var demoCanvas IDemoCanvas = func() IDemoCanvas { value := any(displayable); if value == nil { var zero IDemoCanvas; return zero }; return value.(IDemoCanvas) }(); _ = demoCanvas
             if demoCanvas.IsDemoLoading() {
                 return true
             }

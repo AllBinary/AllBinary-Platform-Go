@@ -63,9 +63,9 @@ func NewStoreFrontUsersStatisticsView(storeFrontUsersStatisticsInterface StoreFr
 
 
 // throws Exception
-func (this *StoreFrontUsersStatisticsView) ToXmlNode(document *Document) *Node {
+func (this *StoreFrontUsersStatisticsView) ToXmlNode(document Document) Node {
         var hashMap *HashMap = this.StoreFrontUsersStatisticsInterface.ToHashMap(); _ = hashMap
-        var node *Node = ModDomHelper_CreateNameValueNodes(document, StoreFrontUsersStatisticsData_GetInstance().NAME, hashMap); _ = node
+        var node Node = ModDomHelper_CreateNameValueNodes(document, StoreFrontUsersStatisticsData_GetInstance().NAME, hashMap); _ = node
         return node
 }
 

@@ -88,6 +88,7 @@ func (this *AllBinaryHTMLImageRotationAnimationFactory) GetInstance(instanceId i
         } else {
             return NewAllBinaryHTMLImageRotationAnimation(scaledImage, copyOfScaledImage, AngleInfo_GetInstance(this.AngleIncrement), AngleFactory_GetInstance().TOTAL_ANGLE, this.AnimationBehaviorFactory.GetOrCreateInstance())
         }
+    panic("unreachable")
 }
 
 

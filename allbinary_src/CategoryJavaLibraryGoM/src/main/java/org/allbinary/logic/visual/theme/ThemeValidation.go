@@ -81,8 +81,8 @@ func NewThemeValidation(args ...any) *ThemeValidation {
         if len(args) == 2 && Java_IsArg[TransformInfoInterface](args[0], pass) && Java_IsArg[*HashMap](args[1], pass) {
             return NewThemeValidation_2(Java_Arg[TransformInfoInterface](args[0]), Java_Arg[*HashMap](args[1]))
         }
-        if len(args) == 2 && Java_IsArg[StoreThemeCategoryInterface](args[0], pass) && Java_IsArg[*Node](args[1], pass) {
-            return NewThemeValidation_3(Java_Arg[StoreThemeCategoryInterface](args[0]), Java_Arg[*Node](args[1]))
+        if len(args) == 2 && Java_IsArg[StoreThemeCategoryInterface](args[0], pass) && Java_IsArg[Node](args[1], pass) {
+            return NewThemeValidation_3(Java_Arg[StoreThemeCategoryInterface](args[0]), Java_Arg[Node](args[1]))
         }
     }
     panic("No Java overload of new ThemeValidation for the arguments")
@@ -110,7 +110,7 @@ func NewThemeValidation_2(transformInfoInterface TransformInfoInterface, hashMap
         var pathUtil *PathUtil = PathUtil_GetInstance(); _ = pathUtil
         this.CategoryAbPath = pathUtil.RemoveNameFromPath(fmt.Sprint(categoryThemeAbPath))
         this.ThemeName = pathData.GetNameFromPath(fmt.Sprint(categoryThemeAbPath))
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             stringBuffer.Append("CategoryThemePath: ")
             stringBuffer.Append(fmt.Sprint(categoryThemeAbPath))
@@ -125,16 +125,16 @@ func NewThemeValidation_2(transformInfoInterface TransformInfoInterface, hashMap
 }
 
 
-func NewThemeValidation_3(storeThemeCategoryInterface StoreThemeCategoryInterface, node *Node) *ThemeValidation {
+func NewThemeValidation_3(storeThemeCategoryInterface StoreThemeCategoryInterface, node Node) *ThemeValidation {
     this := &ThemeValidation{}
     this.initFields()
         this.TransformInfoInterface = storeThemeCategoryInterface.GetTransformInfoInterface()
         this.CategoryAbPath = storeThemeCategoryInterface.GetPath()
-        var themeNameNode *Node = DomSearchHelper_GetNode(ThemeData_GetInstance().NAME, node.GetChildNodes()); _ = themeNameNode
-        var valueNode *Node = DomSearchHelper_GetNode(DomData_VALUE, themeNameNode.GetChildNodes()); _ = valueNode
+        var themeNameNode Node = DomSearchHelper_GetNode(ThemeData_GetInstance().NAME, node.GetChildNodes()); _ = themeNameNode
+        var valueNode Node = DomSearchHelper_GetNode(DomData_VALUE, themeNameNode.GetChildNodes()); _ = valueNode
         this.ThemeName = DomNodeHelper_GetTextNodeValue(valueNode)
-        var previewImageNameNode *Node = DomSearchHelper_GetNode(ThemeData_GetInstance().PREVIEW_IMAGE_NAME, node.GetChildNodes()); _ = previewImageNameNode
-        var previewImageNameValueNode *Node = DomSearchHelper_GetNode(DomData_VALUE, previewImageNameNode.GetChildNodes()); _ = previewImageNameValueNode
+        var previewImageNameNode Node = DomSearchHelper_GetNode(ThemeData_GetInstance().PREVIEW_IMAGE_NAME, node.GetChildNodes()); _ = previewImageNameNode
+        var previewImageNameValueNode Node = DomSearchHelper_GetNode(DomData_VALUE, previewImageNameNode.GetChildNodes()); _ = previewImageNameValueNode
         this.ThemePreviewImageName = DomNodeHelper_GetTextNodeValue(previewImageNameValueNode)
         this.WebAppAbPath = storeThemeCategoryInterface.GetWebAppPath()
         this.Init(storeThemeCategoryInterface)
@@ -202,9 +202,9 @@ func (this *ThemeValidation) GetPath() string {
 // throws Exception
 func (this *ThemeValidation) GetCssStyleValidation() ICssStyleValidation {
         if this.StyleValidationInterface == nil {
-            var cssStyleFileAbPath IAbPath = NewAbPath(fmt.Sprint(this.FileAbPath), this.ThemeName + fmt.Sprint(AbPathData_GetInstance().EXTENSION_SEP) + fmt.Sprint(CategoryData_GetInstance().UNCRYPTED_EXTENSION)); _ = cssStyleFileAbPath
+            var cssStyleFileAbPath IAbPath = NewAbPath(fmt.Sprint(this.FileAbPath), this.ThemeName + AbPathData_GetInstance().EXTENSION_SEP + CategoryData_GetInstance().UNCRYPTED_EXTENSION); _ = cssStyleFileAbPath
             var cryptFileReader *CryptFileReader = NewCryptFileReader(CategoryData_GetInstance().UNCRYPTED_EXTENSION, CategoryData_GetInstance().ENCRYPTED_EXTENSION); _ = cryptFileReader
-            var document *Document = DomDocumentHelper_Create(cryptFileReader.Get(cssStyleFileAbPath)); _ = document
+            var document Document = DomDocumentHelper_Create(cryptFileReader.Get(cssStyleFileAbPath)); _ = document
             this.StyleValidationInterface = NewCssStyleValidation(document)
         }
         return func() ICssStyleValidation { value := any(this.StyleValidationInterface); if value == nil { var zero ICssStyleValidation; return zero }; return value.(ICssStyleValidation) }()
@@ -217,14 +217,14 @@ func (this *ThemeValidation) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put("Failed to validate form", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
             var isValid bool = true; _ = isValid
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.IS_VALID)
             }
             if !StringValidationUtil_GetInstance().IsValidRequired(fmt.Sprint(this.CategoryAbPath), AbSqlData_MINSTRING, AbSqlData_MAXSTRING) {
@@ -236,7 +236,7 @@ func (this *ThemeValidation) IsValid() bool {
             if !this.GetCssStyleValidation().IsValid() {
                 isValid = false
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("End: " + fmt.Sprint(isValid), this, this.CommonStrings.IS_VALID)
             }
             tryControl1, tryResult1 = 1, isValid; return
@@ -245,6 +245,7 @@ func (this *ThemeValidation) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -254,7 +255,7 @@ func (this *ThemeValidation) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to generate validation error info", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Validating Form"; return
@@ -268,15 +269,16 @@ func (this *ThemeValidation) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *ThemeValidation) ToValidationInfoDoc() *Document {
+func (this *ThemeValidation) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *ThemeValidation) ToValidationInfoNode(document *Document) *Node {
+func (this *ThemeValidation) ToValidationInfoNode(document Document) Node {
         return nil
 }
 
@@ -308,8 +310,8 @@ func (this *ThemeValidation) ToHashMap() *HashMap {
 
 
 // throws Exception
-func (this *ThemeValidation) ToXmlNode(document *Document) *Node {
-        var node *Node = ModDomHelper_CreateNameValueNodes(document, ThemeData_GetInstance().NAME, this.ToHashMap()); _ = node
+func (this *ThemeValidation) ToXmlNode(document Document) Node {
+        var node Node = ModDomHelper_CreateNameValueNodes(document, ThemeData_GetInstance().NAME, this.ToHashMap()); _ = node
         var domNodeInterface DomNodeInterface = func() DomNodeInterface { value := any(this.GetCssStyleValidation()); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }(); _ = domNodeInterface
         node.AppendChild(domNodeInterface.ToXmlNode(document))
         return node

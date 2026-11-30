@@ -69,7 +69,7 @@ func (this *StoreWorkFlowWrapper) GetStoreName() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Reflection Exception"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
                 this.LogUtil.Put(commonStrings.EXCEPTION, this, "getStoreName()", e)
             }
@@ -85,5 +85,6 @@ func (this *StoreWorkFlowWrapper) GetStoreName() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

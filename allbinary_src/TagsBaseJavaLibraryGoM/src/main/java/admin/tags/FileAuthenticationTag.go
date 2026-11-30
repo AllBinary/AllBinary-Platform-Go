@@ -168,6 +168,7 @@ func (this *FileAuthenticationTag) ChangePassword() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -177,10 +178,10 @@ func (this *FileAuthenticationTag) InvalidateSession() int {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAGERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "invalidateSession()", e)
             }
-            tryControl1, tryResult1 = 1, TagSupport_SKIP_BODY; return
+            tryControl1, tryResult1 = 1, int(TagSupport_SKIP_BODY); return
                 }
             }()
             this.WeblisketSession.Clear()
@@ -190,6 +191,7 @@ func (this *FileAuthenticationTag) InvalidateSession() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -200,7 +202,7 @@ func (this *FileAuthenticationTag) IsSessionOld() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAGERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "isSessionOld()", e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -212,7 +214,7 @@ func (this *FileAuthenticationTag) IsSessionOld() bool {
                 var calendar *Calendar = Calendar_GetInstance(); _ = calendar
                 var timeFirst int64 = calendar.GetTimeInMillis() - sessionTimout; _ = timeFirst
                 if timeFirst > timeCreated {
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().AUTHENTICATION) {
+                    if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().AUTHENTICATION) {
                         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                         stringBuffer.Append("Session Is Old - Timeout: ")
                         stringBuffer.Appendlong(sessionTimout)
@@ -225,7 +227,7 @@ func (this *FileAuthenticationTag) IsSessionOld() bool {
                     tryControl1, tryResult1 = 1, true; return
                 }
             } else {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().AUTHENTICATION) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().AUTHENTICATION) {
                     this.LogUtil.PutF("Role Is Not In Session", this, "isSessionOld()")
                 }
             }
@@ -235,6 +237,7 @@ func (this *FileAuthenticationTag) IsSessionOld() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -245,7 +248,7 @@ func (this *FileAuthenticationTag) IsRarelyUsedSession() bool {
             var timePassed int64 = this.Role.GetSessionInactivityTimeout(); _ = timePassed
             var calendar *Calendar = Calendar_GetInstance(); _ = calendar
             var timeFirst int64 = calendar.GetTimeInMillis() - lastAccess; _ = timeFirst
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().AUTHENTICATION) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().AUTHENTICATION) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Session Is Rarely Used - Timeout: ")
                 stringBuffer.Appendlong(lastAccess)
@@ -256,7 +259,7 @@ func (this *FileAuthenticationTag) IsRarelyUsedSession() bool {
                 this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "isRarelyUsedSession()")
             }
         } else {
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().AUTHENTICATION) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().AUTHENTICATION) {
                 this.LogUtil.PutF("Role Is Not In Session", this, "isRarelyUsedSession()")
             }
         }
@@ -271,7 +274,7 @@ func (this *FileAuthenticationTag) IsRoleValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAGERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "isRoleValid()", e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -284,6 +287,7 @@ func (this *FileAuthenticationTag) IsRoleValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -295,7 +299,7 @@ func (this *FileAuthenticationTag) ValidRole() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to set valid role"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAGERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "validRole()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -309,6 +313,7 @@ func (this *FileAuthenticationTag) ValidRole() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -320,7 +325,7 @@ func (this *FileAuthenticationTag) InvalidRole() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to set role invalid"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAGERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "invalidRole()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -336,6 +341,7 @@ func (this *FileAuthenticationTag) InvalidRole() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -346,7 +352,7 @@ func (this *FileAuthenticationTag) IsAuthenticationSessionValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAGERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "isAuthenticationSessionValid()", e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -368,6 +374,7 @@ func (this *FileAuthenticationTag) IsAuthenticationSessionValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -378,24 +385,24 @@ func (this *FileAuthenticationTag) ProcessIfNewLogin() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAGERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "processIfNewLogin()", e)
             }
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.PutF("Starting for User: " + this.UserName + " Attempt: " + fmt.Sprint(this.WeblisketSession.GetAttempts()), this, "processIfNewLogin()")
             }
             if this.UserName != "" && strings.Compare(this.UserName, StringUtil_GetInstance().EMPTY_STRING) != 0 && this.Password != "" && strings.Compare(this.Password, StringUtil_GetInstance().EMPTY_STRING) != 0 {
                 var login string; _ = login
                 var installerInfo *InstallerInfo = NewInstallerInfo(); _ = installerInfo
                 if installerInfo.IsValid(this.UserName, this.Password) {
-                    login = org_Allbinary.Globals.GLOBALS2.LOGINSUCCESS
+                    login = GLOBALS2_LOGINSUCCESS
                 } else {
-                    login = org_Allbinary.Globals.GLOBALS2.LOGINFAILED
+                    login = GLOBALS2_LOGINFAILED
                 }
-                if strings.Compare(login, org_Allbinary.Globals.GLOBALS2.LOGINSUCCESS) == 0 {
+                if strings.Compare(login, GLOBALS2_LOGINSUCCESS) == 0 {
                     this.WeblisketSession.SetAttempts(int(0))
                     tryControl1, tryResult1 = 1, true; return
                 }
@@ -409,6 +416,7 @@ func (this *FileAuthenticationTag) ProcessIfNewLogin() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -419,7 +427,7 @@ func (this *FileAuthenticationTag) ProcessInvalidation() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAGERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "isSetToInvalidate()", e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -438,6 +446,7 @@ func (this *FileAuthenticationTag) ProcessInvalidation() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -456,12 +465,12 @@ func (this *FileAuthenticationTag) DoStartTag() int {
             this.Request = func() *HttpServletRequest { value := any(this.PageContext.GetRequest()); if value == nil { var zero *HttpServletRequest; return zero }; return value.(*HttpServletRequest) }()
             this.WeblisketSession = NewBasicWeblisketSession(this.PageContext)
             this.GetFormData()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
                 this.LogUtil.PutF("Started", this, this.TagStrings.DO_START_TAG)
             }
             if this.Command != "" {
-                if strings.Compare(this.Command, org_Allbinary.Globals.GLOBALS2.CHANGEPASSWORD) == 0 {
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+                if strings.Compare(this.Command, GLOBALS2_CHANGEPASSWORD) == 0 {
+                    if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
                         this.LogUtil.PutF("Change Password", this, this.TagStrings.DO_START_TAG)
                     }
                     if !this.ChangePassword() {
@@ -472,77 +481,77 @@ func (this *FileAuthenticationTag) DoStartTag() int {
                         tryControl1, tryResult1 = 1, CustomTagSupport_SKIP_BODY; return
                     }
                 } else if strings.Compare(this.Command, WeblisketSessionData_INVALIDATESESSION) == 0 {
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+                    if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
                         this.LogUtil.PutF("INVALIDATESESSION", this, this.TagStrings.DO_START_TAG)
                     }
                     tryControl1, tryResult1 = 1, this.InvalidateSession(); return
                 } else {
                     if this.IsSessionOld() {
                         if this.ProcessInvalidation() {
-                            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+                            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
                                 this.LogUtil.PutF("Processing Invalidation", this, this.TagStrings.DO_START_TAG)
                             }
                             this.PageContext.GetOut().Print("Please login again.<p>")
-                            if strings.Compare(this.Command, org_Allbinary.Globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0 {
-                                tryControl1, tryResult1 = 1, TagSupport_SKIP_BODY; return
+                            if strings.Compare(this.Command, GLOBALS2_PROCESSBODYIFAUTHENTICATED) == 0 {
+                                tryControl1, tryResult1 = 1, int(TagSupport_SKIP_BODY); return
                             } else {
-                                tryControl1, tryResult1 = 1, TagSupport_EVAL_BODY_INCLUDE; return
+                                tryControl1, tryResult1 = 1, int(TagSupport_EVAL_BODY_INCLUDE); return
                             }
                         } else {
-                            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+                            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
                                 this.LogUtil.PutF("Preparing session for invalidation", this, this.TagStrings.DO_START_TAG)
                             }
-                            if strings.Compare(this.Command, org_Allbinary.Globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0 {
-                                tryControl1, tryResult1 = 1, TagSupport_SKIP_BODY; return
+                            if strings.Compare(this.Command, GLOBALS2_PROCESSBODYIFAUTHENTICATED) == 0 {
+                                tryControl1, tryResult1 = 1, int(TagSupport_SKIP_BODY); return
                             } else {
-                                tryControl1, tryResult1 = 1, TagSupport_EVAL_BODY_INCLUDE; return
+                                tryControl1, tryResult1 = 1, int(TagSupport_EVAL_BODY_INCLUDE); return
                             }
                         }
                     }
                     if (this.UserName == "" || strings.Compare(this.UserName, stringUtil.EMPTY_STRING) == 0) && (this.Password == "" || strings.Compare(this.Password, stringUtil.EMPTY_STRING) == 0) && this.Roles != nil && this.IsAuthenticationSessionValid() {
-                        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+                        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
                             this.LogUtil.PutF("Authenticated session is valid", this, this.TagStrings.DO_START_TAG)
                         }
-                        if strings.Compare(this.Command, org_Allbinary.Globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0 {
-                            tryControl1, tryResult1 = 1, TagSupport_EVAL_BODY_INCLUDE; return
+                        if strings.Compare(this.Command, GLOBALS2_PROCESSBODYIFAUTHENTICATED) == 0 {
+                            tryControl1, tryResult1 = 1, int(TagSupport_EVAL_BODY_INCLUDE); return
                         } else {
-                            tryControl1, tryResult1 = 1, TagSupport_SKIP_BODY; return
+                            tryControl1, tryResult1 = 1, int(TagSupport_SKIP_BODY); return
                         }
                     }
                     if this.UserName != "" && this.Password != "" && this.ProcessIfNewLogin() {
-                        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+                        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
                             this.LogUtil.PutF("Processing new login.", this, this.TagStrings.DO_START_TAG)
                         }
                         if this.IsRoleValid() {
-                            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+                            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
                                 this.LogUtil.PutF("Role is valid - Processing new login", this, this.TagStrings.DO_START_TAG)
                             }
                             this.PageContext.GetOut().Print(this.ValidRole())
-                            if strings.Compare(this.Command, org_Allbinary.Globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0 {
+                            if strings.Compare(this.Command, GLOBALS2_PROCESSBODYIFAUTHENTICATED) == 0 {
                                 tryControl1, tryResult1 = 1, CustomTagSupport_EVAL_BODY_INCLUDE; return
                             } else {
                                 tryControl1, tryResult1 = 1, CustomTagSupport_SKIP_BODY; return
                             }
                         } else {
-                            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+                            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
                                 this.LogUtil.PutF("Role is not valid - Processing new login", this, this.TagStrings.DO_START_TAG)
                             }
                             this.PageContext.GetOut().Print(this.InvalidRole())
-                            if strings.Compare(this.Command, org_Allbinary.Globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0 {
+                            if strings.Compare(this.Command, GLOBALS2_PROCESSBODYIFAUTHENTICATED) == 0 {
                                 tryControl1, tryResult1 = 1, CustomTagSupport_SKIP_BODY; return
                             } else {
                                 tryControl1, tryResult1 = 1, CustomTagSupport_EVAL_BODY_INCLUDE; return
                             }
                         }
                     } else {
-                        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+                        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
                             this.LogUtil.PutF("Invalid Login", this, this.TagStrings.DO_START_TAG)
                         }
                         if this.UserName != "" && strings.Compare(this.UserName, StringUtil_GetInstance().EMPTY_STRING) != 0 && this.Password != "" && strings.Compare(this.Password, StringUtil_GetInstance().EMPTY_STRING) != 0 {
                             this.PageContext.GetOut().Print("Sorry your username and/or password is invalid.<p>")
                         }
                     }
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+                    if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
                         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                         stringBuffer.Append("Major authentication error - userName: ")
                         stringBuffer.Append(this.UserName)
@@ -552,10 +561,10 @@ func (this *FileAuthenticationTag) DoStartTag() int {
                         stringBuffer.Append(this.Command)
                         this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, this.TagStrings.DO_START_TAG)
                     }
-                    if strings.Compare(this.Command, org_Allbinary.Globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0 {
-                        tryControl1, tryResult1 = 1, TagSupport_SKIP_BODY; return
+                    if strings.Compare(this.Command, GLOBALS2_PROCESSBODYIFAUTHENTICATED) == 0 {
+                        tryControl1, tryResult1 = 1, int(TagSupport_SKIP_BODY); return
                     } else {
-                        tryControl1, tryResult1 = 1, TagSupport_EVAL_BODY_INCLUDE; return
+                        tryControl1, tryResult1 = 1, int(TagSupport_EVAL_BODY_INCLUDE); return
                     }
                 }
             }
@@ -565,5 +574,6 @@ func (this *FileAuthenticationTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

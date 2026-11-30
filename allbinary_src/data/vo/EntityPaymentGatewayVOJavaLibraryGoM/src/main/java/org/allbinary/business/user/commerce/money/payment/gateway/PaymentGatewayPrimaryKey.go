@@ -47,7 +47,7 @@ type PaymentGatewayPrimaryKey struct {
     Name string
 }
 
-// Implements *Serializable
+// Implements Serializable
 
 
 func (this *PaymentGatewayPrimaryKey) initFields() {

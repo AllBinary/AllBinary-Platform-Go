@@ -53,7 +53,13 @@ func (this *ImageComparisonResultCacheSingleton) initFields() {
 }
 
 
-func init() {
+func init() { ImageComparisonResultCacheSingleton_StaticBlock1() }
+
+var ImageComparisonResultCacheSingleton_StaticBlock1Done bool
+
+func ImageComparisonResultCacheSingleton_StaticBlock1() {
+    if ImageComparisonResultCacheSingleton_StaticBlock1Done { return }
+    ImageComparisonResultCacheSingleton_StaticBlock1Done = true
         var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
         var STATIC_BLOCK string = "Static Block"; _ = STATIC_BLOCK

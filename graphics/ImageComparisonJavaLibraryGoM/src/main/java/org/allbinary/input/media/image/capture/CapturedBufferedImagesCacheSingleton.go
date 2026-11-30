@@ -65,7 +65,13 @@ func CapturedBufferedImagesCacheSingleton_GetInstance() CacheInterface {
 }
 
 
-func init() {
+func init() { CapturedBufferedImagesCacheSingleton_StaticBlock1() }
+
+var CapturedBufferedImagesCacheSingleton_StaticBlock1Done bool
+
+func CapturedBufferedImagesCacheSingleton_StaticBlock1() {
+    if CapturedBufferedImagesCacheSingleton_StaticBlock1Done { return }
+    CapturedBufferedImagesCacheSingleton_StaticBlock1Done = true
         var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
         var STATIC_BLOCK string = "Static Block"; _ = STATIC_BLOCK

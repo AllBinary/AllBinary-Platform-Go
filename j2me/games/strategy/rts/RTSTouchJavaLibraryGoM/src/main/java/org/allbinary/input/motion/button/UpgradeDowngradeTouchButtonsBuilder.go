@@ -88,5 +88,6 @@ func (this *UpgradeDowngradeTouchButtonsBuilder) GetList() IBasicArrayList {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

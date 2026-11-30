@@ -66,27 +66,27 @@ func NewTransformInfoPropertiesFactory() *TransformInfoPropertiesFactory {
 
 
 // throws Exception
-func (this *TransformInfoPropertiesFactory) GetInstance(node *Node) *TransformInfoProperties {
-        var transformInfoChildNodeList *NodeList = node.GetChildNodes(); _ = transformInfoChildNodeList
+func (this *TransformInfoPropertiesFactory) GetInstance(node Node) *TransformInfoProperties {
+        var transformInfoChildNodeList NodeList = node.GetChildNodes(); _ = transformInfoChildNodeList
         var transformInfoData *TransformInfoData = TransformInfoData_GetInstance(); _ = transformInfoData
-        var attributes *NamedNodeMap = node.GetAttributes(); _ = attributes
-        var attrNode *Attr = func() *Attr { value := any(attributes.GetNamedItem(transformInfoData.NAME)); if value == nil { var zero *Attr; return zero }; return value.(*Attr) }(); _ = attrNode
+        var attributes NamedNodeMap = node.GetAttributes(); _ = attributes
+        var attrNode Attr = func() Attr { value := any(attributes.GetNamedItem(transformInfoData.NAME)); if value == nil { var zero Attr; return zero }; return value.(Attr) }(); _ = attrNode
         var name string = attrNode.GetValue(); _ = name
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
-            this.LogUtil.PutF(fmt.Sprint(CommonLabels_GetInstance().NEXT) + " View Name: " + name, this, "toTransformInfoPropertiesHashMap()")
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
+            this.LogUtil.PutF(CommonLabels_GetInstance().NEXT + " View Name: " + name, this, "toTransformInfoPropertiesHashMap()")
         }
-        var labelNode *Node = DomSearchHelper_GetNodeNoThrow(transformInfoData.LABEL, transformInfoChildNodeList); _ = labelNode
+        var labelNode Node = DomSearchHelper_GetNodeNoThrow(transformInfoData.LABEL, transformInfoChildNodeList); _ = labelNode
         var label string = DomNodeHelper_GetTextNodesValue(labelNode); _ = label
         if label == "" {
             label = name
         }
-        var descriptionNode *Node = DomSearchHelper_GetNode(transformInfoData.DESCRIPTION, transformInfoChildNodeList); _ = descriptionNode
+        var descriptionNode Node = DomSearchHelper_GetNode(transformInfoData.DESCRIPTION, transformInfoChildNodeList); _ = descriptionNode
         var description string = DomNodeHelper_GetTextNodesValue(descriptionNode); _ = description
-        var objectFileNode *Node = DomSearchHelper_GetNode(transformInfoData.OBJECTFILENAME, transformInfoChildNodeList); _ = objectFileNode
+        var objectFileNode Node = DomSearchHelper_GetNode(transformInfoData.OBJECTFILENAME, transformInfoChildNodeList); _ = objectFileNode
         var objectFileName string = DomNodeHelper_GetTextNodeValue(objectFileNode); _ = objectFileName
-        var objectConfigFileNode *Node = DomSearchHelper_GetNode(transformInfoData.OBJECTCONFIGFILENAME, transformInfoChildNodeList); _ = objectConfigFileNode
+        var objectConfigFileNode Node = DomSearchHelper_GetNode(transformInfoData.OBJECTCONFIGFILENAME, transformInfoChildNodeList); _ = objectConfigFileNode
         var objectConfigFileName string = DomNodeHelper_GetTextNodeValue(objectConfigFileNode); _ = objectConfigFileName
-        var templateFileNode *Node = DomSearchHelper_GetNode(transformInfoData.TEMPLATEFILENAME, transformInfoChildNodeList); _ = templateFileNode
+        var templateFileNode Node = DomSearchHelper_GetNode(transformInfoData.TEMPLATEFILENAME, transformInfoChildNodeList); _ = templateFileNode
         var templateFileName string = DomNodeHelper_GetTextNodeValue(templateFileNode); _ = templateFileName
         var transformInfoProperties *TransformInfoProperties = NewTransformInfoProperties(name, label, description, objectFileName, objectConfigFileName, templateFileName); _ = transformInfoProperties
         return transformInfoProperties

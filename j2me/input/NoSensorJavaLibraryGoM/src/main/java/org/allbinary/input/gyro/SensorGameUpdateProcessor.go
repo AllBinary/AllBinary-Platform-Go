@@ -99,6 +99,7 @@ func (this *SensorGameUpdateProcessor) IsAnySensor() bool {
         } else {
             return true
         }
+    panic("unreachable")
 }
 
 

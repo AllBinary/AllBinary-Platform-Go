@@ -165,6 +165,7 @@ func (this *BaseResourceAnimationInterfaceFactoryInterfaceFactory) GetRectangleA
         } else {
             return RectangleFactory_ARRAY_OF_ARRAYS
         }
+    panic("unreachable")
 }
 
 
@@ -186,11 +187,12 @@ func (this *BaseResourceAnimationInterfaceFactoryInterfaceFactory) IsLoadingLeve
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 
 func (this *BaseResourceAnimationInterfaceFactoryInterfaceFactory) ToString() string {
-        return fmt.Sprint(NewStringMaker().Append(reflect.TypeOf(this).String()).Append(CommonSeps_GetInstance().SEMICOLON).Append(CommonSeps_GetInstance().SPACE).Append(this.Name))
+        return fmt.Sprint(NewStringMaker().Append(Java_ClassName(reflect.TypeOf(this))).Append(CommonSeps_GetInstance().SEMICOLON).Append(CommonSeps_GetInstance().SPACE).Append(this.Name))
 }
 
 func (this *BaseResourceAnimationInterfaceFactoryInterfaceFactory) String() string {

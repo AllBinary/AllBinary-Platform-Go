@@ -59,8 +59,8 @@ func (this *FtpConfigurationView) initFields() {
 // Java overloads of new FtpConfigurationView
 func NewFtpConfigurationView(args ...any) *FtpConfigurationView {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewFtpConfigurationView_1(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewFtpConfigurationView_1(Java_Arg[Node](args[0]))
         }
         if len(args) == 1 && Java_IsArg[FtpConfigurationInterface](args[0], pass) {
             return NewFtpConfigurationView_2(Java_Arg[FtpConfigurationInterface](args[0]))
@@ -68,11 +68,11 @@ func NewFtpConfigurationView(args ...any) *FtpConfigurationView {
     }
     panic("No Java overload of new FtpConfigurationView for the arguments")
 }
-func NewFtpConfigurationView_1(node *Node) *FtpConfigurationView {
+func NewFtpConfigurationView_1(node Node) *FtpConfigurationView {
     this := &FtpConfigurationView{}
     this.initFields()
         this.SetFtpConfigurationInterface(func() FtpConfigurationInterface { value := any(NewFtpConfiguration()); if value == nil { var zero FtpConfigurationInterface; return zero }; return value.(FtpConfigurationInterface) }())
-        var chileNodeList *NodeList = node.GetChildNodes(); _ = chileNodeList
+        var chileNodeList NodeList = node.GetChildNodes(); _ = chileNodeList
         var server string = DomNodeHelper_GetTextNodeValue(FtpConfigurationData_SERVER, chileNodeList); _ = server
         this.GetFtpConfigurationInterface().SetServer(server)
         var userName string = DomNodeHelper_GetTextNodeValue(FtpConfigurationData_USERNAME, chileNodeList); _ = userName
@@ -94,10 +94,10 @@ func NewFtpConfigurationView_2(ftpConfigurationInterface FtpConfigurationInterfa
 
 
 // throws Exception
-func (this *FtpConfigurationView) ToXmlNode(document *Document) *Node {
+func (this *FtpConfigurationView) ToXmlNode(document Document) Node {
         var ftpConfigurationMapping *FtpConfigurationMapping = NewFtpConfigurationMapping(this.GetFtpConfigurationInterface()); _ = ftpConfigurationMapping
         var hashMap *HashMap = ftpConfigurationMapping.ToHashMap(); _ = hashMap
-        var node *Node = ModDomHelper_CreateNameValueNodes(document, FtpConfigurationData_NAME, hashMap); _ = node
+        var node Node = ModDomHelper_CreateNameValueNodes(document, FtpConfigurationData_NAME, hashMap); _ = node
         return node
 }
 

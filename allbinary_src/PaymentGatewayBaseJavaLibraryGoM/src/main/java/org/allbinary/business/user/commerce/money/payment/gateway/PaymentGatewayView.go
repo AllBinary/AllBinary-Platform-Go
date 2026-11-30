@@ -50,6 +50,18 @@ type PaymentGatewayView struct {
 
 // Implements DomNodeInterface
 
+// The Java class PaymentGatewayView has subclasses so its variables are this interface
+type IPaymentGatewayView interface {
+    PaymentGatewayView_() *PaymentGatewayView
+    GetPaymentGatewayInterface() PaymentGatewayInterface
+    ToHashMap() *HashMap
+    ToXmlNode(document Document) Node
+}
+
+func (this *PaymentGatewayView) PaymentGatewayView_() *PaymentGatewayView {
+    return this
+}
+
 
 func (this *PaymentGatewayView) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -79,29 +91,30 @@ func (this *PaymentGatewayView) ToHashMap() *HashMap {
 
 
 // throws Exception
-func (this *PaymentGatewayView) ToXmlNode(document *Document) *Node {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Node) {
+func (this *PaymentGatewayView) ToXmlNode(document Document) Node {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Node) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().XSLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().XSLLOGGINGERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "toXmlNode", e)
             }
             panic(e)
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF(this.CommonStrings.START, this, "toXmlNode")
             }
             var hashMap *HashMap = NewPaymentGatewayMapping(this.PaymentGatewayInterface).ToHashMap(); _ = hashMap
             hashMap.PutAll(this.ToHashMap())
-            var paymentGatewayNode *Node = ModDomHelper_CreateNodeWithValueNodes(document, fmt.Sprint(PaymentGatewayData_NAME), hashMap); _ = paymentGatewayNode
+            var paymentGatewayNode Node = ModDomHelper_CreateNodeWithValueNodes(document, fmt.Sprint(PaymentGatewayData_NAME), hashMap); _ = paymentGatewayNode
             tryControl1, tryResult1 = 1, paymentGatewayNode; return
             return
         }(); tryControl1 == 1 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

@@ -60,10 +60,10 @@ var BasicGroupFactory_Instance any = NullUtil_GetInstance().NULL_OBJECT
 func (this *BasicGroupFactory) initFields() {
     this.NAME = "GROUP_NAME"
     this.NO_SUCH_GROUP = "No Such Group: "
-    this.GOOD = NewGroup("Good Guys", int16(0))
-    this.ENEMY = NewGroup("Bad Guys", int16(1))
-    this.ENEMY_ON_LEVEL = NewGroup("Bad Guys on Level", int16(2))
-    this.NONE = NewGroup("Not On A Team", int16(3))
+    this.GOOD = NewGroup("Good Guys", int16(Java_Int(0)))
+    this.ENEMY = NewGroup("Bad Guys", int16(Java_Int(1)))
+    this.ENEMY_ON_LEVEL = NewGroup("Bad Guys on Level", int16(Java_Int(2)))
+    this.NONE = NewGroup("Not On A Team", int16(Java_Int(3)))
     this.GOOD_ARRAY = []*Group{this.GOOD}
     this.ENEMY_ARRAY = []*Group{this.ENEMY}
     this.ENEMY_ON_LEVEL_ARRAY = []*Group{this.ENEMY, this.ENEMY_ON_LEVEL}

@@ -92,107 +92,14 @@ func NewBuildingInfoHudPaintable() *BuildingInfoHudPaintable {
             this.LogUtil.Put(commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR, e)
                 }
             }()
-            var index int = 0; _ = index
             var basicHudFactory *BasicHudFactory = BasicHudFactory_GetInstance(); _ = basicHudFactory
             var basicColor *BasicColor = this.GetBasicColorP(); _ = basicColor
             var textX int = this.TextX; _ = textX
             var y int = this.Y; _ = y
-            var firstIndex int = index; _ = firstIndex
-            /* Java local class: move it out of the function
-type ProductivityNumberStringHud struct {
-    NumberStringHud
-}
-
-            
-
-            func NewProductivityNumberStringHud() *ProductivityNumberStringHud {
-                this := &ProductivityNumberStringHud{}
-                    this.NumberStringHud = *NewNumberStringHud("Productivity:", 999, this.BasicHudFactory.ABSOLUTE, this.BasicHudFactory.HORIZONTAL, 0, this.BasicColor)
-                return this
-            }
-            
-
-            func (this *ProductivityNumberStringHud) UpdateMeasurement(graphics IGraphics) {
-                    var font *Font = graphics.GetFont(); _ = font
-                    this.UpdateMaxWidth = this.TextX
-                    this.UpdateMaxHeight = this.Y + ((this.FirstIndex + 1) * font.GetHeight())
-                    this.NumberStringHud.UpdateMeasurement(graphics)
-            }
-*/
-            productivityHud = NewProductivityNumberStringHud()
-            index++
-            var secondIndex int = index; _ = secondIndex
-            /* Java local class: move it out of the function
-type EfficiencyNumberStringHud struct {
-    NumberStringHud
-}
-
-            
-
-            func NewEfficiencyNumberStringHud() *EfficiencyNumberStringHud {
-                this := &EfficiencyNumberStringHud{}
-                    this.NumberStringHud = *NewNumberStringHud("Efficiency:", 999, this.BasicHudFactory.ABSOLUTE, this.BasicHudFactory.HORIZONTAL, 0, this.BasicColor)
-                return this
-            }
-            
-
-            func (this *EfficiencyNumberStringHud) UpdateMeasurement(graphics IGraphics) {
-                    this.NumberStringHud.UpdateMeasurement(graphics)
-                    var font *Font = graphics.GetFont(); _ = font
-                    this.UpdateMaxWidth = this.TextX
-                    this.UpdateMaxHeight = this.Y + ((this.SecondIndex + 1) * font.GetHeight())
-            }
-*/
-            efficiencyHud = NewEfficiencyNumberStringHud()
-            index++
-            var HEALTH string = this.HEALTH; _ = HEALTH
-            var thirdIndex int = index; _ = thirdIndex
-            /* Java local class: move it out of the function
-type HealthNumberStringHud struct {
-    NumberStringHud
-}
-
-            
-
-            func NewHealthNumberStringHud() *HealthNumberStringHud {
-                this := &HealthNumberStringHud{}
-                    this.NumberStringHud = *NewNumberStringHud(this.HEALTH, 99999, this.BasicHudFactory.ABSOLUTE, this.BasicHudFactory.HORIZONTAL, 0, this.BasicColor)
-                return this
-            }
-            
-
-            func (this *HealthNumberStringHud) UpdateMeasurement(graphics IGraphics) {
-                    var font *Font = graphics.GetFont(); _ = font
-                    this.UpdateMaxWidth = this.TextX
-                    this.UpdateMaxHeight = this.Y + ((this.ThirdIndex + 1) * font.GetHeight())
-                    this.NumberStringHud.UpdateMeasurement(graphics)
-            }
-*/
-            var totalLength int = len(HEALTH) + 1; _ = totalLength
-            healthHud = NewHealthNumberStringHud()
-            var fourthIndex int = index; _ = fourthIndex
-            /* Java local class: move it out of the function
-type MaxHealthNumberStringHud struct {
-    NumberStringHud
-}
-
-            
-
-            func NewMaxHealthNumberStringHud() *MaxHealthNumberStringHud {
-                this := &MaxHealthNumberStringHud{}
-                    this.NumberStringHud = *NewNumberStringHud("/ ", 99999, this.BasicHudFactory.ABSOLUTE, this.BasicHudFactory.HORIZONTAL, 0, this.BasicColor)
-                return this
-            }
-            
-
-            func (this *MaxHealthNumberStringHud) UpdateMeasurement(graphics IGraphics) {
-                    this.NumberStringHud.UpdateMeasurement(graphics)
-                    var font *Font = graphics.GetFont(); _ = font
-                    this.UpdateMaxWidth = this.TextX + (this.TotalLength * font.GetHeight())
-                    this.UpdateMaxHeight = this.Y + ((this.FourthIndex + 1) * font.GetHeight())
-            }
-*/
-            maxHealthHud = NewMaxHealthNumberStringHud()
+            productivityHud = NewBuildingNumberHud("Productivity:", 999, basicHudFactory, basicColor, textX, y, 1, 0, true)
+            efficiencyHud = NewBuildingNumberHud("Efficiency:", 999, basicHudFactory, basicColor, textX, y, 2, 0, false)
+            healthHud = NewBuildingNumberHud(this.HEALTH, 99999, basicHudFactory, basicColor, textX, y, 3, 0, true)
+            maxHealthHud = NewBuildingNumberHud("/ ", 99999, basicHudFactory, basicColor, textX, y, 3, len(this.HEALTH) + 1, false)
             return
         }(); tryControl1 == 1 {
             return this
@@ -206,7 +113,7 @@ type MaxHealthNumberStringHud struct {
 
 
 func (this *BuildingInfoHudPaintable) UpdateMeasurement(graphics IGraphics) {
-        var font *Font = graphics.GetFont(); _ = font
+        var font IFont = graphics.GetFont(); _ = font
         var totalLength int = len(this.HEALTH) + MathUtil_GetInstance().GetTotalDigits(this.CurrentHealth); _ = totalLength
         this.MaxHealthHud.SetX(this.TextX + MyFontProcessor_DefaultStringWidth(font, totalLength))
         this.MyFontProcessor = MyFontProcessor_GetInstance()
@@ -249,4 +156,48 @@ func (this *BuildingInfoHudPaintable) UpdateSelectionInfo() {
 func (this *BuildingInfoHudPaintable) SetRtsLayer(rtsLayer PathFindingLayerInterface) {
         this.RtsLayer = rtsLayer
 }
+
+type BuildingNumberHud struct {
+    NumberStringHud
+    BaseTextX int
+    BaseY int
+    Row int
+    PrefixLength int
+    PositionBeforeMeasurement bool
+}
+
+
+func (this *BuildingNumberHud) initFields() {
+        
+        
+        
+        
+        
+}
+    
+
+    func NewBuildingNumberHud(label string, maximum int, basicHudFactory *BasicHudFactory, basicColor *BasicColor, baseTextX int, baseY int, row int, prefixLength int, positionBeforeMeasurement bool) *BuildingNumberHud {
+        this := &BuildingNumberHud{}
+            this.NumberStringHud = *NewNumberStringHud(label, maximum, basicHudFactory.ABSOLUTE, basicHudFactory.HORIZONTAL, 0, basicColor)
+            this.initFields()
+            this.BaseTextX = baseTextX
+            this.BaseY = baseY
+            this.Row = row
+            this.PrefixLength = prefixLength
+            this.PositionBeforeMeasurement = positionBeforeMeasurement
+        return this
+    }
+    
+
+    func (this *BuildingNumberHud) UpdateMeasurement(graphics IGraphics) {
+            if !this.PositionBeforeMeasurement {
+                this.NumberStringHud.UpdateMeasurement(graphics)
+            }
+            var font IFont = graphics.GetFont(); _ = font
+            this.UpdateMaxWidth = this.BaseTextX + this.PrefixLength * font.GetHeight()
+            this.UpdateMaxHeight = this.BaseY + this.Row * font.GetHeight()
+            if this.PositionBeforeMeasurement {
+                this.NumberStringHud.UpdateMeasurement(graphics)
+            }
+    }
 

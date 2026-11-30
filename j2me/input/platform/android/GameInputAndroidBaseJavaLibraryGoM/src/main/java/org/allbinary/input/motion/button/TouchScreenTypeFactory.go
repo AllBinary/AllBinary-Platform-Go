@@ -63,7 +63,7 @@ func (this *TouchScreenTypeFactory) Update(activity *Activity) {
         var touchScreenFactory *TouchScreenFactory = TouchScreenFactory_GetInstance(); _ = touchScreenFactory
         var touchScreenTypesFactory *TouchScreenTypesFactory = TouchScreenTypesFactory_GetInstance(); _ = touchScreenTypesFactory
         var configuration *Configuration = activity.GetResources().GetConfiguration(); _ = configuration
-        var touchScreen int = configuration.Touchscreen; _ = touchScreen
+        var touchScreen int = int(configuration.Touchscreen); _ = touchScreen
         if touchScreen == Configuration_TOUCHSCREEN_FINGER {
             touchScreenFactory.SetTouchScreenType(touchScreenTypesFactory.FINGER)
             if !touchScreenFactory.IsTouch() {

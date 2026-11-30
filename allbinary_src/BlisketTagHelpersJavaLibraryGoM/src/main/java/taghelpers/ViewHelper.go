@@ -57,7 +57,7 @@ type IViewHelper interface {
     ViewHelper_() *ViewHelper
     GetTypeId() int
     View() string
-    ToXmlDoc() *Document
+    ToXmlDoc() Document
     GetViewObject() TransformInterface
     GetTransformInfoInterface() TransformInfoInterface
     GetTransformDocumentInterface() TransformDocumentInterface
@@ -100,11 +100,11 @@ func (this *ViewHelper) View() string {
                     _ = e
             var error_ string = "Failed to View: "; _ = error_
             if this.ComponentInterface != nil {
-                error_ += reflect.TypeOf(this.ComponentInterface).String()
+                error_ += Java_ClassName(reflect.TypeOf(this.ComponentInterface))
             } else {
                 error_ += "Unknown"
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             panic(e)
@@ -116,23 +116,24 @@ func (this *ViewHelper) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
 // throws Exception
-func (this *ViewHelper) ToXmlDoc() *Document {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Document) {
+func (this *ViewHelper) ToXmlDoc() Document {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Document) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to View: "; _ = error_
             if this.ComponentInterface != nil {
-                error_ += reflect.TypeOf(this.ComponentInterface).String()
+                error_ += Java_ClassName(reflect.TypeOf(this.ComponentInterface))
             } else {
                 error_ += "Unknown"
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             panic(e)
@@ -144,6 +145,7 @@ func (this *ViewHelper) ToXmlDoc() *Document {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

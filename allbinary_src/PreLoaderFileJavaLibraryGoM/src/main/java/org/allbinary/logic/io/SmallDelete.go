@@ -73,7 +73,7 @@ func (this *SmallDelete) DeleteAtStart(start string, end string) bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().IDLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().IDLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "deleteAtStart", e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -96,6 +96,7 @@ func (this *SmallDelete) DeleteAtStart(start string, end string) bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -105,7 +106,7 @@ func (this *SmallDelete) DeleteBetween(start string, end string, newText string)
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().IDLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().IDLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "deleteAtStart", e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -129,5 +130,6 @@ func (this *SmallDelete) DeleteBetween(start string, end string, newText string)
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

@@ -81,5 +81,6 @@ func (this *RTSTouchButtonsBuilder) GetList() IBasicArrayList {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

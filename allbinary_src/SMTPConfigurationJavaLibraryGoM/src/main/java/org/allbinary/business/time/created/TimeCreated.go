@@ -64,7 +64,7 @@ func NewTimeCreated(args ...any) *TimeCreated {
 }
 func NewTimeCreated_1(time string) *TimeCreated {
     this := &TimeCreated{}
-        this.Time = *NewTime(time)
+        this.Time = *NewTime(Java_ParseLong(time))
     return this
 }
 

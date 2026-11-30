@@ -72,13 +72,13 @@ func (this *StoreTagWorkFlowFactory) GetInstance(abeClientInformation AbeClientI
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORYERROR) {
                 var workFlowClassName string = func() string { value := any(propertiesHashMap.Get(DynamicObjectData_NAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = workFlowClassName
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Error Creating WorkFlow: ")
                 stringBuffer.Append(workFlowClassName)
                 stringBuffer.Append("->")
-                stringBuffer.Append(reflect.TypeOf(StoreTagWorkFlowFactory_Instance).String())
+                stringBuffer.Append(Java_ClassName(reflect.TypeOf(StoreTagWorkFlowFactory_Instance)))
                 var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
                 this.LogUtil.Put(fmt.Sprint(stringBuffer), this, commonStrings.GET_INSTANCE, e)
             }
@@ -86,12 +86,12 @@ func (this *StoreTagWorkFlowFactory) GetInstance(abeClientInformation AbeClientI
                 }
             }()
             var workFlowClassName string = func() string { value := any(propertiesHashMap.Get(DynamicObjectData_NAME)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = workFlowClassName
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORY) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORY) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Creating WorkFlow: ")
                 stringBuffer.Append(workFlowClassName)
                 stringBuffer.Append("->")
-                stringBuffer.Append(reflect.TypeOf(StoreTagWorkFlowFactory_Instance).String())
+                stringBuffer.Append(Java_ClassName(reflect.TypeOf(StoreTagWorkFlowFactory_Instance)))
                 var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
                 this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, commonStrings.GET_INSTANCE)
             }
@@ -107,5 +107,6 @@ func (this *StoreTagWorkFlowFactory) GetInstance(abeClientInformation AbeClientI
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

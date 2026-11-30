@@ -52,11 +52,11 @@ func ContextConfigurationPathUtil_GetAbPath(contextName string) IAbPath {
 
 // throws Exception
 func ContextConfigurationPathUtil_GetPath() string {
-        return nil
+        return ""
 }
 
 
 func ContextConfigurationPathUtil_GetFileName(contextName string) string {
-        return nil
+        return ""
 }
 

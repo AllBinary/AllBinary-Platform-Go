@@ -67,7 +67,7 @@ func NewGeologicalResourceInfoHudPaintable() *GeologicalResourceInfoHudPaintable
 
 func (this *GeologicalResourceInfoHudPaintable) UpdateMeasurement(graphics IGraphics) {
         this.WaypointInfoHudPaintable.UpdateMeasurement(graphics)
-        var font *Font = graphics.GetFont(); _ = font
+        var font IFont = graphics.GetFont(); _ = font
         this.FontHeight = (2 * font.GetHeight())
 }
 

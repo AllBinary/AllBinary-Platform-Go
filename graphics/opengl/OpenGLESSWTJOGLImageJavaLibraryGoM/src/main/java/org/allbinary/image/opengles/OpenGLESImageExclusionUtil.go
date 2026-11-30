@@ -87,5 +87,6 @@ func (this *OpenGLESImageExclusionUtil) IsCustomScaling(image IImage) bool {
         } else {
             return true
         }
+    panic("unreachable")
 }
 

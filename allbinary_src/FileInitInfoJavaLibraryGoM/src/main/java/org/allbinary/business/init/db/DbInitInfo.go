@@ -103,7 +103,7 @@ func NewDbInitInfo(initFileName string, read bool) *DbInitInfo {
 func (this *DbInitInfo) GetUrl() string {
         var url string = this.DbConnectionInfo.GetUrl(); _ = url
         if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PRELOADER) {
-            PreLogUtil_Put(fmt.Sprint(this.HttpData.URL_LABEL) + url, this, this.GET_URL)
+            PreLogUtil_Put(this.HttpData.URL_LABEL + url, this, this.GET_URL)
         }
         return url
 }

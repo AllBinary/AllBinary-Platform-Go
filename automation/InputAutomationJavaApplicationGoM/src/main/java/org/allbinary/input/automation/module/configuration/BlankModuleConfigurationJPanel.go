@@ -67,7 +67,7 @@ func (this *BlankModuleConfigurationJPanel) InitComponents() {
         this.JLabel1.SetText("No Configuration Available")
         var layout *GroupLayout = NewGroupLayout(this); _ = layout
         this.SetLayout(layout)
-        layout.SetHorizontalGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGroup(javax_Swing.GroupLayout.Alignment.TRAILING, layout.CreateSequentialGroup().AddContainerGap(231, Short_MAX_VALUE).AddComponent(this.JLabel1).AddGap(225, 225, 225)))
-        layout.SetVerticalGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGroup(layout.CreateSequentialGroup().AddContainerGap().AddComponent(this.JLabel1).AddContainerGap(362, Short_MAX_VALUE)))
+        layout.SetHorizontalGroup(layout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGroup(GroupLayout_Alignment.TRAILING, layout.CreateSequentialGroup().AddContainerGap(231, Short_MAX_VALUE).AddComponent(this.JLabel1).AddGap(225, 225, 225)))
+        layout.SetVerticalGroup(layout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGroup(layout.CreateSequentialGroup().AddContainerGap().AddComponent(this.JLabel1).AddContainerGap(362, Short_MAX_VALUE)))
 }
 

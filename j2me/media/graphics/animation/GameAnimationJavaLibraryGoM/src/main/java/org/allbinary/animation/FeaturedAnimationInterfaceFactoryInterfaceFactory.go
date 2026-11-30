@@ -156,5 +156,6 @@ func (this *FeaturedAnimationInterfaceFactoryInterfaceFactory) GetBasicAnimation
             stringBuffer.Delete(0, stringBuffer.Length())
             panic(errors.New(fmt.Sprint(fmt.Sprint(stringBuffer.Append("No feature resource type available for Resource: ").Append(resource).Append(" Resource Factories Available: ").Append(result)))))
         }
+    panic("unreachable")
 }
 

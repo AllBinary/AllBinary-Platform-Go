@@ -219,6 +219,7 @@ func (this *WeaponLayer) IsExhausted() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

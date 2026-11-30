@@ -56,7 +56,7 @@ type IShippingAddressView interface {
     IHttpStoreComponentView
     ShippingAddressView_() *ShippingAddressView
     GetRequest() *HttpServletRequest
-    ToXmlNode(document *Document) *Node
+    ToXmlNode(document Document) Node
     AddDomNodeInterfaces()
     View() string
 }
@@ -89,19 +89,19 @@ func (this *ShippingAddressView) GetRequest() *HttpServletRequest {
 
 
 // throws Exception
-func (this *ShippingAddressView) ToXmlNode(document *Document) *Node {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Node) {
+func (this *ShippingAddressView) ToXmlNode(document Document) Node {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Node) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().XSLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().XSLLOGGINGERROR) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "toXmlNode", e)
             }
             panic(e)
                 }
             }()
-            var formNode *Node = document.CreateElement(StreetAddressData_FORM); _ = formNode
+            var formNode Node = document.CreateElement(StreetAddressData_FORM); _ = formNode
             formNode.AppendChild(this.StreetAddress.ToXmlNode(document))
             tryControl1, tryResult1 = 1, formNode; return
             return
@@ -109,6 +109,7 @@ func (this *ShippingAddressView) ToXmlNode(document *Document) *Node {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -125,7 +126,7 @@ func (this *ShippingAddressView) View() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             panic(e)
@@ -138,5 +139,6 @@ func (this *ShippingAddressView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

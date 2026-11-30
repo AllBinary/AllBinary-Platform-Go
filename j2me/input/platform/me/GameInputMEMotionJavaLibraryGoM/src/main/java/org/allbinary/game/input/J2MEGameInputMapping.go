@@ -86,6 +86,7 @@ func (this *J2MEGameInputMapping) IsDelete(input IInput) bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

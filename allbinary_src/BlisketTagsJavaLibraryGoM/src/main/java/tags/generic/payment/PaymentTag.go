@@ -86,5 +86,6 @@ func (this *PaymentTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

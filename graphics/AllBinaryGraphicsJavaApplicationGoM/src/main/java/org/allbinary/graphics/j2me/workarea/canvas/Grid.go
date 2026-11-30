@@ -44,8 +44,8 @@ var _ = unicode.IsDigit
 
 type Grid struct {
     Grid IGPoint
-    IsGridOn bool
-    IsGridPossible bool
+    IsGridOnField bool
+    IsGridPossibleField bool
     Zoom int
     IsChanged bool
 }
@@ -53,8 +53,8 @@ type Grid struct {
 
 func (this *Grid) initFields() {
     
-    this.IsGridOn = true
-    this.IsGridPossible = false
+    this.IsGridOnField = true
+    this.IsGridPossibleField = false
     this.Zoom = 3
     this.IsChanged = true
 }
@@ -84,21 +84,21 @@ func NewGrid_1() *Grid {
 func NewGrid_2(grid *Grid) *Grid {
     this := &Grid{}
     this.initFields()
-        this.Grid = grid.GPoint_().Grid
-        this.ShowGrid(grid.GPoint_().IsGridOn)
-        this.IsGridPossible = grid.GPoint_().IsGridPossible
+        this.Grid = grid.Grid
+        this.ShowGrid(grid.IsGridOnField)
+        this.IsGridPossibleField = grid.IsGridPossibleField
         this.SetZoom(grid.GetZoom())
     return this
 }
 
 
 func (this *Grid) IsGridOn() bool {
-        return this.IsGridOn
+        return this.IsGridOnField
 }
 
 
 func (this *Grid) IsGridPossible() bool {
-        return this.IsGridPossible
+        return this.IsGridPossibleField
 }
 
 
@@ -113,7 +113,7 @@ func (this *Grid) GetZoom() int {
 
 
 func (this *Grid) ShowGrid(value bool) {
-        this.IsGridOn = value
+        this.IsGridOnField = value
 }
 
 

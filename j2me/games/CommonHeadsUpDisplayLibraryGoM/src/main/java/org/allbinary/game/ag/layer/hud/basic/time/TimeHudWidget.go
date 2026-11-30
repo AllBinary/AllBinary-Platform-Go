@@ -83,7 +83,7 @@ func NewTimeHudWidget(location int, direction int, bufferZone int, basicColor *B
 
 
 func (this *TimeHudWidget) UpdateMeasurement(graphics IGraphics) {
-        var font *Font = graphics.GetFont(); _ = font
+        var font IFont = graphics.GetFont(); _ = font
         this.UpdateMaxWidth = font.GetSize() * 5
         this.Offset = font.StringWidth(this.TIME_STRING) + MyFontProcessor_DefaultStringWidth(font, 3)
         this.BasicHud.UpdateMeasurement(graphics)

@@ -332,7 +332,7 @@ func (this *CanvasJPanel) Mirror() {
         var size int = len(graphicItemArray); _ = size
         for index := int(0); index < size; index++ {
             var item GraphicItemInterface = func() GraphicItemInterface { value := any(this.GetGraphicItemHashMap().Get(graphicItemArray[index])); if value == nil { var zero GraphicItemInterface; return zero }; return value.(GraphicItemInterface) }(); _ = item
-            var basicArrayList IBasicArrayList = VectorMirrorGenerator_GetInstance().GetInstance(item.GetPointsInterface().GetPoints(), width); _ = basicArrayList
+            var basicArrayList IBasicArrayList = VectorMirrorGenerator_GetInstance().GetInstance(item.GetPointsInterface().GetPoints(), width).(IBasicArrayList); _ = basicArrayList
             var newPoints *Points = NewPoints(); _ = newPoints
             newPoints.AddPoints(basicArrayList)
             item.SetPointsInterface(newPoints)
@@ -403,6 +403,7 @@ func (this *CanvasJPanel) GetXPixelsPerWorkAreaPixel() int {
         } else {
             return x
         }
+    panic("unreachable")
 }
 
 
@@ -413,6 +414,7 @@ func (this *CanvasJPanel) GetYPixelsPerWorkAreaPixel() int {
         } else {
             return y
         }
+    panic("unreachable")
 }
 
 
@@ -484,7 +486,7 @@ func (this *CanvasJPanel) Repaint() {
 
 
 // throws Exception
-func (this *CanvasJPanel) ToDom() *Node {
+func (this *CanvasJPanel) ToDom() Node {
         return NewCanvasDom(this).ToDom()
 }
 
@@ -495,7 +497,7 @@ func (this *CanvasJPanel) Changed() {
 
 
 func (this *CanvasJPanel) MouseClicked(mouseEvent *MouseEvent) {
-        StatusFactory_GetInstance().SetStatusNoLog(fmt.Sprint(MouseStrings_GetInstance().MOUSE_CLICKED_LABEL) + this.LogMouseEvent(mouseEvent))
+        StatusFactory_GetInstance().SetStatusNoLog(MouseStrings_GetInstance().MOUSE_CLICKED_LABEL + this.LogMouseEvent(mouseEvent))
         if this.GetSelectedTool() != nil && this.GetSelectedTool().IsActive() {
             var graphicItem GraphicItemInterface = this.GetSelectedTool(); _ = graphicItem
             graphicItem.MouseClicked(mouseEvent, this.GetXPixelsPerWorkAreaPixel(), this.GetYPixelsPerWorkAreaPixel())
@@ -525,7 +527,7 @@ func (this *CanvasJPanel) MouseExited(mouseEvent *MouseEvent) {
 
 
 func (this *CanvasJPanel) MousePressed(mouseEvent *MouseEvent) {
-        StatusFactory_GetInstance().SetStatusNoLog(fmt.Sprint(MouseStrings_GetInstance().MOUSE_PRESSED_LABEL) + this.LogMouseEvent(mouseEvent))
+        StatusFactory_GetInstance().SetStatusNoLog(MouseStrings_GetInstance().MOUSE_PRESSED_LABEL + this.LogMouseEvent(mouseEvent))
         if this.GetSelectedTool() != nil {
             var graphicItem GraphicItemInterface = this.GetSelectedTool(); _ = graphicItem
             graphicItem.MousePressed(mouseEvent, this.GetXPixelsPerWorkAreaPixel(), this.GetYPixelsPerWorkAreaPixel())
@@ -537,7 +539,7 @@ func (this *CanvasJPanel) MousePressed(mouseEvent *MouseEvent) {
 
 
 func (this *CanvasJPanel) MouseReleased(mouseEvent *MouseEvent) {
-        StatusFactory_GetInstance().SetStatusNoLog(fmt.Sprint(MouseStrings_GetInstance().MOUSE_RELEASED_LABEL) + this.LogMouseEvent(mouseEvent))
+        StatusFactory_GetInstance().SetStatusNoLog(MouseStrings_GetInstance().MOUSE_RELEASED_LABEL + this.LogMouseEvent(mouseEvent))
         var graphicItem GraphicItemInterface = this.GetSelectedTool(); _ = graphicItem
         if graphicItem != nil {
             graphicItem.MouseReleased(mouseEvent, this.GetXPixelsPerWorkAreaPixel(), this.GetYPixelsPerWorkAreaPixel())
@@ -549,7 +551,7 @@ func (this *CanvasJPanel) MouseReleased(mouseEvent *MouseEvent) {
 
 
 func (this *CanvasJPanel) MouseDragged(mouseEvent *MouseEvent) {
-        StatusFactory_GetInstance().SetStatusNoLog(fmt.Sprint(MouseStrings_GetInstance().MOUSE_DRAGGED_LABEL) + this.LogMouseEvent(mouseEvent))
+        StatusFactory_GetInstance().SetStatusNoLog(MouseStrings_GetInstance().MOUSE_DRAGGED_LABEL + this.LogMouseEvent(mouseEvent))
         var graphicItem GraphicItemInterface = this.GetSelectedTool(); _ = graphicItem
         if graphicItem != nil {
             graphicItem.MouseDragged(mouseEvent, this.GetXPixelsPerWorkAreaPixel(), this.GetYPixelsPerWorkAreaPixel())
@@ -561,7 +563,7 @@ func (this *CanvasJPanel) MouseDragged(mouseEvent *MouseEvent) {
 
 
 func (this *CanvasJPanel) MouseMoved(mouseEvent *MouseEvent) {
-        StatusFactory_GetInstance().SetStatusNoLog(fmt.Sprint(MouseStrings_GetInstance().MOUSE_MOVED_LABEL) + this.LogMouseEvent(mouseEvent))
+        StatusFactory_GetInstance().SetStatusNoLog(MouseStrings_GetInstance().MOUSE_MOVED_LABEL + this.LogMouseEvent(mouseEvent))
         if this.GetSelectedTool() != nil && this.GetSelectedTool().IsActive() {
             var graphicItem GraphicItemInterface = this.GetSelectedTool(); _ = graphicItem
             graphicItem.MouseMoved(mouseEvent, this.GetXPixelsPerWorkAreaPixel(), this.GetYPixelsPerWorkAreaPixel())

@@ -62,7 +62,7 @@ func NewPaymentGatewayEntity() *PaymentGatewayEntity {
         this.AbSqlBean = *NewAbSqlBean(NewUserDbInitInfo())
         this.initFields()
         this.SetTableName(this.TableName)
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
             this.LogUtil.PutF(this.CommonStrings.CONSTRUCTOR, this, this.CommonStrings.CONSTRUCTOR)
         }
     return this
@@ -75,12 +75,12 @@ func (this *PaymentGatewayEntity) Add(paymentGatewayInterface PaymentGatewayInte
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "add", e)
             }
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.PutF(this.CommonStrings.START, this, "add")
             }
             var vector IBasicArrayList = NewBasicArrayListD(); _ = vector
@@ -91,7 +91,7 @@ func (this *PaymentGatewayEntity) Add(paymentGatewayInterface PaymentGatewayInte
             vector.Add(time)
             vector.Add(time)
             this.AbSqlBean.Insert(vector)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.PutF(this.CommonStrings.END, this, "add")
             }
             return
@@ -107,7 +107,7 @@ func (this *PaymentGatewayEntity) Update(paymentGatewayInterface PaymentGatewayI
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "update", e)
             }
                 }
@@ -123,7 +123,7 @@ func (this *PaymentGatewayEntity) Update(paymentGatewayInterface PaymentGatewayI
             }
             var updateHashMap *HashMap = NewPaymentGatewayEncryptedMapping(paymentGatewayInterface).ToHashMap(); _ = updateHashMap
             this.AbSqlBean.UpdateWhere(whereKeyValuePairs, updateHashMap)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, "update")
             }
             return
@@ -139,7 +139,7 @@ func (this *PaymentGatewayEntity) GetPaymentGatewayInterface(storeName string, p
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put("Command Failed for paymentType: " + paymentType.GetName(), this, "getPaymentGatewayInterface", e)
             }
             tryControl1, tryResult1 = 1, nil; return
@@ -175,7 +175,7 @@ func (this *PaymentGatewayEntity) GetPaymentGatewayInterface(storeName string, p
                 paymentGatewayHashMap.Put(fmt.Sprint(PaymentGatewayData_SPECIAL8), superCrypt.Decrypt(special8))
                 paymentGatewayHashMap.Put(fmt.Sprint(PaymentGatewayData_SPECIAL9), superCrypt.Decrypt(special9))
                 var paymentGatewayInterface PaymentGatewayInterface = NewPaymentGatewayInterfaceFactory().GetInstance(paymentGatewayHashMap); _ = paymentGatewayInterface
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                     this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, "getPaymentGatewayInterface()")
                 }
                 tryControl1, tryResult1 = 1, paymentGatewayInterface; return
@@ -187,6 +187,7 @@ func (this *PaymentGatewayEntity) GetPaymentGatewayInterface(storeName string, p
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -196,7 +197,7 @@ func (this *PaymentGatewayEntity) FindPaymentTypeVectorByStore(storeName string)
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "findPaymentTypeVectorByStore", e)
             }
             tryControl1, tryResult1 = 1, nil; return
@@ -212,7 +213,7 @@ func (this *PaymentGatewayEntity) FindPaymentTypeVectorByStore(storeName string)
                     var paymentType *BasicPaymentType = BasicPaymentTypeUtil_GetInstance().Get(paymentTypeString); _ = paymentType
                     paymentGatewayVector.Add(paymentType)
                 }
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                     this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, "findPaymentTypeVectorByStore()")
                 }
                 tryControl1, tryResult1 = 1, paymentGatewayVector; return
@@ -224,6 +225,7 @@ func (this *PaymentGatewayEntity) FindPaymentTypeVectorByStore(storeName string)
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -233,7 +235,7 @@ func (this *PaymentGatewayEntity) Remove(storeName string, paymentType *BasicPay
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "remove", e)
             }
                 }
@@ -242,7 +244,7 @@ func (this *PaymentGatewayEntity) Remove(storeName string, paymentType *BasicPay
             whereHashMap.Put(StoreFrontData_GetInstance().NAME, storeName)
             whereHashMap.Put(fmt.Sprint(PaymentGatewayData_NAME), paymentType.GetName())
             this.AbSqlBean.DeleteWhere(whereHashMap)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, "remove")
             }
             return

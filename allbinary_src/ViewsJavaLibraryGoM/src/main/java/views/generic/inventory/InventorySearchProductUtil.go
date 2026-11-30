@@ -75,7 +75,7 @@ func (this *InventorySearchProductUtil) GetProduct(abeClientInformation AbeClien
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PRODUCTSEARCHLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PRODUCTSEARCHLOGGINGERROR) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "getProduct", e)
             }
             panic(errors.New(fmt.Sprint("Failed to getProduct")))
@@ -97,5 +97,6 @@ func (this *InventorySearchProductUtil) GetProduct(abeClientInformation AbeClien
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

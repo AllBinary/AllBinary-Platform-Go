@@ -68,7 +68,7 @@ func (this *AuthenticationHelperFactory) GetInstance_1(hashMap *HashMap, pageCon
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORYERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.GET_INSTANCE, e)
             }
             tryControl1, tryResult1 = 1, nil; return
@@ -80,6 +80,7 @@ func (this *AuthenticationHelperFactory) GetInstance_1(hashMap *HashMap, pageCon
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 // Java overloads of AuthenticationHelperFactory.getInstance
@@ -103,7 +104,7 @@ func (this *AuthenticationHelperFactory) GetInstance_2(hashMap *HashMap, httpSer
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORYERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.GET_INSTANCE, e)
             }
             tryControl1, tryResult1 = 1, nil; return
@@ -115,5 +116,6 @@ func (this *AuthenticationHelperFactory) GetInstance_2(hashMap *HashMap, httpSer
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

@@ -63,8 +63,8 @@ func (this *FileItemUtil) GetString(args ...any) string {
         if len(args) == 1 && Java_IsArg[[]int8](args[0], pass) {
             return this.GetString_1(Java_Arg[[]int8](args[0]))
         }
-        if len(args) == 1 && Java_IsArg[*FileItemStream](args[0], pass) {
-            return this.GetString_2(Java_Arg[*FileItemStream](args[0]))
+        if len(args) == 1 && Java_IsArg[FileItemStream](args[0], pass) {
+            return this.GetString_2(Java_Arg[FileItemStream](args[0]))
         }
     }
     panic("No Java overload of FileItemUtil.getString for the arguments")
@@ -72,13 +72,13 @@ func (this *FileItemUtil) GetString(args ...any) string {
 
 
 // throws Exception
-func (this *FileItemUtil) GetString_2(fileItem *FileItemStream) string {
+func (this *FileItemUtil) GetString_2(fileItem FileItemStream) string {
         return NewString(this.GetBytes(fileItem), this.DEFAULT_CHARSET)
 }
 
 
 // throws Exception
-func (this *FileItemUtil) GetBytes(fileItem *FileItemStream) []int8 {
+func (this *FileItemUtil) GetBytes(fileItem FileItemStream) []int8 {
         var streamUtil *StreamUtil = StreamUtil_GetInstance(); _ = streamUtil
         var inputStream IInputStream = nil; _ = inputStream
         var outputStream *ByteArrayOutputStream = nil; _ = outputStream
@@ -90,7 +90,7 @@ func (this *FileItemUtil) GetBytes(fileItem *FileItemStream) []int8 {
             inputStream = fileItem.OpenStream()
             outputStream = NewByteArrayOutputStream()
             if fileItem.IsFormField() {
-                this.LogUtil.PutF("FileItemStream FieldName: " + fmt.Sprint(fileItem.GetFieldName()), this, "write()")
+                this.LogUtil.PutF("FileItemStream FieldName: " + fileItem.GetFieldName(), this, "write()")
             } else {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Uploaded File FieldName: ")
@@ -106,11 +106,12 @@ func (this *FileItemUtil) GetBytes(fileItem *FileItemStream) []int8 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
 // throws Exception
-func (this *FileItemUtil) Write(fileItem *FileItem, file *AbFile) {
+func (this *FileItemUtil) Write(fileItem FileItem, file *AbFile) {
         fileItem.Write(AbFileNativeUtil_Get(file))
 }
 

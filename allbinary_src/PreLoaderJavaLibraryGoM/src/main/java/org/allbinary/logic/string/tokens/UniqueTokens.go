@@ -126,6 +126,7 @@ func (this *UniqueTokens) GetWhithoutDashesAndSkipNumberOnlyTokens(stringVector 
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -145,6 +146,7 @@ func (this *UniqueTokens) NumberOnly(subCleaningString string) bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

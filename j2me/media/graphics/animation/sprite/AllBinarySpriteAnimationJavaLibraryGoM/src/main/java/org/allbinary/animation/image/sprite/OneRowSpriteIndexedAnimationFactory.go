@@ -103,11 +103,12 @@ func (this *OneRowSpriteIndexedAnimationFactory) InitW(dx int) {
 
 // throws Exception
 func (this *OneRowSpriteIndexedAnimationFactory) GetInstance(instanceId int) IAnimation {
-        var sprite *Sprite = this.AnimationFactorySpriteScaleUtil.CreateImage(this.GetImage(), this.AnimationFactoryInitializationVisitor.Width, this.AnimationFactoryInitializationVisitor.Height, this.ScaleProperties.ScaleWidth, this.ScaleProperties.ScaleHeight); _ = sprite
+        var sprite ISprite = this.AnimationFactorySpriteScaleUtil.CreateImage(this.GetImage(), this.AnimationFactoryInitializationVisitor.Width, this.AnimationFactoryInitializationVisitor.Height, this.ScaleProperties.ScaleWidth, this.ScaleProperties.ScaleHeight); _ = sprite
         if this.AnimationFactoryInitializationVisitor.Dx != 0 || this.AnimationFactoryInitializationVisitor.Dy != 0 {
             return NewAdjustedSpriteIndexedAnimation(sprite, this.GetImage(), BasicColorUtil_GetInstance().ZERO_ARRAY, this.AnimationFactoryInitializationVisitor.Dx, this.AnimationFactoryInitializationVisitor.Dy, this.AnimationBehaviorFactory.GetOrCreateInstance())
         } else {
             return NewSpriteIndexedAnimation(sprite, this.GetImage(), BasicColorUtil_GetInstance().ZERO_ARRAY, this.AnimationBehaviorFactory.GetOrCreateInstance())
         }
+    panic("unreachable")
 }
 

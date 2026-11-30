@@ -131,7 +131,7 @@ func (this *BasicAI) GetGameInput() IGameInput {
 
 
 func (this *BasicAI) GetName() string {
-        return reflect.TypeOf(this).String()
+        return Java_ClassName(reflect.TypeOf(this))
 }
 
 

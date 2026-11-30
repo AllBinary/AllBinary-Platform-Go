@@ -125,7 +125,7 @@ func (this *GuiLog) Put_2(specialMessage string, anyType any, functionName strin
             tryControl1, tryResult1 = 1, "Logging Error"; return
                 }
             }()
-            var data string = this.LogFormatUtil.Get(specialMessage, reflect.TypeOf(anyType).String(), functionName, exception); _ = data
+            var data string = this.LogFormatUtil.Get(specialMessage, Java_ClassName(reflect.TypeOf(anyType)), functionName, exception); _ = data
             this.ShowDialog(data)
             fmt.Println(data)
             tryControl1, tryResult1 = 1, data; return
@@ -134,6 +134,7 @@ func (this *GuiLog) Put_2(specialMessage string, anyType any, functionName strin
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -163,5 +164,6 @@ func (this *GuiLog) Put_4(specialMessage string, className string, functionName 
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

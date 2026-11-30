@@ -90,6 +90,7 @@ func (this *TextItemUserIdentifierVisitor) Visit(anyType any) any {
         } else {
             return BooleanFactory_GetInstance().FALSE
         }
+    panic("unreachable")
 }
 
 

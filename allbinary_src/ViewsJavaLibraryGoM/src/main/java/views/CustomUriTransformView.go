@@ -53,6 +53,23 @@ type CustomUriTransformView struct {
 
 // Implements TransformInterface
 
+// The Java class CustomUriTransformView has subclasses so its variables are this interface
+type ICustomUriTransformView interface {
+    CustomUriTransformView_() *CustomUriTransformView
+    GetTypeId() int
+    GetTransformInfoInterface() TransformInfoInterface
+    SetTransformInfoInterface(transformInfoInterface TransformInfoInterface)
+    GetTransformDocumentInterface() TransformDocumentInterface
+    SetTransformDocumentInterface(transformDocumentInterface TransformDocumentInterface)
+    ToXmlDoc() Document
+    GetDoc() Document
+    View() string
+}
+
+func (this *CustomUriTransformView) CustomUriTransformView_() *CustomUriTransformView {
+    return this
+}
+
 
 func (this *CustomUriTransformView) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -67,7 +84,7 @@ func (this *CustomUriTransformView) initFields() {
 func NewCustomUriTransformView(transformInfoInterface TransformInfoInterface) *CustomUriTransformView {
     this := &CustomUriTransformView{}
     this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("View Name: " + transformInfoInterface.GetName(), this, this.CommonStrings.CONSTRUCTOR)
         }
         this.SetTransformInfoInterface(transformInfoInterface)
@@ -101,15 +118,15 @@ func (this *CustomUriTransformView) SetTransformDocumentInterface(transformDocum
 }
 
 
-func (this *CustomUriTransformView) ToXmlDoc() *Document {
+func (this *CustomUriTransformView) ToXmlDoc() Document {
         return this.TransformDocumentInterface.GetDoc()
 }
 
 
 // throws Exception
-func (this *CustomUriTransformView) GetDoc() *Document {
-        var document *Document = this.GetTransformInfoInterface().GetDataDocument(); _ = document
-        var dataNode *Node = this.GetTransformDocumentInterface().GetDoc().ImportNode(document.GetFirstChild(), true); _ = dataNode
+func (this *CustomUriTransformView) GetDoc() Document {
+        var document Document = this.GetTransformInfoInterface().GetDataDocument(); _ = document
+        var dataNode Node = this.GetTransformDocumentInterface().GetDoc().ImportNode(document.GetFirstChild(), true); _ = dataNode
         if dataNode != nil {
             this.GetTransformDocumentInterface().GetBaseNode().AppendChild(dataNode)
         }
@@ -124,7 +141,7 @@ func (this *CustomUriTransformView) View() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             panic(e)
@@ -138,5 +155,6 @@ func (this *CustomUriTransformView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

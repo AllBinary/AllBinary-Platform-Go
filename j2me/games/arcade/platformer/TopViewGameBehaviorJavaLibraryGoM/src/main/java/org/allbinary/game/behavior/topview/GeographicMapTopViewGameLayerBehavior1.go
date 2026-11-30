@@ -74,7 +74,7 @@ func NewGeographicMapTopViewGameLayerBehavior1(maxGravityActionIndex int, autoSt
 
 
 // throws Exception
-func (this *GeographicMapTopViewGameLayerBehavior1) Gravity(velocityProperties *VelocityProperties, geographicMapInterfaceArray []IBasicGeographicMap, geographicMapCellTypeArray []IGeographicMapCellType, geographicMapCellPosition IGeographicMapCellPosition) {
+func (this *GeographicMapTopViewGameLayerBehavior1) Gravity_Java(velocityProperties *VelocityProperties, geographicMapInterfaceArray []IBasicGeographicMap, geographicMapCellTypeArray []IGeographicMapCellType, geographicMapCellPosition IGeographicMapCellPosition) {
         if geographicMapCellPosition != SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION {
             this.GeographicMapBehavior.GetCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition)
             var hasSolidBlock bool = this.HasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray); _ = hasSolidBlock
@@ -155,6 +155,7 @@ func (this *GeographicMapTopViewGameLayerBehavior1) Move(geographicMapInterfaceA
         } else {
             return true
         }
+    panic("unreachable")
 }
 
 

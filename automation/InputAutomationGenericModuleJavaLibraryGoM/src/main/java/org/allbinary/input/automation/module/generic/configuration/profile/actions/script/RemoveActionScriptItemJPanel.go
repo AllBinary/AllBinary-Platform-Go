@@ -74,13 +74,7 @@ func (this *RemoveActionScriptItemJPanel) InitComponents() {
         this.RemoveJButton = NewJButton()
         this.SetLayout(NewGridLayout())
         this.RemoveJButton.SetText("Remove")
-        this.RemoveJButton.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *RemoveActionScriptItemJPanel) ActionPerformed(evt *ActionEvent) {
-                this.RemoveJButtonActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.RemoveJButton.AddActionListener(NewRemoveActionScriptItemJPanel_Anonymous1(this, NewActionListener()))
         this.Add(this.RemoveJButton)
 }
 
@@ -94,4 +88,23 @@ func (this *RemoveActionScriptItemJPanel) RemoveJButtonActionPerformed(evt *Acti
         genericProfileAction.GetGenericProfileActionScript().RemoveCondition(this.ProfileActionScriptConditionInterface)
         this.GenericProfileActionJPanel.UpdateProfileActionUI()
 }
+
+// Java anonymous class body: new ActionListener() { ... }
+type RemoveActionScriptItemJPanel_Anonymous1 struct {
+    ActionListener
+    Outer *RemoveActionScriptItemJPanel
+}
+
+func NewRemoveActionScriptItemJPanel_Anonymous1(outer *RemoveActionScriptItemJPanel, base *ActionListener) *RemoveActionScriptItemJPanel_Anonymous1 {
+    this := &RemoveActionScriptItemJPanel_Anonymous1{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *RemoveActionScriptItemJPanel_Anonymous1) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.RemoveJButtonActionPerformed(evt)
+        }
 

@@ -46,7 +46,7 @@ type Basket struct {
     Items *HashMap
 }
 
-// Implements BasketInterface, *Serializable
+// Implements BasketInterface, Serializable
 
 
 func (this *Basket) initFields() {

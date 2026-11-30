@@ -53,7 +53,7 @@ var ImageJ2SERotationUtil_Instance *ImageJ2SERotationUtil = NewImageJ2SERotation
 func (this *ImageJ2SERotationUtil) initFields() {
     this.ImageUtil = ImageUtil_GetInstance()
     this.ImageJ2SEUtil = ImageJ2SEUtil_GetInstance()
-    this.TWO_PIE = 2 * Math_PI
+    this.TWO_PIE = 2.0 * Math_PI
 }
 
 

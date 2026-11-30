@@ -79,7 +79,7 @@ func NewCountedLayerInterfaceFactoryPart(total int, countedPickedUpLayerInterfac
 
 
 func (this *CountedLayerInterfaceFactoryPart) UpdateMeasurement(graphics IGraphics) {
-        var font *Font = graphics.GetFont(); _ = font
+        var font IFont = graphics.GetFont(); _ = font
         this.SetXOffset(font.CharsWidth(this.TotalString, 0, this.PrimitiveLongUtil.GetCurrentTotalDigits()) + (font.GetSize() >> 1))
         this.MyFontProcessor = MyFontProcessor_GetInstance()
 }
@@ -99,6 +99,7 @@ func (this *CountedLayerInterfaceFactoryPart) GetInstance(hashtable *ABHashtable
         } else {
             panic(errors.New(fmt.Sprint("No more left. Could use a listener to automatically remove")))
         }
+    panic("unreachable")
 }
 
 

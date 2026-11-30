@@ -114,6 +114,7 @@ func (this *RepairTechnology) IsUpgradeable() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

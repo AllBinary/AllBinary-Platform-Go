@@ -90,7 +90,7 @@ func (this *PathFindingNode) SetGeographicMapCellPositionP(geographicMapCellPosi
 
 func (this *PathFindingNode) ToString() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-        stringBuffer.Append(reflect.TypeOf(this).String())
+        stringBuffer.Append(Java_ClassName(reflect.TypeOf(this)))
         stringBuffer.Append(CommonLabels_GetInstance().COLON_SEP)
         stringBuffer.Append(" Path: ")
         stringBuffer.Append(fmt.Sprint(this.GeographicMapCellPosition))

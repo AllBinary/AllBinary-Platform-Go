@@ -56,7 +56,7 @@ type TransformInfoInterface interface {
     GetTemplate() string
     GetDataFilePath() IAbPath
     GetDataFile() string
-    GetDataDocument() *Document
+    GetDataDocument() Document
     SetName(value string)
     SetObjectFile(value string)
     SetObject(anyType any)

@@ -79,6 +79,7 @@ func (this *BuildingAdvancedRTSFormInput) IsPositionBlocked() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

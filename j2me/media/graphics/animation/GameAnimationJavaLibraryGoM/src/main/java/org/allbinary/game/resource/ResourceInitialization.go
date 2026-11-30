@@ -48,6 +48,16 @@ type ResourceInitialization struct {
     ResourceInitialization_Init
 }
 
+// The Java class ResourceInitialization has subclasses so its variables are this interface
+type IResourceInitialization interface {
+    IInit
+    ResourceInitialization_() *ResourceInitialization
+}
+
+func (this *ResourceInitialization) ResourceInitialization_() *ResourceInitialization {
+    return this
+}
+
 
 func NewResourceInitialization() *ResourceInitialization {
     this := &ResourceInitialization{}

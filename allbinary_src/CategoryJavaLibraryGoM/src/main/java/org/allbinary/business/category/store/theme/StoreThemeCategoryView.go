@@ -52,7 +52,7 @@ type StoreThemeCategoryView struct {
 type IStoreThemeCategoryView interface {
     ICategoryView
     StoreThemeCategoryView_() *StoreThemeCategoryView
-    ToXmlNode(document *Document) *Node
+    ToXmlNode(document Document) Node
 }
 
 func (this *StoreThemeCategoryView) StoreThemeCategoryView_() *StoreThemeCategoryView {
@@ -69,8 +69,8 @@ func NewStoreThemeCategoryView(categoryInterface StoreThemeCategoryInterface) *S
 
 
 // throws Exception
-func (this *StoreThemeCategoryView) ToXmlNode(document *Document) *Node {
-        var node *Node = this.CategoryView.ToXmlNode(document); _ = node
+func (this *StoreThemeCategoryView) ToXmlNode(document Document) Node {
+        var node Node = this.CategoryView.ToXmlNode(document); _ = node
         var storeThemeCategoryInterface StoreThemeCategoryInterface = func() StoreThemeCategoryInterface { value := any(this.GetCategoryInterface()); if value == nil { var zero StoreThemeCategoryInterface; return zero }; return value.(StoreThemeCategoryInterface) }(); _ = storeThemeCategoryInterface
         var themeValidationArray []*ThemeValidation = func() []*ThemeValidation { value := any(storeThemeCategoryInterface.GetThemes().ToArray()); if value == nil { var zero []*ThemeValidation; return zero }; return value.([]*ThemeValidation) }(); _ = themeValidationArray
         Arrays_Sort(themeValidationArray, NewThemeComparator())

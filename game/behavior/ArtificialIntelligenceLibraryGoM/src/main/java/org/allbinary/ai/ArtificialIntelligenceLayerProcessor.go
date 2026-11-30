@@ -69,5 +69,6 @@ func (this *ArtificialIntelligenceLayerProcessor) IsProcessorLayer(layerInterfac
         } else {
             return false
         }
+    panic("unreachable")
 }
 

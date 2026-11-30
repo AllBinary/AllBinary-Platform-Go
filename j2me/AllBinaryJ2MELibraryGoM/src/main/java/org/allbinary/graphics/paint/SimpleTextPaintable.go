@@ -80,7 +80,7 @@ func NewSimpleTextPaintable(text string, basicColor *BasicColor) *SimpleTextPain
 
 
 func (this *SimpleTextPaintable) UpdateMeasurement(graphics IGraphics) {
-        var font *Font = graphics.GetFont(); _ = font
+        var font IFont = graphics.GetFont(); _ = font
         this.TopScoresWidth = (font.StringWidth(this.Text) >> 1)
         this.FontHeight = font.GetHeight()
         this.MyFontProcessor = MyFontProcessor_GetInstance()
@@ -89,7 +89,7 @@ func (this *SimpleTextPaintable) UpdateMeasurement(graphics IGraphics) {
 
 func (this *SimpleTextPaintable) Paint(graphics IGraphics) {
         this.MyFontProcessor.Process(graphics)
-        var width int = this.DisplayInfoSingleton.GetLast()[this.DisplayInfoSingleton.WIDTH]; _ = width
+        var width int = int(this.DisplayInfoSingleton.GetLast()[this.DisplayInfoSingleton.WIDTH]); _ = width
         graphics.SetColor(this.GetBasicColorP().IntValue())
         graphics.DrawString(this.Text, (width >> 1) - this.TopScoresWidth, this.FontHeight, this.Anchor)
 }

@@ -58,7 +58,7 @@ func FontDebugFactory_GetInstance() *FontDebugFactory {
 }
 
 
-func (this *FontDebugFactory) SetFont(font *Font, graphics IGraphics) {
+func (this *FontDebugFactory) SetFont(font IFont, graphics IGraphics) {
         graphics.SetFont(font)
 }
 

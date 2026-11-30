@@ -72,13 +72,13 @@ func (this *AdvertisementAreasEntity) Delete(value string) {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, this.CommonStrings.Delete, e)
             }
                 }
             }()
             this.AbSqlBean.DeleteWhere(EntryData_GetInstance().ID, value)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.PutF(this.CommonStrings.SUCCESS, this, this.CommonStrings.Delete)
             }
             return
@@ -129,6 +129,7 @@ func (this *AdvertisementAreasEntity) Get_2(storeName string, advertisementAreaN
         } else {
             return nil
         }
+    panic("unreachable")
 }
 
 

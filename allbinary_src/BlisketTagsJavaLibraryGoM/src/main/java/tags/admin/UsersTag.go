@@ -81,7 +81,7 @@ func (this *UsersTag) DoStartTag() int {
             this.SetObjectFile("views.admin.user.UsersValidationView")
             if this.GetCommand() != "" {
                 this.GetPropertiesHashMap().Put(UserRoleData_NAME, this.Role)
-                if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.VIEW) == 0 {
+                if strings.Compare(this.GetCommand(), GLOBALS2_VIEW) == 0 {
                 } else {
                     panic(errors.New(fmt.Sprint("No Such View Command: " + this.GetCommand())))
                 }
@@ -93,5 +93,6 @@ func (this *UsersTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

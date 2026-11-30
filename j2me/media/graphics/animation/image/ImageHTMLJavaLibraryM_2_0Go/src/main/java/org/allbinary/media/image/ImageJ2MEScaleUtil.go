@@ -77,18 +77,18 @@ func (this *ImageJ2MEScaleUtil) ScaleArray(images []IImage, width int, height in
 
 // throws Exception
 func (this *ImageJ2MEScaleUtil) Scale(image IImage, width int, height int) IImage {
-        var originalPlayNImage *CoreImage = nil; _ = originalPlayNImage
+        var originalPlayNImage ICoreImage = nil; _ = originalPlayNImage
         if image.IsMutable() {
             var originalHTMLImage *PlaynMutableImage = func() *PlaynMutableImage { value := any(image); if value == nil { var zero *PlaynMutableImage; return zero }; return value.(*PlaynMutableImage) }(); _ = originalHTMLImage
-            originalPlayNImage = func() *CoreImage { value := any(originalHTMLImage.GetImage()); if value == nil { var zero *CoreImage; return zero }; return value.(*CoreImage) }()
+            originalPlayNImage = func() ICoreImage { value := any(originalHTMLImage.GetImage()); if value == nil { var zero ICoreImage; return zero }; return value.(ICoreImage) }()
         } else {
             var originalHTMLImage *PlaynImmutableImage = func() *PlaynImmutableImage { value := any(image); if value == nil { var zero *PlaynImmutableImage; return zero }; return value.(*PlaynImmutableImage) }(); _ = originalHTMLImage
-            originalPlayNImage = func() *CoreImage { value := any(originalHTMLImage.GetImage()); if value == nil { var zero *CoreImage; return zero }; return value.(*CoreImage) }()
+            originalPlayNImage = func() ICoreImage { value := any(originalHTMLImage.GetImage()); if value == nil { var zero ICoreImage; return zero }; return value.(ICoreImage) }()
         }
         var scaledImage IImage = Image_CreateImageWH(width, height); _ = scaledImage
         var htmlImage *PlaynMutableImage = func() *PlaynMutableImage { value := any(scaledImage); if value == nil { var zero *PlaynMutableImage; return zero }; return value.(*PlaynMutableImage) }(); _ = htmlImage
-        var scaledPlayNImage *ImageImpl = func() *ImageImpl { value := any(htmlImage.GetImage()); if value == nil { var zero *ImageImpl; return zero }; return value.(*ImageImpl) }(); _ = scaledPlayNImage
-        var canvas *Canvas = (func() *HtmlGraphics { value := any(PlayN_GetInstance().Graphics()); if value == nil { var zero *HtmlGraphics; return zero }; return value.(*HtmlGraphics) }()).Get(func() *HtmlImage { value := any(scaledPlayNImage); if value == nil { var zero *HtmlImage; return zero }; return value.(*HtmlImage) }()); _ = canvas
+        var scaledPlayNImage IImageImpl = func() IImageImpl { value := any(htmlImage.GetImage()); if value == nil { var zero IImageImpl; return zero }; return value.(IImageImpl) }(); _ = scaledPlayNImage
+        var canvas ICanvas = (func() *HtmlGraphics { value := any(PlayN_GetInstance().Graphics()); if value == nil { var zero *HtmlGraphics; return zero }; return value.(*HtmlGraphics) }()).Get(func() *HtmlImage { value := any(scaledPlayNImage); if value == nil { var zero *HtmlImage; return zero }; return value.(*HtmlImage) }()); _ = canvas
         canvas.DrawScale(originalPlayNImage, 0, 0, scaledImage.GetWidth(), scaledImage.GetHeight(), 0, 0, image.GetWidth(), image.GetHeight())
         return scaledImage
 }

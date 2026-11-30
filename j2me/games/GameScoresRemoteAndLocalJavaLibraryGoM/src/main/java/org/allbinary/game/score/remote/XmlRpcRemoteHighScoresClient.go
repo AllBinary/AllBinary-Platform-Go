@@ -105,5 +105,6 @@ func (this *XmlRpcRemoteHighScoresClient) Get_Java(anyType any, cryptInterface C
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

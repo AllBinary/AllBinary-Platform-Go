@@ -61,7 +61,7 @@ func NewCompoundTransform(transformInfoInterface TransformInfoInterface) *Compou
         this.initFields()
         this.SetURIResolver(func() *URIResolver { value := any(NewStoreUriResolver(this.GetTransformInfoInterface(), func() *BasicUriResolver { value := any(this.GetURIResolver()); if value == nil { var zero *BasicUriResolver; return zero }; return value.(*BasicUriResolver) }())); if value == nil { var zero *URIResolver; return zero }; return value.(*URIResolver) }())
         var objectConfig *CompoundContextTransformInfoObjectConfig = NewCompoundContextTransformInfoObjectConfig(this.AbeClientInformation, this.GetTransformInfoInterface(), this.GetTransformInfoInterface().GetObjectConfigInterface().ToXmlDoc()); _ = objectConfig
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("\nObjectConfig: \n" + fmt.Sprint(objectConfig), this, this.CommonStrings.CONSTRUCTOR)
         }
         var templateInputStream IInputStream = objectConfig.CreateInputStream(); _ = templateInputStream

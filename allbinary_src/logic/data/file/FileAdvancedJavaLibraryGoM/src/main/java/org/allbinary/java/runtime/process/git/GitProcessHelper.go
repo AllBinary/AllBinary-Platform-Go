@@ -102,7 +102,7 @@ func (this *GitProcessHelper) TrackedFiles_2(rootAsString string, pathspec strin
         var relativePath string; _ = relativePath
         for index := int(0); index < len(output); index++ {
             if int(output[index]) == 0 {
-                relativePath = NewString(output, start, index - start, StandardCharsets_UTF_8)
+                relativePath = Java_StringFromBytes(output[start:start + index - start])
                 if strings.HasSuffix(relativePath, suffix) {
                     files.Add(relativePath)
                 }
@@ -132,5 +132,6 @@ func (this *GitProcessHelper) IsTracked(file *AbFile) bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

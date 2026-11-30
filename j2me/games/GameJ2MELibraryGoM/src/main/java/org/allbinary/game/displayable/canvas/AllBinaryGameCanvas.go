@@ -79,7 +79,7 @@ type AllBinaryGameCanvas struct {
     IsCheating bool
     Hashtable *ABHashtable[any, any]
     IsSingleKeyRepeatableProcessing bool
-    GameInitializationInterfaceFactoryInterface *BasicBuildGameInitializerFactory
+    GameInitializationInterfaceFactoryInterface IBasicBuildGameInitializerFactory
     TouchButtonsPaintable IPaintable
     TouchPaintable IPaintable
     CheatProcessor IPlayerGameInput
@@ -202,7 +202,7 @@ type IAllBinaryGameCanvas interface {
     SetLoadStateHashtable(hashtable *ABHashtable[any, any])
     GetCurrentStateHashtable() *ABHashtable[any, any]
     PaintGameOver(graphics IGraphics)
-    Draw(graphics IGraphics)
+    Draw_Java(graphics IGraphics)
     Clear(graphics IGraphics)
     Paint(graphics IGraphics)
     PaintThreed(graphics IGraphics)
@@ -384,7 +384,7 @@ func (this *AllBinaryGameCanvas) initFields() {
 }
 
 
-func NewAllBinaryGameCanvas(commandListener CommandListener, gameLayerManager IAllBinaryGameLayerManager, highScoresFactoryInterface HighScoresFactoryInterface, gameInitializationInterfaceFactoryInterface *BasicBuildGameInitializerFactory, buffered bool) *AllBinaryGameCanvas {
+func NewAllBinaryGameCanvas(commandListener CommandListener, gameLayerManager IAllBinaryGameLayerManager, highScoresFactoryInterface HighScoresFactoryInterface, gameInitializationInterfaceFactoryInterface IBasicBuildGameInitializerFactory, buffered bool) *AllBinaryGameCanvas {
     this := &AllBinaryGameCanvas{}
         this.RunnableCanvas = *NewRunnableCanvas(commandListener, CanvasStrings_GetInstance().EMPTY_CHILD_NAME_LIST, true)
         this.initFields()
@@ -416,7 +416,7 @@ func (this *AllBinaryGameCanvas) UpdateMeasurement(graphics IGraphics) {
             this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CanvasStrings.ON_DISPLAY_CHANGE_EVENT, e)
                 }
             }()
-            var font *Font = graphics.GetFont(); _ = font
+            var font IFont = graphics.GetFont(); _ = font
             this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.CommonStrings.START).Append(this.CanvasStrings.FD_WIDTH).Appendint(MyFontProcessor_DefaultCharWidth(font)).Append(this.CanvasStrings.FD_HEIGHT).Appendint(font.GetHeight())), this, this.CanvasStrings.UPDATE_MEASUREMENT)
             this.FontHeightP = font.GetHeight()
             this.MyFormUtil.UpdateMeasurement(graphics)
@@ -615,6 +615,7 @@ func (this *AllBinaryGameCanvas) IsPausable() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 
@@ -1169,7 +1170,7 @@ func (this *AllBinaryGameCanvas) PaintGameOver(graphics IGraphics) {
 }
 
 
-func (this *AllBinaryGameCanvas) Draw(graphics IGraphics) {
+func (this *AllBinaryGameCanvas) Draw_Java(graphics IGraphics) {
         this.ColorFillPaintable.Paint(graphics)
         this.BasicSetColorUtil.SetBasicColorP(graphics, this.GameLayerManager.GetForegroundBasicColor())
         this.GameSpecificPaintable.Paint(graphics)
@@ -1184,7 +1185,7 @@ func (this *AllBinaryGameCanvas) Clear(graphics IGraphics) {
 func (this *AllBinaryGameCanvas) Paint(graphics IGraphics) {
         this.MyFontProcessor.Process(graphics)
         this.BaseGameStatistics.NextRefresh()
-        this.Draw(graphics)
+        this.Draw_Java(graphics)
         this.MenuPaintable.Paint(graphics)
         this.ProgressPaintable.Paint(graphics)
 }
@@ -1458,7 +1459,7 @@ func (this *AllBinaryGameCanvas) SetHighScore2(abeClientInformation AbeClientInf
             this.GetCustomCommandListener().CommandAction(GameCommandsFactory_GetInstance().SET_MENU_DISPLAYABLE, textBox)
         }
         if autoSubmit {
-            SecondaryThreadPool_GetInstance().RunTask(NewSaveHighScoreRunnable(this, isLast, textBox))
+            SecondaryThreadPool_GetInstance().RunTask(NewSaveHighScoreRunnable(isLast, textBox))
         }
 }
 
@@ -1761,6 +1762,7 @@ func (this *AllBinaryGameCanvas) IsRunningInAnotherThread() bool {
         } else {
             return this.IsRunning()
         }
+    panic("unreachable")
 }
 
 
@@ -1777,54 +1779,4 @@ func (this *AllBinaryGameCanvas) GetTitle() string {
 func (this *AllBinaryGameCanvas) IsPaused() bool {
         return this.RunnableCanvas.IsPaused()
 }
-
-type SaveHighScoreRunnable struct {
-    Outer *AllBinaryGameCanvas
-    ProgressCanvas IProgressCanvas
-    IsLast bool
-    TextBox *HighScoreTextBox
-}
-
-// Implements Runnable
-
-
-func (this *SaveHighScoreRunnable) initFields() {
-        this.ProgressCanvas = ProgressCanvasFactory_GetInstance()
-        
-        
-}
-    
-
-    func NewSaveHighScoreRunnable(outer *AllBinaryGameCanvas, isLast bool, textBox *HighScoreTextBox) *SaveHighScoreRunnable {
-        this := &SaveHighScoreRunnable{}
-        this.Outer = outer
-        this.initFields()
-            this.IsLast = isLast
-            this.TextBox = textBox
-        return this
-    }
-    
-
-    func (this *SaveHighScoreRunnable) Run() {
-            var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
-            if tryControl1 := func() (tryControl1 int) {
-                defer func() {
-                    if recovered := recover(); recovered != nil {
-                        e := Java_ToError(recovered)
-                        _ = e
-                var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-                logUtil.Put(commonStrings.EXCEPTION, this, "run", e)
-                this.ProgressCanvas.End()
-                    }
-                }()
-                if this.IsLast {
-                    this.TextBox.Submit()
-                } else {
-                    this.TextBox.SaveHighScore()
-                }
-                return
-            }(); tryControl1 == 1 {
-                return
-            }
-    }
 

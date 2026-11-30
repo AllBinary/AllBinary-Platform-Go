@@ -76,7 +76,7 @@ func (this *InventorySearchUtil) GetBasicItemIdColumn(searchRequest *SearchReque
         var storeFrontInterface StoreFrontInterface = searchRequest.GetStoreFront(); _ = storeFrontInterface
         var inventorySearchUtil *InventoryColumnUtil = InventoryColumnUtil_GetInstance(); _ = inventorySearchUtil
         var column IBasicArrayList = inventorySearchUtil.GetColumnWhereLike(inventoryEntityInterface, storeFrontInterface.GetCategoryPath(), this.BasicItemData.ID); _ = column
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PRODUCTSEARCHLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PRODUCTSEARCHLOGGING) {
             this.LogUtil.PutF("Number Of Items Found: " + fmt.Sprint(column.Size()), this, "search")
         }
         var subStoreVector IBasicArrayList = storeFrontInterface.GetSubStores(); _ = subStoreVector
@@ -86,7 +86,7 @@ func (this *InventorySearchUtil) GetBasicItemIdColumn(searchRequest *SearchReque
             var substoreIdColumn IBasicArrayList = inventorySearchUtil.GetColumnWhereLike(inventoryEntityInterface, subStore, this.BasicItemData.ID); _ = substoreIdColumn
             column.AddAllList(substoreIdColumn)
         }
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PRODUCTSEARCHLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PRODUCTSEARCHLOGGING) {
             this.LogUtil.PutF("Number Of Items Found Including SubStores: " + fmt.Sprint(column.Size()), this, "search")
         }
         return column
@@ -94,11 +94,11 @@ func (this *InventorySearchUtil) GetBasicItemIdColumn(searchRequest *SearchReque
 
 
 // throws Exception
-func (this *InventorySearchUtil) GetNoResults(viewDocumentInterface TransformDocumentInterface, inventoryNode *Node) string {
+func (this *InventorySearchUtil) GetNoResults(viewDocumentInterface TransformDocumentInterface, inventoryNode Node) string {
         inventoryNode.AppendChild(ModDomHelper_CreateNameValueNodes(viewDocumentInterface.GetDoc(), SearchData_TOTAL_NUMBER_PAGES, this.CommonPhoneStrings.ZERO))
         inventoryNode.AppendChild(ModDomHelper_CreateNameValueNodes(viewDocumentInterface.GetDoc(), SearchData_TOTAL_NUMBER_ITEMS, this.CommonPhoneStrings.ZERO))
         var success string = XmlDocumentHelper_ToString(viewDocumentInterface.GetDoc()); _ = success
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PRODUCTSEARCHLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PRODUCTSEARCHLOGGING) {
             this.LogUtil.PutF("No Results Xml: " + success, this, "search")
         }
         return success
@@ -111,7 +111,7 @@ func (this *InventorySearchUtil) Search(abeClientInformation AbeClientInformatio
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PRODUCTSEARCHLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PRODUCTSEARCHLOGGINGERROR) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "search", e)
             }
             tryControl1, tryResult1 = 1, nil; return
@@ -135,14 +135,14 @@ func (this *InventorySearchUtil) Search(abeClientInformation AbeClientInformatio
                 }
                 var MAXPAGES int = 100; _ = MAXPAGES
                 var productListingPages []string = make([]string, MAXPAGES); _ = productListingPages
-                var documents []*Document = make([]*Document, MAXPAGES); _ = documents
-                var inventoryNodes []*Node = make([]*Node, MAXPAGES); _ = inventoryNodes
+                var documents []Document = make([]Document, MAXPAGES); _ = documents
+                var inventoryNodes []Node = make([]Node, MAXPAGES); _ = inventoryNodes
                 keyword = strings.ToUpper(keyword)
                 var lastPage int = -1; _ = lastPage
                 var numberOfResultsOnCurrentPage int = 0; _ = numberOfResultsOnCurrentPage
                 var numberOfResults int = 0; _ = numberOfResults
                 var viewDocumentInterface TransformDocumentInterface = TransformStoreDocumentFactory_GetInstance(searchRequest); _ = viewDocumentInterface
-                var inventoryNode *Node = viewDocumentInterface.GetDoc().CreateElement(InventoryData_INVENTORY); _ = inventoryNode
+                var inventoryNode Node = viewDocumentInterface.GetDoc().CreateElement(InventoryData_INVENTORY); _ = inventoryNode
                 viewDocumentInterface.GetBaseNode().AppendChild(inventoryNode)
                 inventoryNode.AppendChild(ModDomHelper_CreateNameValueNodes(viewDocumentInterface.GetDoc(), SearchData_PAGE, fmt.Sprint(int(startPage))))
                 if searchRequest.GetFileBaseName() != "" {
@@ -157,7 +157,7 @@ func (this *InventorySearchUtil) Search(abeClientInformation AbeClientInformatio
                     keywords = strings.ToUpper(keywords)
                     if strings.Index(keywords, string(keyword)) != -1 {
                         if currentPage + 1 >= startPage && currentPage + 1 <= endPage {
-                            var itemNode *Node = NewBasicItemView(itemInterface, NewBasicArrayListD()).ToXmlNode(viewDocumentInterface.GetDoc()); _ = itemNode
+                            var itemNode Node = NewBasicItemView(itemInterface, NewBasicArrayListD()).ToXmlNode(viewDocumentInterface.GetDoc()); _ = itemNode
                             itemNode.AppendChild(ModDomHelper_CreateNameValueNodes(viewDocumentInterface.GetDoc(), BasketData_ITEMTOTALINBASKET, this.CommonPhoneStrings.ONE))
                             inventoryNode.AppendChild(itemNode.CloneNode(true))
                         }
@@ -200,7 +200,7 @@ func (this *InventorySearchUtil) Search(abeClientInformation AbeClientInformatio
                 }
                 for index := int(startPage); index <= endPage; index++ {
                     if index <= lastPage {
-                        var tempDocument *Document = documents[index]; _ = tempDocument
+                        var tempDocument Document = documents[index]; _ = tempDocument
                         inventoryNodes[index].AppendChild(ModDomHelper_CreateNameValueNodes(tempDocument, SearchData_TOTAL_NUMBER_PAGES, fmt.Sprint(int(lastPage + 1))))
                         inventoryNodes[index].AppendChild(ModDomHelper_CreateNameValueNodes(tempDocument, SearchData_TOTAL_NUMBER_ITEMS, fmt.Sprint(int(numberOfResults))))
                         for pageIndex := int(0); pageIndex <= lastPage; pageIndex++ {
@@ -232,5 +232,6 @@ func (this *InventorySearchUtil) Search(abeClientInformation AbeClientInformatio
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

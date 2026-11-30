@@ -44,7 +44,7 @@ var _ = unicode.IsDigit
 
 type SpriteIndexedAnimation struct {
     IndexedAnimation
-    Sprite *Sprite
+    Sprite ISprite
     Image IImage
     BasicColorArray []*BasicColor
 }
@@ -86,7 +86,7 @@ func (this *SpriteIndexedAnimation) initFields() {
 }
 
 
-func NewSpriteIndexedAnimation(sprite *Sprite, image IImage, basicColorArray []*BasicColor, animationBehavior IAnimationBehavior) *SpriteIndexedAnimation {
+func NewSpriteIndexedAnimation(sprite ISprite, image IImage, basicColorArray []*BasicColor, animationBehavior IAnimationBehavior) *SpriteIndexedAnimation {
     this := &SpriteIndexedAnimation{}
         this.IndexedAnimation = *NewIndexedAnimation(animationBehavior)
         this.initFields()
@@ -122,6 +122,7 @@ func (this *SpriteIndexedAnimation) GetBasicColorP() *BasicColor {
         } else {
             return BasicColorFactory_GetInstance().WHITE
         }
+    panic("unreachable")
 }
 
 
@@ -174,6 +175,7 @@ func (this *SpriteIndexedAnimation) IsLastFrame() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

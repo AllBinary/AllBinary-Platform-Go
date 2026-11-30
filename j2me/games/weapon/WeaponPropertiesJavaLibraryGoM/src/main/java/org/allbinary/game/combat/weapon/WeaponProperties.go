@@ -51,7 +51,7 @@ type WeaponProperties struct {
     ZERO int16
 }
 
-var WeaponProperties_NULL_WEAPON_PROPERTIES *WeaponProperties = NewWeaponProperties(0, 0, 0, 0, int16(0))
+var WeaponProperties_NULL_WEAPON_PROPERTIES *WeaponProperties = NewWeaponProperties(0, 0, 0, 0, int16(Java_Int(0)))
 var WeaponProperties_MessageSent bool = false
 var WeaponProperties_DAMAGE string = "Damage: "
 var WeaponProperties_RANGE string = "Range: "

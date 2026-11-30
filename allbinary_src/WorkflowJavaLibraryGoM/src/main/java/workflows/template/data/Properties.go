@@ -70,7 +70,7 @@ func (this *Properties) initFields() {
 func NewProperties() *Properties {
     this := &Properties{}
     this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
             this.LogUtil.PutF("Start/Tag", this, this.CommonStrings.CONSTRUCTOR)
         }
         this.PropertiesHashMap = StdUtil_GetInstance().CreateHashMap()
@@ -84,10 +84,10 @@ func (this *Properties) GetPropertiesHashMap() *HashMap {
 
 
 func (this *Properties) DoEndTag() int {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
             this.LogUtil.PutF("Tag Ended", this, "doEndTag")
         }
         this.PropertiesHashMap = StdUtil_GetInstance().CreateHashMap()
-        return TagSupport_EVAL_PAGE
+        return int(TagSupport_EVAL_PAGE)
 }
 

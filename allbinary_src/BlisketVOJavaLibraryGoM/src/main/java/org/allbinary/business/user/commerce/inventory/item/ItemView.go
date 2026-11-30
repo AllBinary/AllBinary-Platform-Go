@@ -64,10 +64,10 @@ func NewItemView(itemInterface OrderItemInterface, vector IBasicArrayList) *Item
 
 
 // throws Exception
-func (this *ItemView) ToXmlNode(document *Document) *Node {
+func (this *ItemView) ToXmlNode(document Document) Node {
         var hashMap *HashMap = this.ItemInterface.ToHashMap(); _ = hashMap
         var keySet Set = hashMap.KeySet(); _ = keySet
-        var node *Node = document.CreateElement(ItemData_ITEM); _ = node
+        var node Node = document.CreateElement(ItemData_ITEM); _ = node
         var basicItemView *BasicItemView = NewBasicItemView(this.ItemInterface, this.Vector); _ = basicItemView
         node.AppendChild(basicItemView.ToXmlNode(document))
         var stringUtil *StringUtil = StringUtil_GetInstance(); _ = stringUtil
@@ -79,7 +79,7 @@ func (this *ItemView) ToXmlNode(document *Document) *Node {
             value = stringUtil.GetNonNull(value)
             node.AppendChild(ModDomHelper_CreateNameValueNodes(document, name, value))
         }
-        var shippingAddressNode *Node = document.CreateElement(StreetAddressData_NAME); _ = shippingAddressNode
+        var shippingAddressNode Node = document.CreateElement(StreetAddressData_NAME); _ = shippingAddressNode
         shippingAddressNode.AppendChild(this.ItemInterface.GetShippingAddress().ToXmlNode(document))
         return node
 }

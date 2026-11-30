@@ -72,7 +72,7 @@ func (this *TitleProgressBarPortionSetProgressRunnable) Run() {
                 }
             }()
             var progressCanvas *AndroidBasicTitleProgressBar = func() *AndroidBasicTitleProgressBar { value := any(this.ProgressCanvas); if value == nil { var zero *AndroidBasicTitleProgressBar; return zero }; return value.(*AndroidBasicTitleProgressBar) }(); _ = progressCanvas
-            this.MidletActivity.OnSetProgress(int((this.ProgressCanvas.GetValue() + this.ProgressCanvas.GetMaxValue() / progressCanvas.GetPortion())), this.ProgressCanvas.GetText())
+            this.MidletActivity.OnSetProgress(int((this.ProgressCanvas.GetValue() + this.ProgressCanvas.GetMaxValue() / float32(progressCanvas.GetPortion()))), this.ProgressCanvas.GetText())
             return
         }(); tryControl1 == 1 {
             return

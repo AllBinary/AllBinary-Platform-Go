@@ -68,7 +68,7 @@ func NewStreamUtil() *StreamUtil {
 // throws Exception
 func (this *StreamUtil) Get(inputStream IInputStream, outputStream IOutputStream, buffer []int8) IOutputStream {
         var len_ int = 0; _ = len_
-        for true {
+        for {
             len_ = inputStream.Read(buffer, 0, len(buffer))
             if len_ != -1 {
             } else {
@@ -99,6 +99,7 @@ func (this *StreamUtil) GetByteArray(inputStream IInputStream, outputStream2 *By
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -122,5 +123,6 @@ func (this *StreamUtil) Close(closeable Closeable) bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

@@ -63,7 +63,7 @@ func NewUserDomNode(dataMappingInterface TableMappingInterface) *UserDomNode {
 
 
 // throws Exception
-func (this *UserDomNode) ToXmlNode(document *Document) *Node {
+func (this *UserDomNode) ToXmlNode(document Document) Node {
         var EMPTY_STRING string = StringUtil_GetInstance().EMPTY_STRING; _ = EMPTY_STRING
         var hashMap *HashMap = this.DataMappingInterface.ToHashMap(); _ = hashMap
         hashMap.Put(EntryData_GetInstance().LASTMODIFIED, EMPTY_STRING)
@@ -74,13 +74,13 @@ func (this *UserDomNode) ToXmlNode(document *Document) *Node {
 
 
 // throws Exception
-func (this *UserDomNode) ToXmlDoc() *Document {
+func (this *UserDomNode) ToXmlDoc() Document {
         return nil
 }
 
 
 // throws Exception
 func (this *UserDomNode) View() string {
-        return nil
+        return ""
 }
 

@@ -53,7 +53,7 @@ type IGenericProfileDataWorkerType interface {
     GenericProfileDataWorkerType_() *GenericProfileDataWorkerType
     GetName() string
     SetName(name string)
-    ToXmlNode(document *Document) *Node
+    ToXmlNode(document Document) Node
     ToString() string
 }
 
@@ -92,8 +92,8 @@ func (this *GenericProfileDataWorkerType) SetName(name string) {
 
 
 // throws Exception
-func (this *GenericProfileDataWorkerType) ToXmlNode(document *Document) *Node {
-        var node *Node = ModDomHelper_CreateTextNode(document, GenericProfileDataWorkerData_NAME, this.Name); _ = node
+func (this *GenericProfileDataWorkerType) ToXmlNode(document Document) Node {
+        var node Node = ModDomHelper_CreateTextNode(document, GenericProfileDataWorkerData_NAME, this.Name); _ = node
         return node
 }
 
@@ -107,7 +107,7 @@ func (this *GenericProfileDataWorkerType) String() string {
 }
 
 
-func GenericProfileDataWorkerType_GetInstance(node *Node) IGenericProfileDataWorkerType {
+func GenericProfileDataWorkerType_GetInstance(node Node) IGenericProfileDataWorkerType {
         var name string = DomNodeHelper_GetTextNodeValue(node); _ = name
         return func() IGenericProfileDataWorkerType { value := any(GenericProfileDataWorkerType_HashMap.Get(name)); if value == nil { var zero IGenericProfileDataWorkerType; return zero }; return value.(IGenericProfileDataWorkerType) }()
 }

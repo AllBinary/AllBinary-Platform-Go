@@ -54,7 +54,7 @@ type FlagGameResources struct {
 var FlagGameResources_ICON string = "_icon"
 var FlagGameResources_BUILD string = "_build"
 var FlagGameResources_DESTROY string = "_destroy"
-var FlagGameResources_ICON_BUILD string = "_icon" + fmt.Sprint(FlagGameResources_BUILD)
+var FlagGameResources_ICON_BUILD string = "_icon" + FlagGameResources_BUILD
 
 func (this *FlagGameResources) initFields() {
     this.NAME = StringUtil_GetInstance().EMPTY_STRING

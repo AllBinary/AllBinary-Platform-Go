@@ -46,7 +46,7 @@ type TransformInfoObjectConfig struct {
     LogUtil *LogUtil
     CommonStrings *CommonStrings
     OwnerTransformInfoInterface TransformInfoInterface
-    Document *Document
+    Document Document
     OutputTypeName string
 }
 
@@ -57,10 +57,10 @@ type ITransformInfoObjectConfig interface {
     TransformInfoObjectConfig_() *TransformInfoObjectConfig
     CreateDocument()
     GetTransformInfoInterface() TransformInfoInterface
-    ToXmlDoc() *Document
-    SetDocument(document *Document)
+    ToXmlDoc() Document
+    SetDocument(document Document)
     ContainsView(transformInfoInterface TransformInfoInterface) bool
-    GetTemplateAttributes() *NamedNodeMap
+    GetTemplateAttributes() NamedNodeMap
     GetName() string
     SetName(name string)
     GetNodeVector(nodeName string) IBasicArrayList
@@ -69,7 +69,7 @@ type ITransformInfoObjectConfig interface {
     GetTransformsGroup(group string) IBasicArrayList
     GetGroupTransforms() IBasicArrayList
     GetParentTransforms() IBasicArrayList
-    GetRootNode() *Node
+    GetRootNode() Node
     SetOutputTypeName(outputTypeName string)
     GetOutputTypeName() string
     GetInputOutputTypeName() string
@@ -100,8 +100,8 @@ func NewTransformInfoObjectConfig(args ...any) *TransformInfoObjectConfig {
         if len(args) == 1 && Java_IsArg[TransformInfoInterface](args[0], pass) {
             return NewTransformInfoObjectConfig_1(Java_Arg[TransformInfoInterface](args[0]))
         }
-        if len(args) == 2 && Java_IsArg[TransformInfoInterface](args[0], pass) && Java_IsArg[*Document](args[1], pass) {
-            return NewTransformInfoObjectConfig_2(Java_Arg[TransformInfoInterface](args[0]), Java_Arg[*Document](args[1]))
+        if len(args) == 2 && Java_IsArg[TransformInfoInterface](args[0], pass) && Java_IsArg[Document](args[1], pass) {
+            return NewTransformInfoObjectConfig_2(Java_Arg[TransformInfoInterface](args[0]), Java_Arg[Document](args[1]))
         }
         if len(args) == 3 && Java_IsArg[TransformInfoInterface](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[string](args[2], pass) {
             return NewTransformInfoObjectConfig_3(Java_Arg[TransformInfoInterface](args[0]), Java_Arg[string](args[1]), Java_Arg[string](args[2]))
@@ -114,7 +114,7 @@ func NewTransformInfoObjectConfig_1(transformInfoInterface TransformInfoInterfac
     this.initFields()
         this.OwnerTransformInfoInterface = transformInfoInterface
         this.CreateDocument()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             stringBuffer.Append("TransformInfo: ")
             if this.OwnerTransformInfoInterface != nil {
@@ -130,16 +130,16 @@ func NewTransformInfoObjectConfig_1(transformInfoInterface TransformInfoInterfac
 }
 
 
-func NewTransformInfoObjectConfig_2(transformInfoInterface TransformInfoInterface, document *Document) *TransformInfoObjectConfig {
+func NewTransformInfoObjectConfig_2(transformInfoInterface TransformInfoInterface, document Document) *TransformInfoObjectConfig {
     this := &TransformInfoObjectConfig{}
     this.initFields()
         this.OwnerTransformInfoInterface = transformInfoInterface
         this.Document = document
-        var node *Node = DomSearchHelper_GetNodeNoThrow(OutputTypeData_GetInstance().NAME, this.GetRootNode().GetChildNodes()); _ = node
+        var node Node = DomSearchHelper_GetNodeNoThrow(OutputTypeData_GetInstance().NAME, this.GetRootNode().GetChildNodes()); _ = node
         if node != nil {
             this.SetOutputTypeName(DomNodeHelper_GetTextNodeValue(node))
         }
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             stringBuffer.Append("TransformInfo: ")
             if this.OwnerTransformInfoInterface != nil {
@@ -160,11 +160,11 @@ func NewTransformInfoObjectConfig_3(transformInfoInterface TransformInfoInterfac
     this.initFields()
         this.OwnerTransformInfoInterface = transformInfoInterface
         this.CreateDocument()
-        var configNameAttr *Attr = this.Document.CreateAttribute(TransformInfoObjectConfigData_GetInstance().NAME); _ = configNameAttr
+        var configNameAttr Attr = this.Document.CreateAttribute(TransformInfoObjectConfigData_GetInstance().NAME); _ = configNameAttr
         configNameAttr.SetValue(name)
-        var objectConfigNode *Node = this.Document.GetElementsByTagName(TransformInfoObjectConfigData_GetInstance().NAME).Item(0); _ = objectConfigNode
+        var objectConfigNode Node = this.Document.GetElementsByTagName(TransformInfoObjectConfigData_GetInstance().NAME).Item(0); _ = objectConfigNode
         objectConfigNode.AppendChild(configNameAttr)
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             stringBuffer.Append("TransformInfo: ")
             if this.OwnerTransformInfoInterface != nil {
@@ -182,7 +182,7 @@ func NewTransformInfoObjectConfig_3(transformInfoInterface TransformInfoInterfac
 
 func (this *TransformInfoObjectConfig) CreateDocument() {
         this.Document = DomDocumentHelper_Create()
-        var objectConfigNode *Node = this.Document.CreateElement(TransformInfoObjectConfigData_GetInstance().NAME); _ = objectConfigNode
+        var objectConfigNode Node = this.Document.CreateElement(TransformInfoObjectConfigData_GetInstance().NAME); _ = objectConfigNode
         this.Document.AppendChild(objectConfigNode)
 }
 
@@ -193,24 +193,24 @@ func (this *TransformInfoObjectConfig) GetTransformInfoInterface() TransformInfo
 
 
 // throws Exception
-func (this *TransformInfoObjectConfig) ToXmlDoc() *Document {
+func (this *TransformInfoObjectConfig) ToXmlDoc() Document {
         return this.Document
 }
 
 
-func (this *TransformInfoObjectConfig) SetDocument(document *Document) {
+func (this *TransformInfoObjectConfig) SetDocument(document Document) {
         this.Document = document
 }
 
 
 func (this *TransformInfoObjectConfig) ContainsView(transformInfoInterface TransformInfoInterface) bool {
-        var objectConfigNode *Node = this.Document.GetElementsByTagName(TransformInfoObjectConfigData_GetInstance().NAME).Item(0); _ = objectConfigNode
-        var viewNodeList *NodeList = objectConfigNode.GetChildNodes(); _ = viewNodeList
+        var objectConfigNode Node = this.Document.GetElementsByTagName(TransformInfoObjectConfigData_GetInstance().NAME).Item(0); _ = objectConfigNode
+        var viewNodeList NodeList = objectConfigNode.GetChildNodes(); _ = viewNodeList
         var numberOfViews int = viewNodeList.GetLength(); _ = numberOfViews
         for index := int(0); index < numberOfViews; index++ {
-            var viewNode *Node = viewNodeList.Item(index); _ = viewNode
-            var viewAttributes *NamedNodeMap = viewNode.GetAttributes(); _ = viewAttributes
-            var attrNode *Attr = func() *Attr { value := any(viewAttributes.GetNamedItem(TransformInfoData_GetInstance().NAME)); if value == nil { var zero *Attr; return zero }; return value.(*Attr) }(); _ = attrNode
+            var viewNode Node = viewNodeList.Item(index); _ = viewNode
+            var viewAttributes NamedNodeMap = viewNode.GetAttributes(); _ = viewAttributes
+            var attrNode Attr = func() Attr { value := any(viewAttributes.GetNamedItem(TransformInfoData_GetInstance().NAME)); if value == nil { var zero Attr; return zero }; return value.(Attr) }(); _ = attrNode
             if strings.Compare(transformInfoInterface.GetName(), attrNode.GetValue()) == 0 {
                 return true
             }
@@ -220,33 +220,33 @@ func (this *TransformInfoObjectConfig) ContainsView(transformInfoInterface Trans
 
 
 // throws Exception
-func (this *TransformInfoObjectConfig) GetTemplateAttributes() *NamedNodeMap {
-        var componentNode *Node = this.Document.GetElementsByTagName(TransformInfoObjectConfigData_GetInstance().NAME).Item(0); _ = componentNode
+func (this *TransformInfoObjectConfig) GetTemplateAttributes() NamedNodeMap {
+        var componentNode Node = this.Document.GetElementsByTagName(TransformInfoObjectConfigData_GetInstance().NAME).Item(0); _ = componentNode
         return componentNode.GetAttributes()
 }
 
 
 // throws Exception
 func (this *TransformInfoObjectConfig) GetName() string {
-        var attrNode *Attr = func() *Attr { value := any(this.GetTemplateAttributes().GetNamedItem(TransformInfoObjectConfigData_GetInstance().NAME)); if value == nil { var zero *Attr; return zero }; return value.(*Attr) }(); _ = attrNode
+        var attrNode Attr = func() Attr { value := any(this.GetTemplateAttributes().GetNamedItem(TransformInfoObjectConfigData_GetInstance().NAME)); if value == nil { var zero Attr; return zero }; return value.(Attr) }(); _ = attrNode
         return attrNode.GetValue()
 }
 
 
 // throws Exception
 func (this *TransformInfoObjectConfig) SetName(name string) {
-        var attrNode *Attr = func() *Attr { value := any(this.GetTemplateAttributes().GetNamedItem(TransformInfoObjectConfigData_GetInstance().NAME)); if value == nil { var zero *Attr; return zero }; return value.(*Attr) }(); _ = attrNode
+        var attrNode Attr = func() Attr { value := any(this.GetTemplateAttributes().GetNamedItem(TransformInfoObjectConfigData_GetInstance().NAME)); if value == nil { var zero Attr; return zero }; return value.(Attr) }(); _ = attrNode
         attrNode.SetValue(name)
 }
 
 
 // throws Exception
 func (this *TransformInfoObjectConfig) GetNodeVector(nodeName string) IBasicArrayList {
-        var componentsNodeList *NodeList = this.Document.GetElementsByTagName(nodeName); _ = componentsNodeList
+        var componentsNodeList NodeList = this.Document.GetElementsByTagName(nodeName); _ = componentsNodeList
         if componentsNodeList != nil && componentsNodeList.GetLength() > 0 {
             var viewNodeVector IBasicArrayList = DomSearchHelper_GetAllNodes(TransformInfoData_GetInstance().NAME, componentsNodeList.Item(0).GetChildNodes()); _ = viewNodeVector
             var numberOfViews int = viewNodeVector.Size(); _ = numberOfViews
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                 stringBuffer.Append("Number Of ")
                 stringBuffer.Append(nodeName)
@@ -266,7 +266,7 @@ func (this *TransformInfoObjectConfig) GetTransformDomNodes_1(nodeName string) I
         var viewNodeVector IBasicArrayList = this.GetNodeVector(nodeName); _ = viewNodeVector
         var size int = viewNodeVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var viewNode *Node = func() *Node { value := any(viewNodeVector.Get(index)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = viewNode
+            var viewNode Node = func() Node { value := any(viewNodeVector.Get(index)); if value == nil { var zero Node; return zero }; return value.(Node) }(); _ = viewNode
             viewVector.Add(NewTransformInfoDomNode(viewNode))
         }
         return viewVector
@@ -292,7 +292,7 @@ func (this *TransformInfoObjectConfig) GetTransforms_1(nodeName string) IBasicAr
         var viewNodeVector IBasicArrayList = this.GetNodeVector(nodeName); _ = viewNodeVector
         var size int = viewNodeVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var viewNode *Node = func() *Node { value := any(viewNodeVector.Get(index)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = viewNode
+            var viewNode Node = func() Node { value := any(viewNodeVector.Get(index)); if value == nil { var zero Node; return zero }; return value.(Node) }(); _ = viewNode
             viewVector.Add(NewTransformInfoDomNode(viewNode).GetTransformInfoInterface())
         }
         return viewVector
@@ -314,19 +314,19 @@ func (this *TransformInfoObjectConfig) GetTransforms(args ...any) IBasicArrayLis
 
 // throws Exception
 func (this *TransformInfoObjectConfig) GetTransformsGroup(group string) IBasicArrayList {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Started: " + group, this, "getTransformsGroup()")
         }
         var viewVector IBasicArrayList = NewBasicArrayListD(); _ = viewVector
         var GROUP string = TransformInfosData_GetInstance().GROUP; _ = GROUP
-        var componentsNodeList *NodeList = this.Document.GetElementsByTagName(GROUP); _ = componentsNodeList
+        var componentsNodeList NodeList = this.Document.GetElementsByTagName(GROUP); _ = componentsNodeList
         if componentsNodeList != nil && componentsNodeList.GetLength() > 0 {
-            var componentsNode *Node = componentsNodeList.Item(0); _ = componentsNode
+            var componentsNode Node = componentsNodeList.Item(0); _ = componentsNode
             var length int = componentsNodeList.GetLength(); _ = length
             for index := int(0); index < length; index++ {
-                var node *Node = componentsNodeList.Item(index); _ = node
-                var attributes *NamedNodeMap = node.GetAttributes(); _ = attributes
-                var attrNode *Attr = func() *Attr { value := any(attributes.GetNamedItem(GROUP)); if value == nil { var zero *Attr; return zero }; return value.(*Attr) }(); _ = attrNode
+                var node Node = componentsNodeList.Item(index); _ = node
+                var attributes NamedNodeMap = node.GetAttributes(); _ = attributes
+                var attrNode Attr = func() Attr { value := any(attributes.GetNamedItem(GROUP)); if value == nil { var zero Attr; return zero }; return value.(Attr) }(); _ = attrNode
                 var value string = attrNode.GetValue(); _ = value
                 if strings.Compare(value, group) == 0 {
                     componentsNode = node
@@ -335,16 +335,16 @@ func (this *TransformInfoObjectConfig) GetTransformsGroup(group string) IBasicAr
             }
             var viewNodeVector IBasicArrayList = DomSearchHelper_GetAllNodes(TransformInfoData_GetInstance().NAME, componentsNode.GetChildNodes()); _ = viewNodeVector
             var numberOfViews int = viewNodeVector.Size(); _ = numberOfViews
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("Number Of Nodes: " + fmt.Sprint(numberOfViews), this, "getTransformsGroup()")
             }
             var size int = viewNodeVector.Size(); _ = size
             for index := int(0); index < size; index++ {
-                var viewNode *Node = func() *Node { value := any(viewNodeVector.Get(index)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = viewNode
+                var viewNode Node = func() Node { value := any(viewNodeVector.Get(index)); if value == nil { var zero Node; return zero }; return value.(Node) }(); _ = viewNode
                 viewVector.Add(NewTransformInfoDomNode(viewNode))
             }
         } else {
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 if componentsNodeList == nil {
                     this.LogUtil.PutF("Number Of Nodes: NULL", this, "getTransformsGroup()")
                 } else {
@@ -380,7 +380,7 @@ func (this *TransformInfoObjectConfig) GetParentTransforms() IBasicArrayList {
 }
 
 
-func (this *TransformInfoObjectConfig) GetRootNode() *Node {
+func (this *TransformInfoObjectConfig) GetRootNode() Node {
         return this.Document.GetElementsByTagName(TransformInfoObjectConfigData_GetInstance().NAME).Item(0)
 }
 
@@ -398,21 +398,21 @@ func (this *TransformInfoObjectConfig) GetOutputTypeName() string {
 
 // throws Exception
 func (this *TransformInfoObjectConfig) GetInputOutputTypeName() string {
-        var node *Node = DomSearchHelper_GetNode(InputOutputTypeData_GetInstance().NAME, this.GetRootNode().GetChildNodes()); _ = node
+        var node Node = DomSearchHelper_GetNode(InputOutputTypeData_GetInstance().NAME, this.GetRootNode().GetChildNodes()); _ = node
         return DomNodeHelper_GetTextNodeValue(node)
 }
 
 
 // throws Exception
 func (this *TransformInfoObjectConfig) GetInputOutputTypeFile() string {
-        var node *Node = DomSearchHelper_GetNode(InputOutputTypeData_GetInstance().FILE, this.GetRootNode().GetChildNodes()); _ = node
+        var node Node = DomSearchHelper_GetNode(InputOutputTypeData_GetInstance().FILE, this.GetRootNode().GetChildNodes()); _ = node
         return DomNodeHelper_GetTextNodeValue(node)
 }
 
 
 // throws Exception
 func (this *TransformInfoObjectConfig) GetImportUriPath() string {
-        var node *Node = DomSearchHelper_GetNode(XslData_GetInstance().ROOT_IMPORT_URI, this.GetRootNode().GetChildNodes()); _ = node
+        var node Node = DomSearchHelper_GetNode(XslData_GetInstance().ROOT_IMPORT_URI, this.GetRootNode().GetChildNodes()); _ = node
         return DomNodeHelper_GetTextNodeValue(node)
 }
 
@@ -423,22 +423,23 @@ func (this *TransformInfoObjectConfig) ToString() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.PutF("DOM Document error", this, this.CommonStrings.TOSTRING)
             }
-            tryControl1, tryResult1 = 1, nil; return
+            tryControl1, tryResult1 = 1, ""; return
                 }
             }()
             if this.Document != nil {
                 tryControl1, tryResult1 = 1, XmlDocumentHelper_ToString(this.Document); return
             } else {
-                tryControl1, tryResult1 = 1, nil; return
+                tryControl1, tryResult1 = 1, ""; return
             }
             return
         }(); tryControl1 == 1 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 func (this *TransformInfoObjectConfig) String() string {

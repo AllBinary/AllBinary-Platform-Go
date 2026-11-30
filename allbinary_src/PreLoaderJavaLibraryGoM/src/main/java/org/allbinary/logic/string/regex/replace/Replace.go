@@ -164,7 +164,7 @@ func (this *Replace) UpTo(replace string, total int) string {
             }
         }
         if totalNumberOfReplaces > 0 {
-            if LogConfigTypes_LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().REPLACE) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().REPLACE) {
                 this.LogUtil.PutF("Total Number Of Replaces: " + fmt.Sprint(totalNumberOfReplaces), this, this.ALL)
             }
         }
@@ -201,7 +201,7 @@ func (this *Replace) Line(replace string) string {
                 }
             }
         }
-        if LogConfigTypes_LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().REPLACE) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().REPLACE) {
             this.LogUtil.PutF("Total Number Of Replaces: " + fmt.Sprint(totalNumberOfReplaces), this, this.ALL)
         }
         return replace

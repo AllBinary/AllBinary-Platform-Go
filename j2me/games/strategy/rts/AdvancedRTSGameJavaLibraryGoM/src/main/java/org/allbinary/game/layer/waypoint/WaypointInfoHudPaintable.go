@@ -83,7 +83,7 @@ func NewWaypointInfoHudPaintable() *WaypointInfoHudPaintable {
 
 func (this *WaypointInfoHudPaintable) UpdateMeasurement(graphics IGraphics) {
         this.SelectionHudPaintable.UpdateMeasurement(graphics)
-        var font *Font = graphics.GetFont(); _ = font
+        var font IFont = graphics.GetFont(); _ = font
         this.TextLine2Y = (this.Y + font.GetHeight())
 }
 

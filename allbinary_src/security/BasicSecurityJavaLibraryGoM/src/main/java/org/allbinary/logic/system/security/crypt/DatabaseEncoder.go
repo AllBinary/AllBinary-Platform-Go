@@ -78,6 +78,7 @@ func DatabaseEncoder_Encode(value []int8) string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -107,5 +108,6 @@ func DatabaseEncoder_Decode(value string) []int8 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

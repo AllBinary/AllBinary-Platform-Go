@@ -100,6 +100,7 @@ func (this *OrderHistoryTag) SetOrderStatus() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -130,5 +131,6 @@ func (this *OrderHistoryTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

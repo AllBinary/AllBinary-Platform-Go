@@ -63,8 +63,8 @@ func NewThemePropertiesView(themeInterface ThemeInterface) *ThemePropertiesView 
 
 
 // throws Exception
-func (this *ThemePropertiesView) ToXmlNode(document *Document) *Node {
-        var node *Node = ModDomHelper_CreateNameValueNodes(document, ThemeData_GetInstance().NAME, this.ThemeInterface.ToHashMap()); _ = node
+func (this *ThemePropertiesView) ToXmlNode(document Document) Node {
+        var node Node = ModDomHelper_CreateNameValueNodes(document, ThemeData_GetInstance().NAME, this.ThemeInterface.ToHashMap()); _ = node
         return node
 }
 

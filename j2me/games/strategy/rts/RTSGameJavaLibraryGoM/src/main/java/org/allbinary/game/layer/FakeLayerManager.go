@@ -44,7 +44,7 @@ var _ = unicode.IsDigit
 type FakeLayerManager struct {
     AllBinaryGameLayerManager
     GeographicMapInterfaceArray []IBasicGeographicMap
-    GeographicMapCellTypeArray []IGeographicMapCellType
+    CachedGeographicMapCellTypes []IGeographicMapCellType
 }
 
 // Implements GeographicMapCompositeInterface
@@ -52,7 +52,7 @@ type FakeLayerManager struct {
 
 func (this *FakeLayerManager) initFields() {
     this.GeographicMapInterfaceArray = BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY
-    this.GeographicMapCellTypeArray = GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY
+    this.CachedGeographicMapCellTypes = GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY
 }
 
 
@@ -71,11 +71,11 @@ func (this *FakeLayerManager) GetGeographicMapInterface() []IBasicGeographicMap 
 
 func (this *FakeLayerManager) SetGeographicMapInterface(geographicMapInterfaceArray []IBasicGeographicMap) {
         this.GeographicMapInterfaceArray = geographicMapInterfaceArray
-        this.GeographicMapCellTypeArray = make([]IGeographicMapCellType, len(this.GeographicMapInterfaceArray))
+        this.CachedGeographicMapCellTypes = make([]IGeographicMapCellType, len(this.GeographicMapInterfaceArray))
 }
 
 
 func (this *FakeLayerManager) GeographicMapCellTypeArray() []IGeographicMapCellType {
-        return this.GeographicMapCellTypeArray
+        return this.CachedGeographicMapCellTypes
 }
 

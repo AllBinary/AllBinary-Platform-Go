@@ -79,13 +79,33 @@ func (this *ABVector[E]) Contains(obj any) bool {
 }
 
 
-func (this *ABVector[E]) IndexOf(obj any) int {
+func (this *ABVector[E]) IndexOf_1(obj any) int {
         return this.Vector.IndexOf(obj)
 }
 
+// Java overloads of ABVector.indexOf
+func (this *ABVector[E]) IndexOf(args ...any) int {
+    for pass := 0; pass < 2; pass++ {
+        if len(args) == 1 && Java_IsArg[any](args[0], pass) {
+            return this.IndexOf_1(Java_Arg[any](args[0]))
+        }
+    }
+    return this.Vector.IndexOf(args...)
+}
 
-func (this *ABVector[E]) LastIndexOf(obj any) int {
+
+func (this *ABVector[E]) LastIndexOf_1(obj any) int {
         return this.Vector.LastIndexOf(obj)
+}
+
+// Java overloads of ABVector.lastIndexOf
+func (this *ABVector[E]) LastIndexOf(args ...any) int {
+    for pass := 0; pass < 2; pass++ {
+        if len(args) == 1 && Java_IsArg[any](args[0], pass) {
+            return this.LastIndexOf_1(Java_Arg[any](args[0]))
+        }
+    }
+    return this.Vector.LastIndexOf(args...)
 }
 
 

@@ -95,7 +95,7 @@ func (this *UserName) IsValid_1() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put("Failed to validate form", this, "isUserNameValid()", e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -107,6 +107,7 @@ func (this *UserName) IsValid_1() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 // Java overloads of UserName.isValid
@@ -135,7 +136,7 @@ func (this *UserName) IsValid_2(aUserName string) bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put("Failed to validate form", this, commonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -143,11 +144,11 @@ func (this *UserName) IsValid_2(aUserName string) bool {
             }()
             var booleanFactory *BooleanFactory = BooleanFactory_GetInstance(); _ = booleanFactory
             var valid bool = booleanFactory.TRUE; _ = valid
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VALIDATION) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VALIDATION) {
                 this.LogUtil.PutF("UserName: " + aUserName, this, commonStrings.IS_VALID)
             }
             if !StringValidationUtil_GetInstance().IsValidRequired(aUserName, 5, UserData_MAXLEN) {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VALIDATION) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VALIDATION) {
                     this.LogUtil.PutF("UserName is invalid", this, commonStrings.IS_VALID)
                 }
                 valid = booleanFactory.FALSE
@@ -158,6 +159,7 @@ func (this *UserName) IsValid_2(aUserName string) bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

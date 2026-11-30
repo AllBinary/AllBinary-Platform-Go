@@ -71,7 +71,7 @@ func (this *BillingAddressesEntityFactory) GetInstance(userName string) IStreetA
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().ENTITYFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().ENTITYFACTORYERROR) {
                 var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
                 this.LogUtil.Put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
             }
@@ -84,5 +84,6 @@ func (this *BillingAddressesEntityFactory) GetInstance(userName string) IStreetA
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

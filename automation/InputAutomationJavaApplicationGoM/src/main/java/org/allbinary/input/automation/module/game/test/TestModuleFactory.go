@@ -47,7 +47,7 @@ type TestModuleFactory struct {
     BlankModuleConfigurationJPanel *BlankModuleConfigurationJPanel
 }
 
-var TestModuleFactory_NAME string = "Test New Game" + fmt.Sprint(InputAutomationModuleData_MODULE_NAME_END)
+var TestModuleFactory_NAME string = "Test New Game" + InputAutomationModuleData_MODULE_NAME_END
 
 func (this *TestModuleFactory) initFields() {
     

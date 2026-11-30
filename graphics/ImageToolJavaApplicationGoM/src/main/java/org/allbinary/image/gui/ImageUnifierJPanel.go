@@ -137,7 +137,7 @@ func (this *ImageUnifierJPanel) Init() {
             var imageProcessorInput *ImageProcessorInput = this.GetImageProcessorInput(); _ = imageProcessorInput
             var bufferedImageArray []*BufferedImage = imageProcessorInput.GetBufferedImageArray(); _ = bufferedImageArray
             this.Icon = make([]*ImageIconUnique, len(bufferedImageArray))
-            var defaultListModel *DefaultListModel = NewDefaultListModel(); _ = defaultListModel
+            var defaultListModel IDefaultListModel = NewDefaultListModel(); _ = defaultListModel
             for index := int(0); index < len(bufferedImageArray); index++ {
                 var width float64 = bufferedImageArray[index].GetWidth(); _ = width
                 var height float64 = bufferedImageArray[index].GetHeight(); _ = height
@@ -227,7 +227,7 @@ func (this *ImageUnifierJPanel) UpdateImageWithFudgedImages() {
             }
             var totalImages int = this.ImageUnifierProperties.GetRows() * this.ImageUnifierProperties.GetColumns(); _ = totalImages
             var averageRatio float64 = this.ImagesRatioUtil.GetAverage(tempBufferedImageArray, totalImages); _ = averageRatio
-            var fudgedBufferedImageArray []*BufferedImage = this.ImagesRatioUtil.Fudge(tempBufferedImageArray, totalImages, averageRatio); _ = fudgedBufferedImageArray
+            var fudgedBufferedImageArray []*BufferedImage = this.ImagesRatioUtil.Fudge(tempBufferedImageArray, totalImages, averageRatio).([]*BufferedImage); _ = fudgedBufferedImageArray
             this.UpdateImage(fudgedBufferedImageArray)
             return
         }(); tryControl1 == 1 {
@@ -292,120 +292,43 @@ func (this *ImageUnifierJPanel) InitComponents() {
         this.ImageJList.SetMinimumSize(NewDimension(50, 0))
         this.JScrollPane1.SetViewportView(this.ImageJList)
         this.JButton1.SetText("Save")
-        this.JButton1.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *ImageUnifierJPanel) ActionPerformed(evt *ActionEvent) {
-                this.JButton1ActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.JButton1.AddActionListener(NewImageUnifierJPanel_Anonymous1(this, NewActionListener()))
         this.UpJButton.SetText("Up")
-        this.UpJButton.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *ImageUnifierJPanel) ActionPerformed(evt *ActionEvent) {
-                this.UpJButtonActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.UpJButton.AddActionListener(NewImageUnifierJPanel_Anonymous2(this, NewActionListener()))
         this.DownJButton.SetText("Down")
-        this.DownJButton.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *ImageUnifierJPanel) ActionPerformed(evt *ActionEvent) {
-                this.DownJButtonActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.DownJButton.AddActionListener(NewImageUnifierJPanel_Anonymous3(this, NewActionListener()))
         this.FudgeItJButton.SetText("Fudge It!")
-        this.FudgeItJButton.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *ImageUnifierJPanel) ActionPerformed(evt *ActionEvent) {
-                this.FudgeItJButtonActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.FudgeItJButton.AddActionListener(NewImageUnifierJPanel_Anonymous4(this, NewActionListener()))
         this.JLabel2.SetText("Columns:")
         this.ColumnsJTextField.SetText(commonPhoneStrings.TWO)
-        this.ColumnsJTextField.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *ImageUnifierJPanel) ActionPerformed(evt *ActionEvent) {
-                this.ColumnsJTextFieldActionPerformed(evt)
-        }
-*/ NewActionListener())
-        this.ColumnsJTextField.AddPropertyChangeListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *ImageUnifierJPanel) PropertyChange(evt *PropertyChangeEvent) {
-                this.ColumnsJTextFieldPropertyChange(evt)
-        }
-*/ NewPropertyChangeListener())
-        this.ColumnsJTextField.AddKeyListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *ImageUnifierJPanel) KeyPressed(evt *KeyEvent) {
-                this.ColumnsJTextFieldKeyPressed(evt)
-        }
-            
-
-        func (this *ImageUnifierJPanel) KeyTyped(evt *KeyEvent) {
-                this.ColumnsJTextFieldKeyTyped(evt)
-        }
-*/ NewKeyAdapter())
+        this.ColumnsJTextField.AddActionListener(NewImageUnifierJPanel_Anonymous5(this, NewActionListener()))
+        this.ColumnsJTextField.AddPropertyChangeListener(NewImageUnifierJPanel_Anonymous6(this, NewPropertyChangeListener()))
+        this.ColumnsJTextField.AddKeyListener(NewImageUnifierJPanel_Anonymous7(this, NewKeyAdapter()))
         this.JLabel1.SetText("Rows:")
         this.RowsJTextField.SetText(commonPhoneStrings.TWO)
-        this.RowsJTextField.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *ImageUnifierJPanel) ActionPerformed(evt *ActionEvent) {
-                this.RowsJTextFieldActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.RowsJTextField.AddActionListener(NewImageUnifierJPanel_Anonymous8(this, NewActionListener()))
         this.JLabel3.SetText("Cell Width:")
         this.CellWidthJTextField.SetText("200")
-        this.CellWidthJTextField.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *ImageUnifierJPanel) ActionPerformed(evt *ActionEvent) {
-                this.CellWidthJTextFieldActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.CellWidthJTextField.AddActionListener(NewImageUnifierJPanel_Anonymous9(this, NewActionListener()))
         this.JLabel4.SetText("Cell Height:")
         this.CellHeightJTextField.SetText("150")
-        this.CellHeightJTextField.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *ImageUnifierJPanel) ActionPerformed(evt *ActionEvent) {
-                this.CellHeightJTextFieldActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.CellHeightJTextField.AddActionListener(NewImageUnifierJPanel_Anonymous10(this, NewActionListener()))
         this.JLabel5.SetText("Cell Ratio:")
         this.CellRatioJTextField.SetEditable(false)
         this.JLabel6.SetText("Avg Image Ratio:")
         this.AvgRatioJTextField.SetEditable(false)
         this.JButton2.SetText(this.CommonStrings.UPDATE)
-        this.JButton2.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *ImageUnifierJPanel) ActionPerformed(evt *ActionEvent) {
-                this.JButton2ActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.JButton2.AddActionListener(NewImageUnifierJPanel_Anonymous11(this, NewActionListener()))
         this.JButtonOrder.SetText("Order")
-        this.JButtonOrder.AddActionListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *ImageUnifierJPanel) ActionPerformed(evt *ActionEvent) {
-                this.JButtonOrderActionPerformed(evt)
-        }
-*/ NewActionListener())
+        this.JButtonOrder.AddActionListener(NewImageUnifierJPanel_Anonymous12(this, NewActionListener()))
         var jPanel1Layout *GroupLayout = NewGroupLayout(this.JPanel1); _ = jPanel1Layout
         this.JPanel1.SetLayout(jPanel1Layout)
-        jPanel1Layout.SetHorizontalGroup(jPanel1Layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGroup(javax_Swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.CreateSequentialGroup().AddContainerGap().AddGroup(jPanel1Layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.TRAILING).AddComponent(this.JButton1, javax_Swing.GroupLayout.DEFAULT_SIZE, 151, Short_MAX_VALUE).AddGroup(jPanel1Layout.CreateSequentialGroup().AddComponent(this.UpJButton, javax_Swing.GroupLayout.PREFERRED_SIZE, 71, javax_Swing.GroupLayout.PREFERRED_SIZE).AddPreferredGap(javax_Swing.LayoutStyle.ComponentPlacement.RELATED, 10, Short_MAX_VALUE).AddComponent(this.DownJButton, javax_Swing.GroupLayout.PREFERRED_SIZE, 70, javax_Swing.GroupLayout.PREFERRED_SIZE)).AddComponent(this.FudgeItJButton, javax_Swing.GroupLayout.Alignment.LEADING, javax_Swing.GroupLayout.DEFAULT_SIZE, 151, Short_MAX_VALUE).AddGroup(javax_Swing.GroupLayout.Alignment.LEADING, jPanel1Layout.CreateSequentialGroup().AddComponent(this.JLabel3).AddPreferredGap(javax_Swing.LayoutStyle.ComponentPlacement.RELATED, 99, javax_Swing.GroupLayout.PREFERRED_SIZE)).AddGroup(javax_Swing.GroupLayout.Alignment.LEADING, jPanel1Layout.CreateSequentialGroup().AddComponent(this.JLabel4).AddPreferredGap(javax_Swing.LayoutStyle.ComponentPlacement.RELATED, 96, javax_Swing.GroupLayout.PREFERRED_SIZE)).AddComponent(this.AvgRatioJTextField, javax_Swing.GroupLayout.Alignment.LEADING, javax_Swing.GroupLayout.DEFAULT_SIZE, 151, Short_MAX_VALUE).AddComponent(this.JLabel6, javax_Swing.GroupLayout.Alignment.LEADING, javax_Swing.GroupLayout.DEFAULT_SIZE, 151, Short_MAX_VALUE).AddComponent(this.CellRatioJTextField, javax_Swing.GroupLayout.Alignment.LEADING, javax_Swing.GroupLayout.DEFAULT_SIZE, 151, Short_MAX_VALUE).AddComponent(this.JLabel5, javax_Swing.GroupLayout.Alignment.LEADING, javax_Swing.GroupLayout.DEFAULT_SIZE, 151, Short_MAX_VALUE).AddComponent(this.CellHeightJTextField, javax_Swing.GroupLayout.Alignment.LEADING, javax_Swing.GroupLayout.DEFAULT_SIZE, 151, Short_MAX_VALUE).AddComponent(this.CellWidthJTextField, javax_Swing.GroupLayout.Alignment.LEADING, javax_Swing.GroupLayout.DEFAULT_SIZE, 151, Short_MAX_VALUE).AddComponent(this.JButton2, javax_Swing.GroupLayout.Alignment.LEADING, javax_Swing.GroupLayout.DEFAULT_SIZE, 151, Short_MAX_VALUE).AddGroup(javax_Swing.GroupLayout.Alignment.LEADING, jPanel1Layout.CreateSequentialGroup().AddGroup(jPanel1Layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddComponent(this.JLabel2).AddComponent(this.JLabel1)).AddPreferredGap(javax_Swing.LayoutStyle.ComponentPlacement.RELATED).AddGroup(jPanel1Layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddComponent(this.RowsJTextField, javax_Swing.GroupLayout.DEFAULT_SIZE, 103, Short_MAX_VALUE).AddGroup(jPanel1Layout.CreateSequentialGroup().AddComponent(this.ColumnsJTextField, javax_Swing.GroupLayout.DEFAULT_SIZE, 102, Short_MAX_VALUE).AddGap(1, 1, 1)))).AddComponent(this.JButtonOrder, javax_Swing.GroupLayout.DEFAULT_SIZE, 151, Short_MAX_VALUE)).AddContainerGap()))
-        jPanel1Layout.SetVerticalGroup(jPanel1Layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGroup(jPanel1Layout.CreateSequentialGroup().AddContainerGap().AddComponent(this.JButton1).AddPreferredGap(javax_Swing.LayoutStyle.ComponentPlacement.RELATED).AddGroup(jPanel1Layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.BASELINE).AddComponent(this.UpJButton).AddComponent(this.DownJButton)).AddPreferredGap(javax_Swing.LayoutStyle.ComponentPlacement.RELATED).AddComponent(this.JButtonOrder).AddPreferredGap(javax_Swing.LayoutStyle.ComponentPlacement.RELATED).AddComponent(this.FudgeItJButton).AddPreferredGap(javax_Swing.LayoutStyle.ComponentPlacement.RELATED).AddGroup(jPanel1Layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.BASELINE).AddComponent(this.JLabel2).AddComponent(this.ColumnsJTextField, javax_Swing.GroupLayout.PREFERRED_SIZE, javax_Swing.GroupLayout.DEFAULT_SIZE, javax_Swing.GroupLayout.PREFERRED_SIZE)).AddPreferredGap(javax_Swing.LayoutStyle.ComponentPlacement.RELATED).AddGroup(jPanel1Layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.BASELINE).AddComponent(this.JLabel1).AddComponent(this.RowsJTextField, javax_Swing.GroupLayout.PREFERRED_SIZE, javax_Swing.GroupLayout.DEFAULT_SIZE, javax_Swing.GroupLayout.PREFERRED_SIZE)).AddPreferredGap(javax_Swing.LayoutStyle.ComponentPlacement.RELATED).AddComponent(this.JLabel3).AddPreferredGap(javax_Swing.LayoutStyle.ComponentPlacement.RELATED).AddComponent(this.CellWidthJTextField, javax_Swing.GroupLayout.PREFERRED_SIZE, javax_Swing.GroupLayout.DEFAULT_SIZE, javax_Swing.GroupLayout.PREFERRED_SIZE).AddPreferredGap(javax_Swing.LayoutStyle.ComponentPlacement.RELATED).AddComponent(this.JLabel4).AddPreferredGap(javax_Swing.LayoutStyle.ComponentPlacement.RELATED).AddComponent(this.CellHeightJTextField, javax_Swing.GroupLayout.PREFERRED_SIZE, javax_Swing.GroupLayout.DEFAULT_SIZE, javax_Swing.GroupLayout.PREFERRED_SIZE).AddPreferredGap(javax_Swing.LayoutStyle.ComponentPlacement.RELATED).AddComponent(this.JButton2).AddPreferredGap(javax_Swing.LayoutStyle.ComponentPlacement.RELATED).AddComponent(this.JLabel5).AddPreferredGap(javax_Swing.LayoutStyle.ComponentPlacement.RELATED, javax_Swing.GroupLayout.DEFAULT_SIZE, Short_MAX_VALUE).AddComponent(this.CellRatioJTextField, javax_Swing.GroupLayout.PREFERRED_SIZE, javax_Swing.GroupLayout.DEFAULT_SIZE, javax_Swing.GroupLayout.PREFERRED_SIZE).AddGap(7, 7, 7).AddComponent(this.JLabel6).AddPreferredGap(javax_Swing.LayoutStyle.ComponentPlacement.RELATED).AddComponent(this.AvgRatioJTextField, javax_Swing.GroupLayout.PREFERRED_SIZE, javax_Swing.GroupLayout.DEFAULT_SIZE, javax_Swing.GroupLayout.PREFERRED_SIZE).AddGap(66, 66, 66)))
+        jPanel1Layout.SetHorizontalGroup(jPanel1Layout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGroup(GroupLayout_Alignment.TRAILING, jPanel1Layout.CreateSequentialGroup().AddContainerGap().AddGroup(jPanel1Layout.CreateParallelGroup(GroupLayout_Alignment.TRAILING).AddComponent(this.JButton1, GroupLayout_DEFAULT_SIZE, 151, Short_MAX_VALUE).AddGroup(jPanel1Layout.CreateSequentialGroup().AddComponent(this.UpJButton, GroupLayout_PREFERRED_SIZE, 71, GroupLayout_PREFERRED_SIZE).AddPreferredGap(LayoutStyle_ComponentPlacement.RELATED, 10, Short_MAX_VALUE).AddComponent(this.DownJButton, GroupLayout_PREFERRED_SIZE, 70, GroupLayout_PREFERRED_SIZE)).AddComponent(this.FudgeItJButton, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 151, Short_MAX_VALUE).AddGroup(GroupLayout_Alignment.LEADING, jPanel1Layout.CreateSequentialGroup().AddComponent(this.JLabel3).AddPreferredGap(LayoutStyle_ComponentPlacement.RELATED, 99, GroupLayout_PREFERRED_SIZE)).AddGroup(GroupLayout_Alignment.LEADING, jPanel1Layout.CreateSequentialGroup().AddComponent(this.JLabel4).AddPreferredGap(LayoutStyle_ComponentPlacement.RELATED, 96, GroupLayout_PREFERRED_SIZE)).AddComponent(this.AvgRatioJTextField, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 151, Short_MAX_VALUE).AddComponent(this.JLabel6, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 151, Short_MAX_VALUE).AddComponent(this.CellRatioJTextField, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 151, Short_MAX_VALUE).AddComponent(this.JLabel5, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 151, Short_MAX_VALUE).AddComponent(this.CellHeightJTextField, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 151, Short_MAX_VALUE).AddComponent(this.CellWidthJTextField, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 151, Short_MAX_VALUE).AddComponent(this.JButton2, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 151, Short_MAX_VALUE).AddGroup(GroupLayout_Alignment.LEADING, jPanel1Layout.CreateSequentialGroup().AddGroup(jPanel1Layout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddComponent(this.JLabel2).AddComponent(this.JLabel1)).AddPreferredGap(LayoutStyle_ComponentPlacement.RELATED).AddGroup(jPanel1Layout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddComponent(this.RowsJTextField, GroupLayout_DEFAULT_SIZE, 103, Short_MAX_VALUE).AddGroup(jPanel1Layout.CreateSequentialGroup().AddComponent(this.ColumnsJTextField, GroupLayout_DEFAULT_SIZE, 102, Short_MAX_VALUE).AddGap(1, 1, 1)))).AddComponent(this.JButtonOrder, GroupLayout_DEFAULT_SIZE, 151, Short_MAX_VALUE)).AddContainerGap()))
+        jPanel1Layout.SetVerticalGroup(jPanel1Layout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGroup(jPanel1Layout.CreateSequentialGroup().AddContainerGap().AddComponent(this.JButton1).AddPreferredGap(LayoutStyle_ComponentPlacement.RELATED).AddGroup(jPanel1Layout.CreateParallelGroup(GroupLayout_Alignment.BASELINE).AddComponent(this.UpJButton).AddComponent(this.DownJButton)).AddPreferredGap(LayoutStyle_ComponentPlacement.RELATED).AddComponent(this.JButtonOrder).AddPreferredGap(LayoutStyle_ComponentPlacement.RELATED).AddComponent(this.FudgeItJButton).AddPreferredGap(LayoutStyle_ComponentPlacement.RELATED).AddGroup(jPanel1Layout.CreateParallelGroup(GroupLayout_Alignment.BASELINE).AddComponent(this.JLabel2).AddComponent(this.ColumnsJTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE)).AddPreferredGap(LayoutStyle_ComponentPlacement.RELATED).AddGroup(jPanel1Layout.CreateParallelGroup(GroupLayout_Alignment.BASELINE).AddComponent(this.JLabel1).AddComponent(this.RowsJTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE)).AddPreferredGap(LayoutStyle_ComponentPlacement.RELATED).AddComponent(this.JLabel3).AddPreferredGap(LayoutStyle_ComponentPlacement.RELATED).AddComponent(this.CellWidthJTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE).AddPreferredGap(LayoutStyle_ComponentPlacement.RELATED).AddComponent(this.JLabel4).AddPreferredGap(LayoutStyle_ComponentPlacement.RELATED).AddComponent(this.CellHeightJTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE).AddPreferredGap(LayoutStyle_ComponentPlacement.RELATED).AddComponent(this.JButton2).AddPreferredGap(LayoutStyle_ComponentPlacement.RELATED).AddComponent(this.JLabel5).AddPreferredGap(LayoutStyle_ComponentPlacement.RELATED, GroupLayout_DEFAULT_SIZE, Short_MAX_VALUE).AddComponent(this.CellRatioJTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE).AddGap(7, 7, 7).AddComponent(this.JLabel6).AddPreferredGap(LayoutStyle_ComponentPlacement.RELATED).AddComponent(this.AvgRatioJTextField, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE).AddGap(66, 66, 66)))
         var layout *GroupLayout = NewGroupLayout(this); _ = layout
         this.SetLayout(layout)
-        layout.SetHorizontalGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGroup(layout.CreateSequentialGroup().AddComponent(this.JScrollPane1, javax_Swing.GroupLayout.PREFERRED_SIZE, 84, javax_Swing.GroupLayout.PREFERRED_SIZE).AddPreferredGap(javax_Swing.LayoutStyle.ComponentPlacement.RELATED).AddComponent(this.JPanel1, javax_Swing.GroupLayout.PREFERRED_SIZE, javax_Swing.GroupLayout.DEFAULT_SIZE, javax_Swing.GroupLayout.PREFERRED_SIZE).AddPreferredGap(javax_Swing.LayoutStyle.ComponentPlacement.RELATED).AddComponent(this.JScrollPane2, javax_Swing.GroupLayout.DEFAULT_SIZE, 527, Short_MAX_VALUE)))
-        layout.SetVerticalGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGroup(javax_Swing.GroupLayout.Alignment.TRAILING, layout.CreateSequentialGroup().AddGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.TRAILING).AddComponent(this.JPanel1, javax_Swing.GroupLayout.Alignment.LEADING, 0, 445, Short_MAX_VALUE).AddComponent(this.JScrollPane2, javax_Swing.GroupLayout.Alignment.LEADING, javax_Swing.GroupLayout.DEFAULT_SIZE, 445, Short_MAX_VALUE).AddComponent(this.JScrollPane1, javax_Swing.GroupLayout.Alignment.LEADING, javax_Swing.GroupLayout.DEFAULT_SIZE, 445, Short_MAX_VALUE)).AddContainerGap()))
+        layout.SetHorizontalGroup(layout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGroup(layout.CreateSequentialGroup().AddComponent(this.JScrollPane1, GroupLayout_PREFERRED_SIZE, 84, GroupLayout_PREFERRED_SIZE).AddPreferredGap(LayoutStyle_ComponentPlacement.RELATED).AddComponent(this.JPanel1, GroupLayout_PREFERRED_SIZE, GroupLayout_DEFAULT_SIZE, GroupLayout_PREFERRED_SIZE).AddPreferredGap(LayoutStyle_ComponentPlacement.RELATED).AddComponent(this.JScrollPane2, GroupLayout_DEFAULT_SIZE, 527, Short_MAX_VALUE)))
+        layout.SetVerticalGroup(layout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGroup(GroupLayout_Alignment.TRAILING, layout.CreateSequentialGroup().AddGroup(layout.CreateParallelGroup(GroupLayout_Alignment.TRAILING).AddComponent(this.JPanel1, GroupLayout_Alignment.LEADING, 0, 445, Short_MAX_VALUE).AddComponent(this.JScrollPane2, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 445, Short_MAX_VALUE).AddComponent(this.JScrollPane1, GroupLayout_Alignment.LEADING, GroupLayout_DEFAULT_SIZE, 445, Short_MAX_VALUE)).AddContainerGap()))
 }
 
 
@@ -477,7 +400,7 @@ func (this *ImageUnifierJPanel) JButton1ActionPerformed(evt *ActionEvent) {
 
 func (this *ImageUnifierJPanel) DownJButtonActionPerformed(evt *ActionEvent) {
         var index int = this.ImageJList.GetSelectedIndex(); _ = index
-        var defaultListModel *DefaultListModel = func() *DefaultListModel { value := any(this.ImageJList.GetModel()); if value == nil { var zero *DefaultListModel; return zero }; return value.(*DefaultListModel) }(); _ = defaultListModel
+        var defaultListModel IDefaultListModel = func() IDefaultListModel { value := any(this.ImageJList.GetModel()); if value == nil { var zero IDefaultListModel; return zero }; return value.(IDefaultListModel) }(); _ = defaultListModel
         if index >= 0 && index + 1 < defaultListModel.Size() {
             var indexedImageIcon *ImageIconUnique = func() *ImageIconUnique { value := any(defaultListModel.Remove(index)); if value == nil { var zero *ImageIconUnique; return zero }; return value.(*ImageIconUnique) }(); _ = indexedImageIcon
             defaultListModel.InsertElementAt(indexedImageIcon, index + 1)
@@ -490,7 +413,7 @@ func (this *ImageUnifierJPanel) DownJButtonActionPerformed(evt *ActionEvent) {
 func (this *ImageUnifierJPanel) UpJButtonActionPerformed(evt *ActionEvent) {
         var index int = this.ImageJList.GetSelectedIndex(); _ = index
         if index > 0 {
-            var defaultListModel *DefaultListModel = func() *DefaultListModel { value := any(this.ImageJList.GetModel()); if value == nil { var zero *DefaultListModel; return zero }; return value.(*DefaultListModel) }(); _ = defaultListModel
+            var defaultListModel IDefaultListModel = func() IDefaultListModel { value := any(this.ImageJList.GetModel()); if value == nil { var zero IDefaultListModel; return zero }; return value.(IDefaultListModel) }(); _ = defaultListModel
             var indexedImageIcon *ImageIconUnique = func() *ImageIconUnique { value := any(defaultListModel.Remove(index)); if value == nil { var zero *ImageIconUnique; return zero }; return value.(*ImageIconUnique) }(); _ = indexedImageIcon
             defaultListModel.InsertElementAt(indexedImageIcon, index - 1)
             this.ImageJList.SetSelectedIndex(index - 1)
@@ -500,7 +423,7 @@ func (this *ImageUnifierJPanel) UpJButtonActionPerformed(evt *ActionEvent) {
 
 
 func (this *ImageUnifierJPanel) JButtonOrderActionPerformed(evt *ActionEvent) {
-        var defaultListModel *DefaultListModel = func() *DefaultListModel { value := any(this.ImageJList.GetModel()); if value == nil { var zero *DefaultListModel; return zero }; return value.(*DefaultListModel) }(); _ = defaultListModel
+        var defaultListModel IDefaultListModel = func() IDefaultListModel { value := any(this.ImageJList.GetModel()); if value == nil { var zero IDefaultListModel; return zero }; return value.(IDefaultListModel) }(); _ = defaultListModel
         var size int = defaultListModel.Size(); _ = size
         var last int = size - 1; _ = last
         for index := int(last); index >= 0; index-- {
@@ -523,4 +446,238 @@ func (this *ImageUnifierJPanel) SetImageProcessorInput(imageProcessorInput *Imag
         this.ImageProcessorInput = imageProcessorInput
         this.Init()
 }
+
+// Java anonymous class body: new ActionListener() { ... }
+type ImageUnifierJPanel_Anonymous1 struct {
+    ActionListener
+    Outer *ImageUnifierJPanel
+}
+
+func NewImageUnifierJPanel_Anonymous1(outer *ImageUnifierJPanel, base *ActionListener) *ImageUnifierJPanel_Anonymous1 {
+    this := &ImageUnifierJPanel_Anonymous1{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *ImageUnifierJPanel_Anonymous1) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.JButton1ActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type ImageUnifierJPanel_Anonymous2 struct {
+    ActionListener
+    Outer *ImageUnifierJPanel
+}
+
+func NewImageUnifierJPanel_Anonymous2(outer *ImageUnifierJPanel, base *ActionListener) *ImageUnifierJPanel_Anonymous2 {
+    this := &ImageUnifierJPanel_Anonymous2{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *ImageUnifierJPanel_Anonymous2) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.UpJButtonActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type ImageUnifierJPanel_Anonymous3 struct {
+    ActionListener
+    Outer *ImageUnifierJPanel
+}
+
+func NewImageUnifierJPanel_Anonymous3(outer *ImageUnifierJPanel, base *ActionListener) *ImageUnifierJPanel_Anonymous3 {
+    this := &ImageUnifierJPanel_Anonymous3{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *ImageUnifierJPanel_Anonymous3) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.DownJButtonActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type ImageUnifierJPanel_Anonymous4 struct {
+    ActionListener
+    Outer *ImageUnifierJPanel
+}
+
+func NewImageUnifierJPanel_Anonymous4(outer *ImageUnifierJPanel, base *ActionListener) *ImageUnifierJPanel_Anonymous4 {
+    this := &ImageUnifierJPanel_Anonymous4{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *ImageUnifierJPanel_Anonymous4) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.FudgeItJButtonActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type ImageUnifierJPanel_Anonymous5 struct {
+    ActionListener
+    Outer *ImageUnifierJPanel
+}
+
+func NewImageUnifierJPanel_Anonymous5(outer *ImageUnifierJPanel, base *ActionListener) *ImageUnifierJPanel_Anonymous5 {
+    this := &ImageUnifierJPanel_Anonymous5{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *ImageUnifierJPanel_Anonymous5) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.ColumnsJTextFieldActionPerformed(evt)
+        }
+
+// Java anonymous class body: new PropertyChangeListener() { ... }
+type ImageUnifierJPanel_Anonymous6 struct {
+    PropertyChangeListener
+    Outer *ImageUnifierJPanel
+}
+
+func NewImageUnifierJPanel_Anonymous6(outer *ImageUnifierJPanel, base *PropertyChangeListener) *ImageUnifierJPanel_Anonymous6 {
+    this := &ImageUnifierJPanel_Anonymous6{}
+    this.PropertyChangeListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *ImageUnifierJPanel_Anonymous6) PropertyChange(evt *PropertyChangeEvent) {
+            this := jself.Outer
+            _ = this
+                this.ColumnsJTextFieldPropertyChange(evt)
+        }
+
+// Java anonymous class body: new KeyAdapter() { ... }
+type ImageUnifierJPanel_Anonymous7 struct {
+    KeyAdapter
+    Outer *ImageUnifierJPanel
+}
+
+func NewImageUnifierJPanel_Anonymous7(outer *ImageUnifierJPanel, base *KeyAdapter) *ImageUnifierJPanel_Anonymous7 {
+    this := &ImageUnifierJPanel_Anonymous7{}
+    this.KeyAdapter = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *ImageUnifierJPanel_Anonymous7) KeyPressed(evt *KeyEvent) {
+            this := jself.Outer
+            _ = this
+                this.ColumnsJTextFieldKeyPressed(evt)
+        }
+
+        func (jself *ImageUnifierJPanel_Anonymous7) KeyTyped(evt *KeyEvent) {
+            this := jself.Outer
+            _ = this
+                this.ColumnsJTextFieldKeyTyped(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type ImageUnifierJPanel_Anonymous8 struct {
+    ActionListener
+    Outer *ImageUnifierJPanel
+}
+
+func NewImageUnifierJPanel_Anonymous8(outer *ImageUnifierJPanel, base *ActionListener) *ImageUnifierJPanel_Anonymous8 {
+    this := &ImageUnifierJPanel_Anonymous8{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *ImageUnifierJPanel_Anonymous8) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.RowsJTextFieldActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type ImageUnifierJPanel_Anonymous9 struct {
+    ActionListener
+    Outer *ImageUnifierJPanel
+}
+
+func NewImageUnifierJPanel_Anonymous9(outer *ImageUnifierJPanel, base *ActionListener) *ImageUnifierJPanel_Anonymous9 {
+    this := &ImageUnifierJPanel_Anonymous9{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *ImageUnifierJPanel_Anonymous9) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.CellWidthJTextFieldActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type ImageUnifierJPanel_Anonymous10 struct {
+    ActionListener
+    Outer *ImageUnifierJPanel
+}
+
+func NewImageUnifierJPanel_Anonymous10(outer *ImageUnifierJPanel, base *ActionListener) *ImageUnifierJPanel_Anonymous10 {
+    this := &ImageUnifierJPanel_Anonymous10{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *ImageUnifierJPanel_Anonymous10) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.CellHeightJTextFieldActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type ImageUnifierJPanel_Anonymous11 struct {
+    ActionListener
+    Outer *ImageUnifierJPanel
+}
+
+func NewImageUnifierJPanel_Anonymous11(outer *ImageUnifierJPanel, base *ActionListener) *ImageUnifierJPanel_Anonymous11 {
+    this := &ImageUnifierJPanel_Anonymous11{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *ImageUnifierJPanel_Anonymous11) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.JButton2ActionPerformed(evt)
+        }
+
+// Java anonymous class body: new ActionListener() { ... }
+type ImageUnifierJPanel_Anonymous12 struct {
+    ActionListener
+    Outer *ImageUnifierJPanel
+}
+
+func NewImageUnifierJPanel_Anonymous12(outer *ImageUnifierJPanel, base *ActionListener) *ImageUnifierJPanel_Anonymous12 {
+    this := &ImageUnifierJPanel_Anonymous12{}
+    this.ActionListener = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *ImageUnifierJPanel_Anonymous12) ActionPerformed(evt *ActionEvent) {
+            this := jself.Outer
+            _ = this
+                this.JButtonOrderActionPerformed(evt)
+        }
 

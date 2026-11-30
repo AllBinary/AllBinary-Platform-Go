@@ -88,6 +88,7 @@ func (this *CompositeGroup) IsInGroup(groupInterface *Group) bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

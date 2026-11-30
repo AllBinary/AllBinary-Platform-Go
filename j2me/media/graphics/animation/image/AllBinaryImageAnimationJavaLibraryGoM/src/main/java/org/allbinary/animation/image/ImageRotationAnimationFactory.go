@@ -72,6 +72,7 @@ func (this *ImageRotationAnimationFactory) GetInstance(instanceId int) IAnimatio
         } else {
             return NewImageBaseRotationAnimation(this.GetImage(), AngleInfo_GetInstance(this.AngleIncrement), AngleFactory_GetInstance().TOTAL_ANGLE, this.AnimationBehaviorFactory.GetOrCreateInstance())
         }
+    panic("unreachable")
 }
 
 

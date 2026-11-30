@@ -107,7 +107,7 @@ func (this *InputAutomationServiceConsumer) Process() {
 
 // throws Exception
 func (this *InputAutomationServiceConsumer) GetServiceReferences() []ServiceReference {
-        return this.GetBundleContext().GetServiceReferences(this.GetRegistryName(), nil)
+        return this.GetBundleContext().GetServiceReferences(this.GetRegistryName(), "")
 }
 
 

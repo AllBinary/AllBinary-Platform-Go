@@ -47,7 +47,17 @@ type BasicBuildGameInitializerFactory struct {
 
 // Implements GameInitializationInterfaceFactoryInterface
 
-var BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY *BasicBuildGameInitializerFactory = NewBasicBuildGameInitializerFactory()
+// The Java class BasicBuildGameInitializerFactory has subclasses so its variables are this interface
+type IBasicBuildGameInitializerFactory interface {
+    BasicBuildGameInitializerFactory_() *BasicBuildGameInitializerFactory
+    GetInstance() GameInitializationInterface
+}
+
+func (this *BasicBuildGameInitializerFactory) BasicBuildGameInitializerFactory_() *BasicBuildGameInitializerFactory {
+    return this
+}
+
+var BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY IBasicBuildGameInitializerFactory = NewBasicBuildGameInitializerFactory()
 
 func NewBasicBuildGameInitializerFactory() *BasicBuildGameInitializerFactory {
     this := &BasicBuildGameInitializerFactory{}

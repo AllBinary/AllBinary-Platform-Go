@@ -246,6 +246,7 @@ func (this *DisplayInfoSingleton) IsPortraitWH(lastWidth int, lastHeight int) bo
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

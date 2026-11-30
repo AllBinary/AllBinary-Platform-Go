@@ -44,7 +44,7 @@ var _ = unicode.IsDigit
 
 type ShippingMethodsFactory struct {
     DefaultShippingMethodInterface ShippingInterface
-    Document *Document
+    Document Document
     ShippingVector IBasicArrayList
 }
 
@@ -58,7 +58,13 @@ func (this *ShippingMethodsFactory) initFields() {
 }
 
 
-func init() {
+func init() { ShippingMethodsFactory_StaticBlock1() }
+
+var ShippingMethodsFactory_StaticBlock1Done bool
+
+func ShippingMethodsFactory_StaticBlock1() {
+    if ShippingMethodsFactory_StaticBlock1Done { return }
+    ShippingMethodsFactory_StaticBlock1Done = true
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         var sep string = AbPathData_GetInstance().SEPARATOR; _ = sep
         stringBuffer.Append(sep)
@@ -84,16 +90,16 @@ func NewShippingMethodsFactory(abeClientInformation AbeClientInformationInterfac
         var data string = NewCryptFileReader(TransformInfoObjectConfigData_GetInstance().UNCRYPTED_EXTENSION, TransformInfoObjectConfigData_GetInstance().ENCRYPTED_EXTENSION).Get(abPath); _ = data
         this.Document = DomDocumentHelper_Create(data)
         this.ShippingVector = NewBasicArrayListD()
-        var nodeList *NodeList = this.Document.GetElementsByTagName(ShippingMethodsData_NAME); _ = nodeList
+        var nodeList NodeList = this.Document.GetElementsByTagName(ShippingMethodsData_NAME); _ = nodeList
         for index := int(0); index < nodeList.GetLength(); index++ {
-            var node *Node = nodeList.Item(index); _ = node
-            var shippingMethodNodeChildren *NodeList = node.GetChildNodes(); _ = shippingMethodNodeChildren
-            var shippingMethodNameNode *Node = DomSearchHelper_GetNode(ShippingMethodData_NAME, shippingMethodNodeChildren); _ = shippingMethodNameNode
-            var classNameNode *Node = DomSearchHelper_GetNode(DynamicObjectData_NAME, shippingMethodNameNode.GetChildNodes()); _ = classNameNode
+            var node Node = nodeList.Item(index); _ = node
+            var shippingMethodNodeChildren NodeList = node.GetChildNodes(); _ = shippingMethodNodeChildren
+            var shippingMethodNameNode Node = DomSearchHelper_GetNode(ShippingMethodData_NAME, shippingMethodNodeChildren); _ = shippingMethodNameNode
+            var classNameNode Node = DomSearchHelper_GetNode(DynamicObjectData_NAME, shippingMethodNameNode.GetChildNodes()); _ = classNameNode
             var shippingMethodClassName string = DomNodeHelper_GetTextNodeValue(classNameNode); _ = shippingMethodClassName
             var shippingMethodInterface ShippingInterface = func() ShippingInterface { value := any(AbeFactory_GetInstance().GetInstance(abeClientInformation, shippingMethodClassName)); if value == nil { var zero ShippingInterface; return zero }; return value.(ShippingInterface) }(); _ = shippingMethodInterface
             this.ShippingVector.Add(shippingMethodInterface)
-            var defaultShippingMethodNameNode *Node = DomSearchHelper_GetNode(ShippingMethodData_DEFAULT, shippingMethodNameNode.GetChildNodes()); _ = defaultShippingMethodNameNode
+            var defaultShippingMethodNameNode Node = DomSearchHelper_GetNode(ShippingMethodData_DEFAULT, shippingMethodNameNode.GetChildNodes()); _ = defaultShippingMethodNameNode
             var defaultShippingMethodNameNodeValue string = DomNodeHelper_GetTextNodeValue(defaultShippingMethodNameNode); _ = defaultShippingMethodNameNodeValue
             if defaultShippingMethodNameNodeValue != "" && strings.Compare(defaultShippingMethodNameNodeValue, ShippingMethodData_DEFAULT) == 0 {
                 this.DefaultShippingMethodInterface = shippingMethodInterface

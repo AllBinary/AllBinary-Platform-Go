@@ -54,7 +54,7 @@ func NewProfileActionScriptOutputFactory() *ProfileActionScriptOutputFactory {
 
 
 // throws Exception
-func ProfileActionScriptOutputFactory_GetInstance(node *Node) ProfileActionScriptOutputInterface {
+func ProfileActionScriptOutputFactory_GetInstance(node Node) ProfileActionScriptOutputInterface {
         var profileActionScriptOutputInterface ProfileActionScriptOutputInterface = nil; _ = profileActionScriptOutputInterface
         if DomSearchHelper_GetNodeNoThrow(ImageActionScriptOutputData_NAME, node.GetChildNodes()) != nil {
             profileActionScriptOutputInterface = NewImageActionScriptOutput(node)

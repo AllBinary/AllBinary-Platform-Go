@@ -46,7 +46,7 @@ var _ = unicode.IsDigit
 type RequestParams struct {
     LogUtil *LogUtil
     CommonStrings *CommonStrings
-    Map interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] }
+    Map interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }
     KEY string
     VALUE string
 }
@@ -54,9 +54,9 @@ type RequestParams struct {
 // The Java class RequestParams has subclasses so its variables are this interface
 type IRequestParams interface {
     RequestParams_() *RequestParams
-    SetMap(map_ interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] })
-    GetMap() interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] }
-    ToXmlNode(document *Document) *Node
+    SetMap(map_ interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] })
+    GetMap() interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }
+    ToXmlNode(document Document) Node
     ToHashMap() *HashMap
 }
 
@@ -117,18 +117,18 @@ func NewRequestParams_3(pageContext *PageContext) *RequestParams {
 }
 
 
-func (this *RequestParams) SetMap(map_ interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] }) {
+func (this *RequestParams) SetMap(map_ interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }) {
         this.Map = map_
 }
 
 
-func (this *RequestParams) GetMap() interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any] } {
+func (this *RequestParams) GetMap() interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] } {
         return this.Map
 }
 
 
-func (this *RequestParams) ToXmlNode(document *Document) *Node {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Node) {
+func (this *RequestParams) ToXmlNode(document Document) Node {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Node) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
@@ -137,7 +137,7 @@ func (this *RequestParams) ToXmlNode(document *Document) *Node {
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            var node *Node = document.CreateElement(RequestData_REQUEST); _ = node
+            var node Node = document.CreateElement(RequestData_REQUEST); _ = node
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             var keys Set = this.Map.KeySet(); _ = keys
             var keyArray []any = keys.ToArray(); _ = keyArray
@@ -159,6 +159,7 @@ func (this *RequestParams) ToXmlNode(document *Document) *Node {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

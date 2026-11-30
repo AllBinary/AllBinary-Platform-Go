@@ -64,7 +64,7 @@ func (this *BasketReview) IsValid() bool {
 }
 
 
-func (this *BasketReview) AddItem(item IItem) {
+func (this *BasketReview) AddItem(item *Item) {
         this.Items.Add(item)
 }
 
@@ -78,7 +78,7 @@ func (this *BasketReview) RemoveItem(id string) {
         var itemArray []any = this.Items.ToArray(); _ = itemArray
         var size int = len(itemArray); _ = size
         for index := int(0); index < size; index++ {
-            var item IItem = func() IItem { value := any(itemArray[index]); if value == nil { var zero IItem; return zero }; return value.(IItem) }(); _ = item
+            var item *Item = func() *Item { value := any(itemArray[index]); if value == nil { var zero *Item; return zero }; return value.(*Item) }(); _ = item
             if strings.Compare(item.GetId(), id) == 0 {
                 this.Items.Remove(item)
             }
@@ -90,7 +90,7 @@ func (this *BasketReview) AdjustItem(id string, num string) {
         var itemArray []any = this.Items.ToArray(); _ = itemArray
         var size int = len(itemArray); _ = size
         for index := int(0); index < size; index++ {
-            var item IItem = func() IItem { value := any(itemArray[index]); if value == nil { var zero IItem; return zero }; return value.(IItem) }(); _ = item
+            var item *Item = func() *Item { value := any(itemArray[index]); if value == nil { var zero *Item; return zero }; return value.(*Item) }(); _ = item
             if strings.Compare(item.GetId(), id) == 0 {
                 item.SetNumber(num)
             }
@@ -103,7 +103,7 @@ func (this *BasketReview) GetTotalWeight() string {
         var itemArray []any = this.Items.ToArray(); _ = itemArray
         var size int = len(itemArray); _ = size
         for index := int(0); index < size; index++ {
-            var item IItem = func() IItem { value := any(itemArray[index]); if value == nil { var zero IItem; return zero }; return value.(IItem) }(); _ = item
+            var item *Item = func() *Item { value := any(itemArray[index]); if value == nil { var zero *Item; return zero }; return value.(*Item) }(); _ = item
             weightFloat += float32(Java_ParseFloat(item.GetWeight()))
         }
         return fmt.Sprint(float32(weightFloat))
@@ -120,7 +120,7 @@ func (this *BasketReview) GetIds() Set {
         var itemArray []any = this.Items.ToArray(); _ = itemArray
         var size int = len(itemArray); _ = size
         for index := int(0); index < size; index++ {
-            var item IItem = func() IItem { value := any(itemArray[index]); if value == nil { var zero IItem; return zero }; return value.(IItem) }(); _ = item
+            var item *Item = func() *Item { value := any(itemArray[index]); if value == nil { var zero *Item; return zero }; return value.(*Item) }(); _ = item
             idSet.Add(item.GetId())
         }
         return func() Set { value := any(idSet); if value == nil { var zero Set; return zero }; return value.(Set) }()
@@ -131,7 +131,7 @@ func (this *BasketReview) GetNumberOf(id string) int {
         var itemArray []any = this.Items.ToArray(); _ = itemArray
         var size int = len(itemArray); _ = size
         for index := int(0); index < size; index++ {
-            var item IItem = func() IItem { value := any(itemArray[index]); if value == nil { var zero IItem; return zero }; return value.(IItem) }(); _ = item
+            var item *Item = func() *Item { value := any(itemArray[index]); if value == nil { var zero *Item; return zero }; return value.(*Item) }(); _ = item
             if strings.Compare(item.GetId(), id) == 0 {
                 return Java_ParseInt(item.GetNumber())
             }
@@ -141,12 +141,12 @@ func (this *BasketReview) GetNumberOf(id string) int {
 
 
 // throws Exception
-func (this *BasketReview) ToXmlNode(document *Document) *Node {
-        var node *Node = document.CreateElement(BasketData_BASKET); _ = node
+func (this *BasketReview) ToXmlNode(document Document) Node {
+        var node Node = document.CreateElement(BasketData_BASKET); _ = node
         var itemArray []any = this.Items.ToArray(); _ = itemArray
         var size int = len(itemArray); _ = size
         for index := int(0); index < size; index++ {
-            var item IItem = func() IItem { value := any(itemArray[index]); if value == nil { var zero IItem; return zero }; return value.(IItem) }(); _ = item
+            var item *Item = func() *Item { value := any(itemArray[index]); if value == nil { var zero *Item; return zero }; return value.(*Item) }(); _ = item
             node.AppendChild(NewItemView(item, NewBasicArrayListD()).ToXmlNode(document))
         }
         return node

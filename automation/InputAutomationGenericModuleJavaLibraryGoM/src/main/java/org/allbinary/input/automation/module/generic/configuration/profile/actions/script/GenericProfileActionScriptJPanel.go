@@ -108,18 +108,7 @@ func (this *GenericProfileActionScriptJPanel) InitComponents() {
         this.ActionScriptJTree = NewJTree()
         this.SetLayout(NewGridLayout(1, 0))
         this.ActionScriptJTree.SetPreferredSize(NewDimension(500, 500))
-        this.ActionScriptJTree.AddMouseListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *GenericProfileActionScriptJPanel) MouseClicked(evt *MouseEvent) {
-                this.ActionScriptJTreeMouseClicked(evt)
-        }
-            
-
-        func (this *GenericProfileActionScriptJPanel) MouseReleased(evt *MouseEvent) {
-                this.ActionScriptJTreeMouseReleased(evt)
-        }
-*/ NewMouseAdapter())
+        this.ActionScriptJTree.AddMouseListener(NewGenericProfileActionScriptJPanel_Anonymous1(this, NewMouseAdapter()))
         this.JScrollPane1.SetViewportView(this.ActionScriptJTree)
         this.Add(this.JScrollPane1)
 }
@@ -143,4 +132,29 @@ func (this *GenericProfileActionScriptJPanel) ActionScriptJTreeMouseReleased(evt
 
 func (this *GenericProfileActionScriptJPanel) ActionScriptJTreeMouseClicked(evt *MouseEvent) {
 }
+
+// Java anonymous class body: new MouseAdapter() { ... }
+type GenericProfileActionScriptJPanel_Anonymous1 struct {
+    MouseAdapter
+    Outer *GenericProfileActionScriptJPanel
+}
+
+func NewGenericProfileActionScriptJPanel_Anonymous1(outer *GenericProfileActionScriptJPanel, base *MouseAdapter) *GenericProfileActionScriptJPanel_Anonymous1 {
+    this := &GenericProfileActionScriptJPanel_Anonymous1{}
+    this.MouseAdapter = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *GenericProfileActionScriptJPanel_Anonymous1) MouseClicked(evt *MouseEvent) {
+            this := jself.Outer
+            _ = this
+                this.ActionScriptJTreeMouseClicked(evt)
+        }
+
+        func (jself *GenericProfileActionScriptJPanel_Anonymous1) MouseReleased(evt *MouseEvent) {
+            this := jself.Outer
+            _ = this
+                this.ActionScriptJTreeMouseReleased(evt)
+        }
 

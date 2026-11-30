@@ -83,12 +83,12 @@ func (this *EditValidationView) ValidationInfo() string {
 }
 
 
-func (this *EditValidationView) ToValidationInfoDoc() *Document {
+func (this *EditValidationView) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *EditValidationView) ToValidationInfoNode(document *Document) *Node {
+func (this *EditValidationView) ToValidationInfoNode(document Document) Node {
         return nil
 }
 

@@ -73,7 +73,7 @@ func (this *TransformTemplateFactory) GetInstance(abeClientInformation AbeClient
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed To Get Instance"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORYERROR) {
                 this.LogUtil.Put(error_ + templateName + "->TemplateFactory", this, "getInstance(viewName, HashMap, PageContext)", e)
             }
             panic(e)
@@ -87,5 +87,6 @@ func (this *TransformTemplateFactory) GetInstance(abeClientInformation AbeClient
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

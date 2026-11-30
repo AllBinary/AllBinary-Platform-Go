@@ -136,7 +136,7 @@ func (this *ZipFileUtil) Unzip(path string, zipFile *AbFile, fileName string) {
             var zipEntry *ZipEntry; _ = zipEntry
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             var fileUtil *FileUtil = FileUtil_GetInstance(); _ = fileUtil
-            for (func() any { zipEntry = inputStream.GetNextEntry(); return zipEntry }()) != nil {
+            for (func() *ZipEntry { zipEntry = inputStream.GetNextEntry(); return zipEntry }()) != nil {
                 var entryName string = zipEntry.GetName(); _ = entryName
                 if zipEntry.IsDirectory() {
                 } else {

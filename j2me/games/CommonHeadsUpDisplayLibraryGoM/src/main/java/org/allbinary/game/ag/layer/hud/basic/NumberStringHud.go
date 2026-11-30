@@ -107,7 +107,7 @@ func NewNumberStringHud(prependString string, max_ int, location int, direction 
 
 
 func (this *NumberStringHud) UpdateMeasurement(graphics IGraphics) {
-        var font *Font = graphics.GetFont(); _ = font
+        var font IFont = graphics.GetFont(); _ = font
         this.Offset = font.StringWidth(this.PrependString) + MyFontProcessor_DefaultCharWidth(font)
         this.BasicHud.UpdateMeasurement(graphics)
 }

@@ -75,7 +75,7 @@ func (this *Globals) Init(classLoader *ClassLoader, pathString string) {
         stringBuffer.Append("Setting Up AllBinary System Configuration Args: ")
         stringBuffer.Append(pathString)
         stringBuffer.Append(" ClassLoader: ")
-        stringBuffer.Append(reflect.TypeOf(classLoader).String())
+        stringBuffer.Append(Java_ClassName(reflect.TypeOf(classLoader)))
         this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, commonStrings.INIT)
         var stringValidationUtil *StringValidationUtil = StringValidationUtil_GetInstance(); _ = stringValidationUtil
         if stringValidationUtil.IsEmpty(pathString) {

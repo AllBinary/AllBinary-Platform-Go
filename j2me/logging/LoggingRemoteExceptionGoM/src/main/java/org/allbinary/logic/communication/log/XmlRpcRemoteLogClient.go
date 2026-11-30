@@ -86,12 +86,13 @@ func (this *XmlRpcRemoteLogClient) Get(anyType any) any {
             var hashtable *ABHashtable[any, any] = func() *ABHashtable[any, any] { value := any(anyType); if value == nil { var zero *ABHashtable[any, any]; return zero }; return value.(*ABHashtable[any, any]) }(); _ = hashtable
             param.Add(hashtable)
             var result any = xmlRpcClient.ExecuteWithCrypt(this.GetRemoteMethod(), param, this.NoCrypt); _ = result
-            fmt.Println(fmt.Sprint(CommonLabels_GetInstance().RESULT_ + CommonSeps_GetInstance().NEW_LINE) + fmt.Sprint(result))
+            fmt.Println(CommonLabels_GetInstance().RESULT_ + CommonSeps_GetInstance().NEW_LINE + fmt.Sprint(result))
             tryControl1, tryResult1 = 1, result; return
             return
         }(); tryControl1 == 1 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

@@ -104,6 +104,7 @@ func (this *MotionRectangleConstraints) IsTooSmall(rectangle *Rectangle) bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 
@@ -113,6 +114,7 @@ func (this *MotionRectangleConstraints) IsAreaTooSmall(rectangle *Rectangle) boo
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 
@@ -122,6 +124,7 @@ func (this *MotionRectangleConstraints) IsTooBig(rectangle *Rectangle) bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

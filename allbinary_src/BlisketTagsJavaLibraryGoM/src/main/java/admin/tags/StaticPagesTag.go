@@ -90,6 +90,7 @@ func (this *StaticPagesTag) GenerateStaticPages() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -113,6 +114,7 @@ func (this *StaticPagesTag) MakePublic() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -132,12 +134,12 @@ func (this *StaticPagesTag) DoStartTag() int {
                     if strings.Compare(this.GetCommand(), SearchData_GENERATESTATICPAGES) == 0 {
                         this.GetPropertiesHashMap().Put(TransformInfoData_GetInstance().TEMPLATEFILENAME, this.XslFile)
                         var output string = this.GenerateStaticPages(); _ = output
-                        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAGEXTRAOUTPUT) {
+                        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAGEXTRAOUTPUT) {
                             this.PageContext.GetOut().Print(output)
                         }
                     } else if strings.Compare(this.GetCommand(), SearchData_MAKEPUBLIC) == 0 {
                         var output string = this.MakePublic(); _ = output
-                        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAGEXTRAOUTPUT) {
+                        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAGEXTRAOUTPUT) {
                             this.PageContext.GetOut().Print(output)
                         }
                     } else {
@@ -151,5 +153,6 @@ func (this *StaticPagesTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

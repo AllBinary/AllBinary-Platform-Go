@@ -46,6 +46,16 @@ type Component struct {
     Name string
 }
 
+// The Java class Component has subclasses so its variables are this interface
+type IComponent interface {
+    Component_() *Component
+    ToString() string
+}
+
+func (this *Component) Component_() *Component {
+    return this
+}
+
 
 func (this *Component) initFields() {
     

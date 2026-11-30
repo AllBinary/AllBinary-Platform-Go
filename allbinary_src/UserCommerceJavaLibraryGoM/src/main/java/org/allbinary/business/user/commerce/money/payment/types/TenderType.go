@@ -66,6 +66,7 @@ func (this *TenderType) IsEqual(tenderType *TenderType) bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

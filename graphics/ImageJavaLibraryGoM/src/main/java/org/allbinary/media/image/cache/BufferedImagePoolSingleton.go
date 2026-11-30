@@ -48,7 +48,13 @@ type BufferedImagePoolSingleton struct {
 var BufferedImagePoolSingleton_PoolInterface PoolInterface = nil
 
 
-func init() {
+func init() { BufferedImagePoolSingleton_StaticBlock1() }
+
+var BufferedImagePoolSingleton_StaticBlock1Done bool
+
+func BufferedImagePoolSingleton_StaticBlock1() {
+    if BufferedImagePoolSingleton_StaticBlock1Done { return }
+    BufferedImagePoolSingleton_StaticBlock1Done = true
         var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
         var STATIC_BLOCK string = "Static Block"; _ = STATIC_BLOCK

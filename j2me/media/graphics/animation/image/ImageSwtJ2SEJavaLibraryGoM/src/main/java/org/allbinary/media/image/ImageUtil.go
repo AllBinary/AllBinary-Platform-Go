@@ -86,17 +86,17 @@ func NewImageUtil() *ImageUtil {
 }
 
 
-func (this *ImageUtil) Create(width int, height int) IImage {
+func (this *ImageUtil) Create(width int, height int) *EclipseImage {
         var display *EclipseDisplay = BareMain_Shell.GetDisplay(); _ = display
-        return NewImage(display, width, height)
+        return NewEclipseImage(display, width, height)
 }
 
 
 // throws Exception
-func (this *ImageUtil) CreateBufferedImage(bufferedImageArray []IImage, percent int, scale bool) []IImage {
+func (this *ImageUtil) CreateBufferedImage(bufferedImageArray []*EclipseImage, percent int, scale bool) []*EclipseImage {
         var size int = len(bufferedImageArray); _ = size
-        var scaledBufferedImageArray []IImage = make([]IImage, size); _ = scaledBufferedImageArray
-        var bufferedImage IImage; _ = bufferedImage
+        var scaledBufferedImageArray []*EclipseImage = make([]*EclipseImage, size); _ = scaledBufferedImageArray
+        var bufferedImage *EclipseImage; _ = bufferedImage
         var imageData *EclipseImageData; _ = imageData
         for index := int(0); index < size; index++ {
             bufferedImage = bufferedImageArray[index]
@@ -110,10 +110,10 @@ func (this *ImageUtil) CreateBufferedImage(bufferedImageArray []IImage, percent 
 
 
 // throws Exception
-func (this *ImageUtil) CreateBufferedImage2(bufferedImageArray []IImage, percent float32, scale bool) []IImage {
+func (this *ImageUtil) CreateBufferedImage2(bufferedImageArray []*EclipseImage, percent float32, scale bool) []*EclipseImage {
         var size int = len(bufferedImageArray); _ = size
-        var scaledBufferedImageArray []IImage = make([]IImage, size); _ = scaledBufferedImageArray
-        var bufferedImage IImage; _ = bufferedImage
+        var scaledBufferedImageArray []*EclipseImage = make([]*EclipseImage, size); _ = scaledBufferedImageArray
+        var bufferedImage *EclipseImage; _ = bufferedImage
         var imageData *EclipseImageData; _ = imageData
         for index := int(0); index < size; index++ {
             bufferedImage = bufferedImageArray[index]
@@ -127,9 +127,9 @@ func (this *ImageUtil) CreateBufferedImage2(bufferedImageArray []IImage, percent
 
 
 // throws Exception
-func (this *ImageUtil) CreateBufferedImage3(bufferedImageArray []IImage, width int, height int, scale bool) []IImage {
+func (this *ImageUtil) CreateBufferedImage3(bufferedImageArray []*EclipseImage, width int, height int, scale bool) []*EclipseImage {
         var size int = len(bufferedImageArray); _ = size
-        var scaledBufferedImageArray []IImage = make([]IImage, size); _ = scaledBufferedImageArray
+        var scaledBufferedImageArray []*EclipseImage = make([]*EclipseImage, size); _ = scaledBufferedImageArray
         for index := int(0); index < size; index++ {
             scaledBufferedImageArray[index] = this.CreateBufferedImage5(bufferedImageArray[index], width, height, scale)
         }
@@ -138,19 +138,19 @@ func (this *ImageUtil) CreateBufferedImage3(bufferedImageArray []IImage, width i
 
 
 // throws Exception
-func (this *ImageUtil) CreateBufferedImage4(bufferedImage IImage, newWidth int, newHeight int) IImage {
+func (this *ImageUtil) CreateBufferedImage4(bufferedImage *EclipseImage, newWidth int, newHeight int) *EclipseImage {
         return this.CreateBufferedImage5(bufferedImage, newWidth, newHeight, true)
 }
 
 
 // throws Exception
-func (this *ImageUtil) CreateBufferedImage5(bufferedImage IImage, newWidth int, newHeight int, scale bool) IImage {
+func (this *ImageUtil) CreateBufferedImage5(bufferedImage *EclipseImage, newWidth int, newHeight int, scale bool) *EclipseImage {
         return this.CreateBufferedImage6(bufferedImage, newWidth, newHeight, scale, false)
 }
 
 
 // throws Exception
-func (this *ImageUtil) CreateBufferedImage6(bufferedImage IImage, newWidth int, newHeight int, scale bool, allowTranslate bool) IImage {
+func (this *ImageUtil) CreateBufferedImage6(bufferedImage *EclipseImage, newWidth int, newHeight int, scale bool, allowTranslate bool) *EclipseImage {
         var imageData *EclipseImageData = bufferedImage.GetImageData(); _ = imageData
         var width float32 = float32(imageData.Width); _ = width
         var height float32 = float32(imageData.Height); _ = height
@@ -172,7 +172,7 @@ func (this *ImageUtil) CreateBufferedImage6(bufferedImage IImage, newWidth int, 
             dy = (float32(newHeight) - height) / 2.0
             this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Translate dx: ").Appendfloat(dx).Append(" dy: ").Appendfloat(dy)), this, this.CREATE_BUFFERED_IMAGE)
         }
-        var newBufferedImage IImage = NewImage(BareMain_Shell.GetDisplay(), newWidth, newHeight); _ = newBufferedImage
+        var newBufferedImage *EclipseImage = NewEclipseImage(BareMain_Shell.GetDisplay(), newWidth, newHeight); _ = newBufferedImage
         var gc *EclipseGC = NewEclipseGC(newBufferedImage); _ = gc
         var affineTransform *EclipseTransform = NewEclipseTransform(gc.GetDevice()); _ = affineTransform
         affineTransform.Scale(ratioX, ratioY)
@@ -186,25 +186,14 @@ func (this *ImageUtil) CreateBufferedImage6(bufferedImage IImage, newWidth int, 
 }
 
 
-func (this *ImageUtil) DrawTransformedImage(image IImage, parent *EclipseComposite, dx int, dy int, width int, height int) *EclipseCanvas {
-        var imageCanvas *EclipseCanvas = NewEclipseCanvas(parent, EclipseSWT_NONE); _ = imageCanvas
-        imageCanvas.AddPaintListener(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *ImageUtil) PaintControl(event *EclipsePaintEvent) {
-                var gc *EclipseGC = event.Gc; _ = gc
-                var affineTransform *EclipseTransform = NewEclipseTransform(gc.GetDevice()); _ = affineTransform
-                affineTransform.Translate(dx, dy)
-                gc.SetAntialias(EclipseSWT_ON)
-                gc.SetInterpolation(EclipseSWT_HIGH)
-                gc.DrawImage(image, 0, 0, image.GetBounds().Width, image.GetBounds().Height, 0, 0, width, height)
-        }
-*/ NewEclipsePaintListener())
+func (this *ImageUtil) DrawTransformedImage(image *EclipseImage, parent IEclipseComposite, dx int, dy int, width int, height int) IEclipseCanvas {
+        var imageCanvas IEclipseCanvas = NewEclipseCanvas(parent, EclipseSWT_NONE); _ = imageCanvas
+        imageCanvas.AddPaintListener(NewImageUtil_Anonymous1(this, image, dx, dy, width, height))
         return imageCanvas
 }
 
 
-func (this *ImageUtil) ToString(bufferedImage IImage) string {
+func (this *ImageUtil) ToString(bufferedImage *EclipseImage) string {
         var commonLabels *CommonLabels = CommonLabels_GetInstance(); _ = commonLabels
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         var imageData *EclipseImageData = bufferedImage.GetImageData(); _ = imageData
@@ -217,4 +206,46 @@ func (this *ImageUtil) ToString(bufferedImage IImage) string {
         stringBuffer.Appendint(imageData.Type)
         return fmt.Sprint(stringBuffer)
 }
+
+// Java anonymous class body: new EclipsePaintListener() { ... }
+type ImageUtil_Anonymous1 struct {
+    Outer *ImageUtil
+    jcapture_image *EclipseImage
+    jcapture_dx int
+    jcapture_dy int
+    jcapture_width int
+    jcapture_height int
+}
+
+func NewImageUtil_Anonymous1(outer *ImageUtil, jcapture_image *EclipseImage, jcapture_dx int, jcapture_dy int, jcapture_width int, jcapture_height int) *ImageUtil_Anonymous1 {
+    this := &ImageUtil_Anonymous1{}
+    this.Outer = outer
+    this.jcapture_image = jcapture_image
+    this.jcapture_dx = jcapture_dx
+    this.jcapture_dy = jcapture_dy
+    this.jcapture_width = jcapture_width
+    this.jcapture_height = jcapture_height
+    return this
+}
+
+        func (jself *ImageUtil_Anonymous1) PaintControl(event *EclipsePaintEvent) {
+            this := jself.Outer
+            _ = this
+            image := jself.jcapture_image
+            _ = image
+            dx := jself.jcapture_dx
+            _ = dx
+            dy := jself.jcapture_dy
+            _ = dy
+            width := jself.jcapture_width
+            _ = width
+            height := jself.jcapture_height
+            _ = height
+                var gc *EclipseGC = event.Gc; _ = gc
+                var affineTransform *EclipseTransform = NewEclipseTransform(gc.GetDevice()); _ = affineTransform
+                affineTransform.Translate(float32(dx), float32(dy))
+                gc.SetAntialias(EclipseSWT_ON)
+                gc.SetInterpolation(EclipseSWT_HIGH)
+                gc.DrawImage(image, 0, 0, image.GetBounds().Width, image.GetBounds().Height, 0, 0, width, height)
+        }
 

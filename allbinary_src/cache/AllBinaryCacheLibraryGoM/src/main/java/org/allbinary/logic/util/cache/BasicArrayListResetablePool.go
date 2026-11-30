@@ -79,5 +79,6 @@ func (this *BasicArrayListResetablePool) Remove(key any) CacheableInterface {
         } else {
             return this.CacheableInterfaceFactoryInterface.GetInstance(key)
         }
+    panic("unreachable")
 }
 

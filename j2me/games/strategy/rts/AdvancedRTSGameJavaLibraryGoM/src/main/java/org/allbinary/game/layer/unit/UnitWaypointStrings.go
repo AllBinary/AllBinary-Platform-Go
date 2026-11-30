@@ -79,7 +79,7 @@ func (this *UnitWaypointStrings) initFields() {
     this.ALL_VISITED = "All Visited"
     this.ALREADY_THERE_SHORT = "Again?"
     this.ALREADY_THERE = "Already There"
-    this.NEXT_PATH_NODE = fmt.Sprint(CommonLabels_GetInstance().NEXT) + " Path Node"
+    this.NEXT_PATH_NODE = CommonLabels_GetInstance().NEXT + " Path Node"
     this._ALL_VISITED_SHORT = " Arrived"
     this._ALREADY_THERE_SHORT = " Again?"
     this.VISITED_MOST_OF_THE_PATH = " visited most of the path"

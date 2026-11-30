@@ -44,13 +44,13 @@ var _ = unicode.IsDigit
 
 type LoadGameForm struct {
     CommandForm
-    MeUtil *MEUtil
+    MeUtil *MIDPUtil
     AreChoices bool
 }
 
 
 func (this *LoadGameForm) initFields() {
-    this.MeUtil = MEUtil_GetInstance()
+    this.MeUtil = MIDPUtil_GetInstance()
     
 }
 
@@ -121,6 +121,7 @@ func (this *LoadGameForm) GetSelectedId() int {
         } else {
             return -1
         }
+    panic("unreachable")
 }
 
 
@@ -132,5 +133,6 @@ func (this *LoadGameForm) GetSelectedText() int {
         } else {
             return -1
         }
+    panic("unreachable")
 }
 

@@ -61,7 +61,7 @@ type ICssElementView interface {
     CssElementView_() *CssElementView
     GetValue() string
     ToHashMap() *HashMap
-    ToXmlNode(document *Document) *Node
+    ToXmlNode(document Document) Node
 }
 
 func (this *CssElementView) CssElementView_() *CssElementView {
@@ -90,8 +90,8 @@ func NewCssElementView(args ...any) *CssElementView {
         if len(args) == 0 {
             return NewCssElementView_1()
         }
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewCssElementView_2(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewCssElementView_2(Java_Arg[Node](args[0]))
         }
     }
     panic("No Java overload of new CssElementView for the arguments")
@@ -108,7 +108,7 @@ func NewCssElementView_1() *CssElementView {
 }
 
 
-func NewCssElementView_2(node *Node) *CssElementView {
+func NewCssElementView_2(node Node) *CssElementView {
     this := &CssElementView{}
     this.initFields()
         if tryControl1 := func() (tryControl1 int) {
@@ -116,36 +116,36 @@ func NewCssElementView_2(node *Node) *CssElementView {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put(fmt.Sprint(NewStringMaker().Append("Value: ").Append(this.Value).Append("\nTitle: ").Append(this.Title).Append("\nDescription: ").Append(this.Description)), this, this.CommonStrings.CONSTRUCTOR, e)
             }
             panic(errors.New(fmt.Sprint("CssElementView")))
                 }
             }()
-            var valueNode *Node = DomSearchHelper_GetNode(DomData_VALUE, node.GetChildNodes()); _ = valueNode
+            var valueNode Node = DomSearchHelper_GetNode(DomData_VALUE, node.GetChildNodes()); _ = valueNode
             this.Value = DomNodeHelper_GetTextNodeValue(valueNode)
-            var titleValueNode *Node = DomSearchHelper_GetNodeNoThrow(this.TITLE, node.GetChildNodes()); _ = titleValueNode
+            var titleValueNode Node = DomSearchHelper_GetNodeNoThrow(this.TITLE, node.GetChildNodes()); _ = titleValueNode
             if titleValueNode != nil {
                 this.Title = DomNodeHelper_GetTextNodeValue(titleValueNode)
             } else {
                 var stringUtil *StringUtil = StringUtil_GetInstance(); _ = stringUtil
                 this.Title = stringUtil.EMPTY_STRING
             }
-            var descriptionValueNode *Node = DomSearchHelper_GetNodeNoThrow(this.DESCRIPTION, node.GetChildNodes()); _ = descriptionValueNode
+            var descriptionValueNode Node = DomSearchHelper_GetNodeNoThrow(this.DESCRIPTION, node.GetChildNodes()); _ = descriptionValueNode
             if descriptionValueNode != nil {
                 this.Description = DomNodeHelper_GetTextNodeValue(descriptionValueNode)
             } else {
                 this.Description = StringUtil_GetInstance().EMPTY_STRING
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Value: ").Append(this.Value).Append("\nTitle: ").Append(this.Title).Append("\nDescription: ").Append(this.Description)), this, this.CommonStrings.CONSTRUCTOR)
             }
             var cssElementStyleNodeVector IBasicArrayList = DomSearchHelper_GetAllNodes(CssElementData_GetInstance().NAME, node.GetChildNodes()); _ = cssElementStyleNodeVector
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("Child Css Elements: " + fmt.Sprint(cssElementStyleNodeVector.Size()), this, "CssElementView()")
             }
             this.CssElementVector = CssElementsValidationFactory_GetInstance(cssElementStyleNodeVector)
-            var nodeList *NodeList = node.GetChildNodes(); _ = nodeList
+            var nodeList NodeList = node.GetChildNodes(); _ = nodeList
             this.CssPropertyVector = CssPropertiesValidationFactory_GetInstance(nodeList)
             return
         }(); tryControl1 == 1 {
@@ -170,12 +170,12 @@ func (this *CssElementView) ToHashMap() *HashMap {
 
 
 // throws Exception
-func (this *CssElementView) ToXmlNode(document *Document) *Node {
+func (this *CssElementView) ToXmlNode(document Document) Node {
         var hashMap *HashMap = this.ToHashMap(); _ = hashMap
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("CssView HashMap: " + fmt.Sprint(hashMap), this, "toXmlNode")
         }
-        var node *Node = ModDomHelper_CreateNodeWithValueNodes(document, CssElementData_GetInstance().NAME, hashMap); _ = node
+        var node Node = ModDomHelper_CreateNodeWithValueNodes(document, CssElementData_GetInstance().NAME, hashMap); _ = node
         var size int = this.CssPropertyVector.Size(); _ = size
         for index := int(0); index < size; index++ {
             var cssPropertyDomNodeInterface DomNodeInterface = func() DomNodeInterface { value := any(this.CssPropertyVector.Get(index)); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }(); _ = cssPropertyDomNodeInterface

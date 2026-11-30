@@ -68,8 +68,8 @@ func NewInputAutomationModuleConfiguration(args ...any) *InputAutomationModuleCo
         if len(args) == 0 {
             return NewInputAutomationModuleConfiguration_1()
         }
-        if len(args) == 2 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[*Node](args[1], pass) {
-            return NewInputAutomationModuleConfiguration_2(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[*Node](args[1]))
+        if len(args) == 2 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[Node](args[1], pass) {
+            return NewInputAutomationModuleConfiguration_2(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[Node](args[1]))
         }
         if len(args) == 3 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[string](args[2], pass) {
             return NewInputAutomationModuleConfiguration_3(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[string](args[1]), Java_Arg[string](args[2]))
@@ -87,7 +87,7 @@ func NewInputAutomationModuleConfiguration_1() *InputAutomationModuleConfigurati
 }
 
 
-func NewInputAutomationModuleConfiguration_2(abeClientInformation AbeClientInformationInterface, node *Node) *InputAutomationModuleConfiguration {
+func NewInputAutomationModuleConfiguration_2(abeClientInformation AbeClientInformationInterface, node Node) *InputAutomationModuleConfiguration {
     this := &InputAutomationModuleConfiguration{}
     this.initFields()
         this.Init(abeClientInformation, node)
@@ -109,16 +109,16 @@ func NewInputAutomationModuleConfiguration_4(inputAutomationModuleInterface IInp
     this := &InputAutomationModuleConfiguration{}
     this.initFields()
         this.SetInputAutomationModuleInterface(inputAutomationModuleInterface)
-        this.SetClassName(reflect.TypeOf(this.InputAutomationModuleInterface).String())
+        this.SetClassName(Java_ClassName(reflect.TypeOf(this.InputAutomationModuleInterface)))
     return this
 }
 
 
 // throws Exception
-func (this *InputAutomationModuleConfiguration) Init_1(abeClientInformation AbeClientInformationInterface, node *Node) {
-        var nodeList *NodeList = node.GetChildNodes(); _ = nodeList
+func (this *InputAutomationModuleConfiguration) Init_1(abeClientInformation AbeClientInformationInterface, node Node) {
+        var nodeList NodeList = node.GetChildNodes(); _ = nodeList
         if nodeList != nil {
-            var classNameNode *Node = DomSearchHelper_GetNode(DynamicObjectData_NAME, nodeList); _ = classNameNode
+            var classNameNode Node = DomSearchHelper_GetNode(DynamicObjectData_NAME, nodeList); _ = classNameNode
             if classNameNode != nil {
                 this.SetClassName(DomNodeHelper_GetTextNodeValue(classNameNode))
                 this.Init(abeClientInformation)
@@ -126,15 +126,15 @@ func (this *InputAutomationModuleConfiguration) Init_1(abeClientInformation AbeC
                 this.LogUtil.PutF("Class Node Null", this, this.CommonStrings.INIT)
             }
         } else {
-            this.LogUtil.PutF(fmt.Sprint(InputAutomationData_NAME) + " Node Has No Children", this, "Contructor")
+            this.LogUtil.PutF(InputAutomationData_NAME + " Node Has No Children", this, "Contructor")
         }
 }
 
 // Java overloads of InputAutomationModuleConfiguration.init
 func (this *InputAutomationModuleConfiguration) Init(args ...any) {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 2 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[*Node](args[1], pass) {
-            this.Init_1(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[*Node](args[1]))
+        if len(args) == 2 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[Node](args[1], pass) {
+            this.Init_1(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[Node](args[1]))
             return
         }
         if len(args) == 1 && Java_IsArg[AbeClientInformationInterface](args[0], pass) {
@@ -167,9 +167,9 @@ func (this *InputAutomationModuleConfiguration) Init_2(abeClientInformation AbeC
 
 
 // throws Exception
-func (this *InputAutomationModuleConfiguration) ToDomNode(document *Document) *Node {
-        var node *Node = document.CreateElement(InputAutomationModuleData_NAME); _ = node
-        var classNameNode *Node = ModDomHelper_CreateTextNode(document, DynamicObjectData_NAME, this.GetClassName()); _ = classNameNode
+func (this *InputAutomationModuleConfiguration) ToDomNode(document Document) Node {
+        var node Node = document.CreateElement(InputAutomationModuleData_NAME); _ = node
+        var classNameNode Node = ModDomHelper_CreateTextNode(document, DynamicObjectData_NAME, this.GetClassName()); _ = classNameNode
         node.AppendChild(classNameNode)
         return node
 }

@@ -92,6 +92,7 @@ func (this *Health) IsDamaged() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 
@@ -116,6 +117,7 @@ func (this *Health) IsAlive() bool {
         } else {
             return true
         }
+    panic("unreachable")
 }
 
 

@@ -85,6 +85,7 @@ func (this *AbFileSystem) GetFilesAsStringArrayForPath(currentDirPath string) []
         } else {
             return StringUtil_GetInstance().GetArrayInstance()
         }
+    panic("unreachable")
 }
 
 
@@ -152,5 +153,6 @@ func (this *AbFileSystem) Close(closeable any) bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

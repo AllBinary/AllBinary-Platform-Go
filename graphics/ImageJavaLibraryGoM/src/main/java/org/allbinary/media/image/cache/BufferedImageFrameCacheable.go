@@ -92,7 +92,7 @@ func (this *BufferedImageFrameCacheable) SetFrame(frame int64) {
 
 func (this *BufferedImageFrameCacheable) ToString() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-        stringBuffer.Append(reflect.TypeOf(this).String())
+        stringBuffer.Append(Java_ClassName(reflect.TypeOf(this)))
         stringBuffer.Append(" Frame: ")
         stringBuffer.Appendlong(this.GetFrame())
         return fmt.Sprint(stringBuffer)

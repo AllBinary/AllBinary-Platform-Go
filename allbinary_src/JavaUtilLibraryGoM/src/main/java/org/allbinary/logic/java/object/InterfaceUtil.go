@@ -61,7 +61,7 @@ func InterfaceUtil_ViewAll(myClass reflect.Type, lineBreak string) string {
         stringBuffer.Append(lineBreak)
         for index := int(0); index < len(interfaces); index++ {
             stringBuffer.Append("Interface: ")
-            stringBuffer.Append(interfaces[index].String())
+            stringBuffer.Append(Java_ClassName(interfaces[index]))
             stringBuffer.Append(lineBreak)
         }
         return fmt.Sprint(stringBuffer)
@@ -71,7 +71,7 @@ func InterfaceUtil_ViewAll(myClass reflect.Type, lineBreak string) string {
 func InterfaceUtil_GetClass(interfaceName string, interfaces []reflect.Type) reflect.Type {
         if interfaceName != "" && interfaces != nil && len(interfaces) > 0 {
             for index := int(0); index < len(interfaces); index++ {
-                if strings.Index(interfaces[index].String(), string(interfaceName)) >= 0 {
+                if strings.Index(Java_ClassName(interfaces[index]), string(interfaceName)) >= 0 {
                     return interfaces[index]
                 }
             }
@@ -83,7 +83,7 @@ func InterfaceUtil_GetClass(interfaceName string, interfaces []reflect.Type) ref
 func InterfaceUtil_IsImplemented_1(clazz reflect.Type, anyType any) bool {
         var classes []reflect.Type = reflect.TypeOf(anyType).GetInterfaces(); _ = classes
         for index := int(0); index < len(classes); index++ {
-            if strings.Compare(clazz.String(), classes[index].String()) == 0 {
+            if strings.Compare(Java_ClassName(clazz), Java_ClassName(classes[index])) == 0 {
                 return true
             }
         }
@@ -107,7 +107,7 @@ func InterfaceUtil_IsImplemented(args ...any) bool {
 func InterfaceUtil_IsImplemented_2(className string, anyType any) bool {
         var classes []reflect.Type = reflect.TypeOf(anyType).GetInterfaces(); _ = classes
         for index := int(0); index < len(classes); index++ {
-            if strings.Index(classes[index].String(), string(className)) == 0 {
+            if strings.Index(Java_ClassName(classes[index]), string(className)) == 0 {
                 return true
             }
         }
@@ -120,10 +120,10 @@ func InterfaceUtil_IsImplementedView(clazz reflect.Type, anyType any) string {
         var classes []reflect.Type = reflect.TypeOf(anyType).GetInterfaces(); _ = classes
         stringBuffer.Append("isImplementedView: \n")
         for index := int(0); index < len(classes); index++ {
-            stringBuffer.Append(clazz.String())
+            stringBuffer.Append(Java_ClassName(clazz))
             stringBuffer.Append(" should be = ")
-            stringBuffer.Append(classes[index].String())
-            stringBuffer.Append(classes[index].String())
+            stringBuffer.Append(Java_ClassName(classes[index]))
+            stringBuffer.Append(Java_ClassName(classes[index]))
             stringBuffer.Append(CommonSeps_GetInstance().NEW_LINE)
         }
         return fmt.Sprint(stringBuffer)

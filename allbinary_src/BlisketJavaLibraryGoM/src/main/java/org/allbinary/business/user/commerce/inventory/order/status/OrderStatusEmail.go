@@ -88,12 +88,12 @@ func (this *OrderStatusEmail) NotifyStoreAdmin() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGINGERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "emailAdmin", e)
             }
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
                 this.LogUtil.PutF("Order Email", this, "emailStoreAdmin")
             }
             var adminEmailSubject string = "Order " + this.OrderHistory.GetStatus() + " Attempt"; _ = adminEmailSubject
@@ -121,13 +121,13 @@ func (this *OrderStatusEmail) NotifyUser() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGINGERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "notifyUser", e)
             }
             panic(e)
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
                 this.LogUtil.PutF("Email User", this, "notifyUser()")
             }
             var subject string = "Order " + this.OrderHistory.GetStatus() + " Attempt"; _ = subject

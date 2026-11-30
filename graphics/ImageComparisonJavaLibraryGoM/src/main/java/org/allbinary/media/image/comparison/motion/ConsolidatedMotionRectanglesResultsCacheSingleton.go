@@ -53,7 +53,13 @@ func (this *ConsolidatedMotionRectanglesResultsCacheSingleton) initFields() {
 }
 
 
-func init() {
+func init() { ConsolidatedMotionRectanglesResultsCacheSingleton_StaticBlock1() }
+
+var ConsolidatedMotionRectanglesResultsCacheSingleton_StaticBlock1Done bool
+
+func ConsolidatedMotionRectanglesResultsCacheSingleton_StaticBlock1() {
+    if ConsolidatedMotionRectanglesResultsCacheSingleton_StaticBlock1Done { return }
+    ConsolidatedMotionRectanglesResultsCacheSingleton_StaticBlock1Done = true
         var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
         var STATIC_BLOCK string = "Static Block"; _ = STATIC_BLOCK

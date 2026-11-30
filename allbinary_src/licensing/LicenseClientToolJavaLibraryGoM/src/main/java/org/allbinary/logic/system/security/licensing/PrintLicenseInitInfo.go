@@ -64,6 +64,7 @@ func (this *PrintLicenseInitInfo) GetLicenseInitInfo() *LicenseInitInfo {
             fmt.Println("No Licence File at: " + licenseInitInfoUtil.GetFilePath())
             return NewLicenseInitInfo()
         }
+    panic("unreachable")
 }
 
 

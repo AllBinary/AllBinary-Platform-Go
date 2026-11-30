@@ -52,7 +52,7 @@ type GenericStoreTransformInfoObjectConfig struct {
 type IGenericStoreTransformInfoObjectConfig interface {
     ITransformInfoObjectConfig
     GenericStoreTransformInfoObjectConfig_() *GenericStoreTransformInfoObjectConfig
-    Generate(args ...any) *Document
+    Generate(args ...any) Document
     CreateReplaceHashMap(transformInfoHttpStoreInterface ITransformInfoHttp, objectConfigDocumentString string) *HashMap
     CreateHashMap(transformInfoHttpStoreInterface ITransformInfoHttp, objectConfigDocumentString string) *HashMap
 }
@@ -76,8 +76,8 @@ func NewGenericStoreTransformInfoObjectConfig(args ...any) *GenericStoreTransfor
         if len(args) == 2 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[TransformInfoInterface](args[1], pass) {
             return NewGenericStoreTransformInfoObjectConfig_1(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[TransformInfoInterface](args[1]))
         }
-        if len(args) == 3 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[TransformInfoInterface](args[1], pass) && Java_IsArg[*Document](args[2], pass) {
-            return NewGenericStoreTransformInfoObjectConfig_2(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[TransformInfoInterface](args[1]), Java_Arg[*Document](args[2]))
+        if len(args) == 3 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[TransformInfoInterface](args[1], pass) && Java_IsArg[Document](args[2], pass) {
+            return NewGenericStoreTransformInfoObjectConfig_2(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[TransformInfoInterface](args[1]), Java_Arg[Document](args[2]))
         }
         if len(args) == 4 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[TransformInfoInterface](args[1], pass) && Java_IsArg[string](args[2], pass) && Java_IsArg[string](args[3], pass) {
             return NewGenericStoreTransformInfoObjectConfig_3(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[TransformInfoInterface](args[1]), Java_Arg[string](args[2]), Java_Arg[string](args[3]))
@@ -94,7 +94,7 @@ func NewGenericStoreTransformInfoObjectConfig_1(abeClientInformation AbeClientIn
 }
 
 
-func NewGenericStoreTransformInfoObjectConfig_2(abeClientInformation AbeClientInformationInterface, transformInfoInterface TransformInfoInterface, document *Document) *GenericStoreTransformInfoObjectConfig {
+func NewGenericStoreTransformInfoObjectConfig_2(abeClientInformation AbeClientInformationInterface, transformInfoInterface TransformInfoInterface, document Document) *GenericStoreTransformInfoObjectConfig {
     this := &GenericStoreTransformInfoObjectConfig{}
         this.TransformInfoObjectConfig = *NewTransformInfoObjectConfig(transformInfoInterface, document)
         this.initFields()
@@ -115,8 +115,8 @@ func NewGenericStoreTransformInfoObjectConfig_3(abeClientInformation AbeClientIn
 
 
 // throws Exception
-func (this *GenericStoreTransformInfoObjectConfig) Generate_1(objectConfigDocument *Document) *Document {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+func (this *GenericStoreTransformInfoObjectConfig) Generate_1(objectConfigDocument Document) Document {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             stringBuffer.Append("TransformInfo: ")
             if this.GetTransformInfoInterface() != nil {
@@ -133,10 +133,10 @@ func (this *GenericStoreTransformInfoObjectConfig) Generate_1(objectConfigDocume
 }
 
 // Java overloads of GenericStoreTransformInfoObjectConfig.generate
-func (this *GenericStoreTransformInfoObjectConfig) Generate(args ...any) *Document {
+func (this *GenericStoreTransformInfoObjectConfig) Generate(args ...any) Document {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 1 && Java_IsArg[*Document](args[0], pass) {
-            return this.Generate_1(Java_Arg[*Document](args[0]))
+        if len(args) == 1 && Java_IsArg[Document](args[0], pass) {
+            return this.Generate_1(Java_Arg[Document](args[0]))
         }
         if len(args) == 2 && Java_IsArg[string](args[0], pass) && Java_IsArg[*HashMap](args[1], pass) {
             return this.Generate_2(Java_Arg[string](args[0]), Java_Arg[*HashMap](args[1]))
@@ -164,7 +164,7 @@ func (this *GenericStoreTransformInfoObjectConfig) CreateHashMap(transformInfoHt
         var storeName string = transformInfoHttpStoreInterface.GetStoreName(); _ = storeName
         var propertiesHashMap *HashMap = transformInfoHttpStoreInterface.GetPropertiesHashMap(); _ = propertiesHashMap
         var templateNameOverride string = StringUtil_GetInstance().GetNonNull(func() string { value := any(propertiesHashMap.Get(TransformInfoData_GetInstance().PARTIAL)); if value == nil { var zero string; return zero }; return value.(string) }()); _ = templateNameOverride
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("TemplateNameOverride: " + templateNameOverride, this, "generate()")
         }
         var templateNameStringBuffer *StringMaker = NewStringMaker(); _ = templateNameStringBuffer
@@ -183,10 +183,10 @@ func (this *GenericStoreTransformInfoObjectConfig) CreateHashMap(transformInfoHt
 
 
 // throws Exception
-func (this *GenericStoreTransformInfoObjectConfig) Generate_2(objectConfigDocumentString string, hashMap *HashMap) *Document {
+func (this *GenericStoreTransformInfoObjectConfig) Generate_2(objectConfigDocumentString string, hashMap *HashMap) Document {
         var replace *Replace = NewReplace(hashMap); _ = replace
-        var newObjectConfigDocument *Document = DomDocumentHelper_Create(replace.All(objectConfigDocumentString)); _ = newObjectConfigDocument
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        var newObjectConfigDocument Document = DomDocumentHelper_Create(replace.All(objectConfigDocumentString)); _ = newObjectConfigDocument
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Final ObjectConfig: " + XmlDocumentHelper_ToString(newObjectConfigDocument), this, "generate()")
         }
         return newObjectConfigDocument

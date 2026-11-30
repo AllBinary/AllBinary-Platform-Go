@@ -72,7 +72,7 @@ func (this *PaymentTransactionInterfaceFactory) GetInstance(orderReview *OrderHi
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PAYMENTERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PAYMENTERROR) {
                 var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
                 this.LogUtil.Put("Failed to generate test data", this, commonStrings.GET_INSTANCE, e)
             }
@@ -92,5 +92,6 @@ func (this *PaymentTransactionInterfaceFactory) GetInstance(orderReview *OrderHi
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

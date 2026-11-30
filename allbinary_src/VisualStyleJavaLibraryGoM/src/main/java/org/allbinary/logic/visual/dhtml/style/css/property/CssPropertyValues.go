@@ -64,8 +64,8 @@ func NewCssPropertyValues(args ...any) *CssPropertyValues {
         if len(args) == 0 {
             return NewCssPropertyValues_1()
         }
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewCssPropertyValues_2(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewCssPropertyValues_2(Java_Arg[Node](args[0]))
         }
     }
     panic("No Java overload of new CssPropertyValues for the arguments")
@@ -78,24 +78,24 @@ func NewCssPropertyValues_1() *CssPropertyValues {
 }
 
 
-func NewCssPropertyValues_2(node *Node) *CssPropertyValues {
+func NewCssPropertyValues_2(node Node) *CssPropertyValues {
     this := &CssPropertyValues{}
     this.initFields()
         var indexPropertyValueHashMap *HashMap = StdUtil_GetInstance().CreateHashMap(); _ = indexPropertyValueHashMap
         this.PropertyValueVector = NewBasicArrayListD()
         var cssPropertyNodeVector IBasicArrayList = DomSearchHelper_GetAllNodes(CssPropertyValueData_GetInstance().NAME, node.GetChildNodes()); _ = cssPropertyNodeVector
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().STYLE) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().STYLE) {
             this.LogUtil.PutF("Number Of Properties: " + fmt.Sprint(cssPropertyNodeVector.Size()), this, "CssProperties()")
         }
         var size int = cssPropertyNodeVector.Size(); _ = size
         for index := int(0); index < size; index++ {
-            var cssPropertyValueNode *Node = func() *Node { value := any(cssPropertyNodeVector.Get(index)); if value == nil { var zero *Node; return zero }; return value.(*Node) }(); _ = cssPropertyValueNode
-            var valueNode *Node = DomSearchHelper_GetNode(DomData_VALUE, cssPropertyValueNode.GetChildNodes()); _ = valueNode
+            var cssPropertyValueNode Node = func() Node { value := any(cssPropertyNodeVector.Get(index)); if value == nil { var zero Node; return zero }; return value.(Node) }(); _ = cssPropertyValueNode
+            var valueNode Node = DomSearchHelper_GetNode(DomData_VALUE, cssPropertyValueNode.GetChildNodes()); _ = valueNode
             var propertyValue string = DomNodeHelper_GetTextNodeValue(valueNode); _ = propertyValue
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().STYLE) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().STYLE) {
                 this.LogUtil.PutF("Property Value: " + propertyValue, this, "CssProperties()")
             }
-            var indexNode *Node = DomSearchHelper_GetNode(DomData_INDEX, cssPropertyValueNode.GetChildNodes()); _ = indexNode
+            var indexNode Node = DomSearchHelper_GetNode(DomData_INDEX, cssPropertyValueNode.GetChildNodes()); _ = indexNode
             var indexValue string = DomNodeHelper_GetTextNodeValue(indexNode); _ = indexValue
             indexPropertyValueHashMap.Put(indexValue, propertyValue)
         }
@@ -130,8 +130,8 @@ func (this *CssPropertyValues) ToHashMap() *HashMap {
 
 
 // throws Exception
-func (this *CssPropertyValues) ToXmlNode(document *Document) *Node {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+func (this *CssPropertyValues) ToXmlNode(document Document) Node {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             var hashMap *HashMap = this.ToHashMap(); _ = hashMap
             this.LogUtil.PutF("CssPropertyValues HashMap: " + fmt.Sprint(hashMap), this, "toXmlNode()")
         }

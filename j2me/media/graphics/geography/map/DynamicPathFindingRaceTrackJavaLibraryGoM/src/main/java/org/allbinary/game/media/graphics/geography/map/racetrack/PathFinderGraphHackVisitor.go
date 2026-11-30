@@ -62,7 +62,7 @@ func NewPathFinderGraphHackVisitor[V any, E any](geographicMapInterface IBasicGe
 
 
 // throws Exception
-func (this *PathFinderGraphHackVisitor[V, E]) Visit(graph *SimpleWeightedGraph, startPathFindingNodeList IBasicArrayList, endPathFindingNodeList IBasicArrayList) {
+func (this *PathFinderGraphHackVisitor[V, E]) Visit_Java(graph *SimpleWeightedGraph, startPathFindingNodeList IBasicArrayList, endPathFindingNodeList IBasicArrayList) {
         this.FixStart(graph, startPathFindingNodeList)
         this.FixEnd(graph, endPathFindingNodeList)
         this.FixOverPassEdges(graph)
@@ -158,11 +158,12 @@ func (this *PathFinderGraphHackVisitor[V, E]) RemoveOverPassEdges(pathList IBasi
 }
 
 
-func (this *PathFinderGraphHackVisitor[V, E]) IsValid(graphPath IGraphPath) bool {
-        if graphPath.GetEdgeList().Size() > this.EdgeMinimum && graphPath.GetWeight() < this.MaxPathWeight && graphPath.GetWeight() > this.MinPathWeight {
+func (this *PathFinderGraphHackVisitor[V, E]) IsValid_Java(graphPath IGraphPath) bool {
+        if graphPath.GetEdgeList().Size() > this.EdgeMinimum && graphPath.GetWeight() < int64(this.MaxPathWeight) && graphPath.GetWeight() > int64(this.MinPathWeight) {
             return true
         } else {
             return false
         }
+    panic("unreachable")
 }
 

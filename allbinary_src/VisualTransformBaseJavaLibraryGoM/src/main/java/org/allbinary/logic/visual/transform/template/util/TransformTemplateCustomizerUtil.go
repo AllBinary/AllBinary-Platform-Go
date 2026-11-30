@@ -79,14 +79,14 @@ func NewTransformTemplateCustomizerUtil() *TransformTemplateCustomizerUtil {
     this.initFields()
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
         var SPACE string = CommonSeps_GetInstance().SPACE; _ = SPACE
-        this.CUSTOMIZER_NAME = SPACE + fmt.Sprint(CustomizerTransformInfoData_NAME)
-        this.BODY_VIEWNAMEKEY = SPACE + fmt.Sprint(BodyData_GetInstance().VIEWNAMEKEY)
-        this.TITLE_VIEWNAMEKEY = SPACE + fmt.Sprint(TitleData_GetInstance().VIEWNAMEKEY)
-        this.GLOBALS_NEW = fmt.Sprint(GLOBALS2_NEW) + SPACE
-        this.GLOBALS_INSERT = fmt.Sprint(commonStrings.INSERT) + SPACE
-        this.GLOBALS_DELETE = fmt.Sprint(commonStrings.DELETE) + SPACE
-        this.GLOBALS_EDIT = fmt.Sprint(GLOBALS2_EDIT) + SPACE
-        this.GLOBALS_UPDATE = fmt.Sprint(commonStrings.UPDATE) + SPACE
+        this.CUSTOMIZER_NAME = SPACE + CustomizerTransformInfoData_NAME
+        this.BODY_VIEWNAMEKEY = SPACE + BodyData_GetInstance().VIEWNAMEKEY
+        this.TITLE_VIEWNAMEKEY = SPACE + TitleData_GetInstance().VIEWNAMEKEY
+        this.GLOBALS_NEW = GLOBALS2_NEW + SPACE
+        this.GLOBALS_INSERT = commonStrings.INSERT + SPACE
+        this.GLOBALS_DELETE = commonStrings.DELETE + SPACE
+        this.GLOBALS_EDIT = GLOBALS2_EDIT + SPACE
+        this.GLOBALS_UPDATE = commonStrings.UPDATE + SPACE
     return this
 }
 
@@ -107,7 +107,7 @@ func (this *TransformTemplateCustomizerUtil) GetPageNameHack(viewName string, st
         hashMap.Put([]string{this.GLOBALS_UPDATE}, ONE_EMPTY_STRING_ARRAY)
         var replace *Replace = nil; _ = replace
         var rootViewName string = replace.All(viewName); _ = rootViewName
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("RootViewName for ObjectConfig: " + rootViewName, this, "getPageNameHack")
         }
         return rootViewName

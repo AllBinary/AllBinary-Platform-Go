@@ -87,7 +87,7 @@ func (this *CustomTextBoxIndexedAnimation) SetTextWithOnMeasure(text string, tex
 
 
 func (this *CustomTextBoxIndexedAnimation) UpdateMeasurement(graphics IGraphics) {
-        var font *Font = graphics.GetFont(); _ = font
+        var font IFont = graphics.GetFont(); _ = font
         this.TextChangeListener.OnMeasure()
         this.TextChangeListener = TextChangeListener_GetInstance()
 }

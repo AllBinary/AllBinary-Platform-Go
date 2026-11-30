@@ -51,7 +51,7 @@ type StreetAddress struct {
     State string
     Code string
     Country string
-    IsDefault bool
+    IsDefaultField bool
 }
 
 
@@ -64,7 +64,7 @@ func (this *StreetAddress) initFields() {
     
     
     
-    this.IsDefault = false
+    this.IsDefaultField = false
 }
 
 
@@ -76,8 +76,8 @@ func NewStreetAddress(args ...any) *StreetAddress {
         if len(args) == 0 {
             return NewStreetAddress_1()
         }
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewStreetAddress_2(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewStreetAddress_2(Java_Arg[Node](args[0]))
         }
         if len(args) == 1 && Java_IsArg[*StreetAddress](args[0], pass) {
             return NewStreetAddress_3(Java_Arg[*StreetAddress](args[0]))
@@ -101,20 +101,20 @@ func NewStreetAddress_1() *StreetAddress {
 }
 
 
-func NewStreetAddress_2(node *Node) *StreetAddress {
+func NewStreetAddress_2(node Node) *StreetAddress {
     this := &StreetAddress{}
     this.initFields()
-        var nameNode *Node = DomSearchHelper_GetNode(StreetAddressData_NAME, node.GetChildNodes()); _ = nameNode
+        var nameNode Node = DomSearchHelper_GetNode(StreetAddressData_NAME, node.GetChildNodes()); _ = nameNode
         this.Name = DomNodeHelper_GetTextNodeValue(nameNode)
-        var streetNode *Node = DomSearchHelper_GetNode(StreetAddressData_STREET, node.GetChildNodes()); _ = streetNode
+        var streetNode Node = DomSearchHelper_GetNode(StreetAddressData_STREET, node.GetChildNodes()); _ = streetNode
         this.Street = DomNodeHelper_GetTextNodeValue(streetNode)
-        var cityNode *Node = DomSearchHelper_GetNode(StreetAddressData_CITY, node.GetChildNodes()); _ = cityNode
+        var cityNode Node = DomSearchHelper_GetNode(StreetAddressData_CITY, node.GetChildNodes()); _ = cityNode
         this.City = DomNodeHelper_GetTextNodeValue(cityNode)
-        var stateNode *Node = DomSearchHelper_GetNode(StreetAddressData_STATE, node.GetChildNodes()); _ = stateNode
+        var stateNode Node = DomSearchHelper_GetNode(StreetAddressData_STATE, node.GetChildNodes()); _ = stateNode
         this.State = DomNodeHelper_GetTextNodeValue(stateNode)
-        var codeNode *Node = DomSearchHelper_GetNode(StreetAddressData_CODE, node.GetChildNodes()); _ = codeNode
+        var codeNode Node = DomSearchHelper_GetNode(StreetAddressData_CODE, node.GetChildNodes()); _ = codeNode
         this.Code = DomNodeHelper_GetTextNodeValue(codeNode)
-        var countryNode *Node = DomSearchHelper_GetNode(StreetAddressData_COUNTRY, node.GetChildNodes()); _ = countryNode
+        var countryNode Node = DomSearchHelper_GetNode(StreetAddressData_COUNTRY, node.GetChildNodes()); _ = countryNode
         this.Country = DomNodeHelper_GetTextNodeValue(countryNode)
         this.Log()
     return this
@@ -131,7 +131,7 @@ func NewStreetAddress_3(streetAddress *StreetAddress) *StreetAddress {
         this.State = streetAddress.GetState()
         this.Code = streetAddress.GetCode()
         this.Country = streetAddress.GetCountry()
-        this.IsDefault = streetAddress.IsDefault()
+        this.IsDefaultField = streetAddress.IsDefault()
         this.Log()
     return this
 }
@@ -178,9 +178,9 @@ func NewStreetAddress_6(address *HashMap) *StreetAddress {
         this.Country = func() string { value := any(address.Get(StreetAddressData_COUNTRY)); if value == nil { var zero string; return zero }; return value.(string) }()
         var def string = func() string { value := any(address.Get(StreetAddressData_DEFAULT)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = def
         if def != "" && strings.Compare(def, StreetAddressData_DEFAULT) == 0 {
-            this.IsDefault = true
+            this.IsDefaultField = true
         } else {
-            this.IsDefault = false
+            this.IsDefaultField = false
         }
         this.Log()
     return this
@@ -188,7 +188,7 @@ func NewStreetAddress_6(address *HashMap) *StreetAddress {
 
 
 func (this *StreetAddress) Log() {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
             this.LogUtil.PutF("Created Address: \n" + fmt.Sprint(this.ToHashMap()), this, "log")
         }
 }
@@ -265,7 +265,7 @@ func (this *StreetAddress) GetId() string {
 
 
 func (this *StreetAddress) IsDefault() bool {
-        return this.IsDefault
+        return this.IsDefaultField
 }
 
 
@@ -319,25 +319,25 @@ func (this *StreetAddress) ValidationInfo() string {
 }
 
 
-func (this *StreetAddress) ToValidationInfoDoc() *Document {
+func (this *StreetAddress) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *StreetAddress) ToValidationInfoNode(document *Document) *Node {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Node) {
+func (this *StreetAddress) ToValidationInfoNode(document Document) Node {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Node) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGERROR) {
                 var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
                 this.LogUtil.Put(commonStrings.EXCEPTION, this, "toValidationInfoNode", e)
             }
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            var node *Node = document.CreateElement(StreetAddressData_FORM); _ = node
+            var node Node = document.CreateElement(StreetAddressData_FORM); _ = node
             node.AppendChild(this.ToXmlNode(document))
             tryControl1, tryResult1 = 1, node; return
             return
@@ -345,6 +345,7 @@ func (this *StreetAddress) ToValidationInfoNode(document *Document) *Node {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -362,13 +363,13 @@ func (this *StreetAddress) ToHashMap() *HashMap {
 
 
 // throws Exception
-func (this *StreetAddress) ToXmlNode(document *Document) *Node {
+func (this *StreetAddress) ToXmlNode(document Document) Node {
         var stringUtil *StringUtil = StringUtil_GetInstance(); _ = stringUtil
         var hashMap *HashMap = this.ToHashMap(); _ = hashMap
         var keySet Set = hashMap.KeySet(); _ = keySet
         var keyArray []any = keySet.ToArray(); _ = keyArray
         var size int = len(keyArray); _ = size
-        var node *Node = document.CreateElement(StreetAddressData_ADDRESS); _ = node
+        var node Node = document.CreateElement(StreetAddressData_ADDRESS); _ = node
         for i := int(0); i < size; i++ {
             var name string = func() string { value := any(keyArray[i]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = name
             var value string = stringUtil.GetNonNull(func() string { value := any(hashMap.Get(name)); if value == nil { var zero string; return zero }; return value.(string) }()); _ = value

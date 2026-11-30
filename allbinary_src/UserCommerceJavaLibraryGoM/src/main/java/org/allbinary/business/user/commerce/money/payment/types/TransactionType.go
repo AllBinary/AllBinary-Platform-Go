@@ -66,6 +66,7 @@ func (this *TransactionType) IsEqual(transactionType *TransactionType) bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

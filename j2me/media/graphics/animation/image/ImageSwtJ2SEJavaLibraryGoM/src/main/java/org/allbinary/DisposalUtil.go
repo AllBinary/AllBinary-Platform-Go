@@ -70,13 +70,13 @@ func (this *DisposalUtil) DisposeImage(image IImage) {
         }
         if image.IsMutable() {
             var mutableImage *SwtMutableImage = func() *SwtMutableImage { value := any(image); if value == nil { var zero *SwtMutableImage; return zero }; return value.(*SwtMutableImage) }(); _ = mutableImage
-            this.DisposeResource(func() *EclipseResource { value := any(mutableImage.GetImage()); if value == nil { var zero *EclipseResource; return zero }; return value.(*EclipseResource) }())
+            this.DisposeResource(func() IEclipseResource { value := any(mutableImage.GetImage()); if value == nil { var zero IEclipseResource; return zero }; return value.(IEclipseResource) }())
         } else {
         }
 }
 
 
-func (this *DisposalUtil) DisposeResource(resource *EclipseResource) {
+func (this *DisposalUtil) DisposeResource(resource IEclipseResource) {
         if !resource.IsDisposed() {
             fmt.Println(this.CommonStrings.CLOSE)
             resource.Dispose()

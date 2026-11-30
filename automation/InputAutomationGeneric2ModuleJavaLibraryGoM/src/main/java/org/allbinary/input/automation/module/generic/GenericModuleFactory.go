@@ -46,7 +46,7 @@ type GenericModuleFactory struct {
     AbstractInputAutomationFactory
 }
 
-var GenericModuleFactory_NAME string = "Generic" + fmt.Sprint(InputAutomationModuleData_MODULE_NAME_END)
+var GenericModuleFactory_NAME string = "Generic" + InputAutomationModuleData_MODULE_NAME_END
 
 
 func NewGenericModuleFactory() *GenericModuleFactory {

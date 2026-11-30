@@ -98,6 +98,7 @@ func (this *ScoreComparator) Compare(recordOne []int8, recordTwo []int8) int {
         } else {
             return this.GetLowTooHigh(scoreOne, scoreTwo)
         }
+    panic("unreachable")
 }
 
 
@@ -109,6 +110,7 @@ func (this *ScoreComparator) GetHighTooLow(scoreOne int64, scoreTwo int64) int {
         } else {
             return RecordComparator_EQUIVALENT
         }
+    panic("unreachable")
 }
 
 
@@ -120,5 +122,6 @@ func (this *ScoreComparator) GetLowTooHigh(scoreOne int64, scoreTwo int64) int {
         } else {
             return RecordComparator_EQUIVALENT
         }
+    panic("unreachable")
 }
 

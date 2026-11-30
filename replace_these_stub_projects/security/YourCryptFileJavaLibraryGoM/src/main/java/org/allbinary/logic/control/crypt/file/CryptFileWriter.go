@@ -40,6 +40,6 @@ func NewCryptFileWriter(decryptedExtension string, encryptedExtension string) *C
 
 
 // throws Exception
-func (this *CryptFileWriter) Write(fileAbPath IAbPath, document *Document) {
+func (this *CryptFileWriter) Write(fileAbPath IAbPath, document Document) {
 }
 

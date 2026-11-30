@@ -55,18 +55,18 @@ type JOGL10 struct {
     LIGHT string
     FACE string
     TARGET string
-    Gl10 *GL2
-    Glu *GLU
+    Gl10 GL2
+    Glu IGLU
     GL_LINE int
     GL_QUAD_STRIP int
 }
 
-// Implements IGL10
+// Implements GL10
 
 // The Java class JOGL10 has subclasses so its variables are this interface
 type IJOGL10 interface {
     JOGL10_() *JOGL10
-    GetJOGLGL() *GL2
+    GetJOGLGL() GL2
     GlActiveTexture(texture int)
     GlAlphaFunc(func_ int, ref float32)
     GlBindTexture(target int, texture int)
@@ -78,9 +78,9 @@ type IJOGL10 interface {
     GlClientActiveTexture(texture int)
     GlColor4f(red float32, green float32, blue float32, alpha float32)
     GlColorMask(red bool, green bool, blue bool, alpha bool)
-    GlColorPointer(size int, type_ int, stride int, pointer *Buffer)
-    GlCompressedTexImage2D(target int, level int, internalformat int, width int, height int, border int, imageSize int, data *Buffer)
-    GlCompressedTexSubImage2D(target int, level int, xoffset int, yoffset int, width int, height int, format int, imageSize int, data *Buffer)
+    GlColorPointer(size int, type_ int, stride int, pointer Buffer)
+    GlCompressedTexImage2D(target int, level int, internalformat int, width int, height int, border int, imageSize int, data Buffer)
+    GlCompressedTexSubImage2D(target int, level int, xoffset int, yoffset int, width int, height int, format int, imageSize int, data Buffer)
     GlCopyTexImage2D(target int, level int, internalformat int, x int, y int, width int, height int, border int)
     GlCopyTexSubImage2D(target int, level int, xoffset int, yoffset int, x int, y int, width int, height int)
     GlCullFace(mode int)
@@ -91,7 +91,7 @@ type IJOGL10 interface {
     GlDisable(cap_ int)
     GlDisableClientState(array int)
     GlDrawArrays(mode int, first int, count int)
-    GlDrawElements(mode int, count int, type_ int, indices *Buffer)
+    GlDrawElements(mode int, count int, type_ int, indices Buffer)
     GlEnable(cap_ int)
     GlEnableClientState(array int)
     GlFinish()
@@ -119,14 +119,14 @@ type IJOGL10 interface {
     GlMultMatrixf(args ...any)
     GlMultiTexCoord4f(target int, s float32, t float32, r float32, q float32)
     GlNormal3f(nx float32, ny float32, nz float32)
-    GlNormalPointer(type_ int, stride int, pointer *Buffer)
+    GlNormalPointer(type_ int, stride int, pointer Buffer)
     GlOrthof(left float32, right float32, bottom float32, top float32, zNear float32, zFar float32)
     GlPixelStorei(pname int, param int)
     GlPointSize(size float32)
     GlPolygonOffset(factor float32, units float32)
     GlPopMatrix()
     GlPushMatrix()
-    GlReadPixels(x int, y int, width int, height int, format int, type_ int, pixels *Buffer)
+    GlReadPixels(x int, y int, width int, height int, format int, type_ int, pixels Buffer)
     GlRotatef(angle float32, x float32, y float32, z float32)
     GlRotatex(angle int, x int, y int, z int)
     GlSampleCoverage(value float32, invert bool)
@@ -137,15 +137,15 @@ type IJOGL10 interface {
     GlStencilFunc(func_ int, ref int, mask int)
     GlStencilMask(mask int)
     GlStencilOp(fail int, zfail int, zpass int)
-    GlTexCoordPointer(size int, type_ int, stride int, pointer *Buffer)
+    GlTexCoordPointer(size int, type_ int, stride int, pointer Buffer)
     GlTexEnvf(target int, pname int, param float32)
     GlTexEnvfv(args ...any)
-    GlTexImage2D(target int, level int, internalformat int, width int, height int, border int, format int, type_ int, pixels *Buffer)
+    GlTexImage2D(target int, level int, internalformat int, width int, height int, border int, format int, type_ int, pixels Buffer)
     GlTexParameterf(target int, pname int, param float32)
     GlTexParameteri(target int, pname int, param int)
-    GlTexSubImage2D(target int, level int, xoffset int, yoffset int, width int, height int, format int, type_ int, pixels *Buffer)
+    GlTexSubImage2D(target int, level int, xoffset int, yoffset int, width int, height int, format int, type_ int, pixels Buffer)
     GlTranslatef(x float32, y float32, z float32)
-    GlVertexPointer(size int, type_ int, stride int, pointer *Buffer)
+    GlVertexPointer(size int, type_ int, stride int, pointer Buffer)
     GlViewport(x int, y int, width int, height int)
     GlBegin(i int)
     GlEnd()
@@ -177,18 +177,18 @@ func (this *JOGL10) initFields() {
 }
 
 
-func NewJOGL10(gl GL, gl2 *GL2) *JOGL10 {
+func NewJOGL10(gl GL, gl2 GL2) *JOGL10 {
     this := &JOGL10{}
     this.initFields()
         this.Gl10 = gl2
         this.Glu = GLU_CreateGLU(this.Gl10)
-        this.GL_LINE = com_Jogamp.Opengl.GL2.GL_LINE
-        this.GL_QUAD_STRIP = com_Jogamp.Opengl.GL2.GL_QUAD_STRIP
+        this.GL_LINE = GL2GL3_GL_LINE
+        this.GL_QUAD_STRIP = GL2_GL_QUAD_STRIP
     return this
 }
 
 
-func (this *JOGL10) GetJOGLGL() *GL2 {
+func (this *JOGL10) GetJOGLGL() GL2 {
         return this.Gl10
 }
 
@@ -248,17 +248,17 @@ func (this *JOGL10) GlColorMask(red bool, green bool, blue bool, alpha bool) {
 }
 
 
-func (this *JOGL10) GlColorPointer(size int, type_ int, stride int, pointer *Buffer) {
+func (this *JOGL10) GlColorPointer(size int, type_ int, stride int, pointer Buffer) {
         this.Gl10.GlColorPointer(size, type_, stride, pointer)
 }
 
 
-func (this *JOGL10) GlCompressedTexImage2D(target int, level int, internalformat int, width int, height int, border int, imageSize int, data *Buffer) {
+func (this *JOGL10) GlCompressedTexImage2D(target int, level int, internalformat int, width int, height int, border int, imageSize int, data Buffer) {
         this.Gl10.GlCompressedTexImage2D(target, level, internalformat, width, height, border, imageSize, data)
 }
 
 
-func (this *JOGL10) GlCompressedTexSubImage2D(target int, level int, xoffset int, yoffset int, width int, height int, format int, imageSize int, data *Buffer) {
+func (this *JOGL10) GlCompressedTexSubImage2D(target int, level int, xoffset int, yoffset int, width int, height int, format int, imageSize int, data Buffer) {
         this.Gl10.GlCompressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, imageSize, data)
 }
 
@@ -333,7 +333,7 @@ func (this *JOGL10) GlDrawArrays(mode int, first int, count int) {
 }
 
 
-func (this *JOGL10) GlDrawElements(mode int, count int, type_ int, indices *Buffer) {
+func (this *JOGL10) GlDrawElements(mode int, count int, type_ int, indices Buffer) {
         this.Gl10.GlDrawElements(mode, count, type_, indices)
 }
 
@@ -633,7 +633,7 @@ func (this *JOGL10) GlNormal3f(nx float32, ny float32, nz float32) {
 }
 
 
-func (this *JOGL10) GlNormalPointer(type_ int, stride int, pointer *Buffer) {
+func (this *JOGL10) GlNormalPointer(type_ int, stride int, pointer Buffer) {
         this.Gl10.GlNormalPointer(type_, stride, pointer)
 }
 
@@ -668,7 +668,7 @@ func (this *JOGL10) GlPushMatrix() {
 }
 
 
-func (this *JOGL10) GlReadPixels(x int, y int, width int, height int, format int, type_ int, pixels *Buffer) {
+func (this *JOGL10) GlReadPixels(x int, y int, width int, height int, format int, type_ int, pixels Buffer) {
         this.Gl10.GlReadPixels(x, y, width, height, format, type_, pixels)
 }
 
@@ -723,7 +723,7 @@ func (this *JOGL10) GlStencilOp(fail int, zfail int, zpass int) {
 }
 
 
-func (this *JOGL10) GlTexCoordPointer(size int, type_ int, stride int, pointer *Buffer) {
+func (this *JOGL10) GlTexCoordPointer(size int, type_ int, stride int, pointer Buffer) {
         this.Gl10.GlTexCoordPointer(size, type_, stride, pointer)
 }
 
@@ -758,7 +758,7 @@ func (this *JOGL10) GlTexEnvfv_2(target int, pname int, params *FloatBuffer) {
 }
 
 
-func (this *JOGL10) GlTexImage2D(target int, level int, internalformat int, width int, height int, border int, format int, type_ int, pixels *Buffer) {
+func (this *JOGL10) GlTexImage2D(target int, level int, internalformat int, width int, height int, border int, format int, type_ int, pixels Buffer) {
         this.Gl10.GlTexImage2D(target, level, internalformat, width, height, border, format, type_, pixels)
 }
 
@@ -773,7 +773,7 @@ func (this *JOGL10) GlTexParameteri(target int, pname int, param int) {
 }
 
 
-func (this *JOGL10) GlTexSubImage2D(target int, level int, xoffset int, yoffset int, width int, height int, format int, type_ int, pixels *Buffer) {
+func (this *JOGL10) GlTexSubImage2D(target int, level int, xoffset int, yoffset int, width int, height int, format int, type_ int, pixels Buffer) {
         this.Gl10.GlTexSubImage2D(target, level, xoffset, yoffset, width, height, format, type_, pixels)
 }
 
@@ -783,7 +783,7 @@ func (this *JOGL10) GlTranslatef(x float32, y float32, z float32) {
 }
 
 
-func (this *JOGL10) GlVertexPointer(size int, type_ int, stride int, pointer *Buffer) {
+func (this *JOGL10) GlVertexPointer(size int, type_ int, stride int, pointer Buffer) {
         this.Gl10.GlVertexPointer(size, type_, stride, pointer)
 }
 

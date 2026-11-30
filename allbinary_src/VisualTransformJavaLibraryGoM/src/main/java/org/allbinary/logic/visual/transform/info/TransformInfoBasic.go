@@ -80,12 +80,12 @@ func (this *TransformInfoBasic) Override(hashMap *HashMap) {
 
 
 func (this *TransformInfoBasic) GetName() string {
-        return nil
+        return ""
 }
 
 
 func (this *TransformInfoBasic) GetObjectFile() string {
-        return nil
+        return ""
 }
 
 
@@ -109,12 +109,12 @@ func (this *TransformInfoBasic) GetTemplateFilePath() IAbPath {
 
 
 func (this *TransformInfoBasic) GetTemplateFile() string {
-        return nil
+        return ""
 }
 
 
 func (this *TransformInfoBasic) GetTemplate() string {
-        return nil
+        return ""
 }
 
 
@@ -124,12 +124,12 @@ func (this *TransformInfoBasic) GetDataFilePath() IAbPath {
 
 
 func (this *TransformInfoBasic) GetDataFile() string {
-        return nil
+        return ""
 }
 
 
 // throws Exception
-func (this *TransformInfoBasic) GetDataDocument() *Document {
+func (this *TransformInfoBasic) GetDataDocument() Document {
         panic(errors.New(fmt.Sprint(this.CommonStrings.NOT_IMPLEMENTED)))
 }
 
@@ -180,7 +180,7 @@ func (this *TransformInfoBasic) IsChild() bool {
 
 
 func (this *TransformInfoBasic) GetImportUriPath() string {
-        return nil
+        return ""
 }
 
 

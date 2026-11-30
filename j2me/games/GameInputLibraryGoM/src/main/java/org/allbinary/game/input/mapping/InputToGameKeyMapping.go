@@ -219,6 +219,7 @@ func (this *InputToGameKeyMapping) GetInstanceForCanvas(canvas ICanvas, id int) 
         } else {
             return this.GameKeyFactory.NONE
         }
+    panic("unreachable")
 }
 
 
@@ -230,5 +231,6 @@ func (this *InputToGameKeyMapping) GetInstance(id int) *GameKey {
         } else {
             return this.GameKeyFactory.NONE
         }
+    panic("unreachable")
 }
 

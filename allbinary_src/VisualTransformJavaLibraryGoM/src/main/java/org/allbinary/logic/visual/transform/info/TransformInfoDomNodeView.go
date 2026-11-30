@@ -93,21 +93,21 @@ func NewTransformInfoDomNodeView_3(name string, mappedName string) *TransformInf
 
 func NewTransformInfoDomNodeView_4(name string) *TransformInfoDomNodeView {
     this := &TransformInfoDomNodeView{}
-        this.TransformInfoDomNode = *NewTransformInfoDomNode(name, nil)
+        this.TransformInfoDomNode = *NewTransformInfoDomNode(name, "")
     return this
 }
 
 
 // throws Exception
-func (this *TransformInfoDomNodeView) ToXmlNode(document *Document) *Node {
+func (this *TransformInfoDomNodeView) ToXmlNode(document Document) Node {
         var transformInfoData *TransformInfoData = TransformInfoData_GetInstance(); _ = transformInfoData
-        var subViewNode *Node = document.CreateElement(transformInfoData.NAME); _ = subViewNode
-        var viewNameAttr *Attr = document.CreateAttribute(transformInfoData.NAME); _ = viewNameAttr
+        var subViewNode Node = document.CreateElement(transformInfoData.NAME); _ = subViewNode
+        var viewNameAttr Attr = document.CreateAttribute(transformInfoData.NAME); _ = viewNameAttr
         viewNameAttr.SetValue(this.GetTransformInfoInterface().GetName())
-        var componentNodeAttributes *NamedNodeMap = subViewNode.GetAttributes(); _ = componentNodeAttributes
+        var componentNodeAttributes NamedNodeMap = subViewNode.GetAttributes(); _ = componentNodeAttributes
         componentNodeAttributes.SetNamedItem(viewNameAttr)
         if this.GetMappedName() != "" {
-            var mappedNameAttr *Attr = document.CreateAttribute(transformInfoData.MAPPED); _ = mappedNameAttr
+            var mappedNameAttr Attr = document.CreateAttribute(transformInfoData.MAPPED); _ = mappedNameAttr
             mappedNameAttr.SetValue(this.GetMappedName())
             componentNodeAttributes.SetNamedItem(mappedNameAttr)
         }

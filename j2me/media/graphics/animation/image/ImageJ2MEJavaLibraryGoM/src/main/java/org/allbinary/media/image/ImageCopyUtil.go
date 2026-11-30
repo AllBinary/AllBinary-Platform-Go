@@ -96,6 +96,7 @@ func (this *ImageCopyUtil) CreateImage(originalImage IImage) IImage {
         } else {
             panic(errors.New(fmt.Sprint("Not Mutable")))
         }
+    panic("unreachable")
 }
 
 
@@ -125,5 +126,6 @@ func (this *ImageCopyUtil) CreateImageScale(originalImage IImage, canvasScale fl
         } else {
             panic(errors.New(fmt.Sprint("Not Mutable")))
         }
+    panic("unreachable")
 }
 

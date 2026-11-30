@@ -114,6 +114,7 @@ func (this *DamageTechnology) IsUpgradeable() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

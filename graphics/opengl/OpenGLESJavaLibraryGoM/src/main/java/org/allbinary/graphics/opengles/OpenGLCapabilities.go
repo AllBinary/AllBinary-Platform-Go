@@ -263,6 +263,7 @@ func (this *OpenGLCapabilities) IsExtension(gameFeature *OpenGLFeature) bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

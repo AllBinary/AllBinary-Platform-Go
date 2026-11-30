@@ -112,6 +112,7 @@ func (this *LineReader) HasNext() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -140,5 +141,6 @@ func (this *LineReader) Next() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

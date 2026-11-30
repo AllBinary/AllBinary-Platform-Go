@@ -67,7 +67,7 @@ func NewEmailEventHandlerUtil() *EmailEventHandlerUtil {
 
 // throws Exception
 func (this *EmailEventHandlerUtil) GetEventHandler(abeClientInformation AbeClientInformationInterface, userEmailEventNameData *UserEmailEventNameData, userVector IBasicArrayList) *UserEmailEventHandler {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             stringBuffer.Append("Returning UserEmailEventHandler for ")
             stringBuffer.Appendint(userVector.Size())

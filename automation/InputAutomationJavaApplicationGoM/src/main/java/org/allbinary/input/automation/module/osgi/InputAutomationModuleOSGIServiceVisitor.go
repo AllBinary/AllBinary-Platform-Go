@@ -102,5 +102,6 @@ func (this *InputAutomationModuleOSGIServiceVisitor) Visit_2(osgiServiceInterfac
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

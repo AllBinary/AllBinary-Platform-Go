@@ -86,7 +86,7 @@ func (this *XmlDocumentHelper) CreateTransformer_1(indent int, ignoreDeclaration
         transformerFactory.SetAttribute(this.INDENT_NUMBER, indent)
         var transformer *Transformer = transformerFactory.NewTransformer(); _ = transformer
         transformer.SetOutputProperty(OutputKeys_ENCODING, CharacterSetData_GetInstance().UTF_8)
-        transformer.SetOutputProperty(OutputKeys_OMIT_XML_DECLARATION, func() any { if ignoreDeclaration { return booleanFactory.YES }; return booleanFactory.NO }())
+        transformer.SetOutputProperty(OutputKeys_OMIT_XML_DECLARATION, func() string { if ignoreDeclaration { return booleanFactory.YES }; return booleanFactory.NO }())
         transformer.SetOutputProperty(OutputKeys_INDENT, booleanFactory.YES)
         return transformer
 }
@@ -126,7 +126,7 @@ func (this *XmlDocumentHelper) Format(xmlString string) string {
 // throws Exception
 func (this *XmlDocumentHelper) FormatWithTransformer(xmlString string, transformer *Transformer) string {
         var src *InputSource = NewInputSource(NewStringReader(xmlString)); _ = src
-        var document *Document = DocumentBuilderFactory_NewInstance().NewDocumentBuilder().Parse(src); _ = document
+        var document Document = DocumentBuilderFactory_NewInstance().NewDocumentBuilder().Parse(src); _ = document
         var out IWriter = NewStringWriter(); _ = out
         transformer.Transform(NewDOMSource(document), NewStreamResult(out))
         return fmt.Sprint(out)
@@ -134,7 +134,7 @@ func (this *XmlDocumentHelper) FormatWithTransformer(xmlString string, transform
 
 
 // throws Exception
-func XmlDocumentHelper_ToString(document *Document) string {
+func XmlDocumentHelper_ToString(document Document) string {
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 string) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -155,5 +155,6 @@ func XmlDocumentHelper_ToString(document *Document) string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

@@ -60,7 +60,7 @@ type GraphicItemInterface interface {
     AddAngle(angle float64)
     GetAngle() float64
     Paint(g IGraphics, canvasAngle float64, dimension *IntegerDimension, x int, y int)
-    ToDom(canvasDom *CanvasDom) *Node
+    ToDom(canvasDom *CanvasDom) Node
     RemovePoint() IGPoint
     AddPoint(point IGPoint)
     MouseClicked(mouseEvent *MouseEvent, xPixelsPerCell int, yPixelsPerCell int)

@@ -46,5 +46,6 @@ func (this *Collision2DProcessor) IsCollision(myLayer IAllBinaryLayer, myLayer2 
         } else {
             return true
         }
+    panic("unreachable")
 }
 

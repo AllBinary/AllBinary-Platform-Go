@@ -96,22 +96,22 @@ func (this *HtmlCell) ToString() string {
         var attributeKeys []any = this.OtherAttributes.KeySet().ToArray(); _ = attributeKeys
         var attributeSize int = len(attributeKeys); _ = attributeSize
         result = this.Before
-        result += this.START
+        result += fmt.Sprint(this.START)
         result += " "
         for i := int(0); i < attributeSize; i++ {
             var key string = func() string { value := any(attributeKeys[i]); if value == nil { var zero string; return zero }; return value.(string) }(); _ = key
             var value string = func() string { value := any(this.OtherAttributes.Get(key)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = value
             if value != "" && strings.Compare(value, stringUtil.EMPTY_STRING) != 0 {
-                result += key
+                result += fmt.Sprint(key)
                 result += "=\""
-                result += value
+                result += fmt.Sprint(value)
                 result += "\" "
             }
         }
-        result += this.END
-        result += this.Body
-        result += this.ENDTAG
-        result += this.After
+        result += fmt.Sprint(this.END)
+        result += fmt.Sprint(this.Body)
+        result += fmt.Sprint(this.ENDTAG)
+        result += fmt.Sprint(this.After)
         return result
 }
 

@@ -45,29 +45,9 @@ var _ = unicode.IsDigit
 type BasicWorkFlow struct {
     LogUtil *LogUtil
     CommonStrings *CommonStrings
-    WorkFlowDoc *Document
+    WorkFlowDoc Document
     WorkFlowName string
     StoreName string
-}
-
-// The Java class BasicWorkFlow has subclasses so its variables are this interface
-type IBasicWorkFlow interface {
-    BasicWorkFlow_() *BasicWorkFlow
-    GetName() string
-    GetStoreName() string
-    GetKey() any
-    ToVector() IBasicArrayList
-    ToHashMap() *HashMap
-    ToXmlNode(document *Document) *Node
-    ToXmlDoc() *Document
-    IsValid() bool
-    ValidationInfo() string
-    ToValidationInfoDoc() *Document
-    ToValidationInfoNode(document *Document) *Node
-}
-
-func (this *BasicWorkFlow) BasicWorkFlow_() *BasicWorkFlow {
-    return this
 }
 
 
@@ -102,7 +82,7 @@ func NewBasicWorkFlow_1() *BasicWorkFlow {
     this.initFields()
         this.WorkFlowName = StringUtil_GetInstance().EMPTY_STRING
         this.WorkFlowDoc = DomDocumentHelper_Create()
-        var workFlowNode *Node = this.WorkFlowDoc.CreateElement(WorkFlowData_GetInstance().WORKFLOW); _ = workFlowNode
+        var workFlowNode Node = this.WorkFlowDoc.CreateElement(WorkFlowData_GetInstance().WORKFLOW); _ = workFlowNode
         this.WorkFlowDoc.AppendChild(workFlowNode)
     return this
 }
@@ -172,13 +152,13 @@ func (this *BasicWorkFlow) ToHashMap() *HashMap {
 }
 
 
-func (this *BasicWorkFlow) ToXmlNode(document *Document) *Node {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Node) {
+func (this *BasicWorkFlow) ToXmlNode(document Document) Node {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Node) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "toXmlNode()", e)
             }
             tryControl1, tryResult1 = 1, nil; return
@@ -186,7 +166,7 @@ func (this *BasicWorkFlow) ToXmlNode(document *Document) *Node {
             }()
             var hashMap *HashMap = this.ToHashMap(); _ = hashMap
             var keySet Set = hashMap.KeySet(); _ = keySet
-            var node *Node = document.CreateElement(WorkFlowData_GetInstance().WORKFLOW); _ = node
+            var node Node = document.CreateElement(WorkFlowData_GetInstance().WORKFLOW); _ = node
             var nameArray []any = keySet.ToArray(); _ = nameArray
             var size int = len(nameArray); _ = size
             for index := int(0); index < size; index++ {
@@ -200,16 +180,17 @@ func (this *BasicWorkFlow) ToXmlNode(document *Document) *Node {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *BasicWorkFlow) ToXmlDoc() *Document {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Document) {
+func (this *BasicWorkFlow) ToXmlDoc() Document {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Document) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "toXmlDoc()", e)
             }
             tryControl1, tryResult1 = 1, nil; return
@@ -221,6 +202,7 @@ func (this *BasicWorkFlow) ToXmlDoc() *Document {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -230,7 +212,7 @@ func (this *BasicWorkFlow) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put("Failed to validate", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -246,6 +228,7 @@ func (this *BasicWorkFlow) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -255,7 +238,7 @@ func (this *BasicWorkFlow) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to generate validation error info", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Getting Validation Info"; return
@@ -271,15 +254,16 @@ func (this *BasicWorkFlow) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *BasicWorkFlow) ToValidationInfoDoc() *Document {
+func (this *BasicWorkFlow) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *BasicWorkFlow) ToValidationInfoNode(document *Document) *Node {
+func (this *BasicWorkFlow) ToValidationInfoNode(document Document) Node {
         return nil
 }
 

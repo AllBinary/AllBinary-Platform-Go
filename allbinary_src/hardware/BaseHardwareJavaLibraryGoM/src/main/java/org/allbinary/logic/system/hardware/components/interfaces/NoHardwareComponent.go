@@ -61,7 +61,7 @@ func NoHardwareComponent_GetInstance() *NoHardwareComponent {
 
 
 func (this *NoHardwareComponent) CompareTo(componentInterface HardwareComponentInterface) bool {
-        if this == componentInterface {
+        if Java_SameObject(this, componentInterface) {
             return true
         }
         return false

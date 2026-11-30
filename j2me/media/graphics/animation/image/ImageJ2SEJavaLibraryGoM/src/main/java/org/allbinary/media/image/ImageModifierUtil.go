@@ -92,7 +92,7 @@ func (this *ImageModifierUtil) SetColor(unusedOriginalImage IImage, image IImage
                 gx = colorModel.GetGreen(dataElements)
                 bx = colorModel.GetBlue(dataElements)
                 if rx != 0 || gx != 0 || bx != 0 {
-                    newBufferedImage.SetRGB(index, index2, (ax << 24) | (r << 16) | (g << 8) | int((b)))
+                    newBufferedImage.SetRGB(index, index2, (ax << 24) | (int(r) << 16) | (int(g) << 8) | int((b)))
                 }
             }
         }
@@ -121,9 +121,9 @@ func (this *ImageModifierUtil) ChangeColor(unusedOriginalImage IImage, image IIm
                 rx = colorModel.GetRed(dataElements)
                 gx = colorModel.GetGreen(dataElements)
                 bx = colorModel.GetBlue(dataElements)
-                rx = int(rx * r)
-                gx = int(gx * g)
-                bx = int(bx * b)
+                rx = int(float32(rx) * r)
+                gx = int(float32(gx) * g)
+                bx = int(float32(bx) * b)
                 newBufferedImage.SetRGB(index, index2, (ax << 24) | (rx << 16) | (gx << 8) | (bx))
             }
         }
@@ -172,6 +172,7 @@ func (this *ImageModifierUtil) GetImageArray(originalImageArray []IImage) []IIma
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

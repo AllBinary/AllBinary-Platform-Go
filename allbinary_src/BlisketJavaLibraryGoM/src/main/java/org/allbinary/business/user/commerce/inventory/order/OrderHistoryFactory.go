@@ -68,7 +68,7 @@ func OrderHistoryFactory_GetInstance(id string) *OrderHistory {
                     e := Java_ToError(recovered)
                     _ = e
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().FACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().FACTORYERROR) {
                 logUtil.Put(commonStrings.EXCEPTION, "OrderHistoryFactory", commonStrings.GET_INSTANCE, e)
             }
             tryControl1, tryResult1 = 1, nil; return
@@ -81,5 +81,6 @@ func OrderHistoryFactory_GetInstance(id string) *OrderHistory {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

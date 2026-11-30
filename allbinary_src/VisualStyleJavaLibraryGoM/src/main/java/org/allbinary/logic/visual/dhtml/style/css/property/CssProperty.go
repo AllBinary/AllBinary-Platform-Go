@@ -66,8 +66,8 @@ func NewCssProperty(args ...any) *CssProperty {
         if len(args) == 1 && Java_IsArg[string](args[0], pass) {
             return NewCssProperty_1(Java_Arg[string](args[0]))
         }
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewCssProperty_2(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewCssProperty_2(Java_Arg[Node](args[0]))
         }
     }
     panic("No Java overload of new CssProperty for the arguments")
@@ -81,15 +81,15 @@ func NewCssProperty_1(name string) *CssProperty {
 }
 
 
-func NewCssProperty_2(node *Node) *CssProperty {
+func NewCssProperty_2(node Node) *CssProperty {
     this := &CssProperty{}
     this.initFields()
-        var propertyNode *Node = DomSearchHelper_GetNode(DomData_VALUE, node.GetChildNodes()); _ = propertyNode
+        var propertyNode Node = DomSearchHelper_GetNode(DomData_VALUE, node.GetChildNodes()); _ = propertyNode
         this.PropertyName = DomNodeHelper_GetTextNodeValue(propertyNode)
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().STYLE) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().STYLE) {
             this.LogUtil.PutF("Name: " + this.GetName(), this, "CssProperty()")
         }
-        var propertyValuesNode *Node = DomSearchHelper_GetNode(CssPropertyData_GetInstance().VALUES, node.GetChildNodes()); _ = propertyValuesNode
+        var propertyValuesNode Node = DomSearchHelper_GetNode(CssPropertyData_GetInstance().VALUES, node.GetChildNodes()); _ = propertyValuesNode
         this.CssPropertyValues = NewCssPropertyValues(propertyValuesNode)
     return this
 }
@@ -108,12 +108,12 @@ func (this *CssProperty) ToHashMap() *HashMap {
 
 
 // throws Exception
-func (this *CssProperty) ToXmlNode(document *Document) *Node {
+func (this *CssProperty) ToXmlNode(document Document) Node {
         var hashMap *HashMap = this.ToHashMap(); _ = hashMap
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("CssView HashMap: " + fmt.Sprint(hashMap), this, "toXmlNode()")
         }
-        var node *Node = ModDomHelper_CreateNameValueNodes(document, CssPropertyData_GetInstance().NAME, this.PropertyName); _ = node
+        var node Node = ModDomHelper_CreateNameValueNodes(document, CssPropertyData_GetInstance().NAME, this.PropertyName); _ = node
         node.AppendChild(this.CssPropertyValues.ToXmlNode(document))
         return node
 }

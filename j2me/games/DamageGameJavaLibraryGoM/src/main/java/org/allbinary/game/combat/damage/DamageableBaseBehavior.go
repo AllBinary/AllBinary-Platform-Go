@@ -61,7 +61,7 @@ func DamageableBaseBehavior_GetInstance() *DamageableBaseBehavior {
 
 
 func (this *DamageableBaseBehavior) GetName() string {
-        return reflect.TypeOf(this).String()
+        return Java_ClassName(reflect.TypeOf(this))
 }
 
 

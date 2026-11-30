@@ -97,6 +97,7 @@ func (this *ShippingTag) SetShippingType() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -114,7 +115,7 @@ func (this *ShippingTag) DoStartTag() int {
             if this.Command != "" {
                 this.PropertiesHashMap = StdUtil_GetInstance().CreateHashMap()
                 this.PropertiesHashMap.Put(StoreFrontData_GetInstance().NAME, this.StoreName)
-                if strings.Compare(this.Command, org_Allbinary.Globals.GLOBALS2.SETSHIPPINGTYPE) == 0 {
+                if strings.Compare(this.Command, GLOBALS2_SETSHIPPINGTYPE) == 0 {
                     this.SetShippingType()
                 }
             }
@@ -124,5 +125,6 @@ func (this *ShippingTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

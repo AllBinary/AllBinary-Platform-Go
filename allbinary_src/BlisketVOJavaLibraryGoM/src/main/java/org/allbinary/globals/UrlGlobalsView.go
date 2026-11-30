@@ -56,10 +56,10 @@ func NewUrlGlobalsView() *UrlGlobalsView {
 
 
 // throws Exception
-func (this *UrlGlobalsView) ToXmlNode(document *Document) *Node {
+func (this *UrlGlobalsView) ToXmlNode(document Document) Node {
         var hashMap *HashMap = StdUtil_GetInstance().CreateHashMap(); _ = hashMap
-        hashMap.Put(UrlGlobalsData_WEBAPPPATH, org_Allbinary.Globals.URLGLOBALS.GetWebappPath())
-        var node *Node = ModDomHelper_CreateNameValueNodes(document, UrlGlobalsData_NAME, hashMap); _ = node
+        hashMap.Put(UrlGlobalsData_WEBAPPPATH, URLGLOBALS_GetWebappPath())
+        var node Node = ModDomHelper_CreateNameValueNodes(document, UrlGlobalsData_NAME, hashMap); _ = node
         return node
 }
 

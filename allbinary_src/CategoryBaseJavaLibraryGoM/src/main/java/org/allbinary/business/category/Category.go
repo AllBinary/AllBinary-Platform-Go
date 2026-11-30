@@ -75,8 +75,8 @@ type ICategory interface {
     GetHierarchy() CategoryHierarchyInterface
     SetHierarchy(categoryHierarchyInterface CategoryHierarchyInterface)
     IsValid() bool
-    ToValidationInfoDoc() *Document
-    ToValidationInfoNode(document *Document) *Node
+    ToValidationInfoDoc() Document
+    ToValidationInfoNode(document Document) Node
     ValidationInfo() string
     ToHashMap() *HashMap
     ToVector() IBasicArrayList
@@ -121,7 +121,7 @@ func NewCategory(args ...any) *Category {
 func NewCategory_1(categoryPropertiesFactoryInterface CategoryPropertiesFactoryInterface) *Category {
     this := &Category{}
     this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().CATEGORY) {
             this.LogUtil.PutF(this.CommonStrings.CONSTRUCTOR, this, "Category(CategoryPropertiesFactoryInterface)")
         }
         this.CategoryPropertiesInterface = categoryPropertiesFactoryInterface.GetInstance()
@@ -198,7 +198,7 @@ func (this *Category) AddChildProperty(categoryPropertiesInterface CategoryPrope
 // synchronized
 func (this *Category) AddChild(categoryInterface CategoryInterface) bool {
         this.RemoveDuplicateChild(categoryInterface)
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().CATEGORY) {
             this.LogUtil.PutF("adding", this, "addChild")
         }
         var childCategoryHierarchyInterface CategoryHierarchyInterface = categoryInterface.GetHierarchy(); _ = childCategoryHierarchyInterface
@@ -285,6 +285,7 @@ func (this *Category) IsLeaf() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 
@@ -334,20 +335,20 @@ func (this *Category) IsValid() bool {
 
 
 // throws Exception
-func (this *Category) ToValidationInfoDoc() *Document {
+func (this *Category) ToValidationInfoDoc() Document {
         return nil
 }
 
 
 // throws Exception
-func (this *Category) ToValidationInfoNode(document *Document) *Node {
+func (this *Category) ToValidationInfoNode(document Document) Node {
         return nil
 }
 
 
 // throws Exception
 func (this *Category) ValidationInfo() string {
-        return nil
+        return ""
 }
 
 
@@ -368,7 +369,7 @@ func (this *Category) ToVector() IBasicArrayList {
 
 // throws Exception
 func (this *Category) Log() {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().CATEGORY) {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             stringBuffer.Append("Category Name: ")
             stringBuffer.Append(this.CategoryPropertiesInterface.GetValue())

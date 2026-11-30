@@ -62,12 +62,12 @@ func (this *GatewayValidationView) IsValid() bool {
 }
 
 
-func (this *GatewayValidationView) ToValidationInfoDoc() *Document {
+func (this *GatewayValidationView) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *GatewayValidationView) ToValidationInfoNode(document *Document) *Node {
+func (this *GatewayValidationView) ToValidationInfoNode(document Document) Node {
         return nil
 }
 
@@ -78,12 +78,12 @@ func (this *GatewayValidationView) ValidationInfo() string {
 }
 
 
-func (this *GatewayValidationView) ToXmlDoc() *Document {
+func (this *GatewayValidationView) ToXmlDoc() Document {
         return nil
 }
 
 
-func (this *GatewayValidationView) ToXmlNode(document *Document) *Node {
+func (this *GatewayValidationView) ToXmlNode(document Document) Node {
         return nil
 }
 

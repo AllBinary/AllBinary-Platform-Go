@@ -66,7 +66,7 @@ func SpriteFactory_GetInstance() *SpriteFactory {
 }
 
 
-func (this *SpriteFactory) CreateSprite(image IImage, frameWidth int, frameHeight int) *Sprite {
+func (this *SpriteFactory) CreateSprite(image IImage, frameWidth int, frameHeight int) ISprite {
         return NewSprite(image, frameWidth, frameHeight, image.GetWidth() / frameWidth, image.GetHeight() / frameHeight)
 }
 

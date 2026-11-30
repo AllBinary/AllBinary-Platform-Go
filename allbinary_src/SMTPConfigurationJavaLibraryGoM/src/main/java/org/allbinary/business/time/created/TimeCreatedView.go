@@ -62,8 +62,8 @@ func NewTimeCreatedView(args ...any) *TimeCreatedView {
         if len(args) == 1 && Java_IsArg[*TimeCreated](args[0], pass) {
             return NewTimeCreatedView_1(Java_Arg[*TimeCreated](args[0]))
         }
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewTimeCreatedView_2(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewTimeCreatedView_2(Java_Arg[Node](args[0]))
         }
     }
     panic("No Java overload of new TimeCreatedView for the arguments")
@@ -76,7 +76,7 @@ func NewTimeCreatedView_1(timeCreated *TimeCreated) *TimeCreatedView {
 }
 
 
-func NewTimeCreatedView_2(node *Node) *TimeCreatedView {
+func NewTimeCreatedView_2(node Node) *TimeCreatedView {
     this := &TimeCreatedView{}
     this.initFields()
         this.SetTimeCreated(NewTimeCreated(DomNodeHelper_GetTextNodeValue(node)))
@@ -85,7 +85,7 @@ func NewTimeCreatedView_2(node *Node) *TimeCreatedView {
 
 
 // throws Exception
-func (this *TimeCreatedView) ToXmlNode(document *Document) *Node {
+func (this *TimeCreatedView) ToXmlNode(document Document) Node {
         return ModDomHelper_CreateTextNode(document, EntryData_GetInstance().TIMECREATED, fmt.Sprint(this.GetTimeCreated()))
 }
 

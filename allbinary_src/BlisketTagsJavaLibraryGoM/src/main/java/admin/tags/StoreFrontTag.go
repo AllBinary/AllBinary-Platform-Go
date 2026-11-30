@@ -96,6 +96,7 @@ func (this *StoreFrontTag) GetCurrentLocation() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -118,6 +119,7 @@ func (this *StoreFrontTag) GetCurrentHomeLocation() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -135,9 +137,9 @@ func (this *StoreFrontTag) DoStartTag() int {
             if this.Command != "" {
                 this.PropertiesHashMap = StdUtil_GetInstance().CreateHashMap()
                 this.PropertiesHashMap.Put(StoreFrontData_GetInstance().NAME, this.StoreName)
-                if strings.Compare(this.Command, org_Allbinary.Globals.GLOBALS2.GETCURRENTLOCATION) == 0 {
+                if strings.Compare(this.Command, GLOBALS2_GETCURRENTLOCATION) == 0 {
                     this.PageContext.GetOut().Print(this.GetCurrentLocation())
-                } else if strings.Compare(this.Command, org_Allbinary.Globals.GLOBALS2.GETCURRENTHOMELOCATION) == 0 {
+                } else if strings.Compare(this.Command, GLOBALS2_GETCURRENTHOMELOCATION) == 0 {
                     this.PageContext.GetOut().Print(this.GetCurrentHomeLocation())
                 }
             }
@@ -147,5 +149,6 @@ func (this *StoreFrontTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

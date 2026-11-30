@@ -135,6 +135,7 @@ func (this *MultipassNoCacheWaypoint) GetPathsList(geographicMapCellPosition IGe
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

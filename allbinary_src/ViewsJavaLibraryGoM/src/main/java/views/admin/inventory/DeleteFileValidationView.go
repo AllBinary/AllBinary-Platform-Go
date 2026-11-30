@@ -96,15 +96,16 @@ func (this *DeleteFileValidationView) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *DeleteFileValidationView) ToValidationInfoDoc() *Document {
+func (this *DeleteFileValidationView) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *DeleteFileValidationView) ToValidationInfoNode(document *Document) *Node {
+func (this *DeleteFileValidationView) ToValidationInfoNode(document Document) Node {
         return nil
 }
 
@@ -131,6 +132,7 @@ func (this *DeleteFileValidationView) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

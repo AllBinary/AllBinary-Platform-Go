@@ -80,7 +80,7 @@ func (this *PaymentGatewayComponent) View() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to view payment gateway"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -93,5 +93,6 @@ func (this *PaymentGatewayComponent) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

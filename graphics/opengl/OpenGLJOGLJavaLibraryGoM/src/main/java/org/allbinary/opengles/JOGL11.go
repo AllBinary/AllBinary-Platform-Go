@@ -45,10 +45,10 @@ var _ = unicode.IsDigit
 //JOGLEToKhronosGL11
 type JOGL11 struct {
     JOGL10
-    Gl11 *GL2
+    Gl11 GL2
 }
 
-// Implements *GL11
+// Implements GL11
 
 
 func (this *JOGL11) initFields() {
@@ -61,23 +61,23 @@ func (this *JOGL11) initFields() {
 // Java overloads of new JOGL11
 func NewJOGL11(args ...any) *JOGL11 {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 1 && Java_IsArg[*GL](args[0], pass) {
-            return NewJOGL11_1(Java_Arg[*GL](args[0]))
+        if len(args) == 1 && Java_IsArg[GL](args[0], pass) {
+            return NewJOGL11_1(Java_Arg[GL](args[0]))
         }
-        if len(args) == 2 && Java_IsArg[*GL](args[0], pass) && Java_IsArg[*GL2](args[1], pass) {
-            return NewJOGL11_2(Java_Arg[*GL](args[0]), Java_Arg[*GL2](args[1]))
+        if len(args) == 2 && Java_IsArg[GL](args[0], pass) && Java_IsArg[GL2](args[1], pass) {
+            return NewJOGL11_2(Java_Arg[GL](args[0]), Java_Arg[GL2](args[1]))
         }
     }
     panic("No Java overload of new JOGL11 for the arguments")
 }
-func NewJOGL11_1(gl *GL) *JOGL11 {
+func NewJOGL11_1(gl GL) *JOGL11 {
     this := &JOGL11{}
-        *this = *NewJOGL11(gl, func() *GL2 { value := any(gl); if value == nil { var zero *GL2; return zero }; return value.(*GL2) }())
+        *this = *NewJOGL11(gl, func() GL2 { value := any(gl); if value == nil { var zero GL2; return zero }; return value.(GL2) }())
     return this
 }
 
 
-func NewJOGL11_2(gl *GL, gl2 *GL2) *JOGL11 {
+func NewJOGL11_2(gl GL, gl2 GL2) *JOGL11 {
     this := &JOGL11{}
         this.JOGL10 = *NewJOGL10(gl, gl2)
         this.initFields()
@@ -91,12 +91,12 @@ func (this *JOGL11) GlBindBuffer(target int, buffer int) {
 }
 
 
-func (this *JOGL11) GlBufferData(target int, size int, data *Buffer, usage int) {
+func (this *JOGL11) GlBufferData_Java(target int, size int, data Buffer, usage int) {
         this.Gl11.GlBufferData(target, size, data, usage)
 }
 
 
-func (this *JOGL11) GlBufferSubData(target int, offset int, size int, data *Buffer) {
+func (this *JOGL11) GlBufferSubData_Java(target int, offset int, size int, data Buffer) {
         this.Gl11.GlBufferSubData(target, offset, size, data)
 }
 
@@ -152,7 +152,7 @@ func (this *JOGL11) GlDeleteBuffers(args ...any) {
             return
         }
     }
-    panic("No Java overload of JOGL11.glDeleteBuffers for the arguments")
+    this.JOGL10.GlDeleteBuffers(args...)
 }
 
 
@@ -182,7 +182,7 @@ func (this *JOGL11) GlGenBuffers(args ...any) {
             return
         }
     }
-    panic("No Java overload of JOGL11.glGenBuffers for the arguments")
+    this.JOGL10.GlGenBuffers(args...)
 }
 
 
@@ -207,7 +207,7 @@ func (this *JOGL11) GlGetBufferParameteriv(args ...any) {
             return
         }
     }
-    panic("No Java overload of JOGL11.glGetBufferParameteriv for the arguments")
+    this.JOGL10.GlGetBufferParameteriv(args...)
 }
 
 
@@ -257,7 +257,7 @@ func (this *JOGL11) GlGetFloatv(args ...any) {
             return
         }
     }
-    panic("No Java overload of JOGL11.glGetFloatv for the arguments")
+    this.JOGL10.GlGetFloatv(args...)
 }
 
 
@@ -357,7 +357,7 @@ func (this *JOGL11) GlGetTexParameterfv(args ...any) {
             return
         }
     }
-    panic("No Java overload of JOGL11.glGetTexParameterfv for the arguments")
+    this.JOGL10.GlGetTexParameterfv(args...)
 }
 
 
@@ -382,7 +382,7 @@ func (this *JOGL11) GlGetTexParameteriv(args ...any) {
             return
         }
     }
-    panic("No Java overload of JOGL11.glGetTexParameteriv for the arguments")
+    this.JOGL10.GlGetTexParameteriv(args...)
 }
 
 
@@ -492,7 +492,7 @@ func (this *JOGL11) GlTexParameterfv(args ...any) {
             return
         }
     }
-    panic("No Java overload of JOGL11.glTexParameterfv for the arguments")
+    this.JOGL10.GlTexParameterfv(args...)
 }
 
 
@@ -522,7 +522,7 @@ func (this *JOGL11) GlTexParameteriv(args ...any) {
             return
         }
     }
-    panic("No Java overload of JOGL11.glTexParameteriv for the arguments")
+    this.JOGL10.GlTexParameteriv(args...)
 }
 
 

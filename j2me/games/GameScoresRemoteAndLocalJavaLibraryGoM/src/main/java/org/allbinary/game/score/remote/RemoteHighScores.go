@@ -108,6 +108,7 @@ func RemoteHighScores_GetInstancePreload(abeClientInformation AbeClientInformati
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

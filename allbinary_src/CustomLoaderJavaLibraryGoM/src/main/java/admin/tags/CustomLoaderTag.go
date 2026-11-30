@@ -111,12 +111,12 @@ func (this *CustomLoaderTag) DoStartTag() int {
             tryControl1, tryResult1 = 1, CustomTagSupport_SKIP_BODY; return
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
                 this.LogUtil.PutF(this.CommonStrings.START, this, this.TagStrings.DO_START_TAG)
             }
             if this.Command != "" {
                 this.PropertiesHashMap = StdUtil_GetInstance().CreateHashMap()
-                if strings.Compare(this.Command, org_Allbinary.Globals.GLOBALS2.SET) == 0 {
+                if strings.Compare(this.Command, GLOBALS2_SET) == 0 {
                     this.SetCustomLoaderWebappPath()
                 }
             }
@@ -126,5 +126,6 @@ func (this *CustomLoaderTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

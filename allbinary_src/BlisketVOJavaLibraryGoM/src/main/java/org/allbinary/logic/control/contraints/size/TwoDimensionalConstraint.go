@@ -56,7 +56,7 @@ func (this *TwoDimensionalConstraint) initFields() {
 }
 
 
-func NewTwoDimensionalConstraint(node *Node) *TwoDimensionalConstraint {
+func NewTwoDimensionalConstraint(node Node) *TwoDimensionalConstraint {
     this := &TwoDimensionalConstraint{}
     this.initFields()
     return this

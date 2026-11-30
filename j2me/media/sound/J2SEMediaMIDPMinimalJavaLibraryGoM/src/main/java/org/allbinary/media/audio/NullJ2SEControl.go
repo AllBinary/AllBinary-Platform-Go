@@ -43,14 +43,14 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type NullJ2SEControl struct {
-    Control
+    SampledControl
 }
 
 
 
-func NewNullJ2SEControl(type_ *Type) *NullJ2SEControl {
+func NewNullJ2SEControl(type_ IType) *NullJ2SEControl {
     this := &NullJ2SEControl{}
-        this.Control = *NewControl(type_)
+        this.SampledControl = *NewSampledControl(type_)
     return this
 }
 

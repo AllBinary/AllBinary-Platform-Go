@@ -73,7 +73,7 @@ func (this *SmallInsert) AtBeginning(text string) bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().IDLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().IDLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "insertAtBeginning", e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -88,6 +88,7 @@ func (this *SmallInsert) AtBeginning(text string) bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -97,7 +98,7 @@ func (this *SmallInsert) After(text string, after string) bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().IDLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().IDLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "after", e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -122,6 +123,7 @@ func (this *SmallInsert) After(text string, after string) bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -131,7 +133,7 @@ func (this *SmallInsert) AtEnd(text string) bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().IDLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().IDLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "insertAtEnd", e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -146,5 +148,6 @@ func (this *SmallInsert) AtEnd(text string) bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

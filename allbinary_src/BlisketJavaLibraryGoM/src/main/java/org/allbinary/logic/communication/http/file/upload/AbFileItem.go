@@ -50,7 +50,7 @@ type AbFileItem struct {
     ByteArray []int8
 }
 
-// Implements *FileItem
+// Implements FileItem
 
 
 func (this *AbFileItem) initFields() {
@@ -79,7 +79,7 @@ func (this *AbFileItem) GetInputStream() IInputStream {
 
 
 func (this *AbFileItem) GetContentType() string {
-        return nil
+        return ""
 }
 
 
@@ -128,7 +128,7 @@ func (this *AbFileItem) GetString_2() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTPERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().HTTPERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "getString", e)
             }
             tryControl1, tryResult1 = 1, StringUtil_GetInstance().EMPTY_STRING; return
@@ -140,6 +140,7 @@ func (this *AbFileItem) GetString_2() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -191,6 +192,7 @@ func (this *AbFileItem) IsFormField() bool {
         } else {
             return true
         }
+    panic("unreachable")
 }
 
 
@@ -204,12 +206,12 @@ func (this *AbFileItem) GetOutputStream() IOutputStream {
 }
 
 
-func (this *AbFileItem) GetHeaders() *FileItemHeaders {
+func (this *AbFileItem) GetHeaders() FileItemHeaders {
         panic(errors.New(fmt.Sprint(this.CommonStrings.NOT_IMPLEMENTED)))
 }
 
 
-func (this *AbFileItem) SetHeaders(fih *FileItemHeaders) {
+func (this *AbFileItem) SetHeaders(fih FileItemHeaders) {
         panic(errors.New(fmt.Sprint(this.CommonStrings.NOT_IMPLEMENTED)))
 }
 

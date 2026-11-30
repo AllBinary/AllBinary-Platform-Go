@@ -52,12 +52,12 @@ func NewDemoCanvasProgressUtil() *DemoCanvasProgressUtil {
 }
 
 
-func DemoCanvasProgressUtil_ShowProgress(demoCanvas *DemoCanvas) {
+func DemoCanvasProgressUtil_ShowProgress(demoCanvas IDemoCanvas) {
         DemoCanvasProgressUtil_ShowProgressOptionallyInTheBackground(demoCanvas, false)
 }
 
 
-func DemoCanvasProgressUtil_ShowProgressOptionallyInTheBackground(demoCanvas *DemoCanvas, background bool) {
+func DemoCanvasProgressUtil_ShowProgressOptionallyInTheBackground(demoCanvas IDemoCanvas, background bool) {
         var progressCanvas IProgressCanvas = ProgressCanvasFactory_GetInstance(); _ = progressCanvas
         progressCanvas.StartBackground(background)
         var paintableArray []PaintableInterface = make([]PaintableInterface, 2); _ = paintableArray

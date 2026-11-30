@@ -106,7 +106,7 @@ func (this *OrderHistoryHelper) SetOrderStatus() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to set order status"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "setOrderStatus()", e)
             }
             tryControl1, tryResult1 = 1, error_ + "<br/>" + "Exception: " + fmt.Sprint(e) + "<br/>"; return
@@ -128,7 +128,7 @@ func (this *OrderHistoryHelper) SetOrderStatus() string {
                 orderHistoryEntityInterface.SetStatus(this.Id, this.NewStatus)
                 tryControl1, tryResult1 = 1, "Order " + this.Id + " has been cancelled.<br/>"; return
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "setOrderStatus()")
             }
             tryControl1, tryResult1 = 1, "Error Setting Order Status"; return
@@ -137,5 +137,6 @@ func (this *OrderHistoryHelper) SetOrderStatus() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

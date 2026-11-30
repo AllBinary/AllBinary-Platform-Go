@@ -60,7 +60,7 @@ func (this *DisplayInBrowserContraints) initFields() {
 }
 
 
-func NewDisplayInBrowserContraints(node *Node) *DisplayInBrowserContraints {
+func NewDisplayInBrowserContraints(node Node) *DisplayInBrowserContraints {
     this := &DisplayInBrowserContraints{}
     this.initFields()
     return this

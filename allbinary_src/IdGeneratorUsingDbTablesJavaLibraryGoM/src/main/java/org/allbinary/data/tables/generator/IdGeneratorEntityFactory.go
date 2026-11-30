@@ -71,5 +71,6 @@ func IdGeneratorEntityFactory_GetInstance() IdGeneratorEntityInterface {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

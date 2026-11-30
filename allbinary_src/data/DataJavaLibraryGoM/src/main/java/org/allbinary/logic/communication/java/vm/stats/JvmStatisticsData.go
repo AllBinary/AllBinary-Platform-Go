@@ -46,17 +46,17 @@ type JvmStatisticsData struct {
 }
 
 var JvmStatisticsData_JVM_STATISTICS string = "JVM_STATISTICS_"
-var JvmStatisticsData_NAME string = fmt.Sprint(JvmStatisticsData_JVM_STATISTICS) + "NAME"
-var JvmStatisticsData_TOTAL_MEMORY_BYTES string = fmt.Sprint(JvmStatisticsData_JVM_STATISTICS) + "TOTAL_MEMORY_BYTES"
-var JvmStatisticsData_TOTAL_MEMORY_KILOBYTES string = fmt.Sprint(JvmStatisticsData_JVM_STATISTICS) + "TOTAL_MEMORY_KILOBYTES"
-var JvmStatisticsData_TOTAL_MEMORY_MEGABYTES string = fmt.Sprint(JvmStatisticsData_JVM_STATISTICS) + "TOTAL_MEMORY_MEGABYTES"
-var JvmStatisticsData_FREE_MEMORY_BYTES string = fmt.Sprint(JvmStatisticsData_JVM_STATISTICS) + "FREE_MEMORY_BYTES"
-var JvmStatisticsData_FREE_MEMORY_KILOBYTES string = fmt.Sprint(JvmStatisticsData_JVM_STATISTICS) + "FREE_MEMORY_KILOBYTES"
-var JvmStatisticsData_FREE_MEMORY_MEGABYTES string = fmt.Sprint(JvmStatisticsData_JVM_STATISTICS) + "FREE_MEMORY_MEGABYTES"
-var JvmStatisticsData_MAX_MEMORY_BYTES string = fmt.Sprint(JvmStatisticsData_JVM_STATISTICS) + "MAX_MEMORY_BYTES"
-var JvmStatisticsData_MAX_MEMORY_KILOBYTES string = fmt.Sprint(JvmStatisticsData_JVM_STATISTICS) + "MAX_MEMORY_KILOBYTES"
-var JvmStatisticsData_MAX_MEMORY_MEGABYTES string = fmt.Sprint(JvmStatisticsData_JVM_STATISTICS) + "MAX_MEMORY_MEGABYTES"
-var JvmStatisticsData_NUMBER_OF_THREADS string = fmt.Sprint(JvmStatisticsData_JVM_STATISTICS) + "NUMBER_OF_THREADS"
+var JvmStatisticsData_NAME string = JvmStatisticsData_JVM_STATISTICS + "NAME"
+var JvmStatisticsData_TOTAL_MEMORY_BYTES string = JvmStatisticsData_JVM_STATISTICS + "TOTAL_MEMORY_BYTES"
+var JvmStatisticsData_TOTAL_MEMORY_KILOBYTES string = JvmStatisticsData_JVM_STATISTICS + "TOTAL_MEMORY_KILOBYTES"
+var JvmStatisticsData_TOTAL_MEMORY_MEGABYTES string = JvmStatisticsData_JVM_STATISTICS + "TOTAL_MEMORY_MEGABYTES"
+var JvmStatisticsData_FREE_MEMORY_BYTES string = JvmStatisticsData_JVM_STATISTICS + "FREE_MEMORY_BYTES"
+var JvmStatisticsData_FREE_MEMORY_KILOBYTES string = JvmStatisticsData_JVM_STATISTICS + "FREE_MEMORY_KILOBYTES"
+var JvmStatisticsData_FREE_MEMORY_MEGABYTES string = JvmStatisticsData_JVM_STATISTICS + "FREE_MEMORY_MEGABYTES"
+var JvmStatisticsData_MAX_MEMORY_BYTES string = JvmStatisticsData_JVM_STATISTICS + "MAX_MEMORY_BYTES"
+var JvmStatisticsData_MAX_MEMORY_KILOBYTES string = JvmStatisticsData_JVM_STATISTICS + "MAX_MEMORY_KILOBYTES"
+var JvmStatisticsData_MAX_MEMORY_MEGABYTES string = JvmStatisticsData_JVM_STATISTICS + "MAX_MEMORY_MEGABYTES"
+var JvmStatisticsData_NUMBER_OF_THREADS string = JvmStatisticsData_JVM_STATISTICS + "NUMBER_OF_THREADS"
 
 
 func NewJvmStatisticsData() *JvmStatisticsData {

@@ -44,7 +44,7 @@ var _ = unicode.IsDigit
 
 type CategoryFactoryInterface interface {
     GetRootInstance(args ...any) CategoryInterface
-    GetRootInstanceFromNode(node *Node) CategoryInterface
+    GetRootInstanceFromNode(node Node) CategoryInterface
     GetInstance(args ...any) CategoryInterface
 }
 

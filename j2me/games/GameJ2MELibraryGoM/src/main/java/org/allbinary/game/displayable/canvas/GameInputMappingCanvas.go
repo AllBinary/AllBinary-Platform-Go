@@ -45,7 +45,7 @@ var _ = unicode.IsDigit
 type GameInputMappingCanvas struct {
     GameCommandCanvas
     Paintable IProcessPaintable
-    HelpPaintable *InputMappingHelpPaintable
+    HelpPaintable IInputMappingHelpPaintable
     ColorFillPaintable IColorFillBasePaintable
     InputMapping IPersistentInputMapping
     NONE *GameKey
@@ -83,7 +83,7 @@ func NewGameInputMappingCanvas(abeClientInformation AbeClientInformationInterfac
             panic(errors.New(fmt.Sprint("Help Paintable Exception")))
         }
         this.AbeClientInformation = abeClientInformation
-        this.HelpPaintable = func() *InputMappingHelpPaintable { value := any(helpPaintable); if value == nil { var zero *InputMappingHelpPaintable; return zero }; return value.(*InputMappingHelpPaintable) }()
+        this.HelpPaintable = func() IInputMappingHelpPaintable { value := any(helpPaintable); if value == nil { var zero IInputMappingHelpPaintable; return zero }; return value.(IInputMappingHelpPaintable) }()
         this.InputMapping = PlatformInputMappingFactory_GetInstance().GetPersistentInputMappingInstance()
         this.Paintable = NewProcessPaintable()
         this.ColorFillPaintable = ColorFillPaintableFactory_GetInstance().GetInstance(allBinaryGameLayerManager.GetBackgroundBasicColor(), false)

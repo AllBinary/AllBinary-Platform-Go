@@ -45,7 +45,7 @@ var _ = unicode.IsDigit
 type JListSwingWorker struct {
     SwingWorker
     JList *JList
-    ListModel *ListModel
+    ListModel ListModel
 }
 
 
@@ -55,7 +55,7 @@ func (this *JListSwingWorker) initFields() {
 }
 
 
-func NewJListSwingWorker(jList *JList, listModel *ListModel) *JListSwingWorker {
+func NewJListSwingWorker(jList *JList, listModel ListModel) *JListSwingWorker {
     this := &JListSwingWorker{}
     this.SwingWorker = *NewSwingWorker()
     this.initFields()
@@ -85,12 +85,12 @@ func (this *JListSwingWorker) SetJList(jList *JList) {
 }
 
 
-func (this *JListSwingWorker) GetListModel() *ListModel {
+func (this *JListSwingWorker) GetListModel() ListModel {
         return this.ListModel
 }
 
 
-func (this *JListSwingWorker) SetListModel(listModel *ListModel) {
+func (this *JListSwingWorker) SetListModel(listModel ListModel) {
         this.ListModel = listModel
 }
 

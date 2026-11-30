@@ -64,8 +64,8 @@ func DomDocumentHelper_Init() {
 }
 
 
-func DomDocumentHelper_Create_1() *Document {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Document) {
+func DomDocumentHelper_Create_1() Document {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Document) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
@@ -75,17 +75,18 @@ func DomDocumentHelper_Create_1() *Document {
             }()
             var factory *DocumentBuilderFactory = DocumentBuilderFactory_NewInstance(); _ = factory
             var builder *DocumentBuilder = factory.NewDocumentBuilder(); _ = builder
-            var document *Document = builder.NewDocument(); _ = document
+            var document Document = builder.NewDocument(); _ = document
             tryControl1, tryResult1 = 1, document; return
             return
         }(); tryControl1 == 1 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 // Java overloads of DomDocumentHelper.create
-func DomDocumentHelper_Create(args ...any) *Document {
+func DomDocumentHelper_Create(args ...any) Document {
     for pass := 0; pass < 2; pass++ {
         if len(args) == 0 {
             return DomDocumentHelper_Create_1()
@@ -102,8 +103,8 @@ func DomDocumentHelper_Create(args ...any) *Document {
 
 
 // throws Exception
-func DomDocumentHelper_Create_2(inputStream IInputStream) *Document {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Document) {
+func DomDocumentHelper_Create_2(inputStream IInputStream) Document {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Document) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
@@ -113,19 +114,20 @@ func DomDocumentHelper_Create_2(inputStream IInputStream) *Document {
             }()
             var factory *DocumentBuilderFactory = DocumentBuilderFactory_NewInstance(); _ = factory
             var builder *DocumentBuilder = factory.NewDocumentBuilder(); _ = builder
-            var document *Document = builder.Parse(inputStream); _ = document
+            var document Document = builder.Parse(inputStream); _ = document
             tryControl1, tryResult1 = 1, document; return
             return
         }(); tryControl1 == 1 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
 // throws Exception
-func DomDocumentHelper_Create_3(xmlString string) *Document {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Document) {
+func DomDocumentHelper_Create_3(xmlString string) Document {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Document) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
@@ -135,12 +137,13 @@ func DomDocumentHelper_Create_3(xmlString string) *Document {
             }()
             var factory *DocumentBuilderFactory = DocumentBuilderFactory_NewInstance(); _ = factory
             var builder *DocumentBuilder = factory.NewDocumentBuilder(); _ = builder
-            var document *Document = builder.Parse(NewStringBufferInputStream(xmlString)); _ = document
+            var document Document = builder.Parse(NewStringBufferInputStream(xmlString)); _ = document
             tryControl1, tryResult1 = 1, document; return
             return
         }(); tryControl1 == 1 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

@@ -165,7 +165,7 @@
             <groupId>org.microemu</groupId>
             <artifactId>microemu-midpGo</artifactId>
             <!-- AllBinary Platform Version Start -->
-            <version>2.0.4</version>
+            <version>3.0.0-SNAPSHOT</version>
             <!-- AllBinary Platform Version End -->
             <optional>true</optional>
         </dependency>
@@ -200,7 +200,15 @@
                                         </copy>
                                     </sequential>
                                 </macrodef>
+                                <!-- GoWithIntegrationPomFixer: the integration MicroEmulator 3.0 and its workinggo classes instead of the 2.0.4 microemulator, the Android fork and J2MEOnlyJavaLibraryGoM -->
                                 <delete dir="${go.path}/src" quiet="true" />
+                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/3.0.0/microemulator/microemu-extensions/microemu-jsr-135-no-javaxGo/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/3.0.0/microemulator/microemu-javase/microemu-javase-nullGo/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/3.0.0/microemulator/microemu-cldcGo/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/3.0.0/microemulator/microemu-midpGo/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/3.0.0/microemulator/microemu-injectedGo/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/3.0.0/microemulator/microemu-javaseGo/src/main/java" />
+                                <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/3.0.0/microemulator/microemu-javase-swingGo/src/main/java" />
                                 <copygo dir="${go.runtime.source.path}" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/replace_these_stub_projects/communication/YourXmlRpcJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/security/SimpleCryptLibraryGoM/src/main/java" />
@@ -210,7 +218,6 @@
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/licensing/FileLicenseInitInfoJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/3.0.0/TempMIDPJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/licensing/ClientInfoLicensingJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/working_thirdpartygo/embedded/j2me/microemulator/2_0_4/microemu-cldc/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/3.0.0/microemulator/microemu-midp/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/logic/data/file/FileJ2SEJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/graphics/opengl/min3d/Min3dBaseJavaLibraryGoM/src/main/java" />
@@ -220,9 +227,6 @@
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/FormJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/FormValidationJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/hardware/BaseSystemJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/working_thirdpartygo/embedded/j2me/microemulator/2_0_4/microemu-midp/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/hardware/AndroidSystemJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/android/VirtualKeyboardJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/logic/BasePreloaderFileJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/AllBinary-Platform-Integrationgo/embedded/j2me/microemulator/custom/MicroEmulatorCustomJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/OpenGLESFileConfigurationJavaLibraryGoM/src/main/java" />
@@ -241,8 +245,6 @@
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/replace_these_stub_projects/security/YourSecurityJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/business/advertisement/AllBinaryAdvertisementClientJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/FormBaseJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/working_thirdpartygo/embedded/j2me/microemulator/2_0_4/microemu-injected/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/working_thirdpartygo/embedded/j2me/microemulator/2_0_4/microemu-javase/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/logic/data/file/FileJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/lib/BaseMathLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/LogNoPlatformJavaLibraryGoM/src/main/java" />
@@ -258,12 +260,8 @@
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/replace_these_stub_projects/allbinary_src/NoneOnlyJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/licensing/ClientInfoBaseJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/J2SEExceptionLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/AndroidResourceLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workgo/j2me/android/AndroidToNullLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/OpenGLESJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/logic/BasePreloaderJ2MEJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/working_thirdpartygo/embedded/j2me/microemulator/allbinary_custom_android_version/microemulator/microemu-cldc/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/working_thirdpartygo/embedded/j2me/microemulator/allbinary_custom_android_version/microemulator/microemu-extensions/microemu-jsr-135/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/sound/SoundJ2MELibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/OpenGLESNullImageJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/MediaDataGoM/src/main/java" />
@@ -307,14 +305,12 @@
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/GameConfigurationJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/animation/AnimationLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/lib/TrigJ2MELibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/working_thirdpartygo/embedded/j2me/microemulator/2_0_4/microemu-javase-swing/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/PCResourceLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/statistics/ApplicationStatisticsJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/ImageCacheBaseJ2MEJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/J2MEUtilJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/DebugJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/GameResourceNoneJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/replace_these_stub_projects/allbinary_src/J2MEOnlyJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/J2MEForJ2MEJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/PreGameJ2MEJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/J2MEColorJavaLibraryGoM/src/main/java" />
@@ -331,7 +327,6 @@
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/LogGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/LogJ2MEJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/TempBaseJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/working_thirdpartygo/embedded/j2me/microemulator/allbinary_custom_android_version/microemulator/microemu-midp/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/animation/sprite/AllBinarySpriteAnimationJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/games/GameJ2MELibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/allbinary_src/cache/AllBinaryCacheLibraryGoM/src/main/java" />
@@ -339,7 +334,6 @@
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/VectorJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/animation/image/AllBinaryImageAnimationJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/animation/RotationAnimationJavaLibraryGoM/src/main/java" />
-                                <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/animation/image/ImageJ2SEJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/j2me/media/graphics/ImageCacheJ2MEJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/OpenGLNoneOtherJavaLibraryGoM/src/main/java" />
                                 <copygo dir="G:/mnt/bc/mydev/workinggo/graphics/opengl/OpenGLNoneJavaLibraryGoM/src/main/java" />

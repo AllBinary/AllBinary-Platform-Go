@@ -54,7 +54,7 @@ func NewProfileActionScriptInputFactory() *ProfileActionScriptInputFactory {
 
 
 // throws Exception
-func ProfileActionScriptInputFactory_GetInstance(node *Node) ProfileActionScriptInputInterface {
+func ProfileActionScriptInputFactory_GetInstance(node Node) ProfileActionScriptInputInterface {
         var profileActionScriptInputInterface ProfileActionScriptInputInterface = nil; _ = profileActionScriptInputInterface
         if DomSearchHelper_GetNodeNoThrow(KeyboardActionScriptInputData_NAME, node.GetChildNodes()) != nil {
             profileActionScriptInputInterface = NewKeyboardActionScriptInput(node)

@@ -91,7 +91,7 @@ func (this *LogUtil) PutFS(specialMessage string, string_ string, functionName s
 
 func (this *LogUtil) Put(specialMessage string, anyType any, functionName string, exception any) {
         var className string = this.LABEL; _ = className
-        className = fmt.Sprint(NewStringMaker().Append(reflect.TypeOf(anyType).String()).Append(this.CommonSeps.COLON).Append(strconv.FormatInt(int64(TsUtil_GetInstance().HashCode(anyType)), 16)))
+        className = fmt.Sprint(NewStringMaker().Append(Java_ClassName(reflect.TypeOf(anyType))).Append(this.CommonSeps.COLON).Append(strconv.FormatInt(int64(TsUtil_GetInstance().HashCode(anyType)), 16)))
         var message string = this.LogFormatUtil.Get(className, functionName, specialMessage, exception); _ = message
         android_Util.Log.I(this.LABEL, message)
 }

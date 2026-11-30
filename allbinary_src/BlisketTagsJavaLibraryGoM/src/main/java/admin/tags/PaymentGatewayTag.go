@@ -84,6 +84,7 @@ func (this *PaymentGatewayTag) Process() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -99,12 +100,12 @@ func (this *PaymentGatewayTag) DoStartTag() int {
                 }
             }()
             if this.IsEnabled() {
-                if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0 || strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.AUTHORIZEORDERANDEVALBODY) == 0 || strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0 {
+                if strings.Compare(this.GetCommand(), GLOBALS2_AUTHORIZEORDEREVALBODYONERROR) == 0 || strings.Compare(this.GetCommand(), GLOBALS2_AUTHORIZEORDERANDEVALBODY) == 0 || strings.Compare(this.GetCommand(), GLOBALS2_AUTHORIZEFORMEVALBODYONERROR) == 0 {
                     var output string = this.Process(); _ = output
                     {
                         this.PageContext.GetOut().Print(output + "<br />")
                     }
-                    if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0 {
+                    if strings.Compare(this.GetCommand(), GLOBALS2_AUTHORIZEORDEREVALBODYONERROR) == 0 {
                         tryControl1, tryResult1 = 1, this.SKIP_BODY; return
                     } else {
                         tryControl1, tryResult1 = 1, this.EVAL_BODY_INCLUDE; return
@@ -119,5 +120,6 @@ func (this *PaymentGatewayTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

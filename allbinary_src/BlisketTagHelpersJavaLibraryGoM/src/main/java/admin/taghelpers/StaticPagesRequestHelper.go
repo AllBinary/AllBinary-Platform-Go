@@ -89,12 +89,12 @@ func (this *StaticPagesRequestHelper) Email() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGINGERROR) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "email", e)
             }
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
                 this.LogUtil.PutF("Generated Static Pages Notification Email", this, "email")
             }
             var storeFrontInterface StoreFrontInterface = StoreFrontFactory_GetInstance(this.StoreName); _ = storeFrontInterface
@@ -122,7 +122,7 @@ func (this *StaticPagesRequestHelper) GenerateStaticPages() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to generate staticpages table"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "generateStaticPages()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -132,7 +132,7 @@ func (this *StaticPagesRequestHelper) GenerateStaticPages() string {
             var searchRequest *SearchRequest = NewSearchRequest(nil, this.SearchParams, this.XslFile, contentType, this.GetPropertiesHashMap(), this.GetPageContext()); _ = searchRequest
             var success string = ProductListingFactory_GetInstance(searchRequest).GenerateAll(this.StoreName); _ = success
             this.Email()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "generateStaticPages()")
             }
             tryControl1, tryResult1 = 1, success; return
@@ -141,6 +141,7 @@ func (this *StaticPagesRequestHelper) GenerateStaticPages() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -151,7 +152,7 @@ func (this *StaticPagesRequestHelper) MakePublic() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to makePublic"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "makePublic()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -159,10 +160,10 @@ func (this *StaticPagesRequestHelper) MakePublic() string {
             }()
             var storeFrontInterface StoreFrontInterface = StoreFrontFactory_GetInstance(this.StoreName); _ = storeFrontInterface
             var fromAbPath IAbPath = NewAbPath(storeFrontInterface.GetTestHtmlPath() + storeFrontInterface.GetStaticPath(), StringUtil_GetInstance().EMPTY_STRING); _ = fromAbPath
-            var toAbPath IAbPath = NewAbPath(URLGLOBALS_GetWebappPath() + storeFrontInterface.GetName() + fmt.Sprint(AbPathData_GetInstance().SEPARATOR) + storeFrontInterface.GetStaticPath(), StringUtil_GetInstance().EMPTY_STRING); _ = toAbPath
+            var toAbPath IAbPath = NewAbPath(URLGLOBALS_GetWebappPath() + storeFrontInterface.GetName() + AbPathData_GetInstance().SEPARATOR + storeFrontInterface.GetStaticPath(), StringUtil_GetInstance().EMPTY_STRING); _ = toAbPath
             FileUtil_GetInstance().Copy(fromAbPath, toAbPath)
             var success string = "Made Public"; _ = success
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGS) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGS) {
                 this.LogUtil.PutF(success, this, "makePublic()")
             }
             tryControl1, tryResult1 = 1, success; return
@@ -171,5 +172,6 @@ func (this *StaticPagesRequestHelper) MakePublic() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

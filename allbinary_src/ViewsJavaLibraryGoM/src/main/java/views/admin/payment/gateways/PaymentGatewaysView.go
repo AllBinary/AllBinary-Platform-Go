@@ -67,26 +67,26 @@ func NewPaymentGatewaysView(transformInfoInterface TransformInfoInterface, gatew
 
 
 // throws Exception
-func (this *PaymentGatewaysView) ToXmlNode(document *Document) *Node {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Node) {
+func (this *PaymentGatewaysView) ToXmlNode(document Document) Node {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Node) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().XSLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().XSLLOGGINGERROR) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "toXmlNode", e)
             }
             panic(e)
                 }
             }()
             var storeName string = this.GetTransformInfoInterface().GetStoreName(); _ = storeName
-            var paymentGatewaysNode *Node = document.CreateElement(PaymentGatewaysData_NAME); _ = paymentGatewaysNode
+            var paymentGatewaysNode Node = document.CreateElement(PaymentGatewaysData_NAME); _ = paymentGatewaysNode
             var size int = this.PaymentGatewayVector.Size(); _ = size
             for index := int(0); index < size; index++ {
                 var paymentType *BasicPaymentType = func() *BasicPaymentType { value := any(this.PaymentGatewayVector.Get(index)); if value == nil { var zero *BasicPaymentType; return zero }; return value.(*BasicPaymentType) }(); _ = paymentType
                 var hashMap *HashMap = paymentType.ToHashMap(); _ = hashMap
                 hashMap.Put(EntryData_GetInstance().DEFAULT, PaymentTypeUtil_GetInstance().GetDefault(storeName).GetBasicPaymentType().GetName())
-                var paymentGatewayNode *Node = ModDomHelper_CreateNodeWithValueNodes(document, fmt.Sprint(PaymentGatewayData_NAME), hashMap); _ = paymentGatewayNode
+                var paymentGatewayNode Node = ModDomHelper_CreateNodeWithValueNodes(document, fmt.Sprint(PaymentGatewayData_NAME), hashMap); _ = paymentGatewayNode
                 paymentGatewaysNode.AppendChild(paymentGatewayNode)
             }
             tryControl1, tryResult1 = 1, paymentGatewaysNode; return
@@ -95,6 +95,7 @@ func (this *PaymentGatewaysView) ToXmlNode(document *Document) *Node {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -110,7 +111,7 @@ func (this *PaymentGatewaysView) View() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to view payment gateways"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -123,5 +124,6 @@ func (this *PaymentGatewaysView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

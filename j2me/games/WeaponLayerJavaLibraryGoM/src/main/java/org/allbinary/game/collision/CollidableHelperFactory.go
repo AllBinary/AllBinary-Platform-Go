@@ -58,5 +58,6 @@ func CollidableHelperFactory_GetInstance() ICollisionHelper {
         } else {
             return NewSourceCollisionHelper(AllBinaryLayer_NULL_ALLBINARY_LAYER)
         }
+    panic("unreachable")
 }
 

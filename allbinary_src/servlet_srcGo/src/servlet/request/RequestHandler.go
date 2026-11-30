@@ -77,7 +77,7 @@ func (this *RequestHandler) ProcessRequest(request *HttpServletRequest, response
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SERVLETERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SERVLETERROR) {
                 this.LogUtil.Put("Servlet LicensingException", this, "processRequest()", e)
             }
             response.SendRedirect(this.Abcs.Globals.URLGLOBALS.LICENSEERRORPAGE)

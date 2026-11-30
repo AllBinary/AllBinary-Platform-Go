@@ -70,7 +70,7 @@ func NewHttpContextView(transformInfoInterface TransformInfoInterface) *HttpCont
     this := &HttpContextView{}
         this.HttpComponentView = *NewHttpComponentView(transformInfoInterface)
         this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("View Name: " + transformInfoInterface.GetName(), this, this.CommonStrings.CONSTRUCTOR)
         }
         this.SetTransformDocumentInterface(TransformHttpRequestDocumentFactory_GetInstance(this.GetPageContext(), this.GetWeblisketSession()))
@@ -85,7 +85,7 @@ func (this *HttpContextView) View() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view", e)
             }
             panic(e)
@@ -100,5 +100,6 @@ func (this *HttpContextView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

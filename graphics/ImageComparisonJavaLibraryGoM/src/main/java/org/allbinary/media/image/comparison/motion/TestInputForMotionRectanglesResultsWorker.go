@@ -152,7 +152,7 @@ func (this *TestInputForMotionRectanglesResultsWorker) Run() {
             }
             this.Index++
             this.GetMotionRectanglesVector().Remove(motionRectangles)
-            this.LogUtil.PutF(CommonLabels_GetInstance().ELAPSED + timeHelper.GetElapsedTNT(), this, this.CommonStrings.RUN)
+            this.LogUtil.PutF(CommonLabels_GetInstance().ELAPSED + fmt.Sprint(timeHelper.GetElapsedTNT()), this, this.CommonStrings.RUN)
             this.LogUtil.PutF(this.CommonStrings.END, this, this.CommonStrings.RUN)
             return
         }(); tryControl1 == 1 {

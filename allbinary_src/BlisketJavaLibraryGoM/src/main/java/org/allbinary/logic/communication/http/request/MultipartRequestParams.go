@@ -98,7 +98,7 @@ func (this *MultipartRequestParams) ProcessMultipartRequest(request *HttpServlet
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTPREQUEST) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().HTTPREQUEST) {
                 this.LogUtil.PutF("Using Normal RequestParams", this, "processMultipartRequest()")
             }
             this.RequestParams.SetMap(request.GetParameterMap())
@@ -107,13 +107,13 @@ func (this *MultipartRequestParams) ProcessMultipartRequest(request *HttpServlet
             var specialRequest *HashMap = StdUtil_GetInstance().CreateHashMap(); _ = specialRequest
             var multipartRequestList List = AbFileUploadFactory_GetInstance().GetFileItemStreamList(request); _ = multipartRequestList
             if multipartRequestList != nil {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTPREQUEST) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().HTTPREQUEST) {
                     this.LogUtil.PutF("FileItem List Size: " + fmt.Sprint(multipartRequestList.Size()), this, "processMultipartRequest()")
                 }
                 var fileItemArray []any = multipartRequestList.ToArray(); _ = fileItemArray
                 var size int = len(fileItemArray); _ = size
                 for index := int(0); index < size; index++ {
-                    var fileItem *FileItem = func() *FileItem { value := any(fileItemArray[index]); if value == nil { var zero *FileItem; return zero }; return value.(*FileItem) }(); _ = fileItem
+                    var fileItem FileItem = func() FileItem { value := any(fileItemArray[index]); if value == nil { var zero FileItem; return zero }; return value.(FileItem) }(); _ = fileItem
                     var name string = fileItem.GetName(); _ = name
                     if StringValidationUtil_GetInstance().IsEmpty(name) {
                         specialRequest.Put(fileItem.GetFieldName(), fileItem.GetString())
@@ -121,7 +121,7 @@ func (this *MultipartRequestParams) ProcessMultipartRequest(request *HttpServlet
                         specialRequest.Put(fileItem.GetFieldName(), fileItem)
                     }
                 }
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().HTTPREQUEST) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().HTTPREQUEST) {
                     this.LogUtil.PutF("Special Request Data: " + fmt.Sprint(specialRequest), this, "processMultipartRequest()")
                 }
                 this.SetSpecial()
@@ -141,5 +141,6 @@ func (this *MultipartRequestParams) ToHashMap() *HashMap {
         } else {
             return this.RequestParams.ToHashMap()
         }
+    panic("unreachable")
 }
 

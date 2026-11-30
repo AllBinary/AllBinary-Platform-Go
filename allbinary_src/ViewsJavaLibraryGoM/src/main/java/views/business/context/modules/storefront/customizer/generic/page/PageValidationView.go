@@ -59,7 +59,7 @@ func NewPageValidationView(transformInfoInterface TransformInfoInterface) *PageV
     this := &PageValidationView{}
         this.PageView = *NewPageView(transformInfoInterface)
         this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("View Name: " + transformInfoInterface.GetName(), this, "PageViewValidation()")
         }
     return this
@@ -72,27 +72,27 @@ func (this *PageValidationView) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to validate", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
             var isValid bool = true; _ = isValid
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.IS_VALID)
             }
             var transformInfoEntityInterface *TransformInfoEntity = TransformInfoEntityBuilder_GetInstance(); _ = transformInfoEntityInterface
             var pageObjectConfigInterface TransformInfoObjectConfigInterface = this.GetTransformInfoInterface().GetObjectConfigInterface(); _ = pageObjectConfigInterface
             var allViewsToBeModifiedVector IBasicArrayList = pageObjectConfigInterface.GetGroupTransforms(); _ = allViewsToBeModifiedVector
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("Views To Be Modified: " + fmt.Sprint(allViewsToBeModifiedVector.Size()), this, "get(transformInfoInterface)")
             }
             var size int = allViewsToBeModifiedVector.Size(); _ = size
             for index := int(0); index < size; index++ {
                 var transformInfoInterface ITransformInfo = func() ITransformInfo { value := any(allViewsToBeModifiedVector.Get(index)); if value == nil { var zero ITransformInfo; return zero }; return value.(ITransformInfo) }(); _ = transformInfoInterface
                 var viewNameOfViewToBeModified string = transformInfoInterface.GetName(); _ = viewNameOfViewToBeModified
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                     stringBuffer.Append(this.GetTransformInfoInterface().GetName())
                     stringBuffer.Append(" is modifying view: ")
@@ -101,7 +101,7 @@ func (this *PageValidationView) IsValid() bool {
                 }
                 var httpTransformInfoInterface TransformInfoHttpInterface = func() TransformInfoHttpInterface { value := any(this.GetTransformInfoInterface()); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }(); _ = httpTransformInfoInterface
                 var specifiedTransformInfoInterface TransformInfoInterface = transformInfoEntityInterface.Get(viewNameOfViewToBeModified, httpTransformInfoInterface.GetPropertiesHashMap(), httpTransformInfoInterface.GetPageContext()); _ = specifiedTransformInfoInterface
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                     stringBuffer.Append(this.GetTransformInfoInterface().GetName())
                     stringBuffer.Append(" is adding data to view: ")
@@ -120,10 +120,10 @@ func (this *PageValidationView) IsValid() bool {
                     isValid = false
                 }
                 if isValid == true {
-                    var document *Document = DomDocumentHelper_Create(); _ = document
+                    var document Document = DomDocumentHelper_Create(); _ = document
                     document.AppendChild(pageValidation.ToXmlNode(document))
                     var documentString string = XmlDocumentHelper_ToString(document); _ = documentString
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                    if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
                         stringBuffer.Append(viewNameOfViewToBeModified)
                         stringBuffer.Append(" is changing data in ")
@@ -141,6 +141,7 @@ func (this *PageValidationView) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -150,7 +151,7 @@ func (this *PageValidationView) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to generate validation error info", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "An auto generated page name was invalid."; return
@@ -186,15 +187,16 @@ func (this *PageValidationView) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *PageValidationView) ToValidationInfoDoc() *Document {
+func (this *PageValidationView) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *PageValidationView) ToValidationInfoNode(document *Document) *Node {
+func (this *PageValidationView) ToValidationInfoNode(document Document) Node {
         return nil
 }
 

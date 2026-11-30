@@ -59,19 +59,23 @@ func (this *ShapeTypeFactory) initFields() {
     this.KEY_CIRCLE = "circle"
     this.KEY_RECTANGLE = "rectangle"
     this.KEY_RECT = "rect"
-    this.LINE = NewShapeType(this.KEY_LINE)
-    this.CIRCLE = NewShapeType(this.KEY_CIRCLE)
-    this.RECTANGLE = NewShapeType(this.KEY_RECTANGLE)
-}
-
-func NewShapeTypeFactory() *ShapeTypeFactory {
-    this := &ShapeTypeFactory{}
-    this.initFields()
-    return this
+    
+    
+    
 }
 
 
 func ShapeTypeFactory_GetInstance() *ShapeTypeFactory {
         return ShapeTypeFactory_Instance
+}
+
+
+func NewShapeTypeFactory() *ShapeTypeFactory {
+    this := &ShapeTypeFactory{}
+    this.initFields()
+        this.LINE = NewShapeType(this.KEY_LINE)
+        this.CIRCLE = NewShapeType(this.KEY_CIRCLE)
+        this.RECTANGLE = NewShapeType(this.KEY_RECTANGLE)
+    return this
 }
 

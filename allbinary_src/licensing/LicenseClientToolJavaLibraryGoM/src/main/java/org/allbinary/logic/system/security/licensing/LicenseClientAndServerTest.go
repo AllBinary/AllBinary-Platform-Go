@@ -62,7 +62,7 @@ func NewLicenseClientAndServerTest(options []string) *LicenseClientAndServerTest
             this.Vector.Add(options[index])
         }
         if len(options) < 2 {
-            var file *File = NewFile(fmt.Sprint(PrintLicenseInitInfo_PATH) + "testlicenseservers.txt"); _ = file
+            var file *File = NewFile(PrintLicenseInitInfo_PATH + "testlicenseservers.txt"); _ = file
             var reader *FileReader = NewFileReader(file); _ = reader
             var lineNumberReader *LineNumberReader = NewLineNumberReader(reader); _ = lineNumberReader
             for lineNumberReader.Ready() {

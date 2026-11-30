@@ -58,7 +58,7 @@ func (this *InitInfo) initFields() {
     this.TESTING = "TESTING"
     this.MAINPATH = "MAINPATH"
     this.TESTHTMLPATH = "TESTHTMLPATH"
-    this.Testing = nil
+    this.Testing = ""
     this.MainPath = nil
     this.TestHtmlPath = nil
     this.HasRead = false
@@ -163,7 +163,7 @@ func (this *InitInfo) Get() {
             tryControl1 = 1; return
                 }
             }()
-            this.Testing = nil
+            this.Testing = ""
             this.MainPath = nil
             this.TestHtmlPath = nil
             var initInfoEntity *InitInfoEntity = NewInitInfoEntity(); _ = initInfoEntity
@@ -224,6 +224,7 @@ func (this *InitInfo) IsTesting() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -238,8 +239,9 @@ func (this *InitInfo) GetTestHtmlPath() string {
         if this.TestHtmlPath != nil {
             return fmt.Sprint(this.TestHtmlPath)
         } else {
-            return nil
+            return ""
         }
+    panic("unreachable")
 }
 
 
@@ -248,8 +250,9 @@ func (this *InitInfo) GetMainPath() string {
         if this.MainPath != nil {
             return fmt.Sprint(this.MainPath)
         } else {
-            return nil
+            return ""
         }
+    panic("unreachable")
 }
 
 

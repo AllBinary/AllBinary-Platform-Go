@@ -54,7 +54,7 @@ type UsersView struct {
 type IUsersView interface {
     IHttpStoreComponentView
     UsersView_() *UsersView
-    ToXmlNode(document *Document) *Node
+    ToXmlNode(document Document) Node
     AddDomNodeInterfaces()
     View() string
 }
@@ -78,24 +78,24 @@ func NewUsersView(transformInfoInterface TransformInfoInterface) *UsersView {
 }
 
 
-func (this *UsersView) ToXmlNode(document *Document) *Node {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Node) {
+func (this *UsersView) ToXmlNode(document Document) Node {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Node) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().XSLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().XSLLOGGINGERROR) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "toXmlNode", e)
             }
             tryControl1, tryResult1 = 1, nil; return
                 }
             }()
-            var usersNode *Node = document.CreateElement(UsersData_NAME); _ = usersNode
+            var usersNode Node = document.CreateElement(UsersData_NAME); _ = usersNode
             var size int = this.UserVector.Size(); _ = size
             for index := int(0); index < size; index++ {
                 var userInterface IUser = func() IUser { value := any(this.UserVector.Get(index)); if value == nil { var zero IUser; return zero }; return value.(IUser) }(); _ = userInterface
                 if userInterface != nil {
-                    var node *Node = NewUserDomNode(userInterface).ToXmlNode(document); _ = node
+                    var node Node = NewUserDomNode(userInterface).ToXmlNode(document); _ = node
                     usersNode.AppendChild(node)
                 } else {
                     this.LogUtil.PutF("UserHelper", this, "toXmlNode")
@@ -107,6 +107,7 @@ func (this *UsersView) ToXmlNode(document *Document) *Node {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -122,7 +123,7 @@ func (this *UsersView) View() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             panic(e)
@@ -135,5 +136,6 @@ func (this *UsersView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

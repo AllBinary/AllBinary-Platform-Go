@@ -75,5 +75,6 @@ func (this *AbIOSystem) IsType(type_ string) bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 

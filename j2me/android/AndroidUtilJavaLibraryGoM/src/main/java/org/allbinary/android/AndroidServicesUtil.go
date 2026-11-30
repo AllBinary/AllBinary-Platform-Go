@@ -80,7 +80,7 @@ func (this *AndroidServicesUtil) IsServiceRunning(name string) bool {
         var serviceName string; _ = serviceName
         var size int = runningServicesList.Size(); _ = size
         for index := int(0); index < size; index++ {
-            runningServiceInfo = runningServicesList.Get(index)
+            runningServiceInfo = Java_Arg[*RunningServiceInfo](runningServicesList.Get(index))
             serviceComponent = runningServiceInfo.Service
             serviceName = fmt.Sprint(serviceComponent)
             if strings.Index(serviceName, string(name)) >= 0 {

@@ -72,7 +72,7 @@ func (this *AddValidationView) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to validate", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -84,6 +84,7 @@ func (this *AddValidationView) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -93,7 +94,7 @@ func (this *AddValidationView) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to generate validation error info", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Getting Validation Info"; return
@@ -101,7 +102,7 @@ func (this *AddValidationView) ValidationInfo() string {
             }()
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             if WorkFlowEntityFactory_GetInstance().Create2().Get(this.WorkFlowInterface.GetName(), this.GetTransformInfoInterface().GetStoreName()).(WorkFlowInterface) != nil {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     this.LogUtil.PutF("Workflow already exist", this, "validationInfo()")
                 }
                 stringBuffer.Append("The WorkFlow name you selected is already in use.<br/>  Please select another Name.<br />")
@@ -112,15 +113,16 @@ func (this *AddValidationView) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *AddValidationView) ToValidationInfoDoc() *Document {
+func (this *AddValidationView) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *AddValidationView) ToValidationInfoNode(document *Document) *Node {
+func (this *AddValidationView) ToValidationInfoNode(document Document) Node {
         return nil
 }
 

@@ -87,6 +87,7 @@ func (this *HitPointGameObject) IsMoreThan(aFloat float32) bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

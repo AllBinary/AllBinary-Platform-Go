@@ -116,7 +116,7 @@ func (this *ImageComparisonSearchWorker) Run() {
             var latestBufferedImage *BufferedImage = imageComparisonInfo.GetBufferedImages()[1]; _ = latestBufferedImage
             this.ImageComparisonInfoVector.Remove(imageComparisonInfo)
             this.Index++
-            this.LogUtil.PutF(CommonLabels_GetInstance().ELAPSED + timeHelper.GetElapsedTNT(), this, this.CommonStrings.RUN)
+            this.LogUtil.PutF(CommonLabels_GetInstance().ELAPSED + fmt.Sprint(timeHelper.GetElapsedTNT()), this, this.CommonStrings.RUN)
             this.SetRunning(false)
             this.LogUtil.PutF(this.CommonStrings.END, this, this.CommonStrings.RUN)
             return

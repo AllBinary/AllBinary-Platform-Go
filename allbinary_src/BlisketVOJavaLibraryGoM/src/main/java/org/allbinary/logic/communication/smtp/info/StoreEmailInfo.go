@@ -59,7 +59,7 @@ func NewStoreEmailInfo(storeFrontInterface StoreFrontInterface, subject string, 
     this := &StoreEmailInfo{}
         this.BasicEmailInfo = *NewBasicEmailInfo(subject, textBody)
         this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
             this.LogUtil.PutF(commonStrings.START, this, commonStrings.CONSTRUCTOR)
         }

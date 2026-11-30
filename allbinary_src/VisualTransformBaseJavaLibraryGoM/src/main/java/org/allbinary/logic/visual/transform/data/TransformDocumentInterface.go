@@ -43,8 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type TransformDocumentInterface interface {
-    GetBaseNode() *Node
-    GetDoc() *Document
+    GetBaseNode() Node
+    GetDoc() Document
 }
 
 

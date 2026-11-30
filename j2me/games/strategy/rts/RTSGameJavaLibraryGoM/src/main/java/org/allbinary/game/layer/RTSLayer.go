@@ -396,6 +396,7 @@ func (this *RTSLayer) IsCompleted() bool {
         } else {
             return true
         }
+    panic("unreachable")
 }
 
 
@@ -437,6 +438,7 @@ func (this *RTSLayer) IsUpgradeable() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 
@@ -446,6 +448,7 @@ func (this *RTSLayer) IsDowngradeable() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

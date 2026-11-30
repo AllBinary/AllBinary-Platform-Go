@@ -70,9 +70,9 @@ func (this *StoreFrontTag) DoStartTag() int {
                 if strings.Compare(this.GetCommand(), this.CommonStrings.INSERT) == 0 {
                     this.SetName("Add Validation StoreFront View")
                     this.SetObjectFile("views.admin.storefront.AddValidationStoreFrontView")
-                } else if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.VIEW) == 0 {
+                } else if strings.Compare(this.GetCommand(), GLOBALS2_VIEW) == 0 {
                     panic(errors.New(fmt.Sprint("View not implemented")))
-                } else if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.EDIT) == 0 {
+                } else if strings.Compare(this.GetCommand(), GLOBALS2_EDIT) == 0 {
                     this.SetName("Edit Validation StoreFront View")
                     this.SetObjectFile("views.admin.storefront.EditValidationStoreFrontView")
                 } else if strings.Compare(this.GetCommand(), this.CommonStrings.UPDATE) == 0 {
@@ -81,9 +81,9 @@ func (this *StoreFrontTag) DoStartTag() int {
                 } else if strings.Compare(this.GetCommand(), this.CommonStrings.DELETE) == 0 {
                     this.SetName("Delete Validation StoreFront View")
                     this.SetObjectFile("views.admin.storefront.DeleteValidationStoreFrontView")
-                } else if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.BACKUP) == 0 {
+                } else if strings.Compare(this.GetCommand(), GLOBALS2_BACKUP) == 0 {
                     panic(errors.New(fmt.Sprint("View not implemented")))
-                } else if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.RESTORE) == 0 {
+                } else if strings.Compare(this.GetCommand(), GLOBALS2_RESTORE) == 0 {
                     panic(errors.New(fmt.Sprint("View not implemented")))
                 } else if strings.Compare(this.GetCommand(), this.CommonStrings.DROP) == 0 {
                     panic(errors.New(fmt.Sprint("View not implemented")))
@@ -100,5 +100,6 @@ func (this *StoreFrontTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

@@ -79,20 +79,20 @@ func (this *UserTag) DoStartTag() int {
                 }
             }()
             if this.GetCommand() != "" {
-                if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.EDIT + org_Allbinary.Globals.GLOBALS2.EDIT) == 0 {
+                if strings.Compare(this.GetCommand(), GLOBALS2_EDIT + GLOBALS2_EDIT) == 0 {
                     this.SetName("Edit Session Validation User View - i.e. User Profile Edit")
                     this.SetObjectFile("views.generic.user.EditValidationView")
                 }
-                if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.NEW) == 0 {
+                if strings.Compare(this.GetCommand(), GLOBALS2_NEW) == 0 {
                     this.SetName("New User View")
                     this.SetObjectFile("views.generic.user.NewUserView")
                 } else if strings.Compare(this.GetCommand(), this.CommonStrings.INSERT) == 0 {
                     this.SetName("Add Validation User View")
                     this.SetObjectFile("views.generic.user.AddValidationUserView")
-                } else if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.VIEW) == 0 {
+                } else if strings.Compare(this.GetCommand(), GLOBALS2_VIEW) == 0 {
                     this.SetName("Validation User View")
                     this.SetObjectFile("views.generic.user.ViewValidationUserView")
-                } else if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.EDIT) == 0 {
+                } else if strings.Compare(this.GetCommand(), GLOBALS2_EDIT) == 0 {
                     this.SetName("Validation User View")
                     this.SetObjectFile("views.generic.user.EditValidationUserView")
                 } else if strings.Compare(this.GetCommand(), this.CommonStrings.UPDATE) == 0 {
@@ -101,9 +101,9 @@ func (this *UserTag) DoStartTag() int {
                 } else if strings.Compare(this.GetCommand(), this.CommonStrings.DELETE) == 0 {
                     this.SetName("Delete Validation User View")
                     this.SetObjectFile("views.generic.user.DeleteValidationUserView")
-                } else if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.BACKUP) == 0 {
+                } else if strings.Compare(this.GetCommand(), GLOBALS2_BACKUP) == 0 {
                     panic(errors.New(fmt.Sprint("View not implemented")))
-                } else if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.RESTORE) == 0 {
+                } else if strings.Compare(this.GetCommand(), GLOBALS2_RESTORE) == 0 {
                     panic(errors.New(fmt.Sprint("View not implemented")))
                 } else if strings.Compare(this.GetCommand(), this.CommonStrings.DROP) == 0 {
                     panic(errors.New(fmt.Sprint("View not implemented")))
@@ -120,5 +120,6 @@ func (this *UserTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

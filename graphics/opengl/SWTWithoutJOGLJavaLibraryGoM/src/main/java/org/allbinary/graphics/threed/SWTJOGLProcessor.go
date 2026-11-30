@@ -52,12 +52,7 @@ type SWTJOGLProcessor struct {
 var SWTJOGLProcessor_Instance *SWTJOGLProcessor = NewSWTJOGLProcessor()
 
 func (this *SWTJOGLProcessor) initFields() {
-    this.GlHolder = /* Java anonymous class body: implement it as a named type
-        
-
-    func (this *SWTJOGLProcessor) Run(renderer any) {
-    }
-*/ NewGLHolder()
+    this.GlHolder = &NewSWTJOGLProcessor_Anonymous1(this, NewGLHolder()).GLHolder
 }
 
 func NewSWTJOGLProcessor() *SWTJOGLProcessor {
@@ -134,22 +129,40 @@ func (this *SWTJOGLProcessor) SetRatioProcessor(ratioProcessor IRatioProcessor) 
 }
 
 
-func (this *SWTJOGLProcessor) CharWidth(font *Font, ch rune) int {
+func (this *SWTJOGLProcessor) CharWidth(font IFont, ch rune) int {
         panic(errors.New(fmt.Sprint()))
 }
 
 
-func (this *SWTJOGLProcessor) CharsWidth(font *Font, ch []rune, offset int, length int) int {
+func (this *SWTJOGLProcessor) CharsWidth(font IFont, ch []rune, offset int, length int) int {
         panic(errors.New(fmt.Sprint()))
 }
 
 
-func (this *SWTJOGLProcessor) StringWidth(font *Font, str string) int {
+func (this *SWTJOGLProcessor) StringWidth(font IFont, str string) int {
         panic(errors.New(fmt.Sprint()))
 }
 
 
-func (this *SWTJOGLProcessor) SubstringWidth(font *Font, str string, offset int, len_ int) int {
+func (this *SWTJOGLProcessor) SubstringWidth(font IFont, str string, offset int, len_ int) int {
         panic(errors.New(fmt.Sprint()))
 }
+
+// Java anonymous class body: new GLHolder() { ... }
+type SWTJOGLProcessor_Anonymous1 struct {
+    GLHolder
+    Outer *SWTJOGLProcessor
+}
+
+func NewSWTJOGLProcessor_Anonymous1(outer *SWTJOGLProcessor, base *GLHolder) *SWTJOGLProcessor_Anonymous1 {
+    this := &SWTJOGLProcessor_Anonymous1{}
+    this.GLHolder = *base
+    this.Outer = outer
+    return this
+}
+
+    func (jself *SWTJOGLProcessor_Anonymous1) Run(renderer any) {
+        this := jself.Outer
+        _ = this
+    }
 

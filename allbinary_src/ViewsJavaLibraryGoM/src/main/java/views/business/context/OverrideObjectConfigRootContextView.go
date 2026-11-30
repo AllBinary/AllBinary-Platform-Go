@@ -57,7 +57,7 @@ func NewOverrideObjectConfigRootContextView(transformInfoInterface TransformInfo
     this := &OverrideObjectConfigRootContextView{}
         this.HttpStoreComponentView = *NewHttpStoreComponentView(transformInfoInterface)
         this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("View Name: " + transformInfoInterface.GetName(), this, "OverrideObjectRootContextView()")
         }
     return this
@@ -71,13 +71,13 @@ func (this *OverrideObjectConfigRootContextView) View() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             panic(e)
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("View Name: " + this.GetTransformInfoInterface().GetName(), this, "view()")
             }
             var rootTransformInfoInterface TransformInfoInterface = func() TransformInfoInterface { value := any(NewTransformInfoHttp(func() ITransformInfoHttp { value := any(this.GetTransformInfoInterface()); if value == nil { var zero ITransformInfoHttp; return zero }; return value.(ITransformInfoHttp) }())); if value == nil { var zero TransformInfoInterface; return zero }; return value.(TransformInfoInterface) }(); _ = rootTransformInfoInterface
@@ -86,14 +86,14 @@ func (this *OverrideObjectConfigRootContextView) View() string {
             stringBuffer.Append(CommonSeps_GetInstance().SPACE)
             var nameStart string = fmt.Sprint(stringBuffer); _ = nameStart
             if strings.Index(this.GetTransformInfoInterface().GetName(), string(GeneratorTransformInfoData_NAME)) > 0 {
-                rootTransformInfoInterface.SetName(nameStart + fmt.Sprint(GeneratorTransformInfoData_NAME))
+                rootTransformInfoInterface.SetName(nameStart + GeneratorTransformInfoData_NAME)
             } else if strings.Index(this.GetTransformInfoInterface().GetName(), string(RootTransformInfoData_NAME)) > 0 {
-                rootTransformInfoInterface.SetName(nameStart + fmt.Sprint(RootTransformInfoData_NAME))
+                rootTransformInfoInterface.SetName(nameStart + RootTransformInfoData_NAME)
             } else {
                 panic(errors.New(fmt.Sprint("Override Currently Not Supported")))
             }
-            var overrideObjectConfigDocument *Document = this.GetTransformInfoInterface().GetObjectConfigInterface().ToXmlDoc(); _ = overrideObjectConfigDocument
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            var overrideObjectConfigDocument Document = this.GetTransformInfoInterface().GetObjectConfigInterface().ToXmlDoc(); _ = overrideObjectConfigDocument
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("Retrieved OverrideObjectConfig: " + XmlDocumentHelper_ToString(overrideObjectConfigDocument), this, "view()")
             }
             var transformFactory *TransformFactory = TransformFactory_GetInstance(); _ = transformFactory
@@ -102,7 +102,7 @@ func (this *OverrideObjectConfigRootContextView) View() string {
             var componentInterface TransformInterface = transformFactory.GetInstance(this.AbeClientInformation, transformTemplateInterface.GetName(), rootComponentInterface.GetTransformInfoInterface()); _ = componentInterface
             var transformInfoObjectConfigInterface TransformInfoObjectConfigInterface = TransformInfoObjectConfigAndManipulatorFactory_GetInstance().GetInstance(this.AbeClientInformation, componentInterface.GetTransformInfoInterface(), overrideObjectConfigDocument); _ = transformInfoObjectConfigInterface
             componentInterface.GetTransformInfoInterface().SetObjectConfigInterface(transformInfoObjectConfigInterface)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("Set OverrideObjectConfig: " + fmt.Sprint(componentInterface.GetTransformInfoInterface().GetObjectConfigInterface()), this, "view()")
             }
             tryControl1, tryResult1 = 1, componentInterface.View(); return
@@ -111,5 +111,6 @@ func (this *OverrideObjectConfigRootContextView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

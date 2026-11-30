@@ -93,8 +93,8 @@ func (this *LogUtil) PutFS(specialMessage string, className string, functionName
 
 func (this *LogUtil) Put(specialMessage string, anyType any, functionName string, exception any) {
         var className string = CommonStrings_GetInstance().EMPTY; _ = className
-        if reflect.TypeOf(anyType).String() != "" {
-            className = reflect.TypeOf(anyType).String()
+        if Java_ClassName(reflect.TypeOf(anyType)) != "" {
+            className = Java_ClassName(reflect.TypeOf(anyType))
         }
         var message string = this.LogFormatUtil.Get(className, functionName, specialMessage, exception); _ = message
         fmt.Print(this.LOG_SUCCESS)

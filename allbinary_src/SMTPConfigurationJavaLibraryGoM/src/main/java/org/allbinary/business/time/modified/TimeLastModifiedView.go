@@ -62,8 +62,8 @@ func NewTimeLastModifiedView(args ...any) *TimeLastModifiedView {
         if len(args) == 1 && Java_IsArg[*TimeLastModified](args[0], pass) {
             return NewTimeLastModifiedView_1(Java_Arg[*TimeLastModified](args[0]))
         }
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewTimeLastModifiedView_2(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewTimeLastModifiedView_2(Java_Arg[Node](args[0]))
         }
     }
     panic("No Java overload of new TimeLastModifiedView for the arguments")
@@ -76,7 +76,7 @@ func NewTimeLastModifiedView_1(timeLastModified *TimeLastModified) *TimeLastModi
 }
 
 
-func NewTimeLastModifiedView_2(node *Node) *TimeLastModifiedView {
+func NewTimeLastModifiedView_2(node Node) *TimeLastModifiedView {
     this := &TimeLastModifiedView{}
     this.initFields()
         this.SetTimeLastModified(NewTimeLastModified(DomNodeHelper_GetTextNodeValue(node)))
@@ -85,7 +85,7 @@ func NewTimeLastModifiedView_2(node *Node) *TimeLastModifiedView {
 
 
 // throws Exception
-func (this *TimeLastModifiedView) ToXmlNode(document *Document) *Node {
+func (this *TimeLastModifiedView) ToXmlNode(document Document) Node {
         return ModDomHelper_CreateTextNode(document, EntryData_GetInstance().TIMECREATED, fmt.Sprint(this.GetTimeLastModified()))
 }
 

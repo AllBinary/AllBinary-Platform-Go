@@ -115,6 +115,44 @@ type CommonDataFileStrings struct {
     _EX string
     EXS string
     _EXS string
+    M string
+    _M string
+    SWIFT string
+    _SWIFT string
+    ASM string
+    _ASM string
+    S string
+    _S string
+    NIM string
+    _NIM string
+    VALA string
+    _VALA string
+    LISP string
+    _LISP string
+    RKT string
+    _RKT string
+    SCM string
+    _SCM string
+    AS string
+    _AS string
+    OBX string
+    _OBX string
+    SCALA string
+    _SCALA string
+    GROOVY string
+    _GROOVY string
+    JL string
+    _JL string
+    TCL string
+    _TCL string
+    WREN string
+    _WREN string
+    JANET string
+    _JANET string
+    GR string
+    _GR string
+    ELM string
+    _ELM string
     KOTLIN string
     TYPESCRIPT string
     JAVASCRIPT string
@@ -132,12 +170,25 @@ type CommonDataFileStrings struct {
     COBOL string
     FORTRAN string
     ELIXIR string
+    OBJECTIVE_C string
+    RACKET string
+    SCHEME string
+    ACTIONSCRIPT string
+    OBERON_PLUS string
+    JULIA string
+    GRAIN string
     CPLUSPLUS string
     GOLANG string
     CSHARP_ALIAS string
     C23 string
     PASCAL string
     OBJECT_PASCAL_ALIAS string
+    OBJC string
+    OBJECTIVE_C_ALIAS string
+    ASSEMBLY string
+    COMMON_LISP string
+    OBERON string
+    OBERON_PLUS_ALIAS string
     KT_SHORT_NAME string
     TS_SHORT_NAME string
     JS_SHORT_NAME string
@@ -161,6 +212,24 @@ type CommonDataFileStrings struct {
     F90_SHORT_NAME string
     DART_SHORT_NAME string
     EX_SHORT_NAME string
+    OBJC_SHORT_NAME string
+    SWIFT_SHORT_NAME string
+    ASM_SHORT_NAME string
+    NIM_SHORT_NAME string
+    VALA_SHORT_NAME string
+    LISP_SHORT_NAME string
+    RKT_SHORT_NAME string
+    SCM_SHORT_NAME string
+    AS_SHORT_NAME string
+    OBX_SHORT_NAME string
+    SCALA_SHORT_NAME string
+    GROOVY_SHORT_NAME string
+    JL_SHORT_NAME string
+    TCL_SHORT_NAME string
+    WREN_SHORT_NAME string
+    JANET_SHORT_NAME string
+    GR_SHORT_NAME string
+    ELM_SHORT_NAME string
     UNCRYPTED_EXTENSION string
     ENCRYPTED_EXTENSION string
 }
@@ -240,6 +309,44 @@ func (this *CommonDataFileStrings) initFields() {
     this._EX = ".ex"
     this.EXS = "exs"
     this._EXS = ".exs"
+    this.M = "m"
+    this._M = ".m"
+    this.SWIFT = "swift"
+    this._SWIFT = ".swift"
+    this.ASM = "asm"
+    this._ASM = ".asm"
+    this.S = "s"
+    this._S = ".s"
+    this.NIM = "nim"
+    this._NIM = ".nim"
+    this.VALA = "vala"
+    this._VALA = ".vala"
+    this.LISP = "lisp"
+    this._LISP = ".lisp"
+    this.RKT = "rkt"
+    this._RKT = ".rkt"
+    this.SCM = "scm"
+    this._SCM = ".scm"
+    this.AS = "as"
+    this._AS = ".as"
+    this.OBX = "obx"
+    this._OBX = ".obx"
+    this.SCALA = "scala"
+    this._SCALA = ".scala"
+    this.GROOVY = "groovy"
+    this._GROOVY = ".groovy"
+    this.JL = "jl"
+    this._JL = ".jl"
+    this.TCL = "tcl"
+    this._TCL = ".tcl"
+    this.WREN = "wren"
+    this._WREN = ".wren"
+    this.JANET = "janet"
+    this._JANET = ".janet"
+    this.GR = "gr"
+    this._GR = ".gr"
+    this.ELM = "elm"
+    this._ELM = ".elm"
     this.KOTLIN = "kotlin"
     this.TYPESCRIPT = "typescript"
     this.JAVASCRIPT = "javascript"
@@ -257,12 +364,25 @@ func (this *CommonDataFileStrings) initFields() {
     this.COBOL = "cobol"
     this.FORTRAN = "fortran"
     this.ELIXIR = "elixir"
+    this.OBJECTIVE_C = "objective-c"
+    this.RACKET = "racket"
+    this.SCHEME = "scheme"
+    this.ACTIONSCRIPT = "actionscript"
+    this.OBERON_PLUS = "oberon+"
+    this.JULIA = "julia"
+    this.GRAIN = "grain"
     this.CPLUSPLUS = "cplusplus"
     this.GOLANG = "golang"
     this.CSHARP_ALIAS = "csharp"
     this.C23 = "c23"
     this.PASCAL = "pascal"
     this.OBJECT_PASCAL_ALIAS = "object pascal"
+    this.OBJC = "objc"
+    this.OBJECTIVE_C_ALIAS = "objectivec"
+    this.ASSEMBLY = "assembly"
+    this.COMMON_LISP = "common lisp"
+    this.OBERON = "oberon"
+    this.OBERON_PLUS_ALIAS = "oberonplus"
     this.KT_SHORT_NAME = "Kt"
     this.TS_SHORT_NAME = "Ts"
     this.JS_SHORT_NAME = "Js"
@@ -286,6 +406,24 @@ func (this *CommonDataFileStrings) initFields() {
     this.F90_SHORT_NAME = "F90"
     this.DART_SHORT_NAME = "Dart"
     this.EX_SHORT_NAME = "Ex"
+    this.OBJC_SHORT_NAME = "ObjC"
+    this.SWIFT_SHORT_NAME = "Swift"
+    this.ASM_SHORT_NAME = "Asm"
+    this.NIM_SHORT_NAME = "Nim"
+    this.VALA_SHORT_NAME = "Vala"
+    this.LISP_SHORT_NAME = "Lisp"
+    this.RKT_SHORT_NAME = "Rkt"
+    this.SCM_SHORT_NAME = "Scm"
+    this.AS_SHORT_NAME = "As"
+    this.OBX_SHORT_NAME = "Obx"
+    this.SCALA_SHORT_NAME = "Scala"
+    this.GROOVY_SHORT_NAME = "Groovy"
+    this.JL_SHORT_NAME = "Jl"
+    this.TCL_SHORT_NAME = "Tcl"
+    this.WREN_SHORT_NAME = "Wren"
+    this.JANET_SHORT_NAME = "Janet"
+    this.GR_SHORT_NAME = "Gr"
+    this.ELM_SHORT_NAME = "Elm"
     this.UNCRYPTED_EXTENSION = this.XML
     this.ENCRYPTED_EXTENSION = "abd"
 }

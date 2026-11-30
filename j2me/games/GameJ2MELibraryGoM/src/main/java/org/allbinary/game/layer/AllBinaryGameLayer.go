@@ -174,28 +174,3 @@ func (this *AllBinaryGameLayer) SetHeight(height int) {
         this.SetHalfHeight(height >> 1)
 }
 
-//Named instead of anonymous so the languages generated from this Java can convert it
-type SWTBlackPaintable struct {
-    Paintable
-    BasicSetColorUtil IBasicColorSetUtil
-    BLACK *BasicColor
-}
-
-
-func (this *SWTBlackPaintable) initFields() {
-        this.BasicSetColorUtil = BasicColorSetUtil_GetInstance()
-        this.BLACK = BasicColorFactory_GetInstance().BLACK
-}
-
-func NewSWTBlackPaintable() *SWTBlackPaintable {
-    this := &SWTBlackPaintable{}
-    this.Paintable = *NewPaintable()
-    this.initFields()
-    return this
-}
-    
-
-    func (this *SWTBlackPaintable) Paint(graphics IGraphics) {
-            this.BasicSetColorUtil.SetBasicColorP(graphics, this.BLACK)
-    }
-

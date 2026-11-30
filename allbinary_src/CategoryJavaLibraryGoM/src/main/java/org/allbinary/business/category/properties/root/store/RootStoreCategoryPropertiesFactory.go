@@ -67,8 +67,8 @@ func NewRootStoreCategoryPropertiesFactory(args ...any) *RootStoreCategoryProper
         if len(args) == 2 && Java_IsArg[TransformInfoInterface](args[0], pass) && Java_IsArg[IAbPath](args[1], pass) {
             return NewRootStoreCategoryPropertiesFactory_2(Java_Arg[TransformInfoInterface](args[0]), Java_Arg[IAbPath](args[1]))
         }
-        if len(args) == 2 && Java_IsArg[TransformInfoInterface](args[0], pass) && Java_IsArg[*Node](args[1], pass) {
-            return NewRootStoreCategoryPropertiesFactory_3(Java_Arg[TransformInfoInterface](args[0]), Java_Arg[*Node](args[1]))
+        if len(args) == 2 && Java_IsArg[TransformInfoInterface](args[0], pass) && Java_IsArg[Node](args[1], pass) {
+            return NewRootStoreCategoryPropertiesFactory_3(Java_Arg[TransformInfoInterface](args[0]), Java_Arg[Node](args[1]))
         }
         if len(args) == 2 && Java_IsArg[TransformInfoInterface](args[0], pass) && Java_IsArg[*HashMap](args[1], pass) {
             return NewRootStoreCategoryPropertiesFactory_4(Java_Arg[TransformInfoInterface](args[0]), Java_Arg[*HashMap](args[1]))
@@ -92,7 +92,7 @@ func NewRootStoreCategoryPropertiesFactory_2(transformInfoInterface TransformInf
 }
 
 
-func NewRootStoreCategoryPropertiesFactory_3(transformInfoInterface TransformInfoInterface, node *Node) *RootStoreCategoryPropertiesFactory {
+func NewRootStoreCategoryPropertiesFactory_3(transformInfoInterface TransformInfoInterface, node Node) *RootStoreCategoryPropertiesFactory {
     this := &RootStoreCategoryPropertiesFactory{}
     this.initFields()
         this.CategoryPropertiesInterface = func() CategoryPropertiesInterface { value := any(NewRootStoreCategoryProperties(transformInfoInterface, node)); if value == nil { var zero CategoryPropertiesInterface; return zero }; return value.(CategoryPropertiesInterface) }()
@@ -115,7 +115,7 @@ func (this *RootStoreCategoryPropertiesFactory) GetInstance() CategoryProperties
                     e := Java_ToError(recovered)
                     _ = e
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().ENTITYFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().ENTITYFACTORYERROR) {
                 this.LogUtil.Put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
             }
             tryControl1, tryResult1 = 1, nil; return
@@ -127,5 +127,6 @@ func (this *RootStoreCategoryPropertiesFactory) GetInstance() CategoryProperties
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

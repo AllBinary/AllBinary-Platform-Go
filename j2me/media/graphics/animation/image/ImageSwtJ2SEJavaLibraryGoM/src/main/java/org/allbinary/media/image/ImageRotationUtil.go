@@ -71,19 +71,19 @@ func (this *ImageRotationUtil) RotateImage(originalImage IImage, image IImage, t
         var originalImage2 IImage = originalImage; _ = originalImage2
         if this.Features.IsFeature(OpenGLFeatureFactory_GetInstance().OPENGL) {
             if image.GetType() >= OpenGLESImage_TYPE {
-                var openGLESImage IOpenGLESImage = (func() IOpenGLESImage { value := any(image); if value == nil { var zero IOpenGLESImage; return zero }; return value.(IOpenGLESImage) }()); _ = openGLESImage
+                var openGLESImage IOpenGLESImage = SwtOpenGLESImageBridge_GetOpenGLESImage(image); _ = openGLESImage
                 openGLESImage.OpenGLESImage_().OpenGLESImageProperties.Angle = totalAngle
                 return
             } else {
                 PreLogUtil_Put("OpenGL but image is: " + fmt.Sprint(image) + " type: " + fmt.Sprint(image.GetType()), this, "rotateImage")
             }
         }
-        var originalSwtImage IImage = (func() IImage { value := any(originalImage2.GetImage()); if value == nil { var zero IImage; return zero }; return value.(IImage) }()); _ = originalSwtImage
+        var originalSwtImage *EclipseImage = (func() *EclipseImage { value := any(originalImage2.GetImage()); if value == nil { var zero *EclipseImage; return zero }; return value.(*EclipseImage) }()); _ = originalSwtImage
         var gc *EclipseGC = nil; _ = gc
-        var copySwtImage IImage = nil; _ = copySwtImage
+        var copySwtImage *EclipseImage = nil; _ = copySwtImage
         if image.IsMutable() {
             var swtImage *SwtMutableImage = func() *SwtMutableImage { value := any(image); if value == nil { var zero *SwtMutableImage; return zero }; return value.(*SwtMutableImage) }(); _ = swtImage
-            copySwtImage = func() IImage { value := any(swtImage.GetImage()); if value == nil { var zero IImage; return zero }; return value.(IImage) }()
+            copySwtImage = func() *EclipseImage { value := any(swtImage.GetImage()); if value == nil { var zero *EclipseImage; return zero }; return value.(*EclipseImage) }()
             gc = swtImage.GetGc()
             this.ImageSwtRotationUtil.RotateImage(originalSwtImage, copySwtImage, gc, totalAngle)
         } else {

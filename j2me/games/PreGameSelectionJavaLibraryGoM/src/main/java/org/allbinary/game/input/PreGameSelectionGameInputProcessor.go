@@ -132,7 +132,7 @@ func (this *PreGameSelectionGameInputProcessor) InitInputProcessors() {
 
 
 func (this *PreGameSelectionGameInputProcessor) GetName() string {
-        return this.ToString()
+        return Java_ObjectToString(this)
 }
 
 

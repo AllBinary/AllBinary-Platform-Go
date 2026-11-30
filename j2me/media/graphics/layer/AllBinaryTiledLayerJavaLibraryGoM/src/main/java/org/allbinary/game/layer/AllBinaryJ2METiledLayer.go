@@ -46,7 +46,7 @@ type AllBinaryJ2METiledLayer struct {
     AllBinaryTiledLayer
     TiledLayerP *TiledLayer
     DebugColor int
-    Font2 *Font
+    Font2 IFont
 }
 
 
@@ -74,7 +74,7 @@ func (this *AllBinaryJ2METiledLayer) Paint(graphics IGraphics) {
 
 
 func (this *AllBinaryJ2METiledLayer) PaintDebug(graphics IGraphics) {
-        var font *Font = graphics.GetFont(); _ = font
+        var font IFont = graphics.GetFont(); _ = font
         graphics.SetFont(this.Font2)
         graphics.SetColor(this.DebugColor)
         var x int = this.TiledLayerP.GetX(); _ = x

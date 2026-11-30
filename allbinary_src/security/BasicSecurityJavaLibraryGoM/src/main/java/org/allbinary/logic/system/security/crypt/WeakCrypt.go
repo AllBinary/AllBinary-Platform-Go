@@ -94,6 +94,7 @@ func (this *WeakCrypt) Encrypt(value string) string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -114,5 +115,6 @@ func (this *WeakCrypt) Decrypt(value string) string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

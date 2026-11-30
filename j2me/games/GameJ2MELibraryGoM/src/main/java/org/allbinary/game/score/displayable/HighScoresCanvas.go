@@ -95,7 +95,7 @@ func NewHighScoresCanvas(commandListener CommandListener, allBinaryGameLayerMana
             this.UpdateCommand(this.CurrentCommand)
             this.SetPaintable(this.GetHighScoresPaintable())
         }
-        SecondaryThreadPool_GetInstance().RunTask(NewHighScoreRunnable(this, this))
+        SecondaryThreadPool_GetInstance().RunTask(NewHighScoreRunnable(this))
     return this
 }
 
@@ -216,62 +216,4 @@ func (this *HighScoresCanvas) SetPaintable(paintable IPaintable) {
         this.Paintable = paintable
         this.RepaintBehavior.OnChangeRepaint(this)
 }
-
-type HighScoreRunnable struct {
-    Outer *HighScoresCanvas
-    ARunnable
-    HighScoresCanvas *HighScoresCanvas
-}
-
-
-func (this *HighScoreRunnable) initFields() {
-        
-}
-    
-
-    func NewHighScoreRunnable(outer *HighScoresCanvas, highScoresCanvas *HighScoresCanvas) *HighScoreRunnable {
-        this := &HighScoreRunnable{}
-        this.Outer = outer
-        this.ARunnable = *NewARunnable()
-        this.initFields()
-            this.HighScoresCanvas = highScoresCanvas
-        return this
-    }
-    
-
-    func (this *HighScoreRunnable) Run() {
-            var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-            var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
-            var highScoresCanvas *HighScoresCanvas = this.HighScoresCanvas; _ = highScoresCanvas
-            if tryControl1 := func() (tryControl1 int) {
-                defer func() {
-                    if recovered := recover(); recovered != nil {
-                        e := Java_ToError(recovered)
-                        _ = e
-                logUtil.Put(commonStrings.EXCEPTION, this, commonStrings.RUN, e)
-                    }
-                }()
-                var isHTML bool = J2MEUtil_IsHTML(); _ = isHTML
-                if !isHTML {
-                    for !highScoresCanvas.HasPainted {
-                    }
-                    highScoresCanvas.HasPainted = false
-                }
-                var stringMaker *StringMaker = NewStringMaker(); _ = stringMaker
-                var systemWrapper *ABSystemWrapper = ABSystemWrapper_GetInstance(); _ = systemWrapper
-                var currentTimeMillis int64 = systemWrapper.CurrentTimeMillis(); _ = currentTimeMillis
-                logUtil.PutF(fmt.Sprint(stringMaker.Append("HighScoresCanvas - Request repaint to be sure: ").Appendlong(currentTimeMillis)), this, commonStrings.RUN)
-                highScoresCanvas.RepaintBehavior.OnChangeRepaint(highScoresCanvas)
-                if !isHTML {
-                    for !highScoresCanvas.HasPainted {
-                    }
-                }
-                stringMaker.Delete(0, stringMaker.Length())
-                logUtil.PutF(fmt.Sprint(stringMaker.Append("HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ").Appendlong(currentTimeMillis)), this, commonStrings.RUN)
-                highScoresCanvas.ExecuteUpdate()
-                return
-            }(); tryControl1 == 1 {
-                return
-            }
-    }
 

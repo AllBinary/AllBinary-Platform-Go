@@ -311,7 +311,7 @@ func (this *HumanRTSPlayerGameInput) UpdatePaintable() {
             var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(this.GetGameCanvas()); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
             var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
             this.MultiSelectPaintable.SetBasicColorP(geographicMapInterface.GetForegroundBasicColor())
-            this.MultiSelectPaintable.Update(list)
+            this.MultiSelectPaintable.Update_Java(list)
             this.GetRTSLayerInfoPaintable().UpdateRTSLayerInfoSelection(this.MultiSelectPaintable)
         } else if list.Size() == 1 {
             var rtsLayer IRTSLayer = func() IRTSLayer { value := any(list.Get(0)); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = rtsLayer

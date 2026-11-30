@@ -69,27 +69,27 @@ func (this *EditValidationView) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to validate", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
             if UserName_GetInstance().IsValid(this.GetWeblisketSession().GetUserName()) == false {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     this.LogUtil.PutF("Failed to validate username", this, this.CommonStrings.IS_VALID)
                 }
                 tryControl1, tryResult1 = 1, false; return
             }
             this.User = UserEntityFactory_GetInstance().GetUser(this.GetWeblisketSession().GetUserName())
             if this.User == nil {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     this.LogUtil.PutF("User does not exist", this, this.CommonStrings.IS_VALID)
                 }
                 tryControl1, tryResult1 = 1, false; return
             }
             if this.User.IsValid() == false {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     this.LogUtil.PutF("User exists but is invalid - Probably manually modified", this, this.CommonStrings.IS_VALID)
                 }
                 tryControl1, tryResult1 = 1, false; return
@@ -100,6 +100,7 @@ func (this *EditValidationView) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -109,7 +110,7 @@ func (this *EditValidationView) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put("Failed to generate validation error info", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Getting Validation Info"; return
@@ -117,19 +118,19 @@ func (this *EditValidationView) ValidationInfo() string {
             }()
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             if UserName_GetInstance().IsValid(this.GetWeblisketSession().GetUserName()) == false {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     this.LogUtil.PutF("Failed to validate username", this, "validationInfo()")
                 }
                 stringBuffer.Append("Session User Name is not valid - Your session data has been logged!")
             }
             if this.User == nil {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     this.LogUtil.PutF("User does not exist", this, this.CommonStrings.IS_VALID)
                 }
                 stringBuffer.Append("User profile does not exist - Your session data has been logged!")
             }
             if this.User.IsValid() == false {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     this.LogUtil.PutF("User exists but is invalid - Probably manually modified", this, this.CommonStrings.IS_VALID)
                 }
                 stringBuffer.Append(this.User.ValidationInfo())
@@ -140,15 +141,16 @@ func (this *EditValidationView) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *EditValidationView) ToValidationInfoDoc() *Document {
+func (this *EditValidationView) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *EditValidationView) ToValidationInfoNode(document *Document) *Node {
+func (this *EditValidationView) ToValidationInfoNode(document Document) Node {
         return nil
 }
 

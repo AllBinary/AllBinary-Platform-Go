@@ -62,13 +62,13 @@ func NewHttpFilePermissions(fullPath IAbPath) *HttpFilePermissions {
     this := &HttpFilePermissions{}
     this.initFields()
         this.File = AbFile_CreateAbFileFromAbPath(NewAbPath(fullPath.ToFileSystemString(), FileUploadData_GetInstance().FILE))
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
             this.LogUtil.PutF("Loading Privileges: " + fullPath.ToFileSystemString(), this, this.CommonStrings.CONSTRUCTOR)
         }
         if this.IsFile() {
             this.UserRoles.Add(BasicUserRoleFactory_GetInstance().ADMINISTRATOR)
         }
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
             this.LogUtil.PutF("User Roles: " + fmt.Sprint(this.UserRoles), this, this.CommonStrings.CONSTRUCTOR)
         }
     return this

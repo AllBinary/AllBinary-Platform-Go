@@ -90,6 +90,7 @@ func (this *WeblisketFinder) FindAll(path string) IBasicArrayList {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -99,16 +100,16 @@ func (this *WeblisketFinder) GetInstallationPath(file *AbFile) string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PRELOADERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PRELOADERERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "getInstallationPath", e)
             }
-            tryControl1, tryResult1 = 1, nil; return
+            tryControl1, tryResult1 = 1, ""; return
                 }
             }()
             var filePath string = file.GetPath(); _ = filePath
             var end int = strings.Index(filePath, string(WeblisketFinder_KEY)); _ = end
             if end < 0 {
-                tryControl1, tryResult1 = 1, nil; return
+                tryControl1, tryResult1 = 1, ""; return
             }
             tryControl1, tryResult1 = 1, filePath[0:end]; return
             return
@@ -116,6 +117,7 @@ func (this *WeblisketFinder) GetInstallationPath(file *AbFile) string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

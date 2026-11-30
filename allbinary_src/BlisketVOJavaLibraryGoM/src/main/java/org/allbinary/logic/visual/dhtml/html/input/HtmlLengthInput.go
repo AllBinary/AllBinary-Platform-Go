@@ -80,8 +80,8 @@ func NewHtmlLengthInput(before string, type_ string, name string, value string, 
 
 
 func (this *HtmlLengthInput) SetMaxLength(length int) {
-        len(this) = fmt.Sprint(length)
-        this.AddAttribute(this.MAXLENGTH, len(this))
+        this.Length = fmt.Sprint(length)
+        this.AddAttribute(this.MAXLENGTH, this.Length)
 }
 
 

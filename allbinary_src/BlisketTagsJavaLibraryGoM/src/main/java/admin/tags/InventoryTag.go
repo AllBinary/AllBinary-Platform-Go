@@ -81,7 +81,7 @@ func (this *InventoryTag) DoStartTag() int {
             }()
             if this.IsEnabled() {
                 if this.GetCommand() != "" {
-                    if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.BACKUP) != 0 && strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.RESTORE) != 0 && strings.Compare(this.GetCommand(), this.CommonStrings.CREATE) != 0 && strings.Compare(this.GetCommand(), this.CommonStrings.DROP) != 0 {
+                    if strings.Compare(this.GetCommand(), GLOBALS2_BACKUP) != 0 && strings.Compare(this.GetCommand(), GLOBALS2_RESTORE) != 0 && strings.Compare(this.GetCommand(), this.CommonStrings.CREATE) != 0 && strings.Compare(this.GetCommand(), this.CommonStrings.DROP) != 0 {
                         var parentTag *Tag = this.GetParent(); _ = parentTag
                         ParentInventoryTagHelper_GetInstance().IsValid(this, parentTag)
                         this.GetPropertiesHashMap().Put(AbTagData_PARENT, parentTag)
@@ -96,5 +96,6 @@ func (this *InventoryTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

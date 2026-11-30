@@ -80,7 +80,7 @@ func NewEmailServerConfiguration(args ...any) *EmailServerConfiguration {
 func NewEmailServerConfiguration_1() *EmailServerConfiguration {
     this := &EmailServerConfiguration{}
     this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
             this.LogUtil.PutF(commonStrings.START, this, commonStrings.CONSTRUCTOR)
         }
@@ -92,7 +92,7 @@ func NewEmailServerConfiguration_1() *EmailServerConfiguration {
 func NewEmailServerConfiguration_2(hashMap *HashMap) *EmailServerConfiguration {
     this := &EmailServerConfiguration{}
     this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
             this.LogUtil.PutF(commonStrings.START, this, "EmailServerConfiguration(HashMap)")
         }
@@ -107,7 +107,7 @@ func NewEmailServerConfiguration_2(hashMap *HashMap) *EmailServerConfiguration {
 func NewEmailServerConfiguration_3(account string, password string, server string) *EmailServerConfiguration {
     this := &EmailServerConfiguration{}
     this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
             this.LogUtil.PutF(commonStrings.START, this, "EmailServerConfiguration(HashMap)")
         }
@@ -150,7 +150,7 @@ func (this *EmailServerConfiguration) SetPassword(password string) {
 
 
 func (this *EmailServerConfiguration) Log() {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
             this.LogUtil.PutF(this.ToString(), this, "EmailServerConfiguration")
         }
 }

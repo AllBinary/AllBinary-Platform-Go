@@ -63,8 +63,8 @@ func NewThemesValidation(args ...any) *ThemesValidation {
         if len(args) == 0 {
             return NewThemesValidation_1()
         }
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewThemesValidation_2(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewThemesValidation_2(Java_Arg[Node](args[0]))
         }
         if len(args) == 1 && Java_IsArg[*HashMap](args[0], pass) {
             return NewThemesValidation_3(Java_Arg[*HashMap](args[0]))
@@ -81,7 +81,7 @@ func NewThemesValidation_1() *ThemesValidation {
 }
 
 
-func NewThemesValidation_2(node *Node) *ThemesValidation {
+func NewThemesValidation_2(node Node) *ThemesValidation {
     this := &ThemesValidation{}
     this.Validation = *NewValidation()
     this.initFields()
@@ -103,23 +103,23 @@ func (this *ThemesValidation) IsValid() bool {
 
 
 func (this *ThemesValidation) ValidationInfo() string {
+        return ""
+}
+
+
+func (this *ThemesValidation) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *ThemesValidation) ToValidationInfoDoc() *Document {
-        return nil
-}
-
-
-func (this *ThemesValidation) ToValidationInfoNode(document *Document) *Node {
+func (this *ThemesValidation) ToValidationInfoNode(document Document) Node {
         return nil
 }
 
 
 // throws Exception
-func (this *ThemesValidation) ToXmlNode(document *Document) *Node {
-        var node *Node = document.CreateElement(ThemesData_GetInstance().NAME); _ = node
+func (this *ThemesValidation) ToXmlNode(document Document) Node {
+        var node Node = document.CreateElement(ThemesData_GetInstance().NAME); _ = node
         var size int = this.ThemeVector.Size(); _ = size
         for i := int(0); i < size; i++ {
             var themeDomNodeInterface DomNodeInterface = func() DomNodeInterface { value := any(this.ThemeVector.Get(i)); if value == nil { var zero DomNodeInterface; return zero }; return value.(DomNodeInterface) }(); _ = themeDomNodeInterface

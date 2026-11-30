@@ -217,6 +217,7 @@ func (this *ScrollMapPlayerGameInput) GetSpecialHeight() int {
         } else {
             return displayInfo.GetLastHeight() - terrainTiledLayer.GetHeight() + terrainTiledLayer.GetCellHeight()
         }
+    panic("unreachable")
 }
 
 
@@ -228,6 +229,7 @@ func (this *ScrollMapPlayerGameInput) GetSpecialWidth() int {
         } else {
             return displayInfo.GetLastWidth() - terrainTiledLayer.GetWidth() + terrainTiledLayer.GetCellWidth()
         }
+    panic("unreachable")
 }
 
 
@@ -238,6 +240,7 @@ func (this *ScrollMapPlayerGameInput) KeepOnMapMaxY(newY int) bool {
         } else {
             return true
         }
+    panic("unreachable")
 }
 
 
@@ -248,6 +251,7 @@ func (this *ScrollMapPlayerGameInput) KeepOnMapMinY(newY int) bool {
         } else {
             return true
         }
+    panic("unreachable")
 }
 
 
@@ -258,6 +262,7 @@ func (this *ScrollMapPlayerGameInput) KeepOnMapMaxX(newX int) bool {
         } else {
             return true
         }
+    panic("unreachable")
 }
 
 
@@ -268,5 +273,6 @@ func (this *ScrollMapPlayerGameInput) KeepOnMapMinX(newX int) bool {
         } else {
             return true
         }
+    panic("unreachable")
 }
 

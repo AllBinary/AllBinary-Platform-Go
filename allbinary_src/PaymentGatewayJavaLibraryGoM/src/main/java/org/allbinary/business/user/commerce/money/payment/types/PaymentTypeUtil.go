@@ -58,12 +58,18 @@ func (this *PaymentTypeUtil) initFields() {
     this.CommonStrings = CommonStrings_GetInstance()
     
     this.SHIPPINGMETHODSFILENAME = "paymentGatewayTypes.xml"
-    this.DefaultName = nil
+    this.DefaultName = ""
     this.PaymentTypeVector = NewBasicArrayListD()
 }
 
 
-func init() {
+func init() { PaymentTypeUtil_StaticBlock1() }
+
+var PaymentTypeUtil_StaticBlock1Done bool
+
+func PaymentTypeUtil_StaticBlock1() {
+    if PaymentTypeUtil_StaticBlock1Done { return }
+    PaymentTypeUtil_StaticBlock1Done = true
 }
 
 
@@ -115,7 +121,7 @@ func (this *PaymentTypeUtil) Get(paymentTypeString string) *PaymentType {
 
 // throws Exception
 func (this *PaymentTypeUtil) InitDefault(storeName string) {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PAYMENT) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PAYMENT) {
             this.LogUtil.PutF("initDefault Payment: " + this.DefaultName, this, "initDefault")
         }
         if StringValidationUtil_GetInstance().IsEmpty(this.DefaultName) {
@@ -127,13 +133,13 @@ func (this *PaymentTypeUtil) InitDefault(storeName string) {
             stringBuffer.Append(this.PAYMENTGATEWAYFILEPATHSTRING)
             var abPath IAbPath = func() IAbPath { value := any(NewAbPath(fmt.Sprint(stringBuffer), this.SHIPPINGMETHODSFILENAME)); if value == nil { var zero IAbPath; return zero }; return value.(IAbPath) }(); _ = abPath
             var data string = NewCryptFileReader(TransformInfoObjectConfigData_GetInstance().UNCRYPTED_EXTENSION, TransformInfoObjectConfigData_GetInstance().ENCRYPTED_EXTENSION).Get(abPath); _ = data
-            var document *Document = DomDocumentHelper_Create(data); _ = document
-            var nodeList *NodeList = document.GetElementsByTagName(PaymentGatewaysData_NAME); _ = nodeList
+            var document Document = DomDocumentHelper_Create(data); _ = document
+            var nodeList NodeList = document.GetElementsByTagName(PaymentGatewaysData_NAME); _ = nodeList
             for index := int(0); index < nodeList.GetLength(); index++ {
-                var node *Node = nodeList.Item(index); _ = node
-                var defaultPaymentGatewayNode *Node = DomSearchHelper_GetNode(EntryData_GetInstance().DEFAULT, node.GetChildNodes()); _ = defaultPaymentGatewayNode
+                var node Node = nodeList.Item(index); _ = node
+                var defaultPaymentGatewayNode Node = DomSearchHelper_GetNode(EntryData_GetInstance().DEFAULT, node.GetChildNodes()); _ = defaultPaymentGatewayNode
                 var defaultPaymentGatewayNodeValue string = DomNodeHelper_GetTextNodeValue(defaultPaymentGatewayNode); _ = defaultPaymentGatewayNodeValue
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PAYMENT) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PAYMENT) {
                     this.LogUtil.PutF("DefaultPaymentGatewayNodeValue: " + defaultPaymentGatewayNodeValue, this, "initDefault")
                 }
                 if !StringValidationUtil_GetInstance().IsEmpty(defaultPaymentGatewayNodeValue) {
@@ -146,7 +152,7 @@ func (this *PaymentTypeUtil) InitDefault(storeName string) {
 
 // throws Exception
 func (this *PaymentTypeUtil) GetDefault(storeName string) *PaymentType {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().PAYMENT) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().PAYMENT) {
             this.LogUtil.PutF(this.CommonStrings.START, this, "getDefault")
         }
         this.InitDefault(storeName)

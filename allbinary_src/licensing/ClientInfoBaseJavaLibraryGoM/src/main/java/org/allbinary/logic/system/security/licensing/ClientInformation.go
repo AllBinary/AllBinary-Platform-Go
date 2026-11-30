@@ -179,6 +179,7 @@ func (this *ClientInformation) IsSameId(alicenseId string) bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

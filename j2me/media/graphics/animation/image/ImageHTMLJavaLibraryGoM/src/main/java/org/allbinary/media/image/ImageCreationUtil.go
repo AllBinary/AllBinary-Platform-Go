@@ -61,14 +61,14 @@ func NewImageCreationUtil() *ImageCreationUtil {
 
 // throws Exception
 func (this *ImageCreationUtil) CreateImageWH(width int, height int) IImage {
-        var image IImage = GameFeatureImageCacheFactory_GetInstance().Get(reflect.TypeOf(this).String(), width, height); _ = image
+        var image IImage = GameFeatureImageCacheFactory_GetInstance().Get(Java_ClassName(reflect.TypeOf(this)), width, height); _ = image
         return image
 }
 
 
 // throws Exception
 func (this *ImageCreationUtil) CreateImage(width int, height int, maxScaleX float32, maxScaleY float32) IImage {
-        var image IImage = GameFeatureImageCacheFactory_GetInstance().Get(reflect.TypeOf(this).String(), int((float32(width) * maxScaleX)) + 1, int((float32(height) * maxScaleY)) + 1); _ = image
+        var image IImage = GameFeatureImageCacheFactory_GetInstance().Get(Java_ClassName(reflect.TypeOf(this)), int((float32(width) * maxScaleX)) + 1, int((float32(height) * maxScaleY)) + 1); _ = image
         return image
 }
 

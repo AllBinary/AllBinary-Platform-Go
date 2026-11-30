@@ -61,8 +61,8 @@ func NewCompoundContextTransformInfoObjectConfig(args ...any) *CompoundContextTr
         if len(args) == 2 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[TransformInfoInterface](args[1], pass) {
             return NewCompoundContextTransformInfoObjectConfig_1(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[TransformInfoInterface](args[1]))
         }
-        if len(args) == 3 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[TransformInfoInterface](args[1], pass) && Java_IsArg[*Document](args[2], pass) {
-            return NewCompoundContextTransformInfoObjectConfig_2(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[TransformInfoInterface](args[1]), Java_Arg[*Document](args[2]))
+        if len(args) == 3 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[TransformInfoInterface](args[1], pass) && Java_IsArg[Document](args[2], pass) {
+            return NewCompoundContextTransformInfoObjectConfig_2(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[TransformInfoInterface](args[1]), Java_Arg[Document](args[2]))
         }
         if len(args) == 4 && Java_IsArg[AbeClientInformationInterface](args[0], pass) && Java_IsArg[TransformInfoInterface](args[1], pass) && Java_IsArg[string](args[2], pass) && Java_IsArg[string](args[3], pass) {
             return NewCompoundContextTransformInfoObjectConfig_3(Java_Arg[AbeClientInformationInterface](args[0]), Java_Arg[TransformInfoInterface](args[1]), Java_Arg[string](args[2]), Java_Arg[string](args[3]))
@@ -78,7 +78,7 @@ func NewCompoundContextTransformInfoObjectConfig_1(abeClientInformation AbeClien
 }
 
 
-func NewCompoundContextTransformInfoObjectConfig_2(abeClientInformation AbeClientInformationInterface, transformInfoInterface TransformInfoInterface, document *Document) *CompoundContextTransformInfoObjectConfig {
+func NewCompoundContextTransformInfoObjectConfig_2(abeClientInformation AbeClientInformationInterface, transformInfoInterface TransformInfoInterface, document Document) *CompoundContextTransformInfoObjectConfig {
     this := &CompoundContextTransformInfoObjectConfig{}
         this.GenericStoreTransformInfoObjectConfig = *NewGenericStoreTransformInfoObjectConfig(abeClientInformation, transformInfoInterface, document)
         this.initFields()
@@ -108,7 +108,7 @@ func (this *CompoundContextTransformInfoObjectConfig) Get() string {
         stringBuffer.Append(RootTransformInfoData_NAME)
         var rootComponentInterface TransformInterface = TransformFactory_GetInstance().GetInstance(this.AbeClientInformation, fmt.Sprint(stringBuffer), this.GetTransformInfoInterface()); _ = rootComponentInterface
         var viewVector IBasicArrayList = this.GetTransformDomNodes(); _ = viewVector
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Root View Called with: " + fmt.Sprint(viewVector.Size()), this, "get(transformInfoInterface)")
         }
         var rootView string = rootComponentInterface.View(); _ = rootView
@@ -126,7 +126,7 @@ func (this *CompoundContextTransformInfoObjectConfig) Get() string {
             stringBuffer.Append(replacementViewString)
             stringBuffer.Append(endXMLHeader)
             var templateValue string = fmt.Sprint(stringBuffer); _ = templateValue
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 stringBuffer.Delete(0, stringBuffer.Length())
                 stringBuffer.Append("Replacing: ")
                 stringBuffer.Append(templateKey)
@@ -137,7 +137,7 @@ func (this *CompoundContextTransformInfoObjectConfig) Get() string {
             var replace *Replace = NewReplace(templateKey, templateValue); _ = replace
             rootView = replace.All(rootView)
         }
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("End: Result of a compound view: " + rootView, this, "get()")
         }
         return rootView
@@ -148,7 +148,7 @@ func (this *CompoundContextTransformInfoObjectConfig) Get() string {
 func (this *CompoundContextTransformInfoObjectConfig) CreateInputStream() IInputStream {
         var completeTemplateViewBytes []int8 = Java_GetBytes(this.Get()); _ = completeTemplateViewBytes
         var bais *ByteArrayInputStream = NewByteArrayInputStream(completeTemplateViewBytes); _ = bais
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Template: " + Java_StringFromBytes(completeTemplateViewBytes), this, "createInputStream()")
         }
         return bais

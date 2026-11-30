@@ -312,7 +312,7 @@ func (this *AdvancedRTSGameLayer) OnDestroyed(destroyedEvent *DestroyedEvent) {
                 }
             }()
             var layerInterface IAllBinaryLayer = destroyedEvent.GetLayerInterface(); _ = layerInterface
-            if layerInterface == this {
+            if Java_SameObject(layerInterface, this) {
                 DestroyedEventHandler_GetInstance().RemoveListener(this)
                 var waypoint IWaypointBase = func() IWaypointBase { value := any(this.GetWaypointBehavior().GetWaypoint()); if value == nil { var zero IWaypointBase; return zero }; return value.(IWaypointBase) }(); _ = waypoint
                 waypoint.Reset()

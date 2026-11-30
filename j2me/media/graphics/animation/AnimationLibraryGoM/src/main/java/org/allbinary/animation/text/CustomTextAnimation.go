@@ -46,7 +46,7 @@ type CustomTextAnimation struct {
     TextAnimation
     FontDebugFactory *FontDebugFactory
     FontSize int
-    Font *Font
+    Font IFont
     LastText string
     HasChanged bool
     TextWidth int
@@ -94,7 +94,7 @@ func NewCustomTextAnimation(text string, fontSize int, animationBehavior IAnimat
 
 func (this *CustomTextAnimation) PaintXY(graphics IGraphics, x int, y int) {
         this.MyFontProcessor.Process(graphics)
-        var existingFont *Font = graphics.GetFont(); _ = existingFont
+        var existingFont IFont = graphics.GetFont(); _ = existingFont
         this.FontDebugFactory.SetFont(this.Font, graphics)
         this.TextAnimation.PaintXYNoUpdate(graphics, x, y)
         this.FontDebugFactory.SetFont(existingFont, graphics)

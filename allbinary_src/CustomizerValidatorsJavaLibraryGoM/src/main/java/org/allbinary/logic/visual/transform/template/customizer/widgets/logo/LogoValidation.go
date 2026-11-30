@@ -45,7 +45,7 @@ var _ = unicode.IsDigit
 type LogoValidation struct {
     Validation
     LogUtil *LogUtil
-    LogoFileItem *FileItem
+    LogoFileItem FileItem
     LogoAbPath IAbPath
     LogoFile string
     IsFile bool
@@ -71,8 +71,8 @@ func NewLogoValidation(args ...any) *LogoValidation {
         if len(args) == 0 {
             return NewLogoValidation_1()
         }
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewLogoValidation_2(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewLogoValidation_2(Java_Arg[Node](args[0]))
         }
         if len(args) == 1 && Java_IsArg[*HashMap](args[0], pass) {
             return NewLogoValidation_3(Java_Arg[*HashMap](args[0]))
@@ -86,12 +86,12 @@ func NewLogoValidation_1() *LogoValidation {
     this.initFields()
         this.IsFile = false
         this.LogoAbPath = nil
-        this.LogoFile = nil
+        this.LogoFile = ""
     return this
 }
 
 
-func NewLogoValidation_2(node *Node) *LogoValidation {
+func NewLogoValidation_2(node Node) *LogoValidation {
     this := &LogoValidation{}
     this.Validation = *NewValidation()
     this.initFields()
@@ -114,12 +114,12 @@ func NewLogoValidation_3(hashMap *HashMap) *LogoValidation {
 
 // throws Exception
 func (this *LogoValidation) GetFormData(hashMap *HashMap) {
-        this.LogoFileItem = func() *FileItem { value := any(hashMap.Get(LogoData_GetInstance().IMAGE)); if value == nil { var zero *FileItem; return zero }; return value.(*FileItem) }()
+        this.LogoFileItem = func() FileItem { value := any(hashMap.Get(LogoData_GetInstance().IMAGE)); if value == nil { var zero FileItem; return zero }; return value.(FileItem) }()
         this.LogoAbPath = NewAbPath(func() string { value := any(hashMap.Get(LogoData_GetInstance().IMAGEPATH)); if value == nil { var zero string; return zero }; return value.(string) }(), StringUtil_GetInstance().EMPTY_STRING)
         if this.LogoFileItem != nil {
             this.LogoFile = HttpRequestUtil_GetInstance().GenerateFileName(this.LogoFileItem.GetName())
         }
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             stringBuffer.Append("HashMap: ")
             stringBuffer.Append(fmt.Sprint(hashMap))
@@ -136,7 +136,7 @@ func (this *LogoValidation) IsValid() bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put("Failed to validate form", this, this.CommonStrings.IS_VALID, e)
             }
             tryControl1, tryResult1 = 1, false; return
@@ -144,17 +144,17 @@ func (this *LogoValidation) IsValid() bool {
             }()
             var valid bool = true; _ = valid
             var fileData *FileData = FileData_GetInstance(); _ = fileData
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("LogoValidation", this, this.CommonStrings.IS_VALID)
             }
             if !StringValidationUtil_GetInstance().IsValidRequired(fmt.Sprint(this.LogoAbPath), 0, 512) {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     this.LogUtil.PutF("logoPath is invalid: " + fmt.Sprint(this.LogoAbPath), this, this.CommonStrings.IS_VALID)
                 }
                 tryControl1, tryResult1 = 1, false; return
             }
             if !StringValidationUtil_GetInstance().IsValidRequired(this.LogoFile, fileData.MINLEN, fileData.MAXLEN) {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     this.LogUtil.PutF("logoFile is invalid: " + this.LogoFile, this, this.CommonStrings.IS_VALID)
                 }
                 tryControl1, tryResult1 = 1, false; return
@@ -163,14 +163,14 @@ func (this *LogoValidation) IsValid() bool {
                 if this.LogoFileItem == nil {
                     tryControl1, tryResult1 = 1, false; return
                 }
-                if this.LogoFileItem.GetSize() > fileData.MAXIMAGEFILESIZE || this.LogoFileItem.GetSize() < fileData.MINIMAGEFILESIZE {
-                    if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if this.LogoFileItem.GetSize() > int64(fileData.MAXIMAGEFILESIZE) || this.LogoFileItem.GetSize() < int64(fileData.MINIMAGEFILESIZE) {
+                    if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                         this.LogUtil.PutF("Image File Is Not The Right Size. " + fmt.Sprint(fileData.MINIMAGEFILESIZE) + "< > " + fmt.Sprint(fileData.MAXIMAGEFILESIZE), this, this.CommonStrings.IS_VALID)
                     }
                     tryControl1, tryResult1 = 1, false; return
                 }
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 this.LogUtil.PutF("Logo Validation: " + fmt.Sprint(valid), this, this.CommonStrings.IS_VALID)
             }
             tryControl1, tryResult1 = 1, valid; return
@@ -179,6 +179,7 @@ func (this *LogoValidation) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -188,7 +189,7 @@ func (this *LogoValidation) ValidationInfo() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLTAGSERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLTAGSERROR) {
                 this.LogUtil.Put("Failed to generate validation error info", this, "validationInfo()", e)
             }
             tryControl1, tryResult1 = 1, "Error Validating Form"; return
@@ -202,15 +203,16 @@ func (this *LogoValidation) ValidationInfo() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
-func (this *LogoValidation) ToValidationInfoDoc() *Document {
+func (this *LogoValidation) ToValidationInfoDoc() Document {
         return nil
 }
 
 
-func (this *LogoValidation) ToValidationInfoNode(document *Document) *Node {
+func (this *LogoValidation) ToValidationInfoNode(document Document) Node {
         return nil
 }
 
@@ -231,7 +233,7 @@ func (this *LogoValidation) ToHashMap() *HashMap {
 
 
 // throws Exception
-func (this *LogoValidation) ToXmlNode(document *Document) *Node {
+func (this *LogoValidation) ToXmlNode(document Document) Node {
         var hashMap *HashMap = this.ToHashMap(); _ = hashMap
         return ModDomHelper_CreateNameValueNodes(document, LogoData_GetInstance().NAME, hashMap)
 }
@@ -239,7 +241,7 @@ func (this *LogoValidation) ToXmlNode(document *Document) *Node {
 
 // throws Exception
 func (this *LogoValidation) ProcessLogoFile() {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             stringBuffer.Append("Processing logoFile: ")
             stringBuffer.Append(fmt.Sprint(this.LogoAbPath))

@@ -67,7 +67,7 @@ func (this *InventoryTag) DoStartTag() int {
                 }
             }()
             if this.GetCommand() != "" {
-                if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.VIEW) == 0 {
+                if strings.Compare(this.GetCommand(), GLOBALS2_VIEW) == 0 {
                     panic(errors.New(fmt.Sprint("No Such View Command: " + this.GetCommand())))
                 } else if strings.Compare(this.GetCommand(), this.CommonStrings.INSERT) == 0 {
                     this.SetName("Add Inventory Item Validation View")
@@ -75,10 +75,10 @@ func (this *InventoryTag) DoStartTag() int {
                 } else if strings.Compare(this.GetCommand(), this.CommonStrings.DELETE) == 0 {
                     this.SetName("Delete Inventory Item Validation View")
                     this.SetObjectFile("views.admin.inventory.DeleteFileValidationView")
-                } else if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.EDIT) == 0 {
+                } else if strings.Compare(this.GetCommand(), GLOBALS2_EDIT) == 0 {
                     this.SetName("Edit Inventory Item Validation View")
                     this.SetObjectFile("views.admin.inventory.EditValidationView")
-                } else if strings.Compare(this.GetCommand(), org_Allbinary.Globals.GLOBALS2.NEW) == 0 {
+                } else if strings.Compare(this.GetCommand(), GLOBALS2_NEW) == 0 {
                     this.SetName("New Inventory Item Validation View")
                     this.SetObjectFile("views.admin.inventory.NewValidationView")
                 } else if strings.Compare(this.GetCommand(), this.CommonStrings.UPDATE) == 0 {
@@ -95,5 +95,6 @@ func (this *InventoryTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

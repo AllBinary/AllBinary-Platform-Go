@@ -122,6 +122,7 @@ func (this *TitleAnimation) IsComplete() bool {
         } else {
             return true
         }
+    panic("unreachable")
 }
 
 

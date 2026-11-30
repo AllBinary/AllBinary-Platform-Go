@@ -76,5 +76,6 @@ func (this *HttpRequestUtil) GenerateFileName(requestPath string) string {
         } else {
             return requestPath[beginIndex + 1:]
         }
+    panic("unreachable")
 }
 

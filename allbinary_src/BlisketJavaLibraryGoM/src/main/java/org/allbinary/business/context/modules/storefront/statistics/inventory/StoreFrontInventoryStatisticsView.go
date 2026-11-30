@@ -63,9 +63,9 @@ func NewStoreFrontInventoryStatisticsView(storeFrontInventoryStatisticsInterface
 
 
 // throws Exception
-func (this *StoreFrontInventoryStatisticsView) ToXmlNode(document *Document) *Node {
+func (this *StoreFrontInventoryStatisticsView) ToXmlNode(document Document) Node {
         var hashMap *HashMap = this.StoreFrontInventoryStatisticsInterface.ToHashMap(); _ = hashMap
-        var node *Node = ModDomHelper_CreateNameValueNodes(document, StoreFrontInventoryStatisticsData_GetInstance().NAME, hashMap); _ = node
+        var node Node = ModDomHelper_CreateNameValueNodes(document, StoreFrontInventoryStatisticsData_GetInstance().NAME, hashMap); _ = node
         return node
 }
 

@@ -92,7 +92,7 @@ func (this *StoreValidationTransformTag) DoStartTag() int {
             tryControl1, tryResult1 = 1, ValidationTransformTag_SKIP_BODY; return
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
                 this.LogUtil.PutF("Tag Start", this, this.TagStrings.DO_START_TAG)
             }
             tryControl1, tryResult1 = 1, this.ValidationTransformTag.DoStartTag(); return
@@ -101,5 +101,6 @@ func (this *StoreValidationTransformTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

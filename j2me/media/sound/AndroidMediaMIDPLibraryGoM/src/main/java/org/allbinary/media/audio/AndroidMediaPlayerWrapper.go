@@ -71,6 +71,7 @@ func AndroidMediaPlayerWrapper_CreatePlayerWrapper() *AndroidMediaPlayerWrapper 
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -83,7 +84,7 @@ func NewAndroidMediaPlayerWrapper(resource string) *AndroidMediaPlayerWrapper {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + resource, this, this.CommonStrings.CONSTRUCTOR, e)
+            this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + resource, this, this.CommonStrings.CONSTRUCTOR, e)
             panic(e)
                 }
             }()
@@ -133,6 +134,7 @@ func (this *AndroidMediaPlayerWrapper) GetState() int {
         } else {
             return Player_PREFETCHED
         }
+    panic("unreachable")
 }
 
 

@@ -55,7 +55,7 @@ func (this *AllBinaryAdjustedSpriteRotationAnimation) initFields() {
 }
 
 
-func NewAllBinaryAdjustedSpriteRotationAnimation(sprite *Sprite, image IImage, dx int, dy int, animationBehavior IAnimationBehavior) *AllBinaryAdjustedSpriteRotationAnimation {
+func NewAllBinaryAdjustedSpriteRotationAnimation(sprite ISprite, image IImage, dx int, dy int, animationBehavior IAnimationBehavior) *AllBinaryAdjustedSpriteRotationAnimation {
     this := &AllBinaryAdjustedSpriteRotationAnimation{}
         this.AllBinarySpriteRotationAnimation = *NewAllBinarySpriteRotationAnimation(sprite, image, animationBehavior)
         this.initFields()

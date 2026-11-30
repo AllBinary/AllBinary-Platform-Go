@@ -85,7 +85,7 @@ func (this *InputAutomationConfigurationFactory) Init(abeClientInformation AbeCl
                 var size int = inputAutomationModuleConfigurationList.Size(); _ = size
                 var inputAutomationModuleConfiguration *InputAutomationModuleConfiguration; _ = inputAutomationModuleConfiguration
                 for index := int(0); index < size; index++ {
-                    inputAutomationModuleConfiguration = inputAutomationModuleConfigurationList.Get(index)
+                    inputAutomationModuleConfiguration = Java_Arg[*InputAutomationModuleConfiguration](inputAutomationModuleConfigurationList.Get(index))
                     inputAutomationModuleConfiguration.Init(abeClientInformation)
                 }
             }

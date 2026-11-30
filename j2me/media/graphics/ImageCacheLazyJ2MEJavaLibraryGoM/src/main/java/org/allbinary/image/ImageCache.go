@@ -58,7 +58,7 @@ type ImageCache struct {
     Lock *SynchObject
     FirstTime bool
     TotalLoaded int
-    ProgressEnded bool
+    ProgressEndedField bool
     HasAnyLazyAnimationFactories bool
     Processor IProcessor
     EndProcessor IProcessor
@@ -116,7 +116,7 @@ func (this *ImageCache) initFields() {
     this.Lock = NewSynchObject()
     this.FirstTime = true
     this.TotalLoaded = 0
-    this.ProgressEnded = false
+    this.ProgressEndedField = false
     this.HasAnyLazyAnimationFactories = false
     this.Processor = NewFirstProcessor(this)
     this.EndProcessor = Processor_GetInstance()
@@ -167,7 +167,7 @@ func (this *ImageCache) WaitForLoadNow() {
         if this.FirstTime {
             var abToGBUtil *ABToGBUtil = ABToGBUtil_GetInstance(); _ = abToGBUtil
             var abCanvas IAllBinaryGameCanvas = func() IAllBinaryGameCanvas { value := any(abToGBUtil.AbCanvas); if value == nil { var zero IAllBinaryGameCanvas; return zero }; return value.(IAllBinaryGameCanvas) }(); _ = abCanvas
-            for this.LoadNowList.IsEmpty() && (!abCanvas.IsInitialized() || (abCanvas.IsInitialized() && this.HasAnyLazyAnimationFactories)) && !this.ProgressEnded {
+            for this.LoadNowList.IsEmpty() && (!abCanvas.IsInitialized() || (abCanvas.IsInitialized() && this.HasAnyLazyAnimationFactories)) && !this.ProgressEndedField {
                 time.Sleep(time.Duration(120) * time.Millisecond)
             }
             this.FirstTime = false
@@ -414,8 +414,8 @@ func (this *ImageCache) CreateImageFromInputStream(key any, inputStream IInputSt
         }
         this.RunTask()
         var index int = this.GetIndex(key); _ = index
-        var width int = gdLazyResources.ImageResourceWidthArray[index]; _ = width
-        var height int = gdLazyResources.ImageResourceHeightArray[index]; _ = height
+        var width int = int(gdLazyResources.ImageResourceWidthArray[index]); _ = width
+        var height int = int(gdLazyResources.ImageResourceHeightArray[index]); _ = height
         var image IImage = this.CreateImageLater(func() string { value := any(key); if value == nil { var zero string; return zero }; return value.(string) }(), width, height); _ = image
         { // synchronized (this.Lock)
             this.LoadList.Add(image)
@@ -471,7 +471,7 @@ func (this *ImageCache) InsertFirst(lazyImageRotationAnimation *LazyImageRotatio
 
 
 func (this *ImageCache) ProgressEnded() {
-        this.ProgressEnded = true
+        this.ProgressEndedField = true
 }
 
 

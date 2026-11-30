@@ -138,6 +138,7 @@ func (this *BaseGameStatistics) GetRefreshRate() int16 {
         } else {
             return 0
         }
+    panic("unreachable")
 }
 
 
@@ -229,6 +230,7 @@ func (this *BaseGameStatistics) ToString() string {
         } else {
             return this.NOT
         }
+    panic("unreachable")
 }
 
 func (this *BaseGameStatistics) String() string {

@@ -141,6 +141,7 @@ func (this *GameInfo) IsLastLevel() bool {
         } else {
             return false
         }
+    panic("unreachable")
 }
 
 

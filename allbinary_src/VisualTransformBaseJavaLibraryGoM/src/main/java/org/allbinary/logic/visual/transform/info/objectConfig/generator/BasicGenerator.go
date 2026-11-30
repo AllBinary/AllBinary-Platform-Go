@@ -62,7 +62,7 @@ func NewBasicGenerator() *BasicGenerator {
 
 
 func (this *BasicGenerator) Process(input string) string {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("Processing", this, this.CommonStrings.PROCESS)
         }
         return input

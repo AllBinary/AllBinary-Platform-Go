@@ -48,7 +48,7 @@ type RootStoreCategoryProperties struct {
     FileAbPath IAbPath
     AbPath IAbPath
     Category string
-    IsRealRoot bool
+    IsRealRootField bool
     WebAppAbPath IAbPath
     TransformInfoInterface TransformInfoInterface
 }
@@ -73,8 +73,8 @@ type IRootStoreCategoryProperties interface {
     IsValid() bool
     ToHashMap() *HashMap
     ToVector() IBasicArrayList
-    ToValidationInfoDoc() *Document
-    ToValidationInfoNode(document *Document) *Node
+    ToValidationInfoDoc() Document
+    ToValidationInfoNode(document Document) Node
     ValidationInfo() string
     Log()
 }
@@ -107,8 +107,8 @@ func NewRootStoreCategoryProperties(args ...any) *RootStoreCategoryProperties {
         if len(args) == 2 && Java_IsArg[TransformInfoInterface](args[0], pass) && Java_IsArg[IAbPath](args[1], pass) {
             return NewRootStoreCategoryProperties_2(Java_Arg[TransformInfoInterface](args[0]), Java_Arg[IAbPath](args[1]))
         }
-        if len(args) == 2 && Java_IsArg[TransformInfoInterface](args[0], pass) && Java_IsArg[*Node](args[1], pass) {
-            return NewRootStoreCategoryProperties_3(Java_Arg[TransformInfoInterface](args[0]), Java_Arg[*Node](args[1]))
+        if len(args) == 2 && Java_IsArg[TransformInfoInterface](args[0], pass) && Java_IsArg[Node](args[1], pass) {
+            return NewRootStoreCategoryProperties_3(Java_Arg[TransformInfoInterface](args[0]), Java_Arg[Node](args[1]))
         }
         if len(args) == 2 && Java_IsArg[TransformInfoInterface](args[0], pass) && Java_IsArg[*HashMap](args[1], pass) {
             return NewRootStoreCategoryProperties_4(Java_Arg[TransformInfoInterface](args[0]), Java_Arg[*HashMap](args[1]))
@@ -122,7 +122,7 @@ func NewRootStoreCategoryProperties_1(transformInfoInterface TransformInfoInterf
         this.TransformInfoInterface = transformInfoInterface
         this.AbPath = AbPath_CreateAbPath()
         this.Category = CategoryData_GetInstance().ROOTCATEGORY
-        this.IsRealRoot = true
+        this.IsRealRootField = true
         this.InitPath()
         this.Log()
     return this
@@ -136,7 +136,7 @@ func NewRootStoreCategoryProperties_2(transformInfoInterface TransformInfoInterf
         this.AbPath = categoryAbPath
         this.Category = this.PathData.GetNameFromPath(fmt.Sprint(categoryAbPath))
         if StringValidationUtil_GetInstance().IsEmpty(this.Category) {
-            this.IsRealRoot = true
+            this.IsRealRootField = true
             this.Category = CategoryData_GetInstance().ROOTCATEGORY
         }
         this.InitPath()
@@ -145,7 +145,7 @@ func NewRootStoreCategoryProperties_2(transformInfoInterface TransformInfoInterf
 }
 
 
-func NewRootStoreCategoryProperties_3(transformInfoInterface TransformInfoInterface, node *Node) *RootStoreCategoryProperties {
+func NewRootStoreCategoryProperties_3(transformInfoInterface TransformInfoInterface, node Node) *RootStoreCategoryProperties {
     this := &RootStoreCategoryProperties{}
     this.initFields()
         this.TransformInfoInterface = transformInfoInterface
@@ -153,7 +153,7 @@ func NewRootStoreCategoryProperties_3(transformInfoInterface TransformInfoInterf
         this.AbPath = NewAbPath(categoryPath, StringUtil_GetInstance().EMPTY_STRING)
         this.Category = this.PathData.GetNameFromPath(categoryPath)
         if StringValidationUtil_GetInstance().IsEmpty(this.Category) {
-            this.IsRealRoot = true
+            this.IsRealRootField = true
             this.Category = CategoryData_GetInstance().ROOTCATEGORY
         }
         this.InitPath()
@@ -170,7 +170,7 @@ func NewRootStoreCategoryProperties_4(transformInfoInterface TransformInfoInterf
         this.AbPath = NewAbPath(categoryPath, StringUtil_GetInstance().EMPTY_STRING)
         this.Category = this.PathData.GetNameFromPath(categoryPath)
         if StringValidationUtil_GetInstance().IsEmpty(this.Category) {
-            this.IsRealRoot = true
+            this.IsRealRootField = true
             this.Category = CategoryData_GetInstance().ROOTCATEGORY
         }
         this.InitPath()
@@ -191,7 +191,7 @@ func (this *RootStoreCategoryProperties) InitPath() {
 
 
 func (this *RootStoreCategoryProperties) IsRealRoot() bool {
-        return this.IsRealRoot
+        return this.IsRealRootField
 }
 
 
@@ -237,7 +237,7 @@ func (this *RootStoreCategoryProperties) GetPath(categoryHierarchyInterface Cate
 
 
 func (this *RootStoreCategoryProperties) GetFileName() string {
-        return this.GetValue() + fmt.Sprint(AbPathData_GetInstance().EXTENSION_SEP) + fmt.Sprint(CategoryData_GetInstance().UNCRYPTED_EXTENSION)
+        return this.GetValue() + AbPathData_GetInstance().EXTENSION_SEP + CategoryData_GetInstance().UNCRYPTED_EXTENSION
 }
 
 
@@ -266,25 +266,25 @@ func (this *RootStoreCategoryProperties) ToVector() IBasicArrayList {
 
 
 // throws Exception
-func (this *RootStoreCategoryProperties) ToValidationInfoDoc() *Document {
+func (this *RootStoreCategoryProperties) ToValidationInfoDoc() Document {
         return nil
 }
 
 
 // throws Exception
-func (this *RootStoreCategoryProperties) ToValidationInfoNode(document *Document) *Node {
+func (this *RootStoreCategoryProperties) ToValidationInfoNode(document Document) Node {
         return nil
 }
 
 
 // throws Exception
 func (this *RootStoreCategoryProperties) ValidationInfo() string {
-        return nil
+        return ""
 }
 
 
 func (this *RootStoreCategoryProperties) Log() {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().CATEGORY) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().CATEGORY) {
             this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("filePath = ").Append(fmt.Sprint(this.FileAbPath)).Append("\npath = ").Append(fmt.Sprint(this.AbPath)).Append("\ncategory = ").Append(this.Category)), this, "log()")
         }
 }

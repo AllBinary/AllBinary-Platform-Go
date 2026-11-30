@@ -65,7 +65,7 @@ func AdminUserEmailEventHandlerSingletons_GetInstance() *AdminUserEmailEventHand
 func NewAdminUserEmailEventHandlerSingletons() *AdminUserEmailEventHandlerSingletons {
     this := &AdminUserEmailEventHandlerSingletons{}
     this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
             this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
         }
     return this
@@ -74,12 +74,12 @@ func NewAdminUserEmailEventHandlerSingletons() *AdminUserEmailEventHandlerSingle
 
 // throws Exception
 func (this *AdminUserEmailEventHandlerSingletons) GetInstance(abeClientInformation AbeClientInformationInterface, userEmailEventNameData *UserEmailEventNameData) *UserEmailEventHandler {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
             this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.GET_INSTANCE)
         }
         var userEmailEventHandler *UserEmailEventHandler = func() *UserEmailEventHandler { value := any(this.UserEmailEventHandlerHashMap.Get(userEmailEventNameData)); if value == nil { var zero *UserEmailEventHandler; return zero }; return value.(*UserEmailEventHandler) }(); _ = userEmailEventHandler
         if userEmailEventHandler == nil {
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
                 this.LogUtil.PutF("Creating New Named UserEmailEventHandler", this, this.CommonStrings.GET_INSTANCE)
             }
             var userVector IBasicArrayList = UserEntityFactory_GetInstance().GetAdministrators(); _ = userVector
@@ -87,10 +87,11 @@ func (this *AdminUserEmailEventHandlerSingletons) GetInstance(abeClientInformati
             this.UserEmailEventHandlerHashMap.Put(userEmailEventNameData, newUserEmailEventHandler)
             return newUserEmailEventHandler
         } else {
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
                 this.LogUtil.PutF("Returning existing UserEmailEventHandler", this, this.CommonStrings.GET_INSTANCE)
             }
             return userEmailEventHandler
         }
+    panic("unreachable")
 }
 

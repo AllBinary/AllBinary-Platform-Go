@@ -140,17 +140,17 @@ func (this *BasicEmailQueue) Send(emailInterface EmailInterface) bool {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
                 this.LogUtil.Put("Failed Email Send Debug: " + emailInterface.GetDebugInfo(), this, "send", e)
             }
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
                 this.LogUtil.PutF("Sending: " + emailInterface.Log(), this, "send")
             }
             Transport_Send(emailInterface.GetMimeMessage())
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().EMAILLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().EMAILLOGGING) {
                 this.LogUtil.PutF("Email Send Debug: " + emailInterface.GetDebugInfo(), this, "send")
             }
             tryControl1, tryResult1 = 1, true; return
@@ -159,5 +159,6 @@ func (this *BasicEmailQueue) Send(emailInterface EmailInterface) bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

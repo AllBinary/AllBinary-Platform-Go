@@ -132,8 +132,9 @@ func (this *WindowsHardware) GetComponentType(component string) string {
         } else if strings.Index(component, string(fmt.Sprint(this.ComponentFactory.VGA))) >= 0 {
             return fmt.Sprint(this.ComponentFactory.VGA)
         } else {
-            return nil
+            return ""
         }
+    panic("unreachable")
 }
 
 

@@ -104,6 +104,7 @@ func AbPath_CreateAbPath() IAbPath {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -211,6 +212,7 @@ func (this *AbPath) ToFileSystemString() string {
         } else {
             return FilePathUtil_Adjust(this.GetPath()) + this.NameP
         }
+    panic("unreachable")
 }
 
 

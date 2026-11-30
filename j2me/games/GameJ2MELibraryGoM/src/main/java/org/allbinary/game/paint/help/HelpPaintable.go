@@ -97,7 +97,7 @@ func NewHelpPaintable(title string, backgroundBasicColor *BasicColor, basicColor
 
 
 func (this *HelpPaintable) UpdateMeasurement(graphics IGraphics) {
-        var font *Font = graphics.GetFont(); _ = font
+        var font IFont = graphics.GetFont(); _ = font
         this.TitleBeginWidth = (font.StringWidth(this.Title) >> 1)
         this.CharHeight = font.GetHeight()
         var size int = len(this.InputInfo); _ = size

@@ -92,7 +92,7 @@ func (this *ImageComparisonResultFrameCacheable) SetImageComparisonResult(imageC
 
 func (this *ImageComparisonResultFrameCacheable) ToString() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-        stringBuffer.Append(reflect.TypeOf(this).String())
+        stringBuffer.Append(Java_ClassName(reflect.TypeOf(this)))
         stringBuffer.Append(" Frame: ")
         stringBuffer.Appendlong(this.GetFrame())
         return fmt.Sprint(stringBuffer)

@@ -44,14 +44,14 @@ var _ = unicode.IsDigit
 
 type GameFeatureFormUtil struct {
     LogUtil *LogUtil
-    MeUtil *MEUtil
+    MeUtil *MIDPUtil
 }
 
 var GameFeatureFormUtil_Instance *GameFeatureFormUtil = NewGameFeatureFormUtil()
 
 func (this *GameFeatureFormUtil) initFields() {
     this.LogUtil = LogUtil_GetInstance()
-    this.MeUtil = MEUtil_GetInstance()
+    this.MeUtil = MIDPUtil_GetInstance()
 }
 
 func NewGameFeatureFormUtil() *GameFeatureFormUtil {

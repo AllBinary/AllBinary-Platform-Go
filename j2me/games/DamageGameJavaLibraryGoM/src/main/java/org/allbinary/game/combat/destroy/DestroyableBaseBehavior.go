@@ -73,7 +73,7 @@ func DestroyableBaseBehavior_GetInstance() IDestroyableBaseBehavior {
 
 
 func (this *DestroyableBaseBehavior) GetName() string {
-        return reflect.TypeOf(this).String()
+        return Java_ClassName(reflect.TypeOf(this))
 }
 
 

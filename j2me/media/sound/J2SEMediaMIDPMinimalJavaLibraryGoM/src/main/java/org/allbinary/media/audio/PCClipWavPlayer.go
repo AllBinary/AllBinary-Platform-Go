@@ -45,11 +45,11 @@ var _ = unicode.IsDigit
 type PCClipWavPlayer struct {
     BasicPlayer
     LogUtil *LogUtil
-    AudioInputStream *AudioInputStream
-    Clip *Clip
+    AudioInputStream IAudioInputStream
+    Clip Clip
 }
 
-// Implements *LineListener
+// Implements LineListener
 
 
 func (this *PCClipWavPlayer) initFields() {
@@ -63,8 +63,8 @@ func NewPCClipWavPlayer(inputStream IInputStream) *PCClipWavPlayer {
     this := &PCClipWavPlayer{}
     this.BasicPlayer = *NewBasicPlayer()
     this.initFields()
-        var audioInputStream *AudioInputStream = NewAudioInputStream(NewByteArrayInputStream(NullUtil_GetInstance().NULL_BYTE_ARRAY), NullAudioFormat_NULL_AUDIO_FORMAT, 0); _ = audioInputStream
-        var clip *Clip = NewNullClip(); _ = clip
+        var audioInputStream IAudioInputStream = NewAudioInputStream(NewByteArrayInputStream(NullUtil_GetInstance().NULL_BYTE_ARRAY), NullAudioFormat_NULL_AUDIO_FORMAT, 0); _ = audioInputStream
+        var clip Clip = NewNullClip(); _ = clip
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -90,25 +90,7 @@ func NewPCClipWavPlayer(inputStream IInputStream) *PCClipWavPlayer {
 
 
 func (this *PCClipWavPlayer) Close() {
-        MusicThreadPool_GetInstance().RunTask(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *PCClipWavPlayer) Run() {
-                if tryControl1 := func() (tryControl1 int) {
-                    defer func() {
-                        if recovered := recover(); recovered != nil {
-                            e := Java_ToError(recovered)
-                            _ = e
-                    PreLogUtil_PutOE(this.CommonStrings.EXCEPTION, this, this.CommonStrings.PROCESS, e)
-                        }
-                    }()
-                    this.Close2()
-                    return
-                }(); tryControl1 == 1 {
-                    return
-                }
-        }
-*/ NewARunnable())
+        MusicThreadPool_GetInstance().RunTask(NewPCClipWavPlayer_Anonymous1(this, NewARunnable()))
 }
 
 
@@ -128,25 +110,7 @@ func (this *PCClipWavPlayer) GetContentType() string {
 // throws MediaException
 // synchronized
 func (this *PCClipWavPlayer) Start() {
-        MusicThreadPool_GetInstance().RunTask(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *PCClipWavPlayer) Run() {
-                if tryControl1 := func() (tryControl1 int) {
-                    defer func() {
-                        if recovered := recover(); recovered != nil {
-                            e := Java_ToError(recovered)
-                            _ = e
-                    PreLogUtil_PutOE(this.CommonStrings.EXCEPTION, this, this.CommonStrings.PROCESS, e)
-                        }
-                    }()
-                    this.Start2()
-                    return
-                }(); tryControl1 == 1 {
-                    return
-                }
-        }
-*/ NewARunnable())
+        MusicThreadPool_GetInstance().RunTask(NewPCClipWavPlayer_Anonymous2(this, NewARunnable()))
 }
 
 
@@ -160,8 +124,8 @@ func (this *PCClipWavPlayer) Start2() {
 
 
 // throws Exception
-func (this *PCClipWavPlayer) Create(audioInputStream *AudioInputStream) *Clip {
-        var clip *Clip = AudioSystem_GetClip(); _ = clip
+func (this *PCClipWavPlayer) Create(audioInputStream IAudioInputStream) Clip {
+        var clip Clip = AudioSystem_GetClip(); _ = clip
         clip.AddLineListener(this)
         clip.Open(audioInputStream)
         return clip
@@ -171,25 +135,7 @@ func (this *PCClipWavPlayer) Create(audioInputStream *AudioInputStream) *Clip {
 // throws MediaException
 // synchronized
 func (this *PCClipWavPlayer) Stop() {
-        MusicThreadPool_GetInstance().RunTask(/* Java anonymous class body: implement it as a named type
-            
-
-        func (this *PCClipWavPlayer) Run() {
-                if tryControl1 := func() (tryControl1 int) {
-                    defer func() {
-                        if recovered := recover(); recovered != nil {
-                            e := Java_ToError(recovered)
-                            _ = e
-                    PreLogUtil_PutOE(this.CommonStrings.EXCEPTION, this, this.CommonStrings.PROCESS, e)
-                        }
-                    }()
-                    this.Stop2()
-                    return
-                }(); tryControl1 == 1 {
-                    return
-                }
-        }
-*/ NewARunnable())
+        MusicThreadPool_GetInstance().RunTask(NewPCClipWavPlayer_Anonymous3(this, NewARunnable()))
 }
 
 
@@ -217,7 +163,7 @@ func (this *PCClipWavPlayer) SetVolume(leftVolume int, rightVolume int) {
 
 func (this *PCClipWavPlayer) GetVolume() float32 {
         var masterGainFloatControl *FloatControl = func() *FloatControl { value := any(this.Clip.GetControl(FloatControl_Type.MASTER_GAIN)); if value == nil { var zero *FloatControl; return zero }; return value.(*FloatControl) }(); _ = masterGainFloatControl
-        return float32(math.Pow(10, masterGainFloatControl.GetValue() / 20))
+        return float32(math.Pow(float64(10), float64(masterGainFloatControl.GetValue() / 20)))
 }
 
 
@@ -226,7 +172,7 @@ func (this *PCClipWavPlayer) SetVolumeF(volume float32) {
             panic(errors.New(fmt.Sprint("Volume: " + fmt.Sprint(volume))))
         }
         var masterGainFloatControl *FloatControl = func() *FloatControl { value := any(this.Clip.GetControl(FloatControl_Type.MASTER_GAIN)); if value == nil { var zero *FloatControl; return zero }; return value.(*FloatControl) }(); _ = masterGainFloatControl
-        masterGainFloatControl.SetValue(20 * float32(math.Log10(volume)))
+        masterGainFloatControl.SetValue(20 * float32(math.Log10(float64(volume))))
 }
 
 
@@ -244,4 +190,97 @@ func (this *PCClipWavPlayer) Update(event *LineEvent) {
             }
         }
 }
+
+// Java anonymous class body: new ARunnable() { ... }
+type PCClipWavPlayer_Anonymous1 struct {
+    ARunnable
+    Outer *PCClipWavPlayer
+}
+
+func NewPCClipWavPlayer_Anonymous1(outer *PCClipWavPlayer, base *ARunnable) *PCClipWavPlayer_Anonymous1 {
+    this := &PCClipWavPlayer_Anonymous1{}
+    this.ARunnable = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *PCClipWavPlayer_Anonymous1) Run() {
+            this := jself.Outer
+            _ = this
+                if tryControl1 := func() (tryControl1 int) {
+                    defer func() {
+                        if recovered := recover(); recovered != nil {
+                            e := Java_ToError(recovered)
+                            _ = e
+                    PreLogUtil_PutOE(this.CommonStrings.EXCEPTION, this, this.CommonStrings.PROCESS, e)
+                        }
+                    }()
+                    this.Close2()
+                    return
+                }(); tryControl1 == 1 {
+                    return
+                }
+        }
+
+// Java anonymous class body: new ARunnable() { ... }
+type PCClipWavPlayer_Anonymous2 struct {
+    ARunnable
+    Outer *PCClipWavPlayer
+}
+
+func NewPCClipWavPlayer_Anonymous2(outer *PCClipWavPlayer, base *ARunnable) *PCClipWavPlayer_Anonymous2 {
+    this := &PCClipWavPlayer_Anonymous2{}
+    this.ARunnable = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *PCClipWavPlayer_Anonymous2) Run() {
+            this := jself.Outer
+            _ = this
+                if tryControl1 := func() (tryControl1 int) {
+                    defer func() {
+                        if recovered := recover(); recovered != nil {
+                            e := Java_ToError(recovered)
+                            _ = e
+                    PreLogUtil_PutOE(this.CommonStrings.EXCEPTION, this, this.CommonStrings.PROCESS, e)
+                        }
+                    }()
+                    this.Start2()
+                    return
+                }(); tryControl1 == 1 {
+                    return
+                }
+        }
+
+// Java anonymous class body: new ARunnable() { ... }
+type PCClipWavPlayer_Anonymous3 struct {
+    ARunnable
+    Outer *PCClipWavPlayer
+}
+
+func NewPCClipWavPlayer_Anonymous3(outer *PCClipWavPlayer, base *ARunnable) *PCClipWavPlayer_Anonymous3 {
+    this := &PCClipWavPlayer_Anonymous3{}
+    this.ARunnable = *base
+    this.Outer = outer
+    return this
+}
+
+        func (jself *PCClipWavPlayer_Anonymous3) Run() {
+            this := jself.Outer
+            _ = this
+                if tryControl1 := func() (tryControl1 int) {
+                    defer func() {
+                        if recovered := recover(); recovered != nil {
+                            e := Java_ToError(recovered)
+                            _ = e
+                    PreLogUtil_PutOE(this.CommonStrings.EXCEPTION, this, this.CommonStrings.PROCESS, e)
+                        }
+                    }()
+                    this.Stop2()
+                    return
+                }(); tryControl1 == 1 {
+                    return
+                }
+        }
 

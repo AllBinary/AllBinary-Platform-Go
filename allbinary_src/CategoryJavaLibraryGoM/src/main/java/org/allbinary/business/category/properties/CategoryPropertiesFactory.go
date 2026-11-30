@@ -64,8 +64,8 @@ func NewCategoryPropertiesFactory(args ...any) *CategoryPropertiesFactory {
         if len(args) == 1 && Java_IsArg[string](args[0], pass) {
             return NewCategoryPropertiesFactory_1(Java_Arg[string](args[0]))
         }
-        if len(args) == 1 && Java_IsArg[*Node](args[0], pass) {
-            return NewCategoryPropertiesFactory_2(Java_Arg[*Node](args[0]))
+        if len(args) == 1 && Java_IsArg[Node](args[0], pass) {
+            return NewCategoryPropertiesFactory_2(Java_Arg[Node](args[0]))
         }
         if len(args) == 1 && Java_IsArg[*HashMap](args[0], pass) {
             return NewCategoryPropertiesFactory_3(Java_Arg[*HashMap](args[0]))
@@ -81,7 +81,7 @@ func NewCategoryPropertiesFactory_1(name string) *CategoryPropertiesFactory {
 }
 
 
-func NewCategoryPropertiesFactory_2(node *Node) *CategoryPropertiesFactory {
+func NewCategoryPropertiesFactory_2(node Node) *CategoryPropertiesFactory {
     this := &CategoryPropertiesFactory{}
     this.initFields()
         this.CategoryPropertiesInterface = func() CategoryPropertiesInterface { value := any(NewCategoryProperties(node)); if value == nil { var zero CategoryPropertiesInterface; return zero }; return value.(CategoryPropertiesInterface) }()
@@ -104,7 +104,7 @@ func (this *CategoryPropertiesFactory) GetInstance() CategoryPropertiesInterface
                     e := Java_ToError(recovered)
                     _ = e
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().ENTITYFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().ENTITYFACTORYERROR) {
                 this.LogUtil.Put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
             }
             tryControl1, tryResult1 = 1, nil; return
@@ -116,5 +116,6 @@ func (this *CategoryPropertiesFactory) GetInstance() CategoryPropertiesInterface
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

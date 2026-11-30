@@ -71,7 +71,7 @@ func NewDirectoryOrIncludeFileExtensionBooleanFileVisitor_1(filterStringBasicArr
     this := &DirectoryOrIncludeFileExtensionBooleanFileVisitor{}
         this.IncludeFileExtensionsBooleanFileVisitor = *NewIncludeFileExtensionsBooleanFileVisitor(filterStringBasicArrayList)
         this.initFields()
-        this.IncludesString = nil
+        this.IncludesString = ""
     return this
 }
 
@@ -94,5 +94,6 @@ func (this *DirectoryOrIncludeFileExtensionBooleanFileVisitor) Visit(file *AbFil
         } else {
             return false
         }
+    panic("unreachable")
 }
 

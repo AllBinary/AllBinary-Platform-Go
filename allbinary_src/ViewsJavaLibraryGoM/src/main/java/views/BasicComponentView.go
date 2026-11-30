@@ -67,7 +67,7 @@ func (this *BasicComponentView) initFields() {
 func NewBasicComponentView(transformInfoInterface TransformInfoInterface) *BasicComponentView {
     this := &BasicComponentView{}
     this.initFields()
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("View Name: " + transformInfoInterface.GetName(), this, this.CommonStrings.CONSTRUCTOR)
         }
         this.SetTransformInfoInterface(transformInfoInterface)
@@ -101,15 +101,15 @@ func (this *BasicComponentView) SetTransformInfoInterface(transformInfoInterface
 }
 
 
-func (this *BasicComponentView) ToXmlDoc() *Document {
+func (this *BasicComponentView) ToXmlDoc() Document {
         return this.TransformDocumentInterface.GetDoc()
 }
 
 
 // throws Exception
-func (this *BasicComponentView) GetDoc() *Document {
-        var document *Document = this.GetTransformInfoInterface().GetDataDocument(); _ = document
-        var dataNode *Node = this.GetTransformDocumentInterface().GetDoc().ImportNode(document.GetFirstChild(), true); _ = dataNode
+func (this *BasicComponentView) GetDoc() Document {
+        var document Document = this.GetTransformInfoInterface().GetDataDocument(); _ = document
+        var dataNode Node = this.GetTransformDocumentInterface().GetDoc().ImportNode(document.GetFirstChild(), true); _ = dataNode
         if dataNode != nil {
             this.GetTransformDocumentInterface().GetBaseNode().AppendChild(dataNode)
         }
@@ -124,7 +124,7 @@ func (this *BasicComponentView) View() string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             panic(e)
@@ -138,5 +138,6 @@ func (this *BasicComponentView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

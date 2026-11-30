@@ -87,7 +87,7 @@ func (this *ProductListing) GetHashSet(storeFront StoreFrontInterface) IHashSet 
         var size int = subStoreVector.Size(); _ = size
         for index := int(0); index < size; index++ {
             var subStore string = func() string { value := any(subStoreVector.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }(); _ = subStore
-            var substoreKeywords IBasicArrayList = inventoryColumnUtil.GetColumnWhereLike(this.Inventory, fmt.Sprint(AbPathData_GetInstance().SEPARATOR) + subStore, this.BasicItemData.CATEGORY); _ = substoreKeywords
+            var substoreKeywords IBasicArrayList = inventoryColumnUtil.GetColumnWhereLike(this.Inventory, AbPathData_GetInstance().SEPARATOR + subStore, this.BasicItemData.CATEGORY); _ = substoreKeywords
             keywords.AddAllList(substoreKeywords)
         }
         var uniqueTokens *UniqueTokens = NewUniqueTokens(); _ = uniqueTokens
@@ -98,7 +98,7 @@ func (this *ProductListing) GetHashSet(storeFront StoreFrontInterface) IHashSet 
 
 // throws Exception
 func (this *ProductListing) SavePage(file string, data string) {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().STATICPAGEGENERATIONLOGGING) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().STATICPAGEGENERATIONLOGGING) {
             this.LogUtil.PutF("Creating File: " + file, this, "generateAll()")
         }
         var newFile *AbFile = AbFile_CreateAbFile(file); _ = newFile
@@ -111,7 +111,7 @@ func (this *ProductListing) SavePage(file string, data string) {
             idOutData.WriteBytes(data)
             idOutData.Flush()
             StreamUtil_GetInstance().Close(idOutData)
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().STATICPAGEGENERATIONLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().STATICPAGEGENERATIONLOGGING) {
                 this.LogUtil.PutF("Wrote Total Bytes: " + fmt.Sprint(newFile.Length()), this, "generateAll()")
             }
         } else {
@@ -138,7 +138,7 @@ func (this *ProductListing) Create(keywordData string, keywordFilenameHashMap *H
             if productListingPages[index] == "" {
                 break
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().STATICPAGEGENERATIONLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().STATICPAGEGENERATIONLOGGING) {
                 this.LogUtil.PutF("Saving Listing: " + fmt.Sprint(index), this, "generateAll()")
             }
             var indexStr string = StringUtil_GetInstance().EMPTY_STRING; _ = indexStr
@@ -194,7 +194,7 @@ func (this *ProductListing) GenerateAll_1() string {
             stringBuffer.Append(AbPathData_GetInstance().SEPARATOR)
             stringBuffer.Append(storeFront.GetStaticPath())
             var staticPath IAbPath = NewAbPath(fmt.Sprint(stringBuffer), StringUtil_GetInstance().EMPTY_STRING); _ = staticPath
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().STATICPAGEGENERATIONLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().STATICPAGEGENERATIONLOGGING) {
                 this.LogUtil.PutF("Store Static Pages Path: " + fmt.Sprint(staticPath), this, "generateAll()")
             }
             var keywordHashSet IHashSet = this.GetHashSet(storeFront); _ = keywordHashSet
@@ -229,6 +229,7 @@ func (this *ProductListing) GenerateAll_1() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 // Java overloads of ProductListing.generateAll
@@ -281,5 +282,6 @@ func (this *ProductListing) GenerateAll_2(storeName string) string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

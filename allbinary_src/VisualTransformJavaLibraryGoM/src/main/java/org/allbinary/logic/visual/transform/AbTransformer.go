@@ -123,20 +123,20 @@ func (this *AbTransformer) Translate(xmlDocumentStr string) string {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEWERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEWERROR) {
                 this.LogUtil.Put(this.TransformInfoInterface.Log(), this, "translate(document)", e)
             }
             panic(e)
                 }
             }()
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().XMLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().XMLLOGGING) {
                 this.LogUtil.PutF("xml: \n" + xmlDocumentStr, this, "translate(String xmlDocumentStr)")
             }
             if this.GetURIResolver() == nil {
                 panic(errors.New(fmt.Sprint("No URIResolver")))
             }
             var result string = XslHelper_GetInstance().Translate(this.GetURIResolver(), NewStreamSource(this.GetInputStream()), NewStreamSource(NewStringBufferInputStream(xmlDocumentStr))).(IOutputStream); _ = result
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().XSLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().XSLLOGGING) {
                 this.LogUtil.PutF("translated xml: " + result, this, "translate(String xmlDocumentStr)")
             }
             var transformInfoObjectConfigGeneratorInterface ITransformInfoObjectConfigGenerator = TransformInfoObjectConfigGeneratorFactory_GetInstance().GetInstance(this.GetTransformInfoInterface()); _ = transformInfoObjectConfigGeneratorInterface
@@ -146,5 +146,6 @@ func (this *AbTransformer) Translate(xmlDocumentStr string) string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

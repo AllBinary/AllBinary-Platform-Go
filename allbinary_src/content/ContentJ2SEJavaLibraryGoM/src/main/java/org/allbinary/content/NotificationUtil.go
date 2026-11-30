@@ -68,7 +68,7 @@ func (this *NotificationUtil) Notify(command ICommand, resource string, message 
         var context *Context = ResourceUtil_GetInstance().GetContext(); _ = context
         var intent *Intent = CommandUriAction_GetInstance().GetIntent(command); _ = intent
         var integer int = ResourceUtil_GetInstance().GetResourceId(resource); _ = integer
-        var notification *Notification = NewNotification(int(integer), message, time.Now().UnixMilli()); _ = notification
+        var notification Notification = NewNotification(int(integer), message, time.Now().UnixMilli()); _ = notification
         var pendingIntent *PendingIntent = PendingIntent_GetActivity(context, 0, intent, 0); _ = pendingIntent
         notification.SetLatestEventInfo(context, command.GetLabel(), message, pendingIntent)
         this.NotificationManager.Notify(TsUtil_GetInstance().HashCode(command), notification)

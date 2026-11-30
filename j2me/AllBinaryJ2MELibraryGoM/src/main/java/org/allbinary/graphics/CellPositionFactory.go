@@ -109,6 +109,7 @@ func (this *CellPositionFactory) GetInstanceColRow(i_column int, i_row int) ICel
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 

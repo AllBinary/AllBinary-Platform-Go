@@ -84,7 +84,7 @@ func (this *ImageJPanel) Paint(graphics IGraphics) {
 func (this *ImageJPanel) InitComponents() {
         var layout *GroupLayout = NewGroupLayout(this); _ = layout
         this.SetLayout(layout)
-        layout.SetHorizontalGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGap(0, 400, Short_MAX_VALUE))
-        layout.SetVerticalGroup(layout.CreateParallelGroup(javax_Swing.GroupLayout.Alignment.LEADING).AddGap(0, 300, Short_MAX_VALUE))
+        layout.SetHorizontalGroup(layout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGap(0, 400, Short_MAX_VALUE))
+        layout.SetVerticalGroup(layout.CreateParallelGroup(GroupLayout_Alignment.LEADING).AddGap(0, 300, Short_MAX_VALUE))
 }
 

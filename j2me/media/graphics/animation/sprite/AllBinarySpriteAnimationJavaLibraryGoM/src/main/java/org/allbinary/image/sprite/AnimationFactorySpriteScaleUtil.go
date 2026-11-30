@@ -73,9 +73,9 @@ func AnimationFactorySpriteScaleUtil_GetInstance() *AnimationFactorySpriteScaleU
 
 
 // throws Exception
-func (this *AnimationFactorySpriteScaleUtil) CreateImage(image IImage, width int, height int, scaleWidth int, scaleHeight int) *Sprite {
+func (this *AnimationFactorySpriteScaleUtil) CreateImage(image IImage, width int, height int, scaleWidth int, scaleHeight int) ISprite {
         var spriteFactory *SpriteFactory = SpriteFactory_GetInstance(); _ = spriteFactory
-        var sprite *Sprite; _ = sprite
+        var sprite ISprite; _ = sprite
         var scaledImage IImage; _ = scaledImage
         if scaleWidth != 0 && scaleHeight != 0 {
             var scaleX float32 = (float32(scaleWidth)) / (float32(width)); _ = scaleX

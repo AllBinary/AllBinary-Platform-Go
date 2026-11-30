@@ -82,5 +82,6 @@ func (this *OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer) IsProce
         } else {
             return false
         }
+    panic("unreachable")
 }
 

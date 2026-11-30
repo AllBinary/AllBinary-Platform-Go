@@ -51,7 +51,7 @@ type CategoryPropertiesView struct {
 // The Java class CategoryPropertiesView has subclasses so its variables are this interface
 type ICategoryPropertiesView interface {
     CategoryPropertiesView_() *CategoryPropertiesView
-    ToXmlNode(document *Document) *Node
+    ToXmlNode(document Document) Node
 }
 
 func (this *CategoryPropertiesView) CategoryPropertiesView_() *CategoryPropertiesView {
@@ -73,9 +73,9 @@ func NewCategoryPropertiesView(categoryPropertiesInterface CategoryPropertiesInt
 
 
 // throws Exception
-func (this *CategoryPropertiesView) ToXmlNode(document *Document) *Node {
-        var categoryNode *Node = document.CreateElement(CategoryData_GetInstance().NAME); _ = categoryNode
-        var newCategoryNode *Element = func() *Element { value := any(categoryNode); if value == nil { var zero *Element; return zero }; return value.(*Element) }(); _ = newCategoryNode
+func (this *CategoryPropertiesView) ToXmlNode(document Document) Node {
+        var categoryNode Node = document.CreateElement(CategoryData_GetInstance().NAME); _ = categoryNode
+        var newCategoryNode Element = func() Element { value := any(categoryNode); if value == nil { var zero Element; return zero }; return value.(Element) }(); _ = newCategoryNode
         newCategoryNode.SetAttribute(CategoryData_GetInstance().LABEL, this.CategoryPropertiesInterface.GetValue())
         return categoryNode
 }

@@ -152,7 +152,7 @@ func (this *BasicTopViewGeographicMapCellTypeFactory) GetEndType() int {
 
 
 func (this *BasicTopViewGeographicMapCellTypeFactory) GetEmptyType() int {
-        return this.FLOOR_CELL_TYPE.GetTypes()[0]
+        return int(this.FLOOR_CELL_TYPE.GetTypes()[0])
 }
 
 

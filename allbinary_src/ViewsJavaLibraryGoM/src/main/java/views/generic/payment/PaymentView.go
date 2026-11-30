@@ -53,7 +53,7 @@ type PaymentView struct {
 type IPaymentView interface {
     IHttpStoreComponentView
     PaymentView_() *PaymentView
-    ToXmlNode(document *Document) *Node
+    ToXmlNode(document Document) Node
     AddDomNodeInterfaces()
     View() string
 }
@@ -77,19 +77,19 @@ func NewPaymentView(transformInfoInterface TransformInfoInterface) *PaymentView 
 
 
 // throws Exception
-func (this *PaymentView) ToXmlNode(document *Document) *Node {
-        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Node) {
+func (this *PaymentView) ToXmlNode(document Document) Node {
+        if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Node) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 this.LogUtil.Put(this.CommonStrings.FAILURE, this, "toXmlNode", e)
             }
             panic(e)
                 }
             }()
-            var paymentNode *Node = document.CreateElement(PaymentData_PAYMENT); _ = paymentNode
+            var paymentNode Node = document.CreateElement(PaymentData_PAYMENT); _ = paymentNode
             document.AppendChild(paymentNode)
             var paymentVector IBasicArrayList = PaymentEntityFactory_GetInstance().GetPaymentEntityInstance().Get(this.GetWeblisketSession().GetUserName()); _ = paymentVector
             var size int = paymentVector.Size(); _ = size
@@ -103,6 +103,7 @@ func (this *PaymentView) ToXmlNode(document *Document) *Node {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -118,7 +119,7 @@ func (this *PaymentView) View() string {
                     e := Java_ToError(recovered)
                     _ = e
             var error_ string = "Failed to view Payment"; _ = error_
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERERROR) {
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, "view()", e)
             }
             tryControl1, tryResult1 = 1, error_; return
@@ -131,5 +132,6 @@ func (this *PaymentView) View() string {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

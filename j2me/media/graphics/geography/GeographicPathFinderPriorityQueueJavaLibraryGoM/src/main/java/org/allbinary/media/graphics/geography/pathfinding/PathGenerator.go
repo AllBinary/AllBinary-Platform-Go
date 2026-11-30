@@ -47,10 +47,25 @@ type PathGenerator struct {
 
 // Implements PathGeneratorInterface
 
-var PathGenerator_SINGLETON *PathGenerator = NewPathGenerator()
+// The Java class PathGenerator has subclasses so its variables are this interface
+type IPathGenerator interface {
+    PathGenerator_() *PathGenerator
+    Init(geographicMapInterface any, totalPaths int)
+    GetInstanceNoCache(geographicMapInterface IBasicGeographicMap, pathFindingInfo *PathFindingInfo, totalPaths int) IBasicArrayList
+    CreateList(geographicMapInterface IBasicGeographicMap, geographicMapCellHistory *GeographicMapCellHistory, pathFindingInfo *PathFindingInfo, totalPaths int) IBasicArrayList
+    Create(geographicMapInterface IBasicGeographicMap, pathFindingInfo *PathFindingInfo, totalPaths int) IBasicArrayList
+    CreateN(geographicMapInterface IBasicGeographicMap, pathFindingInfo *PathFindingInfo, totalPaths int, multipassState *MultipassState) IBasicArrayList
+    IsValid(pathList IBasicArrayList, geographicMapCellHistory *GeographicMapCellHistory) bool
+}
+
+func (this *PathGenerator) PathGenerator_() *PathGenerator {
+    return this
+}
+
+var PathGenerator_SINGLETON IPathGenerator = NewPathGenerator()
 
 
-func PathGenerator_GetInstance() *PathGenerator {
+func PathGenerator_GetInstance() IPathGenerator {
         return PathGenerator_SINGLETON
 }
 

@@ -91,7 +91,7 @@ func NewLevelHudWidget(maxlevel int, location int, direction int) *LevelHudWidge
 
 
 func (this *LevelHudWidget) UpdateMeasurement(graphics IGraphics) {
-        var font *Font = graphics.GetFont(); _ = font
+        var font IFont = graphics.GetFont(); _ = font
         this.UpdateMaxWidth = font.GetSize() * 4
         this.Offset = font.CharsWidth(this.LevelString, 0, len(this.LevelString)) + font.GetSize()
         this.BasicHud.UpdateMeasurement(graphics)
@@ -131,6 +131,7 @@ func (this *LevelHudWidget) IsComplete() bool {
         } else {
             return true
         }
+    panic("unreachable")
 }
 
 

@@ -73,7 +73,7 @@ func NewAllBinaryVisualDebugVibration() *AllBinaryVisualDebugVibration {
 
 
 func (this *AllBinaryVisualDebugVibration) UpdateMeasurement(graphics IGraphics) {
-        var font *Font = graphics.GetFont(); _ = font
+        var font IFont = graphics.GetFont(); _ = font
         this.Width = font.StringWidth(this.VIBRATING)
         this.MyFontProcessor = MyFontProcessor_GetInstance()
 }

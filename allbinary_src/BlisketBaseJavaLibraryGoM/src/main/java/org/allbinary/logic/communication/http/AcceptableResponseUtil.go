@@ -66,7 +66,13 @@ func AcceptableResponseUtil_GetInstance() *AcceptableResponseUtil {
 }
 
 
-func init() {
+func init() { AcceptableResponseUtil_StaticBlock1() }
+
+var AcceptableResponseUtil_StaticBlock1Done bool
+
+func AcceptableResponseUtil_StaticBlock1() {
+    if AcceptableResponseUtil_StaticBlock1Done { return }
+    AcceptableResponseUtil_StaticBlock1Done = true
         TsUtil_GetInstance().HashCode(AcceptableResponseFactory_GetInstance().HTML)
 }
 

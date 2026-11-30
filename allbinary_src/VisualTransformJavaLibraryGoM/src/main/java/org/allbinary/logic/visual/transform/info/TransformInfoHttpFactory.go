@@ -61,7 +61,7 @@ func TransformInfoHttpFactory_GetInstance(propertiesHashMap *HashMap, pageContex
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().TAGHELPERFACTORYERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().TAGHELPERFACTORYERROR) {
                 var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
                 logUtil.Put(commonStrings.EXCEPTION, "TransformInfoFactory", commonStrings.GET_INSTANCE, e)
             }
@@ -84,5 +84,6 @@ func TransformInfoHttpFactory_GetInstance(propertiesHashMap *HashMap, pageContex
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

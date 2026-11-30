@@ -49,7 +49,13 @@ var LogConfigTypes_JSP_ERROR_NO_FUNCTION string = "in JSP Not In Function"
 var LogConfigTypes_LOGGING IBasicArrayList = NewBasicArrayListD()
 
 
-func init() {
+func init() { LogConfigTypes_StaticBlock1() }
+
+var LogConfigTypes_StaticBlock1Done bool
+
+func LogConfigTypes_StaticBlock1() {
+    if LogConfigTypes_StaticBlock1Done { return }
+    LogConfigTypes_StaticBlock1Done = true
         LogConfigTypes_Init()
 }
 
@@ -86,10 +92,10 @@ func LogConfigTypes_Init() {
 
 
 // throws Exception
-func LogConfigTypes_GetInstance(node *Node) *LogConfigType {
-        var nameValueNode *Node = DomSearchHelper_GetNode(LogConfigTypeData_GetInstance().NAME, node.GetChildNodes()); _ = nameValueNode
+func LogConfigTypes_GetInstance(node Node) *LogConfigType {
+        var nameValueNode Node = DomSearchHelper_GetNode(LogConfigTypeData_GetInstance().NAME, node.GetChildNodes()); _ = nameValueNode
         var name string = DomNodeHelper_GetTextNodeValue(nameValueNode); _ = name
-        var descriptionValueNode *Node = DomSearchHelper_GetNodeNoThrow(LogConfigTypeData_GetInstance().DESCRIPTION, node.GetChildNodes()); _ = descriptionValueNode
+        var descriptionValueNode Node = DomSearchHelper_GetNodeNoThrow(LogConfigTypeData_GetInstance().DESCRIPTION, node.GetChildNodes()); _ = descriptionValueNode
         if descriptionValueNode != nil {
             var description string = DomNodeHelper_GetTextNodeValue(descriptionValueNode); _ = description
         }

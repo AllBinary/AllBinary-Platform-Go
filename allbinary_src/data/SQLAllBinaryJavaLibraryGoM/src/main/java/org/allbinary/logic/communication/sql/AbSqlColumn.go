@@ -101,7 +101,7 @@ func (this *AbSqlColumn) GetLargestIntegerInColumnWhere(columnName string, key s
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGERROR) {
                 this.LogUtil.Put(this.FAILED_SQL_STATEMENT + sqlStatement, this, this.METHOD_GET_LARGETS_INTEGER_IN_COLUMN, e)
             }
             tryControl1, tryResult1 = 1, this.INVALID_RESULT; return
@@ -116,7 +116,7 @@ func (this *AbSqlColumn) GetLargestIntegerInColumnWhere(columnName string, key s
                 }
             }
             var largestAsString string = fmt.Sprint(int(largest)); _ = largestAsString
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 stringBuffer.Delete(0, stringBuffer.Length())
                 stringBuffer.Append(this.SqlStrings.SQL_STATEMENT_LABEL)
                 stringBuffer.Append(sqlStatement)
@@ -130,6 +130,7 @@ func (this *AbSqlColumn) GetLargestIntegerInColumnWhere(columnName string, key s
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -146,7 +147,7 @@ func (this *AbSqlColumn) GetColumn(columnName string) IBasicArrayList {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGERROR) {
                 this.LogUtil.Put(this.FAILED_SQL_STATEMENT + sqlStatement, this, this.METHOD_GET_COLUMN, e)
             }
             tryControl1, tryResult1 = 1, column; return
@@ -157,7 +158,7 @@ func (this *AbSqlColumn) GetColumn(columnName string) IBasicArrayList {
                 var field string = fmt.Sprint(rset.GetObject(columnName)); _ = field
                 column.Add(field)
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 stringBuffer.Delete(0, stringBuffer.Length())
                 stringBuffer.Append(this.SqlStrings.SQL_STATEMENT_LABEL)
                 stringBuffer.Append(sqlStatement)
@@ -171,6 +172,7 @@ func (this *AbSqlColumn) GetColumn(columnName string) IBasicArrayList {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -194,7 +196,7 @@ func (this *AbSqlColumn) GetColumnWhere(columnName string, key string, value str
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGINGERROR) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGINGERROR) {
                 this.LogUtil.Put(this.FAILED_SQL_STATEMENT + sqlStatement, this, this.METHOD_GET_COLUMN_WHERE, e)
             }
             tryControl1, tryResult1 = 1, column; return
@@ -205,7 +207,7 @@ func (this *AbSqlColumn) GetColumnWhere(columnName string, key string, value str
                 field = fmt.Sprint(rset.GetObject(columnName))
                 column.Add(field)
             }
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().SQLLOGGING) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().SQLLOGGING) {
                 stringBuffer.Delete(0, stringBuffer.Length())
                 stringBuffer.Append(this.SqlStrings.SQL_STATEMENT_LABEL)
                 stringBuffer.Append(sqlStatement)
@@ -219,5 +221,6 @@ func (this *AbSqlColumn) GetColumnWhere(columnName string, key string, value str
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

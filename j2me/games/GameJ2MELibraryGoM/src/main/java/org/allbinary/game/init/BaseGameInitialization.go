@@ -43,7 +43,7 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BaseGameInitialization struct {
-    ResourceInitializationArray []*ResourceInitialization
+    ResourceInitializationArray []IResourceInitialization
     Portion int
     Initialized bool
     EARLY_RESOURCES int
@@ -76,7 +76,7 @@ func (this *BaseGameInitialization) BaseGameInitialization_() *BaseGameInitializ
     return this
 }
 
-var BaseGameInitialization_NULL_BASE_GAME_INITIALIZATION IBaseGameInitialization = NewBaseGameInitialization(make([]*ResourceInitialization, 0), 0)
+var BaseGameInitialization_NULL_BASE_GAME_INITIALIZATION IBaseGameInitialization = NewBaseGameInitialization(make([]IResourceInitialization, 0), 0)
 
 func (this *BaseGameInitialization) initFields() {
     
@@ -91,7 +91,7 @@ func (this *BaseGameInitialization) initFields() {
 }
 
 
-func NewBaseGameInitialization(resourceInitializationArray []*ResourceInitialization, portion int) *BaseGameInitialization {
+func NewBaseGameInitialization(resourceInitializationArray []IResourceInitialization, portion int) *BaseGameInitialization {
     this := &BaseGameInitialization{}
     this.initFields()
         this.ResourceInitializationArray = resourceInitializationArray

@@ -44,13 +44,13 @@ var _ = unicode.IsDigit
 
 type SaveGameForm struct {
     CommandForm
-    MeUtil *MEUtil
+    MeUtil *MIDPUtil
 }
 
 var SaveGameForm_FORM ICommandForm = CommandForm_GetNullCommandForm()
 
 func (this *SaveGameForm) initFields() {
-    this.MeUtil = MEUtil_GetInstance()
+    this.MeUtil = MIDPUtil_GetInstance()
 }
 
 

@@ -60,17 +60,17 @@ func NewContextConfigurationInterfaceFactory() *ContextConfigurationInterfaceFac
 
 
 // throws Exception
-func (this *ContextConfigurationInterfaceFactory) GetInstance_1(document *Document) ContextConfigurationInterface {
+func (this *ContextConfigurationInterfaceFactory) GetInstance_1(document Document) ContextConfigurationInterface {
         var contextConfigurationData *ContextConfigurationData = ContextConfigurationData_GetInstance(); _ = contextConfigurationData
-        var contextConfigurationNode *Node = DomSearchHelper_GetNode(contextConfigurationData.NAME, document.GetChildNodes()); _ = contextConfigurationNode
+        var contextConfigurationNode Node = DomSearchHelper_GetNode(contextConfigurationData.NAME, document.GetChildNodes()); _ = contextConfigurationNode
         return func() ContextConfigurationInterface { value := any(NewContextConfigurationView(contextConfigurationNode).GetContextConfigurationInterface()); if value == nil { var zero ContextConfigurationInterface; return zero }; return value.(ContextConfigurationInterface) }()
 }
 
 // Java overloads of ContextConfigurationInterfaceFactory.getInstance
 func (this *ContextConfigurationInterfaceFactory) GetInstance(args ...any) ContextConfigurationInterface {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 1 && Java_IsArg[*Document](args[0], pass) {
-            return this.GetInstance_1(Java_Arg[*Document](args[0]))
+        if len(args) == 1 && Java_IsArg[Document](args[0], pass) {
+            return this.GetInstance_1(Java_Arg[Document](args[0]))
         }
         if len(args) == 1 && Java_IsArg[string](args[0], pass) {
             return this.GetInstance_2(Java_Arg[string](args[0]))
@@ -85,7 +85,7 @@ func (this *ContextConfigurationInterfaceFactory) GetInstance_2(contextName stri
         var abPath IAbPath = ContextConfigurationPathUtil_GetAbPath(contextName); _ = abPath
         var contextConfigurationData *ContextConfigurationData = ContextConfigurationData_GetInstance(); _ = contextConfigurationData
         var documentString string = NewCryptFileReader(contextConfigurationData.UNCRYPTED_EXTENSION, contextConfigurationData.ENCRYPTED_EXTENSION).Get(abPath); _ = documentString
-        var document *Document = DomDocumentHelper_Create(documentString); _ = document
+        var document Document = DomDocumentHelper_Create(documentString); _ = document
         return this.GetInstance(document)
 }
 

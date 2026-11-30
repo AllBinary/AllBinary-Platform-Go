@@ -96,5 +96,6 @@ func NewUserFactory_GetInstance_3(httpServletRequest *HttpServletRequest, proper
         } else {
             panic(errors.New(fmt.Sprint("Null HashMap")))
         }
+    panic("unreachable")
 }
 

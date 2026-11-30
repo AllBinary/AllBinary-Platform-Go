@@ -52,7 +52,7 @@ var NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_ARRAY []IIndexedAnimation
 var NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORY *NullIndexedAnimationFactory = NewNullIndexedAnimationFactory()
 
 func (this *NullIndexedAnimationFactory) initFields() {
-    this.NULL_ANIMATION = NewNullIndexedAnimationInner(this)
+    this.NULL_ANIMATION = NewNullIndexedAnimationInner()
 }
 
 
@@ -82,22 +82,4 @@ func (this *NullIndexedAnimationFactory) GetInstanceAnimation(animationInterface
 
 func (this *NullIndexedAnimationFactory) SetInitialScale(scaleProperties *ScaleProperties) {
 }
-
-type NullIndexedAnimationInner struct {
-    Outer *NullIndexedAnimationFactory
-    NullIndexedAnimation
-}
-
-    
-
-    func NewNullIndexedAnimationInner(outer *NullIndexedAnimationFactory) *NullIndexedAnimationInner {
-        this := &NullIndexedAnimationInner{}
-        this.Outer = outer
-            this.NullIndexedAnimation = *NewNullIndexedAnimation(NewIndexedAnimationBehavior(1, 250))
-        return this
-    }
-    
-
-    func (this *NullIndexedAnimationInner) PaintXY(graphics IGraphics, x int, y int) {
-    }
 

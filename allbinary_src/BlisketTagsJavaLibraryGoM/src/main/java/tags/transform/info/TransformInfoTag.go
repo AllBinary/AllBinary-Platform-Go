@@ -192,7 +192,7 @@ func (this *TransformInfoTag) SetObjectConfig(value string) {
 func (this *TransformInfoTag) SetType(value string) {
         this.Type = value
         this.GetPropertiesHashMap().Put(OutputTypeData_GetInstance().NAME, this.Type)
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().JSPTAG) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().JSPTAG) {
             this.LogUtil.PutF("TransformInfoTag type set: " + this.Type, this, "setType")
         }
 }
@@ -225,5 +225,6 @@ func (this *TransformInfoTag) DoStartTag() int {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 

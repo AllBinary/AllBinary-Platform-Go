@@ -66,7 +66,7 @@ func NewSimpleTransform(xsltFilePath IAbPath, dataFilePath IAbPath) *SimpleTrans
 // throws Exception
 func (this *SimpleTransform) Transform() string {
         var inputStream *AbFileLocalInputStream = NewAbFileLocalInputStream(AbFile_CreateAbFileFromAbPath(this.XsltFilePath)); _ = inputStream
-        var document *Document = DomDocumentHelper_Create(NewAbFileLocalInputStream(AbFile_CreateAbFileFromAbPath(this.DataFilePath))); _ = document
+        var document Document = DomDocumentHelper_Create(NewAbFileLocalInputStream(AbFile_CreateAbFileFromAbPath(this.DataFilePath))); _ = document
         var result string = XslHelper_GetInstance().Translate(NewStreamSource(inputStream), NewStreamSource(NewStringBufferInputStream(XmlDocumentHelper_ToString(document)))).(string); _ = result
         return result
 }

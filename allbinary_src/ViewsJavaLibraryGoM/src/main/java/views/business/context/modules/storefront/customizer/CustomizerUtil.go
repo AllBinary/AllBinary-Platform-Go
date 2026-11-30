@@ -67,7 +67,7 @@ func NewCustomizerUtil() *CustomizerUtil {
 
 // throws Exception
 func (this *CustomizerUtil) GetTransformInfoInterfaceToCustomize(customizerTransformInfoInterface TransformInfoInterface, transformInfoInterface TransformInfoInterface) TransformInfoInterface {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("View Name: " + customizerTransformInfoInterface.GetName(), this, "getTransformInfoInterfaceToCustomize()")
         }
         var transformInfoEntityInterface *TransformInfoEntity = TransformInfoEntityBuilder_GetInstance(); _ = transformInfoEntityInterface
@@ -80,7 +80,7 @@ func (this *CustomizerUtil) GetTransformInfoInterfaceToCustomize(customizerTrans
 
 // throws Exception
 func (this *CustomizerUtil) GetTransformInfoObjectConfigComponentNodesToCustomize(customizerTransformInfoInterface TransformInfoInterface, transformInfoInterface TransformInfoInterface) IBasicArrayList {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("View Name: " + customizerTransformInfoInterface.GetName(), this, "getTransformInfoObjectConfigComponentNodesToCustomize()")
         }
         var transformInfoEntityInterface *TransformInfoEntity = TransformInfoEntityBuilder_GetInstance(); _ = transformInfoEntityInterface
@@ -93,7 +93,7 @@ func (this *CustomizerUtil) GetTransformInfoObjectConfigComponentNodesToCustomiz
 
 // throws Exception
 func (this *CustomizerUtil) GetTransformInfoObjectConfigComponentNodes(transformInfoInterface TransformInfoInterface) IBasicArrayList {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("View Name: " + transformInfoInterface.GetName(), this, "getTransformInfoObjectConfigComponentNodes()")
         }
         var transformInfoObjectConfigInterface TransformInfoObjectConfigInterface = transformInfoInterface.GetObjectConfigInterface(); _ = transformInfoObjectConfigInterface
@@ -103,7 +103,7 @@ func (this *CustomizerUtil) GetTransformInfoObjectConfigComponentNodes(transform
 
 // throws Exception
 func (this *CustomizerUtil) GetTransformInfoObjectConfigGroupComponentNodes(transformInfoInterface TransformInfoInterface) IBasicArrayList {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("View Name: " + transformInfoInterface.GetName(), this, "getTransformInfoObjectConfigComponentNodes()")
         }
         var transformInfoObjectConfigInterface TransformInfoObjectConfigInterface = transformInfoInterface.GetObjectConfigInterface(); _ = transformInfoObjectConfigInterface
@@ -113,16 +113,16 @@ func (this *CustomizerUtil) GetTransformInfoObjectConfigGroupComponentNodes(tran
 
 // throws Exception
 func (this *CustomizerUtil) Insert(transformInfoInterface TransformInfoInterface, domNodeInterface DomNodeInterface) {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("View Name: " + transformInfoInterface.GetName(), this, "insert()")
         }
         var transformInfoEntityInterface *TransformInfoEntity = TransformInfoEntityBuilder_GetInstance(); _ = transformInfoEntityInterface
         var allViewsToBeModified IBasicArrayList = this.GetTransformInfoObjectConfigGroupComponentNodes(transformInfoInterface); _ = allViewsToBeModified
-        var document *Document = DomDocumentHelper_Create(); _ = document
+        var document Document = DomDocumentHelper_Create(); _ = document
         document.AppendChild(domNodeInterface.ToXmlNode(document))
         var documentString string = XmlDocumentHelper_ToString(document); _ = documentString
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             stringBuffer.Append("Total Views For Modification: ")
             stringBuffer.Appendint(allViewsToBeModified.Size())
             stringBuffer.Append(" New Xml/Data: ")
@@ -134,7 +134,7 @@ func (this *CustomizerUtil) Insert(transformInfoInterface TransformInfoInterface
         for index := int(0); index < size; index++ {
             var transformInfo ITransformInfo = func() ITransformInfo { value := any(allViewsToBeModified.Get(index)); if value == nil { var zero ITransformInfo; return zero }; return value.(ITransformInfo) }(); _ = transformInfo
             var viewNameOfViewToBeModified string = transformInfo.GetName(); _ = viewNameOfViewToBeModified
-            if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+            if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                 stringBuffer.Delete(0, stringBuffer.Length())
                 stringBuffer.Append(transformInfoInterface.GetName())
                 stringBuffer.Append(" is modifying view: ")
@@ -144,7 +144,7 @@ func (this *CustomizerUtil) Insert(transformInfoInterface TransformInfoInterface
             var httpTransformInfoInterface TransformInfoHttpInterface = func() TransformInfoHttpInterface { value := any(transformInfoInterface); if value == nil { var zero TransformInfoHttpInterface; return zero }; return value.(TransformInfoHttpInterface) }(); _ = httpTransformInfoInterface
             var specifiedTransformInfoInterface TransformInfoInterface = transformInfoEntityInterface.Get(viewNameOfViewToBeModified, httpTransformInfoInterface.GetPropertiesHashMap(), httpTransformInfoInterface.GetPageContext()); _ = specifiedTransformInfoInterface
             if specifiedTransformInfoInterface == nil {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     stringBuffer.Delete(0, stringBuffer.Length())
                     stringBuffer.Append(transformInfoInterface.GetName())
                     stringBuffer.Append(" is unable to add data to view: ")
@@ -153,10 +153,10 @@ func (this *CustomizerUtil) Insert(transformInfoInterface TransformInfoInterface
                     this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "insert()")
                 }
             } else {
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     this.LogUtil.PutF(transformInfoInterface.GetName() + " is adding data to view: " + viewNameOfViewToBeModified, this, "insert()")
                 }
-                if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+                if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
                     stringBuffer.Delete(0, stringBuffer.Length())
                     stringBuffer.Append(viewNameOfViewToBeModified)
                     stringBuffer.Append(" is changing data in ")
@@ -173,7 +173,7 @@ func (this *CustomizerUtil) Insert(transformInfoInterface TransformInfoInterface
 
 // throws Exception
 func (this *CustomizerUtil) Write(specifiedTransformInfoInterface TransformInfoInterface, documentString string) {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("View Name: " + specifiedTransformInfoInterface.GetName(), this, "write()")
         }
         var transformInfoEntityInterface *TransformInfoEntity = TransformInfoEntityBuilder_GetInstance(); _ = transformInfoEntityInterface
@@ -183,8 +183,8 @@ func (this *CustomizerUtil) Write(specifiedTransformInfoInterface TransformInfoI
 
 
 // throws Exception
-func (this *CustomizerUtil) GetViewDataForComponentsInObjectConfig(transformInfoInterface TransformInfoInterface) *Document {
-        if org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypes.LOGGING.Contains(org_Allbinary.Logic.Communication.Log.Config.Type.LogConfigTypeFactory.GetInstance().VIEW) {
+func (this *CustomizerUtil) GetViewDataForComponentsInObjectConfig(transformInfoInterface TransformInfoInterface) Document {
+        if LogConfigTypes_LOGGING.Contains(LogConfigTypeFactory_GetInstance().VIEW) {
             this.LogUtil.PutF("View Name: " + transformInfoInterface.GetName(), this, "getViewDataForComponentsInObjectConfig()")
         }
         var transformInfoObjectConfigInterface TransformInfoObjectConfigInterface = transformInfoInterface.GetObjectConfigInterface(); _ = transformInfoObjectConfigInterface

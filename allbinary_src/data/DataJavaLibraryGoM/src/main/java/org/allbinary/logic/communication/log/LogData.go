@@ -55,7 +55,7 @@ type LogData struct {
 func (this *LogData) initFields() {
     this.MAX = 5000000
     this.Extension = "log"
-    this.BackupFileExt = fmt.Sprint(AbPathData_GetInstance().EXTENSION_SEP) + "bak" + fmt.Sprint(AbPathData_GetInstance().EXTENSION_SEP) + "txt"
+    this.BackupFileExt = AbPathData_GetInstance().EXTENSION_SEP + "bak" + AbPathData_GetInstance().EXTENSION_SEP + "txt"
     this.ALLBINARY = "allbinary"
     this.NAME = "LOG_NAME"
     this.DESCRIPTION = "LOG_DESCRIPTION"

@@ -126,6 +126,7 @@ func (this *LoggingInitInfo) IsValid() bool {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 
@@ -173,12 +174,13 @@ func (this *LoggingInitInfo) ToString() string {
             tryControl1, tryResult1 = 1, "Error"; return
                 }
             }()
-            tryControl1, tryResult1 = 1, nil; return
+            tryControl1, tryResult1 = 1, ""; return
             return
         }(); tryControl1 == 1 {
             return tryResult1
         }
         panic("unreachable")
+    panic("unreachable")
 }
 
 func (this *LoggingInitInfo) String() string {

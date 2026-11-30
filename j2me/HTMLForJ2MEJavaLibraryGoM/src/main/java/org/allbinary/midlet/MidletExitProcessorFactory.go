@@ -64,5 +64,6 @@ func (this *MidletExitProcessorFactory) GetExitInstance(midlet IMIDlet) IProcess
         } else {
             return NewMidletExitProcessor(midlet)
         }
+    panic("unreachable")
 }
 
