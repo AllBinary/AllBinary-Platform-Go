@@ -28,8 +28,8 @@
         <go.home>C:/Go</go.home>
         <!-- Generated imports are Java package paths such as org/allbinary/string so the build uses a GOPATH source tree -->
         <go.path>${project.build.directory}/go</go.path>
-        <!-- Go build cache in target so mvn clean clears it and the next go build -x shows every compile and link command -->
-        <go.cache>${project.build.directory}/go-cache</go.cache>
+        <!-- One Go build cache shared by every build (the Go default folder): the std library and unchanged packages are compiled once. go clean -cache empties it; go build -a -x shows every compile and link command -->
+        <go.cache>${env.LOCALAPPDATA}/go-build</go.cache>
         <!-- Hand written runtime for generated Go code such as Any -->
         <go.converter.source.path>G:/mnt/bc/mydev/work/allbinary_src/JavaAsXmlToLanguageLibraryM</go.converter.source.path>
         <go.runtime.source.path>G:/mnt/bc/mydev/workgo/j2me/J2SEForGoLibraryGoM/src/main/java</go.runtime.source.path>
