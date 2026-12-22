@@ -26,3 +26,11 @@ Travis Berthelot travisberthelot@allbinary.com
 ## Instructions
 
 Use the instructions from https://github.com/AllBinary/AllBinary-Platform
+
+<!-- polyglot-cards -->
+## Language Honors
+
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/RobertGriesemer_Go.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/RobertGriesemer_Go.png" width="310" alt="Robert Griesemer — Go"></a>
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/RobPike_Go.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/RobPike_Go.png" width="310" alt="Rob Pike — Go"></a>
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/KenThompson_Go.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/KenThompson_Go.png" width="310" alt="Ken Thompson — Go"></a>
+<!-- /polyglot-cards -->
