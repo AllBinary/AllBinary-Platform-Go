@@ -47,4 +47,3 @@ type CostLayerInterfaceFactoryInterface interface {
     GetCost() int
 }
 
-

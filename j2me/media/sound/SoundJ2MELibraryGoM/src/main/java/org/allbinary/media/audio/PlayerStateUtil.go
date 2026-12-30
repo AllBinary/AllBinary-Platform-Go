@@ -51,7 +51,7 @@ type PlayerStateUtil struct {
     CLOSED string
 }
 
-var PlayerStateUtil_Instance *PlayerStateUtil = NewPlayerStateUtil()
+var PlayerStateUtil_Instance *PlayerStateUtil 
 
 func (this *PlayerStateUtil) initFields() {
     this.CommonStrings = CommonStrings_GetInstance()
@@ -63,14 +63,21 @@ func (this *PlayerStateUtil) initFields() {
 }
 
 func NewPlayerStateUtil() *PlayerStateUtil {
-    this := &PlayerStateUtil{}
+javaObject := new(PlayerStateUtil)
+ return JavaInit_NewPlayerStateUtil(javaObject, javaObject) }
+func JavaInit_NewPlayerStateUtil(this *PlayerStateUtil, javaSelf any) *PlayerStateUtil {
+PlayerStateUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func PlayerStateUtil_GetInstance() *PlayerStateUtil {
-        return PlayerStateUtil_Instance
+PlayerStateUtil_EnsureInitialized()
+
+        return (*PlayerStateUtil_Instance_Access())
 }
 
 
@@ -89,3 +96,11 @@ func (this *PlayerStateUtil) Convert(state int) string {
         return this.CommonStrings.UNKNOWN
 }
 
+
+var PlayerStateUtil_classInit JavaClassInit
+func PlayerStateUtil_EnsureInitialized() {
+PlayerStateUtil_classInit.Ensure(func() {
+PlayerStateUtil_Instance = NewPlayerStateUtil()
+})
+}
+func PlayerStateUtil_Instance_Access() **PlayerStateUtil { PlayerStateUtil_EnsureInitialized(); return &PlayerStateUtil_Instance }

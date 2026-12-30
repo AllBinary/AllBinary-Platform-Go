@@ -44,6 +44,8 @@ var _ = unicode.IsDigit
 
 // This is the information sent to the license server
 type ClientInformation struct {
+javaDesktopSelf any
+
     OperatingSystemInterface IGenericOperatingSystem
     TsUtil *TsUtil
     Name string
@@ -86,7 +88,7 @@ func (this *ClientInformation) ClientInformation_() *ClientInformation {
 
 
 func (this *ClientInformation) initFields() {
-    this.OperatingSystemInterface = NoOperatingSystem_NO_OPERATING_SYSTEM
+    this.OperatingSystemInterface = (*NoOperatingSystem_NO_OPERATING_SYSTEM_Access())
     this.TsUtil = TsUtil_GetInstance()
     
     
@@ -99,13 +101,18 @@ func (this *ClientInformation) initFields() {
 
 
 func NewClientInformation(name string, version string, specialName string, shortName string) *ClientInformation {
-    this := &ClientInformation{}
+javaObject := new(ClientInformation)
+ return JavaInit_NewClientInformation(javaObject, javaObject, name, version, specialName, shortName) }
+func JavaInit_NewClientInformation(this *ClientInformation, javaSelf any, name string, version string, specialName string, shortName string) *ClientInformation {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         this.Name = name
         this.Version = version
         this.SpecialName = specialName
-        this.ShortName = fmt.Sprint(NewStringMaker().Append(shortName).Append(CommonSeps_GetInstance().UNDERSCORE).Append(version))
-        this.Init()
+        this.ShortName = JavaDesktopString(NewStringMaker().Append(shortName).Append(CommonSeps_GetInstance().UNDERSCORE).Append(version))
+        JavaDesktopDynamic[IClientInformation](this).Init()
     return this
 }
 
@@ -165,9 +172,9 @@ func (this *ClientInformation) ToHashtable() *ABHashtable[any, any] {
         clientInfoHashtable.Put(abeClientInformationData.OSNAME, genericOperatingSystem.GetName())
         clientInfoHashtable.Put(abeClientInformationData.OSARCH, genericOperatingSystem.GetArch())
         clientInfoHashtable.Put(abeClientInformationData.OSVERSION, genericOperatingSystem.GetVersion())
-        clientInfoHashtable.Put(abeClientInformationData.OS, fmt.Sprint(genericOperatingSystem))
+        clientInfoHashtable.Put(abeClientInformationData.OS, JavaDesktopString(genericOperatingSystem))
         var hardwareInterface HardwareInterface = SystemHardwareFactory_GetInstance().GetInstance(genericOperatingSystem); _ = hardwareInterface
-        var hardwareString string = fmt.Sprint(hardwareInterface); _ = hardwareString
+        var hardwareString string = JavaDesktopString(hardwareInterface); _ = hardwareString
         clientInfoHashtable.Put(abeClientInformationData.HARDWARE, hardwareString)
         return clientInfoHashtable
 }
@@ -184,6 +191,8 @@ func (this *ClientInformation) IsSameId(alicenseId string) bool {
 
 
 func (this *ClientInformation) IsLargerOrDifferentServerList(list IBasicArrayList) bool {
+list = JavaDesktopDynamic(list)
+
         var size int = list.Size() - 1; _ = size
         var currentSize int = this.LicenseServers.Size() - 1; _ = currentSize
         if size > currentSize {
@@ -213,6 +222,8 @@ func (this *ClientInformation) IsHardSale() bool {
 
 
 func (this *ClientInformation) SetOperatingSystemInterface(operatingSystemInterface IGenericOperatingSystem) {
+operatingSystemInterface = JavaDesktopDynamic(operatingSystemInterface)
+
         this.OperatingSystemInterface = operatingSystemInterface
 }
 
@@ -223,6 +234,8 @@ func (this *ClientInformation) SetLicenseId(licenseId string) {
 
 
 func (this *ClientInformation) SetLicenseServers(licenseServers IBasicArrayList) {
+licenseServers = JavaDesktopDynamic(licenseServers)
+
         this.LicenseServers = licenseServers
 }
 
@@ -231,3 +244,5 @@ func (this *ClientInformation) ToShortString() string {
         return this.ShortName
 }
 
+func (this *ClientInformation) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ClientInformation) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

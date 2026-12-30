@@ -46,7 +46,7 @@ type StreamUtil struct {
     LogUtil *LogUtil
 }
 
-var StreamUtil_Instance *StreamUtil = NewStreamUtil()
+var StreamUtil_Instance *StreamUtil 
 
 func (this *StreamUtil) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -54,12 +54,19 @@ func (this *StreamUtil) initFields() {
 
 
 func StreamUtil_GetInstance() *StreamUtil {
-        return StreamUtil_Instance
+StreamUtil_EnsureInitialized()
+
+        return (*StreamUtil_Instance_Access())
 }
 
 
 func NewStreamUtil() *StreamUtil {
-    this := &StreamUtil{}
+javaObject := new(StreamUtil)
+ return JavaInit_NewStreamUtil(javaObject, javaObject) }
+func JavaInit_NewStreamUtil(this *StreamUtil, javaSelf any) *StreamUtil {
+StreamUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -126,3 +133,11 @@ func (this *StreamUtil) Close(closeable Closeable) bool {
     panic("unreachable")
 }
 
+
+var StreamUtil_classInit JavaClassInit
+func StreamUtil_EnsureInitialized() {
+StreamUtil_classInit.Ensure(func() {
+StreamUtil_Instance = NewStreamUtil()
+})
+}
+func StreamUtil_Instance_Access() **StreamUtil { StreamUtil_EnsureInitialized(); return &StreamUtil_Instance }

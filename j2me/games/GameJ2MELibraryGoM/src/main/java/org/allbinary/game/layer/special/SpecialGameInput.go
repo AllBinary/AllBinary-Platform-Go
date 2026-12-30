@@ -72,7 +72,10 @@ func (this *SpecialGameInput) SpecialGameInput_() *SpecialGameInput {
 
 
 func NewSpecialGameInput() *SpecialGameInput {
-    this := &SpecialGameInput{}
+javaObject := new(SpecialGameInput)
+ return JavaInit_NewSpecialGameInput(javaObject, javaObject) }
+func JavaInit_NewSpecialGameInput(this *SpecialGameInput, javaSelf any) *SpecialGameInput {
+    
     return this
 }
 
@@ -109,38 +112,53 @@ func (this *SpecialGameInput) StrafeRight() {
 
 // throws Exception
 func (this *SpecialGameInput) Fire(layerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+layerManager = JavaDesktopDynamic(layerManager)
+
 }
 
 
 // throws Exception
 func (this *SpecialGameInput) Special1(layerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+layerManager = JavaDesktopDynamic(layerManager)
+
 }
 
 
 // throws Exception
 func (this *SpecialGameInput) Special2(layerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+layerManager = JavaDesktopDynamic(layerManager)
+
 }
 
 
 // throws Exception
 func (this *SpecialGameInput) Special3(layerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+layerManager = JavaDesktopDynamic(layerManager)
+
 }
 
 
 // throws Exception
 func (this *SpecialGameInput) Special4(layerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+layerManager = JavaDesktopDynamic(layerManager)
+
 }
 
 
 // throws Exception
 func (this *SpecialGameInput) Special5(layerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+layerManager = JavaDesktopDynamic(layerManager)
+
 }
 
 
 func (this *SpecialGameInput) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
 
 func (this *SpecialGameInput) PaintThreed(graphics IGraphics) {
-}
+graphics = JavaDesktopDynamic(graphics)
 
+}

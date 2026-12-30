@@ -48,7 +48,9 @@ type TitleResource struct {
 var TitleResource_RESOURCE_TITLE string = "/title_sprite_100_by_100.png"
 
 func NewTitleResource() *TitleResource {
-    this := &TitleResource{}
+javaObject := new(TitleResource)
+ return JavaInit_NewTitleResource(javaObject, javaObject) }
+func JavaInit_NewTitleResource(this *TitleResource, javaSelf any) *TitleResource {
+    
     return this
 }
-

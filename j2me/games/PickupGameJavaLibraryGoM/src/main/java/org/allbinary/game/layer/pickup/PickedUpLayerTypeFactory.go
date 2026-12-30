@@ -55,7 +55,7 @@ type PickedUpLayerTypeFactory struct {
     POINTS *PickedUpLayerType
 }
 
-var PickedUpLayerTypeFactory_Instance *PickedUpLayerTypeFactory = NewPickedUpLayerTypeFactory()
+var PickedUpLayerTypeFactory_Instance *PickedUpLayerTypeFactory 
 
 func (this *PickedUpLayerTypeFactory) initFields() {
     this.NONE = NewPickedUpLayerType(StringUtil_GetInstance().NULL_STRING)
@@ -71,13 +71,27 @@ func (this *PickedUpLayerTypeFactory) initFields() {
 }
 
 func NewPickedUpLayerTypeFactory() *PickedUpLayerTypeFactory {
-    this := &PickedUpLayerTypeFactory{}
+javaObject := new(PickedUpLayerTypeFactory)
+ return JavaInit_NewPickedUpLayerTypeFactory(javaObject, javaObject) }
+func JavaInit_NewPickedUpLayerTypeFactory(this *PickedUpLayerTypeFactory, javaSelf any) *PickedUpLayerTypeFactory {
+PickedUpLayerTypeFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func PickedUpLayerTypeFactory_GetInstance() *PickedUpLayerTypeFactory {
-        return PickedUpLayerTypeFactory_Instance
+PickedUpLayerTypeFactory_EnsureInitialized()
+
+        return (*PickedUpLayerTypeFactory_Instance_Access())
 }
 
+var PickedUpLayerTypeFactory_classInit JavaClassInit
+func PickedUpLayerTypeFactory_EnsureInitialized() {
+PickedUpLayerTypeFactory_classInit.Ensure(func() {
+PickedUpLayerTypeFactory_Instance = NewPickedUpLayerTypeFactory()
+})
+}
+func PickedUpLayerTypeFactory_Instance_Access() **PickedUpLayerTypeFactory { PickedUpLayerTypeFactory_EnsureInitialized(); return &PickedUpLayerTypeFactory_Instance }

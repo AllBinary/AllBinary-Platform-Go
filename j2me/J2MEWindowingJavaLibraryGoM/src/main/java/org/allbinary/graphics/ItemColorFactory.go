@@ -48,7 +48,7 @@ type ItemColorFactory struct {
     TEXT_FIELD_NO_FOCUS int
 }
 
-var ItemColorFactory_Instance *ItemColorFactory = NewItemColorFactory()
+var ItemColorFactory_Instance *ItemColorFactory 
 
 func (this *ItemColorFactory) initFields() {
     this.INVERT_PAINT = 0xFF000000
@@ -57,13 +57,28 @@ func (this *ItemColorFactory) initFields() {
 }
 
 func NewItemColorFactory() *ItemColorFactory {
-    this := &ItemColorFactory{}
+javaObject := new(ItemColorFactory)
+ return JavaInit_NewItemColorFactory(javaObject, javaObject) }
+func JavaInit_NewItemColorFactory(this *ItemColorFactory, javaSelf any) *ItemColorFactory {
+ItemColorFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func ItemColorFactory_GetInstance() *ItemColorFactory {
-        return ItemColorFactory_Instance
+ItemColorFactory_EnsureInitialized()
+
+        return (*ItemColorFactory_Instance_Access())
 }
 
+
+var ItemColorFactory_classInit JavaClassInit
+func ItemColorFactory_EnsureInitialized() {
+ItemColorFactory_classInit.Ensure(func() {
+ItemColorFactory_Instance = NewItemColorFactory()
+})
+}
+func ItemColorFactory_Instance_Access() **ItemColorFactory { ItemColorFactory_EnsureInitialized(); return &ItemColorFactory_Instance }

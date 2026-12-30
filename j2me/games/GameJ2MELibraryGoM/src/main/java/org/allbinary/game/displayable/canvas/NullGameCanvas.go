@@ -47,7 +47,7 @@ type NullGameCanvas struct {
     RunningNull bool
 }
 
-var NullGameCanvas_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var NullGameCanvas_Instance any 
 var NullGameCanvas_NO_GAME string = "No Background Game"
 var NullGameCanvas_TYPE int = 1
 
@@ -57,6 +57,8 @@ func (this *NullGameCanvas) initFields() {
 
 
 func NullGameCanvas_CreateNull() *NullGameCanvas {
+NullGameCanvas_EnsureInitialized()
+
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *NullGameCanvas) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -77,15 +79,21 @@ func NullGameCanvas_CreateNull() *NullGameCanvas {
 
 
 func NullGameCanvas_GetInstance() *NullGameCanvas {
-        if NullGameCanvas_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            NullGameCanvas_Instance = NullGameCanvas_CreateNull()
+NullGameCanvas_EnsureInitialized()
+
+        if (*NullGameCanvas_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*NullGameCanvas_Instance_Access()) = NullGameCanvas_CreateNull()
         }
-        return func() *NullGameCanvas { value := any(NullGameCanvas_Instance); if value == nil { var zero *NullGameCanvas; return zero }; return value.(*NullGameCanvas) }()
+        return func() *NullGameCanvas { value := any((*NullGameCanvas_Instance_Access())); if value == nil { var zero *NullGameCanvas; return zero }; return value.(*NullGameCanvas) }()
 }
 
 
 // throws Exception
 func NullGameCanvas_CreateCanvas(gameLayerManager IAllBinaryGameLayerManager) *NullGameCanvas {
+gameLayerManager = JavaDesktopDynamic(gameLayerManager)
+
+NullGameCanvas_EnsureInitialized()
+
         var nullGameCanvas *NullGameCanvas = NewNullGameCanvas(gameLayerManager); _ = nullGameCanvas
         nullGameCanvas.SetInitialized(true)
         nullGameCanvas.SetTitle(NullGameCanvas_NO_GAME)
@@ -94,17 +102,28 @@ func NullGameCanvas_CreateCanvas(gameLayerManager IAllBinaryGameLayerManager) *N
 
 
 func NewNullGameCanvas(gameLayerManager IAllBinaryGameLayerManager) *NullGameCanvas {
-    this := &NullGameCanvas{}
-        this.AllBinaryGameCanvas = *NewAllBinaryGameCanvas(NullCommandListener_NULL_COMMAND_LISTENER, gameLayerManager, NoHighScoresFactory_GetInstance(), BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY, false)
+gameLayerManager = JavaDesktopDynamic(gameLayerManager)
+
+javaObject := new(NullGameCanvas)
+ return JavaInit_NewNullGameCanvas(javaObject, javaObject, gameLayerManager) }
+func JavaInit_NewNullGameCanvas(this *NullGameCanvas, javaSelf any, gameLayerManager IAllBinaryGameLayerManager) *NullGameCanvas {
+gameLayerManager = JavaDesktopDynamic(gameLayerManager)
+
+NullGameCanvas_EnsureInitialized()
+
+    
+        JavaInit_NewAllBinaryGameCanvas(&this.AllBinaryGameCanvas, javaSelf, (*NullCommandListener_NULL_COMMAND_LISTENER_Access()), gameLayerManager, NoHighScoresFactory_GetInstance(), (*BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY_Access()), false)
         this.initFields()
         this.AllBinaryGameCanvas.SetWait(1200)
     return this
 }
 
 
-// synchronized
 func (this *NullGameCanvas) IsGameOver() bool {
-        return false
+        { // synchronized (this.LockObject)
+            return false
+        }
+    panic("unreachable")
 }
 
 
@@ -113,25 +132,31 @@ func (this *NullGameCanvas) SetRunning(running bool) {
 }
 
 
-// synchronized
 func (this *NullGameCanvas) IsRunning() bool {
-        return this.RunningNull
+        { // synchronized (this.LockObject)
+            return this.RunningNull
+        }
+    panic("unreachable")
 }
 
 
-// synchronized
 func (this *NullGameCanvas) Pause() {
-        this.SetPaused(true)
+        { // synchronized (this.LockObject)
+            this.SetPaused(true)
+        }
 }
 
 
-// synchronized
 func (this *NullGameCanvas) UnPause() {
-        this.SetPaused(false)
+        { // synchronized (this.LockObject)
+            this.SetPaused(false)
+        }
 }
 
 
 func (this *NullGameCanvas) InitCommands(cmdListener CommandListener) {
+cmdListener = JavaDesktopDynamic(cmdListener)
+
         this.RemoveAllCommands()
         this.SetCommandListener(cmdListener)
 }
@@ -143,6 +168,8 @@ func (this *NullGameCanvas) BuildGameInit(isProgress bool) {
 
 
 func (this *NullGameCanvas) Draw_Java(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
 
@@ -168,3 +195,10 @@ func (this *NullGameCanvas) GetType() int {
         return NullGameCanvas_TYPE
 }
 
+var NullGameCanvas_classInit JavaClassInit
+func NullGameCanvas_EnsureInitialized() {
+NullGameCanvas_classInit.Ensure(func() {
+NullGameCanvas_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func NullGameCanvas_Instance_Access() *any { NullGameCanvas_EnsureInitialized(); return &NullGameCanvas_Instance }

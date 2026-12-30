@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ReleaseHelper struct {
+javaDesktopSelf any
+
     TouchButtonRecognizer *TouchButtonRecognizer
 }
 
@@ -63,7 +65,12 @@ func (this *ReleaseHelper) initFields() {
 
 
 func NewReleaseHelper(touchButtonRecognizer *TouchButtonRecognizer) *ReleaseHelper {
-    this := &ReleaseHelper{}
+javaObject := new(ReleaseHelper)
+ return JavaInit_NewReleaseHelper(javaObject, javaObject, touchButtonRecognizer) }
+func JavaInit_NewReleaseHelper(this *ReleaseHelper, javaSelf any, touchButtonRecognizer *TouchButtonRecognizer) *ReleaseHelper {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         this.TouchButtonRecognizer = touchButtonRecognizer
     return this
@@ -83,3 +90,6 @@ func (this *ReleaseHelper) Release(touchButtonInput *TouchButtonInput, deviceId 
         }
 }
 
+
+func (this *ReleaseHelper) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ReleaseHelper) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

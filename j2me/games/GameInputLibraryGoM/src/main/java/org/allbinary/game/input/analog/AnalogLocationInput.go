@@ -36,7 +36,7 @@ type AnalogLocationInput struct {
     LeftTrigger int
 }
 
-var AnalogLocationInput_NULL_ANALOG_LOCATION_INPUT *AnalogLocationInput = NewAnalogLocationInput(-1)
+var AnalogLocationInput_NULL_ANALOG_LOCATION_INPUT *AnalogLocationInput 
 
 func (this *AnalogLocationInput) initFields() {
     
@@ -48,7 +48,12 @@ func (this *AnalogLocationInput) initFields() {
 
 
 func NewAnalogLocationInput(playerId int) *AnalogLocationInput {
-    this := &AnalogLocationInput{}
+javaObject := new(AnalogLocationInput)
+ return JavaInit_NewAnalogLocationInput(javaObject, javaObject, playerId) }
+func JavaInit_NewAnalogLocationInput(this *AnalogLocationInput, javaSelf any, playerId int) *AnalogLocationInput {
+AnalogLocationInput_EnsureInitialized()
+
+    
     this.initFields()
         this.PlayerId = playerId
         this.CustomGPoint = NewCustomGPoint(0, 0, 0)
@@ -95,3 +100,11 @@ func (this *AnalogLocationInput) SetLeftTrigger(leftTrigger int) {
         this.LeftTrigger = leftTrigger
 }
 
+
+var AnalogLocationInput_classInit JavaClassInit
+func AnalogLocationInput_EnsureInitialized() {
+AnalogLocationInput_classInit.Ensure(func() {
+AnalogLocationInput_NULL_ANALOG_LOCATION_INPUT = NewAnalogLocationInput(-1)
+})
+}
+func AnalogLocationInput_NULL_ANALOG_LOCATION_INPUT_Access() **AnalogLocationInput { AnalogLocationInput_EnsureInitialized(); return &AnalogLocationInput_NULL_ANALOG_LOCATION_INPUT }

@@ -54,7 +54,7 @@ type PtsDamageFloaters struct {
     MyRandomFactory *MyRandomFactory
 }
 
-var PtsDamageFloaters_BasicColorArrayIndexer *BasicColorArrayIndexer = NewBasicColorArrayIndexer([]*BasicColor{BasicColorFactory_GetInstance().WHITE, BasicColorFactory_GetInstance().RED, BasicColorFactory_GetInstance().YELLOW, BasicColorFactory_GetInstance().BLUE})
+var PtsDamageFloaters_BasicColorArrayIndexer *BasicColorArrayIndexer 
 
 func (this *PtsDamageFloaters) initFields() {
     this.BasicSetColorUtil = BasicColorSetUtil_GetInstance()
@@ -69,8 +69,17 @@ func (this *PtsDamageFloaters) initFields() {
 
 
 func NewPtsDamageFloaters(layerInterface IAllBinaryLayer) *PtsDamageFloaters {
-    this := &PtsDamageFloaters{}
-    this.DamageFloaters = *NewDamageFloaters()
+layerInterface = JavaDesktopDynamic(layerInterface)
+
+javaObject := new(PtsDamageFloaters)
+ return JavaInit_NewPtsDamageFloaters(javaObject, javaObject, layerInterface) }
+func JavaInit_NewPtsDamageFloaters(this *PtsDamageFloaters, javaSelf any, layerInterface IAllBinaryLayer) *PtsDamageFloaters {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
+PtsDamageFloaters_EnsureInitialized()
+
+    
+    JavaInit_NewDamageFloaters(&this.DamageFloaters, javaSelf)
     this.initFields()
         this.PrimitiveLongUtil = PrimitiveLongUtil_CreatePowerOfTen(100000)
         this.LayerInterface = layerInterface
@@ -92,17 +101,26 @@ func (this *PtsDamageFloaters) Add(damage int) {
 
 
 func (this *PtsDamageFloaters) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var viewPosition IViewPositionBase = this.LayerInterface.GetViewPosition(); _ = viewPosition
         var x int = viewPosition.GetX(); _ = x
         var y int = viewPosition.GetY(); _ = y
         for index := int(len(this.LastDamage) - 1); index >= 0; index-- {
             if this.LastDamage[index] != 0 {
                 var delta int = 10 * (index + 2); _ = delta
-                this.BasicSetColorUtil.SetBasicColorP(graphics, PtsDamageFloaters_BasicColorArrayIndexer.Get())
+                this.BasicSetColorUtil.SetBasicColorP(graphics, (*PtsDamageFloaters_BasicColorArrayIndexer_Access()).Get())
                 graphics.DrawChars(this.LastDamageString[index], 0, this.LastDamageStringSizeArray[index], x - this.MyRandomFactory.GetNextInt(delta), y - delta, 0)
-                PtsDamageFloaters_BasicColorArrayIndexer.Next()
+                (*PtsDamageFloaters_BasicColorArrayIndexer_Access()).Next()
             }
             this.LastDamage[index] = 0
         }
 }
 
+var PtsDamageFloaters_classInit JavaClassInit
+func PtsDamageFloaters_EnsureInitialized() {
+PtsDamageFloaters_classInit.Ensure(func() {
+PtsDamageFloaters_BasicColorArrayIndexer = NewBasicColorArrayIndexer([]*BasicColor{BasicColorFactory_GetInstance().WHITE, BasicColorFactory_GetInstance().RED, BasicColorFactory_GetInstance().YELLOW, BasicColorFactory_GetInstance().BLUE})
+})
+}
+func PtsDamageFloaters_BasicColorArrayIndexer_Access() **BasicColorArrayIndexer { PtsDamageFloaters_EnsureInitialized(); return &PtsDamageFloaters_BasicColorArrayIndexer }

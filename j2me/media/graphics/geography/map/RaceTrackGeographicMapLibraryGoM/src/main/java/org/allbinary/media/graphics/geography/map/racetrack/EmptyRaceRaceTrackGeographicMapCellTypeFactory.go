@@ -46,17 +46,24 @@ type EmptyRaceRaceTrackGeographicMapCellTypeFactory struct {
     RaceTrackGeographicMapCellTypeFactory
 }
 
-var EmptyRaceRaceTrackGeographicMapCellTypeFactory_InstanceC *EmptyRaceRaceTrackGeographicMapCellTypeFactory = NewEmptyRaceRaceTrackGeographicMapCellTypeFactory()
+var EmptyRaceRaceTrackGeographicMapCellTypeFactory_InstanceC *EmptyRaceRaceTrackGeographicMapCellTypeFactory 
 
 
 func EmptyRaceRaceTrackGeographicMapCellTypeFactory_GetInstance() *EmptyRaceRaceTrackGeographicMapCellTypeFactory {
-        return EmptyRaceRaceTrackGeographicMapCellTypeFactory_InstanceC
+EmptyRaceRaceTrackGeographicMapCellTypeFactory_EnsureInitialized()
+
+        return (*EmptyRaceRaceTrackGeographicMapCellTypeFactory_InstanceC_Access())
 }
 
 
 func NewEmptyRaceRaceTrackGeographicMapCellTypeFactory() *EmptyRaceRaceTrackGeographicMapCellTypeFactory {
-    this := &EmptyRaceRaceTrackGeographicMapCellTypeFactory{}
-    this.RaceTrackGeographicMapCellTypeFactory = *NewRaceTrackGeographicMapCellTypeFactory()
+javaObject := new(EmptyRaceRaceTrackGeographicMapCellTypeFactory)
+ return JavaInit_NewEmptyRaceRaceTrackGeographicMapCellTypeFactory(javaObject, javaObject) }
+func JavaInit_NewEmptyRaceRaceTrackGeographicMapCellTypeFactory(this *EmptyRaceRaceTrackGeographicMapCellTypeFactory, javaSelf any) *EmptyRaceRaceTrackGeographicMapCellTypeFactory {
+EmptyRaceRaceTrackGeographicMapCellTypeFactory_EnsureInitialized()
+
+    
+    JavaInit_NewRaceTrackGeographicMapCellTypeFactory(&this.RaceTrackGeographicMapCellTypeFactory, javaSelf)
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
         this.EMPTY_CELL_TYPE = NewRaceTrackGeographicMapCellType(commonStrings.EMPTY, 0, PathFindingNodeCostInfoData_GetInstance().MAX_NODE_COST, 1)
         this.EASY_CELL_TYPE = NewRaceTrackGeographicMapCellType("Easy", 19, 1, 0)
@@ -64,3 +71,10 @@ func NewEmptyRaceRaceTrackGeographicMapCellTypeFactory() *EmptyRaceRaceTrackGeog
     return this
 }
 
+var EmptyRaceRaceTrackGeographicMapCellTypeFactory_classInit JavaClassInit
+func EmptyRaceRaceTrackGeographicMapCellTypeFactory_EnsureInitialized() {
+EmptyRaceRaceTrackGeographicMapCellTypeFactory_classInit.Ensure(func() {
+EmptyRaceRaceTrackGeographicMapCellTypeFactory_InstanceC = NewEmptyRaceRaceTrackGeographicMapCellTypeFactory()
+})
+}
+func EmptyRaceRaceTrackGeographicMapCellTypeFactory_InstanceC_Access() **EmptyRaceRaceTrackGeographicMapCellTypeFactory { EmptyRaceRaceTrackGeographicMapCellTypeFactory_EnsureInitialized(); return &EmptyRaceRaceTrackGeographicMapCellTypeFactory_InstanceC }

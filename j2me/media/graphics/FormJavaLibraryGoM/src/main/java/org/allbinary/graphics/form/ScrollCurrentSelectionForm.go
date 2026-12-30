@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ScrollCurrentSelectionForm struct {
+javaDesktopSelf any
+
     ScrollSelectionForm
     MoveForSmallScreen bool
     UpdateMyFontProcessor IMyFontProcessor
@@ -92,8 +94,17 @@ func (this *ScrollCurrentSelectionForm) initFields() {
 
 
 func NewScrollCurrentSelectionForm(title string, items []IABCustomItem, formPaintableFactory IItemPaintableFactory, border int, adjustedExtraBorder int, moveForSmallScreen bool, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *ScrollCurrentSelectionForm {
-    this := &ScrollCurrentSelectionForm{}
-        this.ScrollSelectionForm = *NewScrollSelectionForm(title, items, formPaintableFactory, border, adjustedExtraBorder, backgroundBasicColor, foregroundBasicColor)
+formPaintableFactory = JavaDesktopDynamic(formPaintableFactory)
+
+javaObject := new(ScrollCurrentSelectionForm)
+ return JavaInit_NewScrollCurrentSelectionForm(javaObject, javaObject, title, items, formPaintableFactory, border, adjustedExtraBorder, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor) }
+func JavaInit_NewScrollCurrentSelectionForm(this *ScrollCurrentSelectionForm, javaSelf any, title string, items []IABCustomItem, formPaintableFactory IItemPaintableFactory, border int, adjustedExtraBorder int, moveForSmallScreen bool, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *ScrollCurrentSelectionForm {
+this.javaDesktopSelf = javaSelf
+
+formPaintableFactory = JavaDesktopDynamic(formPaintableFactory)
+
+    
+        JavaInit_NewScrollSelectionForm(&this.ScrollSelectionForm, javaSelf, title, items, formPaintableFactory, border, adjustedExtraBorder, backgroundBasicColor, foregroundBasicColor)
         this.initFields()
         this.MoveForSmallScreen = moveForSmallScreen
     return this
@@ -122,6 +133,8 @@ func (this *ScrollCurrentSelectionForm) Init(rectangle *Rectangle, formType *For
 
 
 func (this *ScrollCurrentSelectionForm) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor = MyFontProcessor_GetInstance()
 }
 
@@ -178,21 +191,29 @@ func (this *ScrollCurrentSelectionForm) ProcessVerticalForm() {
 
 
 func (this *ScrollCurrentSelectionForm) GetXTempHorizontalForm(index int, item IABCustomItem, dx int, dy int) int {
+item = JavaDesktopDynamic(item)
+
         return this.GetDiffX(item)
 }
 
 
 func (this *ScrollCurrentSelectionForm) GetXHorizontalForm(index int, item IABCustomItem, dx int, dy int) int {
+item = JavaDesktopDynamic(item)
+
         return 0
 }
 
 
 func (this *ScrollCurrentSelectionForm) GetXVerticalForm(index int, item IABCustomItem, dx int, dy int) int {
+item = JavaDesktopDynamic(item)
+
         return this.GetDiffX(item) + this.HalfBorder
 }
 
 
 func (this *ScrollCurrentSelectionForm) GetDiffX(item IABCustomItem) int {
+item = JavaDesktopDynamic(item)
+
         return ((this.MaxWidth - item.GetMinimumWidth()) >> 1)
 }
 
@@ -208,6 +229,8 @@ func (this *ScrollCurrentSelectionForm) GetDy() int {
 
 
 func (this *ScrollCurrentSelectionForm) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -227,10 +250,10 @@ func (this *ScrollCurrentSelectionForm) Paint(graphics IGraphics) {
                 item = this.Get(index)
                 var diffX int = this.PreItemIndexDx.GetDx(index, item, this.Dx, this.Dy); _ = diffX
                 if index == this.GetSelectedIndex() {
-                    delta = this.PaintItem(graphics, index, item, deltaX + diffX, deltaY)
+                    delta = JavaDesktopDynamic[IScrollSelectionForm](this).PaintItem(graphics, index, item, deltaX + diffX, deltaY)
                     this.Paintable.Paint(graphics, index, deltaX + diffX, deltaY)
                 } else {
-                    delta = this.PaintUnselectedItem(graphics, index, item, deltaX + diffX, deltaY)
+                    delta = JavaDesktopDynamic[IScrollSelectionForm](this).PaintUnselectedItem(graphics, index, item, deltaX + diffX, deltaY)
                     this.Paintable.Paint(graphics, index, deltaX + diffX, deltaY)
                 }
                 if this.FormType == formTypeFactory.TEMP_HORIZONTAL_FORM {
@@ -239,7 +262,7 @@ func (this *ScrollCurrentSelectionForm) Paint(graphics IGraphics) {
                 } else if this.FormType == formTypeFactory.VERTICAL_CENTER_FORM {
                     deltaY = delta
                 } else {
-                    panic(errors.New(fmt.Sprint(formTypeFactory.UNK)))
+                    panic(errors.New(JavaDesktopString(formTypeFactory.UNK)))
                 }
             }
             return
@@ -248,3 +271,6 @@ func (this *ScrollCurrentSelectionForm) Paint(graphics IGraphics) {
         }
 }
 
+
+func (this *ScrollCurrentSelectionForm) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ScrollCurrentSelectionForm) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

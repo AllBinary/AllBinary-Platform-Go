@@ -70,8 +70,8 @@ func (this *OpenGLESImage) OpenGLESImage_() *OpenGLESImage {
     return this
 }
 
-var OpenGLESImage_NULL_OPENGL_IMAGE IOpenGLESImage = NewOpenGLESImage(NullImage_NULL_IMAGE, PlatformBitmapBaseFactory_NULL_PLATFORM_BITMAP_BASE_FACTORY, PlatformTextureBaseFactory_NULL_PLATFORM_TEXTURE_BASE_FACTORY)
-var OpenGLESImage_Texture2dList IBasicArrayList = NewBasicArrayListD()
+var OpenGLESImage_NULL_OPENGL_IMAGE IOpenGLESImage 
+var OpenGLESImage_Texture2dList IBasicArrayList 
 var OpenGLESImage_TYPE int = 4
 
 func (this *OpenGLESImage) initFields() {
@@ -85,8 +85,25 @@ func (this *OpenGLESImage) initFields() {
 
 
 func NewOpenGLESImage(image IImage, bitmapFactory IPlatformBitmapBaseFactory, textureFactory IPlatformTextureBaseFactory) *OpenGLESImage {
-    this := &OpenGLESImage{}
-    this.Image = *NewImage()
+textureFactory = JavaDesktopDynamic(textureFactory)
+
+image = JavaDesktopDynamic(image)
+
+bitmapFactory = JavaDesktopDynamic(bitmapFactory)
+
+javaObject := new(OpenGLESImage)
+ return JavaInit_NewOpenGLESImage(javaObject, javaObject, image, bitmapFactory, textureFactory) }
+func JavaInit_NewOpenGLESImage(this *OpenGLESImage, javaSelf any, image IImage, bitmapFactory IPlatformBitmapBaseFactory, textureFactory IPlatformTextureBaseFactory) *OpenGLESImage {
+textureFactory = JavaDesktopDynamic(textureFactory)
+
+image = JavaDesktopDynamic(image)
+
+bitmapFactory = JavaDesktopDynamic(bitmapFactory)
+
+OpenGLESImage_EnsureInitialized()
+
+    
+    JavaInit_NewImage(&this.Image, javaSelf)
     this.initFields()
         this.OpenGLBitmap = bitmapFactory.CreateBitmap(image)
         this.TextureFactory = textureFactory
@@ -96,20 +113,28 @@ func NewOpenGLESImage(image IImage, bitmapFactory IPlatformBitmapBaseFactory, te
 
 // throws Exception
 func (this *OpenGLESImage) Set(gl GL) {
-        panic(errors.New(fmt.Sprint(this.CommonStrings.NOT_IMPLEMENTED)))
+gl = JavaDesktopDynamic(gl)
+
+        panic(errors.New(JavaDesktopString(this.CommonStrings.NOT_IMPLEMENTED)))
 }
 
 
 func (this *OpenGLESImage) InitTexture(gl GL10) bool {
+gl = JavaDesktopDynamic(gl)
+
         return false
 }
 
 
 func (this *OpenGLESImage) DrawRegion(gl GL10, viewHeight int, x_src float32, y_src float32, width float32, height float32, x int, y int, z int) {
+gl = JavaDesktopDynamic(gl)
+
 }
 
 
 func (this *OpenGLESImage) Draw(gl GL10, x int, y int, z int) {
+gl = JavaDesktopDynamic(gl)
+
 }
 
 
@@ -117,3 +142,13 @@ func (this *OpenGLESImage) GetType() int {
         return OpenGLESImage_TYPE
 }
 
+
+var OpenGLESImage_classInit JavaClassInit
+func OpenGLESImage_EnsureInitialized() {
+OpenGLESImage_classInit.Ensure(func() {
+OpenGLESImage_NULL_OPENGL_IMAGE = NewOpenGLESImage((*NullImage_NULL_IMAGE_Access()), (*PlatformBitmapBaseFactory_NULL_PLATFORM_BITMAP_BASE_FACTORY_Access()), (*PlatformTextureBaseFactory_NULL_PLATFORM_TEXTURE_BASE_FACTORY_Access()))
+OpenGLESImage_Texture2dList = NewBasicArrayListD()
+})
+}
+func OpenGLESImage_NULL_OPENGL_IMAGE_Access() *IOpenGLESImage { OpenGLESImage_EnsureInitialized(); return &OpenGLESImage_NULL_OPENGL_IMAGE }
+func OpenGLESImage_Texture2dList_Access() *IBasicArrayList { OpenGLESImage_EnsureInitialized(); return &OpenGLESImage_Texture2dList }

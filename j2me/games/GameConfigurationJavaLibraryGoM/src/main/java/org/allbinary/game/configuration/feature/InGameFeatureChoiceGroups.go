@@ -46,8 +46,8 @@ type InGameFeatureChoiceGroups struct {
     Hashtable *ABHashtable[any, any]
 }
 
-var InGameFeatureChoiceGroups_GameFeatureChoiceGroupsExclusive *InGameFeatureChoiceGroups = NewInGameFeatureChoiceGroups()
-var InGameFeatureChoiceGroups_GameFeatureChoiceGroupsMultiple *InGameFeatureChoiceGroups = NewInGameFeatureChoiceGroups()
+var InGameFeatureChoiceGroups_GameFeatureChoiceGroupsExclusive *InGameFeatureChoiceGroups 
+var InGameFeatureChoiceGroups_GameFeatureChoiceGroupsMultiple *InGameFeatureChoiceGroups 
 
 func (this *InGameFeatureChoiceGroups) initFields() {
     this.Hashtable = StdUtil_GetInstance().CreateHashtable()
@@ -55,19 +55,28 @@ func (this *InGameFeatureChoiceGroups) initFields() {
 
 
 func NewInGameFeatureChoiceGroups() *InGameFeatureChoiceGroups {
-    this := &InGameFeatureChoiceGroups{}
+javaObject := new(InGameFeatureChoiceGroups)
+ return JavaInit_NewInGameFeatureChoiceGroups(javaObject, javaObject) }
+func JavaInit_NewInGameFeatureChoiceGroups(this *InGameFeatureChoiceGroups, javaSelf any) *InGameFeatureChoiceGroups {
+InGameFeatureChoiceGroups_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func InGameFeatureChoiceGroups_GetExclusiveInstance() *InGameFeatureChoiceGroups {
-        return InGameFeatureChoiceGroups_GameFeatureChoiceGroupsExclusive
+InGameFeatureChoiceGroups_EnsureInitialized()
+
+        return (*InGameFeatureChoiceGroups_GameFeatureChoiceGroupsExclusive_Access())
 }
 
 
 func InGameFeatureChoiceGroups_GetMultipleInstance() *InGameFeatureChoiceGroups {
-        return InGameFeatureChoiceGroups_GameFeatureChoiceGroupsMultiple
+InGameFeatureChoiceGroups_EnsureInitialized()
+
+        return (*InGameFeatureChoiceGroups_GameFeatureChoiceGroupsMultiple_Access())
 }
 
 
@@ -77,6 +86,18 @@ func (this *InGameFeatureChoiceGroups) Get() *ABHashtable[any, any] {
 
 
 func (this *InGameFeatureChoiceGroups) Add(name string, list IBasicArrayList) {
+list = JavaDesktopDynamic(list)
+
         this.Hashtable.Put(name, list)
 }
 
+
+var InGameFeatureChoiceGroups_classInit JavaClassInit
+func InGameFeatureChoiceGroups_EnsureInitialized() {
+InGameFeatureChoiceGroups_classInit.Ensure(func() {
+InGameFeatureChoiceGroups_GameFeatureChoiceGroupsExclusive = NewInGameFeatureChoiceGroups()
+InGameFeatureChoiceGroups_GameFeatureChoiceGroupsMultiple = NewInGameFeatureChoiceGroups()
+})
+}
+func InGameFeatureChoiceGroups_GameFeatureChoiceGroupsExclusive_Access() **InGameFeatureChoiceGroups { InGameFeatureChoiceGroups_EnsureInitialized(); return &InGameFeatureChoiceGroups_GameFeatureChoiceGroupsExclusive }
+func InGameFeatureChoiceGroups_GameFeatureChoiceGroupsMultiple_Access() **InGameFeatureChoiceGroups { InGameFeatureChoiceGroups_EnsureInitialized(); return &InGameFeatureChoiceGroups_GameFeatureChoiceGroupsMultiple }

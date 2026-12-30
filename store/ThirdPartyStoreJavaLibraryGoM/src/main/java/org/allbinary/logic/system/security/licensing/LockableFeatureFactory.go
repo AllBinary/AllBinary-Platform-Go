@@ -46,21 +46,28 @@ type LockableFeatureFactory struct {
     List IBasicArrayList
 }
 
-var LockableFeatureFactory_Instance *LockableFeatureFactory = NewLockableFeatureFactory()
+var LockableFeatureFactory_Instance *LockableFeatureFactory 
 
 func (this *LockableFeatureFactory) initFields() {
     this.List = NewBasicArrayListD()
 }
 
 func NewLockableFeatureFactory() *LockableFeatureFactory {
-    this := &LockableFeatureFactory{}
+javaObject := new(LockableFeatureFactory)
+ return JavaInit_NewLockableFeatureFactory(javaObject, javaObject) }
+func JavaInit_NewLockableFeatureFactory(this *LockableFeatureFactory, javaSelf any) *LockableFeatureFactory {
+LockableFeatureFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func LockableFeatureFactory_GetInstance() *LockableFeatureFactory {
-        return LockableFeatureFactory_Instance
+LockableFeatureFactory_EnsureInitialized()
+
+        return (*LockableFeatureFactory_Instance_Access())
 }
 
 
@@ -68,3 +75,10 @@ func (this *LockableFeatureFactory) GetList() IBasicArrayList {
         return this.List
 }
 
+var LockableFeatureFactory_classInit JavaClassInit
+func LockableFeatureFactory_EnsureInitialized() {
+LockableFeatureFactory_classInit.Ensure(func() {
+LockableFeatureFactory_Instance = NewLockableFeatureFactory()
+})
+}
+func LockableFeatureFactory_Instance_Access() **LockableFeatureFactory { LockableFeatureFactory_EnsureInitialized(); return &LockableFeatureFactory_Instance }

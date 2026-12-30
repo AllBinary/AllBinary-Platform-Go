@@ -46,23 +46,32 @@ type DropLayerProcessor struct {
     BasicLayerProcessor
 }
 
-var DropLayerProcessor_LAYER_PROCESSOR IBasicLayerProcessor = NewDropLayerProcessor()
+var DropLayerProcessor_LAYER_PROCESSOR IBasicLayerProcessor 
 
 
 func NewDropLayerProcessor() *DropLayerProcessor {
-    this := &DropLayerProcessor{}
-    this.BasicLayerProcessor = *NewBasicLayerProcessor()
+javaObject := new(DropLayerProcessor)
+ return JavaInit_NewDropLayerProcessor(javaObject, javaObject) }
+func JavaInit_NewDropLayerProcessor(this *DropLayerProcessor, javaSelf any) *DropLayerProcessor {
+DropLayerProcessor_EnsureInitialized()
+
+    
+    JavaInit_NewBasicLayerProcessor(&this.BasicLayerProcessor, javaSelf)
     return this
 }
 
 
 func DropLayerProcessor_GetInstance() IBasicLayerProcessor {
-        return DropLayerProcessor_LAYER_PROCESSOR
+DropLayerProcessor_EnsureInitialized()
+
+        return (*DropLayerProcessor_LAYER_PROCESSOR_Access())
 }
 
 
 // throws Exception
 func (this *DropLayerProcessor) Process(allBinaryLayerManager IAllBinaryLayerManager) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
         var list IBasicArrayList = this.GetList(); _ = list
         var size int = list.Size(); _ = size
         var layerInterface IAllBinaryLayer; _ = layerInterface
@@ -76,3 +85,10 @@ func (this *DropLayerProcessor) Process(allBinaryLayerManager IAllBinaryLayerMan
         list.Clear()
 }
 
+var DropLayerProcessor_classInit JavaClassInit
+func DropLayerProcessor_EnsureInitialized() {
+DropLayerProcessor_classInit.Ensure(func() {
+DropLayerProcessor_LAYER_PROCESSOR = NewDropLayerProcessor()
+})
+}
+func DropLayerProcessor_LAYER_PROCESSOR_Access() *IBasicLayerProcessor { DropLayerProcessor_EnsureInitialized(); return &DropLayerProcessor_LAYER_PROCESSOR }

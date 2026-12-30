@@ -53,7 +53,10 @@ func (this *FormType) initFields() {
 
 
 func NewFormType(name string) *FormType {
-    this := &FormType{}
+javaObject := new(FormType)
+ return JavaInit_NewFormType(javaObject, javaObject, name) }
+func JavaInit_NewFormType(this *FormType, javaSelf any, name string) *FormType {
+    
     this.initFields()
         this.Name = name
     return this

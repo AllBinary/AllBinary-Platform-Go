@@ -44,13 +44,18 @@ func (this *StupidTimer) initFields() {
 }
 
 func NewStupidTimer() *StupidTimer {
-    this := &StupidTimer{}
+javaObject := new(StupidTimer)
+ return JavaInit_NewStupidTimer(javaObject, javaObject) }
+func JavaInit_NewStupidTimer(this *StupidTimer, javaSelf any) *StupidTimer {
+    
     this.initFields()
     return this
 }
 
 
 func (this *StupidTimer) VisitBool(visitorInterface IVisitor) bool {
+visitorInterface = JavaDesktopDynamic(visitorInterface)
+
         var result bool = func() bool { value := any(visitorInterface.Visit(this.NullUtil.NULL_OBJECT)); if value == nil { var zero bool; return zero }; return value.(bool) }(); _ = result
         var result2 bool = result; _ = result2
         return result2
@@ -59,13 +64,17 @@ func (this *StupidTimer) VisitBool(visitorInterface IVisitor) bool {
 
 // throws Exception
 func (this *StupidTimer) Visit(visitorInterface IVisitor, timeDelayHelper ITimeDelayHelper) {
+visitorInterface = JavaDesktopDynamic(visitorInterface)
+
+timeDelayHelper = JavaDesktopDynamic(timeDelayHelper)
+
         var tookTooLong bool = false; _ = tookTooLong
         var WAITING_FOR string = "Waiting for: "; _ = WAITING_FOR
-        PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append(WAITING_FOR).Append(StringUtil_GetInstance().ToString(visitorInterface))), this, this.CommonStrings.VISIT)
+        PreLogUtil_Put(JavaDesktopString(NewStringMaker().Append(WAITING_FOR).Append(StringUtil_GetInstance().ToString(visitorInterface))), this, this.CommonStrings.VISIT)
         var index int = 0; _ = index
         for this.VisitBool(visitorInterface) {
             if index % 10 == 0 {
-                PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append(WAITING_FOR).Appendint(index)), this, this.CommonStrings.VISIT)
+                PreLogUtil_Put(JavaDesktopString(NewStringMaker().Append(WAITING_FOR).Appendint(index)), this, this.CommonStrings.VISIT)
             }
             index++
             { // synchronized (this)
@@ -77,9 +86,9 @@ func (this *StupidTimer) Visit(visitorInterface IVisitor, timeDelayHelper ITimeD
             }
         }
         if tookTooLong {
-            this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.VISIT, errors.New(fmt.Sprint(fmt.Sprint(NewStringMaker().Append("Took Too Long: ").Append(StringUtil_GetInstance().ToString(visitorInterface))))))
+            this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.VISIT, errors.New(JavaDesktopString(JavaDesktopString(NewStringMaker().Append("Took Too Long: ").Append(StringUtil_GetInstance().ToString(visitorInterface))))))
         } else {
-            PreLogUtil_Put(fmt.Sprint(timeDelayHelper), this, this.CommonStrings.VISIT)
+            PreLogUtil_Put(JavaDesktopString(timeDelayHelper), this, this.CommonStrings.VISIT)
         }
 }
 

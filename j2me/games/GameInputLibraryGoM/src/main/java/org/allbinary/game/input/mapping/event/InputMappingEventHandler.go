@@ -46,24 +46,43 @@ type InputMappingEventHandler struct {
     BasicEventHandler
 }
 
-var InputMappingEventHandler_GameKeyEventHandler *InputMappingEventHandler = NewInputMappingEventHandler()
+var InputMappingEventHandler_GameKeyEventHandler *InputMappingEventHandler 
 
 
 func NewInputMappingEventHandler() *InputMappingEventHandler {
-    this := &InputMappingEventHandler{}
-    this.BasicEventHandler = *NewBasicEventHandler()
+javaObject := new(InputMappingEventHandler)
+ return JavaInit_NewInputMappingEventHandler(javaObject, javaObject) }
+func JavaInit_NewInputMappingEventHandler(this *InputMappingEventHandler, javaSelf any) *InputMappingEventHandler {
+InputMappingEventHandler_EnsureInitialized()
+
+    
+    JavaInit_NewBasicEventHandler(&this.BasicEventHandler, javaSelf)
     return this
 }
 
 
 func InputMappingEventHandler_GetInstance() *InputMappingEventHandler {
-        return InputMappingEventHandler_GameKeyEventHandler
+InputMappingEventHandler_EnsureInitialized()
+
+        return (*InputMappingEventHandler_GameKeyEventHandler_Access())
 }
 
 
 // throws Exception
 func (this *InputMappingEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
+eventObject = JavaDesktopDynamic(eventObject)
+
         var inputMappingEventListenerInterface InputMappingEventListenerInterface = func() InputMappingEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero InputMappingEventListenerInterface; return zero }; return value.(InputMappingEventListenerInterface) }(); _ = inputMappingEventListenerInterface
         inputMappingEventListenerInterface.OnInputMappingEvent(func() *InputMappingEvent { value := any(eventObject); if value == nil { var zero *InputMappingEvent; return zero }; return value.(*InputMappingEvent) }())
 }
 
+
+var InputMappingEventHandler_classInit JavaClassInit
+func InputMappingEventHandler_EnsureInitialized() {
+InputMappingEventHandler_classInit.Ensure(func() {
+InputMappingEventHandler_GameKeyEventHandler = NewInputMappingEventHandler()
+})
+}
+func InputMappingEventHandler_GameKeyEventHandler_Access() **InputMappingEventHandler { InputMappingEventHandler_EnsureInitialized(); return &InputMappingEventHandler_GameKeyEventHandler }

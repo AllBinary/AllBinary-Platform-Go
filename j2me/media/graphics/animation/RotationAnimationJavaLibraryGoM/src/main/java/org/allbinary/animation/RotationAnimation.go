@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type RotationAnimation struct {
+javaDesktopSelf any
+
     IndexedAnimation
     FrameUtil *FrameUtil
     DirectionUtil *DirectionUtil
@@ -87,8 +89,17 @@ func (this *RotationAnimation) initFields() {
 
 
 func NewRotationAnimation(angleInfo *AngleInfo, circularIndexUtil *CircularIndexUtil, animationBehavior IAnimationBehavior) *RotationAnimation {
-    this := &RotationAnimation{}
-        this.IndexedAnimation = *NewIndexedAnimation(animationBehavior)
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(RotationAnimation)
+ return JavaInit_NewRotationAnimation(javaObject, javaObject, angleInfo, circularIndexUtil, animationBehavior) }
+func JavaInit_NewRotationAnimation(this *RotationAnimation, javaSelf any, angleInfo *AngleInfo, circularIndexUtil *CircularIndexUtil, animationBehavior IAnimationBehavior) *RotationAnimation {
+this.javaDesktopSelf = javaSelf
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewIndexedAnimation(&this.IndexedAnimation, javaSelf, animationBehavior)
         this.initFields()
         this.AngleInfo = angleInfo
         this.CircularIndexUtil = circularIndexUtil
@@ -131,22 +142,26 @@ func (this *RotationAnimation) SetFrame(index int) {
 
 func (this *RotationAnimation) SetFrameByDirection(direction *Direction) {
         var angle IAngle = this.DirectionUtil.GetFrameAngle(direction); _ = angle
-        this.AdjustFrameToAngle(angle)
+        JavaDesktopDynamic[IRotationAnimation](this).AdjustFrameToAngle(angle)
 }
 
 
 func (this *RotationAnimation) SetFrameToAngle(angle IAngle) {
-        this.AdjustFrameToAngle(angle)
+angle = JavaDesktopDynamic(angle)
+
+        JavaDesktopDynamic[IRotationAnimation](this).AdjustFrameToAngle(angle)
 }
 
 
 func (this *RotationAnimation) AdjustFrameToAngle(angle IAngle) {
-        this.AdjustFrame(angle.GetValue())
+angle = JavaDesktopDynamic(angle)
+
+        JavaDesktopDynamic[IRotationAnimation](this).AdjustFrame(angle.GetValue())
 }
 
 
 func (this *RotationAnimation) AdjustFrame(angle int16) {
-        this.SetFrame(this.FrameUtil.GetFrameForAngle(angle, int(this.AngleInfo.GetAngleIncrementInfo().GetAngleIncrement())))
+        JavaDesktopDynamic[IRotationAnimation](this).SetFrame(this.FrameUtil.GetFrameForAngle(angle, int(this.AngleInfo.GetAngleIncrementInfo().GetAngleIncrement())))
 }
 
 
@@ -166,10 +181,12 @@ func (this *RotationAnimation) GetAngleInfoP() *AngleInfo {
 
 
 func (this *RotationAnimation) ToString() string {
-        return fmt.Sprint(NewStringMaker().Append(Java_ObjectToString(this)).Append("circularIndexUtil: ").Append(fmt.Sprint(this.CircularIndexUtil)).Append("angleInfo: ").Append(fmt.Sprint(this.AngleInfo)))
+        return JavaDesktopString(NewStringMaker().Append(Java_ObjectToString(this)).Append("circularIndexUtil: ").Append(JavaDesktopString(this.CircularIndexUtil)).Append("angleInfo: ").Append(JavaDesktopString(this.AngleInfo)))
 }
 
 func (this *RotationAnimation) String() string {
     return this.ToString()
 }
 
+func (this *RotationAnimation) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *RotationAnimation) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

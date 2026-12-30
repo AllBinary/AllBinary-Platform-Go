@@ -54,8 +54,11 @@ func (this *HighScoreRunnable) initFields() {
 
 
 func NewHighScoreRunnable(highScoresCanvas *HighScoresCanvas) *HighScoreRunnable {
-    this := &HighScoreRunnable{}
-    this.ARunnable = *NewARunnable()
+javaObject := new(HighScoreRunnable)
+ return JavaInit_NewHighScoreRunnable(javaObject, javaObject, highScoresCanvas) }
+func JavaInit_NewHighScoreRunnable(this *HighScoreRunnable, javaSelf any, highScoresCanvas *HighScoresCanvas) *HighScoreRunnable {
+    
+    JavaInit_NewARunnable(&this.ARunnable, javaSelf)
     this.initFields()
         this.HighScoresCanvas = highScoresCanvas
     return this
@@ -83,18 +86,17 @@ func (this *HighScoreRunnable) Run() {
             var stringMaker *StringMaker = NewStringMaker(); _ = stringMaker
             var systemWrapper *ABSystemWrapper = ABSystemWrapper_GetInstance(); _ = systemWrapper
             var currentTimeMillis int64 = systemWrapper.CurrentTimeMillis(); _ = currentTimeMillis
-            logUtil.PutF(fmt.Sprint(stringMaker.Append("HighScoresCanvas - Request repaint to be sure: ").Appendlong(currentTimeMillis)), this, commonStrings.RUN)
+            logUtil.PutF(JavaDesktopString(stringMaker.Append("HighScoresCanvas - Request repaint to be sure: ").Appendlong(currentTimeMillis)), this, commonStrings.RUN)
             highScoresCanvas.RepaintBehavior.OnChangeRepaint(highScoresCanvas)
             if !isHTML {
                 for !highScoresCanvas.HasPainted {
                 }
             }
             stringMaker.Delete(0, stringMaker.Length())
-            logUtil.PutF(fmt.Sprint(stringMaker.Append("HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ").Appendlong(currentTimeMillis)), this, commonStrings.RUN)
+            logUtil.PutF(JavaDesktopString(stringMaker.Append("HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ").Appendlong(currentTimeMillis)), this, commonStrings.RUN)
             highScoresCanvas.ExecuteUpdate()
             return
         }(); tryControl1 == 1 {
             return
         }
 }
-

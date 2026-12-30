@@ -47,17 +47,32 @@ type FireworksSound struct {
     CompositeSound
 }
 
-var FireworksSound_SoundInterface ISound = NewFireworksSound()
+var FireworksSound_SoundInterface ISound 
 
 
 func NewFireworksSound() *FireworksSound {
-    this := &FireworksSound{}
-        this.CompositeSound = *NewCompositeSound("resource:/wav/fireworks.wav")
+javaObject := new(FireworksSound)
+ return JavaInit_NewFireworksSound(javaObject, javaObject) }
+func JavaInit_NewFireworksSound(this *FireworksSound, javaSelf any) *FireworksSound {
+FireworksSound_EnsureInitialized()
+
+    
+        JavaInit_NewCompositeSound(&this.CompositeSound, javaSelf, "resource:/wav/fireworks.wav")
     return this
 }
 
 
 func FireworksSound_GetInstance() ISound {
-        return FireworksSound_SoundInterface
+FireworksSound_EnsureInitialized()
+
+        return (*FireworksSound_SoundInterface_Access())
 }
 
+
+var FireworksSound_classInit JavaClassInit
+func FireworksSound_EnsureInitialized() {
+FireworksSound_classInit.Ensure(func() {
+FireworksSound_SoundInterface = NewFireworksSound()
+})
+}
+func FireworksSound_SoundInterface_Access() *ISound { FireworksSound_EnsureInitialized(); return &FireworksSound_SoundInterface }

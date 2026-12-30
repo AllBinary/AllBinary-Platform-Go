@@ -49,7 +49,7 @@ type DemoGameMidletStateFactory struct {
     START_INPUT_MAPPING *DemoGameMidletState
 }
 
-var DemoGameMidletStateFactory_STATE *DemoGameMidletStateFactory = NewDemoGameMidletStateFactory()
+var DemoGameMidletStateFactory_STATE *DemoGameMidletStateFactory 
 
 func (this *DemoGameMidletStateFactory) initFields() {
     this.NONE = NewDemoGameMidletState()
@@ -60,13 +60,27 @@ func (this *DemoGameMidletStateFactory) initFields() {
 
 
 func NewDemoGameMidletStateFactory() *DemoGameMidletStateFactory {
-    this := &DemoGameMidletStateFactory{}
+javaObject := new(DemoGameMidletStateFactory)
+ return JavaInit_NewDemoGameMidletStateFactory(javaObject, javaObject) }
+func JavaInit_NewDemoGameMidletStateFactory(this *DemoGameMidletStateFactory, javaSelf any) *DemoGameMidletStateFactory {
+DemoGameMidletStateFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func DemoGameMidletStateFactory_GetInstance() *DemoGameMidletStateFactory {
-        return DemoGameMidletStateFactory_STATE
+DemoGameMidletStateFactory_EnsureInitialized()
+
+        return (*DemoGameMidletStateFactory_STATE_Access())
 }
 
+var DemoGameMidletStateFactory_classInit JavaClassInit
+func DemoGameMidletStateFactory_EnsureInitialized() {
+DemoGameMidletStateFactory_classInit.Ensure(func() {
+DemoGameMidletStateFactory_STATE = NewDemoGameMidletStateFactory()
+})
+}
+func DemoGameMidletStateFactory_STATE_Access() **DemoGameMidletStateFactory { DemoGameMidletStateFactory_EnsureInitialized(); return &DemoGameMidletStateFactory_STATE }

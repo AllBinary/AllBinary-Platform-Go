@@ -45,16 +45,23 @@ var _ = unicode.IsDigit
 type ByteUtil struct {
 }
 
-var ByteUtil_Instance *ByteUtil = NewByteUtil()
+var ByteUtil_Instance *ByteUtil 
 
 
 func ByteUtil_GetInstance() *ByteUtil {
-        return ByteUtil_Instance
+ByteUtil_EnsureInitialized()
+
+        return (*ByteUtil_Instance_Access())
 }
 
 
 func NewByteUtil() *ByteUtil {
-    this := &ByteUtil{}
+javaObject := new(ByteUtil)
+ return JavaInit_NewByteUtil(javaObject, javaObject) }
+func JavaInit_NewByteUtil(this *ByteUtil, javaSelf any) *ByteUtil {
+ByteUtil_EnsureInitialized()
+
+    
     return this
 }
 
@@ -150,3 +157,11 @@ func (this *ByteUtil) CompareWithStats(newByteArray []int8, newSize int, oldByte
         return true
 }
 
+
+var ByteUtil_classInit JavaClassInit
+func ByteUtil_EnsureInitialized() {
+ByteUtil_classInit.Ensure(func() {
+ByteUtil_Instance = NewByteUtil()
+})
+}
+func ByteUtil_Instance_Access() **ByteUtil { ByteUtil_EnsureInitialized(); return &ByteUtil_Instance }

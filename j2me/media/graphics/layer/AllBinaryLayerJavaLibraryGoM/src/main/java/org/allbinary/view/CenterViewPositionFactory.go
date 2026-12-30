@@ -48,8 +48,11 @@ type CenterViewPositionFactory struct {
 
 
 func NewCenterViewPositionFactory() *CenterViewPositionFactory {
-    this := &CenterViewPositionFactory{}
-    this.CenterStaticViewPositionFactory = *NewCenterStaticViewPositionFactory()
+javaObject := new(CenterViewPositionFactory)
+ return JavaInit_NewCenterViewPositionFactory(javaObject, javaObject) }
+func JavaInit_NewCenterViewPositionFactory(this *CenterViewPositionFactory, javaSelf any) *CenterViewPositionFactory {
+    
+    JavaInit_NewCenterStaticViewPositionFactory(&this.CenterStaticViewPositionFactory, javaSelf)
     return this
 }
 

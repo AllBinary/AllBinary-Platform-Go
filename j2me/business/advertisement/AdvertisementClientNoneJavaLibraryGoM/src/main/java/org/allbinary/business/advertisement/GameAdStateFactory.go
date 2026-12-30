@@ -35,7 +35,7 @@ type GameAdStateFactory struct {
 
 // Implements GameAdStateFactoryInterface
 
-var GameAdStateFactory_Instance *GameAdStateFactory = NewGameAdStateFactory()
+var GameAdStateFactory_Instance *GameAdStateFactory 
 
 func (this *GameAdStateFactory) initFields() {
     this.GameAdStateArray = []*GameAdState{NewGameAdState(NewAppNameLicensingAdConfiguration())}
@@ -43,14 +43,21 @@ func (this *GameAdStateFactory) initFields() {
 }
 
 func NewGameAdStateFactory() *GameAdStateFactory {
-    this := &GameAdStateFactory{}
+javaObject := new(GameAdStateFactory)
+ return JavaInit_NewGameAdStateFactory(javaObject, javaObject) }
+func JavaInit_NewGameAdStateFactory(this *GameAdStateFactory, javaSelf any) *GameAdStateFactory {
+GameAdStateFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GameAdStateFactory_GetInstance() *GameAdStateFactory {
-        return GameAdStateFactory_Instance
+GameAdStateFactory_EnsureInitialized()
+
+        return (*GameAdStateFactory_Instance_Access())
 }
 
 
@@ -70,3 +77,10 @@ func (this *GameAdStateFactory) IsEnabled() bool {
         return false
 }
 
+var GameAdStateFactory_classInit JavaClassInit
+func GameAdStateFactory_EnsureInitialized() {
+GameAdStateFactory_classInit.Ensure(func() {
+GameAdStateFactory_Instance = NewGameAdStateFactory()
+})
+}
+func GameAdStateFactory_Instance_Access() **GameAdStateFactory { GameAdStateFactory_EnsureInitialized(); return &GameAdStateFactory_Instance }

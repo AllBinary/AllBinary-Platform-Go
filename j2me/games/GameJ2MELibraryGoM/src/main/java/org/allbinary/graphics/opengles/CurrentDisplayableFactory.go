@@ -59,7 +59,7 @@ type CurrentDisplayableFactory struct {
     UsedRunnable IGameRunnable
 }
 
-var CurrentDisplayableFactory_Instance *CurrentDisplayableFactory = NewCurrentDisplayableFactory()
+var CurrentDisplayableFactory_Instance *CurrentDisplayableFactory 
 
 func (this *CurrentDisplayableFactory) initFields() {
     this.CommonStrings = CommonStrings_GetInstance()
@@ -80,12 +80,19 @@ func (this *CurrentDisplayableFactory) initFields() {
 
 
 func CurrentDisplayableFactory_GetInstance() *CurrentDisplayableFactory {
-        return CurrentDisplayableFactory_Instance
+CurrentDisplayableFactory_EnsureInitialized()
+
+        return (*CurrentDisplayableFactory_Instance_Access())
 }
 
 
 func NewCurrentDisplayableFactory() *CurrentDisplayableFactory {
-    this := &CurrentDisplayableFactory{}
+javaObject := new(CurrentDisplayableFactory)
+ return JavaInit_NewCurrentDisplayableFactory(javaObject, javaObject) }
+func JavaInit_NewCurrentDisplayableFactory(this *CurrentDisplayableFactory, javaSelf any) *CurrentDisplayableFactory {
+CurrentDisplayableFactory_EnsureInitialized()
+
+    
     this.initFields()
         this.DEFAULT_CHILD_NAME_LIST.Add(this.CanvasStrings.ABOUT)
         this.DEFAULT_CHILD_NAME_LIST.Add(this.CanvasStrings.OPTIONS)
@@ -97,9 +104,11 @@ func NewCurrentDisplayableFactory() *CurrentDisplayableFactory {
 
 
 func (this *CurrentDisplayableFactory) SetMyCanvas(displayable IMyCanvas) {
+displayable = JavaDesktopDynamic(displayable)
+
         if func() bool { _, ok := any(this.Displayable).(IMyCanvas); return ok }() {
             if displayable.HasChild(func() IMyCanvas { value := any(this.Displayable); if value == nil { var zero IMyCanvas; return zero }; return value.(IMyCanvas) }()) {
-                PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append("Child Displayable is already set for: ").Append(this.StringUtil.ToString(displayable))), this, this.SET_DISPLAYABLE)
+                PreLogUtil_Put(JavaDesktopString(NewStringMaker().Append("Child Displayable is already set for: ").Append(this.StringUtil.ToString(displayable))), this, this.SET_DISPLAYABLE)
                 return
             }
         }
@@ -108,12 +117,16 @@ func (this *CurrentDisplayableFactory) SetMyCanvas(displayable IMyCanvas) {
 
 
 func (this *CurrentDisplayableFactory) SetDisplayable(displayable IDisplayable) {
+displayable = JavaDesktopDynamic(displayable)
+
         this.Displayable = displayable
         this.SetOpenGlReadydisplayable(displayable)
 }
 
 
 func (this *CurrentDisplayableFactory) SetOpenGlReadydisplayable(openGlReadydisplayable IDisplayable) {
+openGlReadydisplayable = JavaDesktopDynamic(openGlReadydisplayable)
+
         this.OpenGlReadydisplayable = openGlReadydisplayable
         this.Update()
 }
@@ -125,18 +138,20 @@ func (this *CurrentDisplayableFactory) GetOpenGlReadydisplayable() IDisplayable 
 
 
 func (this *CurrentDisplayableFactory) SetRunnable(runnable IGameRunnable) {
-        PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append(this.RUNNABLE).Append(this.StringUtil.ToString(runnable))), this, this.SET_RUNNABLE)
+runnable = JavaDesktopDynamic(runnable)
+
+        PreLogUtil_Put(JavaDesktopString(NewStringMaker().Append(this.RUNNABLE).Append(this.StringUtil.ToString(runnable))), this, this.SET_RUNNABLE)
         this.Runnable = runnable
         if this.UsedRunnable != this.Runnable {
             this.Update()
         } else {
-            PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append(this.RUNNABLE_WAS_ALREADY_IN_USE).Append(this.StringUtil.ToString(runnable))), this, this.SET_RUNNABLE)
+            PreLogUtil_Put(JavaDesktopString(NewStringMaker().Append(this.RUNNABLE_WAS_ALREADY_IN_USE).Append(this.StringUtil.ToString(runnable))), this, this.SET_RUNNABLE)
         }
 }
 
 
 func (this *CurrentDisplayableFactory) ClearRunnable() {
-        PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append(this.RUNNABLE).Append(this.StringUtil.ToString(NullRunnable_GetInstance()))), this, this.CLEAR_RUNNABLE)
+        PreLogUtil_Put(JavaDesktopString(NewStringMaker().Append(this.RUNNABLE).Append(this.StringUtil.ToString(NullRunnable_GetInstance()))), this, this.CLEAR_RUNNABLE)
         this.SetUsedRunnable(NullWaitGameRunnable_GetInstance())
 }
 
@@ -148,16 +163,16 @@ func (this *CurrentDisplayableFactory) Update() {
             var stringMaker *StringMaker = NewStringMaker(); _ = stringMaker
             stringMaker.Append(this.StringUtil.ToString(this.OpenGlReadydisplayable))
             if SWTUtil_IsSWT && !features.IsDefault(OpenGLFeatureFactory_GetInstance().OPENGL) {
-                PreLogUtil_Put(fmt.Sprint(stringMaker.Append(commonSeps.SPACE).Append(SWTUtil_SWT).Append(commonSeps.SPACE).Append(this.RUNNABLE).Append(this.StringUtil.ToString(NullRunnable_GetInstance()))), this, this.CommonStrings.UPDATE)
+                PreLogUtil_Put(JavaDesktopString(stringMaker.Append(commonSeps.SPACE).Append(SWTUtil_SWT).Append(commonSeps.SPACE).Append(this.RUNNABLE).Append(this.StringUtil.ToString(NullRunnable_GetInstance()))), this, this.CommonStrings.UPDATE)
                 this.SetUsedRunnable(NullWaitGameRunnable_GetInstance())
             } else if J2MEUtil_IsHTML() {
-                PreLogUtil_Put(fmt.Sprint(stringMaker.Append(commonSeps.SPACE).Append(GraphicsStrings_GetInstance().HTML).Append(commonSeps.SPACE).Append(this.RUNNABLE).Append(this.StringUtil.ToString(this.Runnable))), this, this.CommonStrings.UPDATE)
+                PreLogUtil_Put(JavaDesktopString(stringMaker.Append(commonSeps.SPACE).Append(GraphicsStrings_GetInstance().HTML).Append(commonSeps.SPACE).Append(this.RUNNABLE).Append(this.StringUtil.ToString(this.Runnable))), this, this.CommonStrings.UPDATE)
                 this.SetUsedRunnable(this.Runnable)
             } else if func() bool { _, ok := any(this.OpenGlReadydisplayable).(IDemoCanvas); return ok }() || func() bool { _, ok := any(this.OpenGlReadydisplayable).(IAllBinaryGameCanvas); return ok }() || features.IsDefault(OpenGLFeatureFactory_GetInstance().OPENGL) {
-                PreLogUtil_Put(fmt.Sprint(stringMaker.Append(commonSeps.SPACE).Append(fmt.Sprint(OpenGLFeatureFactory_GetInstance().OPENGL)).Append(commonSeps.SPACE).Append(this.RUNNABLE).Append(this.StringUtil.ToString(this.Runnable))), this, this.CommonStrings.UPDATE)
+                PreLogUtil_Put(JavaDesktopString(stringMaker.Append(commonSeps.SPACE).Append(JavaDesktopString(OpenGLFeatureFactory_GetInstance().OPENGL)).Append(commonSeps.SPACE).Append(this.RUNNABLE).Append(this.StringUtil.ToString(this.Runnable))), this, this.CommonStrings.UPDATE)
                 this.SetUsedRunnable(this.Runnable)
             } else {
-                PreLogUtil_Put(fmt.Sprint(stringMaker.Append(this.RUNNABLE).Append(this.StringUtil.ToString(NullRunnable_GetInstance()))), this, this.CommonStrings.UPDATE)
+                PreLogUtil_Put(JavaDesktopString(stringMaker.Append(this.RUNNABLE).Append(this.StringUtil.ToString(NullRunnable_GetInstance()))), this, this.CommonStrings.UPDATE)
                 this.SetUsedRunnable(NullWaitGameRunnable_GetInstance())
             }
         }
@@ -175,7 +190,16 @@ func (this *CurrentDisplayableFactory) GetUsedRunnable() IGameRunnable {
 
 
 func (this *CurrentDisplayableFactory) SetUsedRunnable(usedRunnable IGameRunnable) {
-        PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append(this.RUNNABLE).Append(this.StringUtil.ToString(this.Runnable)).Append(CommonSeps_GetInstance().COLON_SEP).Append(this.StringUtil.ToString(usedRunnable))), this, this.SET_USED_RUNNABLE)
+usedRunnable = JavaDesktopDynamic(usedRunnable)
+
+        PreLogUtil_Put(JavaDesktopString(NewStringMaker().Append(this.RUNNABLE).Append(this.StringUtil.ToString(this.Runnable)).Append(CommonSeps_GetInstance().COLON_SEP).Append(this.StringUtil.ToString(usedRunnable))), this, this.SET_USED_RUNNABLE)
         this.UsedRunnable = usedRunnable
 }
 
+var CurrentDisplayableFactory_classInit JavaClassInit
+func CurrentDisplayableFactory_EnsureInitialized() {
+CurrentDisplayableFactory_classInit.Ensure(func() {
+CurrentDisplayableFactory_Instance = NewCurrentDisplayableFactory()
+})
+}
+func CurrentDisplayableFactory_Instance_Access() **CurrentDisplayableFactory { CurrentDisplayableFactory_EnsureInitialized(); return &CurrentDisplayableFactory_Instance }

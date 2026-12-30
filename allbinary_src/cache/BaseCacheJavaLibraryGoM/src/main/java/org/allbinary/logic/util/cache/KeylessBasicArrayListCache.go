@@ -69,8 +69,11 @@ func (this *KeylessBasicArrayListCache) initFields() {
 
 
 func NewKeylessBasicArrayListCache() *KeylessBasicArrayListCache {
-    this := &KeylessBasicArrayListCache{}
-    this.IndexedBasicArrayListCache = *NewIndexedBasicArrayListCache()
+javaObject := new(KeylessBasicArrayListCache)
+ return JavaInit_NewKeylessBasicArrayListCache(javaObject, javaObject) }
+func JavaInit_NewKeylessBasicArrayListCache(this *KeylessBasicArrayListCache, javaSelf any) *KeylessBasicArrayListCache {
+    
+    JavaInit_NewIndexedBasicArrayListCache(&this.IndexedBasicArrayListCache, javaSelf)
     this.initFields()
     return this
 }
@@ -121,6 +124,6 @@ func (this *KeylessBasicArrayListCache) Log() string {
             basicArrayList = (func() IBasicArrayList { value := any(this.List.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }())
             stringBuffer.Appendint(basicArrayList.Size())
         }
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 

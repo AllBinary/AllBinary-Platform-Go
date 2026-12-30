@@ -58,8 +58,11 @@ func (this *RectangleAnimation) initFields() {
 
 
 func NewRectangleAnimation(width int, height int, basicColor *BasicColor) *RectangleAnimation {
-    this := &RectangleAnimation{}
-    this.Animation = *NewAnimation()
+javaObject := new(RectangleAnimation)
+ return JavaInit_NewRectangleAnimation(javaObject, javaObject, width, height, basicColor) }
+func JavaInit_NewRectangleAnimation(this *RectangleAnimation, javaSelf any, width int, height int, basicColor *BasicColor) *RectangleAnimation {
+    
+    JavaInit_NewAnimation(&this.Animation, javaSelf)
     this.initFields()
         this.Width = width
         this.Height = height
@@ -73,6 +76,8 @@ func (this *RectangleAnimation) NextFrame() {
 
 
 func (this *RectangleAnimation) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.BasicSetColorUtil.SetBasicColorP3(graphics, this.GetBasicColorP(), this.GetColor())
         graphics.DrawRect(x, y, this.Width, this.Height)
 }

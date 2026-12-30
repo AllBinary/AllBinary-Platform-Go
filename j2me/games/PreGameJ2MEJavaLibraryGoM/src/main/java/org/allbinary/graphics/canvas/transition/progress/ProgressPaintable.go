@@ -54,8 +54,15 @@ func (this *ProgressPaintable) initFields() {
 
 
 func NewProgressPaintable(progressCanvas IProgressCanvas) *ProgressPaintable {
-    this := &ProgressPaintable{}
-    this.Paintable = *NewPaintable()
+progressCanvas = JavaDesktopDynamic(progressCanvas)
+
+javaObject := new(ProgressPaintable)
+ return JavaInit_NewProgressPaintable(javaObject, javaObject, progressCanvas) }
+func JavaInit_NewProgressPaintable(this *ProgressPaintable, javaSelf any, progressCanvas IProgressCanvas) *ProgressPaintable {
+progressCanvas = JavaDesktopDynamic(progressCanvas)
+
+    
+    JavaInit_NewPaintable(&this.Paintable, javaSelf)
     this.initFields()
         this.ProgressCanvas = progressCanvas
     return this
@@ -63,6 +70,8 @@ func NewProgressPaintable(progressCanvas IProgressCanvas) *ProgressPaintable {
 
 
 func (this *ProgressPaintable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.ProgressCanvas.Paint2(graphics)
 }
 

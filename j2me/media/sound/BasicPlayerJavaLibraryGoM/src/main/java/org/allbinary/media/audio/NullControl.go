@@ -49,7 +49,10 @@ type NullControl struct {
 
 
 func NewNullControl() *NullControl {
-    this := &NullControl{}
+javaObject := new(NullControl)
+ return JavaInit_NewNullControl(javaObject, javaObject) }
+func JavaInit_NewNullControl(this *NullControl, javaSelf any) *NullControl {
+    
     return this
 }
 

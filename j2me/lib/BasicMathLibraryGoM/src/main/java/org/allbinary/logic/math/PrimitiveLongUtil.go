@@ -69,14 +69,17 @@ func PrimitiveLongUtil_CreatePowerOfTen(powerOfTen int) *PrimitiveLongUtil {
         if powerOfTen % 10 != 0 {
             var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-            logUtil.Put(commonStrings.EXCEPTION, primitiveLongUtil, commonStrings.CONSTRUCTOR, errors.New(fmt.Sprint("Max must be power of 10")))
+            logUtil.Put(commonStrings.EXCEPTION, primitiveLongUtil, commonStrings.CONSTRUCTOR, errors.New(JavaDesktopString("Max must be power of 10")))
         }
         return primitiveLongUtil
 }
 
 
 func NewPrimitiveLongUtil(powerOfTen int, unused any) *PrimitiveLongUtil {
-    this := &PrimitiveLongUtil{}
+javaObject := new(PrimitiveLongUtil)
+ return JavaInit_NewPrimitiveLongUtil(javaObject, javaObject, powerOfTen, unused) }
+func JavaInit_NewPrimitiveLongUtil(this *PrimitiveLongUtil, javaSelf any, powerOfTen int, unused any) *PrimitiveLongUtil {
+    
     this.initFields()
         this.MaxDigits = MathUtil_GetInstance().GetTotalDigits(powerOfTen)
         this.PowerOfTen = powerOfTen

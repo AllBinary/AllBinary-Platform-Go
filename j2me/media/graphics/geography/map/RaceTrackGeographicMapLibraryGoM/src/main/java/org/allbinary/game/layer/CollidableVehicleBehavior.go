@@ -43,10 +43,26 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type CollidableVehicleBehavior struct {
+javaDesktopSelf any
+
     CollidableDestroyableDamageableBehavior
     TotalImpactVelocity int64
     HalfImpactVelocityX int64
     HalfImpactVelocityY int64
+}
+
+// The Java class CollidableVehicleBehavior has subclasses so its variables are this interface
+type ICollidableVehicleBehavior interface {
+    ICollidableDestroyableDamageableBehavior
+    CollidableVehicleBehavior_() *CollidableVehicleBehavior
+    Collide(ownerLayer ICollidableCompositeLayer, collidableInterfaceCompositeInterface ICollidableCompositeLayer)
+    CollideInterface(ownerLayer ICollidableCompositeLayer, collidableInterfaceCompositeInterface CollidableInterfaceCompositeInterface)
+    CollideVehicle(ownerLayer ICollidableCompositeLayer, vehiclePropertiesCompositeInterface VehiclePropertiesCompositeInterface)
+    CollideFriction(vehiclePropertiesCompositeInterface VehiclePropertiesCompositeInterface)
+}
+
+func (this *CollidableVehicleBehavior) CollidableVehicleBehavior_() *CollidableVehicleBehavior {
+    return this
 }
 
 
@@ -58,8 +74,13 @@ func (this *CollidableVehicleBehavior) initFields() {
 
 
 func NewCollidableVehicleBehavior(collidable bool) *CollidableVehicleBehavior {
-    this := &CollidableVehicleBehavior{}
-        this.CollidableDestroyableDamageableBehavior = *NewCollidableDestroyableDamageableBehavior(collidable)
+javaObject := new(CollidableVehicleBehavior)
+ return JavaInit_NewCollidableVehicleBehavior(javaObject, javaObject, collidable) }
+func JavaInit_NewCollidableVehicleBehavior(this *CollidableVehicleBehavior, javaSelf any, collidable bool) *CollidableVehicleBehavior {
+this.javaDesktopSelf = javaSelf
+
+    
+        JavaInit_NewCollidableDestroyableDamageableBehavior(&this.CollidableDestroyableDamageableBehavior, javaSelf, collidable)
         this.initFields()
     return this
 }
@@ -67,6 +88,10 @@ func NewCollidableVehicleBehavior(collidable bool) *CollidableVehicleBehavior {
 
 // throws Exception
 func (this *CollidableVehicleBehavior) Collide(ownerLayer ICollidableCompositeLayer, collidableInterfaceCompositeInterface ICollidableCompositeLayer) {
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
+collidableInterfaceCompositeInterface = JavaDesktopDynamic(collidableInterfaceCompositeInterface)
+
         var collisionTypeFactory *CollisionTypeFactory = CollisionTypeFactory_GetInstance(); _ = collisionTypeFactory
         var collisionType *CollisionType = collidableInterfaceCompositeInterface.GetCollidableInferface().GetCollisionTypeWith(ownerLayer); _ = collisionType
         if collisionType == collisionTypeFactory.PICKUP {
@@ -81,11 +106,19 @@ func (this *CollidableVehicleBehavior) Collide(ownerLayer ICollidableCompositeLa
 
 
 func (this *CollidableVehicleBehavior) CollideInterface(ownerLayer ICollidableCompositeLayer, collidableInterfaceCompositeInterface CollidableInterfaceCompositeInterface) {
+collidableInterfaceCompositeInterface = JavaDesktopDynamic(collidableInterfaceCompositeInterface)
+
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
         ForcedLogUtil_Log("Don't Use Interface Version It Is Slower", this)
 }
 
 
 func (this *CollidableVehicleBehavior) CollideVehicle(ownerLayer ICollidableCompositeLayer, vehiclePropertiesCompositeInterface VehiclePropertiesCompositeInterface) {
+vehiclePropertiesCompositeInterface = JavaDesktopDynamic(vehiclePropertiesCompositeInterface)
+
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
         var ownerVehicleLayerInterface VehiclePropertiesCompositeInterface = (func() VehiclePropertiesCompositeInterface { value := any(ownerLayer); if value == nil { var zero VehiclePropertiesCompositeInterface; return zero }; return value.(VehiclePropertiesCompositeInterface) }()); _ = ownerVehicleLayerInterface
         var ownerVehicleProperties *VehicleProperties = ownerVehicleLayerInterface.GetVehicleProperties(); _ = ownerVehicleProperties
         var vehicleProperties *VehicleProperties = vehiclePropertiesCompositeInterface.GetVehicleProperties(); _ = vehicleProperties
@@ -110,7 +143,11 @@ func (this *CollidableVehicleBehavior) CollideVehicle(ownerLayer ICollidableComp
 
 
 func (this *CollidableVehicleBehavior) CollideFriction(vehiclePropertiesCompositeInterface VehiclePropertiesCompositeInterface) {
+vehiclePropertiesCompositeInterface = JavaDesktopDynamic(vehiclePropertiesCompositeInterface)
+
         var vehicleFrictionProperties *VehicleFrictionProperties = vehiclePropertiesCompositeInterface.GetVehicleProperties().GetVehicleFrictionProperties(); _ = vehicleFrictionProperties
         vehiclePropertiesCompositeInterface.GetVehicleProperties().GetVehicleFrictionProperties().Friction(vehiclePropertiesCompositeInterface.GetVehicleProperties().GetVelocityProperties(), vehicleFrictionProperties.GetCrashFrictionNominator())
 }
 
+func (this *CollidableVehicleBehavior) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *CollidableVehicleBehavior) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

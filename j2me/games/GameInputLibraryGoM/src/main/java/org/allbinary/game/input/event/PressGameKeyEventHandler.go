@@ -47,7 +47,7 @@ type PressGameKeyEventHandler struct {
     List IBasicArrayList
 }
 
-var PressGameKeyEventHandler_Instance *PressGameKeyEventHandler = NewPressGameKeyEventHandler()
+var PressGameKeyEventHandler_Instance *PressGameKeyEventHandler 
 
 func (this *PressGameKeyEventHandler) initFields() {
     this.List = NewBasicArrayListD()
@@ -55,19 +55,28 @@ func (this *PressGameKeyEventHandler) initFields() {
 
 
 func PressGameKeyEventHandler_GetInstance() *PressGameKeyEventHandler {
-        return PressGameKeyEventHandler_Instance
+PressGameKeyEventHandler_EnsureInitialized()
+
+        return (*PressGameKeyEventHandler_Instance_Access())
 }
 
 
 func NewPressGameKeyEventHandler() *PressGameKeyEventHandler {
-    this := &PressGameKeyEventHandler{}
-    this.BasicEventHandler = *NewBasicEventHandler()
+javaObject := new(PressGameKeyEventHandler)
+ return JavaInit_NewPressGameKeyEventHandler(javaObject, javaObject) }
+func JavaInit_NewPressGameKeyEventHandler(this *PressGameKeyEventHandler, javaSelf any) *PressGameKeyEventHandler {
+PressGameKeyEventHandler_EnsureInitialized()
+
+    
+    JavaInit_NewBasicEventHandler(&this.BasicEventHandler, javaSelf)
     this.initFields()
     return this
 }
 
 
 func (this *PressGameKeyEventHandler) AddListener(playerGameInput IPlayerGameInput) {
+playerGameInput = JavaDesktopDynamic(playerGameInput)
+
         if !this.List.Contains(playerGameInput) {
             this.List.Add(playerGameInput)
         }
@@ -81,6 +90,8 @@ func (this *PressGameKeyEventHandler) RemoveAllListeners() {
 
 
 func (this *PressGameKeyEventHandler) RemoveListener(eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
         this.List.Remove(eventListenerInterface)
         this.BasicEventHandler.RemoveListener(eventListenerInterface)
 }
@@ -88,6 +99,8 @@ func (this *PressGameKeyEventHandler) RemoveListener(eventListenerInterface Even
 
 // throws Exception
 func (this *PressGameKeyEventHandler) FireEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         for index := int(this.List.Size()); Java_PreDecrement(&index) >= 0;  {
             if tryControl1 := func() (tryControl1 int) {
                 defer func() {
@@ -110,7 +123,19 @@ func (this *PressGameKeyEventHandler) FireEvent(eventObject IAllBinaryEventObjec
 
 // throws Exception
 func (this *PressGameKeyEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
+eventObject = JavaDesktopDynamic(eventObject)
+
         var pressGameKeyEventListenerInterface PressGameKeyEventListenerInterface = (func() PressGameKeyEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero PressGameKeyEventListenerInterface; return zero }; return value.(PressGameKeyEventListenerInterface) }()); _ = pressGameKeyEventListenerInterface
         pressGameKeyEventListenerInterface.OnPressGameKeyEvent(func() *GameKeyEvent { value := any(eventObject); if value == nil { var zero *GameKeyEvent; return zero }; return value.(*GameKeyEvent) }())
 }
 
+
+var PressGameKeyEventHandler_classInit JavaClassInit
+func PressGameKeyEventHandler_EnsureInitialized() {
+PressGameKeyEventHandler_classInit.Ensure(func() {
+PressGameKeyEventHandler_Instance = NewPressGameKeyEventHandler()
+})
+}
+func PressGameKeyEventHandler_Instance_Access() **PressGameKeyEventHandler { PressGameKeyEventHandler_EnsureInitialized(); return &PressGameKeyEventHandler_Instance }

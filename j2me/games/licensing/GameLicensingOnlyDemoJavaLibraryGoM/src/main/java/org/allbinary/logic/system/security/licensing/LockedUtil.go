@@ -47,16 +47,23 @@ type LockedUtil struct {
 
 // Implements LockedUtilInterface
 
-var LockedUtil_Instance *LockedUtil = NewLockedUtil()
+var LockedUtil_Instance *LockedUtil 
 
 func NewLockedUtil() *LockedUtil {
-    this := &LockedUtil{}
+javaObject := new(LockedUtil)
+ return JavaInit_NewLockedUtil(javaObject, javaObject) }
+func JavaInit_NewLockedUtil(this *LockedUtil, javaSelf any) *LockedUtil {
+LockedUtil_EnsureInitialized()
+
+    
     return this
 }
 
 
 func LockedUtil_GetInstance() *LockedUtil {
-        return LockedUtil_Instance
+LockedUtil_EnsureInitialized()
+
+        return (*LockedUtil_Instance_Access())
 }
 
 
@@ -69,3 +76,10 @@ func (this *LockedUtil) IsLockedFeature(lockableFeatrue *LockableFeature) bool {
         return true
 }
 
+var LockedUtil_classInit JavaClassInit
+func LockedUtil_EnsureInitialized() {
+LockedUtil_classInit.Ensure(func() {
+LockedUtil_Instance = NewLockedUtil()
+})
+}
+func LockedUtil_Instance_Access() **LockedUtil { LockedUtil_EnsureInitialized(); return &LockedUtil_Instance }

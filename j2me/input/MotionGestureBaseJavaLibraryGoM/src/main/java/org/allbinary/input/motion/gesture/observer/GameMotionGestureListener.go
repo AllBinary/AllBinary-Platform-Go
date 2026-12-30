@@ -63,7 +63,14 @@ func (this *GameMotionGestureListener) initFields() {
 
 
 func NewGameMotionGestureListener(signed CompleteMotionGestureListenerInterface) *GameMotionGestureListener {
-    this := &GameMotionGestureListener{}
+signed = JavaDesktopDynamic(signed)
+
+javaObject := new(GameMotionGestureListener)
+ return JavaInit_NewGameMotionGestureListener(javaObject, javaObject, signed) }
+func JavaInit_NewGameMotionGestureListener(this *GameMotionGestureListener, javaSelf any, signed CompleteMotionGestureListenerInterface) *GameMotionGestureListener {
+signed = JavaDesktopDynamic(signed)
+
+    
     this.initFields()
         this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
         this.Signed = signed
@@ -72,6 +79,8 @@ func NewGameMotionGestureListener(signed CompleteMotionGestureListenerInterface)
 
 
 func (this *GameMotionGestureListener) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         ForcedLogUtil_Log(this.CommonStrings.NOT_IMPLEMENTED, this)
 }
 
@@ -130,7 +139,7 @@ func (this *GameMotionGestureListener) Released(ev *MotionGestureEvent) {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             stringBuffer.Append(this.CommonStrings.EXCEPTION_LABEL)
             stringBuffer.Append(StringUtil_GetInstance().ToString(ev.GetMotionGesture()))
-            this.LogUtil.Put(fmt.Sprint(stringBuffer), this, "release", e)
+            this.LogUtil.Put(JavaDesktopString(stringBuffer), this, "release", e)
                 }
             }()
             this.TouchGestureCollection.Add(ev.GetMotionGesture())
@@ -156,7 +165,7 @@ func (this *GameMotionGestureListener) OnMotionGestureEvent(ev *MotionGestureEve
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             stringBuffer.Append(this.CommonStrings.EXCEPTION_LABEL)
             stringBuffer.Append(StringUtil_GetInstance().ToString(ev.GetMotionGesture()))
-            this.LogUtil.Put(fmt.Sprint(stringBuffer), this, "onMotionGestureEvent", e)
+            this.LogUtil.Put(JavaDesktopString(stringBuffer), this, "onMotionGestureEvent", e)
                 }
             }()
             var motionGestureInput *MotionGestureInput = ev.GetMotionGesture(); _ = motionGestureInput

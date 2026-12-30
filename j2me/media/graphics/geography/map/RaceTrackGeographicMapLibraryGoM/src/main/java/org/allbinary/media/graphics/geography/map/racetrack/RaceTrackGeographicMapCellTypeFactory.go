@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type RaceTrackGeographicMapCellTypeFactory struct {
+javaDesktopSelf any
+
     GeographicMapCellTypeFactory
     EMPTY_CELL_TYPE IGeographicMapCellType
     EASY_CELL_TYPE IGeographicMapCellType
@@ -71,7 +73,7 @@ func (this *RaceTrackGeographicMapCellTypeFactory) RaceTrackGeographicMapCellTyp
     return this
 }
 
-var RaceTrackGeographicMapCellTypeFactory_InstanceC IRaceTrackGeographicMapCellTypeFactory = NewRaceTrackGeographicMapCellTypeFactory()
+var RaceTrackGeographicMapCellTypeFactory_InstanceC IRaceTrackGeographicMapCellTypeFactory 
 
 func (this *RaceTrackGeographicMapCellTypeFactory) initFields() {
     this.EMPTY_CELL_TYPE = NewGeographicMapCellType(0, -1)
@@ -84,18 +86,27 @@ func (this *RaceTrackGeographicMapCellTypeFactory) initFields() {
     
     
     
-    this.FINISH_LINE_ROAD_CELL_TYPE = GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE
+    this.FINISH_LINE_ROAD_CELL_TYPE = (*GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_Access())
 }
 
 
 func RaceTrackGeographicMapCellTypeFactory_GetInstance() IRaceTrackGeographicMapCellTypeFactory {
-        return RaceTrackGeographicMapCellTypeFactory_InstanceC
+RaceTrackGeographicMapCellTypeFactory_EnsureInitialized()
+
+        return (*RaceTrackGeographicMapCellTypeFactory_InstanceC_Access())
 }
 
 
 func NewRaceTrackGeographicMapCellTypeFactory() *RaceTrackGeographicMapCellTypeFactory {
-    this := &RaceTrackGeographicMapCellTypeFactory{}
-    this.GeographicMapCellTypeFactory = *NewGeographicMapCellTypeFactory()
+javaObject := new(RaceTrackGeographicMapCellTypeFactory)
+ return JavaInit_NewRaceTrackGeographicMapCellTypeFactory(javaObject, javaObject) }
+func JavaInit_NewRaceTrackGeographicMapCellTypeFactory(this *RaceTrackGeographicMapCellTypeFactory, javaSelf any) *RaceTrackGeographicMapCellTypeFactory {
+this.javaDesktopSelf = javaSelf
+
+RaceTrackGeographicMapCellTypeFactory_EnsureInitialized()
+
+    
+    JavaInit_NewGeographicMapCellTypeFactory(&this.GeographicMapCellTypeFactory, javaSelf)
     this.initFields()
         var raceTrackGeographicMapCellTypes *RaceTrackGeographicMapCellTypes = RaceTrackGeographicMapCellTypes_GetInstance(); _ = raceTrackGeographicMapCellTypes
         this.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE
@@ -126,9 +137,21 @@ func (this *RaceTrackGeographicMapCellTypeFactory) GetEmptyType() int {
 
 
 func (this *RaceTrackGeographicMapCellTypeFactory) IsPath(cellType IGeographicMapCellType) bool {
+cellType = JavaDesktopDynamic(cellType)
+
         if cellType != this.EMPTY_CELL_TYPE && cellType != this.EASY_CELL_TYPE {
             return true
         }
         return false
 }
 
+var RaceTrackGeographicMapCellTypeFactory_classInit JavaClassInit
+func RaceTrackGeographicMapCellTypeFactory_EnsureInitialized() {
+RaceTrackGeographicMapCellTypeFactory_classInit.Ensure(func() {
+RaceTrackGeographicMapCellTypeFactory_InstanceC = NewRaceTrackGeographicMapCellTypeFactory()
+})
+}
+func RaceTrackGeographicMapCellTypeFactory_InstanceC_Access() *IRaceTrackGeographicMapCellTypeFactory { RaceTrackGeographicMapCellTypeFactory_EnsureInitialized(); return &RaceTrackGeographicMapCellTypeFactory_InstanceC }
+
+func (this *RaceTrackGeographicMapCellTypeFactory) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *RaceTrackGeographicMapCellTypeFactory) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

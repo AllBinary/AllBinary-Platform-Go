@@ -46,20 +46,34 @@ type UpTouchInputToGameKeyEventAction struct {
     GameKeyCompleteMotionGestureInputEvent
 }
 
-var UpTouchInputToGameKeyEventAction_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var UpTouchInputToGameKeyEventAction_Instance any 
 
 
 func UpTouchInputToGameKeyEventAction_GetInstance() IGameKeyCompleteMotionGestureInputEvent {
-        if UpTouchInputToGameKeyEventAction_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            UpTouchInputToGameKeyEventAction_Instance = NewUpTouchInputToGameKeyEventAction()
+UpTouchInputToGameKeyEventAction_EnsureInitialized()
+
+        if (*UpTouchInputToGameKeyEventAction_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*UpTouchInputToGameKeyEventAction_Instance_Access()) = NewUpTouchInputToGameKeyEventAction()
         }
-        return func() IGameKeyCompleteMotionGestureInputEvent { value := any(UpTouchInputToGameKeyEventAction_Instance); if value == nil { var zero IGameKeyCompleteMotionGestureInputEvent; return zero }; return value.(IGameKeyCompleteMotionGestureInputEvent) }()
+        return func() IGameKeyCompleteMotionGestureInputEvent { value := any((*UpTouchInputToGameKeyEventAction_Instance_Access())); if value == nil { var zero IGameKeyCompleteMotionGestureInputEvent; return zero }; return value.(IGameKeyCompleteMotionGestureInputEvent) }()
 }
 
 
 func NewUpTouchInputToGameKeyEventAction() *UpTouchInputToGameKeyEventAction {
-    this := &UpTouchInputToGameKeyEventAction{}
-        this.GameKeyCompleteMotionGestureInputEvent = *NewGameKeyCompleteMotionGestureInputEvent("Up Action", TouchMotionGestureFactory_GetInstance().UP, PlatformInputMappingFactory_GetInstance().GetPersistentInputMappingInstance().GetInputMapping())
+javaObject := new(UpTouchInputToGameKeyEventAction)
+ return JavaInit_NewUpTouchInputToGameKeyEventAction(javaObject, javaObject) }
+func JavaInit_NewUpTouchInputToGameKeyEventAction(this *UpTouchInputToGameKeyEventAction, javaSelf any) *UpTouchInputToGameKeyEventAction {
+UpTouchInputToGameKeyEventAction_EnsureInitialized()
+
+    
+        JavaInit_NewGameKeyCompleteMotionGestureInputEvent(&this.GameKeyCompleteMotionGestureInputEvent, javaSelf, "Up Action", TouchMotionGestureFactory_GetInstance().UP, PlatformInputMappingFactory_GetInstance().GetPersistentInputMappingInstance().GetInputMapping())
     return this
 }
 
+var UpTouchInputToGameKeyEventAction_classInit JavaClassInit
+func UpTouchInputToGameKeyEventAction_EnsureInitialized() {
+UpTouchInputToGameKeyEventAction_classInit.Ensure(func() {
+UpTouchInputToGameKeyEventAction_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func UpTouchInputToGameKeyEventAction_Instance_Access() *any { UpTouchInputToGameKeyEventAction_EnsureInitialized(); return &UpTouchInputToGameKeyEventAction_Instance }

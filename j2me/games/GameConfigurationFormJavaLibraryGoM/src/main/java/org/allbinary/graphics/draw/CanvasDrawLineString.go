@@ -52,7 +52,7 @@ type CanvasDrawLineString struct {
 
 // Implements UpdateMyFontInterface
 
-var CanvasDrawLineString_NULL_CANVAS_DRAW_LINE_STRING *CanvasDrawLineString = NewCanvasDrawLineString(0, 0)
+var CanvasDrawLineString_NULL_CANVAS_DRAW_LINE_STRING *CanvasDrawLineString 
 
 func (this *CanvasDrawLineString) initFields() {
     this.DrawStringUtil = DrawStringUtil_GetInstance()
@@ -64,7 +64,12 @@ func (this *CanvasDrawLineString) initFields() {
 
 
 func NewCanvasDrawLineString(x int, y int) *CanvasDrawLineString {
-    this := &CanvasDrawLineString{}
+javaObject := new(CanvasDrawLineString)
+ return JavaInit_NewCanvasDrawLineString(javaObject, javaObject, x, y) }
+func JavaInit_NewCanvasDrawLineString(this *CanvasDrawLineString, javaSelf any, x int, y int) *CanvasDrawLineString {
+CanvasDrawLineString_EnsureInitialized()
+
+    
     this.initFields()
         this.X = x
         this.Y = y
@@ -73,6 +78,8 @@ func NewCanvasDrawLineString(x int, y int) *CanvasDrawLineString {
 
 
 func (this *CanvasDrawLineString) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var font IFont = graphics.GetFont(); _ = font
         this.FontHeight = font.GetHeight()
         this.MyFontProcessor = MyFontProcessor_GetInstance()
@@ -80,7 +87,16 @@ func (this *CanvasDrawLineString) UpdateMeasurement(graphics IGraphics) {
 
 
 func (this *CanvasDrawLineString) Paint(graphics IGraphics, string_ string, line int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
         this.DrawStringUtil.DrawCenterString(graphics, string_, 0, len(string_), this.X, this.Y + (line * this.FontHeight))
 }
 
+var CanvasDrawLineString_classInit JavaClassInit
+func CanvasDrawLineString_EnsureInitialized() {
+CanvasDrawLineString_classInit.Ensure(func() {
+CanvasDrawLineString_NULL_CANVAS_DRAW_LINE_STRING = NewCanvasDrawLineString(0, 0)
+})
+}
+func CanvasDrawLineString_NULL_CANVAS_DRAW_LINE_STRING_Access() **CanvasDrawLineString { CanvasDrawLineString_EnsureInitialized(); return &CanvasDrawLineString_NULL_CANVAS_DRAW_LINE_STRING }

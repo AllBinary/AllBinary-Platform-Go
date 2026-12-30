@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BaseChangedGameFeatureListener struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
     GameFeatureUtil *GameFeatureUtil
     List IBasicArrayList
@@ -76,30 +78,41 @@ func (this *BaseChangedGameFeatureListener) initFields() {
 }
 
 func NewBaseChangedGameFeatureListener() *BaseChangedGameFeatureListener {
-    this := &BaseChangedGameFeatureListener{}
+javaObject := new(BaseChangedGameFeatureListener)
+ return JavaInit_NewBaseChangedGameFeatureListener(javaObject, javaObject) }
+func JavaInit_NewBaseChangedGameFeatureListener(this *BaseChangedGameFeatureListener, javaSelf any) *BaseChangedGameFeatureListener {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
     return this
 }
 
 
 func (this *BaseChangedGameFeatureListener) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         ForcedLogUtil_Log(CommonStrings_GetInstance().NOT_IMPLEMENTED, this)
 }
 
 
 func (this *BaseChangedGameFeatureListener) OnGameFeatureChange(gameFeatureEvent *GameFeatureEvent) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.GameFeatureUtil.GAME_FEATURE_CHANGED).Append(gameFeatureEvent.GetWhatChanged())), this, this.GameFeatureUtil.ON_GAME_FEATURE_CHANGE)
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.GameFeatureUtil.GAME_FEATURE_CHANGED).Append(gameFeatureEvent.GetWhatChanged())), this, this.GameFeatureUtil.ON_GAME_FEATURE_CHANGE)
         this.List.Add(gameFeatureEvent.GetGameOption())
         this.SetChanged(true)
 }
 
 
 func (this *BaseChangedGameFeatureListener) Add(gameFeature IFeature) {
+gameFeature = JavaDesktopDynamic(gameFeature)
+
         this.List.Add(gameFeature)
 }
 
 
 func (this *BaseChangedGameFeatureListener) Remove(gameFeature IFeature) {
+gameFeature = JavaDesktopDynamic(gameFeature)
+
         this.List.Remove(gameFeature)
 }
 
@@ -113,6 +126,8 @@ func (this *BaseChangedGameFeatureListener) SetChanged(initialized bool) {
 
 
 func (this *BaseChangedGameFeatureListener) IsChangedFeature(gameFeature IFeature) bool {
+gameFeature = JavaDesktopDynamic(gameFeature)
+
         var isChanged bool = this.List.Contains(gameFeature); _ = isChanged
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         stringBuffer.Append("GameFeature: ")
@@ -121,7 +136,7 @@ func (this *BaseChangedGameFeatureListener) IsChangedFeature(gameFeature IFeatur
         stringBuffer.Appendboolean(Features_GetInstance().IsFeature(gameFeature))
         stringBuffer.Append(" isChanged: ")
         stringBuffer.Appendboolean(isChanged)
-        this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "isChanged")
+        this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, "isChanged")
         return isChanged
 }
 
@@ -130,3 +145,6 @@ func (this *BaseChangedGameFeatureListener) IsChanged() bool {
         return this.Changed
 }
 
+
+func (this *BaseChangedGameFeatureListener) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BaseChangedGameFeatureListener) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

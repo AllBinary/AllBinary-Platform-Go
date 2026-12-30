@@ -47,7 +47,7 @@ type ScaleFactorFactory struct {
     DEFAULT_SCALE_VALUE int
 }
 
-var ScaleFactorFactory_Instance *ScaleFactorFactory = NewScaleFactorFactory()
+var ScaleFactorFactory_Instance *ScaleFactorFactory 
 
 func (this *ScaleFactorFactory) initFields() {
     this.DEFAULT_SCALE_FACTOR = 10
@@ -55,13 +55,28 @@ func (this *ScaleFactorFactory) initFields() {
 }
 
 func NewScaleFactorFactory() *ScaleFactorFactory {
-    this := &ScaleFactorFactory{}
+javaObject := new(ScaleFactorFactory)
+ return JavaInit_NewScaleFactorFactory(javaObject, javaObject) }
+func JavaInit_NewScaleFactorFactory(this *ScaleFactorFactory, javaSelf any) *ScaleFactorFactory {
+ScaleFactorFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func ScaleFactorFactory_GetInstance() *ScaleFactorFactory {
-        return ScaleFactorFactory_Instance
+ScaleFactorFactory_EnsureInitialized()
+
+        return (*ScaleFactorFactory_Instance_Access())
 }
 
+
+var ScaleFactorFactory_classInit JavaClassInit
+func ScaleFactorFactory_EnsureInitialized() {
+ScaleFactorFactory_classInit.Ensure(func() {
+ScaleFactorFactory_Instance = NewScaleFactorFactory()
+})
+}
+func ScaleFactorFactory_Instance_Access() **ScaleFactorFactory { ScaleFactorFactory_EnsureInitialized(); return &ScaleFactorFactory_Instance }

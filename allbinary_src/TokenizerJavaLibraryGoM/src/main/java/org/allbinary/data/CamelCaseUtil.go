@@ -46,21 +46,28 @@ type CamelCaseUtil struct {
     CommonSeps *CommonSeps
 }
 
-var CamelCaseUtil_Instance *CamelCaseUtil = NewCamelCaseUtil()
+var CamelCaseUtil_Instance *CamelCaseUtil 
 
 func (this *CamelCaseUtil) initFields() {
     this.CommonSeps = CommonSeps_GetInstance()
 }
 
 func NewCamelCaseUtil() *CamelCaseUtil {
-    this := &CamelCaseUtil{}
+javaObject := new(CamelCaseUtil)
+ return JavaInit_NewCamelCaseUtil(javaObject, javaObject) }
+func JavaInit_NewCamelCaseUtil(this *CamelCaseUtil, javaSelf any) *CamelCaseUtil {
+CamelCaseUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func CamelCaseUtil_GetInstance() *CamelCaseUtil {
-        return CamelCaseUtil_Instance
+CamelCaseUtil_EnsureInitialized()
+
+        return (*CamelCaseUtil_Instance_Access())
 }
 
 
@@ -75,9 +82,17 @@ func (this *CamelCaseUtil) GetAsCamelCase(string_ string, stringBuilder *StringM
         var word string; _ = word
         for i := int(0); i < size; i++ {
             word = func() string { value := any(list.Get(i)); if value == nil { var zero string; return zero }; return value.(string) }()
-            word = func() string { if stringValidationUtil.IsEmpty(word) { return word }; return fmt.Sprint(NewStringMaker().Appendchar(unicode.ToUpper(rune(word[0]))).Append(strings.ToLower(word[1:]))) }()
+            word = func() string { if stringValidationUtil.IsEmpty(word) { return word }; return JavaDesktopString(NewStringMaker().Appendchar(unicode.ToUpper(rune(word[0]))).Append(strings.ToLower(word[1:]))) }()
             stringBuilder.Append(word)
         }
-        return fmt.Sprint(stringBuilder)
+        return JavaDesktopString(stringBuilder)
 }
 
+
+var CamelCaseUtil_classInit JavaClassInit
+func CamelCaseUtil_EnsureInitialized() {
+CamelCaseUtil_classInit.Ensure(func() {
+CamelCaseUtil_Instance = NewCamelCaseUtil()
+})
+}
+func CamelCaseUtil_Instance_Access() **CamelCaseUtil { CamelCaseUtil_EnsureInitialized(); return &CamelCaseUtil_Instance }

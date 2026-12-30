@@ -45,15 +45,30 @@ var _ = unicode.IsDigit
 type SoundThreadPool struct {
 }
 
-var SoundThreadPool_Instance IThreadPool = NewThreadPool("Sound", 1, ThreadPool_NORMAL_PRIORITY)
+var SoundThreadPool_Instance IThreadPool 
 
 func NewSoundThreadPool() *SoundThreadPool {
-    this := &SoundThreadPool{}
+javaObject := new(SoundThreadPool)
+ return JavaInit_NewSoundThreadPool(javaObject, javaObject) }
+func JavaInit_NewSoundThreadPool(this *SoundThreadPool, javaSelf any) *SoundThreadPool {
+SoundThreadPool_EnsureInitialized()
+
+    
     return this
 }
 
 
 func SoundThreadPool_GetInstance() IThreadPool {
-        return SoundThreadPool_Instance
+SoundThreadPool_EnsureInitialized()
+
+        return (*SoundThreadPool_Instance_Access())
 }
 
+
+var SoundThreadPool_classInit JavaClassInit
+func SoundThreadPool_EnsureInitialized() {
+SoundThreadPool_classInit.Ensure(func() {
+SoundThreadPool_Instance = NewThreadPool("Sound", 1, (*ThreadPool_NORMAL_PRIORITY_Access()))
+})
+}
+func SoundThreadPool_Instance_Access() *IThreadPool { SoundThreadPool_EnsureInitialized(); return &SoundThreadPool_Instance }

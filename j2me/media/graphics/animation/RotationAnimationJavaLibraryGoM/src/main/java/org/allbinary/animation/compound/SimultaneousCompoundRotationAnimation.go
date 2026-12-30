@@ -54,8 +54,15 @@ func (this *SimultaneousCompoundRotationAnimation) initFields() {
 
 
 func NewSimultaneousCompoundRotationAnimation(animationInterfaceArray []IRotationAnimation, animationBehavior IAnimationBehavior) *SimultaneousCompoundRotationAnimation {
-    this := &SimultaneousCompoundRotationAnimation{}
-        this.RotationAnimation = *NewRotationAnimation(AngleInfo_GetInstance(AngleFactory_GetInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil_CreateInstance(4), animationBehavior)
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(SimultaneousCompoundRotationAnimation)
+ return JavaInit_NewSimultaneousCompoundRotationAnimation(javaObject, javaObject, animationInterfaceArray, animationBehavior) }
+func JavaInit_NewSimultaneousCompoundRotationAnimation(this *SimultaneousCompoundRotationAnimation, javaSelf any, animationInterfaceArray []IRotationAnimation, animationBehavior IAnimationBehavior) *SimultaneousCompoundRotationAnimation {
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewRotationAnimation(&this.RotationAnimation, javaSelf, AngleInfo_GetInstance(AngleFactory_GetInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil_CreateInstance(4), animationBehavior)
         this.initFields()
         this.AnimationInterfaceArray = animationInterfaceArray
     return this
@@ -124,6 +131,8 @@ func (this *SimultaneousCompoundRotationAnimation) GetSequence() []int {
 
 
 func (this *SimultaneousCompoundRotationAnimation) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         for index := int(len(this.AnimationInterfaceArray)); Java_PreDecrement(&index) >= 0;  {
             this.AnimationInterfaceArray[index].PaintXY(graphics, x, y)
         }
@@ -131,6 +140,8 @@ func (this *SimultaneousCompoundRotationAnimation) PaintXY(graphics IGraphics, x
 
 
 func (this *SimultaneousCompoundRotationAnimation) PaintThreedXYZ(graphics IGraphics, x int, y int, z int) {
+graphics = JavaDesktopDynamic(graphics)
+
         for index := int(len(this.AnimationInterfaceArray)); Java_PreDecrement(&index) >= 0;  {
             this.AnimationInterfaceArray[index].PaintThreedXYZ(graphics, x, y, z)
         }
@@ -145,6 +156,8 @@ func (this *SimultaneousCompoundRotationAnimation) SetFrameByDirection(direction
 
 
 func (this *SimultaneousCompoundRotationAnimation) SetFrameToAngle(angle IAngle) {
+angle = JavaDesktopDynamic(angle)
+
         for index := int(len(this.AnimationInterfaceArray)); Java_PreDecrement(&index) >= 0;  {
             this.AnimationInterfaceArray[index].SetFrameToAngle(angle)
         }
@@ -152,6 +165,8 @@ func (this *SimultaneousCompoundRotationAnimation) SetFrameToAngle(angle IAngle)
 
 
 func (this *SimultaneousCompoundRotationAnimation) AdjustFrameToAngle(newAngle IAngle) {
+newAngle = JavaDesktopDynamic(newAngle)
+
         this.AdjustFrame(newAngle.GetValue())
 }
 
@@ -180,6 +195,8 @@ func (this *SimultaneousCompoundRotationAnimation) SetAnimationInterfaceArray(an
 
 // throws Exception
 func (this *SimultaneousCompoundRotationAnimation) Set(gl GL) {
+gl = JavaDesktopDynamic(gl)
+
         for index := int(len(this.AnimationInterfaceArray)); Java_PreDecrement(&index) >= 0;  {
             this.AnimationInterfaceArray[index].Set(gl)
         }

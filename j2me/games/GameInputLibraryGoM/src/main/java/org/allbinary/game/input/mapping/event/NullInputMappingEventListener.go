@@ -47,10 +47,15 @@ type NullInputMappingEventListener struct {
 
 // Implements InputMappingEventListenerInterface
 
-var NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENER *NullInputMappingEventListener = NewNullInputMappingEventListener()
+var NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENER *NullInputMappingEventListener 
 
 func NewNullInputMappingEventListener() *NullInputMappingEventListener {
-    this := &NullInputMappingEventListener{}
+javaObject := new(NullInputMappingEventListener)
+ return JavaInit_NewNullInputMappingEventListener(javaObject, javaObject) }
+func JavaInit_NewNullInputMappingEventListener(this *NullInputMappingEventListener, javaSelf any) *NullInputMappingEventListener {
+NullInputMappingEventListener_EnsureInitialized()
+
+    
     return this
 }
 
@@ -61,5 +66,15 @@ func (this *NullInputMappingEventListener) OnInputMappingEvent(inputMappingEvent
 
 
 func (this *NullInputMappingEventListener) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
 }
 
+
+var NullInputMappingEventListener_classInit JavaClassInit
+func NullInputMappingEventListener_EnsureInitialized() {
+NullInputMappingEventListener_classInit.Ensure(func() {
+NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENER = NewNullInputMappingEventListener()
+})
+}
+func NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENER_Access() **NullInputMappingEventListener { NullInputMappingEventListener_EnsureInitialized(); return &NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENER }

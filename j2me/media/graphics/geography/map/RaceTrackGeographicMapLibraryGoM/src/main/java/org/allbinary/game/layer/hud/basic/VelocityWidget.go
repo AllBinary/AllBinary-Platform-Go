@@ -72,8 +72,11 @@ func (this *VelocityWidget) initFields() {
 
 
 func NewVelocityWidget(powerOfTenVelocity int, location int, direction int, basicColor *BasicColor) *VelocityWidget {
-    this := &VelocityWidget{}
-        this.BasicHud = *NewBasicHud(location, direction, 2, basicColor)
+javaObject := new(VelocityWidget)
+ return JavaInit_NewVelocityWidget(javaObject, javaObject, powerOfTenVelocity, location, direction, basicColor) }
+func JavaInit_NewVelocityWidget(this *VelocityWidget, javaSelf any, powerOfTenVelocity int, location int, direction int, basicColor *BasicColor) *VelocityWidget {
+    
+        JavaInit_NewBasicHud(&this.BasicHud, javaSelf, location, direction, 2, basicColor)
         this.initFields()
         this.PowerOfTenVelocity = powerOfTenVelocity
         this.MaxVelocity = powerOfTenVelocity
@@ -85,6 +88,8 @@ func NewVelocityWidget(powerOfTenVelocity int, location int, direction int, basi
 
 
 func (this *VelocityWidget) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var font IFont = graphics.GetFont(); _ = font
         this.UpdateMaxWidth = font.GetSize() * (5 + MathUtil_GetInstance().GetTotalDigits(this.PowerOfTenVelocity) + 1)
         this.BasicHud.UpdateMeasurement(graphics)
@@ -127,6 +132,7 @@ func (this *VelocityWidget) Reduce(value int) {
 
 
 func (this *VelocityWidget) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.BasicHud.PaintDXY(graphics, this.String_, 0, this.TotalDigits, this.KILOMETERS_PER_HOUR_STR, 0, this.TotalChars, this.Offset2, this.Offset)
 }
-

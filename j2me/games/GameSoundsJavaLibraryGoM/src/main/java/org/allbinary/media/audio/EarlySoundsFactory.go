@@ -46,11 +46,16 @@ type EarlySoundsFactory struct {
     BaseSoundsFactory
 }
 
-var EarlySoundsFactory_Instance *EarlySoundsFactory = NewEarlySoundsFactory()
+var EarlySoundsFactory_Instance *EarlySoundsFactory 
 
 func NewEarlySoundsFactory() *EarlySoundsFactory {
-    this := &EarlySoundsFactory{}
-    this.BaseSoundsFactory = *NewBaseSoundsFactory()
+javaObject := new(EarlySoundsFactory)
+ return JavaInit_NewEarlySoundsFactory(javaObject, javaObject) }
+func JavaInit_NewEarlySoundsFactory(this *EarlySoundsFactory, javaSelf any) *EarlySoundsFactory {
+EarlySoundsFactory_EnsureInitialized()
+
+    
+    JavaInit_NewBaseSoundsFactory(&this.BaseSoundsFactory, javaSelf)
     return this
 }
 
@@ -66,6 +71,16 @@ func (this *EarlySoundsFactory) GetSoundInterfaceArray() []ISound {
 
 
 func EarlySoundsFactory_GetInstance() *EarlySoundsFactory {
-        return EarlySoundsFactory_Instance
+EarlySoundsFactory_EnsureInitialized()
+
+        return (*EarlySoundsFactory_Instance_Access())
 }
 
+
+var EarlySoundsFactory_classInit JavaClassInit
+func EarlySoundsFactory_EnsureInitialized() {
+EarlySoundsFactory_classInit.Ensure(func() {
+EarlySoundsFactory_Instance = NewEarlySoundsFactory()
+})
+}
+func EarlySoundsFactory_Instance_Access() **EarlySoundsFactory { EarlySoundsFactory_EnsureInitialized(); return &EarlySoundsFactory_Instance }

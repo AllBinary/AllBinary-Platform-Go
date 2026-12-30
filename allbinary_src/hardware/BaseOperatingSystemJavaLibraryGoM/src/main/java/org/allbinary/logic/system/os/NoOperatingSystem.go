@@ -46,12 +46,25 @@ type NoOperatingSystem struct {
     GenericOperatingSystem
 }
 
-var NoOperatingSystem_NO_OPERATING_SYSTEM IGenericOperatingSystem = NewGenericOperatingSystem()
+var NoOperatingSystem_NO_OPERATING_SYSTEM IGenericOperatingSystem 
 
 
 func NewNoOperatingSystem() *NoOperatingSystem {
-    this := &NoOperatingSystem{}
-    this.GenericOperatingSystem = *NewGenericOperatingSystem()
+javaObject := new(NoOperatingSystem)
+ return JavaInit_NewNoOperatingSystem(javaObject, javaObject) }
+func JavaInit_NewNoOperatingSystem(this *NoOperatingSystem, javaSelf any) *NoOperatingSystem {
+NoOperatingSystem_EnsureInitialized()
+
+    
+    JavaInit_NewGenericOperatingSystem(&this.GenericOperatingSystem, javaSelf)
     return this
 }
 
+
+var NoOperatingSystem_classInit JavaClassInit
+func NoOperatingSystem_EnsureInitialized() {
+NoOperatingSystem_classInit.Ensure(func() {
+NoOperatingSystem_NO_OPERATING_SYSTEM = NewGenericOperatingSystem()
+})
+}
+func NoOperatingSystem_NO_OPERATING_SYSTEM_Access() *IGenericOperatingSystem { NoOperatingSystem_EnsureInitialized(); return &NoOperatingSystem_NO_OPERATING_SYSTEM }

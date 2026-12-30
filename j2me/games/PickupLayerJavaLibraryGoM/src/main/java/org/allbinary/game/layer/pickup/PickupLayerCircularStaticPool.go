@@ -46,26 +46,42 @@ type PickupLayerCircularStaticPool struct {
     AllBinaryLayerCircularPool
 }
 
-var PickupLayerCircularStaticPool_SINGLETON *PickupLayerCircularStaticPool = NewPickupLayerCircularStaticPool()
+var PickupLayerCircularStaticPool_SINGLETON *PickupLayerCircularStaticPool 
 
 
 func NewPickupLayerCircularStaticPool() *PickupLayerCircularStaticPool {
-    this := &PickupLayerCircularStaticPool{}
-    this.AllBinaryLayerCircularPool = *NewAllBinaryLayerCircularPool()
+javaObject := new(PickupLayerCircularStaticPool)
+ return JavaInit_NewPickupLayerCircularStaticPool(javaObject, javaObject) }
+func JavaInit_NewPickupLayerCircularStaticPool(this *PickupLayerCircularStaticPool, javaSelf any) *PickupLayerCircularStaticPool {
+PickupLayerCircularStaticPool_EnsureInitialized()
+
+    
+    JavaInit_NewAllBinaryLayerCircularPool(&this.AllBinaryLayerCircularPool, javaSelf)
     return this
 }
 
 
 func PickupLayerCircularStaticPool_GetInstance() *PickupLayerCircularStaticPool {
-        return PickupLayerCircularStaticPool_SINGLETON
+PickupLayerCircularStaticPool_EnsureInitialized()
+
+        return (*PickupLayerCircularStaticPool_SINGLETON_Access())
 }
 
 
 // throws Exception
 func (this *PickupLayerCircularStaticPool) GetInstanceXYZ(pickedUpLayerInterfaceFactoryInterface PickedUpLayerInterfaceFactoryInterface, x int, y int, z int) PickedUpLayerInterface {
+pickedUpLayerInterfaceFactoryInterface = JavaDesktopDynamic(pickedUpLayerInterfaceFactoryInterface)
+
         var pickupLayer IPickupLayer = func() IPickupLayer { value := any(this.GetNextInstance()); if value == nil { var zero IPickupLayer; return zero }; return value.(IPickupLayer) }(); _ = pickupLayer
         pickupLayer.InitXYZ(x, y, z)
         pickupLayer.Init(pickedUpLayerInterfaceFactoryInterface, pickedUpLayerInterfaceFactoryInterface.GetAnimationInterface())
         return pickupLayer
 }
 
+var PickupLayerCircularStaticPool_classInit JavaClassInit
+func PickupLayerCircularStaticPool_EnsureInitialized() {
+PickupLayerCircularStaticPool_classInit.Ensure(func() {
+PickupLayerCircularStaticPool_SINGLETON = NewPickupLayerCircularStaticPool()
+})
+}
+func PickupLayerCircularStaticPool_SINGLETON_Access() **PickupLayerCircularStaticPool { PickupLayerCircularStaticPool_EnsureInitialized(); return &PickupLayerCircularStaticPool_SINGLETON }

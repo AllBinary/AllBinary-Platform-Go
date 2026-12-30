@@ -48,7 +48,10 @@ type AndroidUtil struct {
 
 
 func NewAndroidUtil() *AndroidUtil {
-    this := &AndroidUtil{}
+javaObject := new(AndroidUtil)
+ return JavaInit_NewAndroidUtil(javaObject, javaObject) }
+func JavaInit_NewAndroidUtil(this *AndroidUtil, javaSelf any) *AndroidUtil {
+    
     return this
 }
 

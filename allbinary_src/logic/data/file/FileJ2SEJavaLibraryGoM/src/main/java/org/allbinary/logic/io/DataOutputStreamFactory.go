@@ -45,16 +45,23 @@ var _ = unicode.IsDigit
 type DataOutputStreamFactory struct {
 }
 
-var DataOutputStreamFactory_Instance *DataOutputStreamFactory = NewDataOutputStreamFactory()
+var DataOutputStreamFactory_Instance *DataOutputStreamFactory 
 
 func NewDataOutputStreamFactory() *DataOutputStreamFactory {
-    this := &DataOutputStreamFactory{}
+javaObject := new(DataOutputStreamFactory)
+ return JavaInit_NewDataOutputStreamFactory(javaObject, javaObject) }
+func JavaInit_NewDataOutputStreamFactory(this *DataOutputStreamFactory, javaSelf any) *DataOutputStreamFactory {
+DataOutputStreamFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func DataOutputStreamFactory_GetInstance() *DataOutputStreamFactory {
-        return DataOutputStreamFactory_Instance
+DataOutputStreamFactory_EnsureInitialized()
+
+        return (*DataOutputStreamFactory_Instance_Access())
 }
 
 
@@ -74,3 +81,11 @@ func (this *DataOutputStreamFactory) GetInstance(filePath string, fileName strin
         return idOutData
 }
 
+
+var DataOutputStreamFactory_classInit JavaClassInit
+func DataOutputStreamFactory_EnsureInitialized() {
+DataOutputStreamFactory_classInit.Ensure(func() {
+DataOutputStreamFactory_Instance = NewDataOutputStreamFactory()
+})
+}
+func DataOutputStreamFactory_Instance_Access() **DataOutputStreamFactory { DataOutputStreamFactory_EnsureInitialized(); return &DataOutputStreamFactory_Instance }

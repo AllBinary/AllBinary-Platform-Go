@@ -47,26 +47,35 @@ type AlwaysRepaintBehavior struct {
     NAME string
 }
 
-var AlwaysRepaintBehavior_InstanceC *AlwaysRepaintBehavior = NewAlwaysRepaintBehavior()
+var AlwaysRepaintBehavior_InstanceC *AlwaysRepaintBehavior 
 
 func (this *AlwaysRepaintBehavior) initFields() {
     this.NAME = "AlwaysRepaintBehavior"
 }
 
 func NewAlwaysRepaintBehavior() *AlwaysRepaintBehavior {
-    this := &AlwaysRepaintBehavior{}
-    this.RepaintBehavior = *NewRepaintBehavior()
+javaObject := new(AlwaysRepaintBehavior)
+ return JavaInit_NewAlwaysRepaintBehavior(javaObject, javaObject) }
+func JavaInit_NewAlwaysRepaintBehavior(this *AlwaysRepaintBehavior, javaSelf any) *AlwaysRepaintBehavior {
+AlwaysRepaintBehavior_EnsureInitialized()
+
+    
+    JavaInit_NewRepaintBehavior(&this.RepaintBehavior, javaSelf)
     this.initFields()
     return this
 }
 
 
 func AlwaysRepaintBehavior_GetInstance() *AlwaysRepaintBehavior {
-        return AlwaysRepaintBehavior_InstanceC
+AlwaysRepaintBehavior_EnsureInitialized()
+
+        return (*AlwaysRepaintBehavior_InstanceC_Access())
 }
 
 
 func (this *AlwaysRepaintBehavior) Repaint(canvas ICanvas) {
+canvas = JavaDesktopDynamic(canvas)
+
         var features *Features = Features_GetInstance(); _ = features
         var openGLFeatureFactory *OpenGLFeatureFactory = OpenGLFeatureFactory_GetInstance(); _ = openGLFeatureFactory
         if features.IsFeature(openGLFeatureFactory.OPENGL) {
@@ -79,5 +88,15 @@ func (this *AlwaysRepaintBehavior) Repaint(canvas ICanvas) {
 
 
 func (this *AlwaysRepaintBehavior) OnChangeRepaint(canvas ICanvas) {
+canvas = JavaDesktopDynamic(canvas)
+
 }
 
+
+var AlwaysRepaintBehavior_classInit JavaClassInit
+func AlwaysRepaintBehavior_EnsureInitialized() {
+AlwaysRepaintBehavior_classInit.Ensure(func() {
+AlwaysRepaintBehavior_InstanceC = NewAlwaysRepaintBehavior()
+})
+}
+func AlwaysRepaintBehavior_InstanceC_Access() **AlwaysRepaintBehavior { AlwaysRepaintBehavior_EnsureInitialized(); return &AlwaysRepaintBehavior_InstanceC }

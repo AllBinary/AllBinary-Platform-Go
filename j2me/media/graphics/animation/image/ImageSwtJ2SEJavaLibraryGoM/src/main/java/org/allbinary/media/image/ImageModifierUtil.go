@@ -48,7 +48,7 @@ type ImageModifierUtil struct {
     Features *Features
 }
 
-var ImageModifierUtil_Instance *ImageModifierUtil = NewImageModifierUtil()
+var ImageModifierUtil_Instance *ImageModifierUtil 
 
 func (this *ImageModifierUtil) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -57,14 +57,21 @@ func (this *ImageModifierUtil) initFields() {
 }
 
 func NewImageModifierUtil() *ImageModifierUtil {
-    this := &ImageModifierUtil{}
+javaObject := new(ImageModifierUtil)
+ return JavaInit_NewImageModifierUtil(javaObject, javaObject) }
+func JavaInit_NewImageModifierUtil(this *ImageModifierUtil, javaSelf any) *ImageModifierUtil {
+ImageModifierUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func ImageModifierUtil_GetInstanceOrCreate() *ImageModifierUtil {
-        return ImageModifierUtil_Instance
+ImageModifierUtil_EnsureInitialized()
+
+        return (*ImageModifierUtil_Instance_Access())
 }
 
 
@@ -73,6 +80,10 @@ func (this *ImageModifierUtil) SetBasicColorP(basicColor *BasicColor) {
 
 
 func (this *ImageModifierUtil) SetColor(unusedOriginalImage IImage, image IImage, imageIndex int, basicColor *BasicColor) {
+unusedOriginalImage = JavaDesktopDynamic(unusedOriginalImage)
+
+image = JavaDesktopDynamic(image)
+
         var newBufferedImage *EclipseImage; _ = newBufferedImage
         if image.IsMutable() {
             var swtImage *SwtMutableImage = func() *SwtMutableImage { value := any(image); if value == nil { var zero *SwtMutableImage; return zero }; return value.(*SwtMutableImage) }(); _ = swtImage
@@ -84,17 +95,18 @@ func (this *ImageModifierUtil) SetColor(unusedOriginalImage IImage, image IImage
         var r int16 = basicColor.Red; _ = r
         var g int16 = basicColor.Green; _ = g
         var b int16 = basicColor.Blue; _ = b
-        var width int = image.GetWidth(); _ = width
-        var height int = image.GetHeight(); _ = height
         var imageData *EclipseImageData = newBufferedImage.GetImageData(); _ = imageData
         if imageData.Depth == 24 {
+            var width int = imageData.Width; _ = width
+            var height int = imageData.Height; _ = height
+            var bytesPerPixel int = imageData.Depth / Byte_SIZE; _ = bytesPerPixel
             var rx int; _ = rx
             var gx int; _ = gx
             var bx int; _ = bx
             var index3 int; _ = index3
             for index := int(0); index < width; index++ {
                 for index2 := int(0); index2 < height; index2++ {
-                    index3 = (index2 * imageData.BytesPerLine) + (index * 4)
+                    index3 = (index2 * imageData.BytesPerLine) + (index * bytesPerPixel)
                     rx = (int(imageData.Data[index3]) & 0xFF) << 16
                     gx = (int(imageData.Data[index3 + 1]) & 0xFF) << 8
                     bx = (int(imageData.Data[index3 + 2]) & 0xFF)
@@ -110,6 +122,10 @@ func (this *ImageModifierUtil) SetColor(unusedOriginalImage IImage, image IImage
 
 
 func (this *ImageModifierUtil) ChangeColor(unusedOriginalImage IImage, image IImage, imageIndex int, basicColor *BasicColor) {
+unusedOriginalImage = JavaDesktopDynamic(unusedOriginalImage)
+
+image = JavaDesktopDynamic(image)
+
         if this.Features.IsFeature(OpenGLFeatureFactory_GetInstance().OPENGL) {
             if image.GetType() >= OpenGLESImage_TYPE {
                 var openGLESImage IOpenGLESImage = SwtOpenGLESImageBridge_GetOpenGLESImage(image); _ = openGLESImage
@@ -154,6 +170,10 @@ func (this *ImageModifierUtil) ChangeColor(unusedOriginalImage IImage, image IIm
 
 
 func (this *ImageModifierUtil) SetAlpha(unusedOriginalImage IImage, image IImage, imageIndex int, alphaInt int) {
+unusedOriginalImage = JavaDesktopDynamic(unusedOriginalImage)
+
+image = JavaDesktopDynamic(image)
+
         if this.Features.IsFeature(OpenGLFeatureFactory_GetInstance().OPENGL) {
             if image.GetType() >= OpenGLESImage_TYPE {
                 var openGLESImage IOpenGLESImage = SwtOpenGLESImageBridge_GetOpenGLESImage(image); _ = openGLESImage
@@ -167,6 +187,8 @@ func (this *ImageModifierUtil) SetAlpha(unusedOriginalImage IImage, image IImage
 
 
 func (this *ImageModifierUtil) SetAlphaSWT(image IImage, alphaInt int) {
+image = JavaDesktopDynamic(image)
+
         var alpha int8 = int8(alphaInt); _ = alpha
         var newBufferedImage *EclipseImage; _ = newBufferedImage
         if image.IsMutable() {
@@ -210,9 +232,18 @@ func (this *ImageModifierUtil) GetImageArray(originalImageArray []IImage) []IIma
 
 
 func (this *ImageModifierUtil) HandleImage(imageArray []IImage, index int, image IImage) {
+image = JavaDesktopDynamic(image)
+
 }
 
 
 func (this *ImageModifierUtil) Reset() {
 }
 
+var ImageModifierUtil_classInit JavaClassInit
+func ImageModifierUtil_EnsureInitialized() {
+ImageModifierUtil_classInit.Ensure(func() {
+ImageModifierUtil_Instance = NewImageModifierUtil()
+})
+}
+func ImageModifierUtil_Instance_Access() **ImageModifierUtil { ImageModifierUtil_EnsureInitialized(); return &ImageModifierUtil_Instance }

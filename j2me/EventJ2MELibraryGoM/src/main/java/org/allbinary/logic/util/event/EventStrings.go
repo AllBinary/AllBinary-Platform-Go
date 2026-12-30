@@ -49,7 +49,7 @@ type EventStrings struct {
     FIRE_EVENT string
 }
 
-var EventStrings_Instance *EventStrings = NewEventStrings()
+var EventStrings_Instance *EventStrings 
 
 func (this *EventStrings) initFields() {
     this.PERFORMANCE_MESSAGE = "Use Custom onEvent Methods for needed optimization"
@@ -59,13 +59,28 @@ func (this *EventStrings) initFields() {
 }
 
 func NewEventStrings() *EventStrings {
-    this := &EventStrings{}
+javaObject := new(EventStrings)
+ return JavaInit_NewEventStrings(javaObject, javaObject) }
+func JavaInit_NewEventStrings(this *EventStrings, javaSelf any) *EventStrings {
+EventStrings_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func EventStrings_GetInstance() *EventStrings {
-        return EventStrings_Instance
+EventStrings_EnsureInitialized()
+
+        return (*EventStrings_Instance_Access())
 }
 
+
+var EventStrings_classInit JavaClassInit
+func EventStrings_EnsureInitialized() {
+EventStrings_classInit.Ensure(func() {
+EventStrings_Instance = NewEventStrings()
+})
+}
+func EventStrings_Instance_Access() **EventStrings { EventStrings_EnsureInitialized(); return &EventStrings_Instance }

@@ -56,8 +56,15 @@ func (this *TileLayerItem) initFields() {
 
 
 func NewTileLayerItem(label string, tiledLayer IAllBinaryTiledLayer, layout int, altText string, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *TileLayerItem {
-    this := &TileLayerItem{}
-        this.ABCustomItem = *NewABCustomItem(label, backgroundBasicColor, foregroundBasicColor)
+tiledLayer = JavaDesktopDynamic(tiledLayer)
+
+javaObject := new(TileLayerItem)
+ return JavaInit_NewTileLayerItem(javaObject, javaObject, label, tiledLayer, layout, altText, backgroundBasicColor, foregroundBasicColor) }
+func JavaInit_NewTileLayerItem(this *TileLayerItem, javaSelf any, label string, tiledLayer IAllBinaryTiledLayer, layout int, altText string, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *TileLayerItem {
+tiledLayer = JavaDesktopDynamic(tiledLayer)
+
+    
+        JavaInit_NewABCustomItem(&this.ABCustomItem, javaSelf, label, backgroundBasicColor, foregroundBasicColor)
         this.initFields()
         this.TiledLayer = tiledLayer
     return this
@@ -65,6 +72,8 @@ func NewTileLayerItem(label string, tiledLayer IAllBinaryTiledLayer, layout int,
 
 
 func (this *TileLayerItem) SetOwner(owner IScreen) {
+owner = JavaDesktopDynamic(owner)
+
 }
 
 
@@ -99,16 +108,19 @@ func (this *TileLayerItem) GetPrefContentWidth(height int) int {
 
 
 func (this *TileLayerItem) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.TiledLayer.SetPosition(x, y, this.TiledLayer.GetZP())
         this.TiledLayer.Paint(graphics)
 }
 
 
 func (this *TileLayerItem) PaintUnselected(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
 
 func (this *TileLayerItem) GetLabel() string {
         return this.ABCustomItem.GetLabel()
 }
-

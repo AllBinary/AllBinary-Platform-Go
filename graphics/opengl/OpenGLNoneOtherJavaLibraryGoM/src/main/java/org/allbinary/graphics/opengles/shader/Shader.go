@@ -58,7 +58,10 @@ func (this *Shader) initFields() {
 }
 
 func NewShader() *Shader {
-    this := &Shader{}
+javaObject := new(Shader)
+ return JavaInit_NewShader(javaObject, javaObject) }
+func JavaInit_NewShader(this *Shader, javaSelf any) *Shader {
+    
     this.initFields()
     return this
 }

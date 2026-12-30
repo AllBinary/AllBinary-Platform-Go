@@ -51,7 +51,7 @@ type GameConfigurationUtil struct {
     COMPETITION_VALUE int
 }
 
-var GameConfigurationUtil_Instance *GameConfigurationUtil = NewGameConfigurationUtil()
+var GameConfigurationUtil_Instance *GameConfigurationUtil 
 
 func (this *GameConfigurationUtil) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -63,14 +63,21 @@ func (this *GameConfigurationUtil) initFields() {
 }
 
 func NewGameConfigurationUtil() *GameConfigurationUtil {
-    this := &GameConfigurationUtil{}
+javaObject := new(GameConfigurationUtil)
+ return JavaInit_NewGameConfigurationUtil(javaObject, javaObject) }
+func JavaInit_NewGameConfigurationUtil(this *GameConfigurationUtil, javaSelf any) *GameConfigurationUtil {
+GameConfigurationUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GameConfigurationUtil_GetInstance() *GameConfigurationUtil {
-        return GameConfigurationUtil_Instance
+GameConfigurationUtil_EnsureInitialized()
+
+        return (*GameConfigurationUtil_Instance_Access())
 }
 
 
@@ -96,7 +103,7 @@ func (this *GameConfigurationUtil) Update(gauge *GameConfigurationGauge) {
         stringBuffer.Appendint(int(gameConfiguration.GetValue()))
         stringBuffer.Append(this.TO)
         stringBuffer.Appendint(int(value))
-        this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, this.CommonStrings.UPDATE)
+        this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, this.CommonStrings.UPDATE)
         gameConfiguration.SetValue(value)
 }
 
@@ -110,7 +117,7 @@ func (this *GameConfigurationUtil) SetDefault(gauge *GameConfigurationGauge) {
         stringBuffer.Append(gameConfiguration.GetName())
         stringBuffer.Append(this.TO)
         stringBuffer.Appendint(int(gameConfiguration.GetDefaultValue()))
-        this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "setDefault")
+        this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, "setDefault")
         gauge.SetValue(int(gameConfiguration.GetDefaultValue()) - int(gameConfiguration.GetMinValue()))
         gameConfiguration.SetValue(gameConfiguration.GetDefaultValue())
 }
@@ -118,6 +125,8 @@ func (this *GameConfigurationUtil) SetDefault(gauge *GameConfigurationGauge) {
 
 // throws Exception
 func (this *GameConfigurationUtil) UpdateChallange(gameOptionsForm *GameOptionsForm, gameConfiguration IGameConfiguration) {
+gameConfiguration = JavaDesktopDynamic(gameConfiguration)
+
         var gameConfigurationSingleton *GameConfigurationSingleton = GameConfigurationSingleton_GetInstance(); _ = gameConfigurationSingleton
         var gameConfigurationCentral *GameConfigurationCentral = GameConfigurationCentral_GetInstance(); _ = gameConfigurationCentral
         if gameConfiguration == gameConfigurationCentral.CHALLENGE_LEVEL {
@@ -160,3 +169,10 @@ func (this *GameConfigurationUtil) GetCompetitionValue() int {
         return this.COMPETITION_VALUE
 }
 
+var GameConfigurationUtil_classInit JavaClassInit
+func GameConfigurationUtil_EnsureInitialized() {
+GameConfigurationUtil_classInit.Ensure(func() {
+GameConfigurationUtil_Instance = NewGameConfigurationUtil()
+})
+}
+func GameConfigurationUtil_Instance_Access() **GameConfigurationUtil { GameConfigurationUtil_EnsureInitialized(); return &GameConfigurationUtil_Instance }

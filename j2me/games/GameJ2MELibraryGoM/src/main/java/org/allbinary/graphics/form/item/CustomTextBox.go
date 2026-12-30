@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type CustomTextBox struct {
+javaDesktopSelf any
+
     GameCommandCanvas
     TextFieldItem *ABTextFieldItem
     InputFactory *InputFactory
@@ -78,14 +80,27 @@ func (this *CustomTextBox) initFields() {
 
 
 func NewCustomTextBox(cmdListener CommandListener, label string, text string, maxSize int, constraints int, font IFont, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *CustomTextBox {
-    this := &CustomTextBox{}
-        this.GameCommandCanvas = *NewGameCommandCanvas(cmdListener, label, backgroundBasicColor, foregroundBasicColor)
+cmdListener = JavaDesktopDynamic(cmdListener)
+
+font = JavaDesktopDynamic(font)
+
+javaObject := new(CustomTextBox)
+ return JavaInit_NewCustomTextBox(javaObject, javaObject, cmdListener, label, text, maxSize, constraints, font, backgroundBasicColor, foregroundBasicColor) }
+func JavaInit_NewCustomTextBox(this *CustomTextBox, javaSelf any, cmdListener CommandListener, label string, text string, maxSize int, constraints int, font IFont, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *CustomTextBox {
+cmdListener = JavaDesktopDynamic(cmdListener)
+
+font = JavaDesktopDynamic(font)
+
+this.javaDesktopSelf = javaSelf
+
+    
+        JavaInit_NewGameCommandCanvas(&this.GameCommandCanvas, javaSelf, cmdListener, label, backgroundBasicColor, foregroundBasicColor)
         this.initFields()
         var stringUtil *StringUtil = StringUtil_GetInstance(); _ = stringUtil
         var textFieldItem *ABTextFieldItem = NewABTextFieldItem(this, NewTextItemVisitor(), stringUtil.EMPTY_STRING, stringUtil.EMPTY_STRING, maxSize, 0, stringUtil.EMPTY_STRING, font, backgroundBasicColor, foregroundBasicColor); _ = textFieldItem
         textFieldItem.SetString(text)
         this.TextFieldItem = textFieldItem
-        this.SetTitle(label)
+        JavaDesktopDynamic[IDisplayable](this).SetTitle(label)
     return this
 }
 
@@ -95,7 +110,7 @@ func (this *CustomTextBox) Submit() {
 
 
 func (this *CustomTextBox) OnEventRaw(keyCode int, deviceId int, repeated bool) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.CommonStrings.START).Appendint(keyCode)), this, "onEvent")
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.CommonStrings.START).Appendint(keyCode)), this, "onEvent")
         this.KeyPressedByDevice(keyCode, deviceId)
 }
 
@@ -124,11 +139,11 @@ func (this *CustomTextBox) KeyPressedByDevice(keyCode int, deviceId int) {
             this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.GameInputStrings.KEY_PRESSED, e)
                 }
             }()
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(CommonSeps_GetInstance().SPACE).Appendint(keyCode)), this, this.GameInputStrings.KEY_PRESSED)
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(CommonSeps_GetInstance().SPACE).Appendint(keyCode)), this, this.GameInputStrings.KEY_PRESSED)
             var platformKeyFactory *PlatformKeyFactory = PlatformKeyFactory_GetInstance(); _ = platformKeyFactory
             var input IInput = this.InputFactory.GetInstanceById(keyCode); _ = input
             if platformKeyFactory.IsSubmission(input) {
-                this.Submit()
+                JavaDesktopDynamic[ICustomTextBox](this).Submit()
             } else {
                 this.TextFieldItem.KeyPressed(keyCode)
             }
@@ -144,11 +159,13 @@ func (this *CustomTextBox) KeyReleasedByDevice(keyCode int, deviceId int) {
 
 
 func (this *CustomTextBox) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         graphics.SetColor(this.BackgroundColor)
         graphics.FillRect(0, 0, this.DisplayInfo.GetLastWidth(), this.DisplayInfo.GetLastHeight())
         graphics.SetColor(this.ForegroundColor)
         if !J2MEUtil_IsJ2ME() {
-            graphics.DrawString(this.GetTitle(), 8, 1, 0)
+            graphics.DrawString(JavaDesktopDynamic[IDisplayable](this).GetTitle(), 8, 1, 0)
         }
         this.PaintXY(graphics, 8, graphics.GetFont().GetHeight() + 2)
         this.GameCommandCanvas.Paint(graphics)
@@ -156,6 +173,8 @@ func (this *CustomTextBox) Paint(graphics IGraphics) {
 
 
 func (this *CustomTextBox) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.TextFieldItem.PaintXY(graphics, x, y)
 }
 
@@ -164,3 +183,5 @@ func (this *CustomTextBox) GetTextFieldItem() *ABTextFieldItem {
         return this.TextFieldItem
 }
 
+func (this *CustomTextBox) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *CustomTextBox) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

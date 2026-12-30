@@ -48,7 +48,7 @@ type LifeResources struct {
     RESOURCE string
 }
 
-var LifeResources_SINGLETON *LifeResources = NewLifeResources()
+var LifeResources_SINGLETON *LifeResources 
 
 func (this *LifeResources) initFields() {
     this.RESOURCE = "life_drop_20_by_20.png"
@@ -56,13 +56,27 @@ func (this *LifeResources) initFields() {
 
 
 func NewLifeResources() *LifeResources {
-    this := &LifeResources{}
+javaObject := new(LifeResources)
+ return JavaInit_NewLifeResources(javaObject, javaObject) }
+func JavaInit_NewLifeResources(this *LifeResources, javaSelf any) *LifeResources {
+LifeResources_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func LifeResources_GetInstance() *LifeResources {
-        return LifeResources_SINGLETON
+LifeResources_EnsureInitialized()
+
+        return (*LifeResources_SINGLETON_Access())
 }
 
+var LifeResources_classInit JavaClassInit
+func LifeResources_EnsureInitialized() {
+LifeResources_classInit.Ensure(func() {
+LifeResources_SINGLETON = NewLifeResources()
+})
+}
+func LifeResources_SINGLETON_Access() **LifeResources { LifeResources_EnsureInitialized(); return &LifeResources_SINGLETON }

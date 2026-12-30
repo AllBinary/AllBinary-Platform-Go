@@ -51,14 +51,20 @@ type TerrainPatrolAIFactory struct {
 
 
 func NewTerrainPatrolAIFactory() *TerrainPatrolAIFactory {
-    this := &TerrainPatrolAIFactory{}
+javaObject := new(TerrainPatrolAIFactory)
+ return JavaInit_NewTerrainPatrolAIFactory(javaObject, javaObject) }
+func JavaInit_NewTerrainPatrolAIFactory(this *TerrainPatrolAIFactory, javaSelf any) *TerrainPatrolAIFactory {
+    
     return this
 }
 
 
 // throws Exception
 func (this *TerrainPatrolAIFactory) GetInstance(hashtable *ABHashtable[any, any], ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) ArtificialIntelligenceInterface {
-        hashtable.Put(BasePatrolAI_MAX_DISTANCE, SmallIntegerSingletonFactory_GetInstance().GetAt(220))
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+        hashtable.Put((*BasePatrolAI_MAX_DISTANCE_Access()), SmallIntegerSingletonFactory_GetInstance().GetAt(220))
         return NewTerrainPatrolAI(hashtable, ownerLayerInterface, gameInput)
 }
-

@@ -57,7 +57,10 @@ func (this *GameTickTimeDelayHelper) initFields() {
 
 
 func NewGameTickTimeDelayHelper(startTime int64) *GameTickTimeDelayHelper {
-    this := &GameTickTimeDelayHelper{}
+javaObject := new(GameTickTimeDelayHelper)
+ return JavaInit_NewGameTickTimeDelayHelper(javaObject, javaObject, startTime) }
+func JavaInit_NewGameTickTimeDelayHelper(this *GameTickTimeDelayHelper, javaSelf any, startTime int64) *GameTickTimeDelayHelper {
+    
     this.initFields()
         this.StartTime = startTime
         this.LastStartTime = 0

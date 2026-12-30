@@ -47,10 +47,15 @@ type NullRecordFilter struct {
 
 // Implements RecordFilter
 
-var NullRecordFilter_NULL_RECORD_FILTER *NullRecordFilter = NewNullRecordFilter()
+var NullRecordFilter_NULL_RECORD_FILTER *NullRecordFilter 
 
 func NewNullRecordFilter() *NullRecordFilter {
-    this := &NullRecordFilter{}
+javaObject := new(NullRecordFilter)
+ return JavaInit_NewNullRecordFilter(javaObject, javaObject) }
+func JavaInit_NewNullRecordFilter(this *NullRecordFilter, javaSelf any) *NullRecordFilter {
+NullRecordFilter_EnsureInitialized()
+
+    
     return this
 }
 
@@ -59,3 +64,11 @@ func (this *NullRecordFilter) Matches(candidate []int8) bool {
         return true
 }
 
+
+var NullRecordFilter_classInit JavaClassInit
+func NullRecordFilter_EnsureInitialized() {
+NullRecordFilter_classInit.Ensure(func() {
+NullRecordFilter_NULL_RECORD_FILTER = NewNullRecordFilter()
+})
+}
+func NullRecordFilter_NULL_RECORD_FILTER_Access() **NullRecordFilter { NullRecordFilter_EnsureInitialized(); return &NullRecordFilter_NULL_RECORD_FILTER }

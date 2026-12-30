@@ -70,8 +70,15 @@ func (this *GameCanvasInputProcessor) initFields() {
 
 
 func NewGameCanvasInputProcessor(allBinaryGameCanvas IAllBinaryGameCanvas) *GameCanvasInputProcessor {
-    this := &GameCanvasInputProcessor{}
-    this.InputProcessor = *NewInputProcessor()
+allBinaryGameCanvas = JavaDesktopDynamic(allBinaryGameCanvas)
+
+javaObject := new(GameCanvasInputProcessor)
+ return JavaInit_NewGameCanvasInputProcessor(javaObject, javaObject, allBinaryGameCanvas) }
+func JavaInit_NewGameCanvasInputProcessor(this *GameCanvasInputProcessor, javaSelf any, allBinaryGameCanvas IAllBinaryGameCanvas) *GameCanvasInputProcessor {
+allBinaryGameCanvas = JavaDesktopDynamic(allBinaryGameCanvas)
+
+    
+    JavaInit_NewInputProcessor(&this.InputProcessor, javaSelf)
     this.initFields()
         this.AllBinaryGameCanvas = allBinaryGameCanvas
         this.InputToGameKeyMapping.Init(this.AllBinaryGameCanvas)
@@ -94,7 +101,7 @@ func (this *GameCanvasInputProcessor) KeyPressedByDevice(keyCode int, deviceId i
                 this.DownGameKeyEventHandler.FireEvent(gameKeyEvent)
                 this.DownGameKeyEventHandler.GetInstanceForDevice(deviceId).FireEvent(gameKeyEvent)
             } else {
-                this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.GameInputStrings.NO_KEY).Appendint(keyCode)), this, this.GameInputStrings.ADD_KEY_EVENT)
+                this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.GameInputStrings.NO_KEY).Appendint(keyCode)), this, this.GameInputStrings.ADD_KEY_EVENT)
             }
             var keyCodeAsInteger int = this.SmallIntegerSingletonFactory.GetAtNoThrow(keyCode); _ = keyCodeAsInteger
             this.DownKeyEventHandler.FireEventI(keyCodeAsInteger)
@@ -107,11 +114,15 @@ func (this *GameCanvasInputProcessor) KeyPressedByDevice(keyCode int, deviceId i
 
 
 func (this *GameCanvasInputProcessor) KeyReleasedByDevice(canvas ICanvas, keyCode int, deviceId int) {
+canvas = JavaDesktopDynamic(canvas)
+
         this.RemoveGameKeyEvent(canvas, keyCode, deviceId, false)
 }
 
 
 func (this *GameCanvasInputProcessor) RemoveGameKeyEvent(canvas ICanvas, keyCode int, deviceId int, repeated bool) {
+canvas = JavaDesktopDynamic(canvas)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -127,11 +138,10 @@ func (this *GameCanvasInputProcessor) RemoveGameKeyEvent(canvas ICanvas, keyCode
                 this.UpGameKeyEventHandler.FireEvent(gameKeyEvent)
                 this.UpGameKeyEventHandler.GetInstanceForDevice(deviceId).FireEvent(gameKeyEvent)
             } else {
-                this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.GameInputStrings.NO_KEY).Appendint(keyCode)), this, this.GameInputStrings.REMOVE_KEY_EVENT)
+                this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.GameInputStrings.NO_KEY).Appendint(keyCode)), this, this.GameInputStrings.REMOVE_KEY_EVENT)
             }
             return
         }(); tryControl1 == 1 {
             return
         }
 }
-

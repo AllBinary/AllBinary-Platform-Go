@@ -64,8 +64,15 @@ func (this *AnimationDamageFloaters) initFields() {
 
 
 func NewAnimationDamageFloaters(layerInterface IAllBinaryLayer, animationInterfaceArray []IIndexedAnimation, dx int, dy int) *AnimationDamageFloaters {
-    this := &AnimationDamageFloaters{}
-    this.DamageFloaters = *NewDamageFloaters()
+layerInterface = JavaDesktopDynamic(layerInterface)
+
+javaObject := new(AnimationDamageFloaters)
+ return JavaInit_NewAnimationDamageFloaters(javaObject, javaObject, layerInterface, animationInterfaceArray, dx, dy) }
+func JavaInit_NewAnimationDamageFloaters(this *AnimationDamageFloaters, javaSelf any, layerInterface IAllBinaryLayer, animationInterfaceArray []IIndexedAnimation, dx int, dy int) *AnimationDamageFloaters {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
+    
+    JavaInit_NewDamageFloaters(&this.DamageFloaters, javaSelf)
     this.initFields()
         this.AnimationInterfaceArray = animationInterfaceArray
         for index := int(len(this.AnimationInterfaceArray) - 1); index >= 0; index-- {
@@ -87,6 +94,8 @@ func (this *AnimationDamageFloaters) Add(damage int) {
 
 
 func (this *AnimationDamageFloaters) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -113,4 +122,3 @@ func (this *AnimationDamageFloaters) Paint(graphics IGraphics) {
             return
         }
 }
-

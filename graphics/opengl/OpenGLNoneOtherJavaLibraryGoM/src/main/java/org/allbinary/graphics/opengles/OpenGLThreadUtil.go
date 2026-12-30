@@ -31,16 +31,23 @@ var _ = unicode.IsDigit
 type OpenGLThreadUtil struct {
 }
 
-var OpenGLThreadUtil_Instance *OpenGLThreadUtil = NewOpenGLThreadUtil()
+var OpenGLThreadUtil_Instance *OpenGLThreadUtil 
 
 func NewOpenGLThreadUtil() *OpenGLThreadUtil {
-    this := &OpenGLThreadUtil{}
+javaObject := new(OpenGLThreadUtil)
+ return JavaInit_NewOpenGLThreadUtil(javaObject, javaObject) }
+func JavaInit_NewOpenGLThreadUtil(this *OpenGLThreadUtil, javaSelf any) *OpenGLThreadUtil {
+OpenGLThreadUtil_EnsureInitialized()
+
+    
     return this
 }
 
 
 func OpenGLThreadUtil_GetInstance() *OpenGLThreadUtil {
-        return OpenGLThreadUtil_Instance
+OpenGLThreadUtil_EnsureInitialized()
+
+        return (*OpenGLThreadUtil_Instance_Access())
 }
 
 
@@ -55,3 +62,11 @@ func (this *OpenGLThreadUtil) OnPause() {
 func (this *OpenGLThreadUtil) OnResume() {
 }
 
+
+var OpenGLThreadUtil_classInit JavaClassInit
+func OpenGLThreadUtil_EnsureInitialized() {
+OpenGLThreadUtil_classInit.Ensure(func() {
+OpenGLThreadUtil_Instance = NewOpenGLThreadUtil()
+})
+}
+func OpenGLThreadUtil_Instance_Access() **OpenGLThreadUtil { OpenGLThreadUtil_EnsureInitialized(); return &OpenGLThreadUtil_Instance }

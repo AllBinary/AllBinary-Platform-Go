@@ -50,7 +50,7 @@ type GameTickDisplayInfoSingleton struct {
     LastHalfHeight int
 }
 
-var GameTickDisplayInfoSingleton_Instance *GameTickDisplayInfoSingleton = NewGameTickDisplayInfoSingleton()
+var GameTickDisplayInfoSingleton_Instance *GameTickDisplayInfoSingleton 
 
 func (this *GameTickDisplayInfoSingleton) initFields() {
     this.DisplayInfoSingleton = DisplayInfoSingleton_GetInstance()
@@ -61,14 +61,21 @@ func (this *GameTickDisplayInfoSingleton) initFields() {
 }
 
 func NewGameTickDisplayInfoSingleton() *GameTickDisplayInfoSingleton {
-    this := &GameTickDisplayInfoSingleton{}
+javaObject := new(GameTickDisplayInfoSingleton)
+ return JavaInit_NewGameTickDisplayInfoSingleton(javaObject, javaObject) }
+func JavaInit_NewGameTickDisplayInfoSingleton(this *GameTickDisplayInfoSingleton, javaSelf any) *GameTickDisplayInfoSingleton {
+GameTickDisplayInfoSingleton_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GameTickDisplayInfoSingleton_GetInstance() *GameTickDisplayInfoSingleton {
-        return GameTickDisplayInfoSingleton_Instance
+GameTickDisplayInfoSingleton_EnsureInitialized()
+
+        return (*GameTickDisplayInfoSingleton_Instance_Access())
 }
 
 
@@ -99,3 +106,11 @@ func (this *GameTickDisplayInfoSingleton) GetLastHalfHeight() int {
         return this.LastHalfHeight
 }
 
+
+var GameTickDisplayInfoSingleton_classInit JavaClassInit
+func GameTickDisplayInfoSingleton_EnsureInitialized() {
+GameTickDisplayInfoSingleton_classInit.Ensure(func() {
+GameTickDisplayInfoSingleton_Instance = NewGameTickDisplayInfoSingleton()
+})
+}
+func GameTickDisplayInfoSingleton_Instance_Access() **GameTickDisplayInfoSingleton { GameTickDisplayInfoSingleton_EnsureInitialized(); return &GameTickDisplayInfoSingleton_Instance }

@@ -49,8 +49,11 @@ type BoundsChangeEvent struct {
 
 
 func NewBoundsChangeEvent(rectangle *Rectangle) *BoundsChangeEvent {
-    this := &BoundsChangeEvent{}
-        this.AllBinaryEventObject = *NewAllBinaryEventObject(rectangle)
+javaObject := new(BoundsChangeEvent)
+ return JavaInit_NewBoundsChangeEvent(javaObject, javaObject, rectangle) }
+func JavaInit_NewBoundsChangeEvent(this *BoundsChangeEvent, javaSelf any, rectangle *Rectangle) *BoundsChangeEvent {
+    
+        JavaInit_NewAllBinaryEventObject(&this.AllBinaryEventObject, javaSelf, rectangle)
     return this
 }
 
@@ -58,4 +61,3 @@ func NewBoundsChangeEvent(rectangle *Rectangle) *BoundsChangeEvent {
 func (this *BoundsChangeEvent) GetRectangle() *Rectangle {
         return func() *Rectangle { value := any(this.GetSource()); if value == nil { var zero *Rectangle; return zero }; return value.(*Rectangle) }()
 }
-

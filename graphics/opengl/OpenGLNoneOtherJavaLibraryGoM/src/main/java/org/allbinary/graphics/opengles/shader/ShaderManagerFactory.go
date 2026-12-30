@@ -45,16 +45,23 @@ var _ = unicode.IsDigit
 type ShaderManagerFactory struct {
 }
 
-var ShaderManagerFactory_Instance *ShaderManagerFactory = NewShaderManagerFactory()
+var ShaderManagerFactory_Instance *ShaderManagerFactory 
 
 func NewShaderManagerFactory() *ShaderManagerFactory {
-    this := &ShaderManagerFactory{}
+javaObject := new(ShaderManagerFactory)
+ return JavaInit_NewShaderManagerFactory(javaObject, javaObject) }
+func JavaInit_NewShaderManagerFactory(this *ShaderManagerFactory, javaSelf any) *ShaderManagerFactory {
+ShaderManagerFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func ShaderManagerFactory_GetInstance() *ShaderManagerFactory {
-        return ShaderManagerFactory_Instance
+ShaderManagerFactory_EnsureInitialized()
+
+        return (*ShaderManagerFactory_Instance_Access())
 }
 
 
@@ -62,3 +69,11 @@ func (this *ShaderManagerFactory) Create() IShaderManager {
         return ShaderManager_GetInstance()
 }
 
+
+var ShaderManagerFactory_classInit JavaClassInit
+func ShaderManagerFactory_EnsureInitialized() {
+ShaderManagerFactory_classInit.Ensure(func() {
+ShaderManagerFactory_Instance = NewShaderManagerFactory()
+})
+}
+func ShaderManagerFactory_Instance_Access() **ShaderManagerFactory { ShaderManagerFactory_EnsureInitialized(); return &ShaderManagerFactory_Instance }

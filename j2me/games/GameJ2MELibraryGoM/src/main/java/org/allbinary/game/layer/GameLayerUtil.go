@@ -48,12 +48,17 @@ type GameLayerUtil struct {
 
 
 func NewGameLayerUtil() *GameLayerUtil {
-    this := &GameLayerUtil{}
+javaObject := new(GameLayerUtil)
+ return JavaInit_NewGameLayerUtil(javaObject, javaObject) }
+func JavaInit_NewGameLayerUtil(this *GameLayerUtil, javaSelf any) *GameLayerUtil {
+    
     return this
 }
 
 
 func GameLayerUtil_IsOnScreen(layer IAllBinaryLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         var displayInfo *DisplayInfoSingleton = DisplayInfoSingleton_GetInstance(); _ = displayInfo
         var viewPosition IViewPositionBase = layer.GetViewPosition(); _ = viewPosition
         return GameLayerUtil_IsInside(viewPosition.GetX(), viewPosition.GetY(), viewPosition.GetX2(), viewPosition.GetY2(), 0, 0, displayInfo.GetLastWidth(), displayInfo.GetLastHeight())
@@ -68,4 +73,3 @@ func GameLayerUtil_IsInside(rectX1 int, rectY1 int, rectX2 int, rectY2 int, rect
         }
     panic("unreachable")
 }
-

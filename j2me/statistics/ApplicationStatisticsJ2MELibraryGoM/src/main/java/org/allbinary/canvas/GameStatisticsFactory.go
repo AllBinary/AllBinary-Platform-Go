@@ -48,22 +48,29 @@ type GameStatisticsFactory struct {
     StringBuffer *StringMaker
 }
 
-var GameStatisticsFactory_Instance *GameStatisticsFactory = NewGameStatisticsFactory()
+var GameStatisticsFactory_Instance *GameStatisticsFactory 
 
 func (this *GameStatisticsFactory) initFields() {
     this.StringBuffer = NewStringMaker()
 }
 
 func NewGameStatisticsFactory() *GameStatisticsFactory {
-    this := &GameStatisticsFactory{}
-    this.BaseGameStatistics = *NewBaseGameStatistics()
+javaObject := new(GameStatisticsFactory)
+ return JavaInit_NewGameStatisticsFactory(javaObject, javaObject) }
+func JavaInit_NewGameStatisticsFactory(this *GameStatisticsFactory, javaSelf any) *GameStatisticsFactory {
+GameStatisticsFactory_EnsureInitialized()
+
+    
+    JavaInit_NewBaseGameStatistics(&this.BaseGameStatistics, javaSelf)
     this.initFields()
     return this
 }
 
 
 func GameStatisticsFactory_GetInstance() *GameStatisticsFactory {
-        return GameStatisticsFactory_Instance
+GameStatisticsFactory_EnsureInitialized()
+
+        return (*GameStatisticsFactory_Instance_Access())
 }
 
 
@@ -77,10 +84,18 @@ func (this *GameStatisticsFactory) Add(string_ string) {
 
 
 func (this *GameStatisticsFactory) ToString() string {
-        return fmt.Sprint(NewStringMaker().Append(this.BaseGameStatistics.ToString()).Append(fmt.Sprint(this.StringBuffer)))
+        return JavaDesktopString(NewStringMaker().Append(this.BaseGameStatistics.ToString()).Append(JavaDesktopString(this.StringBuffer)))
 }
 
 func (this *GameStatisticsFactory) String() string {
     return this.ToString()
 }
 
+
+var GameStatisticsFactory_classInit JavaClassInit
+func GameStatisticsFactory_EnsureInitialized() {
+GameStatisticsFactory_classInit.Ensure(func() {
+GameStatisticsFactory_Instance = NewGameStatisticsFactory()
+})
+}
+func GameStatisticsFactory_Instance_Access() **GameStatisticsFactory { GameStatisticsFactory_EnsureInitialized(); return &GameStatisticsFactory_Instance }

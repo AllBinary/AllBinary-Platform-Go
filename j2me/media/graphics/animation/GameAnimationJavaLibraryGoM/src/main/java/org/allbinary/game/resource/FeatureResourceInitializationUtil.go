@@ -46,21 +46,28 @@ type FeatureResourceInitializationUtil struct {
     LogUtil *LogUtil
 }
 
-var FeatureResourceInitializationUtil_Instance *FeatureResourceInitializationUtil = NewFeatureResourceInitializationUtil()
+var FeatureResourceInitializationUtil_Instance *FeatureResourceInitializationUtil 
 
 func (this *FeatureResourceInitializationUtil) initFields() {
     this.LogUtil = LogUtil_GetInstance()
 }
 
 func NewFeatureResourceInitializationUtil() *FeatureResourceInitializationUtil {
-    this := &FeatureResourceInitializationUtil{}
+javaObject := new(FeatureResourceInitializationUtil)
+ return JavaInit_NewFeatureResourceInitializationUtil(javaObject, javaObject) }
+func JavaInit_NewFeatureResourceInitializationUtil(this *FeatureResourceInitializationUtil, javaSelf any) *FeatureResourceInitializationUtil {
+FeatureResourceInitializationUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func FeatureResourceInitializationUtil_GetInstance() *FeatureResourceInitializationUtil {
-        return FeatureResourceInitializationUtil_Instance
+FeatureResourceInitializationUtil_EnsureInitialized()
+
+        return (*FeatureResourceInitializationUtil_Instance_Access())
 }
 
 
@@ -73,3 +80,11 @@ func (this *FeatureResourceInitializationUtil) Init(level int) {
         FeaturedResourceRelativeRelationshipFactory_GetInstance().Init(level)
 }
 
+
+var FeatureResourceInitializationUtil_classInit JavaClassInit
+func FeatureResourceInitializationUtil_EnsureInitialized() {
+FeatureResourceInitializationUtil_classInit.Ensure(func() {
+FeatureResourceInitializationUtil_Instance = NewFeatureResourceInitializationUtil()
+})
+}
+func FeatureResourceInitializationUtil_Instance_Access() **FeatureResourceInitializationUtil { FeatureResourceInitializationUtil_EnsureInitialized(); return &FeatureResourceInitializationUtil_Instance }

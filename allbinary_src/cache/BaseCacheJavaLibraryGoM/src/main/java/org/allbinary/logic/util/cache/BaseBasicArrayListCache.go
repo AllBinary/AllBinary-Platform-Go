@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BaseBasicArrayListCache struct {
+javaDesktopSelf any
+
     List IBasicArrayList
 }
 
@@ -62,7 +64,12 @@ func (this *BaseBasicArrayListCache) initFields() {
 }
 
 func NewBaseBasicArrayListCache() *BaseBasicArrayListCache {
-    this := &BaseBasicArrayListCache{}
+javaObject := new(BaseBasicArrayListCache)
+ return JavaInit_NewBaseBasicArrayListCache(javaObject, javaObject) }
+func JavaInit_NewBaseBasicArrayListCache(this *BaseBasicArrayListCache, javaSelf any) *BaseBasicArrayListCache {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
     return this
 }
@@ -72,6 +79,9 @@ func (this *BaseBasicArrayListCache) Log() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         stringBuffer.Append("S: ")
         stringBuffer.Appendint(this.List.Size())
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
+
+func (this *BaseBasicArrayListCache) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BaseBasicArrayListCache) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

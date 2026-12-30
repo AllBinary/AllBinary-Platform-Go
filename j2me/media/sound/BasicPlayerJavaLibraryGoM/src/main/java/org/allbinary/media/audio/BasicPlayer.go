@@ -44,6 +44,8 @@ var _ = unicode.IsDigit
 
 //BasicPlayerJavaLibrary
 type BasicPlayer struct {
+javaDesktopSelf any
+
     CommonStrings *CommonStrings
     ListenersList IBasicArrayList
     StateP int
@@ -91,7 +93,12 @@ func (this *BasicPlayer) initFields() {
 
 
 func NewBasicPlayer() *BasicPlayer {
-    this := &BasicPlayer{}
+javaObject := new(BasicPlayer)
+ return JavaInit_NewBasicPlayer(javaObject, javaObject) }
+func JavaInit_NewBasicPlayer(this *BasicPlayer, javaSelf any) *BasicPlayer {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         this.SetLoopCount(0)
         this.SetState(Player_UNREALIZED)
@@ -120,6 +127,8 @@ func (this *BasicPlayer) Close() {
 
 // synchronized
 func (this *BasicPlayer) AddPlayerListener(playerListener PlayerListener) {
+playerListener = JavaDesktopDynamic(playerListener)
+
         if !this.ListenersList.Contains(playerListener) {
             this.ListenersList.Add(playerListener)
         }
@@ -127,6 +136,8 @@ func (this *BasicPlayer) AddPlayerListener(playerListener PlayerListener) {
 
 
 func (this *BasicPlayer) RemovePlayerListener(playerListener PlayerListener) {
+playerListener = JavaDesktopDynamic(playerListener)
+
         this.ListenersList.Remove(playerListener)
 }
 
@@ -201,3 +212,6 @@ func (this *BasicPlayer) Stop() {
 func (this *BasicPlayer) SetVolume(leftVolume int, rightVolume int) {
 }
 
+
+func (this *BasicPlayer) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BasicPlayer) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

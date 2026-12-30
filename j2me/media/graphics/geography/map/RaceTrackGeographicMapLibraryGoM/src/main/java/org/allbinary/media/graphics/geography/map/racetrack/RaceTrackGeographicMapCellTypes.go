@@ -53,7 +53,7 @@ type RaceTrackGeographicMapCellTypes struct {
     DEFAULT_FINISH_LINE_ROAD_CELL_TYPE *RaceTrackGeographicMapCellType
 }
 
-var RaceTrackGeographicMapCellTypes_Instance *RaceTrackGeographicMapCellTypes = NewRaceTrackGeographicMapCellTypes()
+var RaceTrackGeographicMapCellTypes_Instance *RaceTrackGeographicMapCellTypes 
 
 func (this *RaceTrackGeographicMapCellTypes) initFields() {
     
@@ -68,12 +68,19 @@ func (this *RaceTrackGeographicMapCellTypes) initFields() {
 
 
 func RaceTrackGeographicMapCellTypes_GetInstance() *RaceTrackGeographicMapCellTypes {
-        return RaceTrackGeographicMapCellTypes_Instance
+RaceTrackGeographicMapCellTypes_EnsureInitialized()
+
+        return (*RaceTrackGeographicMapCellTypes_Instance_Access())
 }
 
 
 func NewRaceTrackGeographicMapCellTypes() *RaceTrackGeographicMapCellTypes {
-    this := &RaceTrackGeographicMapCellTypes{}
+javaObject := new(RaceTrackGeographicMapCellTypes)
+ return JavaInit_NewRaceTrackGeographicMapCellTypes(javaObject, javaObject) }
+func JavaInit_NewRaceTrackGeographicMapCellTypes(this *RaceTrackGeographicMapCellTypes, javaSelf any) *RaceTrackGeographicMapCellTypes {
+RaceTrackGeographicMapCellTypes_EnsureInitialized()
+
+    
     this.initFields()
         this.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = NewRaceTrackGeographicMapCellType("Bottom Left Turn", 1, 1, 0)
         this.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE = NewRaceTrackGeographicMapCellType("Bottom Right Turn", 2, 1, 0)
@@ -86,3 +93,10 @@ func NewRaceTrackGeographicMapCellTypes() *RaceTrackGeographicMapCellTypes {
     return this
 }
 
+var RaceTrackGeographicMapCellTypes_classInit JavaClassInit
+func RaceTrackGeographicMapCellTypes_EnsureInitialized() {
+RaceTrackGeographicMapCellTypes_classInit.Ensure(func() {
+RaceTrackGeographicMapCellTypes_Instance = NewRaceTrackGeographicMapCellTypes()
+})
+}
+func RaceTrackGeographicMapCellTypes_Instance_Access() **RaceTrackGeographicMapCellTypes { RaceTrackGeographicMapCellTypes_EnsureInitialized(); return &RaceTrackGeographicMapCellTypes_Instance }

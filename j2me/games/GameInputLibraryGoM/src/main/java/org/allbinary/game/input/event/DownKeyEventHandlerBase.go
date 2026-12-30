@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type DownKeyEventHandlerBase struct {
+javaDesktopSelf any
+
     BasicEventHandler
     List IBasicArrayList
 }
@@ -75,14 +77,21 @@ func (this *DownKeyEventHandlerBase) initFields() {
 
 
 func NewDownKeyEventHandlerBase() *DownKeyEventHandlerBase {
-    this := &DownKeyEventHandlerBase{}
-    this.BasicEventHandler = *NewBasicEventHandler()
+javaObject := new(DownKeyEventHandlerBase)
+ return JavaInit_NewDownKeyEventHandlerBase(javaObject, javaObject) }
+func JavaInit_NewDownKeyEventHandlerBase(this *DownKeyEventHandlerBase, javaSelf any) *DownKeyEventHandlerBase {
+this.javaDesktopSelf = javaSelf
+
+    
+    JavaInit_NewBasicEventHandler(&this.BasicEventHandler, javaSelf)
     this.initFields()
     return this
 }
 
 
 func (this *DownKeyEventHandlerBase) AddListener(playerGameInput IPlayerGameInput) {
+playerGameInput = JavaDesktopDynamic(playerGameInput)
+
         if !this.List.Contains(playerGameInput) {
             this.List.Add(playerGameInput)
         }
@@ -96,6 +105,8 @@ func (this *DownKeyEventHandlerBase) RemoveAllListeners() {
 
 
 func (this *DownKeyEventHandlerBase) RemoveListenerSingleThreaded(eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
         this.List.Remove(eventListenerInterface)
         this.BasicEventHandler.RemoveListenerSingleThreaded(eventListenerInterface)
 }
@@ -103,6 +114,8 @@ func (this *DownKeyEventHandlerBase) RemoveListenerSingleThreaded(eventListenerI
 
 // synchronized
 func (this *DownKeyEventHandlerBase) RemoveListener(eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
         this.List.Remove(eventListenerInterface)
         this.BasicEventHandler.RemoveListener(eventListenerInterface)
 }
@@ -191,6 +204,8 @@ func (this *DownKeyEventHandlerBase) FireEventForGameKeyEvent(eventObject *GameK
 
 // throws Exception
 func (this *DownKeyEventHandlerBase) ProcessI(eventObject int, eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
         var downKeyEventListenerInterface DownKeyEventListenerInterface = func() DownKeyEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero DownKeyEventListenerInterface; return zero }; return value.(DownKeyEventListenerInterface) }(); _ = downKeyEventListenerInterface
         downKeyEventListenerInterface.OnDownKey(eventObject)
 }
@@ -198,6 +213,8 @@ func (this *DownKeyEventHandlerBase) ProcessI(eventObject int, eventListenerInte
 
 // throws Exception
 func (this *DownKeyEventHandlerBase) ProcessEvent(eventObject *GameKeyEvent, eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
         var downKeyEventListenerInterface DownKeyEventListenerInterface = func() DownKeyEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero DownKeyEventListenerInterface; return zero }; return value.(DownKeyEventListenerInterface) }(); _ = downKeyEventListenerInterface
         downKeyEventListenerInterface.OnDownKeyEvent(eventObject)
 }
@@ -220,16 +237,19 @@ func (this *DownKeyEventHandlerBase) ToString() string {
                 }()
                 eventListenerInterface = func() EventListenerInterface { value := any(this.List.Get(index)); if value == nil { var zero EventListenerInterface; return zero }; return value.(EventListenerInterface) }()
                 stringBuffer.Append(DownKeyEventHandlerBase_LISTENER_LABEL)
-                stringBuffer.Append(fmt.Sprint(eventListenerInterface))
+                stringBuffer.Append(JavaDesktopString(eventListenerInterface))
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
             }
         }
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *DownKeyEventHandlerBase) String() string {
     return this.ToString()
 }
 
+
+func (this *DownKeyEventHandlerBase) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *DownKeyEventHandlerBase) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

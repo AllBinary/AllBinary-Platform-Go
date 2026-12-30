@@ -59,7 +59,14 @@ func (this *VectorAnimationInterfaceFactory) initFields() {
 
 
 func NewVectorAnimationInterfaceFactory(currentPoints [][][]int, basicColor *BasicColor, animationBehaviorFactory IAnimationBehaviorFactory) *VectorAnimationInterfaceFactory {
-    this := &VectorAnimationInterfaceFactory{}
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+javaObject := new(VectorAnimationInterfaceFactory)
+ return JavaInit_NewVectorAnimationInterfaceFactory(javaObject, javaObject, currentPoints, basicColor, animationBehaviorFactory) }
+func JavaInit_NewVectorAnimationInterfaceFactory(this *VectorAnimationInterfaceFactory, javaSelf any, currentPoints [][][]int, basicColor *BasicColor, animationBehaviorFactory IAnimationBehaviorFactory) *VectorAnimationInterfaceFactory {
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+    
     this.initFields()
         this.CurrentPoints = currentPoints
         this.SetBasicColorP(basicColor)
@@ -86,4 +93,3 @@ func (this *VectorAnimationInterfaceFactory) GetBasicColorP() *BasicColor {
 
 func (this *VectorAnimationInterfaceFactory) SetInitialScale(scaleProperties *ScaleProperties) {
 }
-

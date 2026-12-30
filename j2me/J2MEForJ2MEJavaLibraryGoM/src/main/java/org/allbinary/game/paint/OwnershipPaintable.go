@@ -66,7 +66,7 @@ func (this *OwnershipPaintable) initFields() {
     this.COPYRIGHT = "AllBinary Copyright (c) 2011"
     this.BasicColor = BasicColorFactory_GetInstance().WHITE
     this.Color = this.BasicColor.IntValue()
-    this.Anchor = Anchor_TOP_LEFT
+    this.Anchor = (*Anchor_TOP_LEFT_Access())
     
     
 }
@@ -78,14 +78,19 @@ func OwnershipPaintable_GetInstance() *OwnershipPaintable {
 
 
 func NewOwnershipPaintable() *OwnershipPaintable {
-    this := &OwnershipPaintable{}
-    this.Paintable = *NewPaintable()
+javaObject := new(OwnershipPaintable)
+ return JavaInit_NewOwnershipPaintable(javaObject, javaObject) }
+func JavaInit_NewOwnershipPaintable(this *OwnershipPaintable, javaSelf any) *OwnershipPaintable {
+    
+    JavaInit_NewPaintable(&this.Paintable, javaSelf)
     this.initFields()
     return this
 }
 
 
 func (this *OwnershipPaintable) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var font IFont = graphics.GetFont(); _ = font
         this.COPYRIGHT_Y = 2 * font.GetHeight()
         this.BeginWidth = (font.StringWidth(this.COPYRIGHT) >> 1)
@@ -105,6 +110,8 @@ func (this *OwnershipPaintable) GetBasicColorP() *BasicColor {
 
 
 func (this *OwnershipPaintable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
         graphics.SetColor(this.Color)
         var halfWidth int = this.DisplayInfo.GetLastHalfWidth(); _ = halfWidth

@@ -45,16 +45,23 @@ var _ = unicode.IsDigit
 type ModelViewProjection struct {
 }
 
-var ModelViewProjection_Instance *ModelViewProjection = NewModelViewProjection()
+var ModelViewProjection_Instance *ModelViewProjection 
 
 func NewModelViewProjection() *ModelViewProjection {
-    this := &ModelViewProjection{}
+javaObject := new(ModelViewProjection)
+ return JavaInit_NewModelViewProjection(javaObject, javaObject) }
+func JavaInit_NewModelViewProjection(this *ModelViewProjection, javaSelf any) *ModelViewProjection {
+ModelViewProjection_EnsureInitialized()
+
+    
     return this
 }
 
 
 func ModelViewProjection_GetInstance() *ModelViewProjection {
-        return ModelViewProjection_Instance
+ModelViewProjection_EnsureInitialized()
+
+        return (*ModelViewProjection_Instance_Access())
 }
 
 
@@ -62,3 +69,11 @@ func (this *ModelViewProjection) Get() []float32 {
         return NullUtil_GetInstance().NULL_FLOAT_ARRAY
 }
 
+
+var ModelViewProjection_classInit JavaClassInit
+func ModelViewProjection_EnsureInitialized() {
+ModelViewProjection_classInit.Ensure(func() {
+ModelViewProjection_Instance = NewModelViewProjection()
+})
+}
+func ModelViewProjection_Instance_Access() **ModelViewProjection { ModelViewProjection_EnsureInitialized(); return &ModelViewProjection_Instance }

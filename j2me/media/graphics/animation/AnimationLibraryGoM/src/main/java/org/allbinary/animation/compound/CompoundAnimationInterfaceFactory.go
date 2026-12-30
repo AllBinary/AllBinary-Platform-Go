@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type CompoundAnimationInterfaceFactory struct {
+javaDesktopSelf any
+
     BasicAnimationInterfaceFactoryInterfaceArrayP []AnimationInterfaceFactoryInterface
     AnimationBehaviorFactory IAnimationBehaviorFactory
 }
@@ -71,7 +73,16 @@ func (this *CompoundAnimationInterfaceFactory) initFields() {
 
 
 func NewCompoundAnimationInterfaceFactory(basicAnimationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface, animationBehaviorFactory IAnimationBehaviorFactory) *CompoundAnimationInterfaceFactory {
-    this := &CompoundAnimationInterfaceFactory{}
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+javaObject := new(CompoundAnimationInterfaceFactory)
+ return JavaInit_NewCompoundAnimationInterfaceFactory(javaObject, javaObject, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory) }
+func JavaInit_NewCompoundAnimationInterfaceFactory(this *CompoundAnimationInterfaceFactory, javaSelf any, basicAnimationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface, animationBehaviorFactory IAnimationBehaviorFactory) *CompoundAnimationInterfaceFactory {
+this.javaDesktopSelf = javaSelf
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+    
     this.initFields()
         this.BasicAnimationInterfaceFactoryInterfaceArrayP = basicAnimationInterfaceFactoryInterfaceArray
         this.AnimationBehaviorFactory = animationBehaviorFactory
@@ -82,11 +93,11 @@ func NewCompoundAnimationInterfaceFactory(basicAnimationInterfaceFactoryInterfac
 // throws Exception
 func (this *CompoundAnimationInterfaceFactory) GetInstance(instanceId int) IAnimation {
         var size int = len(this.BasicAnimationInterfaceFactoryInterfaceArrayP); _ = size
-        var animationInterfaceArray []IAnimation = this.CreateArray(size); _ = animationInterfaceArray
+        var animationInterfaceArray []IAnimation = JavaDesktopDynamic[ICompoundAnimationInterfaceFactory](this).CreateArray(size); _ = animationInterfaceArray
         for index := int(0); index < size; index++ {
             animationInterfaceArray[index] = this.BasicAnimationInterfaceFactoryInterfaceArrayP[index].GetInstance(instanceId)
         }
-        return this.CreateAnimation(animationInterfaceArray)
+        return JavaDesktopDynamic[ICompoundAnimationInterfaceFactory](this).CreateAnimation(animationInterfaceArray)
 }
 
 
@@ -112,3 +123,6 @@ func (this *CompoundAnimationInterfaceFactory) SetInitialScale(scaleProperties *
         }
 }
 
+
+func (this *CompoundAnimationInterfaceFactory) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *CompoundAnimationInterfaceFactory) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

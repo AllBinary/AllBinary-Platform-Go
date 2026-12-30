@@ -49,8 +49,19 @@ type BottomToTopImageAnimationFactory struct {
 
 
 func NewBottomToTopImageAnimationFactory(image IImage, animationBehaviorFactory IAnimationBehaviorFactory) *BottomToTopImageAnimationFactory {
-    this := &BottomToTopImageAnimationFactory{}
-        this.BaseImageAnimationFactory = *NewBaseImageAnimationFactory(image, PrimitiveIntUtil_GetArrayInstance(), image.GetWidth(), image.GetHeight(), 0, 0, animationBehaviorFactory)
+image = JavaDesktopDynamic(image)
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+javaObject := new(BottomToTopImageAnimationFactory)
+ return JavaInit_NewBottomToTopImageAnimationFactory(javaObject, javaObject, image, animationBehaviorFactory) }
+func JavaInit_NewBottomToTopImageAnimationFactory(this *BottomToTopImageAnimationFactory, javaSelf any, image IImage, animationBehaviorFactory IAnimationBehaviorFactory) *BottomToTopImageAnimationFactory {
+image = JavaDesktopDynamic(image)
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+    
+        JavaInit_NewBaseImageAnimationFactory(&this.BaseImageAnimationFactory, javaSelf, image, PrimitiveIntUtil_GetArrayInstance(), image.GetWidth(), image.GetHeight(), 0, 0, animationBehaviorFactory)
     return this
 }
 
@@ -60,4 +71,3 @@ func (this *BottomToTopImageAnimationFactory) GetInstance(instanceId int) IAnima
         var scaledImage IImage = this.AnimationFactoryImageScaleUtil.CreateImage(this.GetImage(), this.AnimationFactoryInitializationVisitor.Width, this.AnimationFactoryInitializationVisitor.Height, this.ScaleProperties.ScaleWidth, this.ScaleProperties.ScaleHeight); _ = scaledImage
         return NewBottomToTopImageAnimation(scaledImage, this.AnimationBehaviorFactory.GetOrCreateInstance())
 }
-

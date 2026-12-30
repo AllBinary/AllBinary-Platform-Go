@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type WeaponLayer struct {
+javaDesktopSelf any
+
     MultiPlayerGameLayer
     AnimationInterface IAnimation
     InitAnimationInterface IAnimation
@@ -55,7 +57,7 @@ type WeaponLayer struct {
     Movement IMovement
     WeaponProperties *WeaponProperties
     MultiPlayerType int
-    CollidableWeaponBehavior *CollidableWeaponBehavior
+    CollidableWeaponBehavior ICollidableWeaponBehavior
 }
 
 // Implements TickableInterface
@@ -104,21 +106,42 @@ func (this *WeaponLayer) initFields() {
     this.AnimationInterface = NullAnimationFactory_GetFactoryInstance().GetInstance(0)
     
     
-    this.SourceLayerInterface = AllBinaryLayer_NULL_ALLBINARY_LAYER
+    this.SourceLayerInterface = (*AllBinaryLayer_NULL_ALLBINARY_LAYER_Access())
     
     
     this.Destroyed = true
     this.ScoreableInterface = NoScoreable_GetInstance()
     
-    this.WeaponProperties = WeaponProperties_NULL_WEAPON_PROPERTIES
+    this.WeaponProperties = (*WeaponProperties_NULL_WEAPON_PROPERTIES_Access())
     
     this.CollidableWeaponBehavior = CollidableWeaponBehavior_GetNullInstance()
 }
 
 
 func NewWeaponLayer(name string, remoteInfo *RemoteInfo, multiPlayerType int, movement IMovement, animationInterface IAnimation, destroyedAnimationInterface IAnimation, rectangle *Rectangle, viewPosition IViewPositionBase) *WeaponLayer {
-    this := &WeaponLayer{}
-        this.MultiPlayerGameLayer = *NewMultiPlayerGameLayer(remoteInfo, BasicGroupFactory_GetInstance().NONE_ARRAY, name, rectangle, viewPosition)
+movement = JavaDesktopDynamic(movement)
+
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+destroyedAnimationInterface = JavaDesktopDynamic(destroyedAnimationInterface)
+
+viewPosition = JavaDesktopDynamic(viewPosition)
+
+javaObject := new(WeaponLayer)
+ return JavaInit_NewWeaponLayer(javaObject, javaObject, name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition) }
+func JavaInit_NewWeaponLayer(this *WeaponLayer, javaSelf any, name string, remoteInfo *RemoteInfo, multiPlayerType int, movement IMovement, animationInterface IAnimation, destroyedAnimationInterface IAnimation, rectangle *Rectangle, viewPosition IViewPositionBase) *WeaponLayer {
+this.javaDesktopSelf = javaSelf
+
+movement = JavaDesktopDynamic(movement)
+
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+destroyedAnimationInterface = JavaDesktopDynamic(destroyedAnimationInterface)
+
+viewPosition = JavaDesktopDynamic(viewPosition)
+
+    
+        JavaInit_NewMultiPlayerGameLayer(&this.MultiPlayerGameLayer, javaSelf, remoteInfo, BasicGroupFactory_GetInstance().NONE_ARRAY, name, rectangle, viewPosition)
         this.initFields()
         this.InitAnimationInterface = animationInterface
         this.SetAnimationInterface(animationInterface)
@@ -130,8 +153,10 @@ func NewWeaponLayer(name string, remoteInfo *RemoteInfo, multiPlayerType int, mo
 
 
 func (this *WeaponLayer) SetCollidableInferface(collidableInferface ICollidableBaseBehavior) {
+collidableInferface = JavaDesktopDynamic(collidableInferface)
+
         this.MultiPlayerGameLayer.SetCollidableInferface(collidableInferface)
-        this.CollidableWeaponBehavior = func() *CollidableWeaponBehavior { value := any(this.GetCollidableInferface()); if value == nil { var zero *CollidableWeaponBehavior; return zero }; return value.(*CollidableWeaponBehavior) }()
+        this.CollidableWeaponBehavior = func() ICollidableWeaponBehavior { value := any(this.GetCollidableInferface()); if value == nil { var zero ICollidableWeaponBehavior; return zero }; return value.(ICollidableWeaponBehavior) }()
 }
 
 
@@ -145,6 +170,10 @@ func (this *WeaponLayer) InitXYZ(x int, y int, z int) {
 
 // throws Exception
 func (this *WeaponLayer) Init(sourceLayerInterface IAllBinaryLayer, angle int, otherAngle int, weaponProperties *WeaponProperties, scoreable ScoreableInterface) {
+scoreable = JavaDesktopDynamic(scoreable)
+
+sourceLayerInterface = JavaDesktopDynamic(sourceLayerInterface)
+
         this.SetWeaponPropertiesP(weaponProperties)
         this.SetReadyForExplosion(false)
         this.SetAnimationInterface(this.GetInitAnimationInterfaceP())
@@ -156,7 +185,7 @@ func (this *WeaponLayer) Init(sourceLayerInterface IAllBinaryLayer, angle int, o
         }
         this.TotalDamage = 0
         this.InitDamage = weaponProperties.GetDamage()
-        this.SetDestroyed(false)
+        JavaDesktopDynamic[IWeaponLayer](this).SetDestroyed(false)
         this.Movement.Init(weaponProperties.GetSpeed(), angle, otherAngle)
 }
 
@@ -173,6 +202,8 @@ func (this *WeaponLayer) SetGroupInterfaces() {
 
 // throws Exception
 func (this *WeaponLayer) ProcessTick(allBinaryLayerManager IAllBinaryLayerManager) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
         if this.IsExhausted() && !this.IsDestroyed() {
             if this.IsReadyForExplosion() {
                 var indexedAnimationInterface IIndexedAnimation = func() IIndexedAnimation { value := any(this.GetAnimationInterface()); if value == nil { var zero IIndexedAnimation; return zero }; return value.(IIndexedAnimation) }(); _ = indexedAnimationInterface
@@ -180,16 +211,16 @@ func (this *WeaponLayer) ProcessTick(allBinaryLayerManager IAllBinaryLayerManage
                 if currentFrame < indexedAnimationInterface.GetAnimationSize() - 1 {
                     indexedAnimationInterface.NextFrame()
                 } else {
-                    this.SetDestroyed(true)
+                    JavaDesktopDynamic[IWeaponLayer](this).SetDestroyed(true)
                 }
             } else {
-                var collidableWeaponBehavior *CollidableWeaponBehavior = func() *CollidableWeaponBehavior { value := any(this.GetCollidableInferface()); if value == nil { var zero *CollidableWeaponBehavior; return zero }; return value.(*CollidableWeaponBehavior) }(); _ = collidableWeaponBehavior
+                var collidableWeaponBehavior ICollidableWeaponBehavior = func() ICollidableWeaponBehavior { value := any(this.GetCollidableInferface()); if value == nil { var zero ICollidableWeaponBehavior; return zero }; return value.(ICollidableWeaponBehavior) }(); _ = collidableWeaponBehavior
                 if collidableWeaponBehavior.IsCollided() {
                     this.SetAnimationInterface(this.DestroyedAnimationInterface)
                     this.GetMovement().Stop()
                     this.SetReadyForExplosion(true)
                 } else {
-                    this.SetDestroyed(true)
+                    JavaDesktopDynamic[IWeaponLayer](this).SetDestroyed(true)
                 }
             }
         }
@@ -226,7 +257,7 @@ func (this *WeaponLayer) IsExhausted() bool {
 func (this *WeaponLayer) GetDamage(damageType int) int {
         if !this.IsExhausted() {
             var total int = this.GetInitDamage() - this.TotalDamage; _ = total
-            this.GivePoints(total)
+            JavaDesktopDynamic[IWeaponLayer](this).GivePoints(total)
             return total
         }
         return 0
@@ -248,6 +279,8 @@ func (this *WeaponLayer) GetInitDamage() int {
 
 
 func (this *WeaponLayer) SetAnimationInterface(animationInterface IAnimation) {
+animationInterface = JavaDesktopDynamic(animationInterface)
+
         this.AnimationInterface = animationInterface
 }
 
@@ -263,6 +296,8 @@ func (this *WeaponLayer) GetInitAnimationInterfaceP() IAnimation {
 
 
 func (this *WeaponLayer) SetInitAnimationInterfaceP(initAnimationInterface IAnimation) {
+initAnimationInterface = JavaDesktopDynamic(initAnimationInterface)
+
         this.InitAnimationInterface = initAnimationInterface
 }
 
@@ -278,17 +313,23 @@ func (this *WeaponLayer) GetOwnerLayerInterface() IAllBinaryLayer {
 
 
 func (this *WeaponLayer) SetOwnerLayerInterface(sourceLayerInterface IAllBinaryLayer) {
+sourceLayerInterface = JavaDesktopDynamic(sourceLayerInterface)
+
         this.SourceLayerInterface = sourceLayerInterface
 }
 
 
 func (this *WeaponLayer) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var viewPosition IViewPositionBase = this.GetViewPosition(); _ = viewPosition
         this.AnimationInterface.PaintXY(graphics, viewPosition.GetX() - this.GetHalfWidth(), viewPosition.GetY() - this.GetHalfHeight())
 }
 
 
 func (this *WeaponLayer) PaintThreed(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var viewPosition IViewPositionBase = this.GetViewPosition(); _ = viewPosition
         this.AnimationInterface.PaintThreedXYZ(graphics, viewPosition.GetX() - this.GetHalfWidth(), viewPosition.GetY() - this.GetHalfHeight(), viewPosition.GetZ() - this.GetHalfDepth())
 }
@@ -300,6 +341,8 @@ func (this *WeaponLayer) GetMovement() IMovement {
 
 
 func (this *WeaponLayer) SetMovement(movement IMovement) {
+movement = JavaDesktopDynamic(movement)
+
         this.Movement = movement
 }
 
@@ -336,6 +379,10 @@ func (this *WeaponLayer) ImplmentsTickableInterface() bool {
 
 // throws Exception
 func (this *WeaponLayer) Set(gl GL) {
+gl = JavaDesktopDynamic(gl)
+
         this.InitAnimationInterface.Set(gl)
 }
 
+func (this *WeaponLayer) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *WeaponLayer) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

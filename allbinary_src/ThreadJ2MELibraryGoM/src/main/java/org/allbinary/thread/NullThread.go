@@ -45,10 +45,23 @@ var _ = unicode.IsDigit
 type NullThread struct {
 }
 
-var NullThread_NULL_THREAD IThread = NewThread()
+var NullThread_NULL_THREAD IThread 
 
 func NewNullThread() *NullThread {
-    this := &NullThread{}
+javaObject := new(NullThread)
+ return JavaInit_NewNullThread(javaObject, javaObject) }
+func JavaInit_NewNullThread(this *NullThread, javaSelf any) *NullThread {
+NullThread_EnsureInitialized()
+
+    
     return this
 }
 
+
+var NullThread_classInit JavaClassInit
+func NullThread_EnsureInitialized() {
+NullThread_classInit.Ensure(func() {
+NullThread_NULL_THREAD = NewThread()
+})
+}
+func NullThread_NULL_THREAD_Access() *IThread { NullThread_EnsureInitialized(); return &NullThread_NULL_THREAD }

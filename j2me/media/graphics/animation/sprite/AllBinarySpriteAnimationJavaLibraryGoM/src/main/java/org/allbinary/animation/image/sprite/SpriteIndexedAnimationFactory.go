@@ -59,12 +59,20 @@ func (this *SpriteIndexedAnimationFactory) initFields() {
 
 // throws Exception
 func SpriteIndexedAnimationFactory_CreateCWHDXY(image IImage, basicColorArray []*BasicColor, width int, height int, dx int, dy int, animationBehaviorFactory IAnimationBehaviorFactory) *SpriteIndexedAnimationFactory {
+image = JavaDesktopDynamic(image)
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
         return NewSpriteIndexedAnimationFactory(image, basicColorArray, PrimitiveIntUtil_GetArrayInstance(), width, height, dx, dy, animationBehaviorFactory)
 }
 
 
 // throws Exception
 func SpriteIndexedAnimationFactory_CreateCWH(image IImage, basicColorArray []*BasicColor, width int, height int, animationBehaviorFactory IAnimationBehaviorFactory) *SpriteIndexedAnimationFactory {
+image = JavaDesktopDynamic(image)
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
         var spriteIndexedAnimationFactory *SpriteIndexedAnimationFactory = NewSpriteIndexedAnimationFactory(image, basicColorArray, PrimitiveIntUtil_GetArrayInstance(), width, height, 0, 0, animationBehaviorFactory); _ = spriteIndexedAnimationFactory
         spriteIndexedAnimationFactory.InitHWH()
         return spriteIndexedAnimationFactory
@@ -73,13 +81,28 @@ func SpriteIndexedAnimationFactory_CreateCWH(image IImage, basicColorArray []*Ba
 
 // throws Exception
 func SpriteIndexedAnimationFactory_CreateWH(image IImage, width int, height int, animationBehaviorFactory IAnimationBehaviorFactory) *SpriteIndexedAnimationFactory {
+image = JavaDesktopDynamic(image)
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
         return NewSpriteIndexedAnimationFactory(image, BasicColorUtil_GetInstance().ZERO_ARRAY, PrimitiveIntUtil_GetArrayInstance(), width, height, 0, 0, animationBehaviorFactory)
 }
 
 
 func NewSpriteIndexedAnimationFactory(image IImage, basicColorArray []*BasicColor, sequenceArray []int, width int, height int, dx int, dy int, animationBehaviorFactory IAnimationBehaviorFactory) *SpriteIndexedAnimationFactory {
-    this := &SpriteIndexedAnimationFactory{}
-        this.BaseImageAnimationFactory = *NewBaseImageAnimationFactory(image, sequenceArray, width, height, dx, dy, animationBehaviorFactory)
+image = JavaDesktopDynamic(image)
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+javaObject := new(SpriteIndexedAnimationFactory)
+ return JavaInit_NewSpriteIndexedAnimationFactory(javaObject, javaObject, image, basicColorArray, sequenceArray, width, height, dx, dy, animationBehaviorFactory) }
+func JavaInit_NewSpriteIndexedAnimationFactory(this *SpriteIndexedAnimationFactory, javaSelf any, image IImage, basicColorArray []*BasicColor, sequenceArray []int, width int, height int, dx int, dy int, animationBehaviorFactory IAnimationBehaviorFactory) *SpriteIndexedAnimationFactory {
+image = JavaDesktopDynamic(image)
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+    
+        JavaInit_NewBaseImageAnimationFactory(&this.BaseImageAnimationFactory, javaSelf, image, sequenceArray, width, height, dx, dy, animationBehaviorFactory)
         this.initFields()
         this.BasicColorArray = basicColorArray
     return this
@@ -109,6 +132,7 @@ func (this *SpriteIndexedAnimationFactory) GetInstance(instanceId int) IAnimatio
 
 // throws Exception
 func (this *SpriteIndexedAnimationFactory) GetInstanceAnimation(animationInterface IAnimation) IAnimation {
+animationInterface = JavaDesktopDynamic(animationInterface)
+
         return this.GetInstance(0)
 }
-

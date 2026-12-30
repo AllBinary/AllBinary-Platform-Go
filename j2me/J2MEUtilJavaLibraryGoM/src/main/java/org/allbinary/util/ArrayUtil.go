@@ -32,21 +32,28 @@ type ArrayUtil struct {
     MathUtil *MathUtil
 }
 
-var ArrayUtil_Instance *ArrayUtil = NewArrayUtil()
+var ArrayUtil_Instance *ArrayUtil 
 
 func (this *ArrayUtil) initFields() {
     this.MathUtil = MathUtil_GetInstance()
 }
 
 func NewArrayUtil() *ArrayUtil {
-    this := &ArrayUtil{}
+javaObject := new(ArrayUtil)
+ return JavaInit_NewArrayUtil(javaObject, javaObject) }
+func JavaInit_NewArrayUtil(this *ArrayUtil, javaSelf any) *ArrayUtil {
+ArrayUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func ArrayUtil_GetInstance() *ArrayUtil {
-        return ArrayUtil_Instance
+ArrayUtil_EnsureInitialized()
+
+        return (*ArrayUtil_Instance_Access())
 }
 
 
@@ -161,7 +168,7 @@ func (this *ArrayUtil) ToStringFromTwoDimensionaArray(twoDimensionalIntArray [][
             stringBuffer.Append(commonSeps.BRACE_CLOSE)
             stringBuffer.Append(commonSeps.NEW_LINE)
         }
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 
@@ -172,7 +179,7 @@ func (this *ArrayUtil) ToStringFromObjectArray(objectArray []any) string {
             stringBuffer.Append(StringUtil_GetInstance().ToString(objectArray[index]))
             stringBuffer.Append(commonSeps.COMMA_SEP)
         }
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 
@@ -183,6 +190,14 @@ func (this *ArrayUtil) ToStringFromByteArray(byteArray []int8) string {
             stringBuffer.Appendbyte(byteArray[index])
             stringBuffer.Append(commonSeps.COMMA_SEP)
         }
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
+
+var ArrayUtil_classInit JavaClassInit
+func ArrayUtil_EnsureInitialized() {
+ArrayUtil_classInit.Ensure(func() {
+ArrayUtil_Instance = NewArrayUtil()
+})
+}
+func ArrayUtil_Instance_Access() **ArrayUtil { ArrayUtil_EnsureInitialized(); return &ArrayUtil_Instance }

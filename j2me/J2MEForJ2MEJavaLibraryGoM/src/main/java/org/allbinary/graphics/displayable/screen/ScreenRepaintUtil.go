@@ -47,11 +47,16 @@ type ScreenRepaintUtil struct {
 
 
 func NewScreenRepaintUtil() *ScreenRepaintUtil {
-    this := &ScreenRepaintUtil{}
+javaObject := new(ScreenRepaintUtil)
+ return JavaInit_NewScreenRepaintUtil(javaObject, javaObject) }
+func JavaInit_NewScreenRepaintUtil(this *ScreenRepaintUtil, javaSelf any) *ScreenRepaintUtil {
+    
     return this
 }
 
 
 func ScreenRepaintUtil_Repaint(displayable IDisplayable) {
+displayable = JavaDesktopDynamic(displayable)
+
 }
 

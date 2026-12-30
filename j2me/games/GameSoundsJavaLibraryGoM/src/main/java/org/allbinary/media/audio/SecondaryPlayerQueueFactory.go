@@ -45,15 +45,30 @@ var _ = unicode.IsDigit
 type SecondaryPlayerQueueFactory struct {
 }
 
-var SecondaryPlayerQueueFactory_SINGLETON *PlayerQueue = NewPlayerQueue(4)
+var SecondaryPlayerQueueFactory_SINGLETON *PlayerQueue 
 
 func NewSecondaryPlayerQueueFactory() *SecondaryPlayerQueueFactory {
-    this := &SecondaryPlayerQueueFactory{}
+javaObject := new(SecondaryPlayerQueueFactory)
+ return JavaInit_NewSecondaryPlayerQueueFactory(javaObject, javaObject) }
+func JavaInit_NewSecondaryPlayerQueueFactory(this *SecondaryPlayerQueueFactory, javaSelf any) *SecondaryPlayerQueueFactory {
+SecondaryPlayerQueueFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func SecondaryPlayerQueueFactory_GetInstance() *PlayerQueue {
-        return SecondaryPlayerQueueFactory_SINGLETON
+SecondaryPlayerQueueFactory_EnsureInitialized()
+
+        return (*SecondaryPlayerQueueFactory_SINGLETON_Access())
 }
 
+
+var SecondaryPlayerQueueFactory_classInit JavaClassInit
+func SecondaryPlayerQueueFactory_EnsureInitialized() {
+SecondaryPlayerQueueFactory_classInit.Ensure(func() {
+SecondaryPlayerQueueFactory_SINGLETON = NewPlayerQueue(4)
+})
+}
+func SecondaryPlayerQueueFactory_SINGLETON_Access() **PlayerQueue { SecondaryPlayerQueueFactory_EnsureInitialized(); return &SecondaryPlayerQueueFactory_SINGLETON }

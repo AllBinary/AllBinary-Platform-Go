@@ -60,8 +60,11 @@ func (this *IndexedAnimationBehavior) initFields() {
 
 
 func NewIndexedAnimationBehavior(loopTotal int, frameDelayTime int64) *IndexedAnimationBehavior {
-    this := &IndexedAnimationBehavior{}
-    this.AnimationBehavior = *NewAnimationBehavior()
+javaObject := new(IndexedAnimationBehavior)
+ return JavaInit_NewIndexedAnimationBehavior(javaObject, javaObject, loopTotal, frameDelayTime) }
+func JavaInit_NewIndexedAnimationBehavior(this *IndexedAnimationBehavior, javaSelf any, loopTotal int, frameDelayTime int64) *IndexedAnimationBehavior {
+    
+    JavaInit_NewAnimationBehavior(&this.AnimationBehavior, javaSelf)
     this.initFields()
         this.LoopTotal = loopTotal
         this.FrameDelayTime = frameDelayTime

@@ -54,8 +54,11 @@ func (this *MultipleScrollSelectionFormRectPaintable) initFields() {
 
 
 func NewMultipleScrollSelectionFormRectPaintable(multipleScrollSelectionForm *MultipleScrollSelectionHorizontalForm) *MultipleScrollSelectionFormRectPaintable {
-    this := &MultipleScrollSelectionFormRectPaintable{}
-    this.Paintable = *NewPaintable()
+javaObject := new(MultipleScrollSelectionFormRectPaintable)
+ return JavaInit_NewMultipleScrollSelectionFormRectPaintable(javaObject, javaObject, multipleScrollSelectionForm) }
+func JavaInit_NewMultipleScrollSelectionFormRectPaintable(this *MultipleScrollSelectionFormRectPaintable, javaSelf any, multipleScrollSelectionForm *MultipleScrollSelectionHorizontalForm) *MultipleScrollSelectionFormRectPaintable {
+    
+    JavaInit_NewPaintable(&this.Paintable, javaSelf)
     this.initFields()
         this.MultipleScrollSelectionForm = multipleScrollSelectionForm
     return this
@@ -63,6 +66,8 @@ func NewMultipleScrollSelectionFormRectPaintable(multipleScrollSelectionForm *Mu
 
 
 func (this *MultipleScrollSelectionFormRectPaintable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MultipleScrollSelectionForm.FillRect(graphics)
 }
 

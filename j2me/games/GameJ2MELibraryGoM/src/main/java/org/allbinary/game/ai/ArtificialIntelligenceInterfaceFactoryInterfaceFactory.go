@@ -46,14 +46,19 @@ type ArtificialIntelligenceInterfaceFactoryInterfaceFactory struct {
     List IBasicArrayList
 }
 
-var ArtificialIntelligenceInterfaceFactoryInterfaceFactory_SINGLETON *ArtificialIntelligenceInterfaceFactoryInterfaceFactory = NewArtificialIntelligenceInterfaceFactoryInterfaceFactory()
+var ArtificialIntelligenceInterfaceFactoryInterfaceFactory_SINGLETON *ArtificialIntelligenceInterfaceFactoryInterfaceFactory 
 
 func (this *ArtificialIntelligenceInterfaceFactoryInterfaceFactory) initFields() {
     this.List = BasicArrayListUtil_GetInstance().GetImmutableInstance()
 }
 
 func NewArtificialIntelligenceInterfaceFactoryInterfaceFactory() *ArtificialIntelligenceInterfaceFactoryInterfaceFactory {
-    this := &ArtificialIntelligenceInterfaceFactoryInterfaceFactory{}
+javaObject := new(ArtificialIntelligenceInterfaceFactoryInterfaceFactory)
+ return JavaInit_NewArtificialIntelligenceInterfaceFactoryInterfaceFactory(javaObject, javaObject) }
+func JavaInit_NewArtificialIntelligenceInterfaceFactoryInterfaceFactory(this *ArtificialIntelligenceInterfaceFactoryInterfaceFactory, javaSelf any) *ArtificialIntelligenceInterfaceFactoryInterfaceFactory {
+ArtificialIntelligenceInterfaceFactoryInterfaceFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -65,12 +70,14 @@ func (this *ArtificialIntelligenceInterfaceFactoryInterfaceFactory) Clear() {
 
 
 func ArtificialIntelligenceInterfaceFactoryInterfaceFactory_GetInstance() *ArtificialIntelligenceInterfaceFactoryInterfaceFactory {
-        return ArtificialIntelligenceInterfaceFactoryInterfaceFactory_SINGLETON
+ArtificialIntelligenceInterfaceFactoryInterfaceFactory_EnsureInitialized()
+
+        return (*ArtificialIntelligenceInterfaceFactoryInterfaceFactory_SINGLETON_Access())
 }
 
 
 func (this *ArtificialIntelligenceInterfaceFactoryInterfaceFactory) GetInstanceFromCollection(hashtable *ABHashtable[any, any]) ArtificialIntelligenceInterfaceFactoryInterface {
-        var typeInteger int = func() int { value := any(hashtable.Get(func() any { value := any(BasicAI_ID); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero int; return zero }; return value.(int) }(); _ = typeInteger
+        var typeInteger int = func() int { value := any(hashtable.Get(func() any { value := any((*BasicAI_ID_Access())); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero int; return zero }; return value.(int) }(); _ = typeInteger
         var type_ int = int(typeInteger); _ = type_
         var artificialIntelligenceInterfaceFactoryInterface ArtificialIntelligenceInterfaceFactoryInterface = func() ArtificialIntelligenceInterfaceFactoryInterface { value := any(this.List.BasicArrayList_().ObjectArray[type_ - 1]); if value == nil { var zero ArtificialIntelligenceInterfaceFactoryInterface; return zero }; return value.(ArtificialIntelligenceInterfaceFactoryInterface) }(); _ = artificialIntelligenceInterfaceFactoryInterface
         return artificialIntelligenceInterfaceFactoryInterface
@@ -78,6 +85,15 @@ func (this *ArtificialIntelligenceInterfaceFactoryInterfaceFactory) GetInstanceF
 
 
 func (this *ArtificialIntelligenceInterfaceFactoryInterfaceFactory) Add(artificialIntelligenceInterfaceFactoryInterface ArtificialIntelligenceInterfaceFactoryInterface) {
+artificialIntelligenceInterfaceFactoryInterface = JavaDesktopDynamic(artificialIntelligenceInterfaceFactoryInterface)
+
         this.List.Add(artificialIntelligenceInterfaceFactoryInterface)
 }
 
+var ArtificialIntelligenceInterfaceFactoryInterfaceFactory_classInit JavaClassInit
+func ArtificialIntelligenceInterfaceFactoryInterfaceFactory_EnsureInitialized() {
+ArtificialIntelligenceInterfaceFactoryInterfaceFactory_classInit.Ensure(func() {
+ArtificialIntelligenceInterfaceFactoryInterfaceFactory_SINGLETON = NewArtificialIntelligenceInterfaceFactoryInterfaceFactory()
+})
+}
+func ArtificialIntelligenceInterfaceFactoryInterfaceFactory_SINGLETON_Access() **ArtificialIntelligenceInterfaceFactoryInterfaceFactory { ArtificialIntelligenceInterfaceFactoryInterfaceFactory_EnsureInitialized(); return &ArtificialIntelligenceInterfaceFactoryInterfaceFactory_SINGLETON }

@@ -54,8 +54,15 @@ func (this *AnimationCompositePaintable) initFields() {
 
 
 func NewAnimationCompositePaintable(animationInterface IAnimation) *AnimationCompositePaintable {
-    this := &AnimationCompositePaintable{}
-    this.InitUpdatePaintable = *NewInitUpdatePaintable()
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+javaObject := new(AnimationCompositePaintable)
+ return JavaInit_NewAnimationCompositePaintable(javaObject, javaObject, animationInterface) }
+func JavaInit_NewAnimationCompositePaintable(this *AnimationCompositePaintable, javaSelf any, animationInterface IAnimation) *AnimationCompositePaintable {
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+    
+    JavaInit_NewInitUpdatePaintable(&this.InitUpdatePaintable, javaSelf)
     this.initFields()
         this.AnimationInterface = animationInterface
     return this
@@ -63,11 +70,15 @@ func NewAnimationCompositePaintable(animationInterface IAnimation) *AnimationCom
 
 
 func (this *AnimationCompositePaintable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.AnimationInterface.PaintXY(graphics, 0, 0)
 }
 
 
 func (this *AnimationCompositePaintable) PaintThreed(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.AnimationInterface.PaintThreedXYZ(graphics, 0, 0, 0)
 }
 

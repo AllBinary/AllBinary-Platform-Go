@@ -47,7 +47,7 @@ type GravityUtil struct {
     MAX_GAME_VELOCITY int
 }
 
-var GravityUtil_Instance *GravityUtil = NewGravityUtil()
+var GravityUtil_Instance *GravityUtil 
 
 func (this *GravityUtil) initFields() {
     this.GAME_GRAVITY_VELOCITY = 1800
@@ -55,18 +55,34 @@ func (this *GravityUtil) initFields() {
 }
 
 func NewGravityUtil() *GravityUtil {
-    this := &GravityUtil{}
+javaObject := new(GravityUtil)
+ return JavaInit_NewGravityUtil(javaObject, javaObject) }
+func JavaInit_NewGravityUtil(this *GravityUtil, javaSelf any) *GravityUtil {
+GravityUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GravityUtil_GetInstance() *GravityUtil {
-        return GravityUtil_Instance
+GravityUtil_EnsureInitialized()
+
+        return (*GravityUtil_Instance_Access())
 }
 
 
 func (this *GravityUtil) Process(velocityProperties IBasicVelocityProperties, customGravity int) {
+velocityProperties = JavaDesktopDynamic(velocityProperties)
+
         velocityProperties.GetVelocityYBasicDecimalP().Addint(customGravity)
 }
 
+var GravityUtil_classInit JavaClassInit
+func GravityUtil_EnsureInitialized() {
+GravityUtil_classInit.Ensure(func() {
+GravityUtil_Instance = NewGravityUtil()
+})
+}
+func GravityUtil_Instance_Access() **GravityUtil { GravityUtil_EnsureInitialized(); return &GravityUtil_Instance }

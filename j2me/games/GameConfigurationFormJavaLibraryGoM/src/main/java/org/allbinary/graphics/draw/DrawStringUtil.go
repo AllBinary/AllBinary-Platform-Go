@@ -47,33 +47,42 @@ type DrawStringUtil struct {
     Anchor int
 }
 
-var DrawStringUtil_Instance *DrawStringUtil = NewDrawStringUtil()
+var DrawStringUtil_Instance *DrawStringUtil 
 
 func (this *DrawStringUtil) initFields() {
     this.EMPTY_STRING = StringUtil_GetInstance().EMPTY_STRING
-    this.Anchor = Anchor_TOP_LEFT
+    this.Anchor = (*Anchor_TOP_LEFT_Access())
 }
 
 func NewDrawStringUtil() *DrawStringUtil {
-    this := &DrawStringUtil{}
+javaObject := new(DrawStringUtil)
+ return JavaInit_NewDrawStringUtil(javaObject, javaObject) }
+func JavaInit_NewDrawStringUtil(this *DrawStringUtil, javaSelf any) *DrawStringUtil {
+DrawStringUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func DrawStringUtil_GetInstance() *DrawStringUtil {
-        return DrawStringUtil_Instance
+DrawStringUtil_EnsureInitialized()
+
+        return (*DrawStringUtil_Instance_Access())
 }
 
 
 func (this *DrawStringUtil) DrawCenterString(graphics IGraphics, string_ string, offset int, length int, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         var width int = (graphics.GetFont().SubstringWidth(string_, offset, length) >> 1); _ = width
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append("Exception: stringLength: ").Appendint(len(string_)).Append(" offset: ").Appendint(offset).Append(" currentLength: ").Appendint(length)), this, "drawCenterString")
+            PreLogUtil_Put(JavaDesktopString(NewStringMaker().Append("Exception: stringLength: ").Appendint(len(string_)).Append(" offset: ").Appendint(offset).Append(" currentLength: ").Appendint(length)), this, "drawCenterString")
                 }
             }()
             graphics.DrawSubstring(string_, offset, length, x - width, y, this.Anchor)
@@ -85,6 +94,8 @@ func (this *DrawStringUtil) DrawCenterString(graphics IGraphics, string_ string,
 
 
 func (this *DrawStringUtil) DrawCenterStrings(graphics IGraphics, stringArray []string, maxWidth int, charHeight int, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         var extraLines int = 0; _ = extraLines
         for index := int(0); index < len(stringArray); index++ {
             var string_ string = stringArray[index]; _ = string_
@@ -119,3 +130,10 @@ func (this *DrawStringUtil) DrawCenterStrings(graphics IGraphics, stringArray []
         }
 }
 
+var DrawStringUtil_classInit JavaClassInit
+func DrawStringUtil_EnsureInitialized() {
+DrawStringUtil_classInit.Ensure(func() {
+DrawStringUtil_Instance = NewDrawStringUtil()
+})
+}
+func DrawStringUtil_Instance_Access() **DrawStringUtil { DrawStringUtil_EnsureInitialized(); return &DrawStringUtil_Instance }

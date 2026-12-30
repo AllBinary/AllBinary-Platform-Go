@@ -35,32 +35,44 @@ type SwtOpenGLESImageBridge struct {
 
 
 func NewSwtOpenGLESImageBridge() *SwtOpenGLESImageBridge {
-    this := &SwtOpenGLESImageBridge{}
+javaObject := new(SwtOpenGLESImageBridge)
+ return JavaInit_NewSwtOpenGLESImageBridge(javaObject, javaObject) }
+func JavaInit_NewSwtOpenGLESImageBridge(this *SwtOpenGLESImageBridge, javaSelf any) *SwtOpenGLESImageBridge {
+    
     return this
 }
 
 
 func SwtOpenGLESImageBridge_AddImage(util *OpenGLUtil, image IImage) IImage {
+image = JavaDesktopDynamic(image)
+
         return util.AddImage(image)
 }
 
 
 func SwtOpenGLESImageBridge_IsCustomScaling(util *OpenGLESImageExclusionUtil, image IImage) bool {
+image = JavaDesktopDynamic(image)
+
         return util.IsCustomScaling(image)
 }
 
 
 func SwtOpenGLESImageBridge_GetOpenGLESImage(image IImage) IOpenGLESImage {
+image = JavaDesktopDynamic(image)
+
         return func() IOpenGLESImage { value := any(image); if value == nil { var zero IOpenGLESImage; return zero }; return value.(IOpenGLESImage) }()
 }
 
 
 func SwtOpenGLESImageBridge_GetBitmapImage(image IOpenGLESImage) IImage {
+image = JavaDesktopDynamic(image)
+
         return image.OpenGLESImage_().OpenGLBitmap.GetImage()
 }
 
 
 func SwtOpenGLESImageBridge_AsImage(image IOpenGLESImage) IImage {
+image = JavaDesktopDynamic(image)
+
         return image
 }
-

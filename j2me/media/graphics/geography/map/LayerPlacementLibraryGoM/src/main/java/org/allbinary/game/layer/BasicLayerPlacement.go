@@ -43,9 +43,24 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BasicLayerPlacement struct {
+javaDesktopSelf any
+
     LayerType *LayerPlacementType
     Width int
     Height int
+}
+
+// The Java class BasicLayerPlacement has subclasses so its variables are this interface
+type IBasicLayerPlacement interface {
+    BasicLayerPlacement_() *BasicLayerPlacement
+    GetWidth() int
+    GetHeight() int
+    GetLayerType() *LayerPlacementType
+    SetLayerType(layerType *LayerPlacementType)
+}
+
+func (this *BasicLayerPlacement) BasicLayerPlacement_() *BasicLayerPlacement {
+    return this
 }
 
 
@@ -57,7 +72,12 @@ func (this *BasicLayerPlacement) initFields() {
 
 
 func NewBasicLayerPlacement(layerType *LayerPlacementType, width int, height int) *BasicLayerPlacement {
-    this := &BasicLayerPlacement{}
+javaObject := new(BasicLayerPlacement)
+ return JavaInit_NewBasicLayerPlacement(javaObject, javaObject, layerType, width, height) }
+func JavaInit_NewBasicLayerPlacement(this *BasicLayerPlacement, javaSelf any, layerType *LayerPlacementType, width int, height int) *BasicLayerPlacement {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         this.LayerType = layerType
         this.Width = width
@@ -85,3 +105,5 @@ func (this *BasicLayerPlacement) SetLayerType(layerType *LayerPlacementType) {
         this.LayerType = layerType
 }
 
+func (this *BasicLayerPlacement) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BasicLayerPlacement) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

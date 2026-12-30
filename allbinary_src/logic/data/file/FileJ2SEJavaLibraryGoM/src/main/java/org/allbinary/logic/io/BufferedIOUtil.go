@@ -47,7 +47,10 @@ type BufferedIOUtil struct {
 
 
 func NewBufferedIOUtil() *BufferedIOUtil {
-    this := &BufferedIOUtil{}
+javaObject := new(BufferedIOUtil)
+ return JavaInit_NewBufferedIOUtil(javaObject, javaObject) }
+func JavaInit_NewBufferedIOUtil(this *BufferedIOUtil, javaSelf any) *BufferedIOUtil {
+    
     return this
 }
 

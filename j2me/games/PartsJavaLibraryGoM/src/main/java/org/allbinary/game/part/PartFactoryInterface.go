@@ -46,4 +46,3 @@ type PartFactoryInterface interface {
     GetInstance(sourceLayerInterface IAllBinaryLayer, relativeRelationship IRelativeRelationship) PartInterface
 }
 
-

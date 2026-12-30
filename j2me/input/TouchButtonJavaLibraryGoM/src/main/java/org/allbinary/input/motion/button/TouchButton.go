@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type TouchButton struct {
+javaDesktopSelf any
+
     Paintable
     LogUtil *LogUtil
     CommonStrings *CommonStrings
@@ -86,7 +88,7 @@ func (this *TouchButton) initFields() {
     
     
     
-    this.RectangleP = RectangleFactory_SINGLETON
+    this.RectangleP = (*RectangleFactory_SINGLETON_Access())
     
     
     
@@ -96,13 +98,34 @@ func (this *TouchButton) initFields() {
 
 // throws Exception
 func TouchButton_CreateButton(touchButtonInput *TouchButtonInput, touchButtonResource ITouchButtonResource, rawRectangle *Rectangle, cellPosition ICellPosition, xBorder int, yBorder int) ITouchButton {
+touchButtonResource = JavaDesktopDynamic(touchButtonResource)
+
+cellPosition = JavaDesktopDynamic(cellPosition)
+
         return NewTouchButton(touchButtonInput, FeaturedAnimationInterfaceFactoryInterfaceFactory_GetInstance().Get(touchButtonResource.TouchButtonResource_().RESOURCE).GetInstance(0), FeaturedAnimationInterfaceFactoryInterfaceFactory_GetInstance().Get(touchButtonResource.TouchButtonResource_().HINT).GetInstance(0), rawRectangle, cellPosition, xBorder, yBorder)
 }
 
 
 func NewTouchButton(touchButtonInput *TouchButtonInput, animationInterface IAnimation, hintAnimationInterface IAnimation, rawRectangle *Rectangle, cellPosition ICellPosition, xBorder int, yBorder int) *TouchButton {
-    this := &TouchButton{}
-    this.Paintable = *NewPaintable()
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+hintAnimationInterface = JavaDesktopDynamic(hintAnimationInterface)
+
+cellPosition = JavaDesktopDynamic(cellPosition)
+
+javaObject := new(TouchButton)
+ return JavaInit_NewTouchButton(javaObject, javaObject, touchButtonInput, animationInterface, hintAnimationInterface, rawRectangle, cellPosition, xBorder, yBorder) }
+func JavaInit_NewTouchButton(this *TouchButton, javaSelf any, touchButtonInput *TouchButtonInput, animationInterface IAnimation, hintAnimationInterface IAnimation, rawRectangle *Rectangle, cellPosition ICellPosition, xBorder int, yBorder int) *TouchButton {
+this.javaDesktopSelf = javaSelf
+
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+hintAnimationInterface = JavaDesktopDynamic(hintAnimationInterface)
+
+cellPosition = JavaDesktopDynamic(cellPosition)
+
+    
+    JavaInit_NewPaintable(&this.Paintable, javaSelf)
     this.initFields()
         this.TouchButtonInput = touchButtonInput
         this.AnimationInterface = animationInterface
@@ -111,18 +134,22 @@ func NewTouchButton(touchButtonInput *TouchButtonInput, animationInterface IAnim
         this.CellPositionP = cellPosition
         this.XBorder = xBorder
         this.YBorder = yBorder
-        this.UpdateRectangle()
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Created: ").Append(this.ToString())), this, this.CommonStrings.CONSTRUCTOR)
+        JavaDesktopDynamic[ITouchButton](this).UpdateRectangle()
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("Created: ").Append(this.ToString())), this, this.CommonStrings.CONSTRUCTOR)
     return this
 }
 
 
 func (this *TouchButton) PaintHint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.HintAnimationInterface.PaintXY(graphics, this.AnimationX, this.HintAnimationY)
 }
 
 
 func (this *TouchButton) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.AnimationInterface.PaintXY(graphics, this.AnimationX, this.AnimationY)
 }
 
@@ -177,10 +204,13 @@ func (this *TouchButton) ToString() string {
         stringBuffer.Appendint(this.XBorder)
         stringBuffer.Append(" yBorder: ")
         stringBuffer.Appendint(this.YBorder)
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *TouchButton) String() string {
     return this.ToString()
 }
 
+
+func (this *TouchButton) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *TouchButton) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -63,7 +63,14 @@ func (this *CreateGameRunnable) initFields() {
 
 
 func NewCreateGameRunnable(demoGameMidlet IDemoGameMidlet, hashtable *ABHashtable[any, any]) *CreateGameRunnable {
-    this := &CreateGameRunnable{}
+demoGameMidlet = JavaDesktopDynamic(demoGameMidlet)
+
+javaObject := new(CreateGameRunnable)
+ return JavaInit_NewCreateGameRunnable(javaObject, javaObject, demoGameMidlet, hashtable) }
+func JavaInit_NewCreateGameRunnable(this *CreateGameRunnable, javaSelf any, demoGameMidlet IDemoGameMidlet, hashtable *ABHashtable[any, any]) *CreateGameRunnable {
+demoGameMidlet = JavaDesktopDynamic(demoGameMidlet)
+
+    
     this.initFields()
         this.DemoGameMidlet = demoGameMidlet
         this.Hashtable = hashtable
@@ -95,4 +102,3 @@ func (this *CreateGameRunnable) Run() {
             return
         }
 }
-

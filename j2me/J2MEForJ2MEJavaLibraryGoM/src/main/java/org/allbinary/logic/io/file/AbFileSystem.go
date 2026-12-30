@@ -48,7 +48,7 @@ type AbFileSystem struct {
     CommonStrings *CommonStrings
 }
 
-var AbFileSystem_Instance *AbFileSystem = NewAbFileSystem()
+var AbFileSystem_Instance *AbFileSystem 
 
 func (this *AbFileSystem) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -56,14 +56,21 @@ func (this *AbFileSystem) initFields() {
 }
 
 func NewAbFileSystem() *AbFileSystem {
-    this := &AbFileSystem{}
+javaObject := new(AbFileSystem)
+ return JavaInit_NewAbFileSystem(javaObject, javaObject) }
+func JavaInit_NewAbFileSystem(this *AbFileSystem, javaSelf any) *AbFileSystem {
+AbFileSystem_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func AbFileSystem_GetInstance() *AbFileSystem {
-        return AbFileSystem_Instance
+AbFileSystem_EnsureInitialized()
+
+        return (*AbFileSystem_Instance_Access())
 }
 
 
@@ -129,3 +136,11 @@ func (this *AbFileSystem) Close(closeable any) bool {
     panic("unreachable")
 }
 
+
+var AbFileSystem_classInit JavaClassInit
+func AbFileSystem_EnsureInitialized() {
+AbFileSystem_classInit.Ensure(func() {
+AbFileSystem_Instance = NewAbFileSystem()
+})
+}
+func AbFileSystem_Instance_Access() **AbFileSystem { AbFileSystem_EnsureInitialized(); return &AbFileSystem_Instance }

@@ -49,8 +49,11 @@ type MotionGestureInput struct {
 
 
 func NewMotionGestureInput(id int, name string) *MotionGestureInput {
-    this := &MotionGestureInput{}
-        this.Input = *NewInput(id, name)
+javaObject := new(MotionGestureInput)
+ return JavaInit_NewMotionGestureInput(javaObject, javaObject, id, name) }
+func JavaInit_NewMotionGestureInput(this *MotionGestureInput, javaSelf any, id int, name string) *MotionGestureInput {
+    
+        JavaInit_NewInput(&this.Input, javaSelf, id, name)
         var inputFactory *InputFactory = InputFactory_GetInstance(); _ = inputFactory
         inputFactory.Add(this.GetId(), this)
     return this

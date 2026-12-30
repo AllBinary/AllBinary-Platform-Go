@@ -53,7 +53,7 @@ type GraphicsStrings struct {
     HEIGHT string
 }
 
-var GraphicsStrings_Instance *GraphicsStrings = NewGraphicsStrings()
+var GraphicsStrings_Instance *GraphicsStrings 
 
 func (this *GraphicsStrings) initFields() {
     this.ANIMATION = "animation"
@@ -67,13 +67,28 @@ func (this *GraphicsStrings) initFields() {
 }
 
 func NewGraphicsStrings() *GraphicsStrings {
-    this := &GraphicsStrings{}
+javaObject := new(GraphicsStrings)
+ return JavaInit_NewGraphicsStrings(javaObject, javaObject) }
+func JavaInit_NewGraphicsStrings(this *GraphicsStrings, javaSelf any) *GraphicsStrings {
+GraphicsStrings_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GraphicsStrings_GetInstance() *GraphicsStrings {
-        return GraphicsStrings_Instance
+GraphicsStrings_EnsureInitialized()
+
+        return (*GraphicsStrings_Instance_Access())
 }
 
+
+var GraphicsStrings_classInit JavaClassInit
+func GraphicsStrings_EnsureInitialized() {
+GraphicsStrings_classInit.Ensure(func() {
+GraphicsStrings_Instance = NewGraphicsStrings()
+})
+}
+func GraphicsStrings_Instance_Access() **GraphicsStrings { GraphicsStrings_EnsureInitialized(); return &GraphicsStrings_Instance }

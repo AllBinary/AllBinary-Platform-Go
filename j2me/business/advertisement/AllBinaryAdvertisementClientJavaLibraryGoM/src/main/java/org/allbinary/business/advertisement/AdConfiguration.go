@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type AdConfiguration struct {
+javaDesktopSelf any
+
     INNERACTIVE string
     LEADBOLT string
     ADMOB string
@@ -72,7 +74,12 @@ func (this *AdConfiguration) initFields() {
 
 
 func NewAdConfiguration(advertIdArray []any) *AdConfiguration {
-    this := &AdConfiguration{}
+javaObject := new(AdConfiguration)
+ return JavaInit_NewAdConfiguration(javaObject, javaObject, advertIdArray) }
+func JavaInit_NewAdConfiguration(this *AdConfiguration, javaSelf any, advertIdArray []any) *AdConfiguration {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         this.INNERACTIVE = func() string { value := any(advertIdArray[0]); if value == nil { var zero string; return zero }; return value.(string) }()
         this.ADMOB = func() string { value := any(advertIdArray[1]); if value == nil { var zero string; return zero }; return value.(string) }()
@@ -106,3 +113,5 @@ func (this *AdConfiguration) IsShowAds() bool {
         return true
 }
 
+func (this *AdConfiguration) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *AdConfiguration) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

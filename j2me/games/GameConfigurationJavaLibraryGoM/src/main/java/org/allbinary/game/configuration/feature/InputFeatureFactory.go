@@ -50,7 +50,7 @@ type InputFeatureFactory struct {
     SINGLE_KEY_PRESS *InputFeature
 }
 
-var InputFeatureFactory_Instance *InputFeatureFactory = NewInputFeatureFactory()
+var InputFeatureFactory_Instance *InputFeatureFactory 
 
 func (this *InputFeatureFactory) initFields() {
     this.REMOVE_DUPLICATE_KEY_PRESSES = NewInputFeature("Remove Duplicate Key Presses")
@@ -62,12 +62,19 @@ func (this *InputFeatureFactory) initFields() {
 
 
 func InputFeatureFactory_GetInstance() *InputFeatureFactory {
-        return InputFeatureFactory_Instance
+InputFeatureFactory_EnsureInitialized()
+
+        return (*InputFeatureFactory_Instance_Access())
 }
 
 
 func NewInputFeatureFactory() *InputFeatureFactory {
-    this := &InputFeatureFactory{}
+javaObject := new(InputFeatureFactory)
+ return JavaInit_NewInputFeatureFactory(javaObject, javaObject) }
+func JavaInit_NewInputFeatureFactory(this *InputFeatureFactory, javaSelf any) *InputFeatureFactory {
+InputFeatureFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -83,3 +90,11 @@ func (this *InputFeatureFactory) IsSingleKeyProcessing() bool {
     panic("unreachable")
 }
 
+
+var InputFeatureFactory_classInit JavaClassInit
+func InputFeatureFactory_EnsureInitialized() {
+InputFeatureFactory_classInit.Ensure(func() {
+InputFeatureFactory_Instance = NewInputFeatureFactory()
+})
+}
+func InputFeatureFactory_Instance_Access() **InputFeatureFactory { InputFeatureFactory_EnsureInitialized(); return &InputFeatureFactory_Instance }

@@ -47,7 +47,10 @@ type CommandCurrentSelectionFormFactory struct {
 
 
 func NewCommandCurrentSelectionFormFactory() *CommandCurrentSelectionFormFactory {
-    this := &CommandCurrentSelectionFormFactory{}
+javaObject := new(CommandCurrentSelectionFormFactory)
+ return JavaInit_NewCommandCurrentSelectionFormFactory(javaObject, javaObject) }
+func JavaInit_NewCommandCurrentSelectionFormFactory(this *CommandCurrentSelectionFormFactory, javaSelf any) *CommandCurrentSelectionFormFactory {
+    
     return this
 }
 

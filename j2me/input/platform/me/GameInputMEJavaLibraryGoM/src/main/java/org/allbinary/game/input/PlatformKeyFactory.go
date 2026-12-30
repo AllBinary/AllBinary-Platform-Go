@@ -45,19 +45,26 @@ var _ = unicode.IsDigit
 type PlatformKeyFactory struct {
 }
 
-var PlatformKeyFactory_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var PlatformKeyFactory_Instance any 
 
 func NewPlatformKeyFactory() *PlatformKeyFactory {
-    this := &PlatformKeyFactory{}
+javaObject := new(PlatformKeyFactory)
+ return JavaInit_NewPlatformKeyFactory(javaObject, javaObject) }
+func JavaInit_NewPlatformKeyFactory(this *PlatformKeyFactory, javaSelf any) *PlatformKeyFactory {
+PlatformKeyFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func PlatformKeyFactory_GetInstance() *PlatformKeyFactory {
-        if PlatformKeyFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            PlatformKeyFactory_Instance = NewPlatformKeyFactory()
+PlatformKeyFactory_EnsureInitialized()
+
+        if (*PlatformKeyFactory_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*PlatformKeyFactory_Instance_Access()) = NewPlatformKeyFactory()
         }
-        return func() *PlatformKeyFactory { value := any(PlatformKeyFactory_Instance); if value == nil { var zero *PlatformKeyFactory; return zero }; return value.(*PlatformKeyFactory) }()
+        return func() *PlatformKeyFactory { value := any((*PlatformKeyFactory_Instance_Access())); if value == nil { var zero *PlatformKeyFactory; return zero }; return value.(*PlatformKeyFactory) }()
 }
 
 
@@ -67,41 +74,65 @@ func (this *PlatformKeyFactory) GetString(keyCode int) string {
 
 
 func (this *PlatformKeyFactory) IsSubmission(input IInput) bool {
+input = JavaDesktopDynamic(input)
+
         return J2MEKeyFactory_GetInstance().IsSubmission(input)
 }
 
 
 func (this *PlatformKeyFactory) IsDelete(input IInput) bool {
+input = JavaDesktopDynamic(input)
+
         return J2MEKeyFactory_GetInstance().IsDelete(input)
 }
 
 
 func (this *PlatformKeyFactory) IsBackSpace(input IInput) bool {
+input = JavaDesktopDynamic(input)
+
         return J2MEKeyFactory_GetInstance().IsBackSpace(input)
 }
 
 
 func (this *PlatformKeyFactory) IsLeft(input IInput) bool {
+input = JavaDesktopDynamic(input)
+
         return J2MEKeyFactory_GetInstance().IsLeft(input)
 }
 
 
 func (this *PlatformKeyFactory) IsRight(input IInput) bool {
+input = JavaDesktopDynamic(input)
+
         return J2MEKeyFactory_GetInstance().IsRight(input)
 }
 
 
 func (this *PlatformKeyFactory) IsUp(input IInput) bool {
+input = JavaDesktopDynamic(input)
+
         return J2MEKeyFactory_GetInstance().IsUp(input)
 }
 
 
 func (this *PlatformKeyFactory) IsDown(input IInput) bool {
+input = JavaDesktopDynamic(input)
+
         return J2MEKeyFactory_GetInstance().IsDown(input)
 }
 
 
 func (this *PlatformKeyFactory) IsEnter(input IInput) bool {
+input = JavaDesktopDynamic(input)
+
         return J2MEKeyFactory_GetInstance().IsEnter(input)
 }
 
+
+var PlatformKeyFactory_classInit JavaClassInit
+func PlatformKeyFactory_EnsureInitialized() {
+PlatformKeyFactory_classInit.Ensure(func() {
+PlatformKeyFactory_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func PlatformKeyFactory_Instance_Access() *any { PlatformKeyFactory_EnsureInitialized(); return &PlatformKeyFactory_Instance }

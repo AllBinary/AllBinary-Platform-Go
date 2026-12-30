@@ -34,7 +34,7 @@ type BasicGameInfoFactory struct {
     Total int
 }
 
-var BasicGameInfoFactory_SINGLETON *BasicGameInfoFactory = NewBasicGameInfoFactory()
+var BasicGameInfoFactory_SINGLETON *BasicGameInfoFactory 
 
 func (this *BasicGameInfoFactory) initFields() {
     
@@ -44,12 +44,19 @@ func (this *BasicGameInfoFactory) initFields() {
 
 
 func BasicGameInfoFactory_GetInstance() *BasicGameInfoFactory {
-        return BasicGameInfoFactory_SINGLETON
+BasicGameInfoFactory_EnsureInitialized()
+
+        return (*BasicGameInfoFactory_SINGLETON_Access())
 }
 
 
 func NewBasicGameInfoFactory() *BasicGameInfoFactory {
-    this := &BasicGameInfoFactory{}
+javaObject := new(BasicGameInfoFactory)
+ return JavaInit_NewBasicGameInfoFactory(javaObject, javaObject) }
+func JavaInit_NewBasicGameInfoFactory(this *BasicGameInfoFactory, javaSelf any) *BasicGameInfoFactory {
+BasicGameInfoFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -76,3 +83,10 @@ func (this *BasicGameInfoFactory) HowManyLeft() int {
         return this.Total - this.CurrentDestroyIndex
 }
 
+var BasicGameInfoFactory_classInit JavaClassInit
+func BasicGameInfoFactory_EnsureInitialized() {
+BasicGameInfoFactory_classInit.Ensure(func() {
+BasicGameInfoFactory_SINGLETON = NewBasicGameInfoFactory()
+})
+}
+func BasicGameInfoFactory_SINGLETON_Access() **BasicGameInfoFactory { BasicGameInfoFactory_EnsureInitialized(); return &BasicGameInfoFactory_SINGLETON }

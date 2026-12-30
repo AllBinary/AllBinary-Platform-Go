@@ -71,7 +71,10 @@ func (this *BasicColor) initFields() {
 
 
 func NewBasicColor(alphaValue int, value int, name string) *BasicColor {
-    this := &BasicColor{}
+javaObject := new(BasicColor)
+ return JavaInit_NewBasicColor(javaObject, javaObject, alphaValue, value, name) }
+func JavaInit_NewBasicColor(this *BasicColor, javaSelf any, alphaValue int, value int, name string) *BasicColor {
+    
     this.initFields()
         this.Name = name
         var tempValue int; _ = tempValue
@@ -125,7 +128,7 @@ func (this *BasicColor) ToString() string {
         stringBuffer.Appendshort(this.Blue)
         stringBuffer.Append(" Value: ")
         stringBuffer.Appendint(this.Value)
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *BasicColor) String() string {

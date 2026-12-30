@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ShaderUpdater struct {
+javaDesktopSelf any
+
     CommonStrings *CommonStrings
     RendererStrings *RendererStrings
 }
@@ -57,7 +59,7 @@ func (this *ShaderUpdater) ShaderUpdater_() *ShaderUpdater {
     return this
 }
 
-var ShaderUpdater_Instance IShaderUpdater = NewShaderUpdater()
+var ShaderUpdater_Instance IShaderUpdater 
 
 func (this *ShaderUpdater) initFields() {
     this.CommonStrings = CommonStrings_GetInstance()
@@ -65,17 +67,39 @@ func (this *ShaderUpdater) initFields() {
 }
 
 func NewShaderUpdater() *ShaderUpdater {
-    this := &ShaderUpdater{}
+javaObject := new(ShaderUpdater)
+ return JavaInit_NewShaderUpdater(javaObject, javaObject) }
+func JavaInit_NewShaderUpdater(this *ShaderUpdater, javaSelf any) *ShaderUpdater {
+this.javaDesktopSelf = javaSelf
+
+ShaderUpdater_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func ShaderUpdater_GetInstance() IShaderUpdater {
-        return ShaderUpdater_Instance
+ShaderUpdater_EnsureInitialized()
+
+        return (*ShaderUpdater_Instance_Access())
 }
 
 
 func (this *ShaderUpdater) OnSurfaceCreated(gl GL10, eglConfig *EGLConfig) {
+gl = JavaDesktopDynamic(gl)
+
 }
 
+
+var ShaderUpdater_classInit JavaClassInit
+func ShaderUpdater_EnsureInitialized() {
+ShaderUpdater_classInit.Ensure(func() {
+ShaderUpdater_Instance = NewShaderUpdater()
+})
+}
+func ShaderUpdater_Instance_Access() *IShaderUpdater { ShaderUpdater_EnsureInitialized(); return &ShaderUpdater_Instance }
+
+func (this *ShaderUpdater) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ShaderUpdater) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

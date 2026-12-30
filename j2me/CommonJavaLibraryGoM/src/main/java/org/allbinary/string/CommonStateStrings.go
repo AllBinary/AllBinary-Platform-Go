@@ -57,7 +57,7 @@ type CommonStateStrings struct {
     ON_START_COMMAND string
 }
 
-var CommonStateStrings_Instance *CommonStateStrings = NewCommonStateStrings()
+var CommonStateStrings_Instance *CommonStateStrings 
 
 func (this *CommonStateStrings) initFields() {
     this.CONTEXT = "Context: "
@@ -75,13 +75,28 @@ func (this *CommonStateStrings) initFields() {
 }
 
 func NewCommonStateStrings() *CommonStateStrings {
-    this := &CommonStateStrings{}
+javaObject := new(CommonStateStrings)
+ return JavaInit_NewCommonStateStrings(javaObject, javaObject) }
+func JavaInit_NewCommonStateStrings(this *CommonStateStrings, javaSelf any) *CommonStateStrings {
+CommonStateStrings_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func CommonStateStrings_GetInstance() *CommonStateStrings {
-        return CommonStateStrings_Instance
+CommonStateStrings_EnsureInitialized()
+
+        return (*CommonStateStrings_Instance_Access())
 }
 
+
+var CommonStateStrings_classInit JavaClassInit
+func CommonStateStrings_EnsureInitialized() {
+CommonStateStrings_classInit.Ensure(func() {
+CommonStateStrings_Instance = NewCommonStateStrings()
+})
+}
+func CommonStateStrings_Instance_Access() **CommonStateStrings { CommonStateStrings_EnsureInitialized(); return &CommonStateStrings_Instance }

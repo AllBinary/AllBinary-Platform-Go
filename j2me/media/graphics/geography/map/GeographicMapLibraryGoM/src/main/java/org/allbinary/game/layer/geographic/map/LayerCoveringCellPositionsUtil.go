@@ -46,26 +46,39 @@ type LayerCoveringCellPositionsUtil struct {
     CellPositionsUtil *CellPositionsUtil
 }
 
-var LayerCoveringCellPositionsUtil_Instance *LayerCoveringCellPositionsUtil = NewLayerCoveringCellPositionsUtil()
+var LayerCoveringCellPositionsUtil_Instance *LayerCoveringCellPositionsUtil 
 
 func (this *LayerCoveringCellPositionsUtil) initFields() {
     this.CellPositionsUtil = CellPositionsUtil_GetInstance()
 }
 
 func NewLayerCoveringCellPositionsUtil() *LayerCoveringCellPositionsUtil {
-    this := &LayerCoveringCellPositionsUtil{}
+javaObject := new(LayerCoveringCellPositionsUtil)
+ return JavaInit_NewLayerCoveringCellPositionsUtil(javaObject, javaObject) }
+func JavaInit_NewLayerCoveringCellPositionsUtil(this *LayerCoveringCellPositionsUtil, javaSelf any) *LayerCoveringCellPositionsUtil {
+LayerCoveringCellPositionsUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func LayerCoveringCellPositionsUtil_GetInstance() *LayerCoveringCellPositionsUtil {
-        return LayerCoveringCellPositionsUtil_Instance
+LayerCoveringCellPositionsUtil_EnsureInitialized()
+
+        return (*LayerCoveringCellPositionsUtil_Instance_Access())
 }
 
 
 // throws Exception
 func (this *LayerCoveringCellPositionsUtil) GetAllXY(geographicMapInterface IBasicGeographicMap, layerInterface IAllBinaryLayer, x int, y int, reusableList IBasicArrayList) IBasicArrayList {
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
+layerInterface = JavaDesktopDynamic(layerInterface)
+
+reusableList = JavaDesktopDynamic(reusableList)
+
         var topLeftGeographicMapCellPosition IGeographicMapCellPosition = geographicMapInterface.GetCellPositionAtXY(x, y); _ = topLeftGeographicMapCellPosition
         return this.GetAll(geographicMapInterface, topLeftGeographicMapCellPosition, layerInterface, reusableList)
 }
@@ -73,6 +86,14 @@ func (this *LayerCoveringCellPositionsUtil) GetAllXY(geographicMapInterface IBas
 
 // throws Exception
 func (this *LayerCoveringCellPositionsUtil) GetAll(geographicMapInterface IBasicGeographicMap, topLeftGeographicMapCellPosition IGeographicMapCellPosition, layerInterface IAllBinaryLayer, reusableList IBasicArrayList) IBasicArrayList {
+topLeftGeographicMapCellPosition = JavaDesktopDynamic(topLeftGeographicMapCellPosition)
+
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
+layerInterface = JavaDesktopDynamic(layerInterface)
+
+reusableList = JavaDesktopDynamic(reusableList)
+
         reusableList.Clear()
         var columns int = layerInterface.GetWidth() / geographicMapInterface.GetAllBinaryTiledLayer().GetCellWidth(); _ = columns
         var rows int = layerInterface.GetHeight() / geographicMapInterface.GetAllBinaryTiledLayer().GetCellHeight(); _ = rows
@@ -85,3 +106,10 @@ func (this *LayerCoveringCellPositionsUtil) GetAll(geographicMapInterface IBasic
         return this.CellPositionsUtil.GetAll(geographicMapInterface, topLeftGeographicMapCellPosition, columns, rows, reusableList)
 }
 
+var LayerCoveringCellPositionsUtil_classInit JavaClassInit
+func LayerCoveringCellPositionsUtil_EnsureInitialized() {
+LayerCoveringCellPositionsUtil_classInit.Ensure(func() {
+LayerCoveringCellPositionsUtil_Instance = NewLayerCoveringCellPositionsUtil()
+})
+}
+func LayerCoveringCellPositionsUtil_Instance_Access() **LayerCoveringCellPositionsUtil { LayerCoveringCellPositionsUtil_EnsureInitialized(); return &LayerCoveringCellPositionsUtil_Instance }

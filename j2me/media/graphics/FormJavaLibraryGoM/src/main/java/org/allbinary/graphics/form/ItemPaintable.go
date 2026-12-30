@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ItemPaintable struct {
+javaDesktopSelf any
+
 }
 
 // The Java class ItemPaintable has subclasses so its variables are this interface
@@ -57,11 +59,21 @@ func (this *ItemPaintable) ItemPaintable_() *ItemPaintable {
 
 
 func NewItemPaintable() *ItemPaintable {
-    this := &ItemPaintable{}
+javaObject := new(ItemPaintable)
+ return JavaInit_NewItemPaintable(javaObject, javaObject) }
+func JavaInit_NewItemPaintable(this *ItemPaintable, javaSelf any) *ItemPaintable {
+this.javaDesktopSelf = javaSelf
+
+    
     return this
 }
 
 
 func (this *ItemPaintable) Paint(graphics IGraphics, currentIndex int, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
+
+func (this *ItemPaintable) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ItemPaintable) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

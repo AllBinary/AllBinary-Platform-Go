@@ -72,7 +72,7 @@ type GameCommandsFactory struct {
     BUY_COMMAND ICommand
 }
 
-var GameCommandsFactory_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GameCommandsFactory_Instance any 
 
 func (this *GameCommandsFactory) initFields() {
     this.TOGGLE_FULLSCREEN = NewCommand("Toggle FullScreen", StringUtil_GetInstance().EMPTY_STRING, Command_SCREEN, 1)
@@ -106,16 +106,31 @@ func (this *GameCommandsFactory) initFields() {
 
 
 func GameCommandsFactory_GetInstance() *GameCommandsFactory {
-        if GameCommandsFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GameCommandsFactory_Instance = NewGameCommandsFactory()
+GameCommandsFactory_EnsureInitialized()
+
+        if (*GameCommandsFactory_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GameCommandsFactory_Instance_Access()) = NewGameCommandsFactory()
         }
-        return func() *GameCommandsFactory { value := any(GameCommandsFactory_Instance); if value == nil { var zero *GameCommandsFactory; return zero }; return value.(*GameCommandsFactory) }()
+        return func() *GameCommandsFactory { value := any((*GameCommandsFactory_Instance_Access())); if value == nil { var zero *GameCommandsFactory; return zero }; return value.(*GameCommandsFactory) }()
 }
 
 
 func NewGameCommandsFactory() *GameCommandsFactory {
-    this := &GameCommandsFactory{}
+javaObject := new(GameCommandsFactory)
+ return JavaInit_NewGameCommandsFactory(javaObject, javaObject) }
+func JavaInit_NewGameCommandsFactory(this *GameCommandsFactory, javaSelf any) *GameCommandsFactory {
+GameCommandsFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
+
+var GameCommandsFactory_classInit JavaClassInit
+func GameCommandsFactory_EnsureInitialized() {
+GameCommandsFactory_classInit.Ensure(func() {
+GameCommandsFactory_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GameCommandsFactory_Instance_Access() *any { GameCommandsFactory_EnsureInitialized(); return &GameCommandsFactory_Instance }

@@ -55,20 +55,36 @@ func (this *ImageCompleteUtil) ImageCompleteUtil_() *ImageCompleteUtil {
     return this
 }
 
-var ImageCompleteUtil_Instance IImageCompleteUtil = NewImageCompleteUtil()
+var ImageCompleteUtil_Instance IImageCompleteUtil 
 
 func NewImageCompleteUtil() *ImageCompleteUtil {
-    this := &ImageCompleteUtil{}
+javaObject := new(ImageCompleteUtil)
+ return JavaInit_NewImageCompleteUtil(javaObject, javaObject) }
+func JavaInit_NewImageCompleteUtil(this *ImageCompleteUtil, javaSelf any) *ImageCompleteUtil {
+ImageCompleteUtil_EnsureInitialized()
+
+    
     return this
 }
 
 
 func ImageCompleteUtil_GetInstance() IImageCompleteUtil {
-        return ImageCompleteUtil_Instance
+ImageCompleteUtil_EnsureInitialized()
+
+        return (*ImageCompleteUtil_Instance_Access())
 }
 
 
 // throws Exception
 func (this *ImageCompleteUtil) WaitForImage(image IImage, name string) {
+image = JavaDesktopDynamic(image)
+
 }
 
+var ImageCompleteUtil_classInit JavaClassInit
+func ImageCompleteUtil_EnsureInitialized() {
+ImageCompleteUtil_classInit.Ensure(func() {
+ImageCompleteUtil_Instance = NewImageCompleteUtil()
+})
+}
+func ImageCompleteUtil_Instance_Access() *IImageCompleteUtil { ImageCompleteUtil_EnsureInitialized(); return &ImageCompleteUtil_Instance }

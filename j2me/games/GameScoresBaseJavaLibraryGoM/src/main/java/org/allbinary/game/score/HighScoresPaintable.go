@@ -60,20 +60,25 @@ func (this *HighScoresPaintable) initFields() {
     this.MyFontProcessor = NewUpdateMyFontProcessor(this)
     this.BasicColor = BasicColorFactory_GetInstance().WHITE
     this.HighScores = NullHighScoresSingletonFactory_GetInstance()
-    this.Anchor = Anchor_TOP_LEFT
+    this.Anchor = (*Anchor_TOP_LEFT_Access())
     
 }
 
 
 func NewHighScoresPaintable() *HighScoresPaintable {
-    this := &HighScoresPaintable{}
-    this.Paintable = *NewPaintable()
+javaObject := new(HighScoresPaintable)
+ return JavaInit_NewHighScoresPaintable(javaObject, javaObject) }
+func JavaInit_NewHighScoresPaintable(this *HighScoresPaintable, javaSelf any) *HighScoresPaintable {
+    
+    JavaInit_NewPaintable(&this.Paintable, javaSelf)
     this.initFields()
     return this
 }
 
 
 func (this *HighScoresPaintable) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var font IFont = graphics.GetFont(); _ = font
         this.CharHeight = font.GetHeight()
         this.MyFontProcessor = MyFontProcessor_GetInstance()
@@ -81,12 +86,16 @@ func (this *HighScoresPaintable) UpdateMeasurement(graphics IGraphics) {
 
 
 func (this *HighScoresPaintable) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         var colorChangeEvent *ColorChangeEvent = func() *ColorChangeEvent { value := any(eventObject); if value == nil { var zero *ColorChangeEvent; return zero }; return value.(*ColorChangeEvent) }(); _ = colorChangeEvent
         this.BasicColor = colorChangeEvent.GetBasicColorP()
 }
 
 
 func (this *HighScoresPaintable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
         var width int = this.DisplayInfoSingleton.GetLastWidth(); _ = width
         var height int = this.DisplayInfoSingleton.GetLastHeight(); _ = height
@@ -135,6 +144,7 @@ func (this *HighScoresPaintable) GetBasicColorP() *BasicColor {
 
 
 func (this *HighScoresPaintable) SetHighScores(highScores IHighScores) {
+highScores = JavaDesktopDynamic(highScores)
+
         this.HighScores = highScores
 }
-

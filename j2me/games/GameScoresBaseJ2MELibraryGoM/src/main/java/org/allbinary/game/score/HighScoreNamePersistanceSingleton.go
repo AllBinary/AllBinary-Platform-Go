@@ -52,7 +52,7 @@ type HighScoreNamePersistanceSingleton struct {
     NameBasicArrayList IBasicArrayList
 }
 
-var HighScoreNamePersistanceSingleton_SINGLETON *HighScoreNamePersistanceSingleton = NewHighScoreNamePersistanceSingleton()
+var HighScoreNamePersistanceSingleton_SINGLETON *HighScoreNamePersistanceSingleton 
 
 func (this *HighScoreNamePersistanceSingleton) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -65,14 +65,21 @@ func (this *HighScoreNamePersistanceSingleton) initFields() {
 }
 
 func NewHighScoreNamePersistanceSingleton() *HighScoreNamePersistanceSingleton {
-    this := &HighScoreNamePersistanceSingleton{}
+javaObject := new(HighScoreNamePersistanceSingleton)
+ return JavaInit_NewHighScoreNamePersistanceSingleton(javaObject, javaObject) }
+func JavaInit_NewHighScoreNamePersistanceSingleton(this *HighScoreNamePersistanceSingleton, javaSelf any) *HighScoreNamePersistanceSingleton {
+HighScoreNamePersistanceSingleton_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func HighScoreNamePersistanceSingleton_GetInstance() *HighScoreNamePersistanceSingleton {
-        return HighScoreNamePersistanceSingleton_SINGLETON
+HighScoreNamePersistanceSingleton_EnsureInitialized()
+
+        return (*HighScoreNamePersistanceSingleton_SINGLETON_Access())
 }
 
 
@@ -83,6 +90,8 @@ func (this *HighScoreNamePersistanceSingleton) Clear() {
 
 // throws Exception
 func (this *HighScoreNamePersistanceSingleton) DeleteAll(abeClientInformation AbeClientInformationInterface, gameInfo *GameInfo) {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
         var size int = this.NameBasicArrayList.Size(); _ = size
         for index := int(0); index < size; index++ {
             var integer int = func() int { value := any(this.NameBasicArrayList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero int; return zero }; return value.(int) }(); _ = integer
@@ -93,13 +102,17 @@ func (this *HighScoreNamePersistanceSingleton) DeleteAll(abeClientInformation Ab
 
 
 func (this *HighScoreNamePersistanceSingleton) GetRecordId(abeClientInformation AbeClientInformationInterface) string {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
         return this.PlatformRecordIdUtil.GetRecordId(abeClientInformation, this.RECORD_ID)
 }
 
 
 // throws Exception
 func (this *HighScoreNamePersistanceSingleton) Delete(abeClientInformation AbeClientInformationInterface, gameInfo *GameInfo, deleteId int) {
-        var recordStore IRecordStore = NullRecordStore_NULL_RECORD_STORE; _ = recordStore
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+        var recordStore IRecordStore = (*NullRecordStore_NULL_RECORD_STORE_Access()); _ = recordStore
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -112,7 +125,7 @@ func (this *HighScoreNamePersistanceSingleton) Delete(abeClientInformation AbeCl
                 recordStore.CloseRecordStore()
             }
             }()
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Deleting: ").Appendint(deleteId)), this, this.CommonStrings.Delete)
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("Deleting: ").Appendint(deleteId)), this, this.CommonStrings.Delete)
             recordStore = RecordStore_OpenRecordStore(this.GetRecordId(abeClientInformation), true)
             recordStore.DeleteRecord(deleteId)
             return
@@ -128,14 +141,16 @@ func (this *HighScoreNamePersistanceSingleton) GetIds() IBasicArrayList {
 
 
 func (this *HighScoreNamePersistanceSingleton) Load(abeClientInformation AbeClientInformationInterface, gameInfo *GameInfo) string {
-        var recordStore IRecordStore = NullRecordStore_NULL_RECORD_STORE; _ = recordStore
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+        var recordStore IRecordStore = (*NullRecordStore_NULL_RECORD_STORE_Access()); _ = recordStore
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 string) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
             this.Save(abeClientInformation, gameInfo, this.Name)
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.CommonStrings.EXCEPTION_LABEL).Append(ExceptionUtil_GetInstance().GetStackTrace(e))), this, this.CommonStrings.LOAD)
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.CommonStrings.EXCEPTION_LABEL).Append(ExceptionUtil_GetInstance().GetStackTrace(e))), this, this.CommonStrings.LOAD)
                 }
             if tryControl2, tryResult2 := func() (tryControl2 int, tryResult2 string) {
                 defer func() {
@@ -157,14 +172,14 @@ func (this *HighScoreNamePersistanceSingleton) Load(abeClientInformation AbeClie
             if this.Name == StringUtil_GetInstance().EMPTY_STRING {
                 var LOADING_ID string = "Loading id: "; _ = LOADING_ID
                 recordStore = RecordStore_OpenRecordStore(this.GetRecordId(abeClientInformation), true)
-                var recordEnum RecordEnumeration = recordStore.EnumerateRecords(NullRecordFilter_NULL_RECORD_FILTER, NullRecordComparator_NULL_RECORD_COMPARATOR, true); _ = recordEnum
+                var recordEnum RecordEnumeration = recordStore.EnumerateRecords((*NullRecordFilter_NULL_RECORD_FILTER_Access()), (*NullRecordComparator_NULL_RECORD_COMPARATOR_Access()), true); _ = recordEnum
                 var smallIntegerSingletonFactory *SmallIntegerSingletonFactory = SmallIntegerSingletonFactory_GetInstance(); _ = smallIntegerSingletonFactory
                 var recordAsBytes []int8; _ = recordAsBytes
                 var byteArrayInputStream *ByteArrayInputStream; _ = byteArrayInputStream
                 var inputStream IDataInputStream; _ = inputStream
                 for recordEnum.HasNextElement() {
                     var id int = recordEnum.NextRecordId(); _ = id
-                    this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(LOADING_ID).Appendint(id)), this, this.CommonStrings.LOAD)
+                    this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(LOADING_ID).Appendint(id)), this, this.CommonStrings.LOAD)
                     recordAsBytes = this.TsUtil.GetRecord(recordStore, id)
                     byteArrayInputStream = NewByteArrayInputStream(recordAsBytes)
                     inputStream = NewDataInputStream(byteArrayInputStream)
@@ -183,7 +198,9 @@ func (this *HighScoreNamePersistanceSingleton) Load(abeClientInformation AbeClie
 
 
 func (this *HighScoreNamePersistanceSingleton) Save(abeClientInformation AbeClientInformationInterface, gameInfo *GameInfo, name string) {
-        var recordStore IRecordStore = NullRecordStore_NULL_RECORD_STORE; _ = recordStore
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+        var recordStore IRecordStore = (*NullRecordStore_NULL_RECORD_STORE_Access()); _ = recordStore
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -208,7 +225,7 @@ func (this *HighScoreNamePersistanceSingleton) Save(abeClientInformation AbeClie
                 tryControl1 = 1; return
             }
             }()
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Saving: ").Append(name)), this, this.CommonStrings.SAVE)
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("Saving: ").Append(name)), this, this.CommonStrings.SAVE)
             recordStore = RecordStore_OpenRecordStore(this.GetRecordId(abeClientInformation), true)
             var byteArrayOutputStream *ByteArrayOutputStream = NewByteArrayOutputStream(); _ = byteArrayOutputStream
             var outputStream IDataOutputStream = NewDataOutputStream(byteArrayOutputStream); _ = outputStream
@@ -222,3 +239,10 @@ func (this *HighScoreNamePersistanceSingleton) Save(abeClientInformation AbeClie
         }
 }
 
+var HighScoreNamePersistanceSingleton_classInit JavaClassInit
+func HighScoreNamePersistanceSingleton_EnsureInitialized() {
+HighScoreNamePersistanceSingleton_classInit.Ensure(func() {
+HighScoreNamePersistanceSingleton_SINGLETON = NewHighScoreNamePersistanceSingleton()
+})
+}
+func HighScoreNamePersistanceSingleton_SINGLETON_Access() **HighScoreNamePersistanceSingleton { HighScoreNamePersistanceSingleton_EnsureInitialized(); return &HighScoreNamePersistanceSingleton_SINGLETON }

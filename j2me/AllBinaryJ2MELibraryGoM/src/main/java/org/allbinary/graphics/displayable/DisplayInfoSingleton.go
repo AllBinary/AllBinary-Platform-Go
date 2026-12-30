@@ -83,7 +83,7 @@ type DisplayInfoSingleton struct {
     LAST_HALF string
 }
 
-var DisplayInfoSingleton_SINGLETON *DisplayInfoSingleton = NewDisplayInfoSingleton()
+var DisplayInfoSingleton_SINGLETON *DisplayInfoSingleton 
 
 func (this *DisplayInfoSingleton) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -128,12 +128,19 @@ func (this *DisplayInfoSingleton) initFields() {
 
 
 func DisplayInfoSingleton_GetInstance() *DisplayInfoSingleton {
-        return DisplayInfoSingleton_SINGLETON
+DisplayInfoSingleton_EnsureInitialized()
+
+        return (*DisplayInfoSingleton_SINGLETON_Access())
 }
 
 
 func NewDisplayInfoSingleton() *DisplayInfoSingleton {
-    this := &DisplayInfoSingleton{}
+javaObject := new(DisplayInfoSingleton)
+ return JavaInit_NewDisplayInfoSingleton(javaObject, javaObject) }
+func JavaInit_NewDisplayInfoSingleton(this *DisplayInfoSingleton, javaSelf any) *DisplayInfoSingleton {
+DisplayInfoSingleton_EnsureInitialized()
+
+    
     this.initFields()
         var size int = len(this.Last); _ = size
         for index := int(0); index < size; index++ {
@@ -184,11 +191,11 @@ func (this *DisplayInfoSingleton) SetLastSize(aLastWidth int, aLastHeight int, r
 
 func (this *DisplayInfoSingleton) SetLastSizeForce(aLastWidth int, aLastHeight int, reason string) {
         var stringMaker *StringMaker = NewStringMaker(); _ = stringMaker
-        this.LogUtil.PutF(fmt.Sprint(stringMaker.Append(CommonLabels_GetInstance().START_LABEL).Append(reason)), this, this.SET_LAST_SIZE_METHOD_NAME)
+        this.LogUtil.PutF(JavaDesktopString(stringMaker.Append(CommonLabels_GetInstance().START_LABEL).Append(reason)), this, this.SET_LAST_SIZE_METHOD_NAME)
         var aFullWidth int = aLastWidth; _ = aFullWidth
         var aFullHeight int = aLastHeight; _ = aFullHeight
         stringMaker.Delete(0, stringMaker.Length())
-        this.LogUtil.PutF(fmt.Sprint(stringMaker.Append(this.FULL_WIDTH).Appendint(aFullWidth).Append(this.FULL_HEIGHT).Appendint(aFullHeight).Append(this.ToString())), this, this.SET_LAST_SIZE_METHOD_NAME)
+        this.LogUtil.PutF(JavaDesktopString(stringMaker.Append(this.FULL_WIDTH).Appendint(aFullWidth).Append(this.FULL_HEIGHT).Appendint(aFullHeight).Append(this.ToString())), this, this.SET_LAST_SIZE_METHOD_NAME)
         var operatingSystemInterface IGenericOperatingSystem = OperatingSystemFactory_GetInstance().GetOperatingSystemInstance(); _ = operatingSystemInterface
         if operatingSystemInterface.IsOverScan() {
             aLastWidth = aLastWidth * operatingSystemInterface.GetOverScanXPercent() / 100
@@ -200,7 +207,7 @@ func (this *DisplayInfoSingleton) SetLastSizeForce(aLastWidth int, aLastHeight i
                     this.DisplayRatio = this.ScaleLargestTo / float32(aLastHeight)
                     this.Ratio = float32(aLastHeight) / this.ScaleLargestTo
                     stringMaker.Delete(0, stringMaker.Length())
-                    this.LogUtil.PutF(fmt.Sprint(stringMaker.Append(this.ADJUSTING_FOR_SCALING_IN_PORTRAIT).Appendfloat(this.DisplayRatio)), this, this.SET_LAST_SIZE_METHOD_NAME)
+                    this.LogUtil.PutF(JavaDesktopString(stringMaker.Append(this.ADJUSTING_FOR_SCALING_IN_PORTRAIT).Appendfloat(this.DisplayRatio)), this, this.SET_LAST_SIZE_METHOD_NAME)
                     aLastWidth = int((float32(aLastWidth) * this.DisplayRatio))
                     aLastHeight = int((float32(aLastHeight) * this.DisplayRatio))
                     this.ScalableListener.Scale(this.Ratio)
@@ -213,7 +220,7 @@ func (this *DisplayInfoSingleton) SetLastSizeForce(aLastWidth int, aLastHeight i
                     this.DisplayRatio = this.ScaleLargestTo / float32(aLastWidth)
                     this.Ratio = float32(aLastWidth) / this.ScaleLargestTo
                     stringMaker.Delete(0, stringMaker.Length())
-                    this.LogUtil.PutF(fmt.Sprint(stringMaker.Append(this.ADJUSTING_FOR_SCALING_IN_LANDSCAPE).Appendfloat(this.DisplayRatio)), this, this.SET_LAST_SIZE_METHOD_NAME)
+                    this.LogUtil.PutF(JavaDesktopString(stringMaker.Append(this.ADJUSTING_FOR_SCALING_IN_LANDSCAPE).Appendfloat(this.DisplayRatio)), this, this.SET_LAST_SIZE_METHOD_NAME)
                     aLastWidth = int((float32(aLastWidth) * this.DisplayRatio))
                     aLastHeight = int((float32(aLastHeight) * this.DisplayRatio))
                     this.ScalableListener.Scale(this.Ratio)
@@ -224,7 +231,7 @@ func (this *DisplayInfoSingleton) SetLastSizeForce(aLastWidth int, aLastHeight i
             }
         }
         stringMaker.Delete(0, stringMaker.Length())
-        this.LogUtil.PutF(fmt.Sprint(stringMaker.Append(this.LAST_WIDTH).Appendint(aLastWidth).Append(this.LAST_HEIGHT).Appendint(aLastHeight)), this, this.SET_LAST_SIZE_METHOD_NAME)
+        this.LogUtil.PutF(JavaDesktopString(stringMaker.Append(this.LAST_WIDTH).Appendint(aLastWidth).Append(this.LAST_HEIGHT).Appendint(aLastHeight)), this, this.SET_LAST_SIZE_METHOD_NAME)
         this.XOffset = aFullWidth - aLastWidth
         this.YOffset = aFullHeight - aLastHeight
         this.Left = this.ScalableListener.GetLeft(this.XOffset)
@@ -257,7 +264,7 @@ func (this *DisplayInfoSingleton) IsPortrait() bool {
 
 func (this *DisplayInfoSingleton) Add(reason string) {
         var stringMaker *StringMaker = NewStringMaker(); _ = stringMaker
-        this.LogUtil.PutF(fmt.Sprint(stringMaker.Append(this.REASON).Append(reason)), this, this.FIRE_METHOD_NAME)
+        this.LogUtil.PutF(JavaDesktopString(stringMaker.Append(this.REASON).Append(reason)), this, this.FIRE_METHOD_NAME)
         stringMaker.Delete(0, stringMaker.Length())
         this.LogUtil.PutF(this.ToStringAppend(stringMaker), this, this.FIRE_METHOD_NAME)
         this.List.Add(reason)
@@ -306,18 +313,20 @@ func (this *DisplayInfoSingleton) ProcessForced() {
 
 
 func (this *DisplayInfoSingleton) Update(displayable IDisplayable, reason string) {
+displayable = JavaDesktopDynamic(displayable)
+
         var aLastWidth int = displayable.GetWidth(); _ = aLastWidth
         var aLastHeight int = displayable.GetHeight(); _ = aLastHeight
         var aFullWidth int = aLastWidth; _ = aFullWidth
         var aFullHeight int = aLastHeight; _ = aFullHeight
         var stringMaker *StringMaker = NewStringMaker(); _ = stringMaker
-        this.LogUtil.PutF(fmt.Sprint(stringMaker.Append(CommonLabels_GetInstance().START_LABEL).Append(reason).Append(this.LAST_WIDTH).Appendint(aLastWidth).Append(this.LAST_HEIGHT).Appendint(aLastHeight).Append(this.CommonSeps.SPACE).Append(this.ToString())), this, this.CommonStrings.UPDATE)
+        this.LogUtil.PutF(JavaDesktopString(stringMaker.Append(CommonLabels_GetInstance().START_LABEL).Append(reason).Append(this.LAST_WIDTH).Appendint(aLastWidth).Append(this.LAST_HEIGHT).Appendint(aLastHeight).Append(this.CommonSeps.SPACE).Append(this.ToString())), this, this.CommonStrings.UPDATE)
         if aLastWidth > 0 && aLastHeight > 0 {
             var features *Features = Features_GetInstance(); _ = features
             var openGLFeatureFactory *OpenGLFeatureFactory = OpenGLFeatureFactory_GetInstance(); _ = openGLFeatureFactory
             if !features.IsDefault(openGLFeatureFactory.OPENGL) || this.Last[this.WIDTH] != aLastWidth || this.Last[this.HEIGHT] != aLastHeight {
                 stringMaker.Delete(0, stringMaker.Length())
-                this.LogUtil.PutF(fmt.Sprint(stringMaker.Append(this.UPDATE_FROM_ORIENTATION_CHANGE)), this, this.CommonStrings.UPDATE)
+                this.LogUtil.PutF(JavaDesktopString(stringMaker.Append(this.UPDATE_FROM_ORIENTATION_CHANGE)), this, this.CommonStrings.UPDATE)
                 var operatingSystemInterface IGenericOperatingSystem = OperatingSystemFactory_GetInstance().GetOperatingSystemInstance(); _ = operatingSystemInterface
                 if operatingSystemInterface.IsOverScan() {
                     aLastWidth = aLastWidth * operatingSystemInterface.GetOverScanXPercent() / 100
@@ -329,7 +338,7 @@ func (this *DisplayInfoSingleton) Update(displayable IDisplayable, reason string
                             this.DisplayRatio = this.ScaleLargestTo / float32(aLastHeight)
                             this.Ratio = float32(aLastHeight) / this.ScaleLargestTo
                             stringMaker.Delete(0, stringMaker.Length())
-                            this.LogUtil.PutF(fmt.Sprint(stringMaker.Append(this.ADJUSTING_FOR_SCALING_IN_PORTRAIT).Appendfloat(this.DisplayRatio)), this, this.CommonStrings.UPDATE)
+                            this.LogUtil.PutF(JavaDesktopString(stringMaker.Append(this.ADJUSTING_FOR_SCALING_IN_PORTRAIT).Appendfloat(this.DisplayRatio)), this, this.CommonStrings.UPDATE)
                             aLastWidth = int((float32(aLastWidth) * this.DisplayRatio))
                             aLastHeight = int((float32(aLastHeight) * this.DisplayRatio))
                             this.ScalableListener.Scale(this.Ratio)
@@ -342,7 +351,7 @@ func (this *DisplayInfoSingleton) Update(displayable IDisplayable, reason string
                             this.DisplayRatio = this.ScaleLargestTo / float32(aLastWidth)
                             this.Ratio = float32(aLastWidth) / this.ScaleLargestTo
                             stringMaker.Delete(0, stringMaker.Length())
-                            this.LogUtil.PutF(fmt.Sprint(stringMaker.Append(this.ADJUSTING_FOR_SCALING_IN_LANDSCAPE).Appendfloat(this.DisplayRatio)), this, this.CommonStrings.UPDATE)
+                            this.LogUtil.PutF(JavaDesktopString(stringMaker.Append(this.ADJUSTING_FOR_SCALING_IN_LANDSCAPE).Appendfloat(this.DisplayRatio)), this, this.CommonStrings.UPDATE)
                             aLastWidth = int((float32(aLastWidth) * this.DisplayRatio))
                             aLastHeight = int((float32(aLastHeight) * this.DisplayRatio))
                             this.ScalableListener.Scale(this.Ratio)
@@ -353,7 +362,7 @@ func (this *DisplayInfoSingleton) Update(displayable IDisplayable, reason string
                     }
                 }
                 stringMaker.Delete(0, stringMaker.Length())
-                this.LogUtil.PutF(fmt.Sprint(stringMaker.Append(this.UPDATE_FROM_ORIENTATION_CHANGE).Append(this.LAST_WIDTH).Appendint(aLastWidth).Append(this.LAST_HEIGHT).Appendint(aLastHeight)), this, this.CommonStrings.UPDATE)
+                this.LogUtil.PutF(JavaDesktopString(stringMaker.Append(this.UPDATE_FROM_ORIENTATION_CHANGE).Append(this.LAST_WIDTH).Appendint(aLastWidth).Append(this.LAST_HEIGHT).Appendint(aLastHeight)), this, this.CommonStrings.UPDATE)
                 this.XOffset = aFullWidth - aLastWidth
                 this.YOffset = aFullHeight - aLastHeight
                 this.Left = this.ScalableListener.GetLeft(this.XOffset)
@@ -408,7 +417,7 @@ func (this *DisplayInfoSingleton) ToStringAppend(stringBuffer *StringMaker) stri
         stringBuffer.Appendint(this.LastHalf[this.HEIGHT])
         stringBuffer.Append(this.CommonSeps.SPACE)
         stringBuffer.Append(func() string { if this.IsPortrait() { return this.PORTRAIT }; return this.LANDSCAPE }())
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 
@@ -471,6 +480,8 @@ func (this *DisplayInfoSingleton) SetCustom(width int, height int) {
 
 
 func (this *DisplayInfoSingleton) SetScalableListener(scalableListener IBaseScalable) {
+scalableListener = JavaDesktopDynamic(scalableListener)
+
         this.ScalableListener = scalableListener
 }
 
@@ -504,3 +515,11 @@ func (this *DisplayInfoSingleton) GetyOffset() int {
         return this.YOffset
 }
 
+
+var DisplayInfoSingleton_classInit JavaClassInit
+func DisplayInfoSingleton_EnsureInitialized() {
+DisplayInfoSingleton_classInit.Ensure(func() {
+DisplayInfoSingleton_SINGLETON = NewDisplayInfoSingleton()
+})
+}
+func DisplayInfoSingleton_SINGLETON_Access() **DisplayInfoSingleton { DisplayInfoSingleton_EnsureInitialized(); return &DisplayInfoSingleton_SINGLETON }

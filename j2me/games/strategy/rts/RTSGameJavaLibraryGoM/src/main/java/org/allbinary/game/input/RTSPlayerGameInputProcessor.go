@@ -14,7 +14,8 @@
  */
 // Generated Code Do Not Modify
 
-package allbinary
+package ag
+// GoLazyPackageConverter: moved to the ag Go package (uses ag classes)
 
 import (
     "errors"
@@ -28,6 +29,7 @@ import (
     "strings"
     "time"
     "unicode"
+    . "org/allbinary"
 )
 
 var _ = errors.New
@@ -41,8 +43,11 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
+var _ = Java_Equals
 
 type RTSPlayerGameInputProcessor struct {
+javaDesktopSelf any
+
     GameInputProcessor
     RtsPlayerGameInput IRTSPlayerGameInput
 }
@@ -64,10 +69,21 @@ func (this *RTSPlayerGameInputProcessor) initFields() {
 
 
 func NewRTSPlayerGameInputProcessor(rtsPlayerGameInput IRTSPlayerGameInput) *RTSPlayerGameInputProcessor {
-    this := &RTSPlayerGameInputProcessor{}
-    this.GameInputProcessor = *NewGameInputProcessor()
+rtsPlayerGameInput = JavaDesktopDynamic(rtsPlayerGameInput)
+
+javaObject := new(RTSPlayerGameInputProcessor)
+ return JavaInit_NewRTSPlayerGameInputProcessor(javaObject, javaObject, rtsPlayerGameInput) }
+func JavaInit_NewRTSPlayerGameInputProcessor(this *RTSPlayerGameInputProcessor, javaSelf any, rtsPlayerGameInput IRTSPlayerGameInput) *RTSPlayerGameInputProcessor {
+this.javaDesktopSelf = javaSelf
+
+rtsPlayerGameInput = JavaDesktopDynamic(rtsPlayerGameInput)
+
+    
+    JavaInit_NewGameInputProcessor(&this.GameInputProcessor, javaSelf)
     this.initFields()
         this.RtsPlayerGameInput = rtsPlayerGameInput
     return this
 }
 
+func (this *RTSPlayerGameInputProcessor) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *RTSPlayerGameInputProcessor) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

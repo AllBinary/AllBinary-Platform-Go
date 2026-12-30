@@ -53,7 +53,10 @@ func (this *PickedUpLayerType) initFields() {
 
 
 func NewPickedUpLayerType(name string) *PickedUpLayerType {
-    this := &PickedUpLayerType{}
+javaObject := new(PickedUpLayerType)
+ return JavaInit_NewPickedUpLayerType(javaObject, javaObject, name) }
+func JavaInit_NewPickedUpLayerType(this *PickedUpLayerType, javaSelf any, name string) *PickedUpLayerType {
+    
     this.initFields()
         this.Name = name
     return this
@@ -67,4 +70,3 @@ func (this *PickedUpLayerType) ToString() string {
 func (this *PickedUpLayerType) String() string {
     return this.ToString()
 }
-

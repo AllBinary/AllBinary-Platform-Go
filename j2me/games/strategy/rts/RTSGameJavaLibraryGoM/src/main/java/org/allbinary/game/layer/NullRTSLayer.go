@@ -14,7 +14,8 @@
  */
 // Generated Code Do Not Modify
 
-package allbinary
+package ag
+// GoLazyPackageConverter: moved to the ag Go package (uses ag classes)
 
 import (
     "errors"
@@ -28,7 +29,7 @@ import (
     "strings"
     "time"
     "unicode"
-    . "org/allbinary/game/ag"
+    . "org/allbinary"
 )
 
 var _ = errors.New
@@ -42,6 +43,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
+var _ = Java_Equals
 
 type NullRTSLayer struct {
     NullPathFindingLayer
@@ -49,11 +51,16 @@ type NullRTSLayer struct {
 
 // Implements RTSPlayerLayerInterface
 
-var NullRTSLayer_NULL_RTS_LAYER *NullRTSLayer = NewNullRTSLayer()
+var NullRTSLayer_NULL_RTS_LAYER *NullRTSLayer 
 
 func NewNullRTSLayer() *NullRTSLayer {
-    this := &NullRTSLayer{}
-    this.NullPathFindingLayer = *NewNullPathFindingLayer()
+javaObject := new(NullRTSLayer)
+ return JavaInit_NewNullRTSLayer(javaObject, javaObject) }
+func JavaInit_NewNullRTSLayer(this *NullRTSLayer, javaSelf any) *NullRTSLayer {
+NullRTSLayer_EnsureInitialized()
+
+    
+    JavaInit_NewNullPathFindingLayer(&this.NullPathFindingLayer, javaSelf)
     return this
 }
 
@@ -65,6 +72,8 @@ func (this *NullRTSLayer) GetName() string {
 
 // throws Exception
 func (this *NullRTSLayer) ProcessInput(layerManager IAllBinaryLayerManager) {
+layerManager = JavaDesktopDynamic(layerManager)
+
         panic(errors.New(fmt.Sprint()))
 }
 
@@ -85,6 +94,8 @@ func (this *NullRTSLayer) GetCurrentScrollSelectionForm() IScrollSelectionForm {
 
 
 func (this *NullRTSLayer) SetCurrentScrollSelectionForm(currentScrollSelectionForm IScrollSelectionForm) {
+currentScrollSelectionForm = JavaDesktopDynamic(currentScrollSelectionForm)
+
         panic(errors.New(fmt.Sprint()))
 }
 
@@ -100,6 +111,8 @@ func (this *NullRTSLayer) GetPlayerGameInput() IPlayerGameInput {
 
 
 func (this *NullRTSLayer) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         panic(errors.New(fmt.Sprint()))
 }
 
@@ -112,6 +125,8 @@ func (this *NullRTSLayer) OnDestroyed(destroyedEvent *DestroyedEvent) {
 
 // throws Exception
 func (this *NullRTSLayer) ProcessTick(allBinaryLayerManager IAllBinaryLayerManager) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
         panic(errors.New(fmt.Sprint()))
 }
 
@@ -127,6 +142,8 @@ func (this *NullRTSLayer) GetRTSFormInput() IRTSFormInput {
 
 
 func (this *NullRTSLayer) Add(sound ISound) {
+sound = JavaDesktopDynamic(sound)
+
         panic(errors.New(fmt.Sprint()))
 }
 
@@ -140,3 +157,10 @@ func (this *NullRTSLayer) ImplmentsArtificialIntelligenceCompositeInterface() bo
         panic(errors.New(fmt.Sprint()))
 }
 
+var NullRTSLayer_classInit JavaClassInit
+func NullRTSLayer_EnsureInitialized() {
+NullRTSLayer_classInit.Ensure(func() {
+NullRTSLayer_NULL_RTS_LAYER = NewNullRTSLayer()
+})
+}
+func NullRTSLayer_NULL_RTS_LAYER_Access() **NullRTSLayer { NullRTSLayer_EnsureInitialized(); return &NullRTSLayer_NULL_RTS_LAYER }

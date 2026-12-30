@@ -51,8 +51,15 @@ type LifeLayerCircularStaticPool struct {
 
 
 func NewLifeLayerCircularStaticPool(allbinaryLayerFactoryInterface AllBinaryLayerFactoryInterface, total int) *LifeLayerCircularStaticPool {
-    this := &LifeLayerCircularStaticPool{}
-    this.AllBinaryLayerCircularPool = *NewAllBinaryLayerCircularPool()
+allbinaryLayerFactoryInterface = JavaDesktopDynamic(allbinaryLayerFactoryInterface)
+
+javaObject := new(LifeLayerCircularStaticPool)
+ return JavaInit_NewLifeLayerCircularStaticPool(javaObject, javaObject, allbinaryLayerFactoryInterface, total) }
+func JavaInit_NewLifeLayerCircularStaticPool(this *LifeLayerCircularStaticPool, javaSelf any, allbinaryLayerFactoryInterface AllBinaryLayerFactoryInterface, total int) *LifeLayerCircularStaticPool {
+allbinaryLayerFactoryInterface = JavaDesktopDynamic(allbinaryLayerFactoryInterface)
+
+    
+    JavaInit_NewAllBinaryLayerCircularPool(&this.AllBinaryLayerCircularPool, javaSelf)
         this.AllBinaryLayerCircularPool.InitAllBinaryLayerCircularPool(allbinaryLayerFactoryInterface, total)
     return this
 }
@@ -60,9 +67,10 @@ func NewLifeLayerCircularStaticPool(allbinaryLayerFactoryInterface AllBinaryLaye
 
 // throws Exception
 func (this *LifeLayerCircularStaticPool) Visit(sourceLayerInterface IAllBinaryLayer) {
+sourceLayerInterface = JavaDesktopDynamic(sourceLayerInterface)
+
         var lifeLayer *LifeLayer = func() *LifeLayer { value := any(this.GetNextInstance()); if value == nil { var zero *LifeLayer; return zero }; return value.(*LifeLayer) }(); _ = lifeLayer
         var lifeInterfaceCompositeInterface LifeInterfaceCompositeInterface = func() LifeInterfaceCompositeInterface { value := any(sourceLayerInterface); if value == nil { var zero LifeInterfaceCompositeInterface; return zero }; return value.(LifeInterfaceCompositeInterface) }(); _ = lifeInterfaceCompositeInterface
         var lifeInterface *Life = lifeInterfaceCompositeInterface.GetLifeInterface(); _ = lifeInterface
         lifeLayer.Visit(lifeInterface)
 }
-

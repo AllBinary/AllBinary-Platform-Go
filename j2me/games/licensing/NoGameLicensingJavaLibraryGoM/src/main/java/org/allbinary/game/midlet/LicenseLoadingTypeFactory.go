@@ -49,7 +49,7 @@ type LicenseLoadingTypeFactory struct {
     OTHER *LicenseLoadingType
 }
 
-var LicenseLoadingTypeFactory_Instance *LicenseLoadingTypeFactory = NewLicenseLoadingTypeFactory()
+var LicenseLoadingTypeFactory_Instance *LicenseLoadingTypeFactory 
 
 func (this *LicenseLoadingTypeFactory) initFields() {
     this.INITIAL_LOADING = NewLicenseLoadingType("Initial Loading")
@@ -59,13 +59,27 @@ func (this *LicenseLoadingTypeFactory) initFields() {
 }
 
 func NewLicenseLoadingTypeFactory() *LicenseLoadingTypeFactory {
-    this := &LicenseLoadingTypeFactory{}
+javaObject := new(LicenseLoadingTypeFactory)
+ return JavaInit_NewLicenseLoadingTypeFactory(javaObject, javaObject) }
+func JavaInit_NewLicenseLoadingTypeFactory(this *LicenseLoadingTypeFactory, javaSelf any) *LicenseLoadingTypeFactory {
+LicenseLoadingTypeFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func LicenseLoadingTypeFactory_GetIntance() *LicenseLoadingTypeFactory {
-        return LicenseLoadingTypeFactory_Instance
+LicenseLoadingTypeFactory_EnsureInitialized()
+
+        return (*LicenseLoadingTypeFactory_Instance_Access())
 }
 
+var LicenseLoadingTypeFactory_classInit JavaClassInit
+func LicenseLoadingTypeFactory_EnsureInitialized() {
+LicenseLoadingTypeFactory_classInit.Ensure(func() {
+LicenseLoadingTypeFactory_Instance = NewLicenseLoadingTypeFactory()
+})
+}
+func LicenseLoadingTypeFactory_Instance_Access() **LicenseLoadingTypeFactory { LicenseLoadingTypeFactory_EnsureInitialized(); return &LicenseLoadingTypeFactory_Instance }

@@ -48,7 +48,9 @@ type LicenseLoadingType struct {
 
 
 func NewLicenseLoadingType(name string) *LicenseLoadingType {
-    this := &LicenseLoadingType{}
+javaObject := new(LicenseLoadingType)
+ return JavaInit_NewLicenseLoadingType(javaObject, javaObject, name) }
+func JavaInit_NewLicenseLoadingType(this *LicenseLoadingType, javaSelf any, name string) *LicenseLoadingType {
+    
     return this
 }
-

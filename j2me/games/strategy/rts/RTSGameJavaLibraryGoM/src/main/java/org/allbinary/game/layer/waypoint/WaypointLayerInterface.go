@@ -43,7 +43,7 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type WaypointLayerInterface interface {
-    Init(geographicMapCellHistory *GeographicMapCellHistory, geographicMapCellPositionBasicArrayList IBasicArrayList)
+    Init_Java(geographicMapCellHistory *GeographicMapCellHistory, geographicMapCellPositionBasicArrayList IBasicArrayList)
     GetMoveOutOfBuildAreaPath(geographicMapCellPosition IGeographicMapCellPosition) IBasicArrayList
     SetClosestGeographicMapCellHistory(pathsList IBasicArrayList)
     TeleportTo(geographicMapCellPosition IGeographicMapCellPosition)
@@ -66,5 +66,4 @@ type WaypointLayerInterface interface {
     GetWaypoint2LogHelper() IWaypoint2LogHelper
     GetWaypointRunnableLogHelper() IWaypointRunnableLogHelper
 }
-
 

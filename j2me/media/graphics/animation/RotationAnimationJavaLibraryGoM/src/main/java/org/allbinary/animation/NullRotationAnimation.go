@@ -29,6 +29,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type NullRotationAnimation struct {
+javaDesktopSelf any
+
     RotationAnimation
 }
 
@@ -46,18 +48,31 @@ func (this *NullRotationAnimation) NullRotationAnimation_() *NullRotationAnimati
 
 
 func NullRotationAnimation_CreateTotalAngle(angleInfo *AngleInfo, totalAngle int16, animationBehavior IAnimationBehavior) INullRotationAnimation {
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
         return NewNullRotationAnimation(angleInfo, CircularIndexUtil_CreateInstance(int(totalAngle) / int(angleInfo.GetAngleIncrementInfo().GetAngleIncrement())), animationBehavior)
 }
 
 
 func NullRotationAnimation_CreateQuarter(animationBehavior IAnimationBehavior) INullRotationAnimation {
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
         return NewNullRotationAnimation(AngleInfo_GetInstance(AngleFactory_GetInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil_CreateInstance(4), animationBehavior)
 }
 
 
 func NewNullRotationAnimation(angleInfo *AngleInfo, circularIndexUtil *CircularIndexUtil, animationBehavior IAnimationBehavior) *NullRotationAnimation {
-    this := &NullRotationAnimation{}
-        this.RotationAnimation = *NewRotationAnimation(angleInfo, circularIndexUtil, animationBehavior)
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(NullRotationAnimation)
+ return JavaInit_NewNullRotationAnimation(javaObject, javaObject, angleInfo, circularIndexUtil, animationBehavior) }
+func JavaInit_NewNullRotationAnimation(this *NullRotationAnimation, javaSelf any, angleInfo *AngleInfo, circularIndexUtil *CircularIndexUtil, animationBehavior IAnimationBehavior) *NullRotationAnimation {
+this.javaDesktopSelf = javaSelf
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewRotationAnimation(&this.RotationAnimation, javaSelf, angleInfo, circularIndexUtil, animationBehavior)
     return this
 }
 
@@ -67,3 +82,6 @@ func (this *NullRotationAnimation) GetAnimationSize() int {
         return 0
 }
 
+
+func (this *NullRotationAnimation) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *NullRotationAnimation) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

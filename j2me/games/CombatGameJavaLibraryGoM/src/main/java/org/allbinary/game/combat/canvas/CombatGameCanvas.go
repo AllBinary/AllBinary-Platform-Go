@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type CombatGameCanvas struct {
+javaDesktopSelf any
+
     AllBinaryGameCanvas
 }
 
@@ -62,12 +64,35 @@ func (this *CombatGameCanvas) CombatGameCanvas_() *CombatGameCanvas {
     return this
 }
 
-var CombatGameCanvas_BasicLayerProcessor []IBasicLayerProcessor = make([]IBasicLayerProcessor, 0)
+var CombatGameCanvas_BasicLayerProcessor []IBasicLayerProcessor 
 
 
 func NewCombatGameCanvas(cmdListener CommandListener, gameLayerManager IAllBinaryGameLayerManager, highScoresFactoryInterface HighScoresFactoryInterface, gameInitializationInterfaceFactoryInterface IBasicBuildGameInitializerFactory, buffered bool) *CombatGameCanvas {
-    this := &CombatGameCanvas{}
-        this.AllBinaryGameCanvas = *NewAllBinaryGameCanvas(cmdListener, gameLayerManager, highScoresFactoryInterface, gameInitializationInterfaceFactoryInterface, buffered)
+cmdListener = JavaDesktopDynamic(cmdListener)
+
+highScoresFactoryInterface = JavaDesktopDynamic(highScoresFactoryInterface)
+
+gameLayerManager = JavaDesktopDynamic(gameLayerManager)
+
+gameInitializationInterfaceFactoryInterface = JavaDesktopDynamic(gameInitializationInterfaceFactoryInterface)
+
+javaObject := new(CombatGameCanvas)
+ return JavaInit_NewCombatGameCanvas(javaObject, javaObject, cmdListener, gameLayerManager, highScoresFactoryInterface, gameInitializationInterfaceFactoryInterface, buffered) }
+func JavaInit_NewCombatGameCanvas(this *CombatGameCanvas, javaSelf any, cmdListener CommandListener, gameLayerManager IAllBinaryGameLayerManager, highScoresFactoryInterface HighScoresFactoryInterface, gameInitializationInterfaceFactoryInterface IBasicBuildGameInitializerFactory, buffered bool) *CombatGameCanvas {
+cmdListener = JavaDesktopDynamic(cmdListener)
+
+highScoresFactoryInterface = JavaDesktopDynamic(highScoresFactoryInterface)
+
+this.javaDesktopSelf = javaSelf
+
+gameLayerManager = JavaDesktopDynamic(gameLayerManager)
+
+gameInitializationInterfaceFactoryInterface = JavaDesktopDynamic(gameInitializationInterfaceFactoryInterface)
+
+CombatGameCanvas_EnsureInitialized()
+
+    
+        JavaInit_NewAllBinaryGameCanvas(&this.AllBinaryGameCanvas, javaSelf, cmdListener, gameLayerManager, highScoresFactoryInterface, gameInitializationInterfaceFactoryInterface, buffered)
     return this
 }
 
@@ -80,6 +105,8 @@ func (this *CombatGameCanvas) CombatGameCanvas_init() {
 
 // throws Exception
 func (this *CombatGameCanvas) InitApp(abeClientInformation AbeClientInformationInterface) {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
         this.CombatGameCanvas_init()
         this.AllBinaryGameCanvas.InitApp(abeClientInformation)
 }
@@ -91,12 +118,12 @@ func (this *CombatGameCanvas) InitConfigurablePortion(portion int) {
         var features *Features = Features_GetInstance(); _ = features
         var gameFeatureFactory *GameFeatureFactory = GameFeatureFactory_GetInstance(); _ = gameFeatureFactory
         if features.IsFeature(gameFeatureFactory.DROPPED_ITEMS) && features.IsFeature(gameFeatureFactory.DROPPED_ITEMS_FROM_DEATH) {
-            CombatGameCanvas_BasicLayerProcessor = make([]IBasicLayerProcessor, 2)
-            CombatGameCanvas_BasicLayerProcessor[0] = DestroyedLayerProcessor_GetInstance()
-            CombatGameCanvas_BasicLayerProcessor[1] = DropLayerProcessor_GetInstance()
+            (*CombatGameCanvas_BasicLayerProcessor_Access()) = make([]IBasicLayerProcessor, 2)
+            (*CombatGameCanvas_BasicLayerProcessor_Access())[0] = DestroyedLayerProcessor_GetInstance()
+            (*CombatGameCanvas_BasicLayerProcessor_Access())[1] = DropLayerProcessor_GetInstance()
         } else {
-            CombatGameCanvas_BasicLayerProcessor = make([]IBasicLayerProcessor, 1)
-            CombatGameCanvas_BasicLayerProcessor[0] = DestroyedLayerProcessor_GetInstance()
+            (*CombatGameCanvas_BasicLayerProcessor_Access()) = make([]IBasicLayerProcessor, 1)
+            (*CombatGameCanvas_BasicLayerProcessor_Access())[0] = DestroyedLayerProcessor_GetInstance()
         }
 }
 
@@ -104,8 +131,8 @@ func (this *CombatGameCanvas) InitConfigurablePortion(portion int) {
 // throws Exception
 func (this *CombatGameCanvas) ProcessPlayingGame() {
         this.AllBinaryGameCanvas.ProcessPlayingGame()
-        for index := int(len(CombatGameCanvas_BasicLayerProcessor)); Java_PreDecrement(&index) >= 0;  {
-            CombatGameCanvas_BasicLayerProcessor[index].Process(this.GameLayerManager)
+        for index := int(len((*CombatGameCanvas_BasicLayerProcessor_Access()))); Java_PreDecrement(&index) >= 0;  {
+            (*CombatGameCanvas_BasicLayerProcessor_Access())[index].Process(this.GameLayerManager)
         }
 }
 
@@ -113,13 +140,13 @@ func (this *CombatGameCanvas) ProcessPlayingGame() {
 // throws Exception
 func (this *CombatGameCanvas) CleanupGame() {
         this.AllBinaryGameCanvas.CleanupGame()
-        for index := int(len(CombatGameCanvas_BasicLayerProcessor)); Java_PreDecrement(&index) >= 0;  {
-            CombatGameCanvas_BasicLayerProcessor[index].GetList().Clear()
+        for index := int(len((*CombatGameCanvas_BasicLayerProcessor_Access()))); Java_PreDecrement(&index) >= 0;  {
+            (*CombatGameCanvas_BasicLayerProcessor_Access())[index].GetList().Clear()
         }
         GroupLayerManagerListener_GetInstance().Clear()
         GroupLayerManagerListener_GetInstance().Log()
         DestroyedEventHandler_GetInstance().RemoveAllListeners()
-        this.CleanupManager()
+        JavaDesktopDynamic[ICombatGameCanvas](this).CleanupManager()
 }
 
 
@@ -128,3 +155,13 @@ func (this *CombatGameCanvas) CleanupManager() {
         this.GameLayerManager.Cleanup()
 }
 
+var CombatGameCanvas_classInit JavaClassInit
+func CombatGameCanvas_EnsureInitialized() {
+CombatGameCanvas_classInit.Ensure(func() {
+CombatGameCanvas_BasicLayerProcessor = make([]IBasicLayerProcessor, 0)
+})
+}
+func CombatGameCanvas_BasicLayerProcessor_Access() *[]IBasicLayerProcessor { CombatGameCanvas_EnsureInitialized(); return &CombatGameCanvas_BasicLayerProcessor }
+
+func (this *CombatGameCanvas) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *CombatGameCanvas) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

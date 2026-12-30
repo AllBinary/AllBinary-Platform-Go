@@ -51,13 +51,20 @@ type DestroyedEvent struct {
 
 func (this *DestroyedEvent) initFields() {
     this.AllBinaryGameCanvas = NullGameCanvas_GetInstance()
-    this.AllBinaryLayerInterface = AllBinaryLayer_NULL_ALLBINARY_LAYER
+    this.AllBinaryLayerInterface = (*AllBinaryLayer_NULL_ALLBINARY_LAYER_Access())
 }
 
 
 func NewDestroyedEvent(combatGameCanvas IAllBinaryGameCanvas) *DestroyedEvent {
-    this := &DestroyedEvent{}
-        this.AllBinaryEventObject = *NewAllBinaryEventObject(DestroyedEventHandler_GetInstance())
+combatGameCanvas = JavaDesktopDynamic(combatGameCanvas)
+
+javaObject := new(DestroyedEvent)
+ return JavaInit_NewDestroyedEvent(javaObject, javaObject, combatGameCanvas) }
+func JavaInit_NewDestroyedEvent(this *DestroyedEvent, javaSelf any, combatGameCanvas IAllBinaryGameCanvas) *DestroyedEvent {
+combatGameCanvas = JavaDesktopDynamic(combatGameCanvas)
+
+    
+        JavaInit_NewAllBinaryEventObject(&this.AllBinaryEventObject, javaSelf, DestroyedEventHandler_GetInstance())
         this.initFields()
         this.SetAllBinaryGameCanvas(combatGameCanvas)
     return this
@@ -75,11 +82,15 @@ func (this *DestroyedEvent) GetLayerInterface() IAllBinaryLayer {
 
 
 func (this *DestroyedEvent) SetAllBinaryGameCanvas(allBinaryGameCanvas IAllBinaryGameCanvas) {
+allBinaryGameCanvas = JavaDesktopDynamic(allBinaryGameCanvas)
+
         this.AllBinaryGameCanvas = allBinaryGameCanvas
 }
 
 
 func (this *DestroyedEvent) SetLayerInterfaceForCircularStaticPool(allBinaryLayerInterface IAllBinaryLayer) {
+allBinaryLayerInterface = JavaDesktopDynamic(allBinaryLayerInterface)
+
         this.AllBinaryLayerInterface = allBinaryLayerInterface
 }
 
@@ -88,13 +99,12 @@ func (this *DestroyedEvent) ToString() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         stringBuffer.Append("DestroyedEvent: \n")
         stringBuffer.Append("AllBinaryLayerInterface: ")
-        stringBuffer.Append(fmt.Sprint(this.AllBinaryLayerInterface))
+        stringBuffer.Append(JavaDesktopString(this.AllBinaryLayerInterface))
         stringBuffer.Append("\nAllBinaryGameCanvas: ")
         stringBuffer.Append(StringUtil_GetInstance().ToString(this.GetAllBinaryGameCanvas()))
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *DestroyedEvent) String() string {
     return this.ToString()
 }
-

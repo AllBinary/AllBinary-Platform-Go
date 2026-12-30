@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type PlatformBitmapBase struct {
+javaDesktopSelf any
+
     Alpha int
     BasicColor *BasicColor
 }
@@ -59,7 +61,7 @@ func (this *PlatformBitmapBase) PlatformBitmapBase_() *PlatformBitmapBase {
     return this
 }
 
-var PlatformBitmapBase_NULL_PLATFORM_BITMAP_BASE IPlatformBitmapBase = NewPlatformBitmapBase()
+var PlatformBitmapBase_NULL_PLATFORM_BITMAP_BASE IPlatformBitmapBase 
 
 func (this *PlatformBitmapBase) initFields() {
     this.Alpha = 255
@@ -67,7 +69,14 @@ func (this *PlatformBitmapBase) initFields() {
 }
 
 func NewPlatformBitmapBase() *PlatformBitmapBase {
-    this := &PlatformBitmapBase{}
+javaObject := new(PlatformBitmapBase)
+ return JavaInit_NewPlatformBitmapBase(javaObject, javaObject) }
+func JavaInit_NewPlatformBitmapBase(this *PlatformBitmapBase, javaSelf any) *PlatformBitmapBase {
+this.javaDesktopSelf = javaSelf
+
+PlatformBitmapBase_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -84,6 +93,17 @@ func (this *PlatformBitmapBase) GetHeight() int {
 
 
 func (this *PlatformBitmapBase) GetImage() IImage {
-        return NullImage_NULL_IMAGE
+        return (*NullImage_NULL_IMAGE_Access())
 }
 
+
+var PlatformBitmapBase_classInit JavaClassInit
+func PlatformBitmapBase_EnsureInitialized() {
+PlatformBitmapBase_classInit.Ensure(func() {
+PlatformBitmapBase_NULL_PLATFORM_BITMAP_BASE = NewPlatformBitmapBase()
+})
+}
+func PlatformBitmapBase_NULL_PLATFORM_BITMAP_BASE_Access() *IPlatformBitmapBase { PlatformBitmapBase_EnsureInitialized(); return &PlatformBitmapBase_NULL_PLATFORM_BITMAP_BASE }
+
+func (this *PlatformBitmapBase) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *PlatformBitmapBase) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

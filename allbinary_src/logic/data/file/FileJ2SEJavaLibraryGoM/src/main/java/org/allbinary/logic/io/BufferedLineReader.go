@@ -53,7 +53,10 @@ func (this *BufferedLineReader) initFields() {
 
 
 func NewBufferedLineReader(file *AbFile) *BufferedLineReader {
-    this := &BufferedLineReader{}
+javaObject := new(BufferedLineReader)
+ return JavaInit_NewBufferedLineReader(javaObject, javaObject, file) }
+func JavaInit_NewBufferedLineReader(this *BufferedLineReader, javaSelf any, file *AbFile) *BufferedLineReader {
+    
     this.initFields()
         this.TmpIn = NewBufferedReader(NewFileReader(AbFileNativeUtil_Get(file)))
     return this

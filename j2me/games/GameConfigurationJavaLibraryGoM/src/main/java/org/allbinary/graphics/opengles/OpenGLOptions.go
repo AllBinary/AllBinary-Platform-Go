@@ -47,7 +47,10 @@ type OpenGLOptions struct {
 
 
 func NewOpenGLOptions() *OpenGLOptions {
-    this := &OpenGLOptions{}
+javaObject := new(OpenGLOptions)
+ return JavaInit_NewOpenGLOptions(javaObject, javaObject) }
+func JavaInit_NewOpenGLOptions(this *OpenGLOptions, javaSelf any) *OpenGLOptions {
+    
     return this
 }
 

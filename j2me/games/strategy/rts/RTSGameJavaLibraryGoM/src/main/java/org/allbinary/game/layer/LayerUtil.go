@@ -48,7 +48,10 @@ type LayerUtil struct {
 var LayerUtil_HASHTABLE string = "Hashtable: "
 
 func NewLayerUtil() *LayerUtil {
-    this := &LayerUtil{}
+javaObject := new(LayerUtil)
+ return JavaInit_NewLayerUtil(javaObject, javaObject) }
+func JavaInit_NewLayerUtil(this *LayerUtil, javaSelf any) *LayerUtil {
+    
     return this
 }
 
@@ -68,6 +71,5 @@ func LayerUtil_ToString(hashtable *ABHashtable[any, any], x int, y int, z int) s
         stringBuffer.Append(commonSeps.SPACE)
         stringBuffer.Append(positionStrings.Z_LABEL)
         stringBuffer.Appendint(z)
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
-

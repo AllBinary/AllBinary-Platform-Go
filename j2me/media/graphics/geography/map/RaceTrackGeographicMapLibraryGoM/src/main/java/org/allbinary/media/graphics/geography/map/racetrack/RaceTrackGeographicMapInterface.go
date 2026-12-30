@@ -46,8 +46,7 @@ type RaceTrackGeographicMapInterface interface {
     GeographicMapInterface
     GetRaceTrackInfo() *RaceTrackInfo
     SetRaceTrackInfo(aRaceTrackInfo *RaceTrackInfo)
-    GetRaceTrackData() *RaceTrackData
-    SetRaceTrackData(raceTrackData *RaceTrackData)
+    GetRaceTrackData() IRaceTrackData
+    SetRaceTrackData(raceTrackData IRaceTrackData)
 }
-
 

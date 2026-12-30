@@ -47,4 +47,3 @@ type DemoLockedWithCostLayerInterfaceFactoryInterface interface {
     IsDemoLocked() bool
 }
 
-

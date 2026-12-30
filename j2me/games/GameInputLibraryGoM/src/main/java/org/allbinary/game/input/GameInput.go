@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GameInput struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
     CommonStrings *CommonStrings
     GameKeyEventList IBasicArrayList
@@ -78,7 +80,20 @@ func (this *GameInput) initFields() {
 
 
 func NewGameInput(gameKeyEventList IBasicArrayList, removalGameKeyEventList IBasicArrayList) *GameInput {
-    this := &GameInput{}
+gameKeyEventList = JavaDesktopDynamic(gameKeyEventList)
+
+removalGameKeyEventList = JavaDesktopDynamic(removalGameKeyEventList)
+
+javaObject := new(GameInput)
+ return JavaInit_NewGameInput(javaObject, javaObject, gameKeyEventList, removalGameKeyEventList) }
+func JavaInit_NewGameInput(this *GameInput, javaSelf any, gameKeyEventList IBasicArrayList, removalGameKeyEventList IBasicArrayList) *GameInput {
+this.javaDesktopSelf = javaSelf
+
+gameKeyEventList = JavaDesktopDynamic(gameKeyEventList)
+
+removalGameKeyEventList = JavaDesktopDynamic(removalGameKeyEventList)
+
+    
     this.initFields()
         this.GameKeyEventList = gameKeyEventList
         this.RemovalGameKeyEventList = removalGameKeyEventList
@@ -157,3 +172,6 @@ func (this *GameInput) GetGameKeyEventList() IBasicArrayList {
         return this.GameKeyEventList
 }
 
+
+func (this *GameInput) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GameInput) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

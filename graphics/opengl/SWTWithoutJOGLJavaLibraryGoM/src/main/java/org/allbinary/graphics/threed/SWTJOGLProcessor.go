@@ -49,21 +49,28 @@ type SWTJOGLProcessor struct {
 
 // Implements Runnable
 
-var SWTJOGLProcessor_Instance *SWTJOGLProcessor = NewSWTJOGLProcessor()
+var SWTJOGLProcessor_Instance *SWTJOGLProcessor 
 
 func (this *SWTJOGLProcessor) initFields() {
     this.GlHolder = &NewSWTJOGLProcessor_Anonymous1(this, NewGLHolder()).GLHolder
 }
 
 func NewSWTJOGLProcessor() *SWTJOGLProcessor {
-    this := &SWTJOGLProcessor{}
+javaObject := new(SWTJOGLProcessor)
+ return JavaInit_NewSWTJOGLProcessor(javaObject, javaObject) }
+func JavaInit_NewSWTJOGLProcessor(this *SWTJOGLProcessor, javaSelf any) *SWTJOGLProcessor {
+SWTJOGLProcessor_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func SWTJOGLProcessor_GetInstance() *SWTJOGLProcessor {
-        return SWTJOGLProcessor_Instance
+SWTJOGLProcessor_EnsureInitialized()
+
+        return (*SWTJOGLProcessor_Instance_Access())
 }
 
 
@@ -110,6 +117,8 @@ func (this *SWTJOGLProcessor) AddListener() {
 
 
 func (this *SWTJOGLProcessor) AddListeners(midlet IMIDlet) {
+midlet = JavaDesktopDynamic(midlet)
+
 }
 
 
@@ -126,25 +135,35 @@ func (this *SWTJOGLProcessor) SetCustom(width int, height int, ratio float32) {
 
 
 func (this *SWTJOGLProcessor) SetRatioProcessor(ratioProcessor IRatioProcessor) {
+ratioProcessor = JavaDesktopDynamic(ratioProcessor)
+
 }
 
 
 func (this *SWTJOGLProcessor) CharWidth(font IFont, ch rune) int {
+font = JavaDesktopDynamic(font)
+
         panic(errors.New(fmt.Sprint()))
 }
 
 
 func (this *SWTJOGLProcessor) CharsWidth(font IFont, ch []rune, offset int, length int) int {
+font = JavaDesktopDynamic(font)
+
         panic(errors.New(fmt.Sprint()))
 }
 
 
 func (this *SWTJOGLProcessor) StringWidth(font IFont, str string) int {
+font = JavaDesktopDynamic(font)
+
         panic(errors.New(fmt.Sprint()))
 }
 
 
 func (this *SWTJOGLProcessor) SubstringWidth(font IFont, str string, offset int, len_ int) int {
+font = JavaDesktopDynamic(font)
+
         panic(errors.New(fmt.Sprint()))
 }
 
@@ -155,8 +174,14 @@ type SWTJOGLProcessor_Anonymous1 struct {
 }
 
 func NewSWTJOGLProcessor_Anonymous1(outer *SWTJOGLProcessor, base *GLHolder) *SWTJOGLProcessor_Anonymous1 {
-    this := &SWTJOGLProcessor_Anonymous1{}
+javaObject := new(SWTJOGLProcessor_Anonymous1)
+ return JavaInit_NewSWTJOGLProcessor_Anonymous1(javaObject, javaObject, outer, base) }
+func JavaInit_NewSWTJOGLProcessor_Anonymous1(this *SWTJOGLProcessor_Anonymous1, javaSelf any, outer *SWTJOGLProcessor, base *GLHolder) *SWTJOGLProcessor_Anonymous1 {
+SWTJOGLProcessor_EnsureInitialized()
+
+    
     this.GLHolder = *base
+this.GLHolder.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     return this
 }
@@ -166,3 +191,11 @@ func NewSWTJOGLProcessor_Anonymous1(outer *SWTJOGLProcessor, base *GLHolder) *SW
         _ = this
     }
 
+
+var SWTJOGLProcessor_classInit JavaClassInit
+func SWTJOGLProcessor_EnsureInitialized() {
+SWTJOGLProcessor_classInit.Ensure(func() {
+SWTJOGLProcessor_Instance = NewSWTJOGLProcessor()
+})
+}
+func SWTJOGLProcessor_Instance_Access() **SWTJOGLProcessor { SWTJOGLProcessor_EnsureInitialized(); return &SWTJOGLProcessor_Instance }

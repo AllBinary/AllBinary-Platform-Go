@@ -45,10 +45,23 @@ var _ = unicode.IsDigit
 type Anchor struct {
 }
 
-var Anchor_TOP_LEFT int = Graphics_TOP & Graphics_LEFT
+var Anchor_TOP_LEFT int 
 
 func NewAnchor() *Anchor {
-    this := &Anchor{}
+javaObject := new(Anchor)
+ return JavaInit_NewAnchor(javaObject, javaObject) }
+func JavaInit_NewAnchor(this *Anchor, javaSelf any) *Anchor {
+Anchor_EnsureInitialized()
+
+    
     return this
 }
 
+
+var Anchor_classInit JavaClassInit
+func Anchor_EnsureInitialized() {
+Anchor_classInit.Ensure(func() {
+Anchor_TOP_LEFT = Graphics_TOP & Graphics_LEFT
+})
+}
+func Anchor_TOP_LEFT_Access() *int { Anchor_EnsureInitialized(); return &Anchor_TOP_LEFT }

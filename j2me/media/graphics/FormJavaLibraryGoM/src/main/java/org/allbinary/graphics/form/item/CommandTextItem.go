@@ -54,8 +54,15 @@ func (this *CommandTextItem) initFields() {
 
 
 func NewCommandTextItem(command ICommand, layout int, altText string, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *CommandTextItem {
-    this := &CommandTextItem{}
-        this.ABTextItem = *NewABTextItem(command.GetLabel(), layout, altText, backgroundBasicColor, foregroundBasicColor)
+command = JavaDesktopDynamic(command)
+
+javaObject := new(CommandTextItem)
+ return JavaInit_NewCommandTextItem(javaObject, javaObject, command, layout, altText, backgroundBasicColor, foregroundBasicColor) }
+func JavaInit_NewCommandTextItem(this *CommandTextItem, javaSelf any, command ICommand, layout int, altText string, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *CommandTextItem {
+command = JavaDesktopDynamic(command)
+
+    
+        JavaInit_NewABTextItem(&this.ABTextItem, javaSelf, command.GetLabel(), layout, altText, backgroundBasicColor, foregroundBasicColor)
         this.initFields()
         this.Command = command
     return this

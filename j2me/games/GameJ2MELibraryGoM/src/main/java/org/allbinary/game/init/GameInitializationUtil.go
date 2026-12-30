@@ -46,14 +46,19 @@ type GameInitializationUtil struct {
     EVENT *GameInitializedEvent
 }
 
-var GameInitializationUtil_Instance *GameInitializationUtil = NewGameInitializationUtil()
+var GameInitializationUtil_Instance *GameInitializationUtil 
 
 func (this *GameInitializationUtil) initFields() {
     this.EVENT = NewGameInitializedEvent(this)
 }
 
 func NewGameInitializationUtil() *GameInitializationUtil {
-    this := &GameInitializationUtil{}
+javaObject := new(GameInitializationUtil)
+ return JavaInit_NewGameInitializationUtil(javaObject, javaObject) }
+func JavaInit_NewGameInitializationUtil(this *GameInitializationUtil, javaSelf any) *GameInitializationUtil {
+GameInitializationUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -61,6 +66,12 @@ func NewGameInitializationUtil() *GameInitializationUtil {
 
 // throws Exception
 func (this *GameInitializationUtil) InitDemo(abeClientInformation AbeClientInformationInterface, canvas IMyCanvas, gameInitializationInterfaceFactoryInterface IBasicBuildGameInitializerFactory) {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+canvas = JavaDesktopDynamic(canvas)
+
+gameInitializationInterfaceFactoryInterface = JavaDesktopDynamic(gameInitializationInterfaceFactoryInterface)
+
         var mainFeatureFactory *MainFeatureFactory = MainFeatureFactory_GetInstance(); _ = mainFeatureFactory
         if ChangedGameFeatureListener_GetInstance().IsChangedFeature(mainFeatureFactory.STATIC) {
             var gameInitializationInterface GameInitializationInterface = gameInitializationInterfaceFactoryInterface.GetInstance(); _ = gameInitializationInterface
@@ -72,7 +83,7 @@ func (this *GameInitializationUtil) InitDemo(abeClientInformation AbeClientInfor
                 gameInitializationInterface.Init(abeClientInformation, canvas.GetCustomCommandListener(), resourceLoadingLevelFactory.LOAD_EARLY.GetLevel())
                 this.EVENT.SetResourceLoadingLevel(resourceLoadingLevelFactory.LOAD_EARLY)
             } else {
-                panic(errors.New(fmt.Sprint("No Loading Feature Available")))
+                panic(errors.New(JavaDesktopString("No Loading Feature Available")))
             }
             GameInitializedEventHandler_GetInstance().FireEvent(this.EVENT)
         }
@@ -81,6 +92,12 @@ func (this *GameInitializationUtil) InitDemo(abeClientInformation AbeClientInfor
 
 // throws Exception
 func (this *GameInitializationUtil) InitGame(abeClientInformation AbeClientInformationInterface, canvas IMyCanvas, gameInitializationInterfaceFactoryInterface IBasicBuildGameInitializerFactory) {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+canvas = JavaDesktopDynamic(canvas)
+
+gameInitializationInterfaceFactoryInterface = JavaDesktopDynamic(gameInitializationInterfaceFactoryInterface)
+
         if ChangedGameFeatureListener_GetInstance().IsChangedFeature(MainFeatureFactory_GetInstance().STATIC) {
             var gameInitializationInterface GameInitializationInterface = gameInitializationInterfaceFactoryInterface.GetInstance(); _ = gameInitializationInterface
             var resourceLoadingLevelFactory *ResourceLoadingLevelFactory = ResourceLoadingLevelFactory_GetInstance(); _ = resourceLoadingLevelFactory
@@ -93,6 +110,15 @@ func (this *GameInitializationUtil) InitGame(abeClientInformation AbeClientInfor
 
 
 func GameInitializationUtil_GetInstance() *GameInitializationUtil {
-        return GameInitializationUtil_Instance
+GameInitializationUtil_EnsureInitialized()
+
+        return (*GameInitializationUtil_Instance_Access())
 }
 
+var GameInitializationUtil_classInit JavaClassInit
+func GameInitializationUtil_EnsureInitialized() {
+GameInitializationUtil_classInit.Ensure(func() {
+GameInitializationUtil_Instance = NewGameInitializationUtil()
+})
+}
+func GameInitializationUtil_Instance_Access() **GameInitializationUtil { GameInitializationUtil_EnsureInitialized(); return &GameInitializationUtil_Instance }

@@ -63,7 +63,7 @@ type CanvasStrings struct {
     _PNG string
 }
 
-var CanvasStrings_Instance *CanvasStrings = NewCanvasStrings()
+var CanvasStrings_Instance *CanvasStrings 
 
 func (this *CanvasStrings) initFields() {
     this.CONSTRUCTOR = "MyCanvas::MyCanvas"
@@ -87,13 +87,28 @@ func (this *CanvasStrings) initFields() {
 }
 
 func NewCanvasStrings() *CanvasStrings {
-    this := &CanvasStrings{}
+javaObject := new(CanvasStrings)
+ return JavaInit_NewCanvasStrings(javaObject, javaObject) }
+func JavaInit_NewCanvasStrings(this *CanvasStrings, javaSelf any) *CanvasStrings {
+CanvasStrings_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func CanvasStrings_GetInstance() *CanvasStrings {
-        return CanvasStrings_Instance
+CanvasStrings_EnsureInitialized()
+
+        return (*CanvasStrings_Instance_Access())
 }
 
+
+var CanvasStrings_classInit JavaClassInit
+func CanvasStrings_EnsureInitialized() {
+CanvasStrings_classInit.Ensure(func() {
+CanvasStrings_Instance = NewCanvasStrings()
+})
+}
+func CanvasStrings_Instance_Access() **CanvasStrings { CanvasStrings_EnsureInitialized(); return &CanvasStrings_Instance }

@@ -49,14 +49,22 @@ type SpecialAnalogLeftTriggerGameInputProcessor struct {
 
 
 func NewSpecialAnalogLeftTriggerGameInputProcessor(collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer) *SpecialAnalogLeftTriggerGameInputProcessor {
-    this := &SpecialAnalogLeftTriggerGameInputProcessor{}
-        this.SpecialGameInputProcessor = *NewSpecialGameInputProcessor(collidableDestroyableDamageableLayer)
+collidableDestroyableDamageableLayer = JavaDesktopDynamic(collidableDestroyableDamageableLayer)
+
+javaObject := new(SpecialAnalogLeftTriggerGameInputProcessor)
+ return JavaInit_NewSpecialAnalogLeftTriggerGameInputProcessor(javaObject, javaObject, collidableDestroyableDamageableLayer) }
+func JavaInit_NewSpecialAnalogLeftTriggerGameInputProcessor(this *SpecialAnalogLeftTriggerGameInputProcessor, javaSelf any, collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer) *SpecialAnalogLeftTriggerGameInputProcessor {
+collidableDestroyableDamageableLayer = JavaDesktopDynamic(collidableDestroyableDamageableLayer)
+
+    
+        JavaInit_NewSpecialGameInputProcessor(&this.SpecialGameInputProcessor, javaSelf, collidableDestroyableDamageableLayer)
     return this
 }
 
 
 // throws Exception
 func (this *SpecialAnalogLeftTriggerGameInputProcessor) ProcessAnalog(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent, yAnalogValue int) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
         this.CollidableDestroyableDamageableLayer.LeftTrigger(allbinaryLayerManager, gameKeyEvent, yAnalogValue)
 }
-

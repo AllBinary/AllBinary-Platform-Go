@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type Angle struct {
+javaDesktopSelf any
+
     Value int16
 }
 
@@ -63,7 +65,12 @@ func (this *Angle) initFields() {
 
 
 func NewAngle(angle int16) *Angle {
-    this := &Angle{}
+javaObject := new(Angle)
+ return JavaInit_NewAngle(javaObject, javaObject, angle) }
+func JavaInit_NewAngle(this *Angle, javaSelf any, angle int16) *Angle {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         this.Value = angle
     return this
@@ -74,3 +81,6 @@ func (this *Angle) GetValue() int16 {
         return this.Value
 }
 
+
+func (this *Angle) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *Angle) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

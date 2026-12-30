@@ -47,7 +47,10 @@ type AvianUtil struct {
 
 
 func NewAvianUtil() *AvianUtil {
-    this := &AvianUtil{}
+javaObject := new(AvianUtil)
+ return JavaInit_NewAvianUtil(javaObject, javaObject) }
+func JavaInit_NewAvianUtil(this *AvianUtil, javaSelf any) *AvianUtil {
+    
     return this
 }
 

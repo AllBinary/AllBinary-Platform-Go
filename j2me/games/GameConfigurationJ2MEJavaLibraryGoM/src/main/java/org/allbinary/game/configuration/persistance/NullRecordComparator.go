@@ -47,10 +47,15 @@ type NullRecordComparator struct {
 
 // Implements RecordComparator
 
-var NullRecordComparator_NULL_RECORD_COMPARATOR *NullRecordComparator = NewNullRecordComparator()
+var NullRecordComparator_NULL_RECORD_COMPARATOR *NullRecordComparator 
 
 func NewNullRecordComparator() *NullRecordComparator {
-    this := &NullRecordComparator{}
+javaObject := new(NullRecordComparator)
+ return JavaInit_NewNullRecordComparator(javaObject, javaObject) }
+func JavaInit_NewNullRecordComparator(this *NullRecordComparator, javaSelf any) *NullRecordComparator {
+NullRecordComparator_EnsureInitialized()
+
+    
     return this
 }
 
@@ -59,3 +64,11 @@ func (this *NullRecordComparator) Compare(rec1 []int8, rec2 []int8) int {
         return 0
 }
 
+
+var NullRecordComparator_classInit JavaClassInit
+func NullRecordComparator_EnsureInitialized() {
+NullRecordComparator_classInit.Ensure(func() {
+NullRecordComparator_NULL_RECORD_COMPARATOR = NewNullRecordComparator()
+})
+}
+func NullRecordComparator_NULL_RECORD_COMPARATOR_Access() **NullRecordComparator { NullRecordComparator_EnsureInitialized(); return &NullRecordComparator_NULL_RECORD_COMPARATOR }

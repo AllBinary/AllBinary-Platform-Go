@@ -53,7 +53,10 @@ func (this *LayerPlacementType) initFields() {
 
 
 func NewLayerPlacementType(type_ int) *LayerPlacementType {
-    this := &LayerPlacementType{}
+javaObject := new(LayerPlacementType)
+ return JavaInit_NewLayerPlacementType(javaObject, javaObject, type_) }
+func JavaInit_NewLayerPlacementType(this *LayerPlacementType, javaSelf any, type_ int) *LayerPlacementType {
+    
     this.initFields()
         this.Type = type_
     return this

@@ -51,14 +51,27 @@ type ComboSequenceAI struct {
 
 
 func NewComboSequenceAI(artificialIntelligenceInterface []ArtificialIntelligenceInterface, ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *ComboSequenceAI {
-    this := &ComboSequenceAI{}
-        this.SequenceAI = *NewSequenceAI(artificialIntelligenceInterface, ownerLayerInterface, gameInput)
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+javaObject := new(ComboSequenceAI)
+ return JavaInit_NewComboSequenceAI(javaObject, javaObject, artificialIntelligenceInterface, ownerLayerInterface, gameInput) }
+func JavaInit_NewComboSequenceAI(this *ComboSequenceAI, javaSelf any, artificialIntelligenceInterface []ArtificialIntelligenceInterface, ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *ComboSequenceAI {
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+    
+        JavaInit_NewSequenceAI(&this.SequenceAI, javaSelf, artificialIntelligenceInterface, ownerLayerInterface, gameInput)
     return this
 }
 
 
 // throws Exception
 func (this *ComboSequenceAI) ProcessAI(allBinaryLayerManager IAllBinaryLayerManager) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
         var artificialIntelligenceInterfaceArray []ArtificialIntelligenceInterface = this.GetArtificialIntelligenceInterface(); _ = artificialIntelligenceInterfaceArray
         var size int = len(artificialIntelligenceInterfaceArray); _ = size
         for index := int(0); index < size; index++ {
@@ -66,4 +79,3 @@ func (this *ComboSequenceAI) ProcessAI(allBinaryLayerManager IAllBinaryLayerMana
             this.SequenceAI.ProcessAI(allBinaryLayerManager)
         }
 }
-

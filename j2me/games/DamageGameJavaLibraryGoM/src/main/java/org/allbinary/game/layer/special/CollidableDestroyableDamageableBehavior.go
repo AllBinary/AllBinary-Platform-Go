@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type CollidableDestroyableDamageableBehavior struct {
+javaDesktopSelf any
+
     CollidableBaseBehavior
     DamageUtil *DamageUtil
 }
@@ -68,14 +70,23 @@ func (this *CollidableDestroyableDamageableBehavior) initFields() {
 
 
 func NewCollidableDestroyableDamageableBehavior(collidable bool) *CollidableDestroyableDamageableBehavior {
-    this := &CollidableDestroyableDamageableBehavior{}
-        this.CollidableBaseBehavior = *NewCollidableBaseBehavior(collidable)
+javaObject := new(CollidableDestroyableDamageableBehavior)
+ return JavaInit_NewCollidableDestroyableDamageableBehavior(javaObject, javaObject, collidable) }
+func JavaInit_NewCollidableDestroyableDamageableBehavior(this *CollidableDestroyableDamageableBehavior, javaSelf any, collidable bool) *CollidableDestroyableDamageableBehavior {
+this.javaDesktopSelf = javaSelf
+
+    
+        JavaInit_NewCollidableBaseBehavior(&this.CollidableBaseBehavior, javaSelf, collidable)
         this.initFields()
     return this
 }
 
 
 func (this *CollidableDestroyableDamageableBehavior) IsCollision(ownerLayer ICollidableCompositeLayer, collisionLayer ICollidableCompositeLayer) bool {
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
+collisionLayer = JavaDesktopDynamic(collisionLayer)
+
         if ownerLayer.GetGroupInterface()[0] != collisionLayer.GetGroupInterface()[0] {
             return this.CollidableBaseBehavior.IsCollision(ownerLayer, collisionLayer)
         }
@@ -85,6 +96,10 @@ func (this *CollidableDestroyableDamageableBehavior) IsCollision(ownerLayer ICol
 
 // throws Exception
 func (this *CollidableDestroyableDamageableBehavior) Collide(ownerLayer ICollidableCompositeLayer, collidableInterfaceCompositeInterface ICollidableCompositeLayer) {
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
+collidableInterfaceCompositeInterface = JavaDesktopDynamic(collidableInterfaceCompositeInterface)
+
         var ownerCollidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer = func() ICollidableDestroyableDamageableLayer { value := any(ownerLayer); if value == nil { var zero ICollidableDestroyableDamageableLayer; return zero }; return value.(ICollidableDestroyableDamageableLayer) }(); _ = ownerCollidableDestroyableDamageableLayer
         var collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer = func() ICollidableDestroyableDamageableLayer { value := any(collidableInterfaceCompositeInterface); if value == nil { var zero ICollidableDestroyableDamageableLayer; return zero }; return value.(ICollidableDestroyableDamageableLayer) }(); _ = collidableDestroyableDamageableLayer
         ownerCollidableDestroyableDamageableLayer.Damage(collidableDestroyableDamageableLayer.GetDamage(0), 0)
@@ -92,6 +107,10 @@ func (this *CollidableDestroyableDamageableBehavior) Collide(ownerLayer ICollida
 
 
 func (this *CollidableDestroyableDamageableBehavior) IsCollisionInterface(ownerLayer ICollidableCompositeLayer, collidableInterfaceCompositeInterface CollidableInterfaceCompositeInterface) bool {
+collidableInterfaceCompositeInterface = JavaDesktopDynamic(collidableInterfaceCompositeInterface)
+
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
         ForcedLogUtil_Log("No Longer Used", this)
         return false
 }
@@ -99,6 +118,12 @@ func (this *CollidableDestroyableDamageableBehavior) IsCollisionInterface(ownerL
 
 // throws Exception
 func (this *CollidableDestroyableDamageableBehavior) CollideInterface(ownerLayer ICollidableCompositeLayer, collidableInterfaceCompositeInterface CollidableInterfaceCompositeInterface) {
+collidableInterfaceCompositeInterface = JavaDesktopDynamic(collidableInterfaceCompositeInterface)
+
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
         ForcedLogUtil_Log("No Longer Used", this)
 }
 
+func (this *CollidableDestroyableDamageableBehavior) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *CollidableDestroyableDamageableBehavior) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

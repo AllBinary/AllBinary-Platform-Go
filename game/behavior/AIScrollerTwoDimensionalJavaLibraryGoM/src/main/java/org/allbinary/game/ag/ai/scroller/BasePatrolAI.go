@@ -45,6 +45,8 @@ var _ = unicode.IsDigit
 var _ = Java_Equals
 
 type BasePatrolAI struct {
+javaDesktopSelf any
+
     BasicAI
     MaxDistance int
     CurrentDistance int
@@ -68,10 +70,10 @@ func (this *BasePatrolAI) BasePatrolAI_() *BasePatrolAI {
     return this
 }
 
-var BasePatrolAI_MAX_DISTANCE int = SmallIntegerSingletonFactory_GetInstance().GetAt(2)
-var BasePatrolAI_DIRECTION_ARRAY int = SmallIntegerSingletonFactory_GetInstance().GetAt(3)
-var BasePatrolAI_FIRING_DISTANCE int = SmallIntegerSingletonFactory_GetInstance().GetAt(4)
-var BasePatrolAI_SPEED int = SmallIntegerSingletonFactory_GetInstance().GetAt(5)
+var BasePatrolAI_MAX_DISTANCE int 
+var BasePatrolAI_DIRECTION_ARRAY int 
+var BasePatrolAI_FIRING_DISTANCE int 
+var BasePatrolAI_SPEED int 
 
 func (this *BasePatrolAI) initFields() {
     
@@ -83,10 +85,25 @@ func (this *BasePatrolAI) initFields() {
 
 
 func NewBasePatrolAI(hashtable *ABHashtable[any, any], ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *BasePatrolAI {
-    this := &BasePatrolAI{}
-        this.BasicAI = *NewBasicAI(ownerLayerInterface, gameInput)
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+javaObject := new(BasePatrolAI)
+ return JavaInit_NewBasePatrolAI(javaObject, javaObject, hashtable, ownerLayerInterface, gameInput) }
+func JavaInit_NewBasePatrolAI(this *BasePatrolAI, javaSelf any, hashtable *ABHashtable[any, any], ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *BasePatrolAI {
+this.javaDesktopSelf = javaSelf
+
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+BasePatrolAI_EnsureInitialized()
+
+    
+        JavaInit_NewBasicAI(&this.BasicAI, javaSelf, ownerLayerInterface, gameInput)
         this.initFields()
-        this.MaxDistance = func() int { value := any(hashtable.Get(BasePatrolAI_MAX_DISTANCE)); if value == nil { var zero int; return zero }; return value.(int) }()
+        this.MaxDistance = func() int { value := any(hashtable.Get((*BasePatrolAI_MAX_DISTANCE_Access()))); if value == nil { var zero int; return zero }; return value.(int) }()
         this.CurrentDistance = int(this.MaxDistance)
     return this
 }
@@ -109,7 +126,7 @@ func (this *BasePatrolAI) ChangeDirectionIfReachedPacingAreaMax() {
         var mathUtil *MathUtil = MathUtil_GetInstance(); _ = mathUtil
         var totalDistance int = mathUtil.Abs(this.XTotalDistance); _ = totalDistance
         if totalDistance > this.CurrentDistance {
-            this.NextDirection()
+            JavaDesktopDynamic[IBasePatrolAI](this).NextDirection()
         }
 }
 
@@ -130,3 +147,19 @@ func (this *BasePatrolAI) NextDirection() {
 func (this *BasePatrolAI) Disable() {
 }
 
+var BasePatrolAI_classInit JavaClassInit
+func BasePatrolAI_EnsureInitialized() {
+BasePatrolAI_classInit.Ensure(func() {
+BasePatrolAI_MAX_DISTANCE = SmallIntegerSingletonFactory_GetInstance().GetAt(2)
+BasePatrolAI_DIRECTION_ARRAY = SmallIntegerSingletonFactory_GetInstance().GetAt(3)
+BasePatrolAI_FIRING_DISTANCE = SmallIntegerSingletonFactory_GetInstance().GetAt(4)
+BasePatrolAI_SPEED = SmallIntegerSingletonFactory_GetInstance().GetAt(5)
+})
+}
+func BasePatrolAI_MAX_DISTANCE_Access() *int { BasePatrolAI_EnsureInitialized(); return &BasePatrolAI_MAX_DISTANCE }
+func BasePatrolAI_DIRECTION_ARRAY_Access() *int { BasePatrolAI_EnsureInitialized(); return &BasePatrolAI_DIRECTION_ARRAY }
+func BasePatrolAI_FIRING_DISTANCE_Access() *int { BasePatrolAI_EnsureInitialized(); return &BasePatrolAI_FIRING_DISTANCE }
+func BasePatrolAI_SPEED_Access() *int { BasePatrolAI_EnsureInitialized(); return &BasePatrolAI_SPEED }
+
+func (this *BasePatrolAI) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BasePatrolAI) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

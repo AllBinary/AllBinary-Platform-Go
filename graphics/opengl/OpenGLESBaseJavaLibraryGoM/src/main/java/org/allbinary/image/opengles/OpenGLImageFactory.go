@@ -55,15 +55,34 @@ func (this *OpenGLImageFactory) OpenGLImageFactory_() *OpenGLImageFactory {
     return this
 }
 
-var OpenGLImageFactory_NULL_OPENGL_IMAGE_FACTORY IOpenGLImageFactory = NewOpenGLImageFactory()
+var OpenGLImageFactory_NULL_OPENGL_IMAGE_FACTORY IOpenGLImageFactory 
 
 func NewOpenGLImageFactory() *OpenGLImageFactory {
-    this := &OpenGLImageFactory{}
+javaObject := new(OpenGLImageFactory)
+ return JavaInit_NewOpenGLImageFactory(javaObject, javaObject) }
+func JavaInit_NewOpenGLImageFactory(this *OpenGLImageFactory, javaSelf any) *OpenGLImageFactory {
+OpenGLImageFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func (this *OpenGLImageFactory) GetInstance(image IImage, bitmapFactory IPlatformBitmapBaseFactory, textureFactory IPlatformTextureBaseFactory) IImage {
+textureFactory = JavaDesktopDynamic(textureFactory)
+
+image = JavaDesktopDynamic(image)
+
+bitmapFactory = JavaDesktopDynamic(bitmapFactory)
+
         panic(errors.New(fmt.Sprint()))
 }
 
+
+var OpenGLImageFactory_classInit JavaClassInit
+func OpenGLImageFactory_EnsureInitialized() {
+OpenGLImageFactory_classInit.Ensure(func() {
+OpenGLImageFactory_NULL_OPENGL_IMAGE_FACTORY = NewOpenGLImageFactory()
+})
+}
+func OpenGLImageFactory_NULL_OPENGL_IMAGE_FACTORY_Access() *IOpenGLImageFactory { OpenGLImageFactory_EnsureInitialized(); return &OpenGLImageFactory_NULL_OPENGL_IMAGE_FACTORY }

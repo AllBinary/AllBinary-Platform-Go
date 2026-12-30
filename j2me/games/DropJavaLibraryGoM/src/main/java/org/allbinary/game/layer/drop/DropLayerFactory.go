@@ -47,7 +47,7 @@ type DropLayerFactory struct {
     BasicArrayListUtil *BasicArrayListUtil
 }
 
-var DropLayerFactory_DROP_LAYER_FACTORY *DropLayerFactory = NewDropLayerFactory()
+var DropLayerFactory_DROP_LAYER_FACTORY *DropLayerFactory 
 
 func (this *DropLayerFactory) initFields() {
     this.List = NewBasicArrayListD()
@@ -56,7 +56,12 @@ func (this *DropLayerFactory) initFields() {
 
 
 func NewDropLayerFactory() *DropLayerFactory {
-    this := &DropLayerFactory{}
+javaObject := new(DropLayerFactory)
+ return JavaInit_NewDropLayerFactory(javaObject, javaObject) }
+func JavaInit_NewDropLayerFactory(this *DropLayerFactory, javaSelf any) *DropLayerFactory {
+DropLayerFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -68,7 +73,9 @@ func (this *DropLayerFactory) Clear() {
 
 
 func DropLayerFactory_GetInstance() *DropLayerFactory {
-        return DropLayerFactory_DROP_LAYER_FACTORY
+DropLayerFactory_EnsureInitialized()
+
+        return (*DropLayerFactory_DROP_LAYER_FACTORY_Access())
 }
 
 
@@ -83,6 +90,8 @@ func (this *DropLayerFactory) GetRandomInstance() PickedUpLayerInterfaceFactoryI
 
 
 func (this *DropLayerFactory) Add(layerInterfaceFactoryInterface PickedUpLayerInterfaceFactoryInterface) {
+layerInterfaceFactoryInterface = JavaDesktopDynamic(layerInterfaceFactoryInterface)
+
         this.List.Add(layerInterfaceFactoryInterface)
 }
 
@@ -91,3 +100,10 @@ func (this *DropLayerFactory) GetList() IBasicArrayList {
         return this.List
 }
 
+var DropLayerFactory_classInit JavaClassInit
+func DropLayerFactory_EnsureInitialized() {
+DropLayerFactory_classInit.Ensure(func() {
+DropLayerFactory_DROP_LAYER_FACTORY = NewDropLayerFactory()
+})
+}
+func DropLayerFactory_DROP_LAYER_FACTORY_Access() **DropLayerFactory { DropLayerFactory_EnsureInitialized(); return &DropLayerFactory_DROP_LAYER_FACTORY }

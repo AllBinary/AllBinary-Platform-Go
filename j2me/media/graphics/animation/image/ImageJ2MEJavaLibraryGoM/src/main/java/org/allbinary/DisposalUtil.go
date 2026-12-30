@@ -45,26 +45,45 @@ var _ = unicode.IsDigit
 type DisposalUtil struct {
 }
 
-var DisposalUtil_Instance *DisposalUtil = NewDisposalUtil()
+var DisposalUtil_Instance *DisposalUtil 
 
 func NewDisposalUtil() *DisposalUtil {
-    this := &DisposalUtil{}
+javaObject := new(DisposalUtil)
+ return JavaInit_NewDisposalUtil(javaObject, javaObject) }
+func JavaInit_NewDisposalUtil(this *DisposalUtil, javaSelf any) *DisposalUtil {
+DisposalUtil_EnsureInitialized()
+
+    
     return this
 }
 
 
 func DisposalUtil_GetInstance() *DisposalUtil {
-        return DisposalUtil_Instance
+DisposalUtil_EnsureInitialized()
+
+        return (*DisposalUtil_Instance_Access())
 }
 
 
 func (this *DisposalUtil) DisposeImage(image IImage) {
+image = JavaDesktopDynamic(image)
+
 }
 
 
 func (this *DisposalUtil) DisposeResource(resource IEclipseResource) {
+resource = JavaDesktopDynamic(resource)
+
         if !resource.IsDisposed() {
             resource.Dispose()
         }
 }
 
+
+var DisposalUtil_classInit JavaClassInit
+func DisposalUtil_EnsureInitialized() {
+DisposalUtil_classInit.Ensure(func() {
+DisposalUtil_Instance = NewDisposalUtil()
+})
+}
+func DisposalUtil_Instance_Access() **DisposalUtil { DisposalUtil_EnsureInitialized(); return &DisposalUtil_Instance }

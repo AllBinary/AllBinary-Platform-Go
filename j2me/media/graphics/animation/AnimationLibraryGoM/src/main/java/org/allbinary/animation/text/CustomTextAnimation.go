@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type CustomTextAnimation struct {
+javaDesktopSelf any
+
     TextAnimation
     FontDebugFactory *FontDebugFactory
     FontSize int
@@ -83,8 +85,17 @@ func (this *CustomTextAnimation) initFields() {
 
 
 func NewCustomTextAnimation(text string, fontSize int, animationBehavior IAnimationBehavior) *CustomTextAnimation {
-    this := &CustomTextAnimation{}
-        this.TextAnimation = *NewTextAnimation(text, animationBehavior)
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(CustomTextAnimation)
+ return JavaInit_NewCustomTextAnimation(javaObject, javaObject, text, fontSize, animationBehavior) }
+func JavaInit_NewCustomTextAnimation(this *CustomTextAnimation, javaSelf any, text string, fontSize int, animationBehavior IAnimationBehavior) *CustomTextAnimation {
+this.javaDesktopSelf = javaSelf
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewTextAnimation(&this.TextAnimation, javaSelf, text, animationBehavior)
         this.initFields()
         this.FontSize = fontSize
         this.Font = Font_GetFont(Font_FACE_SYSTEM, Font_STYLE_PLAIN, fontSize)
@@ -93,6 +104,8 @@ func NewCustomTextAnimation(text string, fontSize int, animationBehavior IAnimat
 
 
 func (this *CustomTextAnimation) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
         var existingFont IFont = graphics.GetFont(); _ = existingFont
         this.FontDebugFactory.SetFont(this.Font, graphics)
@@ -142,3 +155,6 @@ func (this *CustomTextAnimation) GetFontHeight() int {
         return this.Font.GetHeight()
 }
 
+
+func (this *CustomTextAnimation) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *CustomTextAnimation) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

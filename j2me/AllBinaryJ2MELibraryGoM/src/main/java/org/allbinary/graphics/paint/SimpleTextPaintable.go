@@ -65,13 +65,16 @@ func (this *SimpleTextPaintable) initFields() {
     
     this.TopScoresWidth = 0
     this.FontHeight = 0
-    this.Anchor = Anchor_TOP_LEFT
+    this.Anchor = (*Anchor_TOP_LEFT_Access())
 }
 
 
 func NewSimpleTextPaintable(text string, basicColor *BasicColor) *SimpleTextPaintable {
-    this := &SimpleTextPaintable{}
-    this.Paintable = *NewPaintable()
+javaObject := new(SimpleTextPaintable)
+ return JavaInit_NewSimpleTextPaintable(javaObject, javaObject, text, basicColor) }
+func JavaInit_NewSimpleTextPaintable(this *SimpleTextPaintable, javaSelf any, text string, basicColor *BasicColor) *SimpleTextPaintable {
+    
+    JavaInit_NewPaintable(&this.Paintable, javaSelf)
     this.initFields()
         this.Text = text
         this.BasicColor = basicColor
@@ -80,6 +83,8 @@ func NewSimpleTextPaintable(text string, basicColor *BasicColor) *SimpleTextPain
 
 
 func (this *SimpleTextPaintable) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var font IFont = graphics.GetFont(); _ = font
         this.TopScoresWidth = (font.StringWidth(this.Text) >> 1)
         this.FontHeight = font.GetHeight()
@@ -88,6 +93,8 @@ func (this *SimpleTextPaintable) UpdateMeasurement(graphics IGraphics) {
 
 
 func (this *SimpleTextPaintable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
         var width int = int(this.DisplayInfoSingleton.GetLast()[this.DisplayInfoSingleton.WIDTH]); _ = width
         graphics.SetColor(this.GetBasicColorP().IntValue())

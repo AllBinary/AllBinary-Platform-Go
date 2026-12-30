@@ -53,19 +53,26 @@ func (this *SingleKeyPressGameKeyFromMotionGestureEventListener) initFields() {
 }
 
 func NewSingleKeyPressGameKeyFromMotionGestureEventListener() *SingleKeyPressGameKeyFromMotionGestureEventListener {
-    this := &SingleKeyPressGameKeyFromMotionGestureEventListener{}
-    this.CompleteMotionGestureInputEventListener = *NewCompleteMotionGestureInputEventListener()
+javaObject := new(SingleKeyPressGameKeyFromMotionGestureEventListener)
+ return JavaInit_NewSingleKeyPressGameKeyFromMotionGestureEventListener(javaObject, javaObject) }
+func JavaInit_NewSingleKeyPressGameKeyFromMotionGestureEventListener(this *SingleKeyPressGameKeyFromMotionGestureEventListener, javaSelf any) *SingleKeyPressGameKeyFromMotionGestureEventListener {
+    
+    JavaInit_NewCompleteMotionGestureInputEventListener(&this.CompleteMotionGestureInputEventListener, javaSelf)
     this.initFields()
     return this
 }
 
 
 func (this *SingleKeyPressGameKeyFromMotionGestureEventListener) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         ForcedLogUtil_Log(EventStrings_GetInstance().PERFORMANCE_MESSAGE, this)
 }
 
 
 func (this *SingleKeyPressGameKeyFromMotionGestureEventListener) OnCompleteMotionGestureInputEvent(completeMotionGestureInputEvent ICompleteMotionGestureInputEvent) {
+completeMotionGestureInputEvent = JavaDesktopDynamic(completeMotionGestureInputEvent)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {

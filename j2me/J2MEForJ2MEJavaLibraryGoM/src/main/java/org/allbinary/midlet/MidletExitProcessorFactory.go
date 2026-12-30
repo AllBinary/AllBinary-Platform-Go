@@ -45,20 +45,29 @@ var _ = unicode.IsDigit
 type MidletExitProcessorFactory struct {
 }
 
-var MidletExitProcessorFactory_Instance *MidletExitProcessorFactory = NewMidletExitProcessorFactory()
+var MidletExitProcessorFactory_Instance *MidletExitProcessorFactory 
 
 func NewMidletExitProcessorFactory() *MidletExitProcessorFactory {
-    this := &MidletExitProcessorFactory{}
+javaObject := new(MidletExitProcessorFactory)
+ return JavaInit_NewMidletExitProcessorFactory(javaObject, javaObject) }
+func JavaInit_NewMidletExitProcessorFactory(this *MidletExitProcessorFactory, javaSelf any) *MidletExitProcessorFactory {
+MidletExitProcessorFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func MidletExitProcessorFactory_GetInstance() *MidletExitProcessorFactory {
-        return MidletExitProcessorFactory_Instance
+MidletExitProcessorFactory_EnsureInitialized()
+
+        return (*MidletExitProcessorFactory_Instance_Access())
 }
 
 
 func (this *MidletExitProcessorFactory) GetExitInstance(midlet IMIDlet) IProcessor {
+midlet = JavaDesktopDynamic(midlet)
+
         if AppletUtil_IsAppletLoader(midlet) || J2MEUtil_IsJ2ME() {
             return Processor_GetInstance()
         } else {
@@ -67,3 +76,11 @@ func (this *MidletExitProcessorFactory) GetExitInstance(midlet IMIDlet) IProcess
     panic("unreachable")
 }
 
+
+var MidletExitProcessorFactory_classInit JavaClassInit
+func MidletExitProcessorFactory_EnsureInitialized() {
+MidletExitProcessorFactory_classInit.Ensure(func() {
+MidletExitProcessorFactory_Instance = NewMidletExitProcessorFactory()
+})
+}
+func MidletExitProcessorFactory_Instance_Access() **MidletExitProcessorFactory { MidletExitProcessorFactory_EnsureInitialized(); return &MidletExitProcessorFactory_Instance }

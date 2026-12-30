@@ -30,6 +30,8 @@ var _ = unicode.IsDigit
 
 //This is a very fast and simple resizable list.
 type BasicArrayList struct {
+javaDesktopSelf any
+
     ArrayUtil *ArrayUtil
     ObjectArray []any
     CurrentIndex int
@@ -76,7 +78,12 @@ func (this *BasicArrayList) initFields() {
 
 
 func NewBasicArrayList(objectArray []any) *BasicArrayList {
-    this := &BasicArrayList{}
+javaObject := new(BasicArrayList)
+ return JavaInit_NewBasicArrayList(javaObject, javaObject, objectArray) }
+func JavaInit_NewBasicArrayList(this *BasicArrayList, javaSelf any, objectArray []any) *BasicArrayList {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         this.ObjectArray = objectArray
     return this
@@ -90,7 +97,7 @@ func (this *BasicArrayList) AddAt(index int, element any) {
             stringBuffer.Appendint(index)
             stringBuffer.Append(BasicArrayList_SIZE)
             stringBuffer.Appendint(this.CurrentIndex)
-            panic(errors.New(fmt.Sprint(fmt.Sprint(stringBuffer))))
+            panic(errors.New(JavaDesktopString(JavaDesktopString(stringBuffer))))
         }
         this.EnsureCapacity(this.CurrentIndex + 1)
         copy(this.ObjectArray[index + 1:index + 1 + this.CurrentIndex - index], this.ObjectArray[index:index + this.CurrentIndex - index])
@@ -113,7 +120,7 @@ func (this *BasicArrayList) RemoveAt(index int) any {
             stringBuffer.Appendint(index)
             stringBuffer.Append(BasicArrayList_SIZE)
             stringBuffer.Appendint(this.CurrentIndex)
-            panic(errors.New(fmt.Sprint(fmt.Sprint(stringBuffer))))
+            panic(errors.New(JavaDesktopString(JavaDesktopString(stringBuffer))))
         }
         var oldValue any = this.ObjectArray[index]; _ = oldValue
         var numMoved int = this.CurrentIndex - index - 1; _ = numMoved
@@ -154,6 +161,8 @@ func (this *BasicArrayList) Remove(anyType any) bool {
 
 
 func (this *BasicArrayList) RemoveAll2(list IBasicArrayList) bool {
+list = JavaDesktopDynamic(list)
+
         var result bool = true; _ = result
         var size int = list.Size(); _ = size
         for index := int(0); index < size; index++ {
@@ -167,6 +176,8 @@ func (this *BasicArrayList) RemoveAll2(list IBasicArrayList) bool {
 
 
 func (this *BasicArrayList) AddAll2(list IBasicArrayList) bool {
+list = JavaDesktopDynamic(list)
+
         this.EnsureCapacity(this.CurrentIndex + list.BasicArrayList_().CurrentIndex)
         var listSize int = list.BasicArrayList_().CurrentIndex; _ = listSize
         for index := int(0); index < listSize; index++ {
@@ -177,6 +188,8 @@ func (this *BasicArrayList) AddAll2(list IBasicArrayList) bool {
 
 
 func (this *BasicArrayList) AddAllList(list IBasicArrayList) bool {
+list = JavaDesktopDynamic(list)
+
         var newObjectArray []any = list.ToArray(); _ = newObjectArray
         return this.AddAll(newObjectArray)
 }
@@ -254,7 +267,7 @@ func (this *BasicArrayList) Get(index int) any {
             stringBuffer.Appendint(index)
             stringBuffer.Append(BasicArrayList_SIZE)
             stringBuffer.Appendint(this.CurrentIndex)
-            panic(errors.New(fmt.Sprint(fmt.Sprint(stringBuffer))))
+            panic(errors.New(JavaDesktopString(JavaDesktopString(stringBuffer))))
         }
         return this.ObjectArray[index]
 }
@@ -267,7 +280,7 @@ func (this *BasicArrayList) Set(index int, element any) any {
             stringBuffer.Appendint(index)
             stringBuffer.Append(BasicArrayList_SIZE)
             stringBuffer.Appendint(this.CurrentIndex)
-            panic(errors.New(fmt.Sprint(fmt.Sprint(stringBuffer))))
+            panic(errors.New(JavaDesktopString(JavaDesktopString(stringBuffer))))
         }
         var oldValue any = this.ObjectArray[index]; _ = oldValue
         this.ObjectArray[index] = element
@@ -331,13 +344,16 @@ func (this *BasicArrayList) ToString() string {
         var COMMA_SEP string = CommonSeps_GetInstance().COMMA_SEP; _ = COMMA_SEP
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         for index := int(0); index < this.CurrentIndex; index++ {
-            stringBuffer.Append(fmt.Sprint(this.ObjectArray[index]))
+            stringBuffer.Append(JavaDesktopString(this.ObjectArray[index]))
             stringBuffer.Append(COMMA_SEP)
         }
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *BasicArrayList) String() string {
-    return this.ToString()
+    return JavaDesktopDynamic[IBasicArrayList](this).ToString()
 }
 
+
+func (this *BasicArrayList) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BasicArrayList) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

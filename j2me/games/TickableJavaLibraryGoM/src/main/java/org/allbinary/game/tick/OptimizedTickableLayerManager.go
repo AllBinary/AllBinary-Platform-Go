@@ -49,8 +49,10 @@ type OptimizedTickableLayerManager struct {
 
 
 func NewOptimizedTickableLayerManager() *OptimizedTickableLayerManager {
-    this := &OptimizedTickableLayerManager{}
-        this.LayerManager = *NewLayerManager(LayerManagerNoDebug_GetInstance())
+javaObject := new(OptimizedTickableLayerManager)
+ return JavaInit_NewOptimizedTickableLayerManager(javaObject, javaObject) }
+func JavaInit_NewOptimizedTickableLayerManager(this *OptimizedTickableLayerManager, javaSelf any) *OptimizedTickableLayerManager {
+    
+        JavaInit_NewLayerManager(&this.LayerManager, javaSelf, LayerManagerNoDebug_GetInstance())
     return this
 }
-

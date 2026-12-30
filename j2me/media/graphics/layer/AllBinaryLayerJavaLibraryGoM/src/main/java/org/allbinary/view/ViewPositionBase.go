@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ViewPositionBase struct {
+javaDesktopSelf any
+
     GPoint
 }
 
@@ -60,31 +62,49 @@ func (this *ViewPositionBase) ViewPositionBase_() *ViewPositionBase {
     return this
 }
 
-var ViewPositionBase_NULL_VIEW_POSITION IViewPositionBase = NewViewPositionBase(0, 0, 0)
+var ViewPositionBase_NULL_VIEW_POSITION IViewPositionBase 
 
 
 func NewViewPositionBase(x int, y int, z int) *ViewPositionBase {
-    this := &ViewPositionBase{}
-        this.GPoint = *NewGPoint(x, y, z)
+javaObject := new(ViewPositionBase)
+ return JavaInit_NewViewPositionBase(javaObject, javaObject, x, y, z) }
+func JavaInit_NewViewPositionBase(this *ViewPositionBase, javaSelf any, x int, y int, z int) *ViewPositionBase {
+this.javaDesktopSelf = javaSelf
+
+ViewPositionBase_EnsureInitialized()
+
+    
+        JavaInit_NewGPoint(&this.GPoint, javaSelf, x, y, z)
     return this
 }
 
 
 func (this *ViewPositionBase) GetX2() int {
-        return this.GetX()
+        return JavaDesktopDynamic[IGPoint](this).GetX()
 }
 
 
 func (this *ViewPositionBase) GetY2() int {
-        return this.GetY()
+        return JavaDesktopDynamic[IGPoint](this).GetY()
 }
 
 
 func (this *ViewPositionBase) GetZ2() int {
-        return this.GetZ()
+        return JavaDesktopDynamic[IGPoint](this).GetZ()
 }
 
 
 func (this *ViewPositionBase) SetAllbinaryLayer(allbinaryLayer any) {
 }
 
+
+var ViewPositionBase_classInit JavaClassInit
+func ViewPositionBase_EnsureInitialized() {
+ViewPositionBase_classInit.Ensure(func() {
+ViewPositionBase_NULL_VIEW_POSITION = NewViewPositionBase(0, 0, 0)
+})
+}
+func ViewPositionBase_NULL_VIEW_POSITION_Access() *IViewPositionBase { ViewPositionBase_EnsureInitialized(); return &ViewPositionBase_NULL_VIEW_POSITION }
+
+func (this *ViewPositionBase) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ViewPositionBase) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

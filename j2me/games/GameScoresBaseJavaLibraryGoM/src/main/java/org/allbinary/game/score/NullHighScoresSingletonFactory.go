@@ -45,15 +45,29 @@ var _ = unicode.IsDigit
 type NullHighScoresSingletonFactory struct {
 }
 
-var NullHighScoresSingletonFactory_SINGLETON IHighScores = NewHighScores(CommonStrings_GetInstance().LOADING, "High Scores Not Loaded", CommonStrings_GetInstance().PERIODS)
+var NullHighScoresSingletonFactory_SINGLETON IHighScores 
 
 func NewNullHighScoresSingletonFactory() *NullHighScoresSingletonFactory {
-    this := &NullHighScoresSingletonFactory{}
+javaObject := new(NullHighScoresSingletonFactory)
+ return JavaInit_NewNullHighScoresSingletonFactory(javaObject, javaObject) }
+func JavaInit_NewNullHighScoresSingletonFactory(this *NullHighScoresSingletonFactory, javaSelf any) *NullHighScoresSingletonFactory {
+NullHighScoresSingletonFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func NullHighScoresSingletonFactory_GetInstance() IHighScores {
-        return NullHighScoresSingletonFactory_SINGLETON
+NullHighScoresSingletonFactory_EnsureInitialized()
+
+        return (*NullHighScoresSingletonFactory_SINGLETON_Access())
 }
 
+var NullHighScoresSingletonFactory_classInit JavaClassInit
+func NullHighScoresSingletonFactory_EnsureInitialized() {
+NullHighScoresSingletonFactory_classInit.Ensure(func() {
+NullHighScoresSingletonFactory_SINGLETON = NewHighScores(CommonStrings_GetInstance().LOADING, "High Scores Not Loaded", CommonStrings_GetInstance().PERIODS)
+})
+}
+func NullHighScoresSingletonFactory_SINGLETON_Access() *IHighScores { NullHighScoresSingletonFactory_EnsureInitialized(); return &NullHighScoresSingletonFactory_SINGLETON }

@@ -47,7 +47,10 @@ type AbFileNativeUtil struct {
 
 
 func NewAbFileNativeUtil() *AbFileNativeUtil {
-    this := &AbFileNativeUtil{}
+javaObject := new(AbFileNativeUtil)
+ return JavaInit_NewAbFileNativeUtil(javaObject, javaObject) }
+func JavaInit_NewAbFileNativeUtil(this *AbFileNativeUtil, javaSelf any) *AbFileNativeUtil {
+    
     return this
 }
 

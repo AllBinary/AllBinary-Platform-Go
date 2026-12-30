@@ -49,15 +49,20 @@ type SingleLayerLayerProcessor struct {
 
 
 func NewSingleLayerLayerProcessor() *SingleLayerLayerProcessor {
-    this := &SingleLayerLayerProcessor{}
-        this.LayerProcessor = *NewLayerProcessor(NewSingleLayerLayerManager())
+javaObject := new(SingleLayerLayerProcessor)
+ return JavaInit_NewSingleLayerLayerProcessor(javaObject, javaObject) }
+func JavaInit_NewSingleLayerLayerProcessor(this *SingleLayerLayerProcessor, javaSelf any) *SingleLayerLayerProcessor {
+    
+        JavaInit_NewLayerProcessor(&this.LayerProcessor, javaSelf, NewSingleLayerLayerManager())
     return this
 }
 
 
 // throws Exception
 func (this *SingleLayerLayerProcessor) Process(allBinaryLayerManager IAllBinaryLayerManager) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
         var layerManager ILayerManager = this.GetLayerManager(); _ = layerManager
-        this.ProcessAt(allBinaryLayerManager, func() IAllBinaryLayer { value := any(layerManager.GetLayerAt(0)); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }(), 0)
+        JavaDesktopDynamic[ILayerProcessor](this).ProcessAt(allBinaryLayerManager, func() IAllBinaryLayer { value := any(layerManager.GetLayerAt(0)); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }(), 0)
 }
 

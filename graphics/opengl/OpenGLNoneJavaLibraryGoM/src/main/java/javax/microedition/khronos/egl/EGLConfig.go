@@ -34,7 +34,10 @@ type EGLConfig struct {
 
 
 func NewEGLConfig() *EGLConfig {
-    this := &EGLConfig{}
+javaObject := new(EGLConfig)
+ return JavaInit_NewEGLConfig(javaObject, javaObject) }
+func JavaInit_NewEGLConfig(this *EGLConfig, javaSelf any) *EGLConfig {
+    
         panic(errors.New(fmt.Sprint()))
     return this
 }

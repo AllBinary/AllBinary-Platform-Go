@@ -59,7 +59,10 @@ func (this *OpenGLImageUtilBase) OpenGLImageUtilBase_() *OpenGLImageUtilBase {
 
 
 func NewOpenGLImageUtilBase() *OpenGLImageUtilBase {
-    this := &OpenGLImageUtilBase{}
+javaObject := new(OpenGLImageUtilBase)
+ return JavaInit_NewOpenGLImageUtilBase(javaObject, javaObject) }
+func JavaInit_NewOpenGLImageUtilBase(this *OpenGLImageUtilBase, javaSelf any) *OpenGLImageUtilBase {
+    
     return this
 }
 

@@ -72,7 +72,7 @@ func (this *AboutPaintable) initFields() {
     
     
     
-    this.Anchor = Anchor_TOP_LEFT
+    this.Anchor = (*Anchor_TOP_LEFT_Access())
 }
 
 
@@ -82,8 +82,11 @@ func AboutPaintable_GetInstance(info []string, developers []string) *AboutPainta
 
 
 func NewAboutPaintable(info []string, developers []string) *AboutPaintable {
-    this := &AboutPaintable{}
-    this.Paintable = *NewPaintable()
+javaObject := new(AboutPaintable)
+ return JavaInit_NewAboutPaintable(javaObject, javaObject, info, developers) }
+func JavaInit_NewAboutPaintable(this *AboutPaintable, javaSelf any, info []string, developers []string) *AboutPaintable {
+    
+    JavaInit_NewPaintable(&this.Paintable, javaSelf)
     this.initFields()
         this.Info = info
         this.InfoBeginWidth = make([]int, len(this.Info))
@@ -94,6 +97,8 @@ func NewAboutPaintable(info []string, developers []string) *AboutPaintable {
 
 
 func (this *AboutPaintable) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var font IFont = graphics.GetFont(); _ = font
         this.CharHeight = font.GetHeight()
         this.AboutBeginWidth = (font.StringWidth(this.ABOUT) >> 1)
@@ -115,6 +120,8 @@ func (this *AboutPaintable) GetPaintableArrayInstance() []IPaintable {
 
 
 func (this *AboutPaintable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
         var halfWidth int = this.DisplayInfoSingleton.GetLastHalfWidth(); _ = halfWidth
         graphics.DrawString(this.ABOUT, halfWidth - this.AboutBeginWidth, 2 * this.CharHeight, this.Anchor)

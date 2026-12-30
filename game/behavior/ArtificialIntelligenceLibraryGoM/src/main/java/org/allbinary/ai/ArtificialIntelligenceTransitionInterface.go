@@ -46,4 +46,3 @@ type ArtificialIntelligenceTransitionInterface interface {
     Transition()
 }
 
-

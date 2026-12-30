@@ -60,8 +60,15 @@ func MultipleScrollSelectionHorizontalForm_CreateForm(title string, items []IABC
 
 
 func NewMultipleScrollSelectionHorizontalForm(title string, items []IABCustomItem, formPaintableFactory IItemPaintableFactory, border int, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *MultipleScrollSelectionHorizontalForm {
-    this := &MultipleScrollSelectionHorizontalForm{}
-        this.ScrollSelectionForm = *NewScrollSelectionForm(title, items, formPaintableFactory, border, 3, backgroundBasicColor, foregroundBasicColor)
+formPaintableFactory = JavaDesktopDynamic(formPaintableFactory)
+
+javaObject := new(MultipleScrollSelectionHorizontalForm)
+ return JavaInit_NewMultipleScrollSelectionHorizontalForm(javaObject, javaObject, title, items, formPaintableFactory, border, backgroundBasicColor, foregroundBasicColor) }
+func JavaInit_NewMultipleScrollSelectionHorizontalForm(this *MultipleScrollSelectionHorizontalForm, javaSelf any, title string, items []IABCustomItem, formPaintableFactory IItemPaintableFactory, border int, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *MultipleScrollSelectionHorizontalForm {
+formPaintableFactory = JavaDesktopDynamic(formPaintableFactory)
+
+    
+        JavaInit_NewScrollSelectionForm(&this.ScrollSelectionForm, javaSelf, title, items, formPaintableFactory, border, 3, backgroundBasicColor, foregroundBasicColor)
         this.initFields()
         if J2MEUtil_IsJ2ME() || J2MEUtil_IsHTML() {
         } else {
@@ -72,6 +79,8 @@ func NewMultipleScrollSelectionHorizontalForm(title string, items []IABCustomIte
 
 
 func (this *MultipleScrollSelectionHorizontalForm) FillRect(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         graphics.SetColor(this.BackgroundColor)
         graphics.FillRect(this.X, this.Y, this.Rectangle.GetWidth(), this.Rectangle.GetHeight())
 }
@@ -87,12 +96,14 @@ func (this *MultipleScrollSelectionHorizontalForm) Init(rectangle *Rectangle, fo
             this.MultipleScrollSelectionHorizontalFormTypeItemIndexPaintable = NewMultipleScrollSelectionFormVerticalPaintable(this)
         } else if formType == formTypeFactory.NULL_FORM_TYPE {
         } else {
-            panic(errors.New(fmt.Sprint(formTypeFactory.UNK)))
+            panic(errors.New(JavaDesktopString(formTypeFactory.UNK)))
         }
 }
 
 
 func (this *MultipleScrollSelectionHorizontalForm) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var font IFont = graphics.GetFont(); _ = font
         this.FontHeight = font.GetHeight()
         this.MyFontProcessor = MyFontProcessor_GetInstance()
@@ -101,7 +112,11 @@ func (this *MultipleScrollSelectionHorizontalForm) UpdateMeasurement(graphics IG
 
 // throws Exception
 func (this *MultipleScrollSelectionHorizontalForm) PaintHorizontal(graphics IGraphics, index int, item IABCustomItem, dx int, dy int) int {
-        var dx2 int = this.PaintItem(graphics, index, item, dx, dy) + this.Border; _ = dx2
+graphics = JavaDesktopDynamic(graphics)
+
+item = JavaDesktopDynamic(item)
+
+        var dx2 int = JavaDesktopDynamic[IScrollSelectionForm](this).PaintItem(graphics, index, item, dx, dy) + this.Border; _ = dx2
         this.Paintable.Paint(graphics, index, dx, dy)
         dx = dx2
         return dx
@@ -110,7 +125,11 @@ func (this *MultipleScrollSelectionHorizontalForm) PaintHorizontal(graphics IGra
 
 // throws Exception
 func (this *MultipleScrollSelectionHorizontalForm) PaintVertical(graphics IGraphics, index int, item IABCustomItem, dx int, dy int) int {
-        this.PaintItem(graphics, index, item, dx, dy)
+graphics = JavaDesktopDynamic(graphics)
+
+item = JavaDesktopDynamic(item)
+
+        JavaDesktopDynamic[IScrollSelectionForm](this).PaintItem(graphics, index, item, dx, dy)
         this.Paintable.Paint(graphics, index, dx, dy)
         return dx
 }
@@ -122,6 +141,8 @@ func (this *MultipleScrollSelectionHorizontalForm) GetStartIndex() int {
 
 
 func (this *MultipleScrollSelectionHorizontalForm) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -144,7 +165,7 @@ func (this *MultipleScrollSelectionHorizontalForm) Paint(graphics IGraphics) {
                     if this.Logged {
                     } else {
                         this.Logged = true
-                        PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append("painting beyond maxx: ").Appendint(this.Rectangle.GetMaxX())), this, this.CanvasStrings.PAINT)
+                        PreLogUtil_Put(JavaDesktopString(NewStringMaker().Append("painting beyond maxx: ").Appendint(this.Rectangle.GetMaxX())), this, this.CanvasStrings.PAINT)
                     }
                 }
                 dx = this.MultipleScrollSelectionHorizontalFormTypeItemIndexPaintable.Paint(graphics, index, item, dx, dy)

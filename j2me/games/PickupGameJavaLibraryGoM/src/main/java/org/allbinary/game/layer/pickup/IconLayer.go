@@ -47,7 +47,7 @@ type IconLayer struct {
     AnimationInterface IAnimation
 }
 
-var IconLayer_NULL_ICON_LAYER *IconLayer = NewIconLayer(NullAnimationFactory_GetFactoryInstance().GetInstance(0), 0, 0)
+var IconLayer_NULL_ICON_LAYER *IconLayer 
 
 func (this *IconLayer) initFields() {
     
@@ -55,8 +55,17 @@ func (this *IconLayer) initFields() {
 
 
 func NewIconLayer(animationInterface IAnimation, width int, height int) *IconLayer {
-    this := &IconLayer{}
-        this.AllBinaryLayer = *NewAllBinaryLayer(StringUtil_GetInstance().EMPTY_STRING, NewRectangle(PointFactory_GetInstance().ZERO_ZERO, width, height), ViewPosition_GetInstanceD())
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+javaObject := new(IconLayer)
+ return JavaInit_NewIconLayer(javaObject, javaObject, animationInterface, width, height) }
+func JavaInit_NewIconLayer(this *IconLayer, javaSelf any, animationInterface IAnimation, width int, height int) *IconLayer {
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+IconLayer_EnsureInitialized()
+
+    
+        JavaInit_NewAllBinaryLayer(&this.AllBinaryLayer, javaSelf, StringUtil_GetInstance().EMPTY_STRING, NewRectangle(PointFactory_GetInstance().ZERO_ZERO, width, height), ViewPosition_GetInstanceD())
         this.initFields()
         this.AnimationInterface = animationInterface
     return this
@@ -64,11 +73,15 @@ func NewIconLayer(animationInterface IAnimation, width int, height int) *IconLay
 
 
 func (this *IconLayer) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.AnimationInterface.PaintXY(graphics, this.X, this.Y)
 }
 
 
 func (this *IconLayer) PaintThreed(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.AnimationInterface.PaintThreedXYZ(graphics, this.X, this.Y, this.Z)
 }
 
@@ -77,3 +90,10 @@ func (this *IconLayer) GetAnimationInterface() IAnimation {
         return this.AnimationInterface
 }
 
+var IconLayer_classInit JavaClassInit
+func IconLayer_EnsureInitialized() {
+IconLayer_classInit.Ensure(func() {
+IconLayer_NULL_ICON_LAYER = NewIconLayer(NullAnimationFactory_GetFactoryInstance().GetInstance(0), 0, 0)
+})
+}
+func IconLayer_NULL_ICON_LAYER_Access() **IconLayer { IconLayer_EnsureInitialized(); return &IconLayer_NULL_ICON_LAYER }

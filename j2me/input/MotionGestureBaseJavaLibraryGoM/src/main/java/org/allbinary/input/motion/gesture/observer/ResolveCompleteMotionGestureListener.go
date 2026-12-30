@@ -55,7 +55,10 @@ func (this *ResolveCompleteMotionGestureListener) initFields() {
 
 
 func NewResolveCompleteMotionGestureListener() *ResolveCompleteMotionGestureListener {
-    this := &ResolveCompleteMotionGestureListener{}
+javaObject := new(ResolveCompleteMotionGestureListener)
+ return JavaInit_NewResolveCompleteMotionGestureListener(javaObject, javaObject) }
+func JavaInit_NewResolveCompleteMotionGestureListener(this *ResolveCompleteMotionGestureListener, javaSelf any) *ResolveCompleteMotionGestureListener {
+    
     this.initFields()
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
         this.LogUtil.PutF("MotionGesture to CompleteMotionGesture Reciever", this, commonStrings.CONSTRUCTOR)
@@ -66,6 +69,8 @@ func NewResolveCompleteMotionGestureListener() *ResolveCompleteMotionGestureList
 
 // throws Exception
 func (this *ResolveCompleteMotionGestureListener) OnMotionGestureCompleted(list IBasicArrayList) {
+list = JavaDesktopDynamic(list)
+
         var configuration *MotionGestureConfiguration = MotionGestureConfigurationFactory_GetInstance(); _ = configuration
         var commandActionsList IBasicArrayList = configuration.GetAssociateCommandActionsList(); _ = commandActionsList
         var size int = commandActionsList.Size(); _ = size

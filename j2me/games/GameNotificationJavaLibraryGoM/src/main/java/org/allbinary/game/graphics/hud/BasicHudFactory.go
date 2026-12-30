@@ -55,7 +55,7 @@ type BasicHudFactory struct {
     ABSOLUTE int
 }
 
-var BasicHudFactory_Instance *BasicHudFactory = NewBasicHudFactory()
+var BasicHudFactory_Instance *BasicHudFactory 
 
 func (this *BasicHudFactory) initFields() {
     this.DIRECTION_EXCEPTION = "Only Horizontal Direction is Allowed Currently"
@@ -72,13 +72,27 @@ func (this *BasicHudFactory) initFields() {
 
 
 func BasicHudFactory_GetInstance() *BasicHudFactory {
-        return BasicHudFactory_Instance
+BasicHudFactory_EnsureInitialized()
+
+        return (*BasicHudFactory_Instance_Access())
 }
 
 
 func NewBasicHudFactory() *BasicHudFactory {
-    this := &BasicHudFactory{}
+javaObject := new(BasicHudFactory)
+ return JavaInit_NewBasicHudFactory(javaObject, javaObject) }
+func JavaInit_NewBasicHudFactory(this *BasicHudFactory, javaSelf any) *BasicHudFactory {
+BasicHudFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
+var BasicHudFactory_classInit JavaClassInit
+func BasicHudFactory_EnsureInitialized() {
+BasicHudFactory_classInit.Ensure(func() {
+BasicHudFactory_Instance = NewBasicHudFactory()
+})
+}
+func BasicHudFactory_Instance_Access() **BasicHudFactory { BasicHudFactory_EnsureInitialized(); return &BasicHudFactory_Instance }

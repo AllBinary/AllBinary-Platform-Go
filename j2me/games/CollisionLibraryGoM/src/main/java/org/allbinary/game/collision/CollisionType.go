@@ -53,7 +53,10 @@ func (this *CollisionType) initFields() {
 
 
 func NewCollisionType(name string) *CollisionType {
-    this := &CollisionType{}
+javaObject := new(CollisionType)
+ return JavaInit_NewCollisionType(javaObject, javaObject, name) }
+func JavaInit_NewCollisionType(this *CollisionType, javaSelf any, name string) *CollisionType {
+    
     this.initFields()
         this.Name = name
     return this
@@ -67,4 +70,3 @@ func (this *CollisionType) ToString() string {
 func (this *CollisionType) String() string {
     return this.ToString()
 }
-

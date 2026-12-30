@@ -46,17 +46,32 @@ type NoAllBinarySensor struct {
     AllBinarySensor
 }
 
-var NoAllBinarySensor_Instance *NoAllBinarySensor = NewNoAllBinarySensor()
+var NoAllBinarySensor_Instance *NoAllBinarySensor 
 
 
 func NoAllBinarySensor_GetInstance() *NoAllBinarySensor {
-        return NoAllBinarySensor_Instance
+NoAllBinarySensor_EnsureInitialized()
+
+        return (*NoAllBinarySensor_Instance_Access())
 }
 
 
 func NewNoAllBinarySensor() *NoAllBinarySensor {
-    this := &NoAllBinarySensor{}
-    this.AllBinarySensor = *NewAllBinarySensor()
+javaObject := new(NoAllBinarySensor)
+ return JavaInit_NewNoAllBinarySensor(javaObject, javaObject) }
+func JavaInit_NewNoAllBinarySensor(this *NoAllBinarySensor, javaSelf any) *NoAllBinarySensor {
+NoAllBinarySensor_EnsureInitialized()
+
+    
+    JavaInit_NewAllBinarySensor(&this.AllBinarySensor, javaSelf)
     return this
 }
 
+
+var NoAllBinarySensor_classInit JavaClassInit
+func NoAllBinarySensor_EnsureInitialized() {
+NoAllBinarySensor_classInit.Ensure(func() {
+NoAllBinarySensor_Instance = NewNoAllBinarySensor()
+})
+}
+func NoAllBinarySensor_Instance_Access() **NoAllBinarySensor { NoAllBinarySensor_EnsureInitialized(); return &NoAllBinarySensor_Instance }

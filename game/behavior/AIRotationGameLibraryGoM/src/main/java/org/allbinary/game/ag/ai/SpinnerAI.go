@@ -58,8 +58,19 @@ func (this *SpinnerAI) initFields() {
 
 
 func NewSpinnerAI(direction []int, ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *SpinnerAI {
-    this := &SpinnerAI{}
-        this.BasicAI = *NewBasicAI(ownerLayerInterface, gameInput)
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+javaObject := new(SpinnerAI)
+ return JavaInit_NewSpinnerAI(javaObject, javaObject, direction, ownerLayerInterface, gameInput) }
+func JavaInit_NewSpinnerAI(this *SpinnerAI, javaSelf any, direction []int, ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *SpinnerAI {
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+    
+        JavaInit_NewBasicAI(&this.BasicAI, javaSelf, ownerLayerInterface, gameInput)
         this.initFields()
         this.Direction = direction
     return this
@@ -68,6 +79,8 @@ func NewSpinnerAI(direction []int, ownerLayerInterface IAllBinaryLayer, gameInpu
 
 // throws Exception
 func (this *SpinnerAI) ProcessAI(allBinaryLayerManager IAllBinaryLayerManager) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
         if this.IsEven {
             this.BasicAI.ProcessKeyAI(this.Direction[0])
             this.IsEven = false
@@ -76,4 +89,3 @@ func (this *SpinnerAI) ProcessAI(allBinaryLayerManager IAllBinaryLayerManager) {
             this.IsEven = true
         }
 }
-

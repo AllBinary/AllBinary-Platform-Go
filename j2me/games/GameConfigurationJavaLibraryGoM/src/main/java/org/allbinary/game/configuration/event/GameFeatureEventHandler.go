@@ -46,24 +46,43 @@ type GameFeatureEventHandler struct {
     BasicEventHandler
 }
 
-var GameFeatureEventHandler_GameKeyEventHandler *GameFeatureEventHandler = NewGameFeatureEventHandler()
+var GameFeatureEventHandler_GameKeyEventHandler *GameFeatureEventHandler 
 
 
 func NewGameFeatureEventHandler() *GameFeatureEventHandler {
-    this := &GameFeatureEventHandler{}
-    this.BasicEventHandler = *NewBasicEventHandler()
+javaObject := new(GameFeatureEventHandler)
+ return JavaInit_NewGameFeatureEventHandler(javaObject, javaObject) }
+func JavaInit_NewGameFeatureEventHandler(this *GameFeatureEventHandler, javaSelf any) *GameFeatureEventHandler {
+GameFeatureEventHandler_EnsureInitialized()
+
+    
+    JavaInit_NewBasicEventHandler(&this.BasicEventHandler, javaSelf)
     return this
 }
 
 
 func GameFeatureEventHandler_GetInstance() *GameFeatureEventHandler {
-        return GameFeatureEventHandler_GameKeyEventHandler
+GameFeatureEventHandler_EnsureInitialized()
+
+        return (*GameFeatureEventHandler_GameKeyEventHandler_Access())
 }
 
 
 // throws Exception
 func (this *GameFeatureEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
+eventObject = JavaDesktopDynamic(eventObject)
+
         var gameFeatureListenerInterface GameFeatureListenerInterface = (func() GameFeatureListenerInterface { value := any(eventListenerInterface); if value == nil { var zero GameFeatureListenerInterface; return zero }; return value.(GameFeatureListenerInterface) }()); _ = gameFeatureListenerInterface
         gameFeatureListenerInterface.OnGameFeatureChange(func() *GameFeatureEvent { value := any(eventObject); if value == nil { var zero *GameFeatureEvent; return zero }; return value.(*GameFeatureEvent) }())
 }
 
+
+var GameFeatureEventHandler_classInit JavaClassInit
+func GameFeatureEventHandler_EnsureInitialized() {
+GameFeatureEventHandler_classInit.Ensure(func() {
+GameFeatureEventHandler_GameKeyEventHandler = NewGameFeatureEventHandler()
+})
+}
+func GameFeatureEventHandler_GameKeyEventHandler_Access() **GameFeatureEventHandler { GameFeatureEventHandler_EnsureInitialized(); return &GameFeatureEventHandler_GameKeyEventHandler }

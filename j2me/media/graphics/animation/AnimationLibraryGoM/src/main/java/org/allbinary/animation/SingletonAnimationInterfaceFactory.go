@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type SingletonAnimationInterfaceFactory struct {
+javaDesktopSelf any
+
     AnimationInterface IAnimation
 }
 
@@ -67,7 +69,16 @@ func (this *SingletonAnimationInterfaceFactory) initFields() {
 
 
 func NewSingletonAnimationInterfaceFactory(animationInterface IAnimation) *SingletonAnimationInterfaceFactory {
-    this := &SingletonAnimationInterfaceFactory{}
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+javaObject := new(SingletonAnimationInterfaceFactory)
+ return JavaInit_NewSingletonAnimationInterfaceFactory(javaObject, javaObject, animationInterface) }
+func JavaInit_NewSingletonAnimationInterfaceFactory(this *SingletonAnimationInterfaceFactory, javaSelf any, animationInterface IAnimation) *SingletonAnimationInterfaceFactory {
+this.javaDesktopSelf = javaSelf
+
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+    
     this.initFields()
         this.AnimationInterface = animationInterface
     return this
@@ -82,6 +93,8 @@ func (this *SingletonAnimationInterfaceFactory) GetInstance(instanceId int) IAni
 
 // throws Exception
 func (this *SingletonAnimationInterfaceFactory) GetInstanceAnimation(animationInterface IAnimation) IAnimation {
+animationInterface = JavaDesktopDynamic(animationInterface)
+
         return this.AnimationInterface
 }
 
@@ -89,3 +102,6 @@ func (this *SingletonAnimationInterfaceFactory) GetInstanceAnimation(animationIn
 func (this *SingletonAnimationInterfaceFactory) SetInitialScale(scaleProperties *ScaleProperties) {
 }
 
+
+func (this *SingletonAnimationInterfaceFactory) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *SingletonAnimationInterfaceFactory) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

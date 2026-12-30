@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type AllBinaryGameLayer struct {
+javaDesktopSelf any
+
     AllBinaryLayer
     CommonStrings *CommonStrings
     BasicSetColorUtil IBasicColorSetUtil
@@ -94,8 +96,17 @@ func AllBinaryGameLayer_CreatePaintable() IPaintable {
 
 
 func NewAllBinaryGameLayer(name string, layerInfo *Rectangle, viewPosition IViewPositionBase) *AllBinaryGameLayer {
-    this := &AllBinaryGameLayer{}
-        this.AllBinaryLayer = *NewAllBinaryLayer(name, layerInfo, viewPosition)
+viewPosition = JavaDesktopDynamic(viewPosition)
+
+javaObject := new(AllBinaryGameLayer)
+ return JavaInit_NewAllBinaryGameLayer(javaObject, javaObject, name, layerInfo, viewPosition) }
+func JavaInit_NewAllBinaryGameLayer(this *AllBinaryGameLayer, javaSelf any, name string, layerInfo *Rectangle, viewPosition IViewPositionBase) *AllBinaryGameLayer {
+this.javaDesktopSelf = javaSelf
+
+viewPosition = JavaDesktopDynamic(viewPosition)
+
+    
+        JavaInit_NewAllBinaryLayer(&this.AllBinaryLayer, javaSelf, name, layerInfo, viewPosition)
         this.initFields()
     return this
 }
@@ -103,7 +114,9 @@ func NewAllBinaryGameLayer(name string, layerInfo *Rectangle, viewPosition IView
 
 // throws Exception
 func (this *AllBinaryGameLayer) Set(gl GL) {
-        panic(errors.New(fmt.Sprint(this.CommonStrings.NOT_IMPLEMENTED)))
+gl = JavaDesktopDynamic(gl)
+
+        panic(errors.New(JavaDesktopString(this.CommonStrings.NOT_IMPLEMENTED)))
 }
 
 
@@ -118,17 +131,23 @@ func (this *AllBinaryGameLayer) GetGameKeyEventList() IBasicArrayList {
 
 // throws Exception
 func (this *AllBinaryGameLayer) ProcessInput(allBinaryLayerManager IAllBinaryLayerManager) {
-        panic(errors.New(fmt.Sprint(this.CommonStrings.NOT_IMPLEMENTED)))
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
+        panic(errors.New(JavaDesktopString(this.CommonStrings.NOT_IMPLEMENTED)))
 }
 
 
 // throws Exception
 func (this *AllBinaryGameLayer) ProcessTick(allBinaryLayerManager IAllBinaryLayerManager) {
-        panic(errors.New(fmt.Sprint(this.CommonStrings.NOT_IMPLEMENTED)))
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
+        panic(errors.New(JavaDesktopString(this.CommonStrings.NOT_IMPLEMENTED)))
 }
 
 
 func (this *AllBinaryGameLayer) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         ForcedLogUtil_Log(EventStrings_GetInstance().PERFORMANCE_MESSAGE, this)
 }
 
@@ -150,11 +169,15 @@ func (this *AllBinaryGameLayer) OnChangeEvent(layerManagerEvent *ViewPositionEve
 
 
 func (this *AllBinaryGameLayer) PaintFirst(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.Paintable.Paint(graphics)
 }
 
 
 func (this *AllBinaryGameLayer) PaintDebug(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var viewPosition IViewPositionBase = this.GetViewPosition(); _ = viewPosition
         var viewX int = viewPosition.GetX(); _ = viewX
         var viewY int = viewPosition.GetY(); _ = viewY
@@ -174,3 +197,5 @@ func (this *AllBinaryGameLayer) SetHeight(height int) {
         this.SetHalfHeight(height >> 1)
 }
 
+func (this *AllBinaryGameLayer) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *AllBinaryGameLayer) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

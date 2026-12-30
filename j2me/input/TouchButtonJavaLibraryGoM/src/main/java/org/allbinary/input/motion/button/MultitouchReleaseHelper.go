@@ -49,8 +49,11 @@ type MultitouchReleaseHelper struct {
 
 
 func NewMultitouchReleaseHelper(touchButtonRecognizer *TouchButtonRecognizer) *MultitouchReleaseHelper {
-    this := &MultitouchReleaseHelper{}
-        this.ReleaseHelper = *NewReleaseHelper(touchButtonRecognizer)
+javaObject := new(MultitouchReleaseHelper)
+ return JavaInit_NewMultitouchReleaseHelper(javaObject, javaObject, touchButtonRecognizer) }
+func JavaInit_NewMultitouchReleaseHelper(this *MultitouchReleaseHelper, javaSelf any, touchButtonRecognizer *TouchButtonRecognizer) *MultitouchReleaseHelper {
+    
+        JavaInit_NewReleaseHelper(&this.ReleaseHelper, javaSelf, touchButtonRecognizer)
     return this
 }
 

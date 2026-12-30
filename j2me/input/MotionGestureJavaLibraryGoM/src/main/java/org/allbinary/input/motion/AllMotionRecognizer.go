@@ -54,7 +54,7 @@ type AllMotionRecognizer struct {
 }
 
 var AllMotionRecognizer_Index int = 0
-var AllMotionRecognizer_PointCircularPool *GPointCircularPool = NewGPointCircularPool(40)
+var AllMotionRecognizer_PointCircularPool *GPointCircularPool 
 
 func (this *AllMotionRecognizer) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -68,8 +68,13 @@ func (this *AllMotionRecognizer) initFields() {
 
 
 func NewAllMotionRecognizer() *AllMotionRecognizer {
-    this := &AllMotionRecognizer{}
-    this.MotionRecognizer = *NewMotionRecognizer()
+javaObject := new(AllMotionRecognizer)
+ return JavaInit_NewAllMotionRecognizer(javaObject, javaObject) }
+func JavaInit_NewAllMotionRecognizer(this *AllMotionRecognizer, javaSelf any) *AllMotionRecognizer {
+AllMotionRecognizer_EnsureInitialized()
+
+    
+    JavaInit_NewMotionRecognizer(&this.MotionRecognizer, javaSelf)
     this.initFields()
         this.Id = Java_PostIncrement(&AllMotionRecognizer_Index)
         this.MotionGestureRecognizer = NewMotionGestureRecognizer(this.Id)
@@ -84,7 +89,7 @@ func (this *AllMotionRecognizer) ProcessStartMotionEvent(x int, y int, deviceId 
             this.TouchButtonProcessing = true
         }
         if !this.TouchButtonProcessing {
-            var point *CustomGPoint = func() *CustomGPoint { value := any(AllMotionRecognizer_PointCircularPool.GetNextInstance()); if value == nil { var zero *CustomGPoint; return zero }; return value.(*CustomGPoint) }(); _ = point
+            var point *CustomGPoint = func() *CustomGPoint { value := any((*AllMotionRecognizer_PointCircularPool_Access()).GetNextInstance()); if value == nil { var zero *CustomGPoint; return zero }; return value.(*CustomGPoint) }(); _ = point
             point.SetX(x)
             point.SetY(y)
             this.MotionGestureRecognizer.ProcessPressedMotionEvent(point, deviceId, modifiers)
@@ -97,7 +102,7 @@ func (this *AllMotionRecognizer) ProcessEndMotionEvent(x int, y int, deviceId in
         if this.TouchButtonRecognizer.ReleaseTouchButtonInput(x, y, deviceId) {
         }
         if !this.TouchButtonProcessing {
-            var point *CustomGPoint = func() *CustomGPoint { value := any(AllMotionRecognizer_PointCircularPool.GetNextInstance()); if value == nil { var zero *CustomGPoint; return zero }; return value.(*CustomGPoint) }(); _ = point
+            var point *CustomGPoint = func() *CustomGPoint { value := any((*AllMotionRecognizer_PointCircularPool_Access()).GetNextInstance()); if value == nil { var zero *CustomGPoint; return zero }; return value.(*CustomGPoint) }(); _ = point
             point.SetX(x)
             point.SetY(y)
             this.MotionGestureRecognizer.ProcessReleasedMotionEvent(point, deviceId, modifiers)
@@ -114,7 +119,7 @@ func (this *AllMotionRecognizer) ProcessDraggedMotionEvent(x int, y int, deviceI
             this.TouchButtonRecognizer.PressTouchButtonInput(x, y, deviceId)
         }
         if !this.TouchButtonProcessing {
-            var point *CustomGPoint = func() *CustomGPoint { value := any(AllMotionRecognizer_PointCircularPool.GetNextInstance()); if value == nil { var zero *CustomGPoint; return zero }; return value.(*CustomGPoint) }(); _ = point
+            var point *CustomGPoint = func() *CustomGPoint { value := any((*AllMotionRecognizer_PointCircularPool_Access()).GetNextInstance()); if value == nil { var zero *CustomGPoint; return zero }; return value.(*CustomGPoint) }(); _ = point
             point.SetX(x)
             point.SetY(y)
             this.MotionGestureRecognizer.ProcessDraggedMotionEvent(point, deviceId, modifiers)
@@ -127,7 +132,7 @@ func (this *AllMotionRecognizer) ProcessMovedMotionEvent(x int, y int, deviceId 
         if x != this.LastX || y != this.LastY {
             this.LastX = x
             this.LastY = y
-            var point *CustomGPoint = func() *CustomGPoint { value := any(AllMotionRecognizer_PointCircularPool.GetNextInstance()); if value == nil { var zero *CustomGPoint; return zero }; return value.(*CustomGPoint) }(); _ = point
+            var point *CustomGPoint = func() *CustomGPoint { value := any((*AllMotionRecognizer_PointCircularPool_Access()).GetNextInstance()); if value == nil { var zero *CustomGPoint; return zero }; return value.(*CustomGPoint) }(); _ = point
             point.SetX(x)
             point.SetY(y)
             this.MotionGestureRecognizer.ProcessMovedMotionEvent(point, deviceId, modifiers)
@@ -137,7 +142,7 @@ func (this *AllMotionRecognizer) ProcessMovedMotionEvent(x int, y int, deviceId 
 
 // throws Exception
 func (this *AllMotionRecognizer) ProcessScrolledMotionEvent(x int, y int, deviceId int, modifiers int) {
-        var point *CustomGPoint = func() *CustomGPoint { value := any(AllMotionRecognizer_PointCircularPool.GetNextInstance()); if value == nil { var zero *CustomGPoint; return zero }; return value.(*CustomGPoint) }(); _ = point
+        var point *CustomGPoint = func() *CustomGPoint { value := any((*AllMotionRecognizer_PointCircularPool_Access()).GetNextInstance()); if value == nil { var zero *CustomGPoint; return zero }; return value.(*CustomGPoint) }(); _ = point
         point.SetX(x)
         point.SetY(y)
         this.MotionGestureRecognizer.ProcessScrolledMotionEvent(point, deviceId, modifiers)
@@ -148,3 +153,10 @@ func (this *AllMotionRecognizer) GetMotionGestureRecognizer() *MotionGestureReco
         return this.MotionGestureRecognizer
 }
 
+var AllMotionRecognizer_classInit JavaClassInit
+func AllMotionRecognizer_EnsureInitialized() {
+AllMotionRecognizer_classInit.Ensure(func() {
+AllMotionRecognizer_PointCircularPool = NewGPointCircularPool(40)
+})
+}
+func AllMotionRecognizer_PointCircularPool_Access() **GPointCircularPool { AllMotionRecognizer_EnsureInitialized(); return &AllMotionRecognizer_PointCircularPool }

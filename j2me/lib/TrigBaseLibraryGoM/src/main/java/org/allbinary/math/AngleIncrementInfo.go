@@ -64,7 +64,10 @@ func (this *AngleIncrementInfo) initFields() {
 
 
 func NewAngleIncrementInfo(angleIncrement int16) *AngleIncrementInfo {
-    this := &AngleIncrementInfo{}
+javaObject := new(AngleIncrementInfo)
+ return JavaInit_NewAngleIncrementInfo(javaObject, javaObject, angleIncrement) }
+func JavaInit_NewAngleIncrementInfo(this *AngleIncrementInfo, javaSelf any, angleIncrement int16) *AngleIncrementInfo {
+    
     this.initFields()
         this.AngleIncrement = angleIncrement
         var angleFactory *AngleFactory = AngleFactory_GetInstance(); _ = angleFactory
@@ -88,7 +91,7 @@ func (this *AngleIncrementInfo) GetAngleIncrement() int16 {
 
 
 func (this *AngleIncrementInfo) ToString() string {
-        return fmt.Sprint(NewStringMaker().Append(AngleIncrementInfo_INCREMENT).Appendshort(this.AngleIncrement))
+        return JavaDesktopString(NewStringMaker().Append(AngleIncrementInfo_INCREMENT).Appendshort(this.AngleIncrement))
 }
 
 func (this *AngleIncrementInfo) String() string {

@@ -49,7 +49,7 @@ type Features struct {
     DefaultList IBasicArrayList
 }
 
-var Features_SINGLETON any = NullUtil_GetInstance().NULL_OBJECT
+var Features_SINGLETON any 
 
 func (this *Features) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -60,15 +60,22 @@ func (this *Features) initFields() {
 
 
 func Features_GetInstance() *Features {
-        if Features_SINGLETON == NullUtil_GetInstance().NULL_OBJECT {
-            Features_SINGLETON = NewFeatures()
+Features_EnsureInitialized()
+
+        if (*Features_SINGLETON_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*Features_SINGLETON_Access()) = NewFeatures()
         }
-        return func() *Features { value := any(Features_SINGLETON); if value == nil { var zero *Features; return zero }; return value.(*Features) }()
+        return func() *Features { value := any((*Features_SINGLETON_Access())); if value == nil { var zero *Features; return zero }; return value.(*Features) }()
 }
 
 
 func NewFeatures() *Features {
-    this := &Features{}
+javaObject := new(Features)
+ return JavaInit_NewFeatures(javaObject, javaObject) }
+func JavaInit_NewFeatures(this *Features, javaSelf any) *Features {
+Features_EnsureInitialized()
+
+    
     this.initFields()
         this.List = NewBasicArrayListD()
         this.DefaultList = NewBasicArrayListD()
@@ -79,6 +86,8 @@ func NewFeatures() *Features {
 
 // throws Exception
 func (this *Features) AddDefault(gameFeature IFeature) {
+gameFeature = JavaDesktopDynamic(gameFeature)
+
         this.Add(gameFeature)
         if !this.DefaultList.Contains(gameFeature) {
             this.DefaultList.Add(gameFeature)
@@ -88,17 +97,21 @@ func (this *Features) AddDefault(gameFeature IFeature) {
 
 // throws Exception
 func (this *Features) Add(gameFeature IFeature) {
+gameFeature = JavaDesktopDynamic(gameFeature)
+
         if !this.List.Contains(gameFeature) {
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(CommonLabels_GetInstance().START_LABEL).Append(fmt.Sprint(gameFeature))), this, this.CommonStrings.ADD)
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(CommonLabels_GetInstance().START_LABEL).Append(JavaDesktopString(gameFeature))), this, this.CommonStrings.ADD)
             this.List.Add(gameFeature)
-            GameFeatureEventHandler_GetInstance().FireEvent(NewGameFeatureEvent(gameFeature, fmt.Sprint(gameFeature)))
+            GameFeatureEventHandler_GetInstance().FireEvent(NewGameFeatureEvent(gameFeature, JavaDesktopString(gameFeature)))
         }
 }
 
 
 // throws Exception
 func (this *Features) RemoveDefault(gameFeature IFeature) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(CommonLabels_GetInstance().START_LABEL).Append(fmt.Sprint(gameFeature))), this, "removeDefault")
+gameFeature = JavaDesktopDynamic(gameFeature)
+
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(CommonLabels_GetInstance().START_LABEL).Append(JavaDesktopString(gameFeature))), this, "removeDefault")
         this.Remove(gameFeature)
         this.DefaultList.Remove(gameFeature)
 }
@@ -106,10 +119,12 @@ func (this *Features) RemoveDefault(gameFeature IFeature) {
 
 // throws Exception
 func (this *Features) Remove(gameFeature IFeature) {
+gameFeature = JavaDesktopDynamic(gameFeature)
+
         if this.List.Contains(gameFeature) {
             this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.REMOVE)
             this.List.Remove(gameFeature)
-            GameFeatureEventHandler_GetInstance().FireEvent(NewGameFeatureEvent(gameFeature, fmt.Sprint(gameFeature)))
+            GameFeatureEventHandler_GetInstance().FireEvent(NewGameFeatureEvent(gameFeature, JavaDesktopString(gameFeature)))
         }
 }
 
@@ -154,17 +169,23 @@ func (this *Features) Init() {
 
 
 func (this *Features) IsDefault(gameFeature IFeature) bool {
+gameFeature = JavaDesktopDynamic(gameFeature)
+
         return this.DefaultList.Contains(gameFeature)
 }
 
 
 func (this *Features) IsFeature(gameFeature IFeature) bool {
+gameFeature = JavaDesktopDynamic(gameFeature)
+
         return this.List.Contains(gameFeature)
 }
 
 
 // throws Exception
 func (this *Features) Toggle(gameFeature IFeature) {
+gameFeature = JavaDesktopDynamic(gameFeature)
+
         if this.IsFeature(gameFeature) {
             this.Remove(gameFeature)
         } else {
@@ -172,3 +193,11 @@ func (this *Features) Toggle(gameFeature IFeature) {
         }
 }
 
+
+var Features_classInit JavaClassInit
+func Features_EnsureInitialized() {
+Features_classInit.Ensure(func() {
+Features_SINGLETON = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func Features_SINGLETON_Access() *any { Features_EnsureInitialized(); return &Features_SINGLETON }

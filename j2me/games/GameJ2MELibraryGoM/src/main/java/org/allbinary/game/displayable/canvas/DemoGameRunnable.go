@@ -58,8 +58,15 @@ func (this *DemoGameRunnable) initFields() {
 
 
 func NewDemoGameRunnable(demoCanvas IDemoCanvas) *DemoGameRunnable {
-    this := &DemoGameRunnable{}
-    this.GameRunnable = *NewGameRunnable()
+demoCanvas = JavaDesktopDynamic(demoCanvas)
+
+javaObject := new(DemoGameRunnable)
+ return JavaInit_NewDemoGameRunnable(javaObject, javaObject, demoCanvas) }
+func JavaInit_NewDemoGameRunnable(this *DemoGameRunnable, javaSelf any, demoCanvas IDemoCanvas) *DemoGameRunnable {
+demoCanvas = JavaDesktopDynamic(demoCanvas)
+
+    
+    JavaInit_NewGameRunnable(&this.GameRunnable, javaSelf)
     this.initFields()
         this.DemoCanvas = demoCanvas
     return this
@@ -89,4 +96,3 @@ func (this *DemoGameRunnable) Run() {
 func (this *DemoGameRunnable) ProcessLoopSleep() {
         this.DemoCanvas.ProcessLoopSleep()
 }
-

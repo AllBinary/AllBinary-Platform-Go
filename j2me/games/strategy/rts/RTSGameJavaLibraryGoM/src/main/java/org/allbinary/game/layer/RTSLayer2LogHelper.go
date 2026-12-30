@@ -64,48 +64,71 @@ func (this *RTSLayer2LogHelper) RTSLayer2LogHelper_() *RTSLayer2LogHelper {
     return this
 }
 
-var RTSLayer2LogHelper_Instance IRTSLayer2LogHelper = NewRTSLayer2LogHelper()
+var RTSLayer2LogHelper_Instance IRTSLayer2LogHelper 
 
 func NewRTSLayer2LogHelper() *RTSLayer2LogHelper {
-    this := &RTSLayer2LogHelper{}
+javaObject := new(RTSLayer2LogHelper)
+ return JavaInit_NewRTSLayer2LogHelper(javaObject, javaObject) }
+func JavaInit_NewRTSLayer2LogHelper(this *RTSLayer2LogHelper, javaSelf any) *RTSLayer2LogHelper {
+RTSLayer2LogHelper_EnsureInitialized()
+
+    
     return this
 }
 
 
 func RTSLayer2LogHelper_GetInstance() IRTSLayer2LogHelper {
-        return RTSLayer2LogHelper_Instance
+RTSLayer2LogHelper_EnsureInitialized()
+
+        return (*RTSLayer2LogHelper_Instance_Access())
 }
 
 
 func (this *RTSLayer2LogHelper) SteeringUp(pathFindingLayerInterface PathFindingLayerInterface) {
+pathFindingLayerInterface = JavaDesktopDynamic(pathFindingLayerInterface)
+
 }
 
 
 func (this *RTSLayer2LogHelper) SteeringFireOrStop(pathFindingLayerInterface PathFindingLayerInterface) {
+pathFindingLayerInterface = JavaDesktopDynamic(pathFindingLayerInterface)
+
 }
 
 
 func (this *RTSLayer2LogHelper) BuildingAbove(pathFindingLayerInterface PathFindingLayerInterface) {
+pathFindingLayerInterface = JavaDesktopDynamic(pathFindingLayerInterface)
+
 }
 
 
 func (this *RTSLayer2LogHelper) BuildingChaseLeft(pathFindingLayerInterface PathFindingLayerInterface, angle int) {
+pathFindingLayerInterface = JavaDesktopDynamic(pathFindingLayerInterface)
+
 }
 
 
 func (this *RTSLayer2LogHelper) BuildingChaseRight(pathFindingLayerInterface PathFindingLayerInterface, angle int) {
+pathFindingLayerInterface = JavaDesktopDynamic(pathFindingLayerInterface)
+
 }
 
 
 func (this *RTSLayer2LogHelper) BuildingDown(pathFindingLayerInterface PathFindingLayerInterface) {
+pathFindingLayerInterface = JavaDesktopDynamic(pathFindingLayerInterface)
+
 }
 
 
 func (this *RTSLayer2LogHelper) BuildingChaseDown(pathFindingLayerInterface PathFindingLayerInterface, angle int) {
+pathFindingLayerInterface = JavaDesktopDynamic(pathFindingLayerInterface)
+
 }
 
 
 func (this *RTSLayer2LogHelper) BuildingChaseUp(pathFindingLayerInterface PathFindingLayerInterface, angle int) {
+pathFindingLayerInterface = JavaDesktopDynamic(pathFindingLayerInterface)
+
 }
 
 
@@ -116,3 +139,10 @@ func (this *RTSLayer2LogHelper) BuildingLeft() {
 func (this *RTSLayer2LogHelper) BuildingRight() {
 }
 
+var RTSLayer2LogHelper_classInit JavaClassInit
+func RTSLayer2LogHelper_EnsureInitialized() {
+RTSLayer2LogHelper_classInit.Ensure(func() {
+RTSLayer2LogHelper_Instance = NewRTSLayer2LogHelper()
+})
+}
+func RTSLayer2LogHelper_Instance_Access() *IRTSLayer2LogHelper { RTSLayer2LogHelper_EnsureInitialized(); return &RTSLayer2LogHelper_Instance }

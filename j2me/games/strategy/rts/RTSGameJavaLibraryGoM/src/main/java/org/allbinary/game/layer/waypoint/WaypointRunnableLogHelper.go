@@ -56,23 +56,41 @@ func (this *WaypointRunnableLogHelper) WaypointRunnableLogHelper_() *WaypointRun
     return this
 }
 
-var WaypointRunnableLogHelper_Instance IWaypointRunnableLogHelper = NewWaypointRunnableLogHelper()
+var WaypointRunnableLogHelper_Instance IWaypointRunnableLogHelper 
 
 func NewWaypointRunnableLogHelper() *WaypointRunnableLogHelper {
-    this := &WaypointRunnableLogHelper{}
+javaObject := new(WaypointRunnableLogHelper)
+ return JavaInit_NewWaypointRunnableLogHelper(javaObject, javaObject) }
+func JavaInit_NewWaypointRunnableLogHelper(this *WaypointRunnableLogHelper, javaSelf any) *WaypointRunnableLogHelper {
+WaypointRunnableLogHelper_EnsureInitialized()
+
+    
     return this
 }
 
 
 func WaypointRunnableLogHelper_GetInstance() IWaypointRunnableLogHelper {
-        return WaypointRunnableLogHelper_Instance
+WaypointRunnableLogHelper_EnsureInitialized()
+
+        return (*WaypointRunnableLogHelper_Instance_Access())
 }
 
 
 func (this *WaypointRunnableLogHelper) Start(pathFindingLayerInterface PathFindingLayerInterface) {
+pathFindingLayerInterface = JavaDesktopDynamic(pathFindingLayerInterface)
+
 }
 
 
 func (this *WaypointRunnableLogHelper) End(pathFindingLayerInterface PathFindingLayerInterface) {
+pathFindingLayerInterface = JavaDesktopDynamic(pathFindingLayerInterface)
+
 }
 
+var WaypointRunnableLogHelper_classInit JavaClassInit
+func WaypointRunnableLogHelper_EnsureInitialized() {
+WaypointRunnableLogHelper_classInit.Ensure(func() {
+WaypointRunnableLogHelper_Instance = NewWaypointRunnableLogHelper()
+})
+}
+func WaypointRunnableLogHelper_Instance_Access() *IWaypointRunnableLogHelper { WaypointRunnableLogHelper_EnsureInitialized(); return &WaypointRunnableLogHelper_Instance }

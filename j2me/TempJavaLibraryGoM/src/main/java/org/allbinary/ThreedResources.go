@@ -45,19 +45,34 @@ var _ = unicode.IsDigit
 type ThreedResources struct {
 }
 
-var ThreedResources_ThreedResources *ThreedResources = NewThreedResources()
+var ThreedResources_ThreedResources *ThreedResources 
 
 func NewThreedResources() *ThreedResources {
-    this := &ThreedResources{}
+javaObject := new(ThreedResources)
+ return JavaInit_NewThreedResources(javaObject, javaObject) }
+func JavaInit_NewThreedResources(this *ThreedResources, javaSelf any) *ThreedResources {
+ThreedResources_EnsureInitialized()
+
+    
     return this
 }
 
 
 func ThreedResources_GetThreedResources() *ThreedResources {
-        return ThreedResources_ThreedResources
+ThreedResources_EnsureInitialized()
+
+        return (*ThreedResources_ThreedResources_Access())
 }
 
 
 func (this *ThreedResources) Add() {
 }
 
+
+var ThreedResources_classInit JavaClassInit
+func ThreedResources_EnsureInitialized() {
+ThreedResources_classInit.Ensure(func() {
+ThreedResources_ThreedResources = NewThreedResources()
+})
+}
+func ThreedResources_ThreedResources_Access() **ThreedResources { ThreedResources_EnsureInitialized(); return &ThreedResources_ThreedResources }

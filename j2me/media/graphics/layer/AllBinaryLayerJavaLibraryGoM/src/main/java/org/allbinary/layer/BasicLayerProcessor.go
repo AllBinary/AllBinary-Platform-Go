@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BasicLayerProcessor struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
     List IBasicArrayList
 }
@@ -59,7 +61,7 @@ func (this *BasicLayerProcessor) BasicLayerProcessor_() *BasicLayerProcessor {
     return this
 }
 
-var BasicLayerProcessor_NULL_LAYER_PROCESSOR IBasicLayerProcessor = NewBasicLayerProcessor()
+var BasicLayerProcessor_NULL_LAYER_PROCESSOR IBasicLayerProcessor 
 
 func (this *BasicLayerProcessor) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -68,13 +70,22 @@ func (this *BasicLayerProcessor) initFields() {
 
 
 func NewBasicLayerProcessor() *BasicLayerProcessor {
-    this := &BasicLayerProcessor{}
+javaObject := new(BasicLayerProcessor)
+ return JavaInit_NewBasicLayerProcessor(javaObject, javaObject) }
+func JavaInit_NewBasicLayerProcessor(this *BasicLayerProcessor, javaSelf any) *BasicLayerProcessor {
+this.javaDesktopSelf = javaSelf
+
+BasicLayerProcessor_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func (this *BasicLayerProcessor) Add(layerInterface IAllBinaryLayer) {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         if !this.List.Contains(layerInterface) {
             this.List.Add(layerInterface)
         }
@@ -83,7 +94,9 @@ func (this *BasicLayerProcessor) Add(layerInterface IAllBinaryLayer) {
 
 // throws Exception
 func (this *BasicLayerProcessor) Process(allBinaryLayerManager IAllBinaryLayerManager) {
-        panic(errors.New(fmt.Sprint(CommonStrings_GetInstance().NOT_IMPLEMENTED)))
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
+        panic(errors.New(JavaDesktopString(CommonStrings_GetInstance().NOT_IMPLEMENTED)))
 }
 
 
@@ -91,3 +104,14 @@ func (this *BasicLayerProcessor) GetList() IBasicArrayList {
         return this.List
 }
 
+
+var BasicLayerProcessor_classInit JavaClassInit
+func BasicLayerProcessor_EnsureInitialized() {
+BasicLayerProcessor_classInit.Ensure(func() {
+BasicLayerProcessor_NULL_LAYER_PROCESSOR = NewBasicLayerProcessor()
+})
+}
+func BasicLayerProcessor_NULL_LAYER_PROCESSOR_Access() *IBasicLayerProcessor { BasicLayerProcessor_EnsureInitialized(); return &BasicLayerProcessor_NULL_LAYER_PROCESSOR }
+
+func (this *BasicLayerProcessor) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BasicLayerProcessor) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -60,8 +60,11 @@ func (this *TouchButtonsPaintable) initFields() {
 
 
 func NewTouchButtonsPaintable(basicColor *BasicColor) *TouchButtonsPaintable {
-    this := &TouchButtonsPaintable{}
-    this.Paintable = *NewPaintable()
+javaObject := new(TouchButtonsPaintable)
+ return JavaInit_NewTouchButtonsPaintable(javaObject, javaObject, basicColor) }
+func JavaInit_NewTouchButtonsPaintable(this *TouchButtonsPaintable, javaSelf any, basicColor *BasicColor) *TouchButtonsPaintable {
+    
+    JavaInit_NewPaintable(&this.Paintable, javaSelf)
     this.initFields()
         this.ForegroundBasicColor = basicColor
         this.ForegroundColor = basicColor.IntValue()
@@ -70,6 +73,8 @@ func NewTouchButtonsPaintable(basicColor *BasicColor) *TouchButtonsPaintable {
 
 
 func (this *TouchButtonsPaintable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var list IBasicArrayList = this.TouchButtonFactory.GetList(); _ = list
         this.BasicSetColorUtil.SetBasicColorP3(graphics, this.ForegroundBasicColor, this.ForegroundColor)
         var touchButton ITouchButton; _ = touchButton
@@ -82,4 +87,3 @@ func (this *TouchButtonsPaintable) Paint(graphics IGraphics) {
             touchButton.PaintHint(graphics)
         }
 }
-

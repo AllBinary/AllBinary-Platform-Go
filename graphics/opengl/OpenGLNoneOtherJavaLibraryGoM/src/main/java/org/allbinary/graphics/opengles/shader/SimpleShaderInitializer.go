@@ -46,16 +46,31 @@ type SimpleShaderInitializer struct {
     ShaderInitializer
 }
 
-var SimpleShaderInitializer_InstanceC *SimpleShaderInitializer = NewSimpleShaderInitializer()
+var SimpleShaderInitializer_InstanceC *SimpleShaderInitializer 
 
 func NewSimpleShaderInitializer() *SimpleShaderInitializer {
-    this := &SimpleShaderInitializer{}
-    this.ShaderInitializer = *NewShaderInitializer()
+javaObject := new(SimpleShaderInitializer)
+ return JavaInit_NewSimpleShaderInitializer(javaObject, javaObject) }
+func JavaInit_NewSimpleShaderInitializer(this *SimpleShaderInitializer, javaSelf any) *SimpleShaderInitializer {
+SimpleShaderInitializer_EnsureInitialized()
+
+    
+    JavaInit_NewShaderInitializer(&this.ShaderInitializer, javaSelf)
     return this
 }
 
 
 func SimpleShaderInitializer_GetInstance() *SimpleShaderInitializer {
-        return SimpleShaderInitializer_InstanceC
+SimpleShaderInitializer_EnsureInitialized()
+
+        return (*SimpleShaderInitializer_InstanceC_Access())
 }
 
+
+var SimpleShaderInitializer_classInit JavaClassInit
+func SimpleShaderInitializer_EnsureInitialized() {
+SimpleShaderInitializer_classInit.Ensure(func() {
+SimpleShaderInitializer_InstanceC = NewSimpleShaderInitializer()
+})
+}
+func SimpleShaderInitializer_InstanceC_Access() **SimpleShaderInitializer { SimpleShaderInitializer_EnsureInitialized(); return &SimpleShaderInitializer_InstanceC }

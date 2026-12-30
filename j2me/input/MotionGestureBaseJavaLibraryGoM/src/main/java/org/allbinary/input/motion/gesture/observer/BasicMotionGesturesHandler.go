@@ -46,24 +46,43 @@ type BasicMotionGesturesHandler struct {
     BasicEventHandler
 }
 
-var BasicMotionGesturesHandler_SINGLETON *BasicMotionGesturesHandler = NewBasicMotionGesturesHandler()
+var BasicMotionGesturesHandler_SINGLETON *BasicMotionGesturesHandler 
 
 
 func BasicMotionGesturesHandler_GetInstance() *BasicMotionGesturesHandler {
-        return BasicMotionGesturesHandler_SINGLETON
+BasicMotionGesturesHandler_EnsureInitialized()
+
+        return (*BasicMotionGesturesHandler_SINGLETON_Access())
 }
 
 
 func NewBasicMotionGesturesHandler() *BasicMotionGesturesHandler {
-    this := &BasicMotionGesturesHandler{}
-    this.BasicEventHandler = *NewBasicEventHandler()
+javaObject := new(BasicMotionGesturesHandler)
+ return JavaInit_NewBasicMotionGesturesHandler(javaObject, javaObject) }
+func JavaInit_NewBasicMotionGesturesHandler(this *BasicMotionGesturesHandler, javaSelf any) *BasicMotionGesturesHandler {
+BasicMotionGesturesHandler_EnsureInitialized()
+
+    
+    JavaInit_NewBasicEventHandler(&this.BasicEventHandler, javaSelf)
     return this
 }
 
 
 // throws Exception
 func (this *BasicMotionGesturesHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
+eventObject = JavaDesktopDynamic(eventObject)
+
         var baseMotionGestureEventListener BaseMotionGestureEventListener = func() BaseMotionGestureEventListener { value := any(eventListenerInterface); if value == nil { var zero BaseMotionGestureEventListener; return zero }; return value.(BaseMotionGestureEventListener) }(); _ = baseMotionGestureEventListener
         baseMotionGestureEventListener.OnMotionGestureEvent(func() *MotionGestureEvent { value := any(eventObject); if value == nil { var zero *MotionGestureEvent; return zero }; return value.(*MotionGestureEvent) }())
 }
 
+
+var BasicMotionGesturesHandler_classInit JavaClassInit
+func BasicMotionGesturesHandler_EnsureInitialized() {
+BasicMotionGesturesHandler_classInit.Ensure(func() {
+BasicMotionGesturesHandler_SINGLETON = NewBasicMotionGesturesHandler()
+})
+}
+func BasicMotionGesturesHandler_SINGLETON_Access() **BasicMotionGesturesHandler { BasicMotionGesturesHandler_EnsureInitialized(); return &BasicMotionGesturesHandler_SINGLETON }

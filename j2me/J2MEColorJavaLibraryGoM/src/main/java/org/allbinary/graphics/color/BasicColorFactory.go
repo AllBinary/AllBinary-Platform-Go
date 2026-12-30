@@ -74,7 +74,7 @@ type BasicColorFactory struct {
     BORDER_COLOR *BasicColor
 }
 
-var BasicColorFactory_Instance *BasicColorFactory = NewBasicColorFactory()
+var BasicColorFactory_Instance *BasicColorFactory 
 
 func (this *BasicColorFactory) initFields() {
     this.NULL_COLOR = this.CreateInstanceARGB(255, 255, 255, 255, "null color")
@@ -109,14 +109,21 @@ func (this *BasicColorFactory) initFields() {
 }
 
 func NewBasicColorFactory() *BasicColorFactory {
-    this := &BasicColorFactory{}
+javaObject := new(BasicColorFactory)
+ return JavaInit_NewBasicColorFactory(javaObject, javaObject) }
+func JavaInit_NewBasicColorFactory(this *BasicColorFactory, javaSelf any) *BasicColorFactory {
+BasicColorFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func BasicColorFactory_GetInstance() *BasicColorFactory {
-        return BasicColorFactory_Instance
+BasicColorFactory_EnsureInitialized()
+
+        return (*BasicColorFactory_Instance_Access())
 }
 
 
@@ -140,3 +147,11 @@ func (this *BasicColorFactory) CreateInstanceARGB(alphaValue int, r int, g int, 
         return NewBasicColor(alphaValue, ((alphaValue << 24) & ALPHA_MASK) + ((r << 16) & 0x00FF0000) + ((g << 8) & 0x0000FF00) + (b & 0x000000FF), StringUtil_GetInstance().EMPTY_STRING)
 }
 
+
+var BasicColorFactory_classInit JavaClassInit
+func BasicColorFactory_EnsureInitialized() {
+BasicColorFactory_classInit.Ensure(func() {
+BasicColorFactory_Instance = NewBasicColorFactory()
+})
+}
+func BasicColorFactory_Instance_Access() **BasicColorFactory { BasicColorFactory_EnsureInitialized(); return &BasicColorFactory_Instance }

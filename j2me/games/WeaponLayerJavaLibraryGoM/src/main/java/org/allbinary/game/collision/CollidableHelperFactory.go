@@ -47,17 +47,19 @@ type CollidableHelperFactory struct {
 
 
 func NewCollidableHelperFactory() *CollidableHelperFactory {
-    this := &CollidableHelperFactory{}
+javaObject := new(CollidableHelperFactory)
+ return JavaInit_NewCollidableHelperFactory(javaObject, javaObject) }
+func JavaInit_NewCollidableHelperFactory(this *CollidableHelperFactory, javaSelf any) *CollidableHelperFactory {
+    
     return this
 }
 
 
 func CollidableHelperFactory_GetInstance() ICollisionHelper {
         if Features_GetInstance().IsFeature(GameFeatureFactory_GetInstance().COLLISIONS_WITH_SOURCE) {
-            return NewCollisionHelper(AllBinaryLayer_NULL_ALLBINARY_LAYER)
+            return NewCollisionHelper((*AllBinaryLayer_NULL_ALLBINARY_LAYER_Access()))
         } else {
-            return NewSourceCollisionHelper(AllBinaryLayer_NULL_ALLBINARY_LAYER)
+            return NewSourceCollisionHelper((*AllBinaryLayer_NULL_ALLBINARY_LAYER_Access()))
         }
     panic("unreachable")
 }
-

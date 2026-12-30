@@ -47,7 +47,7 @@ type InGameOptionsFormFactory struct {
     SINGLETON ICommandForm
 }
 
-var InGameOptionsFormFactory_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var InGameOptionsFormFactory_Instance any 
 
 func (this *InGameOptionsFormFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -55,21 +55,32 @@ func (this *InGameOptionsFormFactory) initFields() {
 }
 
 func NewInGameOptionsFormFactory() *InGameOptionsFormFactory {
-    this := &InGameOptionsFormFactory{}
+javaObject := new(InGameOptionsFormFactory)
+ return JavaInit_NewInGameOptionsFormFactory(javaObject, javaObject) }
+func JavaInit_NewInGameOptionsFormFactory(this *InGameOptionsFormFactory, javaSelf any) *InGameOptionsFormFactory {
+InGameOptionsFormFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func InGameOptionsFormFactory_GetInstance() *InGameOptionsFormFactory {
-        if InGameOptionsFormFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            InGameOptionsFormFactory_Instance = NewInGameOptionsFormFactory()
+InGameOptionsFormFactory_EnsureInitialized()
+
+        if (*InGameOptionsFormFactory_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*InGameOptionsFormFactory_Instance_Access()) = NewInGameOptionsFormFactory()
         }
-        return func() *InGameOptionsFormFactory { value := any(InGameOptionsFormFactory_Instance); if value == nil { var zero *InGameOptionsFormFactory; return zero }; return value.(*InGameOptionsFormFactory) }()
+        return func() *InGameOptionsFormFactory { value := any((*InGameOptionsFormFactory_Instance_Access())); if value == nil { var zero *InGameOptionsFormFactory; return zero }; return value.(*InGameOptionsFormFactory) }()
 }
 
 
 func (this *InGameOptionsFormFactory) Init(commandListener CommandListener, initInterface IInit, title string, backgrounBasicColor *BasicColor, foregroundBasicColor *BasicColor) {
+commandListener = JavaDesktopDynamic(commandListener)
+
+initInterface = JavaDesktopDynamic(initInterface)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -94,3 +105,10 @@ func (this *InGameOptionsFormFactory) Get() ICommandForm {
         return this.SINGLETON
 }
 
+var InGameOptionsFormFactory_classInit JavaClassInit
+func InGameOptionsFormFactory_EnsureInitialized() {
+InGameOptionsFormFactory_classInit.Ensure(func() {
+InGameOptionsFormFactory_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func InGameOptionsFormFactory_Instance_Access() *any { InGameOptionsFormFactory_EnsureInitialized(); return &InGameOptionsFormFactory_Instance }

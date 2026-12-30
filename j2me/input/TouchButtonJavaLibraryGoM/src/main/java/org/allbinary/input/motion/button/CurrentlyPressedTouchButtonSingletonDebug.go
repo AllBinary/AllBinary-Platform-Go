@@ -55,7 +55,7 @@ type CurrentlyPressedTouchButtonSingletonDebug struct {
     RELEASED_AND_NOT_FIRED string
 }
 
-var CurrentlyPressedTouchButtonSingletonDebug_InstanceC *CurrentlyPressedTouchButtonSingletonDebug = NewCurrentlyPressedTouchButtonSingletonDebug()
+var CurrentlyPressedTouchButtonSingletonDebug_InstanceC *CurrentlyPressedTouchButtonSingletonDebug 
 
 func (this *CurrentlyPressedTouchButtonSingletonDebug) initFields() {
     this.String_ = StringUtil_GetInstance().EMPTY_STRING
@@ -70,37 +70,44 @@ func (this *CurrentlyPressedTouchButtonSingletonDebug) initFields() {
 }
 
 func NewCurrentlyPressedTouchButtonSingletonDebug() *CurrentlyPressedTouchButtonSingletonDebug {
-    this := &CurrentlyPressedTouchButtonSingletonDebug{}
-    this.CurrentlyPressedTouchButtonSingleton = *NewCurrentlyPressedTouchButtonSingleton()
+javaObject := new(CurrentlyPressedTouchButtonSingletonDebug)
+ return JavaInit_NewCurrentlyPressedTouchButtonSingletonDebug(javaObject, javaObject) }
+func JavaInit_NewCurrentlyPressedTouchButtonSingletonDebug(this *CurrentlyPressedTouchButtonSingletonDebug, javaSelf any) *CurrentlyPressedTouchButtonSingletonDebug {
+CurrentlyPressedTouchButtonSingletonDebug_EnsureInitialized()
+
+    
+    JavaInit_NewCurrentlyPressedTouchButtonSingleton(&this.CurrentlyPressedTouchButtonSingleton, javaSelf)
     this.initFields()
     return this
 }
 
 
 func CurrentlyPressedTouchButtonSingletonDebug_GetInstance() ICurrentlyPressedTouchButtonSingleton {
-        return CurrentlyPressedTouchButtonSingletonDebug_InstanceC
+CurrentlyPressedTouchButtonSingletonDebug_EnsureInitialized()
+
+        return (*CurrentlyPressedTouchButtonSingletonDebug_InstanceC_Access())
 }
 
 
 func (this *CurrentlyPressedTouchButtonSingletonDebug) AppendTouchButtonInput(append_ string, touchButtonInput *TouchButtonInput) {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-        stringBuffer.Append(fmt.Sprint(touchButtonInput))
+        stringBuffer.Append(JavaDesktopString(touchButtonInput))
         stringBuffer.Append(CommonSeps_GetInstance().SPACE)
         stringBuffer.Append(append_)
-        this.AppendText = fmt.Sprint(stringBuffer)
-        this.String_ = fmt.Sprint(NewStringMaker().Append(this.ListString).Append(this.AppendText))
+        this.AppendText = JavaDesktopString(stringBuffer)
+        this.String_ = JavaDesktopString(NewStringMaker().Append(this.ListString).Append(this.AppendText))
 }
 
 
 func (this *CurrentlyPressedTouchButtonSingletonDebug) Append(append_ string) {
-        this.AppendText = fmt.Sprint(NewStringMaker().Append(this.AppendText).Append(append_))
-        this.String_ = fmt.Sprint(NewStringMaker().Append(this.ListString).Append(this.AppendText))
+        this.AppendText = JavaDesktopString(NewStringMaker().Append(this.AppendText).Append(append_))
+        this.String_ = JavaDesktopString(NewStringMaker().Append(this.ListString).Append(this.AppendText))
 }
 
 
 func (this *CurrentlyPressedTouchButtonSingletonDebug) ClearLog(x int, y int) {
-        this.AppendText = fmt.Sprint(NewStringMaker().Append(GPoint_ToStringStatic(x, y, 0)).Append(CommonSeps_GetInstance().SPACE))
-        this.String_ = fmt.Sprint(NewStringMaker().Append(this.ListString).Append(this.AppendText))
+        this.AppendText = JavaDesktopString(NewStringMaker().Append(GPoint_ToStringStatic(x, y, 0)).Append(CommonSeps_GetInstance().SPACE))
+        this.String_ = JavaDesktopString(NewStringMaker().Append(this.ListString).Append(this.AppendText))
 }
 
 
@@ -136,24 +143,24 @@ func (this *CurrentlyPressedTouchButtonSingletonDebug) PressedAndNotFired(touchB
 
 func (this *CurrentlyPressedTouchButtonSingletonDebug) RemoveAt(index int) *TouchButtonInput {
         var touchButtonInput *TouchButtonInput = this.CurrentlyPressedTouchButtonSingleton.RemoveAt(index); _ = touchButtonInput
-        this.ListString = fmt.Sprint(this.List)
-        this.String_ = fmt.Sprint(NewStringMaker().Append(this.ListString).Append(this.AppendText))
+        this.ListString = JavaDesktopString(this.List)
+        this.String_ = JavaDesktopString(NewStringMaker().Append(this.ListString).Append(this.AppendText))
         return touchButtonInput
 }
 
 
 func (this *CurrentlyPressedTouchButtonSingletonDebug) Remove(touchButtonInput *TouchButtonInput) bool {
         var isRemoved bool = this.CurrentlyPressedTouchButtonSingleton.Remove(touchButtonInput); _ = isRemoved
-        this.ListString = fmt.Sprint(this.List)
-        this.String_ = fmt.Sprint(NewStringMaker().Append(this.ListString).Append(this.AppendText))
+        this.ListString = JavaDesktopString(this.List)
+        this.String_ = JavaDesktopString(NewStringMaker().Append(this.ListString).Append(this.AppendText))
         return isRemoved
 }
 
 
 func (this *CurrentlyPressedTouchButtonSingletonDebug) Add(touchButtonInput *TouchButtonInput) {
         this.CurrentlyPressedTouchButtonSingleton.Add(touchButtonInput)
-        this.ListString = fmt.Sprint(this.List)
-        this.String_ = fmt.Sprint(NewStringMaker().Append(this.ListString).Append(this.AppendText))
+        this.ListString = JavaDesktopString(this.List)
+        this.String_ = JavaDesktopString(NewStringMaker().Append(this.ListString).Append(this.AppendText))
 }
 
 
@@ -165,3 +172,11 @@ func (this *CurrentlyPressedTouchButtonSingletonDebug) String() string {
     return this.ToString()
 }
 
+
+var CurrentlyPressedTouchButtonSingletonDebug_classInit JavaClassInit
+func CurrentlyPressedTouchButtonSingletonDebug_EnsureInitialized() {
+CurrentlyPressedTouchButtonSingletonDebug_classInit.Ensure(func() {
+CurrentlyPressedTouchButtonSingletonDebug_InstanceC = NewCurrentlyPressedTouchButtonSingletonDebug()
+})
+}
+func CurrentlyPressedTouchButtonSingletonDebug_InstanceC_Access() **CurrentlyPressedTouchButtonSingletonDebug { CurrentlyPressedTouchButtonSingletonDebug_EnsureInitialized(); return &CurrentlyPressedTouchButtonSingletonDebug_InstanceC }

@@ -47,7 +47,7 @@ type ThreadUtil struct {
     JOIN string
 }
 
-var ThreadUtil_Instance *ThreadUtil = NewThreadUtil()
+var ThreadUtil_Instance *ThreadUtil 
 
 func (this *ThreadUtil) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -55,14 +55,21 @@ func (this *ThreadUtil) initFields() {
 }
 
 func NewThreadUtil() *ThreadUtil {
-    this := &ThreadUtil{}
+javaObject := new(ThreadUtil)
+ return JavaInit_NewThreadUtil(javaObject, javaObject) }
+func JavaInit_NewThreadUtil(this *ThreadUtil, javaSelf any) *ThreadUtil {
+ThreadUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func ThreadUtil_GetInstance() *ThreadUtil {
-        return ThreadUtil_Instance
+ThreadUtil_EnsureInitialized()
+
+        return (*ThreadUtil_Instance_Access())
 }
 
 
@@ -84,3 +91,11 @@ func (this *ThreadUtil) Join(thread IThread) {
         }
 }
 
+
+var ThreadUtil_classInit JavaClassInit
+func ThreadUtil_EnsureInitialized() {
+ThreadUtil_classInit.Ensure(func() {
+ThreadUtil_Instance = NewThreadUtil()
+})
+}
+func ThreadUtil_Instance_Access() **ThreadUtil { ThreadUtil_EnsureInitialized(); return &ThreadUtil_Instance }

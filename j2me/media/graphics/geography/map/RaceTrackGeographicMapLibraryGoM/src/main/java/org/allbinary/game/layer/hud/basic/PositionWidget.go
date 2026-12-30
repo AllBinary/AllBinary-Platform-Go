@@ -57,8 +57,11 @@ func (this *PositionWidget) initFields() {
 
 
 func NewPositionWidget(position int, location int, direction int, basicColor *BasicColor) *PositionWidget {
-    this := &PositionWidget{}
-        this.BasicHud = *NewBasicHud(location, direction, 2, basicColor)
+javaObject := new(PositionWidget)
+ return JavaInit_NewPositionWidget(javaObject, javaObject, position, location, direction, basicColor) }
+func JavaInit_NewPositionWidget(this *PositionWidget, javaSelf any, position int, location int, direction int, basicColor *BasicColor) *PositionWidget {
+    
+        JavaInit_NewBasicHud(&this.BasicHud, javaSelf, location, direction, 2, basicColor)
         this.initFields()
         this.UpdateMaxHeight = 10
         this.UpdateMaxWidth = 40
@@ -78,13 +81,15 @@ func (this *PositionWidget) Set(position int) {
 
 
 func (this *PositionWidget) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.BasicHud.PaintString(graphics, this.PositionString)
 }
 
 
 func PositionWidget_ToString(position int) string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-        stringBuffer.Append(fmt.Sprint(position))
+        stringBuffer.Append(JavaDesktopString(position))
         if position == 1 {
             stringBuffer.Append("st")
         } else if position == 2 {
@@ -94,6 +99,5 @@ func PositionWidget_ToString(position int) string {
         } else {
             stringBuffer.Append("th")
         }
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
-

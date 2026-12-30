@@ -48,8 +48,8 @@ type Orientation struct {
     Roll *BasicDecimal
 }
 
-var Orientation_NONE *Orientation = NewOrientation(0, 0, 0)
-var Orientation_SINGLETON *Orientation = NewOrientation(0, 0, 0)
+var Orientation_NONE *Orientation 
+var Orientation_SINGLETON *Orientation 
 
 func (this *Orientation) initFields() {
     this.Yaw = NewBasicDecimal(0)
@@ -59,15 +59,22 @@ func (this *Orientation) initFields() {
 
 
 func Orientation_GetInstance(yaw int, pitch int, roll int) *Orientation {
-        Orientation_SINGLETON.Yaw.Setint(yaw)
-        Orientation_SINGLETON.Pitch.Setint(pitch)
-        Orientation_SINGLETON.Roll.Setint(roll)
-        return Orientation_SINGLETON
+Orientation_EnsureInitialized()
+
+        (*Orientation_SINGLETON_Access()).Yaw.Setint(yaw)
+        (*Orientation_SINGLETON_Access()).Pitch.Setint(pitch)
+        (*Orientation_SINGLETON_Access()).Roll.Setint(roll)
+        return (*Orientation_SINGLETON_Access())
 }
 
 
 func NewOrientation(yaw int, pitch int, roll int) *Orientation {
-    this := &Orientation{}
+javaObject := new(Orientation)
+ return JavaInit_NewOrientation(javaObject, javaObject, yaw, pitch, roll) }
+func JavaInit_NewOrientation(this *Orientation, javaSelf any, yaw int, pitch int, roll int) *Orientation {
+Orientation_EnsureInitialized()
+
+    
     this.initFields()
         this.Yaw.Setint(yaw)
         this.Pitch.Setint(pitch)
@@ -79,15 +86,25 @@ func NewOrientation(yaw int, pitch int, roll int) *Orientation {
 func (this *Orientation) ToString() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         stringBuffer.Append("Y: ")
-        stringBuffer.Append(fmt.Sprint(this.Yaw))
+        stringBuffer.Append(JavaDesktopString(this.Yaw))
         stringBuffer.Append(" P: ")
-        stringBuffer.Append(fmt.Sprint(this.Pitch))
+        stringBuffer.Append(JavaDesktopString(this.Pitch))
         stringBuffer.Append(" R: ")
-        stringBuffer.Append(fmt.Sprint(this.Roll))
-        return fmt.Sprint(stringBuffer)
+        stringBuffer.Append(JavaDesktopString(this.Roll))
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *Orientation) String() string {
     return this.ToString()
 }
 
+
+var Orientation_classInit JavaClassInit
+func Orientation_EnsureInitialized() {
+Orientation_classInit.Ensure(func() {
+Orientation_NONE = NewOrientation(0, 0, 0)
+Orientation_SINGLETON = NewOrientation(0, 0, 0)
+})
+}
+func Orientation_NONE_Access() **Orientation { Orientation_EnsureInitialized(); return &Orientation_NONE }
+func Orientation_SINGLETON_Access() **Orientation { Orientation_EnsureInitialized(); return &Orientation_SINGLETON }

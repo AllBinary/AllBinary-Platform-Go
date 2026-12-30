@@ -47,7 +47,10 @@ type GameInfoCopyFactory struct {
 
 
 func NewGameInfoCopyFactory() *GameInfoCopyFactory {
-    this := &GameInfoCopyFactory{}
+javaObject := new(GameInfoCopyFactory)
+ return JavaInit_NewGameInfoCopyFactory(javaObject, javaObject) }
+func JavaInit_NewGameInfoCopyFactory(this *GameInfoCopyFactory, javaSelf any) *GameInfoCopyFactory {
+    
     return this
 }
 

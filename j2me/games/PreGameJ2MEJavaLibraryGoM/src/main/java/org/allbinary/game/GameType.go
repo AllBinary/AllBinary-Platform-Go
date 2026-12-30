@@ -53,7 +53,10 @@ func (this *GameType) initFields() {
 
 
 func NewGameType(name string) *GameType {
-    this := &GameType{}
+javaObject := new(GameType)
+ return JavaInit_NewGameType(javaObject, javaObject, name) }
+func JavaInit_NewGameType(this *GameType, javaSelf any, name string) *GameType {
+    
     this.initFields()
         this.Name = name
     return this

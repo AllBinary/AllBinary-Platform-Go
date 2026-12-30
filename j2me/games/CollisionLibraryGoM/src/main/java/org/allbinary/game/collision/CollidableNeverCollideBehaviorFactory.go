@@ -47,22 +47,29 @@ type CollidableNeverCollideBehaviorFactory struct {
     Instance ICollidableNeverCollideBehavior
 }
 
-var CollidableNeverCollideBehaviorFactory_InstanceC *CollidableNeverCollideBehaviorFactory = NewCollidableNeverCollideBehaviorFactory()
+var CollidableNeverCollideBehaviorFactory_InstanceC *CollidableNeverCollideBehaviorFactory 
 
 func (this *CollidableNeverCollideBehaviorFactory) initFields() {
     this.Instance = NewCollidableNeverCollideBehavior(false)
 }
 
 func NewCollidableNeverCollideBehaviorFactory() *CollidableNeverCollideBehaviorFactory {
-    this := &CollidableNeverCollideBehaviorFactory{}
-    this.CollidableBaseBehaviorFactory = *NewCollidableBaseBehaviorFactory()
+javaObject := new(CollidableNeverCollideBehaviorFactory)
+ return JavaInit_NewCollidableNeverCollideBehaviorFactory(javaObject, javaObject) }
+func JavaInit_NewCollidableNeverCollideBehaviorFactory(this *CollidableNeverCollideBehaviorFactory, javaSelf any) *CollidableNeverCollideBehaviorFactory {
+CollidableNeverCollideBehaviorFactory_EnsureInitialized()
+
+    
+    JavaInit_NewCollidableBaseBehaviorFactory(&this.CollidableBaseBehaviorFactory, javaSelf)
     this.initFields()
     return this
 }
 
 
 func CollidableNeverCollideBehaviorFactory_GetInstance() *CollidableNeverCollideBehaviorFactory {
-        return CollidableNeverCollideBehaviorFactory_InstanceC
+CollidableNeverCollideBehaviorFactory_EnsureInitialized()
+
+        return (*CollidableNeverCollideBehaviorFactory_InstanceC_Access())
 }
 
 
@@ -70,3 +77,10 @@ func (this *CollidableNeverCollideBehaviorFactory) CreateBehavior() ICollidableB
         return this.Instance
 }
 
+var CollidableNeverCollideBehaviorFactory_classInit JavaClassInit
+func CollidableNeverCollideBehaviorFactory_EnsureInitialized() {
+CollidableNeverCollideBehaviorFactory_classInit.Ensure(func() {
+CollidableNeverCollideBehaviorFactory_InstanceC = NewCollidableNeverCollideBehaviorFactory()
+})
+}
+func CollidableNeverCollideBehaviorFactory_InstanceC_Access() **CollidableNeverCollideBehaviorFactory { CollidableNeverCollideBehaviorFactory_EnsureInitialized(); return &CollidableNeverCollideBehaviorFactory_InstanceC }

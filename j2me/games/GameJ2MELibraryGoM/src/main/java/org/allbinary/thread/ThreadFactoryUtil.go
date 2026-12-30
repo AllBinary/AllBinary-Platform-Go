@@ -46,30 +46,41 @@ type ThreadFactoryUtil struct {
     LogUtil *LogUtil
 }
 
-var ThreadFactoryUtil_Instance *ThreadFactoryUtil = NewThreadFactoryUtil()
+var ThreadFactoryUtil_Instance *ThreadFactoryUtil 
 
 func (this *ThreadFactoryUtil) initFields() {
     this.LogUtil = LogUtil_GetInstance()
 }
 
 func NewThreadFactoryUtil() *ThreadFactoryUtil {
-    this := &ThreadFactoryUtil{}
+javaObject := new(ThreadFactoryUtil)
+ return JavaInit_NewThreadFactoryUtil(javaObject, javaObject) }
+func JavaInit_NewThreadFactoryUtil(this *ThreadFactoryUtil, javaSelf any) *ThreadFactoryUtil {
+ThreadFactoryUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func ThreadFactoryUtil_GetInstance() *ThreadFactoryUtil {
-        return ThreadFactoryUtil_Instance
+ThreadFactoryUtil_EnsureInitialized()
+
+        return (*ThreadFactoryUtil_Instance_Access())
 }
 
 
 func (this *ThreadFactoryUtil) GetInstanceGameCanvasRunnable(runnable GameCanvasRunnableInterface) IThread {
+runnable = JavaDesktopDynamic(runnable)
+
         return this.GetInstanceType(runnable, runnable.GetType())
 }
 
 
 func (this *ThreadFactoryUtil) GetInstanceForRunnable(runnable IABRunnable) IThread {
+runnable = JavaDesktopDynamic(runnable)
+
         return this.GetInstanceType(runnable, runnable.GetType())
 }
 
@@ -79,17 +90,17 @@ func (this *ThreadFactoryUtil) GetInstanceType(runnable Runnable, type_ int) ITh
         if J2MEUtil_IsHTML() {
             if type_ == DemoCanvas_TYPE || type_ == AllBinaryGameCanvas_TYPE {
                 var demoGameSingleThreadStartRunnable *RunnableCanvasSingleThreadStartRunnable = NewRunnableCanvasSingleThreadStartRunnable(func() IRunnableCanvas { value := any(runnable); if value == nil { var zero IRunnableCanvas; return zero }; return value.(IRunnableCanvas) }()); _ = demoGameSingleThreadStartRunnable
-                PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ").Append(StringUtil_GetInstance().ToString(runnable))), this, commonStrings.CONSTRUCTOR)
+                PreLogUtil_Put(JavaDesktopString(NewStringMaker().Append("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ").Append(StringUtil_GetInstance().ToString(runnable))), this, commonStrings.CONSTRUCTOR)
                 var primaryThreadPool IThreadPool = PrimaryThreadPool_GetInstance(); _ = primaryThreadPool
                 primaryThreadPool.RunTask(demoGameSingleThreadStartRunnable)
             } else {
-                PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append("Using Pseudo Thread for Runnable under PlayN/HTML5: ").Append(StringUtil_GetInstance().ToString(runnable))), this, commonStrings.CONSTRUCTOR)
+                PreLogUtil_Put(JavaDesktopString(NewStringMaker().Append("Using Pseudo Thread for Runnable under PlayN/HTML5: ").Append(StringUtil_GetInstance().ToString(runnable))), this, commonStrings.CONSTRUCTOR)
                 var primaryThreadPool IThreadPool = PrimaryThreadPool_GetInstance(); _ = primaryThreadPool
                 primaryThreadPool.RunTask(runnable)
             }
         }
-        var thread IThread = NewThread(runnable, fmt.Sprint(runnable)); _ = thread
-        this.LogUtil.PutF(fmt.Sprint(thread), this, commonStrings.CONSTRUCTOR)
+        var thread IThread = NewThread(runnable, JavaDesktopString(runnable)); _ = thread
+        this.LogUtil.PutF(JavaDesktopString(thread), this, commonStrings.CONSTRUCTOR)
         return thread
 }
 
@@ -98,3 +109,10 @@ func (this *ThreadFactoryUtil) Start(thread IThread) {
         thread.Start()
 }
 
+var ThreadFactoryUtil_classInit JavaClassInit
+func ThreadFactoryUtil_EnsureInitialized() {
+ThreadFactoryUtil_classInit.Ensure(func() {
+ThreadFactoryUtil_Instance = NewThreadFactoryUtil()
+})
+}
+func ThreadFactoryUtil_Instance_Access() **ThreadFactoryUtil { ThreadFactoryUtil_EnsureInitialized(); return &ThreadFactoryUtil_Instance }

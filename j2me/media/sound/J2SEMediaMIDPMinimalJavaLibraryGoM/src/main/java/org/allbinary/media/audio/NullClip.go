@@ -47,10 +47,15 @@ type NullClip struct {
 
 // Implements Clip
 
-var NullClip_NULL_CONTROL *NullJ2SEControl = NewNullJ2SEControl(BooleanControl_Type.MUTE)
+var NullClip_NULL_CONTROL *NullJ2SEControl 
 
 func NewNullClip() *NullClip {
-    this := &NullClip{}
+javaObject := new(NullClip)
+ return JavaInit_NewNullClip(javaObject, javaObject) }
+func JavaInit_NewNullClip(this *NullClip, javaSelf any) *NullClip {
+NullClip_EnsureInitialized()
+
+    
     return this
 }
 
@@ -66,8 +71,8 @@ func (this *NullClip) Open(args ...any) {
             this.Open_1(Java_Arg[*AudioFormat](args[0]), Java_Arg[[]int8](args[1]), Java_Arg[int](args[2]), Java_Arg[int](args[3]))
             return
         }
-        if len(args) == 1 && Java_IsArg[IAudioInputStream](args[0], pass) {
-            this.Open_2(Java_Arg[IAudioInputStream](args[0]))
+        if len(args) == 1 && Java_IsArg[*AudioInputStream](args[0], pass) {
+            this.Open_2(Java_Arg[*AudioInputStream](args[0]))
             return
         }
         if len(args) == 0 {
@@ -80,7 +85,7 @@ func (this *NullClip) Open(args ...any) {
 
 
 // throws LineUnavailableException, IOException
-func (this *NullClip) Open_2(stream IAudioInputStream) {
+func (this *NullClip) Open_2(stream *AudioInputStream) {
 }
 
 
@@ -137,7 +142,7 @@ func (this *NullClip) IsActive() bool {
 
 
 func (this *NullClip) GetFormat() *AudioFormat {
-        return NullAudioFormat_NULL_AUDIO_FORMAT
+        return (*NullAudioFormat_NULL_AUDIO_FORMAT_Access())
 }
 
 
@@ -172,7 +177,7 @@ func (this *NullClip) GetLevel() float32 {
 
 
 func (this *NullClip) GetLineInfo() *DataLine_Info {
-        return NewDataLine_Info(reflect.TypeOf(this), NullAudioFormat_NULL_AUDIO_FORMAT)
+        return NewDataLine_Info(reflect.TypeOf(this), (*NullAudioFormat_NULL_AUDIO_FORMAT_Access()))
 }
 
 
@@ -201,7 +206,7 @@ func (this *NullClip) IsControlSupported(control *Type) bool {
 
 
 func (this *NullClip) GetControl(control *Type) ISampledControl {
-        return NullClip_NULL_CONTROL
+        return (*NullClip_NULL_CONTROL_Access())
 }
 
 
@@ -212,3 +217,10 @@ func (this *NullClip) AddLineListener(listener LineListener) {
 func (this *NullClip) RemoveLineListener(listener LineListener) {
 }
 
+var NullClip_classInit JavaClassInit
+func NullClip_EnsureInitialized() {
+NullClip_classInit.Ensure(func() {
+NullClip_NULL_CONTROL = NewNullJ2SEControl(BooleanControl_Type.MUTE)
+})
+}
+func NullClip_NULL_CONTROL_Access() **NullJ2SEControl { NullClip_EnsureInitialized(); return &NullClip_NULL_CONTROL }

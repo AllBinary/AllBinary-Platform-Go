@@ -51,13 +51,19 @@ type RandomPatrolAIFactory struct {
 
 
 func NewRandomPatrolAIFactory() *RandomPatrolAIFactory {
-    this := &RandomPatrolAIFactory{}
+javaObject := new(RandomPatrolAIFactory)
+ return JavaInit_NewRandomPatrolAIFactory(javaObject, javaObject) }
+func JavaInit_NewRandomPatrolAIFactory(this *RandomPatrolAIFactory, javaSelf any) *RandomPatrolAIFactory {
+    
     return this
 }
 
 
 // throws Exception
 func (this *RandomPatrolAIFactory) GetInstance(hashtable *ABHashtable[any, any], ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) ArtificialIntelligenceInterface {
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
         return NewRandomPatrolAI(hashtable, ownerLayerInterface, gameInput)
 }
-

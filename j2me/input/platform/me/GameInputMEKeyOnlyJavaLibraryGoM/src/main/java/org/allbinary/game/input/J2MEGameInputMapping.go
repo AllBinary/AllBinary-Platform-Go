@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type J2MEGameInputMapping struct {
+javaDesktopSelf any
+
     PersistentInputMapping
 }
 
@@ -62,25 +64,34 @@ func (this *J2MEGameInputMapping) J2MEGameInputMapping_() *J2MEGameInputMapping 
 
 
 func NewJ2MEGameInputMapping() *J2MEGameInputMapping {
-    this := &J2MEGameInputMapping{}
-        this.PersistentInputMapping = *NewPersistentInputMapping(GamePersistanceStrings_GetInstance().SAVED_INPUT_CONFIGURATION_RECORD_ID)
+javaObject := new(J2MEGameInputMapping)
+ return JavaInit_NewJ2MEGameInputMapping(javaObject, javaObject) }
+func JavaInit_NewJ2MEGameInputMapping(this *J2MEGameInputMapping, javaSelf any) *J2MEGameInputMapping {
+this.javaDesktopSelf = javaSelf
+
+    
+        JavaInit_NewPersistentInputMapping(&this.PersistentInputMapping, javaSelf, GamePersistanceStrings_GetInstance().SAVED_INPUT_CONFIGURATION_RECORD_ID)
     return this
 }
 
 
 // throws Exception
 func (this *J2MEGameInputMapping) Init(abeClientInformation AbeClientInformationInterface) {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
         this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.INIT)
         J2MEKeyFactory_GetInstance().Init()
         this.PersistentInputMapping.Init(abeClientInformation)
         if this.GetTotalMapped() == 0 || this.IsDefaultNew() {
-            this.GetInputMapping().AddMapping(this.GetDefault())
+            this.GetInputMapping().AddMapping(JavaDesktopDynamic[IPersistentInputMapping](this).GetDefault())
             this.Save(abeClientInformation)
         }
 }
 
 
 func (this *J2MEGameInputMapping) IsDelete(input IInput) bool {
+input = JavaDesktopDynamic(input)
+
         if input == GameKeyFactory_GetInstance().GAME_D {
             return true
         } else {
@@ -91,6 +102,11 @@ func (this *J2MEGameInputMapping) IsDelete(input IInput) bool {
 
 
 func (this *J2MEGameInputMapping) IsSystemInput(input IInput) bool {
+input = JavaDesktopDynamic(input)
+
         return false
 }
 
+
+func (this *J2MEGameInputMapping) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *J2MEGameInputMapping) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

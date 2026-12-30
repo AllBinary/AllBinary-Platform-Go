@@ -54,7 +54,7 @@ type OpenGLConfiguration struct {
     VersionSelector *OpenGLFeature
 }
 
-var OpenGLConfiguration_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var OpenGLConfiguration_Instance any 
 
 func (this *OpenGLConfiguration) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -70,15 +70,22 @@ func (this *OpenGLConfiguration) initFields() {
 
 
 func OpenGLConfiguration_GetInstance() *OpenGLConfiguration {
-        if OpenGLConfiguration_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            OpenGLConfiguration_Instance = NewOpenGLConfiguration()
+OpenGLConfiguration_EnsureInitialized()
+
+        if (*OpenGLConfiguration_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*OpenGLConfiguration_Instance_Access()) = NewOpenGLConfiguration()
         }
-        return func() *OpenGLConfiguration { value := any(OpenGLConfiguration_Instance); if value == nil { var zero *OpenGLConfiguration; return zero }; return value.(*OpenGLConfiguration) }()
+        return func() *OpenGLConfiguration { value := any((*OpenGLConfiguration_Instance_Access())); if value == nil { var zero *OpenGLConfiguration; return zero }; return value.(*OpenGLConfiguration) }()
 }
 
 
 func NewOpenGLConfiguration() *OpenGLConfiguration {
-    this := &OpenGLConfiguration{}
+javaObject := new(OpenGLConfiguration)
+ return JavaInit_NewOpenGLConfiguration(javaObject, javaObject) }
+func JavaInit_NewOpenGLConfiguration(this *OpenGLConfiguration, javaSelf any) *OpenGLConfiguration {
+OpenGLConfiguration_EnsureInitialized()
+
+    
     this.initFields()
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -113,7 +120,7 @@ func (this *OpenGLConfiguration) Read() {
         } else if openGLValue == 1 {
             this.SetOpenGL(true)
         } else {
-            panic(errors.New(fmt.Sprint("Invalid OpenGL Setting")))
+            panic(errors.New(JavaDesktopString("Invalid OpenGL Setting")))
         }
         var version string = dataInputStream.ReadUTF(); _ = version
         if this.TsUtil.CompareTo(version, openGLFeatureFactory.OPENGL_AUTO_SELECT.GetName()) == 0 {
@@ -121,7 +128,7 @@ func (this *OpenGLConfiguration) Read() {
         } else if this.TsUtil.CompareTo(version, openGLFeatureFactory.OPENGL_MINIMUM.GetName()) == 0 {
             this.SetVersionSelector(openGLFeatureFactory.OPENGL_MINIMUM)
         } else {
-            panic(errors.New(fmt.Sprint("OpenGLConfiguration: Error reading version selector: " + version)))
+            panic(errors.New(JavaDesktopString("OpenGLConfiguration: Error reading version selector: " + version)))
         }
         var type_ string = dataInputStream.ReadUTF(); _ = type_
         if this.TsUtil.CompareTo(type_, openGLFeatureFactory.OPENGL_AS_GAME_THREAD.GetName()) == 0 {
@@ -129,7 +136,7 @@ func (this *OpenGLConfiguration) Read() {
         } else if this.TsUtil.CompareTo(type_, openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS.GetName()) == 0 {
             this.SetType(openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)
         } else {
-            panic(errors.New(fmt.Sprint("OpenGLConfiguration: Error reading image color")))
+            panic(errors.New(JavaDesktopString("OpenGLConfiguration: Error reading image color")))
         }
         var imageColor string = dataInputStream.ReadUTF(); _ = imageColor
         if this.TsUtil.CompareTo(imageColor, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444.GetName()) == 0 {
@@ -139,7 +146,7 @@ func (this *OpenGLConfiguration) Read() {
         } else if this.TsUtil.CompareTo(imageColor, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444.GetName()) == 0 {
             this.SetImageColor(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)
         } else {
-            panic(errors.New(fmt.Sprint("OpenGLConfiguration: Error reading image color: " + imageColor)))
+            panic(errors.New(JavaDesktopString("OpenGLConfiguration: Error reading image color: " + imageColor)))
         }
         var color string = dataInputStream.ReadUTF(); _ = color
         if this.TsUtil.CompareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444.GetName()) == 0 {
@@ -149,7 +156,7 @@ func (this *OpenGLConfiguration) Read() {
         } else if this.TsUtil.CompareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888.GetName()) == 0 {
             this.SetColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888)
         } else {
-            panic(errors.New(fmt.Sprint("OpenGLConfiguration: Error reading color: " + color)))
+            panic(errors.New(JavaDesktopString("OpenGLConfiguration: Error reading color: " + color)))
         }
         PreLogUtil_Put("Read Configuration: " + this.ToString(), this, "read")
 }
@@ -157,7 +164,7 @@ func (this *OpenGLConfiguration) Read() {
 
 // throws Exception
 func (this *OpenGLConfiguration) Write() {
-        var closeable Closeable = NullCloseable_NULL_CLOSEABLE; _ = closeable
+        var closeable Closeable = (*NullCloseable_NULL_CLOSEABLE_Access()); _ = closeable
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -199,13 +206,13 @@ func (this *OpenGLConfiguration) Init() {
                     if !features.IsDefault(OpenGLFeatureFactory_GetInstance().OPENGL) {
                         this.LogUtil.PutF("Turning on OpenGL as Default", this, this.CommonStrings.INIT)
                         features.AddDefault(OpenGLFeatureFactory_GetInstance().OPENGL)
-                        this.LogUtil.PutF("Using OpenGL Type Feature: " + fmt.Sprint(this.GetType()), this, this.CommonStrings.INIT)
+                        this.LogUtil.PutF("Using OpenGL Type Feature: " + JavaDesktopString(this.GetType()), this, this.CommonStrings.INIT)
                         features.AddDefault(this.GetType())
-                        this.LogUtil.PutF("Using OpenGL ImageColor Feature: " + fmt.Sprint(this.GetImageColor()), this, this.CommonStrings.INIT)
+                        this.LogUtil.PutF("Using OpenGL ImageColor Feature: " + JavaDesktopString(this.GetImageColor()), this, this.CommonStrings.INIT)
                         features.AddDefault(this.GetImageColor())
-                        this.LogUtil.PutF("Using OpenGL Color Feature: " + fmt.Sprint(this.GetColor()), this, this.CommonStrings.INIT)
+                        this.LogUtil.PutF("Using OpenGL Color Feature: " + JavaDesktopString(this.GetColor()), this, this.CommonStrings.INIT)
                         features.AddDefault(this.GetColor())
-                        this.LogUtil.PutF("Using OpenGL Version Selector Feature: " + fmt.Sprint(this.GetVersionSelector()), this, this.CommonStrings.INIT)
+                        this.LogUtil.PutF("Using OpenGL Version Selector Feature: " + JavaDesktopString(this.GetVersionSelector()), this, this.CommonStrings.INIT)
                         features.AddDefault(this.GetVersionSelector())
                     }
                 } else {
@@ -225,6 +232,8 @@ func (this *OpenGLConfiguration) Init() {
 
 // throws Exception
 func (this *OpenGLConfiguration) Update(gameFeature IFeature, colorLocked bool) {
+gameFeature = JavaDesktopDynamic(gameFeature)
+
         var features *Features = Features_GetInstance(); _ = features
         var openGLFeatureFactory *OpenGLFeatureFactory = OpenGLFeatureFactory_GetInstance(); _ = openGLFeatureFactory
         var modified bool = false; _ = modified
@@ -349,10 +358,18 @@ func (this *OpenGLConfiguration) ToString() string {
         stringBuffer.Append(stringUtil.ToString(this.GetImageColor()))
         stringBuffer.Append(" Color: ")
         stringBuffer.Append(stringUtil.ToString(this.GetColor()))
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *OpenGLConfiguration) String() string {
     return this.ToString()
 }
 
+
+var OpenGLConfiguration_classInit JavaClassInit
+func OpenGLConfiguration_EnsureInitialized() {
+OpenGLConfiguration_classInit.Ensure(func() {
+OpenGLConfiguration_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func OpenGLConfiguration_Instance_Access() *any { OpenGLConfiguration_EnsureInitialized(); return &OpenGLConfiguration_Instance }

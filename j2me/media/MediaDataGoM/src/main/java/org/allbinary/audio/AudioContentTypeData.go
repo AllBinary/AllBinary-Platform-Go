@@ -53,7 +53,10 @@ func (this *AudioContentTypeData) initFields() {
 
 
 func NewAudioContentTypeData(name string) *AudioContentTypeData {
-    this := &AudioContentTypeData{}
+javaObject := new(AudioContentTypeData)
+ return JavaInit_NewAudioContentTypeData(javaObject, javaObject, name) }
+func JavaInit_NewAudioContentTypeData(this *AudioContentTypeData, javaSelf any, name string) *AudioContentTypeData {
+    
     this.initFields()
         this.Name = name
     return this
@@ -63,4 +66,3 @@ func NewAudioContentTypeData(name string) *AudioContentTypeData {
 func (this *AudioContentTypeData) GetName() string {
         return this.Name
 }
-

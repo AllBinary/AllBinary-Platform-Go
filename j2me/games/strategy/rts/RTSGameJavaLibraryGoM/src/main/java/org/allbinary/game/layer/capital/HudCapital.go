@@ -14,7 +14,8 @@
  */
 // Generated Code Do Not Modify
 
-package allbinary
+package ag
+// GoLazyPackageConverter: moved to the ag Go package (uses ag classes)
 
 import (
     "errors"
@@ -28,7 +29,7 @@ import (
     "strings"
     "time"
     "unicode"
-    . "org/allbinary/game/ag"
+    . "org/allbinary"
 )
 
 var _ = errors.New
@@ -42,6 +43,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
+var _ = Java_Equals
 
 type HudCapital struct {
     Capital
@@ -55,8 +57,15 @@ func (this *HudCapital) initFields() {
 
 
 func NewHudCapital(moneyGraphic INumberStringHud) *HudCapital {
-    this := &HudCapital{}
-    this.Capital = *NewCapital()
+moneyGraphic = JavaDesktopDynamic(moneyGraphic)
+
+javaObject := new(HudCapital)
+ return JavaInit_NewHudCapital(javaObject, javaObject, moneyGraphic) }
+func JavaInit_NewHudCapital(this *HudCapital, javaSelf any, moneyGraphic INumberStringHud) *HudCapital {
+moneyGraphic = JavaDesktopDynamic(moneyGraphic)
+
+    
+    JavaInit_NewCapital(&this.Capital, javaSelf)
     this.initFields()
         this.CapitalGraphic = moneyGraphic
     return this
@@ -78,4 +87,3 @@ func (this *HudCapital) AddMoney(points int) {
         this.Capital.AddMoney(points)
         this.CapitalGraphic.Add(points)
 }
-

@@ -48,7 +48,7 @@ type BasicArrayListUtil struct {
     ImmutableInstance IBasicArrayList
 }
 
-var BasicArrayListUtil_Instance *BasicArrayListUtil = NewBasicArrayListUtil()
+var BasicArrayListUtil_Instance *BasicArrayListUtil 
 
 func (this *BasicArrayListUtil) initFields() {
     this.NULL_ARRAY_OF_ARRAY = func() [][]IBasicArrayList { array := make([][]IBasicArrayList, 0); for index := range array { array[index] = make([]IBasicArrayList, 0) }; return array }()
@@ -57,29 +57,42 @@ func (this *BasicArrayListUtil) initFields() {
 }
 
 func NewBasicArrayListUtil() *BasicArrayListUtil {
-    this := &BasicArrayListUtil{}
+javaObject := new(BasicArrayListUtil)
+ return JavaInit_NewBasicArrayListUtil(javaObject, javaObject) }
+func JavaInit_NewBasicArrayListUtil(this *BasicArrayListUtil, javaSelf any) *BasicArrayListUtil {
+BasicArrayListUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func BasicArrayListUtil_GetInstance() *BasicArrayListUtil {
-        return BasicArrayListUtil_Instance
+BasicArrayListUtil_EnsureInitialized()
+
+        return (*BasicArrayListUtil_Instance_Access())
 }
 
 
 func (this *BasicArrayListUtil) GetRandom(list IBasicArrayList) any {
+list = JavaDesktopDynamic(list)
+
         var i_random int = this.GetRandomIndex(list); _ = i_random
         return list.BasicArrayList_().ObjectArray[i_random]
 }
 
 
 func (this *BasicArrayListUtil) GetRandomIndex(list IBasicArrayList) int {
+list = JavaDesktopDynamic(list)
+
         return this.MyRandomFactory.GetAbsoluteNextInt(list.Size())
 }
 
 
 func (this *BasicArrayListUtil) Reverse(list IBasicArrayList) {
+list = JavaDesktopDynamic(list)
+
         var lastMinusOneIndex int = list.Size() - 2; _ = lastMinusOneIndex
         var temp any; _ = temp
         var size int = lastMinusOneIndex / 2; _ = size
@@ -94,6 +107,8 @@ func (this *BasicArrayListUtil) Reverse(list IBasicArrayList) {
 
 
 func (this *BasicArrayListUtil) Log(list IBasicArrayList) string {
+list = JavaDesktopDynamic(list)
+
         var S_LABEL string = " s: "; _ = S_LABEL
         var size int = list.Size(); _ = size
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
@@ -104,7 +119,7 @@ func (this *BasicArrayListUtil) Log(list IBasicArrayList) string {
             stringBuffer.Append(S_LABEL)
             stringBuffer.Appendint(usedList.Size())
         }
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 
@@ -114,6 +129,8 @@ func (this *BasicArrayListUtil) GetImmutableInstance() IBasicArrayList {
 
 
 func BasicArrayListUtil_Main(args []string) {
+BasicArrayListUtil_EnsureInitialized()
+
         var commonPhoneStrings *CommonPhoneStrings = CommonPhoneStrings_GetInstance(); _ = commonPhoneStrings
         var list IBasicArrayList = NewBasicArrayListD(); _ = list
         list.Add(commonPhoneStrings.ONE)
@@ -126,6 +143,14 @@ func BasicArrayListUtil_Main(args []string) {
         list.Add(commonPhoneStrings.EIGHT)
         list.Add(commonPhoneStrings.NINE)
         BasicArrayListUtil_GetInstance().Reverse(list)
-        fmt.Println(fmt.Sprint(list))
+        fmt.Println(JavaDesktopString(list))
 }
 
+
+var BasicArrayListUtil_classInit JavaClassInit
+func BasicArrayListUtil_EnsureInitialized() {
+BasicArrayListUtil_classInit.Ensure(func() {
+BasicArrayListUtil_Instance = NewBasicArrayListUtil()
+})
+}
+func BasicArrayListUtil_Instance_Access() **BasicArrayListUtil { BasicArrayListUtil_EnsureInitialized(); return &BasicArrayListUtil_Instance }

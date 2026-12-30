@@ -56,7 +56,7 @@ type NullUtil struct {
     NULL_FLOAT_ARRAY []float32
 }
 
-var NullUtil_Instance *NullUtil = NewNullUtil()
+var NullUtil_Instance *NullUtil 
 
 func (this *NullUtil) initFields() {
     this.NULL_OBJECT = new(struct{})
@@ -72,13 +72,28 @@ func (this *NullUtil) initFields() {
 }
 
 func NewNullUtil() *NullUtil {
-    this := &NullUtil{}
+javaObject := new(NullUtil)
+ return JavaInit_NewNullUtil(javaObject, javaObject) }
+func JavaInit_NewNullUtil(this *NullUtil, javaSelf any) *NullUtil {
+NullUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func NullUtil_GetInstance() *NullUtil {
-        return NullUtil_Instance
+NullUtil_EnsureInitialized()
+
+        return (*NullUtil_Instance_Access())
 }
 
+
+var NullUtil_classInit JavaClassInit
+func NullUtil_EnsureInitialized() {
+NullUtil_classInit.Ensure(func() {
+NullUtil_Instance = NewNullUtil()
+})
+}
+func NullUtil_Instance_Access() **NullUtil { NullUtil_EnsureInitialized(); return &NullUtil_Instance }

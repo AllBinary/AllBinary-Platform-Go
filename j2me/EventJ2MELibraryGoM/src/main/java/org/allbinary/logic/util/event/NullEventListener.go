@@ -47,14 +47,29 @@ type NullEventListener struct {
 
 // Implements EventListenerInterface
 
-var NullEventListener_NULL_EVENT_LISTENER *NullEventListener = NewNullEventListener()
+var NullEventListener_NULL_EVENT_LISTENER *NullEventListener 
 
 func NewNullEventListener() *NullEventListener {
-    this := &NullEventListener{}
+javaObject := new(NullEventListener)
+ return JavaInit_NewNullEventListener(javaObject, javaObject) }
+func JavaInit_NewNullEventListener(this *NullEventListener, javaSelf any) *NullEventListener {
+NullEventListener_EnsureInitialized()
+
+    
     return this
 }
 
 
 func (this *NullEventListener) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
 }
 
+
+var NullEventListener_classInit JavaClassInit
+func NullEventListener_EnsureInitialized() {
+NullEventListener_classInit.Ensure(func() {
+NullEventListener_NULL_EVENT_LISTENER = NewNullEventListener()
+})
+}
+func NullEventListener_NULL_EVENT_LISTENER_Access() **NullEventListener { NullEventListener_EnsureInitialized(); return &NullEventListener_NULL_EVENT_LISTENER }

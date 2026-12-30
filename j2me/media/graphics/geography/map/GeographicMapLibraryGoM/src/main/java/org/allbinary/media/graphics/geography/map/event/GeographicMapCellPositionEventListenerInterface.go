@@ -48,4 +48,3 @@ type GeographicMapCellPositionEventListenerInterface interface {
     OnRemoveGeographicMapCellPositionEvent(geographicMapCellPositionEvent *GeographicMapCellPositionEvent)
 }
 
-

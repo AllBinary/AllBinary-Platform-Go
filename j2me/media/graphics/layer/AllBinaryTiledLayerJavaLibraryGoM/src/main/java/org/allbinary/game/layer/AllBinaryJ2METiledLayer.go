@@ -58,8 +58,11 @@ func (this *AllBinaryJ2METiledLayer) initFields() {
 
 
 func NewAllBinaryJ2METiledLayer(dataId int, tiledLayer *TiledLayer, mapTwoDArray [][]int, debugColor int) *AllBinaryJ2METiledLayer {
-    this := &AllBinaryJ2METiledLayer{}
-        this.AllBinaryTiledLayer = *NewAllBinaryTiledLayer(dataId, tiledLayer.GetWidth(), tiledLayer.GetHeight(), tiledLayer.GetCellWidth(), tiledLayer.GetCellHeight())
+javaObject := new(AllBinaryJ2METiledLayer)
+ return JavaInit_NewAllBinaryJ2METiledLayer(javaObject, javaObject, dataId, tiledLayer, mapTwoDArray, debugColor) }
+func JavaInit_NewAllBinaryJ2METiledLayer(this *AllBinaryJ2METiledLayer, javaSelf any, dataId int, tiledLayer *TiledLayer, mapTwoDArray [][]int, debugColor int) *AllBinaryJ2METiledLayer {
+    
+        JavaInit_NewAllBinaryTiledLayer(&this.AllBinaryTiledLayer, javaSelf, dataId, tiledLayer.GetWidth(), tiledLayer.GetHeight(), tiledLayer.GetCellWidth(), tiledLayer.GetCellHeight())
         this.initFields()
         this.TiledLayerP = tiledLayer
         this.DebugColor = debugColor
@@ -69,11 +72,15 @@ func NewAllBinaryJ2METiledLayer(dataId int, tiledLayer *TiledLayer, mapTwoDArray
 
 
 func (this *AllBinaryJ2METiledLayer) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.TiledLayerP.Paint(graphics)
 }
 
 
 func (this *AllBinaryJ2METiledLayer) PaintDebug(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var font IFont = graphics.GetFont(); _ = font
         graphics.SetFont(this.Font2)
         graphics.SetColor(this.DebugColor)
@@ -101,7 +108,7 @@ func (this *AllBinaryJ2METiledLayer) PaintDebug(graphics IGraphics) {
                 }
                 tile--
                 stringMaker.Delete(0, stringMaker.Length())
-                graphics.DrawString(fmt.Sprint(stringMaker.Appendint(columnIndex).Append(commonSeps.COMMA).Appendint(rowIndex).Append(commonSeps.COLON).Appendint(tile)), x + 5, y + 10, 0)
+                graphics.DrawString(JavaDesktopString(stringMaker.Appendint(columnIndex).Append(commonSeps.COMMA).Appendint(rowIndex).Append(commonSeps.COLON).Appendint(tile)), x + 5, y + 10, 0)
             }
         }
         graphics.SetFont(font)
@@ -158,4 +165,3 @@ func (this *AllBinaryJ2METiledLayer) SetCell(col int, row int, index int) {
 func (this *AllBinaryJ2METiledLayer) GetAnimatedTile(animationTileIndex int) int {
         return this.TiledLayerP.GetAnimatedTile(animationTileIndex)
 }
-

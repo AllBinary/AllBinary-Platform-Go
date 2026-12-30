@@ -45,6 +45,8 @@ var _ = unicode.IsDigit
 var _ = Java_Equals
 
 type SequenceAI struct {
+javaDesktopSelf any
+
     ArrayAI
     Index int
 }
@@ -74,8 +76,21 @@ func (this *SequenceAI) initFields() {
 
 
 func NewSequenceAI(artificialIntelligenceInterfaceArray []ArtificialIntelligenceInterface, ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *SequenceAI {
-    this := &SequenceAI{}
-        this.ArrayAI = *NewArrayAI(artificialIntelligenceInterfaceArray, ownerLayerInterface, gameInput)
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+javaObject := new(SequenceAI)
+ return JavaInit_NewSequenceAI(javaObject, javaObject, artificialIntelligenceInterfaceArray, ownerLayerInterface, gameInput) }
+func JavaInit_NewSequenceAI(this *SequenceAI, javaSelf any, artificialIntelligenceInterfaceArray []ArtificialIntelligenceInterface, ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *SequenceAI {
+this.javaDesktopSelf = javaSelf
+
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+    
+        JavaInit_NewArrayAI(&this.ArrayAI, javaSelf, artificialIntelligenceInterfaceArray, ownerLayerInterface, gameInput)
         this.initFields()
     return this
 }
@@ -83,6 +98,8 @@ func NewSequenceAI(artificialIntelligenceInterfaceArray []ArtificialIntelligence
 
 // throws Exception
 func (this *SequenceAI) ProcessAI(allBinaryLayerManager IAllBinaryLayerManager) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
         this.GetArtificialIntelligenceInterface()[this.Index].ProcessAI(allBinaryLayerManager)
 }
 
@@ -122,10 +139,12 @@ func (this *SequenceAI) ToString() string {
         stringBuffer.Append(this.ArrayAI.ToString())
         stringBuffer.Append(" Selected AI: ")
         stringBuffer.Append(StringUtil_GetInstance().ToString(this.GetSelectedArtificialIntelligenceInterface()))
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *SequenceAI) String() string {
     return this.ToString()
 }
 
+func (this *SequenceAI) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *SequenceAI) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

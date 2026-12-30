@@ -58,8 +58,15 @@ func (this *CompoundIndexedAnimation) initFields() {
 
 
 func NewCompoundIndexedAnimation(animationInterfaceArray []IAnimation, animationBehavior IAnimationBehavior) *CompoundIndexedAnimation {
-    this := &CompoundIndexedAnimation{}
-        this.IndexedAnimation = *NewIndexedAnimation(animationBehavior)
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(CompoundIndexedAnimation)
+ return JavaInit_NewCompoundIndexedAnimation(javaObject, javaObject, animationInterfaceArray, animationBehavior) }
+func JavaInit_NewCompoundIndexedAnimation(this *CompoundIndexedAnimation, javaSelf any, animationInterfaceArray []IAnimation, animationBehavior IAnimationBehavior) *CompoundIndexedAnimation {
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewIndexedAnimation(&this.IndexedAnimation, javaSelf, animationBehavior)
         this.initFields()
         this.AnimationInterfaceArray = animationInterfaceArray
         this.CircularIndexUtil = CircularIndexUtil_CreateInstance(len(this.AnimationInterfaceArray))
@@ -107,11 +114,15 @@ func (this *CompoundIndexedAnimation) NextFrame() {
 
 
 func (this *CompoundIndexedAnimation) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.AnimationInterfaceArray[this.CircularIndexUtil.GetIndex()].PaintXY(graphics, x, y)
 }
 
 
 func (this *CompoundIndexedAnimation) PaintThreedXYZ(graphics IGraphics, x int, y int, z int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.AnimationInterfaceArray[this.CircularIndexUtil.GetIndex()].PaintThreedXYZ(graphics, x, y, z)
 }
 
@@ -154,6 +165,8 @@ func (this *CompoundIndexedAnimation) SetAnimationInterfaceArray(animationInterf
 
 // throws Exception
 func (this *CompoundIndexedAnimation) Set(gl GL) {
+gl = JavaDesktopDynamic(gl)
+
         for index := int(len(this.AnimationInterfaceArray)); Java_PreDecrement(&index) >= 0;  {
             this.AnimationInterfaceArray[index].Set(gl)
         }

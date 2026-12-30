@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ShaderComposite struct {
+javaDesktopSelf any
+
     DisableProgramShaderOpenGLProcessor IOpenGLProcessor
     RequiresOpenGLVersion string
     ShaderArray []*Shader
@@ -107,7 +109,32 @@ func (this *ShaderComposite) initFields() {
 
 
 func NewShaderComposite(requiresOpenGLVersion string, shaderArray []*Shader, compositeShaderUpdater ICompositeShaderUpdater, shaderInitializer IShaderInitializer, modelViewProjection *ModelViewProjection, colorOpenGLProcessor IOpenGLProcessor, vertexOpenGLProcessor IOpenGLProcessor, disableProgramShaderOpenGLProcessor IOpenGLProcessor) *ShaderComposite {
-    this := &ShaderComposite{}
+compositeShaderUpdater = JavaDesktopDynamic(compositeShaderUpdater)
+
+shaderInitializer = JavaDesktopDynamic(shaderInitializer)
+
+colorOpenGLProcessor = JavaDesktopDynamic(colorOpenGLProcessor)
+
+vertexOpenGLProcessor = JavaDesktopDynamic(vertexOpenGLProcessor)
+
+disableProgramShaderOpenGLProcessor = JavaDesktopDynamic(disableProgramShaderOpenGLProcessor)
+
+javaObject := new(ShaderComposite)
+ return JavaInit_NewShaderComposite(javaObject, javaObject, requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor) }
+func JavaInit_NewShaderComposite(this *ShaderComposite, javaSelf any, requiresOpenGLVersion string, shaderArray []*Shader, compositeShaderUpdater ICompositeShaderUpdater, shaderInitializer IShaderInitializer, modelViewProjection *ModelViewProjection, colorOpenGLProcessor IOpenGLProcessor, vertexOpenGLProcessor IOpenGLProcessor, disableProgramShaderOpenGLProcessor IOpenGLProcessor) *ShaderComposite {
+this.javaDesktopSelf = javaSelf
+
+compositeShaderUpdater = JavaDesktopDynamic(compositeShaderUpdater)
+
+shaderInitializer = JavaDesktopDynamic(shaderInitializer)
+
+colorOpenGLProcessor = JavaDesktopDynamic(colorOpenGLProcessor)
+
+vertexOpenGLProcessor = JavaDesktopDynamic(vertexOpenGLProcessor)
+
+disableProgramShaderOpenGLProcessor = JavaDesktopDynamic(disableProgramShaderOpenGLProcessor)
+
+    
     this.initFields()
         this.RequiresOpenGLVersion = requiresOpenGLVersion
         this.ShaderArray = shaderArray
@@ -122,6 +149,11 @@ func NewShaderComposite(requiresOpenGLVersion string, shaderArray []*Shader, com
 
 
 func (this *ShaderComposite) Init(gl GL10) {
+gl = JavaDesktopDynamic(gl)
+
         this.ProgramHandle = this.ShaderInitializer.Init(gl, this.ShaderArray, StringUtil_GetInstance().GetArrayInstance())
 }
 
+
+func (this *ShaderComposite) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ShaderComposite) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -46,7 +46,7 @@ type BasicTerrainInfo struct {
     Angle IAngle
 }
 
-var BasicTerrainInfo_NULL_BASIC_TERRAIN_INFO *BasicTerrainInfo = NewBasicTerrainInfo(AngleFactory_GetInstance().NOT_ANGLE)
+var BasicTerrainInfo_NULL_BASIC_TERRAIN_INFO *BasicTerrainInfo 
 
 func (this *BasicTerrainInfo) initFields() {
     
@@ -54,7 +54,16 @@ func (this *BasicTerrainInfo) initFields() {
 
 
 func NewBasicTerrainInfo(angle IAngle) *BasicTerrainInfo {
-    this := &BasicTerrainInfo{}
+angle = JavaDesktopDynamic(angle)
+
+javaObject := new(BasicTerrainInfo)
+ return JavaInit_NewBasicTerrainInfo(javaObject, javaObject, angle) }
+func JavaInit_NewBasicTerrainInfo(this *BasicTerrainInfo, javaSelf any, angle IAngle) *BasicTerrainInfo {
+angle = JavaDesktopDynamic(angle)
+
+BasicTerrainInfo_EnsureInitialized()
+
+    
     this.initFields()
         this.Angle = angle
     return this
@@ -67,6 +76,15 @@ func (this *BasicTerrainInfo) GetAngle() IAngle {
 
 
 func (this *BasicTerrainInfo) SetAngle(angle IAngle) {
+angle = JavaDesktopDynamic(angle)
+
         this.Angle = angle
 }
 
+var BasicTerrainInfo_classInit JavaClassInit
+func BasicTerrainInfo_EnsureInitialized() {
+BasicTerrainInfo_classInit.Ensure(func() {
+BasicTerrainInfo_NULL_BASIC_TERRAIN_INFO = NewBasicTerrainInfo(AngleFactory_GetInstance().NOT_ANGLE)
+})
+}
+func BasicTerrainInfo_NULL_BASIC_TERRAIN_INFO_Access() **BasicTerrainInfo { BasicTerrainInfo_EnsureInitialized(); return &BasicTerrainInfo_NULL_BASIC_TERRAIN_INFO }

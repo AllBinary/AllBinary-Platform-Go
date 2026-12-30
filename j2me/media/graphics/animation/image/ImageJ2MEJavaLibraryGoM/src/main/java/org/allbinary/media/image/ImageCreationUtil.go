@@ -45,16 +45,23 @@ var _ = unicode.IsDigit
 type ImageCreationUtil struct {
 }
 
-var ImageCreationUtil_Instance *ImageCreationUtil = NewImageCreationUtil()
+var ImageCreationUtil_Instance *ImageCreationUtil 
 
 
 func ImageCreationUtil_GetInstance() *ImageCreationUtil {
-        return ImageCreationUtil_Instance
+ImageCreationUtil_EnsureInitialized()
+
+        return (*ImageCreationUtil_Instance_Access())
 }
 
 
 func NewImageCreationUtil() *ImageCreationUtil {
-    this := &ImageCreationUtil{}
+javaObject := new(ImageCreationUtil)
+ return JavaInit_NewImageCreationUtil(javaObject, javaObject) }
+func JavaInit_NewImageCreationUtil(this *ImageCreationUtil, javaSelf any) *ImageCreationUtil {
+ImageCreationUtil_EnsureInitialized()
+
+    
     return this
 }
 
@@ -72,3 +79,11 @@ func (this *ImageCreationUtil) CreateImage(width int, height int, maxScaleX floa
         return image
 }
 
+
+var ImageCreationUtil_classInit JavaClassInit
+func ImageCreationUtil_EnsureInitialized() {
+ImageCreationUtil_classInit.Ensure(func() {
+ImageCreationUtil_Instance = NewImageCreationUtil()
+})
+}
+func ImageCreationUtil_Instance_Access() **ImageCreationUtil { ImageCreationUtil_EnsureInitialized(); return &ImageCreationUtil_Instance }

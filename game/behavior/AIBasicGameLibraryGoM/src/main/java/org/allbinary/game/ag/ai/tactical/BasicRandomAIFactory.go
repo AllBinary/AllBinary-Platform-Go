@@ -51,18 +51,24 @@ type BasicRandomAIFactory struct {
 
 
 func NewBasicRandomAIFactory() *BasicRandomAIFactory {
-    this := &BasicRandomAIFactory{}
+javaObject := new(BasicRandomAIFactory)
+ return JavaInit_NewBasicRandomAIFactory(javaObject, javaObject) }
+func JavaInit_NewBasicRandomAIFactory(this *BasicRandomAIFactory, javaSelf any) *BasicRandomAIFactory {
+    
     return this
 }
 
 
 // throws Exception
 func (this *BasicRandomAIFactory) GetInstance(hashtable *ABHashtable[any, any], ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) ArtificialIntelligenceInterface {
-        var visitor IVisitor = func() IVisitor { value := any(hashtable.Get(func() any { value := any(BasicAI_AI_VISITOR); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero IVisitor; return zero }; return value.(IVisitor) }(); _ = visitor
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+        var visitor IVisitor = func() IVisitor { value := any(hashtable.Get(func() any { value := any((*BasicAI_AI_VISITOR_Access())); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero IVisitor; return zero }; return value.(IVisitor) }(); _ = visitor
         if visitor == nil {
-            panic(errors.New(fmt.Sprint("No Visitor Provided")))
+            panic(errors.New(JavaDesktopString("No Visitor Provided")))
         }
-        var inputProbability *InputProbability = func() *InputProbability { value := any(hashtable.Get(func() any { value := any(InputProbability_INPUT_PROBABILITY); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero *InputProbability; return zero }; return value.(*InputProbability) }(); _ = inputProbability
+        var inputProbability *InputProbability = func() *InputProbability { value := any(hashtable.Get(func() any { value := any((*InputProbability_INPUT_PROBABILITY_Access())); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero *InputProbability; return zero }; return value.(*InputProbability) }(); _ = inputProbability
         return NewBasicRandomAI(ownerLayerInterface, gameInput, inputProbability, visitor)
 }
-

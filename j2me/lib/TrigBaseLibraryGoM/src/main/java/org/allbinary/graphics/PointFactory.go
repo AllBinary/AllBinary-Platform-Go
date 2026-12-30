@@ -46,7 +46,7 @@ type PointFactory struct {
     ZERO_ZERO IGPoint
 }
 
-var PointFactory_Instance *PointFactory = NewPointFactory()
+var PointFactory_Instance *PointFactory 
 
 func (this *PointFactory) initFields() {
     this.ZERO_ZERO = this.CreateXYZ(0, 0, 0)
@@ -54,7 +54,9 @@ func (this *PointFactory) initFields() {
 
 
 func PointFactory_GetInstance() *PointFactory {
-        return PointFactory_Instance
+PointFactory_EnsureInitialized()
+
+        return (*PointFactory_Instance_Access())
 }
 
 
@@ -63,7 +65,12 @@ func (this *PointFactory) Init() {
 
 
 func NewPointFactory() *PointFactory {
-    this := &PointFactory{}
+javaObject := new(PointFactory)
+ return JavaInit_NewPointFactory(javaObject, javaObject) }
+func JavaInit_NewPointFactory(this *PointFactory, javaSelf any) *PointFactory {
+PointFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -78,3 +85,11 @@ func (this *PointFactory) CreateXYZ(x int, y int, z int) IGPoint {
         return NewGPoint(x, y, z)
 }
 
+
+var PointFactory_classInit JavaClassInit
+func PointFactory_EnsureInitialized() {
+PointFactory_classInit.Ensure(func() {
+PointFactory_Instance = NewPointFactory()
+})
+}
+func PointFactory_Instance_Access() **PointFactory { PointFactory_EnsureInitialized(); return &PointFactory_Instance }

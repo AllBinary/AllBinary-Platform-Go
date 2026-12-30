@@ -47,7 +47,7 @@ type RendererStateFactory struct {
     SurfaceChanged bool
 }
 
-var RendererStateFactory_Instance *RendererStateFactory = NewRendererStateFactory()
+var RendererStateFactory_Instance *RendererStateFactory 
 
 func (this *RendererStateFactory) initFields() {
     this.Loaded = false
@@ -55,14 +55,21 @@ func (this *RendererStateFactory) initFields() {
 }
 
 func NewRendererStateFactory() *RendererStateFactory {
-    this := &RendererStateFactory{}
+javaObject := new(RendererStateFactory)
+ return JavaInit_NewRendererStateFactory(javaObject, javaObject) }
+func JavaInit_NewRendererStateFactory(this *RendererStateFactory, javaSelf any) *RendererStateFactory {
+RendererStateFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func RendererStateFactory_GetInstance() *RendererStateFactory {
-        return RendererStateFactory_Instance
+RendererStateFactory_EnsureInitialized()
+
+        return (*RendererStateFactory_Instance_Access())
 }
 
 
@@ -85,3 +92,11 @@ func (this *RendererStateFactory) IsSurfaceChanged() bool {
         return this.SurfaceChanged
 }
 
+
+var RendererStateFactory_classInit JavaClassInit
+func RendererStateFactory_EnsureInitialized() {
+RendererStateFactory_classInit.Ensure(func() {
+RendererStateFactory_Instance = NewRendererStateFactory()
+})
+}
+func RendererStateFactory_Instance_Access() **RendererStateFactory { RendererStateFactory_EnsureInitialized(); return &RendererStateFactory_Instance }

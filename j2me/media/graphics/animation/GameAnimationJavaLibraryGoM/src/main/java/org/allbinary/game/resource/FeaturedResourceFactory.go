@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type FeaturedResourceFactory struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
     List IBasicArrayList
     CommonStrings *CommonStrings
@@ -88,7 +90,12 @@ func (this *FeaturedResourceFactory) initFields() {
 
 
 func NewFeaturedResourceFactory() *FeaturedResourceFactory {
-    this := &FeaturedResourceFactory{}
+javaObject := new(FeaturedResourceFactory)
+ return JavaInit_NewFeaturedResourceFactory(javaObject, javaObject) }
+func JavaInit_NewFeaturedResourceFactory(this *FeaturedResourceFactory, javaSelf any) *FeaturedResourceFactory {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
     return this
 }
@@ -101,7 +108,7 @@ func (this *FeaturedResourceFactory) Init(level int) {
             var featureInterface GameFeatureControlledInterface = func() GameFeatureControlledInterface { value := any(this.List.BasicArrayList_().ObjectArray[index]); if value == nil { var zero GameFeatureControlledInterface; return zero }; return value.(GameFeatureControlledInterface) }(); _ = featureInterface
             var isLoadingLevel bool = featureInterface.IsLoadingLevel(level); _ = isLoadingLevel
             var isFeature bool = featureInterface.IsFeature(); _ = isFeature
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.GAME_FEATURE_CONTROLLED).Append(fmt.Sprint(featureInterface)).Append(this.IS_LOADING_LEVEL_LABEL).Append(ResourceLoadingLevelFactory_GetInstance().GetLevelString(level)).Append(CommonSeps_GetInstance().COLON_SEP).Appendboolean(isLoadingLevel).Append(this.IS_FEATURE).Appendboolean(isFeature)), this, this.CommonStrings.INIT)
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.GAME_FEATURE_CONTROLLED).Append(JavaDesktopString(featureInterface)).Append(this.IS_LOADING_LEVEL_LABEL).Append(ResourceLoadingLevelFactory_GetInstance().GetLevelString(level)).Append(CommonSeps_GetInstance().COLON_SEP).Appendboolean(isLoadingLevel).Append(this.IS_FEATURE).Appendboolean(isFeature)), this, this.CommonStrings.INIT)
             if isLoadingLevel && isFeature {
                 featureInterface.Init(level)
             }
@@ -113,7 +120,7 @@ func (this *FeaturedResourceFactory) Init(level int) {
         stringBuffer.Appendboolean(features.IsFeature(graphicsFeatureFactory.VECTOR_GRAPHICS))
         stringBuffer.Append(this.IMAGE_LABEL)
         stringBuffer.Appendboolean(features.IsFeature(graphicsFeatureFactory.IMAGE_GRAPHICS))
-        this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, this.CommonStrings.INIT)
+        this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, this.CommonStrings.INIT)
         if features.IsFeature(graphicsFeatureFactory.IMAGE_GRAPHICS) {
             stringBuffer.Delete(0, stringBuffer.Length())
             stringBuffer.Append(this.IMAGE_GRAPHICS_ARRAY)
@@ -124,7 +131,7 @@ func (this *FeaturedResourceFactory) Init(level int) {
             stringBuffer.Appendboolean(features.IsFeature(graphicsFeatureFactory.SPRITE_QUARTER_ROTATION_GRAPHICS))
             stringBuffer.Append(this.SPRITE_FULL)
             stringBuffer.Appendboolean(features.IsFeature(graphicsFeatureFactory.SPRITE_FULL_GRAPHICS))
-            this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, this.CommonStrings.INIT)
+            this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, this.CommonStrings.INIT)
         }
 }
 
@@ -135,7 +142,9 @@ func (this *FeaturedResourceFactory) Clear() {
 
 
 func (this *FeaturedResourceFactory) Add(featureInterface GameFeatureControlledInterface) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(CommonLabels_GetInstance().START_LABEL).Append(StringUtil_GetInstance().ToString(featureInterface))), this, this.CommonStrings.ADD)
+featureInterface = JavaDesktopDynamic(featureInterface)
+
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(CommonLabels_GetInstance().START_LABEL).Append(StringUtil_GetInstance().ToString(featureInterface))), this, this.CommonStrings.ADD)
         this.List.Add(featureInterface)
 }
 
@@ -144,3 +153,6 @@ func (this *FeaturedResourceFactory) GetList() IBasicArrayList {
         return this.List
 }
 
+
+func (this *FeaturedResourceFactory) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *FeaturedResourceFactory) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

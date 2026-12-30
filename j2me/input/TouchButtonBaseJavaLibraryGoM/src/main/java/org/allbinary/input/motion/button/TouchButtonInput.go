@@ -57,13 +57,16 @@ func (this *TouchButtonInput) initFields() {
     this.LogUtil = LogUtil_GetInstance()
     this.GameKeyEventFactory = GameKeyEventFactory_GetInstance()
     this.TOUCH_BUTTON_SOURCE_ID = this.GameKeyEventFactory.TOUCH_BUTTON_SOURCE_ID
-    this.GameKeyEvent = GameKeyEvent_NONE
+    this.GameKeyEvent = (*GameKeyEvent_NONE_Access())
 }
 
 
 func NewTouchButtonInput(id int, name string) *TouchButtonInput {
-    this := &TouchButtonInput{}
-        this.Input = *NewInput(id, name)
+javaObject := new(TouchButtonInput)
+ return JavaInit_NewTouchButtonInput(javaObject, javaObject, id, name) }
+func JavaInit_NewTouchButtonInput(this *TouchButtonInput, javaSelf any, id int, name string) *TouchButtonInput {
+    
+        JavaInit_NewInput(&this.Input, javaSelf, id, name)
         this.initFields()
         var inputFactory *InputFactory = InputFactory_GetInstance(); _ = inputFactory
         inputFactory.Add(this.GetId(), this)

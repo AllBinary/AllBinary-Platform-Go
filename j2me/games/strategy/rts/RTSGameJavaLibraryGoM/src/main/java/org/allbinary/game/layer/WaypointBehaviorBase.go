@@ -88,13 +88,16 @@ func (this *WaypointBehaviorBase) WaypointBehaviorBase_() *WaypointBehaviorBase 
 func (this *WaypointBehaviorBase) initFields() {
     
     this.WaypointOverridesAttacking = true
-    this.Waypoint = WaypointBase_NULL_WAYPOINT_BASE
+    this.Waypoint = (*WaypointBase_NULL_WAYPOINT_BASE_Access())
     this.SteeringVisitorList = NewBasicArrayListD()
 }
 
 
 func NewWaypointBehaviorBase() *WaypointBehaviorBase {
-    this := &WaypointBehaviorBase{}
+javaObject := new(WaypointBehaviorBase)
+ return JavaInit_NewWaypointBehaviorBase(javaObject, javaObject) }
+func JavaInit_NewWaypointBehaviorBase(this *WaypointBehaviorBase, javaSelf any) *WaypointBehaviorBase {
+    
     this.initFields()
         this.OwnedWaypointList = NewBasicArrayListS(1)
     return this
@@ -113,6 +116,8 @@ func (this *WaypointBehaviorBase) IsRunning() bool {
 
 // throws Exception
 func (this *WaypointBehaviorBase) ProcessTick(allBinaryLayerManager IAllBinaryLayerManager) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
 }
 
 
@@ -127,6 +132,8 @@ func (this *WaypointBehaviorBase) GetWaypoint() IWaypointBase {
 
 
 func (this *WaypointBehaviorBase) SetWaypoint(waypoint IWaypointBase) {
+waypoint = JavaDesktopDynamic(waypoint)
+
         this.Waypoint = waypoint
 }
 
@@ -147,6 +154,8 @@ func (this *WaypointBehaviorBase) IsWaypointListEmptyOrOnlyTargets() bool {
 
 
 func (this *WaypointBehaviorBase) IsInSensorRange(layerInterface ICollidableDestroyableDamageableLayer, targetDistance int) bool {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         panic(errors.New(fmt.Sprint()))
 }
 
@@ -192,6 +201,8 @@ func (this *WaypointBehaviorBase) NeedToMove() bool {
 
 
 func (this *WaypointBehaviorBase) SetWaypointPathsList(waypointPathsList IBasicArrayList) {
+waypointPathsList = JavaDesktopDynamic(waypointPathsList)
+
         panic(errors.New(fmt.Sprint()))
 }
 
@@ -203,12 +214,16 @@ func (this *WaypointBehaviorBase) GetWaypointPathsList() IBasicArrayList {
 
 // throws Exception
 func (this *WaypointBehaviorBase) SetTarget(layerInterface PathFindingLayerInterface) {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         panic(errors.New(fmt.Sprint()))
 }
 
 
 // throws Exception
 func (this *WaypointBehaviorBase) SetTargetWithDistance(layerInterface PathFindingLayerInterface, anotherTargetDistance int) {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         panic(errors.New(fmt.Sprint()))
 }
 
@@ -222,4 +237,3 @@ func (this *WaypointBehaviorBase) ClearTarget() {
 // throws Exception
 func (this *WaypointBehaviorBase) UpdatePathOnTargetMove(reason string) {
 }
-

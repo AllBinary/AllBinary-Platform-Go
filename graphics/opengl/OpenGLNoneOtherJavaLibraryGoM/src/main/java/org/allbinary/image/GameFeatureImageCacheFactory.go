@@ -47,7 +47,10 @@ type GameFeatureImageCacheFactory struct {
 
 
 func NewGameFeatureImageCacheFactory() *GameFeatureImageCacheFactory {
-    this := &GameFeatureImageCacheFactory{}
+javaObject := new(GameFeatureImageCacheFactory)
+ return JavaInit_NewGameFeatureImageCacheFactory(javaObject, javaObject) }
+func JavaInit_NewGameFeatureImageCacheFactory(this *GameFeatureImageCacheFactory, javaSelf any) *GameFeatureImageCacheFactory {
+    
     return this
 }
 

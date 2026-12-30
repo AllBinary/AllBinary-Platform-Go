@@ -65,7 +65,10 @@ func (this *KeyValueDrawCharArray) initFields() {
 
 
 func NewKeyValueDrawCharArray(label string, x int) *KeyValueDrawCharArray {
-    this := &KeyValueDrawCharArray{}
+javaObject := new(KeyValueDrawCharArray)
+ return JavaInit_NewKeyValueDrawCharArray(javaObject, javaObject, label, x) }
+func JavaInit_NewKeyValueDrawCharArray(this *KeyValueDrawCharArray, javaSelf any, label string, x int) *KeyValueDrawCharArray {
+    
     this.initFields()
         this.LABEL = label
         this.LabelX = x
@@ -74,6 +77,8 @@ func NewKeyValueDrawCharArray(label string, x int) *KeyValueDrawCharArray {
 
 
 func (this *KeyValueDrawCharArray) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var labelWidth int = graphics.GetFont().StringWidth(this.LABEL) - len(this.LABEL); _ = labelWidth
         this.ValueX = labelWidth + this.LabelX
         this.MyFontProcessor = MyFontProcessor_GetInstance()
@@ -81,6 +86,8 @@ func (this *KeyValueDrawCharArray) UpdateMeasurement(graphics IGraphics) {
 
 
 func (this *KeyValueDrawCharArray) Paint(graphics IGraphics, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
         graphics.DrawString(this.LABEL, this.LabelX, y, 0)
         graphics.DrawChars(this.Value, 0, this.Len, this.ValueX, y, 0)

@@ -57,6 +57,10 @@ func (this *AllBinarySpriteRotationAnimationFactory) initFields() {
 
 // throws Exception
 func AllBinarySpriteRotationAnimationFactory_CreateWHDY(image IImage, dx int, dy int, animationBehaviorFactory IAnimationBehaviorFactory) *AllBinarySpriteRotationAnimationFactory {
+image = JavaDesktopDynamic(image)
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
         var spriteRotationAnimationFactory *AllBinarySpriteRotationAnimationFactory = NewAllBinarySpriteRotationAnimationFactory(image, PrimitiveIntUtil_GetArrayInstance(), (image.GetHeight() >> 2), (image.GetHeight() >> 2), 0, 0, animationBehaviorFactory); _ = spriteRotationAnimationFactory
         spriteRotationAnimationFactory.InitWH(dx, dy)
         return spriteRotationAnimationFactory
@@ -65,12 +69,20 @@ func AllBinarySpriteRotationAnimationFactory_CreateWHDY(image IImage, dx int, dy
 
 // throws Exception
 func AllBinarySpriteRotationAnimationFactory_CreateWH(image IImage, animationBehaviorFactory IAnimationBehaviorFactory) *AllBinarySpriteRotationAnimationFactory {
+image = JavaDesktopDynamic(image)
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
         return AllBinarySpriteRotationAnimationFactory_CreateWHDY(image, 0, 0, animationBehaviorFactory)
 }
 
 
 // throws Exception
 func AllBinarySpriteRotationAnimationFactory_CreateDXY(image IImage, dx int, dy int, animationBehaviorFactory IAnimationBehaviorFactory) *AllBinarySpriteRotationAnimationFactory {
+image = JavaDesktopDynamic(image)
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
         var spriteRotationAnimationFactory *AllBinarySpriteRotationAnimationFactory = NewAllBinarySpriteRotationAnimationFactory(image, PrimitiveIntUtil_GetArrayInstance(), image.GetHeight(), image.GetHeight(), 0, 0, animationBehaviorFactory); _ = spriteRotationAnimationFactory
         spriteRotationAnimationFactory.Init(dx, dy)
         return spriteRotationAnimationFactory
@@ -79,6 +91,10 @@ func AllBinarySpriteRotationAnimationFactory_CreateDXY(image IImage, dx int, dy 
 
 // throws Exception
 func AllBinarySpriteRotationAnimationFactory_CreateDXYQ(image IImage, dx int, dy int, animationBehaviorFactory IAnimationBehaviorFactory) *AllBinarySpriteRotationAnimationFactory {
+image = JavaDesktopDynamic(image)
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
         var spriteRotationAnimationFactory *AllBinarySpriteRotationAnimationFactory = NewAllBinarySpriteRotationAnimationFactory(image, PrimitiveIntUtil_GetArrayInstance(), (image.GetHeight() >> 2), (image.GetHeight() >> 2), 0, 0, animationBehaviorFactory); _ = spriteRotationAnimationFactory
         spriteRotationAnimationFactory.Init(dx, dy)
         return spriteRotationAnimationFactory
@@ -87,19 +103,38 @@ func AllBinarySpriteRotationAnimationFactory_CreateDXYQ(image IImage, dx int, dy
 
 // throws Exception
 func AllBinarySpriteRotationAnimationFactory_CreateQ(image IImage, animationBehaviorFactory IAnimationBehaviorFactory) *AllBinarySpriteRotationAnimationFactory {
+image = JavaDesktopDynamic(image)
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
         return NewAllBinarySpriteRotationAnimationFactory(image, PrimitiveIntUtil_GetArrayInstance(), (image.GetHeight() >> 2), (image.GetHeight() >> 2), 0, 0, animationBehaviorFactory)
 }
 
 
 // throws Exception
 func AllBinarySpriteRotationAnimationFactory_CreateWHF(image IImage, animationBehaviorFactory IAnimationBehaviorFactory) *AllBinarySpriteRotationAnimationFactory {
+image = JavaDesktopDynamic(image)
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
         return NewAllBinarySpriteRotationAnimationFactory(image, PrimitiveIntUtil_GetArrayInstance(), image.GetHeight(), image.GetHeight(), 0, 0, animationBehaviorFactory)
 }
 
 
 func NewAllBinarySpriteRotationAnimationFactory(image IImage, sequenceArray []int, width int, height int, dx int, dy int, animationBehaviorFactory IAnimationBehaviorFactory) *AllBinarySpriteRotationAnimationFactory {
-    this := &AllBinarySpriteRotationAnimationFactory{}
-        this.BaseImageAnimationFactory = *NewBaseImageAnimationFactory(image, sequenceArray, width, height, dx, dy, animationBehaviorFactory)
+image = JavaDesktopDynamic(image)
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+javaObject := new(AllBinarySpriteRotationAnimationFactory)
+ return JavaInit_NewAllBinarySpriteRotationAnimationFactory(javaObject, javaObject, image, sequenceArray, width, height, dx, dy, animationBehaviorFactory) }
+func JavaInit_NewAllBinarySpriteRotationAnimationFactory(this *AllBinarySpriteRotationAnimationFactory, javaSelf any, image IImage, sequenceArray []int, width int, height int, dx int, dy int, animationBehaviorFactory IAnimationBehaviorFactory) *AllBinarySpriteRotationAnimationFactory {
+image = JavaDesktopDynamic(image)
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+    
+        JavaInit_NewBaseImageAnimationFactory(&this.BaseImageAnimationFactory, javaSelf, image, sequenceArray, width, height, dx, dy, animationBehaviorFactory)
         this.initFields()
         if animationBehaviorFactory == AnimationBehaviorFactory_GetInstance() {
             ForcedLogUtil_Log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", this)
@@ -135,6 +170,7 @@ func (this *AllBinarySpriteRotationAnimationFactory) GetInstance(instanceId int)
 
 // throws Exception
 func (this *AllBinarySpriteRotationAnimationFactory) GetInstanceAnimation(animationInterface IAnimation) IAnimation {
+animationInterface = JavaDesktopDynamic(animationInterface)
+
         return this.GetInstance(0)
 }
-

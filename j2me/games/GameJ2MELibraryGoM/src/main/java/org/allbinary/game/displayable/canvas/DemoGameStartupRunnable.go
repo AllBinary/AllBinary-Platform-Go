@@ -57,8 +57,15 @@ func (this *DemoGameStartupRunnable) initFields() {
 
 
 func NewDemoGameStartupRunnable(demoCanvas IDemoCanvas) *DemoGameStartupRunnable {
-    this := &DemoGameStartupRunnable{}
-    this.ABRunnable = *NewABRunnable()
+demoCanvas = JavaDesktopDynamic(demoCanvas)
+
+javaObject := new(DemoGameStartupRunnable)
+ return JavaInit_NewDemoGameStartupRunnable(javaObject, javaObject, demoCanvas) }
+func JavaInit_NewDemoGameStartupRunnable(this *DemoGameStartupRunnable, javaSelf any, demoCanvas IDemoCanvas) *DemoGameStartupRunnable {
+demoCanvas = JavaDesktopDynamic(demoCanvas)
+
+    
+    JavaInit_NewABRunnable(&this.ABRunnable, javaSelf)
     this.initFields()
         this.DemoCanvas = demoCanvas
     return this
@@ -91,4 +98,3 @@ func (this *DemoGameStartupRunnable) Run() {
 func (this *DemoGameStartupRunnable) GetType() int {
         return DemoGameStartupRunnable_TYPE
 }
-

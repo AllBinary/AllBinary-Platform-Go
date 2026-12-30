@@ -48,7 +48,7 @@ type PathUtil struct {
     FilePathData *FilePathData
 }
 
-var PathUtil_Instance *PathUtil = NewPathUtil()
+var PathUtil_Instance *PathUtil 
 
 func (this *PathUtil) initFields() {
     this.AbPathData = AbPathData_GetInstance()
@@ -57,36 +57,47 @@ func (this *PathUtil) initFields() {
 
 
 func PathUtil_GetInstance() *PathUtil {
-        return PathUtil_Instance
+PathUtil_EnsureInitialized()
+
+        return (*PathUtil_Instance_Access())
 }
 
 
 func NewPathUtil() *PathUtil {
-    this := &PathUtil{}
+javaObject := new(PathUtil)
+ return JavaInit_NewPathUtil(javaObject, javaObject) }
+func JavaInit_NewPathUtil(this *PathUtil, javaSelf any) *PathUtil {
+PathUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func (this *PathUtil) GetExtensionWithAbFilePath(abFilePath *AbFilePath) string {
-        return this.AbPathData.GetExtension(fmt.Sprint(abFilePath))
+        return this.AbPathData.GetExtension(JavaDesktopString(abFilePath))
 }
 
 
 func (this *PathUtil) GetExtensionWithAbPath(abPath IAbPath) string {
-        return this.AbPathData.GetExtension(fmt.Sprint(abPath))
+abPath = JavaDesktopDynamic(abPath)
+
+        return this.AbPathData.GetExtension(JavaDesktopString(abPath))
 }
 
 
 // throws Exception
 func (this *PathUtil) GetWithoutExtensionWithAbFilePath(abFilePath *AbFilePath) string {
-        return this.GetWithoutExtension(fmt.Sprint(abFilePath))
+        return this.GetWithoutExtension(JavaDesktopString(abFilePath))
 }
 
 
 // throws Exception
 func (this *PathUtil) GetWithoutExtensionWithAbPath(abPath IAbPath) string {
-        return this.GetWithoutExtension(fmt.Sprint(abPath))
+abPath = JavaDesktopDynamic(abPath)
+
+        return this.GetWithoutExtension(JavaDesktopString(abPath))
 }
 
 
@@ -181,3 +192,11 @@ func (this *PathUtil) RemoveNameFromPath(path string) IAbPath {
     panic("unreachable")
 }
 
+
+var PathUtil_classInit JavaClassInit
+func PathUtil_EnsureInitialized() {
+PathUtil_classInit.Ensure(func() {
+PathUtil_Instance = NewPathUtil()
+})
+}
+func PathUtil_Instance_Access() **PathUtil { PathUtil_EnsureInitialized(); return &PathUtil_Instance }

@@ -46,16 +46,23 @@ type DragVelocityBehavior struct {
     VelocityBehaviorBase
 }
 
-var DragVelocityBehavior_Instance *DragVelocityBehavior = NewDragVelocityBehavior()
+var DragVelocityBehavior_Instance *DragVelocityBehavior 
 
 func NewDragVelocityBehavior() *DragVelocityBehavior {
-    this := &DragVelocityBehavior{}
-    this.VelocityBehaviorBase = *NewVelocityBehaviorBase()
+javaObject := new(DragVelocityBehavior)
+ return JavaInit_NewDragVelocityBehavior(javaObject, javaObject) }
+func JavaInit_NewDragVelocityBehavior(this *DragVelocityBehavior, javaSelf any) *DragVelocityBehavior {
+DragVelocityBehavior_EnsureInitialized()
+
+    
+    JavaInit_NewVelocityBehaviorBase(&this.VelocityBehaviorBase, javaSelf)
     return this
 }
 
 
 func (this *DragVelocityBehavior) Reduce(velocityProperties IBasicVelocityProperties, nominator int, denominator int) {
+velocityProperties = JavaDesktopDynamic(velocityProperties)
+
         if velocityProperties.GetVelocityXBasicDecimalP().GetUnscaled() != 0 {
             var basicDecimal *BasicDecimal = velocityProperties.GetVelocityXBasicDecimalP(); _ = basicDecimal
             basicDecimal.Multiplyint(nominator)
@@ -70,6 +77,8 @@ func (this *DragVelocityBehavior) Reduce(velocityProperties IBasicVelocityProper
 
 
 func (this *DragVelocityBehavior) ReduceX(velocityProperties IBasicVelocityProperties, nominator int, denominator int) {
+velocityProperties = JavaDesktopDynamic(velocityProperties)
+
         var basicDecimal *BasicDecimal = velocityProperties.GetVelocityXBasicDecimalP(); _ = basicDecimal
         if basicDecimal.GetUnscaled() != 0 {
             basicDecimal.Multiplyint(nominator)
@@ -79,6 +88,8 @@ func (this *DragVelocityBehavior) ReduceX(velocityProperties IBasicVelocityPrope
 
 
 func (this *DragVelocityBehavior) ReduceY(velocityProperties IBasicVelocityProperties, nominator int, denominator int) {
+velocityProperties = JavaDesktopDynamic(velocityProperties)
+
         if velocityProperties.GetVelocityYBasicDecimalP().GetUnscaled() != 0 {
             var basicDecimal *BasicDecimal = velocityProperties.GetVelocityYBasicDecimalP(); _ = basicDecimal
             basicDecimal.Multiplyint(nominator)
@@ -86,3 +97,10 @@ func (this *DragVelocityBehavior) ReduceY(velocityProperties IBasicVelocityPrope
         }
 }
 
+var DragVelocityBehavior_classInit JavaClassInit
+func DragVelocityBehavior_EnsureInitialized() {
+DragVelocityBehavior_classInit.Ensure(func() {
+DragVelocityBehavior_Instance = NewDragVelocityBehavior()
+})
+}
+func DragVelocityBehavior_Instance_Access() **DragVelocityBehavior { DragVelocityBehavior_EnsureInitialized(); return &DragVelocityBehavior_Instance }

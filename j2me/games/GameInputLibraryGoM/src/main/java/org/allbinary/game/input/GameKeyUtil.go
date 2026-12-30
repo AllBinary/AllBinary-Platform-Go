@@ -45,10 +45,15 @@ var _ = unicode.IsDigit
 type GameKeyUtil struct {
 }
 
-var GameKeyUtil_Instance *GameKeyUtil = NewGameKeyUtil()
+var GameKeyUtil_Instance *GameKeyUtil 
 
 func NewGameKeyUtil() *GameKeyUtil {
-    this := &GameKeyUtil{}
+javaObject := new(GameKeyUtil)
+ return JavaInit_NewGameKeyUtil(javaObject, javaObject) }
+func JavaInit_NewGameKeyUtil(this *GameKeyUtil, javaSelf any) *GameKeyUtil {
+GameKeyUtil_EnsureInitialized()
+
+    
     return this
 }
 
@@ -64,6 +69,16 @@ func (this *GameKeyUtil) IsDirectionKey(key int) bool {
 
 
 func GameKeyUtil_GetInstance() *GameKeyUtil {
-        return GameKeyUtil_Instance
+GameKeyUtil_EnsureInitialized()
+
+        return (*GameKeyUtil_Instance_Access())
 }
 
+
+var GameKeyUtil_classInit JavaClassInit
+func GameKeyUtil_EnsureInitialized() {
+GameKeyUtil_classInit.Ensure(func() {
+GameKeyUtil_Instance = NewGameKeyUtil()
+})
+}
+func GameKeyUtil_Instance_Access() **GameKeyUtil { GameKeyUtil_EnsureInitialized(); return &GameKeyUtil_Instance }

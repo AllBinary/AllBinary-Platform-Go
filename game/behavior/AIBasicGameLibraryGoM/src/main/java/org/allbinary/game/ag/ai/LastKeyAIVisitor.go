@@ -58,8 +58,11 @@ func (this *LastKeyAIVisitor) initFields() {
 
 
 func NewLastKeyAIVisitor() *LastKeyAIVisitor {
-    this := &LastKeyAIVisitor{}
-    this.Visitor = *NewVisitor()
+javaObject := new(LastKeyAIVisitor)
+ return JavaInit_NewLastKeyAIVisitor(javaObject, javaObject) }
+func JavaInit_NewLastKeyAIVisitor(this *LastKeyAIVisitor, javaSelf any) *LastKeyAIVisitor {
+    
+    JavaInit_NewVisitor(&this.Visitor, javaSelf)
     this.initFields()
     return this
 }
@@ -86,4 +89,3 @@ func (this *LastKeyAIVisitor) Visit(anyType any) any {
         }
         return this.TRUE
 }
-

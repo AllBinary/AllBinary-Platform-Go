@@ -46,4 +46,3 @@ type GameInitializationInterface interface {
     Init(abeClientInformation AbeClientInformationInterface, commandListener CommandListener, level int)
 }
 
-

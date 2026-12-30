@@ -49,4 +49,3 @@ type CountedPickedUpLayerInterfaceFactoryInterface interface {
     GetTotal() int
 }
 
-

@@ -49,7 +49,7 @@ type HudResources struct {
     RESOURCE_HEALTH string
 }
 
-var HudResources_Instance *HudResources = NewHudResources()
+var HudResources_Instance *HudResources 
 
 func (this *HudResources) initFields() {
     this.RESOURCE_LIFE = "/hud_life_10_by_10.png"
@@ -58,13 +58,27 @@ func (this *HudResources) initFields() {
 
 
 func HudResources_GetInstance() *HudResources {
-        return HudResources_Instance
+HudResources_EnsureInitialized()
+
+        return (*HudResources_Instance_Access())
 }
 
 
 func NewHudResources() *HudResources {
-    this := &HudResources{}
+javaObject := new(HudResources)
+ return JavaInit_NewHudResources(javaObject, javaObject) }
+func JavaInit_NewHudResources(this *HudResources, javaSelf any) *HudResources {
+HudResources_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
+var HudResources_classInit JavaClassInit
+func HudResources_EnsureInitialized() {
+HudResources_classInit.Ensure(func() {
+HudResources_Instance = NewHudResources()
+})
+}
+func HudResources_Instance_Access() **HudResources { HudResources_EnsureInitialized(); return &HudResources_Instance }

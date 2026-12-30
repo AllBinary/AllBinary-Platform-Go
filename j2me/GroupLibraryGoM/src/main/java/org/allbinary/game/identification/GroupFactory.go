@@ -49,7 +49,7 @@ type GroupFactory struct {
     Index int
 }
 
-var GroupFactory_Instance *GroupFactory = NewGroupFactory()
+var GroupFactory_Instance *GroupFactory 
 
 func (this *GroupFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -59,14 +59,21 @@ func (this *GroupFactory) initFields() {
 }
 
 func NewGroupFactory() *GroupFactory {
-    this := &GroupFactory{}
+javaObject := new(GroupFactory)
+ return JavaInit_NewGroupFactory(javaObject, javaObject) }
+func JavaInit_NewGroupFactory(this *GroupFactory, javaSelf any) *GroupFactory {
+GroupFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GroupFactory_GetInstance() *GroupFactory {
-        return GroupFactory_Instance
+GroupFactory_EnsureInitialized()
+
+        return (*GroupFactory_Instance_Access())
 }
 
 
@@ -98,10 +105,18 @@ func (this *GroupFactory) Init(groups int16, nameArray []string) {
                 name = nameArray[size]
             } else {
                 stringMaker.Delete(0, stringMaker.Length())
-                name = fmt.Sprint(stringMaker.Append(TEAM).Appendint(size))
+                name = JavaDesktopString(stringMaker.Append(TEAM).Appendint(size))
             }
             this.List.Add(NewGroup(name, int16((size + 3))))
             size++
         }
 }
 
+
+var GroupFactory_classInit JavaClassInit
+func GroupFactory_EnsureInitialized() {
+GroupFactory_classInit.Ensure(func() {
+GroupFactory_Instance = NewGroupFactory()
+})
+}
+func GroupFactory_Instance_Access() **GroupFactory { GroupFactory_EnsureInitialized(); return &GroupFactory_Instance }

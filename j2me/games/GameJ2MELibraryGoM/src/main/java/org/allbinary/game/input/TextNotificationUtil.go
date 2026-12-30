@@ -48,7 +48,7 @@ type TextNotificationUtil struct {
     GameNotificationEventHandler *GameNotificationEventHandler
 }
 
-var TextNotificationUtil_Instance *TextNotificationUtil = NewTextNotificationUtil()
+var TextNotificationUtil_Instance *TextNotificationUtil 
 
 func (this *TextNotificationUtil) initFields() {
     this.TWO = SmallIntegerSingletonFactory_GetInstance().GetAt(2)
@@ -57,14 +57,21 @@ func (this *TextNotificationUtil) initFields() {
 }
 
 func NewTextNotificationUtil() *TextNotificationUtil {
-    this := &TextNotificationUtil{}
+javaObject := new(TextNotificationUtil)
+ return JavaInit_NewTextNotificationUtil(javaObject, javaObject) }
+func JavaInit_NewTextNotificationUtil(this *TextNotificationUtil, javaSelf any) *TextNotificationUtil {
+TextNotificationUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func TextNotificationUtil_GetInstance() *TextNotificationUtil {
-        return TextNotificationUtil_Instance
+TextNotificationUtil_EnsureInitialized()
+
+        return (*TextNotificationUtil_Instance_Access())
 }
 
 
@@ -95,3 +102,10 @@ func (this *TextNotificationUtil) Fire(message string) {
         this.GameNotificationEventHandler.FireEvent(gameNotificationEvent)
 }
 
+var TextNotificationUtil_classInit JavaClassInit
+func TextNotificationUtil_EnsureInitialized() {
+TextNotificationUtil_classInit.Ensure(func() {
+TextNotificationUtil_Instance = NewTextNotificationUtil()
+})
+}
+func TextNotificationUtil_Instance_Access() **TextNotificationUtil { TextNotificationUtil_EnsureInitialized(); return &TextNotificationUtil_Instance }

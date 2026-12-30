@@ -46,26 +46,45 @@ type NoCompleteMotionGestureInputEventListener struct {
     CompleteMotionGestureInputEventListener
 }
 
-var NoCompleteMotionGestureInputEventListener_Instance *NoCompleteMotionGestureInputEventListener = NewNoCompleteMotionGestureInputEventListener()
+var NoCompleteMotionGestureInputEventListener_Instance *NoCompleteMotionGestureInputEventListener 
 
 
 func NewNoCompleteMotionGestureInputEventListener() *NoCompleteMotionGestureInputEventListener {
-    this := &NoCompleteMotionGestureInputEventListener{}
-    this.CompleteMotionGestureInputEventListener = *NewCompleteMotionGestureInputEventListener()
+javaObject := new(NoCompleteMotionGestureInputEventListener)
+ return JavaInit_NewNoCompleteMotionGestureInputEventListener(javaObject, javaObject) }
+func JavaInit_NewNoCompleteMotionGestureInputEventListener(this *NoCompleteMotionGestureInputEventListener, javaSelf any) *NoCompleteMotionGestureInputEventListener {
+NoCompleteMotionGestureInputEventListener_EnsureInitialized()
+
+    
+    JavaInit_NewCompleteMotionGestureInputEventListener(&this.CompleteMotionGestureInputEventListener, javaSelf)
     return this
 }
 
 
 func (this *NoCompleteMotionGestureInputEventListener) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         ForcedLogUtil_Log(EventStrings_GetInstance().PERFORMANCE_MESSAGE, this)
 }
 
 
 func (this *NoCompleteMotionGestureInputEventListener) OnCompleteMotionGestureInputEvent(completeMotionGestureInputEvent ICompleteMotionGestureInputEvent) {
+completeMotionGestureInputEvent = JavaDesktopDynamic(completeMotionGestureInputEvent)
+
 }
 
 
 func NoCompleteMotionGestureInputEventListener_GetInstance() *NoCompleteMotionGestureInputEventListener {
-        return NoCompleteMotionGestureInputEventListener_Instance
+NoCompleteMotionGestureInputEventListener_EnsureInitialized()
+
+        return (*NoCompleteMotionGestureInputEventListener_Instance_Access())
 }
 
+
+var NoCompleteMotionGestureInputEventListener_classInit JavaClassInit
+func NoCompleteMotionGestureInputEventListener_EnsureInitialized() {
+NoCompleteMotionGestureInputEventListener_classInit.Ensure(func() {
+NoCompleteMotionGestureInputEventListener_Instance = NewNoCompleteMotionGestureInputEventListener()
+})
+}
+func NoCompleteMotionGestureInputEventListener_Instance_Access() **NoCompleteMotionGestureInputEventListener { NoCompleteMotionGestureInputEventListener_EnsureInitialized(); return &NoCompleteMotionGestureInputEventListener_Instance }

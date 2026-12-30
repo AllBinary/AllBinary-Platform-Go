@@ -52,7 +52,7 @@ type ResourceLoadingLevelFactory struct {
     RESOURCE_LOADING_LEVEL_ARRAY []*ResourceLoadingLevel
 }
 
-var ResourceLoadingLevelFactory_Instance *ResourceLoadingLevelFactory = NewResourceLoadingLevelFactory()
+var ResourceLoadingLevelFactory_Instance *ResourceLoadingLevelFactory 
 
 func (this *ResourceLoadingLevelFactory) initFields() {
     this.LOAD_EARLY = NewResourceLoadingLevel("Load Early", Integer_MAX_VALUE)
@@ -65,14 +65,21 @@ func (this *ResourceLoadingLevelFactory) initFields() {
 }
 
 func NewResourceLoadingLevelFactory() *ResourceLoadingLevelFactory {
-    this := &ResourceLoadingLevelFactory{}
+javaObject := new(ResourceLoadingLevelFactory)
+ return JavaInit_NewResourceLoadingLevelFactory(javaObject, javaObject) }
+func JavaInit_NewResourceLoadingLevelFactory(this *ResourceLoadingLevelFactory, javaSelf any) *ResourceLoadingLevelFactory {
+ResourceLoadingLevelFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func ResourceLoadingLevelFactory_GetInstance() *ResourceLoadingLevelFactory {
-        return ResourceLoadingLevelFactory_Instance
+ResourceLoadingLevelFactory_EnsureInitialized()
+
+        return (*ResourceLoadingLevelFactory_Instance_Access())
 }
 
 
@@ -82,6 +89,14 @@ func (this *ResourceLoadingLevelFactory) GetLevelString(level int) string {
                 return this.RESOURCE_LOADING_LEVEL_ARRAY[index].GetName()
             }
         }
-        return fmt.Sprint(level)
+        return JavaDesktopString(level)
 }
 
+
+var ResourceLoadingLevelFactory_classInit JavaClassInit
+func ResourceLoadingLevelFactory_EnsureInitialized() {
+ResourceLoadingLevelFactory_classInit.Ensure(func() {
+ResourceLoadingLevelFactory_Instance = NewResourceLoadingLevelFactory()
+})
+}
+func ResourceLoadingLevelFactory_Instance_Access() **ResourceLoadingLevelFactory { ResourceLoadingLevelFactory_EnsureInitialized(); return &ResourceLoadingLevelFactory_Instance }

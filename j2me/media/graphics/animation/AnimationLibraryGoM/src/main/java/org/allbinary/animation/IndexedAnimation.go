@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type IndexedAnimation struct {
+javaDesktopSelf any
+
     Animation
     LogUtil *LogUtil
     CommonStrings *CommonStrings
@@ -83,8 +85,17 @@ func (this *IndexedAnimation) initFields() {
 
 
 func NewIndexedAnimation(animationBehavior IAnimationBehavior) *IndexedAnimation {
-    this := &IndexedAnimation{}
-    this.Animation = *NewAnimation()
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(IndexedAnimation)
+ return JavaInit_NewIndexedAnimation(javaObject, javaObject, animationBehavior) }
+func JavaInit_NewIndexedAnimation(this *IndexedAnimation, javaSelf any, animationBehavior IAnimationBehavior) *IndexedAnimation {
+this.javaDesktopSelf = javaSelf
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+    JavaInit_NewAnimation(&this.Animation, javaSelf)
     this.initFields()
         this.AnimationBehaviorP = animationBehavior
     return this
@@ -98,7 +109,7 @@ func (this *IndexedAnimation) GetAnimationBehavior() IAnimationBehavior {
 
 func (this *IndexedAnimation) Reset() {
         this.AnimationBehaviorP.Reset()
-        this.SetFrame(0)
+        JavaDesktopDynamic[IIndexedAnimation](this).SetFrame(0)
 }
 
 
@@ -113,7 +124,7 @@ func (this *IndexedAnimation) GetFrame() int {
 
 // throws Exception
 func (this *IndexedAnimation) GetAnimationSize() int {
-        panic(errors.New(fmt.Sprint(this.CommonStrings.NOT_IMPLEMENTED)))
+        panic(errors.New(JavaDesktopString(this.CommonStrings.NOT_IMPLEMENTED)))
 }
 
 
@@ -127,7 +138,7 @@ func (this *IndexedAnimation) PreviousFrame() {
 
 
 func (this *IndexedAnimation) IsLastFrame() bool {
-        if this.GetFrame() == this.GetSize() - 1 {
+        if JavaDesktopDynamic[IIndexedAnimation](this).GetFrame() == JavaDesktopDynamic[IIndexedAnimation](this).GetSize() - 1 {
             return true
         } else {
             return false
@@ -146,9 +157,11 @@ func (this *IndexedAnimation) GetSequence() []int {
 
 
 func (this *IndexedAnimation) SetState(indexedAnimation IIndexedAnimation) {
-        this.SetFrame(indexedAnimation.GetFrame())
-        this.SetDx(indexedAnimation.GetDx())
-        this.SetDy(indexedAnimation.GetDy())
+indexedAnimation = JavaDesktopDynamic(indexedAnimation)
+
+        JavaDesktopDynamic[IIndexedAnimation](this).SetFrame(indexedAnimation.GetFrame())
+        JavaDesktopDynamic[IAnimation](this).SetDx(indexedAnimation.GetDx())
+        JavaDesktopDynamic[IAnimation](this).SetDy(indexedAnimation.GetDy())
 }
 
 
@@ -161,3 +174,5 @@ func (this *IndexedAnimation) GetHeight() int {
         return 0
 }
 
+func (this *IndexedAnimation) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *IndexedAnimation) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

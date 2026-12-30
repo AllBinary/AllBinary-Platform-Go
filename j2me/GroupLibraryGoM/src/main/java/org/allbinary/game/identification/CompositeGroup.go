@@ -57,7 +57,10 @@ func (this *CompositeGroup) initFields() {
 
 
 func NewCompositeGroup(groupInterface *Group) *CompositeGroup {
-    this := &CompositeGroup{}
+javaObject := new(CompositeGroup)
+ return JavaInit_NewCompositeGroup(javaObject, javaObject, groupInterface) }
+func JavaInit_NewCompositeGroup(this *CompositeGroup, javaSelf any, groupInterface *Group) *CompositeGroup {
+    
     this.initFields()
         this.GroupInterface = groupInterface
     return this
@@ -74,10 +77,10 @@ func (this *CompositeGroup) Add(groupInterface *Group) {
         var groupCommonFactory *GroupCommonFactory = GroupCommonFactory_GetInstance(); _ = groupCommonFactory
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         stringBuffer.Append(groupCommonFactory.ADDING_LABEL)
-        stringBuffer.Append(fmt.Sprint(groupInterface))
+        stringBuffer.Append(JavaDesktopString(groupInterface))
         stringBuffer.Append(groupCommonFactory.TO_LABEL)
         stringBuffer.Append(StringUtil_GetInstance().ToString(this.GroupInterface))
-        this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, commonStrings.ADD)
+        this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, commonStrings.ADD)
         this.List.Add(groupInterface)
 }
 

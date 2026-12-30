@@ -40,8 +40,11 @@ func (this *OpenGLBitmap) initFields() {
 
 
 func NewOpenGLBitmap(bitmap any) *OpenGLBitmap {
-    this := &OpenGLBitmap{}
-    this.PlatformBitmapBase = *NewPlatformBitmapBase()
+javaObject := new(OpenGLBitmap)
+ return JavaInit_NewOpenGLBitmap(javaObject, javaObject, bitmap) }
+func JavaInit_NewOpenGLBitmap(this *OpenGLBitmap, javaSelf any, bitmap any) *OpenGLBitmap {
+    
+    JavaInit_NewPlatformBitmapBase(&this.PlatformBitmapBase, javaSelf)
     this.initFields()
         this.Bitmap = bitmap
     return this

@@ -53,8 +53,11 @@ func (this *EndLevelNoBuildingSelectedTouchButtonsBuilder) initFields() {
 }
 
 func NewEndLevelNoBuildingSelectedTouchButtonsBuilder() *EndLevelNoBuildingSelectedTouchButtonsBuilder {
-    this := &EndLevelNoBuildingSelectedTouchButtonsBuilder{}
-    this.TouchButtonsListBuilder = *NewTouchButtonsListBuilder()
+javaObject := new(EndLevelNoBuildingSelectedTouchButtonsBuilder)
+ return JavaInit_NewEndLevelNoBuildingSelectedTouchButtonsBuilder(javaObject, javaObject) }
+func JavaInit_NewEndLevelNoBuildingSelectedTouchButtonsBuilder(this *EndLevelNoBuildingSelectedTouchButtonsBuilder, javaSelf any) *EndLevelNoBuildingSelectedTouchButtonsBuilder {
+    
+    JavaInit_NewTouchButtonsListBuilder(&this.TouchButtonsListBuilder, javaSelf)
     this.initFields()
     return this
 }
@@ -83,4 +86,3 @@ func (this *EndLevelNoBuildingSelectedTouchButtonsBuilder) GetList() IBasicArray
         panic("unreachable")
     panic("unreachable")
 }
-

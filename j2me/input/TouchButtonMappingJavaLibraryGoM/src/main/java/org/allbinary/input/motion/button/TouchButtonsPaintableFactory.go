@@ -47,7 +47,10 @@ type TouchButtonsPaintableFactory struct {
 
 
 func NewTouchButtonsPaintableFactory() *TouchButtonsPaintableFactory {
-    this := &TouchButtonsPaintableFactory{}
+javaObject := new(TouchButtonsPaintableFactory)
+ return JavaInit_NewTouchButtonsPaintableFactory(javaObject, javaObject) }
+func JavaInit_NewTouchButtonsPaintableFactory(this *TouchButtonsPaintableFactory, javaSelf any) *TouchButtonsPaintableFactory {
+    
     return this
 }
 
@@ -55,4 +58,3 @@ func NewTouchButtonsPaintableFactory() *TouchButtonsPaintableFactory {
 func TouchButtonsPaintableFactory_GetInstance(basicColor *BasicColor) IPaintable {
         return NewTouchButtonsPaintable(basicColor)
 }
-

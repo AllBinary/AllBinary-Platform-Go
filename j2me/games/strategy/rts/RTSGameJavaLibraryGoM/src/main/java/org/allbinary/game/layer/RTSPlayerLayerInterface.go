@@ -14,7 +14,8 @@
  */
 // Generated Code Do Not Modify
 
-package allbinary
+package ag
+// GoLazyPackageConverter: moved to the ag Go package (uses ag classes)
 
 import (
     "errors"
@@ -28,7 +29,7 @@ import (
     "strings"
     "time"
     "unicode"
-    . "org/allbinary/game/ag"
+    . "org/allbinary"
 )
 
 var _ = errors.New
@@ -42,6 +43,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
+var _ = Java_Equals
 
 type RTSPlayerLayerInterface interface {
     GameNotificationHudCompositeInterface
@@ -56,5 +58,4 @@ type RTSPlayerLayerInterface interface {
     GetPlayerOwnedRTSLayers() IPlayerOwnedRTSLayers
     ImplmentsArtificialIntelligenceCompositeInterface() bool
 }
-
 

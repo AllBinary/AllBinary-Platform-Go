@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type AllBinaryTiledLayer struct {
+javaDesktopSelf any
+
     Layer
     CellWidth int
     CellHeight int
@@ -99,8 +101,13 @@ func (this *AllBinaryTiledLayer) initFields() {
 
 
 func NewAllBinaryTiledLayer(dataId int, width int, height int, cellWidth int, cellHeight int) *AllBinaryTiledLayer {
-    this := &AllBinaryTiledLayer{}
-        this.Layer = *NewLayer(0, 0)
+javaObject := new(AllBinaryTiledLayer)
+ return JavaInit_NewAllBinaryTiledLayer(javaObject, javaObject, dataId, width, height, cellWidth, cellHeight) }
+func JavaInit_NewAllBinaryTiledLayer(this *AllBinaryTiledLayer, javaSelf any, dataId int, width int, height int, cellWidth int, cellHeight int) *AllBinaryTiledLayer {
+this.javaDesktopSelf = javaSelf
+
+    
+        JavaInit_NewLayer(&this.Layer, javaSelf, 0, 0)
         this.initFields()
         this.DataId = dataId
         this.SetLayerWidth(width)
@@ -108,8 +115,8 @@ func NewAllBinaryTiledLayer(dataId int, width int, height int, cellWidth int, ce
         this.Layer.SetPosition(0, 0, 0)
         this.CellWidth = cellWidth
         this.CellHeight = cellHeight
-        this.HalfWidth = (this.GetWidth() >> 1)
-        this.HalfHeight = (this.GetHeight() >> 1)
+        this.HalfWidth = (JavaDesktopDynamic[ILayer](this).GetWidth() >> 1)
+        this.HalfHeight = (JavaDesktopDynamic[ILayer](this).GetHeight() >> 1)
         this.HalfCellWidth = (cellWidth >> 1)
         this.HalfCellHeight = (cellHeight >> 1)
     return this
@@ -123,28 +130,28 @@ func (this *AllBinaryTiledLayer) SetCells(mapTwoDArray [][]int) {
         stringBuffer.Append(" c: ")
         stringBuffer.Appendint(len(mapTwoDArray[0]))
         stringBuffer.Append(" rows: ")
-        stringBuffer.Appendint(this.GetRows())
+        stringBuffer.Appendint(JavaDesktopDynamic[IAllBinaryTiledLayer](this).GetRows())
         stringBuffer.Append(" columns: ")
-        stringBuffer.Appendint(this.GetColumns())
-        this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "setCells")
-        var rows int = this.GetRows(); _ = rows
-        var columns int = this.GetColumns(); _ = columns
+        stringBuffer.Appendint(JavaDesktopDynamic[IAllBinaryTiledLayer](this).GetColumns())
+        this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, "setCells")
+        var rows int = JavaDesktopDynamic[IAllBinaryTiledLayer](this).GetRows(); _ = rows
+        var columns int = JavaDesktopDynamic[IAllBinaryTiledLayer](this).GetColumns(); _ = columns
         for col := int(0); col < columns; col++ {
             for row := int(0); row < rows; row++ {
-                this.SetCell(col, row, mapTwoDArray[row][col])
+                JavaDesktopDynamic[IAllBinaryTiledLayer](this).SetCell(col, row, mapTwoDArray[row][col])
             }
         }
 }
 
 
 func (this *AllBinaryTiledLayer) UpdateCells(mapTwoDArray [][]int, fromTileId int, toTileId int) {
-        var rows int = this.GetRows(); _ = rows
-        var columns int = this.GetColumns(); _ = columns
+        var rows int = JavaDesktopDynamic[IAllBinaryTiledLayer](this).GetRows(); _ = rows
+        var columns int = JavaDesktopDynamic[IAllBinaryTiledLayer](this).GetColumns(); _ = columns
         for col := int(0); col < columns; col++ {
             for row := int(0); row < rows; row++ {
                 if fromTileId == int(mapTwoDArray[row][col]) {
                     mapTwoDArray[row][col] = toTileId
-                    this.SetCell(col, row, mapTwoDArray[row][col])
+                    JavaDesktopDynamic[IAllBinaryTiledLayer](this).SetCell(col, row, mapTwoDArray[row][col])
                 }
             }
         }
@@ -157,20 +164,24 @@ func (this *AllBinaryTiledLayer) GetName() string {
 
 
 func (this *AllBinaryTiledLayer) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
 
 func (this *AllBinaryTiledLayer) PaintThreed(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
 
 func (this *AllBinaryTiledLayer) GetX2() int {
-        return this.X + this.GetWidth()
+        return this.X + JavaDesktopDynamic[ILayer](this).GetWidth()
 }
 
 
 func (this *AllBinaryTiledLayer) GetY2() int {
-        return this.Y + this.GetHeight()
+        return this.Y + JavaDesktopDynamic[ILayer](this).GetHeight()
 }
 
 
@@ -234,7 +245,7 @@ func (this *AllBinaryTiledLayer) GetHalfCellHeight() int {
 
 
 func (this *AllBinaryTiledLayer) IsOnTileLayer(column int, row int) bool {
-        if this.GetColumns() > column && this.GetRows() > row && row >= 0 && column >= 0 {
+        if JavaDesktopDynamic[IAllBinaryTiledLayer](this).GetColumns() > column && JavaDesktopDynamic[IAllBinaryTiledLayer](this).GetRows() > row && row >= 0 && column >= 0 {
             return true
         } else {
             return false
@@ -247,3 +258,5 @@ func (this *AllBinaryTiledLayer) GetAnimatedTile(animationTileIndex int) int {
         return animationTileIndex
 }
 
+func (this *AllBinaryTiledLayer) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *AllBinaryTiledLayer) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

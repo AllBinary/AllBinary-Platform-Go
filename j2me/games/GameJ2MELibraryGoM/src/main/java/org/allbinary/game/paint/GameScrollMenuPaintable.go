@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GameScrollMenuPaintable struct {
+javaDesktopSelf any
+
     BasicGameDemoPaintable
 }
 
@@ -64,8 +66,25 @@ func (this *GameScrollMenuPaintable) GameScrollMenuPaintable_() *GameScrollMenuP
 
 
 func NewGameScrollMenuPaintable(mainDemoStatePaintable IPaintable, ownershipPaintable IPaintable, helpPaintableInterface IPaintable, basicColor *BasicColor) *GameScrollMenuPaintable {
-    this := &GameScrollMenuPaintable{}
-        this.BasicGameDemoPaintable = *NewBasicGameDemoPaintable(mainDemoStatePaintable, ownershipPaintable, helpPaintableInterface)
+mainDemoStatePaintable = JavaDesktopDynamic(mainDemoStatePaintable)
+
+ownershipPaintable = JavaDesktopDynamic(ownershipPaintable)
+
+helpPaintableInterface = JavaDesktopDynamic(helpPaintableInterface)
+
+javaObject := new(GameScrollMenuPaintable)
+ return JavaInit_NewGameScrollMenuPaintable(javaObject, javaObject, mainDemoStatePaintable, ownershipPaintable, helpPaintableInterface, basicColor) }
+func JavaInit_NewGameScrollMenuPaintable(this *GameScrollMenuPaintable, javaSelf any, mainDemoStatePaintable IPaintable, ownershipPaintable IPaintable, helpPaintableInterface IPaintable, basicColor *BasicColor) *GameScrollMenuPaintable {
+this.javaDesktopSelf = javaSelf
+
+mainDemoStatePaintable = JavaDesktopDynamic(mainDemoStatePaintable)
+
+ownershipPaintable = JavaDesktopDynamic(ownershipPaintable)
+
+helpPaintableInterface = JavaDesktopDynamic(helpPaintableInterface)
+
+    
+        JavaInit_NewBasicGameDemoPaintable(&this.BasicGameDemoPaintable, javaSelf, mainDemoStatePaintable, ownershipPaintable, helpPaintableInterface)
         this.SetColor(basicColor)
         ColorChangeEventHandler_GetInstance().AddListenerInterface(this)
     return this
@@ -78,6 +97,8 @@ func (this *GameScrollMenuPaintable) SetState(state int) {
 
 
 func (this *GameScrollMenuPaintable) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
 }
 
 
@@ -98,3 +119,5 @@ func (this *GameScrollMenuPaintable) SetColor(basicColor *BasicColor) {
         }
 }
 
+func (this *GameScrollMenuPaintable) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GameScrollMenuPaintable) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

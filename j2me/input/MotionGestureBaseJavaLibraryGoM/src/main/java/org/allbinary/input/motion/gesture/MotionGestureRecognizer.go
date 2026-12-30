@@ -71,7 +71,10 @@ func (this *MotionGestureRecognizer) initFields() {
 
 
 func NewMotionGestureRecognizer(id int) *MotionGestureRecognizer {
-    this := &MotionGestureRecognizer{}
+javaObject := new(MotionGestureRecognizer)
+ return JavaInit_NewMotionGestureRecognizer(javaObject, javaObject, id) }
+func JavaInit_NewMotionGestureRecognizer(this *MotionGestureRecognizer, javaSelf any, id int) *MotionGestureRecognizer {
+    
     this.initFields()
         this.MotionEventCircularPool = MotionEventCircularPool_CreatePool(id)
         var motionGesturesHandler IBasicEventHandler = NewBasicEventHandler(); _ = motionGesturesHandler
@@ -102,6 +105,8 @@ func NewMotionGestureRecognizer(id int) *MotionGestureRecognizer {
 
 // throws Exception
 func (this *MotionGestureRecognizer) ProcessPressedMotionEvent(current IGPoint, deviceId int, button int) bool {
+current = JavaDesktopDynamic(current)
+
         this.Intermediate = this.Origin
         this.Previous = this.Origin
         var event *MotionGestureEvent = this.MotionEventCircularPool.GetInstance(TouchMotionGestureFactory_GetInstance().PRESSED); _ = event
@@ -114,6 +119,8 @@ func (this *MotionGestureRecognizer) ProcessPressedMotionEvent(current IGPoint, 
 
 // throws Exception
 func (this *MotionGestureRecognizer) ProcessReleasedMotionEvent(current IGPoint, deviceId int, button int) bool {
+current = JavaDesktopDynamic(current)
+
         var event *MotionGestureEvent = this.MotionEventCircularPool.GetInstance(TouchMotionGestureFactory_GetInstance().RELEASED); _ = event
         event.SetPreviousPoint(this.Previous)
         event.SetCurrentPoint(current)
@@ -124,6 +131,8 @@ func (this *MotionGestureRecognizer) ProcessReleasedMotionEvent(current IGPoint,
 
 // throws Exception
 func (this *MotionGestureRecognizer) ProcessDraggedMotionEvent(current IGPoint, deviceId int, buttonMask int) {
+current = JavaDesktopDynamic(current)
+
         if this.Previous == this.Origin || this.Intermediate == this.Origin {
             this.Previous = current
             this.Intermediate = current
@@ -188,6 +197,8 @@ func (this *MotionGestureRecognizer) ProcessDraggedMotionEvent(current IGPoint, 
 
 // throws Exception
 func (this *MotionGestureRecognizer) ProcessMovedMotionEvent(current IGPoint, deviceId int, button int) bool {
+current = JavaDesktopDynamic(current)
+
         var event *MotionGestureEvent = this.MotionEventCircularPool.GetInstance(TouchMotionGestureFactory_GetInstance().NO_MOTION); _ = event
         event.SetPreviousPoint(this.Previous)
         event.SetCurrentPoint(current)
@@ -198,6 +209,8 @@ func (this *MotionGestureRecognizer) ProcessMovedMotionEvent(current IGPoint, de
 
 // throws Exception
 func (this *MotionGestureRecognizer) ProcessScrolledMotionEvent(current IGPoint, deviceId int, button int) bool {
+current = JavaDesktopDynamic(current)
+
         var touchMotionGestureFactory *TouchMotionGestureFactory = TouchMotionGestureFactory_GetInstance(); _ = touchMotionGestureFactory
         var newMotionGesture *MotionGestureInput = touchMotionGestureFactory.NO_MOTION; _ = newMotionGesture
         if button > 0 {

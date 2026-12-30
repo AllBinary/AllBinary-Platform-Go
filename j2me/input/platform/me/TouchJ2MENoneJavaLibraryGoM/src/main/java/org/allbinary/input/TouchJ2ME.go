@@ -49,7 +49,10 @@ type TouchJ2ME struct {
 
 
 func NewTouchJ2ME() *TouchJ2ME {
-    this := &TouchJ2ME{}
+javaObject := new(TouchJ2ME)
+ return JavaInit_NewTouchJ2ME(javaObject, javaObject) }
+func JavaInit_NewTouchJ2ME(this *TouchJ2ME, javaSelf any) *TouchJ2ME {
+    
     return this
 }
 

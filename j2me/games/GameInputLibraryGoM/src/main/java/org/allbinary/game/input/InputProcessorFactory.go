@@ -46,21 +46,28 @@ type InputProcessorFactory struct {
     InputProcessor IInputProcessor
 }
 
-var InputProcessorFactory_Instance *InputProcessorFactory = NewInputProcessorFactory()
+var InputProcessorFactory_Instance *InputProcessorFactory 
 
 func (this *InputProcessorFactory) initFields() {
     this.InputProcessor = NewInputProcessor()
 }
 
 func NewInputProcessorFactory() *InputProcessorFactory {
-    this := &InputProcessorFactory{}
+javaObject := new(InputProcessorFactory)
+ return JavaInit_NewInputProcessorFactory(javaObject, javaObject) }
+func JavaInit_NewInputProcessorFactory(this *InputProcessorFactory, javaSelf any) *InputProcessorFactory {
+InputProcessorFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func InputProcessorFactory_GetInstance() *InputProcessorFactory {
-        return InputProcessorFactory_Instance
+InputProcessorFactory_EnsureInitialized()
+
+        return (*InputProcessorFactory_Instance_Access())
 }
 
 
@@ -68,3 +75,11 @@ func (this *InputProcessorFactory) GetInputProcessor() IInputProcessor {
         return this.InputProcessor
 }
 
+
+var InputProcessorFactory_classInit JavaClassInit
+func InputProcessorFactory_EnsureInitialized() {
+InputProcessorFactory_classInit.Ensure(func() {
+InputProcessorFactory_Instance = NewInputProcessorFactory()
+})
+}
+func InputProcessorFactory_Instance_Access() **InputProcessorFactory { InputProcessorFactory_EnsureInitialized(); return &InputProcessorFactory_Instance }

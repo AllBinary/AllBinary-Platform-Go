@@ -64,8 +64,19 @@ func (this *CaptionAnimation) initFields() {
 
 
 func NewCaptionAnimation(animationInterface IAnimation, overlayAnimationInterface IAnimation, captionDx int, captionDy int, dx int, dy int) *CaptionAnimation {
-    this := &CaptionAnimation{}
-    this.Animation = *NewAnimation()
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+overlayAnimationInterface = JavaDesktopDynamic(overlayAnimationInterface)
+
+javaObject := new(CaptionAnimation)
+ return JavaInit_NewCaptionAnimation(javaObject, javaObject, animationInterface, overlayAnimationInterface, captionDx, captionDy, dx, dy) }
+func JavaInit_NewCaptionAnimation(this *CaptionAnimation, javaSelf any, animationInterface IAnimation, overlayAnimationInterface IAnimation, captionDx int, captionDy int, dx int, dy int) *CaptionAnimation {
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+overlayAnimationInterface = JavaDesktopDynamic(overlayAnimationInterface)
+
+    
+    JavaInit_NewAnimation(&this.Animation, javaSelf)
     this.initFields()
         this.AnimationInterface = animationInterface
         this.OverlayAnimationInterface = overlayAnimationInterface
@@ -83,12 +94,16 @@ func (this *CaptionAnimation) NextFrame() {
 
 
 func (this *CaptionAnimation) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.AnimationInterface.PaintXY(graphics, x + this.CaptionDx, y + this.CaptionDy)
         this.OverlayAnimationInterface.PaintXY(graphics, x + this.CaptionDx + this.Dx, y + this.CaptionDy + this.Dy)
 }
 
 
 func (this *CaptionAnimation) PaintThreedXYZ(graphics IGraphics, x int, y int, z int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.AnimationInterface.PaintThreedXYZ(graphics, x + this.CaptionDx, y + this.CaptionDy, z)
         this.OverlayAnimationInterface.PaintThreedXYZ(graphics, x + this.CaptionDx + this.Dx, y + this.CaptionDy + this.Dy, z)
 }

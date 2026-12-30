@@ -47,7 +47,7 @@ type GameNotificationEventHandler struct {
     Enabled bool
 }
 
-var GameNotificationEventHandler_Instance *GameNotificationEventHandler = NewGameNotificationEventHandler()
+var GameNotificationEventHandler_Instance *GameNotificationEventHandler 
 
 func (this *GameNotificationEventHandler) initFields() {
     this.Enabled = true
@@ -55,34 +55,46 @@ func (this *GameNotificationEventHandler) initFields() {
 
 
 func NewGameNotificationEventHandler() *GameNotificationEventHandler {
-    this := &GameNotificationEventHandler{}
-    this.BasicEventHandler = *NewBasicEventHandler()
+javaObject := new(GameNotificationEventHandler)
+ return JavaInit_NewGameNotificationEventHandler(javaObject, javaObject) }
+func JavaInit_NewGameNotificationEventHandler(this *GameNotificationEventHandler, javaSelf any) *GameNotificationEventHandler {
+GameNotificationEventHandler_EnsureInitialized()
+
+    
+    JavaInit_NewBasicEventHandler(&this.BasicEventHandler, javaSelf)
     this.initFields()
     return this
 }
 
 
-// synchronized
 func (this *GameNotificationEventHandler) RemoveAllListeners() {
-        var eventListenerInterface EventListenerInterface = NullEventListener_NULL_EVENT_LISTENER; _ = eventListenerInterface
-        var list IBasicArrayList = this.EventListenerInterfaceList; _ = list
-        if list.Size() > 0 {
-            eventListenerInterface = func() EventListenerInterface { value := any(list.BasicArrayList_().ObjectArray[0]); if value == nil { var zero EventListenerInterface; return zero }; return value.(EventListenerInterface) }()
-        }
-        this.BasicEventHandler.RemoveAllListeners()
-        if eventListenerInterface != NullEventListener_NULL_EVENT_LISTENER {
-            this.AddListenerInterface(eventListenerInterface)
+        { // synchronized (this.LockObject)
+            var eventListenerInterface EventListenerInterface = (*NullEventListener_NULL_EVENT_LISTENER_Access()); _ = eventListenerInterface
+            var list IBasicArrayList = this.EventListenerInterfaceList; _ = list
+            if list.Size() > 0 {
+                eventListenerInterface = func() EventListenerInterface { value := any(list.BasicArrayList_().ObjectArray[0]); if value == nil { var zero EventListenerInterface; return zero }; return value.(EventListenerInterface) }()
+            }
+            this.BasicEventHandler.RemoveAllListeners()
+            if eventListenerInterface != (*NullEventListener_NULL_EVENT_LISTENER_Access()) {
+                this.AddListenerInterface(eventListenerInterface)
+            }
         }
 }
 
 
 func GameNotificationEventHandler_GetInstance() *GameNotificationEventHandler {
-        return GameNotificationEventHandler_Instance
+GameNotificationEventHandler_EnsureInitialized()
+
+        return (*GameNotificationEventHandler_Instance_Access())
 }
 
 
 // throws Exception
 func (this *GameNotificationEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
+eventObject = JavaDesktopDynamic(eventObject)
+
         if !this.Enabled {
             return
         }
@@ -90,3 +102,10 @@ func (this *GameNotificationEventHandler) Process(eventObject IAllBinaryEventObj
         gameNotificationListenerInterface.OnGameNotificationEvent(func() *GameNotificationEvent { value := any(eventObject); if value == nil { var zero *GameNotificationEvent; return zero }; return value.(*GameNotificationEvent) }())
 }
 
+var GameNotificationEventHandler_classInit JavaClassInit
+func GameNotificationEventHandler_EnsureInitialized() {
+GameNotificationEventHandler_classInit.Ensure(func() {
+GameNotificationEventHandler_Instance = NewGameNotificationEventHandler()
+})
+}
+func GameNotificationEventHandler_Instance_Access() **GameNotificationEventHandler { GameNotificationEventHandler_EnsureInitialized(); return &GameNotificationEventHandler_Instance }

@@ -50,7 +50,7 @@ type GameFeatureUtil struct {
     GAME_FEATURE_CHANGED string
 }
 
-var GameFeatureUtil_Instance *GameFeatureUtil = NewGameFeatureUtil()
+var GameFeatureUtil_Instance *GameFeatureUtil 
 
 func (this *GameFeatureUtil) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -61,19 +61,28 @@ func (this *GameFeatureUtil) initFields() {
 }
 
 func NewGameFeatureUtil() *GameFeatureUtil {
-    this := &GameFeatureUtil{}
+javaObject := new(GameFeatureUtil)
+ return JavaInit_NewGameFeatureUtil(javaObject, javaObject) }
+func JavaInit_NewGameFeatureUtil(this *GameFeatureUtil, javaSelf any) *GameFeatureUtil {
+GameFeatureUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GameFeatureUtil_GetInstance() *GameFeatureUtil {
-        return GameFeatureUtil_Instance
+GameFeatureUtil_EnsureInitialized()
+
+        return (*GameFeatureUtil_Instance_Access())
 }
 
 
 // throws Exception
 func (this *GameFeatureUtil) SetDefault(choiceGroup IChoiceGroup) {
+choiceGroup = JavaDesktopDynamic(choiceGroup)
+
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         var METHOD_NAME string = "setDefault"; _ = METHOD_NAME
         var SELECTED_ARRAY_RETURN string = "selectedArray_return["; _ = SELECTED_ARRAY_RETURN
@@ -82,7 +91,7 @@ func (this *GameFeatureUtil) SetDefault(choiceGroup IChoiceGroup) {
         var total int = choiceGroup.GetSelectedFlags(selectedArray_return); _ = total
         stringBuffer.Append("Multiple Total Choices: ")
         stringBuffer.Appendint(total)
-        this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, METHOD_NAME)
+        this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, METHOD_NAME)
         var features *Features = Features_GetInstance(); _ = features
         for index := int(0); index < len(selectedArray_return); index++ {
             var isSelected bool = selectedArray_return[index]; _ = isSelected
@@ -91,7 +100,7 @@ func (this *GameFeatureUtil) SetDefault(choiceGroup IChoiceGroup) {
             stringBuffer.Appendint(index)
             stringBuffer.Append(SELECTED_SEP)
             stringBuffer.Appendboolean(isSelected)
-            this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, METHOD_NAME)
+            this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, METHOD_NAME)
             var selectedChoiceLabel string = choiceGroup.GetString(index); _ = selectedChoiceLabel
             var gameFeature IFeature = Feature_GetInstance(selectedChoiceLabel); _ = gameFeature
             if features.IsDefault(gameFeature) {
@@ -107,6 +116,8 @@ func (this *GameFeatureUtil) SetDefault(choiceGroup IChoiceGroup) {
 
 // throws Exception
 func (this *GameFeatureUtil) UpdateMultiple(choiceGroup IChoiceGroup) {
+choiceGroup = JavaDesktopDynamic(choiceGroup)
+
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         var METHOD_NAME string = "updateMultiple"; _ = METHOD_NAME
         var SELECTED_ARRAY_RETURN string = "selectedArray_return["; _ = SELECTED_ARRAY_RETURN
@@ -115,7 +126,7 @@ func (this *GameFeatureUtil) UpdateMultiple(choiceGroup IChoiceGroup) {
         var total int = choiceGroup.GetSelectedFlags(selectedArray_return); _ = total
         stringBuffer.Append("Multiple Total Choices: ")
         stringBuffer.Appendint(total)
-        this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, METHOD_NAME)
+        this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, METHOD_NAME)
         var features *Features = Features_GetInstance(); _ = features
         for index := int(0); index < len(selectedArray_return); index++ {
             var isSelected bool = selectedArray_return[index]; _ = isSelected
@@ -124,7 +135,7 @@ func (this *GameFeatureUtil) UpdateMultiple(choiceGroup IChoiceGroup) {
             stringBuffer.Appendint(index)
             stringBuffer.Append(SELECTED_SEP)
             stringBuffer.Appendboolean(isSelected)
-            this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, METHOD_NAME)
+            this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, METHOD_NAME)
             var selectedChoiceLabel string = choiceGroup.GetString(index); _ = selectedChoiceLabel
             var gameFeature IFeature = Feature_GetInstance(selectedChoiceLabel); _ = gameFeature
             if !isSelected && features.IsFeature(gameFeature) {
@@ -138,6 +149,8 @@ func (this *GameFeatureUtil) UpdateMultiple(choiceGroup IChoiceGroup) {
 
 // throws Exception
 func (this *GameFeatureUtil) UpdateExclusiveForChoiceGroup(choiceGroup IChoiceGroup) {
+choiceGroup = JavaDesktopDynamic(choiceGroup)
+
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         var METHOD_NAME string = "updateExclusive"; _ = METHOD_NAME
         var SELECTED_ARRAY_RETURN string = "selectedArray_return["; _ = SELECTED_ARRAY_RETURN
@@ -146,7 +159,7 @@ func (this *GameFeatureUtil) UpdateExclusiveForChoiceGroup(choiceGroup IChoiceGr
         var total int = choiceGroup.GetSelectedFlags(selectedArray_return); _ = total
         stringBuffer.Append("Exclusive Total Choices: 1==")
         stringBuffer.Appendint(total)
-        this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, METHOD_NAME)
+        this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, METHOD_NAME)
         for index := int(0); index < len(selectedArray_return); index++ {
             var isSelected bool = selectedArray_return[index]; _ = isSelected
             stringBuffer.Delete(0, stringBuffer.Length())
@@ -154,7 +167,7 @@ func (this *GameFeatureUtil) UpdateExclusiveForChoiceGroup(choiceGroup IChoiceGr
             stringBuffer.Appendint(index)
             stringBuffer.Append(SELECTED_SEP)
             stringBuffer.Appendboolean(isSelected)
-            this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, METHOD_NAME)
+            this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, METHOD_NAME)
             if isSelected {
                 var selectedChoiceLabel string = choiceGroup.GetString(index); _ = selectedChoiceLabel
                 this.UpdateExclusive(selectedChoiceLabel)
@@ -178,7 +191,7 @@ func (this *GameFeatureUtil) IsExclusive(itemLabel string) bool {
 
 // throws Exception
 func (this *GameFeatureUtil) UpdateExclusive(selectedChoiceLabel string) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(CommonLabels_GetInstance().ITEM_LABEL).Append(selectedChoiceLabel)), this, "updateExclusive")
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(CommonLabels_GetInstance().ITEM_LABEL).Append(selectedChoiceLabel)), this, "updateExclusive")
         var gameFeature IFeature = Feature_GetInstance(selectedChoiceLabel); _ = gameFeature
         var hashtable *ABHashtable[any, any] = GameFeatureChoiceGroups_GetExclusiveInstance().Get(); _ = hashtable
         var objectArray []any = HashtableUtil_GetInstance().GetKeysAsArray(hashtable); _ = objectArray
@@ -195,6 +208,10 @@ func (this *GameFeatureUtil) UpdateExclusive(selectedChoiceLabel string) {
 
 // throws Exception
 func (this *GameFeatureUtil) UpdateExclusiveList(gameFeature IFeature, list IBasicArrayList) {
+gameFeature = JavaDesktopDynamic(gameFeature)
+
+list = JavaDesktopDynamic(list)
+
         if list.Contains(gameFeature) {
             var features *Features = Features_GetInstance(); _ = features
             var addIndex int = list.IndexOf(gameFeature); _ = addIndex
@@ -209,3 +226,11 @@ func (this *GameFeatureUtil) UpdateExclusiveList(gameFeature IFeature, list IBas
         }
 }
 
+
+var GameFeatureUtil_classInit JavaClassInit
+func GameFeatureUtil_EnsureInitialized() {
+GameFeatureUtil_classInit.Ensure(func() {
+GameFeatureUtil_Instance = NewGameFeatureUtil()
+})
+}
+func GameFeatureUtil_Instance_Access() **GameFeatureUtil { GameFeatureUtil_EnsureInitialized(); return &GameFeatureUtil_Instance }

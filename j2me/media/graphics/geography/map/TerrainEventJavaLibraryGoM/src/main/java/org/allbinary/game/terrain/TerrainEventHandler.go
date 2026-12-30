@@ -47,7 +47,7 @@ type TerrainEventHandler struct {
     List IBasicArrayList
 }
 
-var TerrainEventHandler_Hashtable *ABHashtable[any, any] = StdUtil_GetInstance().NULL_TABLE
+var TerrainEventHandler_Hashtable *ABHashtable[any, any] 
 
 func (this *TerrainEventHandler) initFields() {
     this.List = NewBasicArrayListD()
@@ -55,23 +55,32 @@ func (this *TerrainEventHandler) initFields() {
 
 
 func TerrainEventHandler_Init() {
-        TerrainEventHandler_Hashtable = StdUtil_GetInstance().CreateHashtable()
+TerrainEventHandler_EnsureInitialized()
+
+        (*TerrainEventHandler_Hashtable_Access()) = StdUtil_GetInstance().CreateHashtable()
 }
 
 
 func TerrainEventHandler_GetInstance(anyType any) *TerrainEventHandler {
-        var eventHandlerCanBeNull any = TerrainEventHandler_Hashtable.Get(anyType); _ = eventHandlerCanBeNull
+TerrainEventHandler_EnsureInitialized()
+
+        var eventHandlerCanBeNull any = (*TerrainEventHandler_Hashtable_Access()).Get(anyType); _ = eventHandlerCanBeNull
         if eventHandlerCanBeNull == nil {
             eventHandlerCanBeNull = NewTerrainEventHandler()
-            TerrainEventHandler_Hashtable.Put(anyType, eventHandlerCanBeNull)
+            (*TerrainEventHandler_Hashtable_Access()).Put(anyType, eventHandlerCanBeNull)
         }
         return func() *TerrainEventHandler { value := any(eventHandlerCanBeNull); if value == nil { var zero *TerrainEventHandler; return zero }; return value.(*TerrainEventHandler) }()
 }
 
 
 func NewTerrainEventHandler() *TerrainEventHandler {
-    this := &TerrainEventHandler{}
-    this.BasicEventHandler = *NewBasicEventHandler()
+javaObject := new(TerrainEventHandler)
+ return JavaInit_NewTerrainEventHandler(javaObject, javaObject) }
+func JavaInit_NewTerrainEventHandler(this *TerrainEventHandler, javaSelf any) *TerrainEventHandler {
+TerrainEventHandler_EnsureInitialized()
+
+    
+    JavaInit_NewBasicEventHandler(&this.BasicEventHandler, javaSelf)
     this.initFields()
     return this
 }
@@ -91,6 +100,8 @@ func (this *TerrainEventHandler) RemoveAllListeners() {
 
 
 func (this *TerrainEventHandler) RemoveListener(eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
         this.List.Remove(eventListenerInterface)
         this.BasicEventHandler.RemoveListener(eventListenerInterface)
 }
@@ -98,6 +109,8 @@ func (this *TerrainEventHandler) RemoveListener(eventListenerInterface EventList
 
 // throws Exception
 func (this *TerrainEventHandler) FireEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         for index := int(this.List.Size()); Java_PreDecrement(&index) >= 0;  {
             if tryControl1 := func() (tryControl1 int) {
                 defer func() {
@@ -120,7 +133,18 @@ func (this *TerrainEventHandler) FireEvent(eventObject IAllBinaryEventObject) {
 
 // throws Exception
 func (this *TerrainEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
+eventObject = JavaDesktopDynamic(eventObject)
+
         var terrainEventListenerInterface TerrainEventListenerInterface = func() TerrainEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero TerrainEventListenerInterface; return zero }; return value.(TerrainEventListenerInterface) }(); _ = terrainEventListenerInterface
         terrainEventListenerInterface.OnTerrainEvent(func() *TerrainEvent { value := any(eventObject); if value == nil { var zero *TerrainEvent; return zero }; return value.(*TerrainEvent) }())
 }
 
+var TerrainEventHandler_classInit JavaClassInit
+func TerrainEventHandler_EnsureInitialized() {
+TerrainEventHandler_classInit.Ensure(func() {
+TerrainEventHandler_Hashtable = StdUtil_GetInstance().NULL_TABLE
+})
+}
+func TerrainEventHandler_Hashtable_Access() **ABHashtable[any, any] { TerrainEventHandler_EnsureInitialized(); return &TerrainEventHandler_Hashtable }

@@ -49,7 +49,7 @@ type Direction struct {
     FrameFactor int
 }
 
-var Direction_DirectionArray []*Direction = make([]*Direction, 13)
+var Direction_DirectionArray []*Direction 
 
 func (this *Direction) initFields() {
     
@@ -60,19 +60,26 @@ func (this *Direction) initFields() {
 
 
 func NewDirection(name string, otherName string, value int, frameFactor int) *Direction {
-    this := &Direction{}
+javaObject := new(Direction)
+ return JavaInit_NewDirection(javaObject, javaObject, name, otherName, value, frameFactor) }
+func JavaInit_NewDirection(this *Direction, javaSelf any, name string, otherName string, value int, frameFactor int) *Direction {
+Direction_EnsureInitialized()
+
+    
     this.initFields()
         this.Name = name
         this.OtherName = otherName
         this.Value = value
         this.FrameFactor = frameFactor
-        Direction_DirectionArray[value] = this
+        (*Direction_DirectionArray_Access())[value] = JavaDesktopAs((*Direction_DirectionArray_Access())[value], this)
     return this
 }
 
 
 func Direction_GetInstance(direction int) *Direction {
-        return Direction_DirectionArray[direction]
+Direction_EnsureInitialized()
+
+        return (*Direction_DirectionArray_Access())[direction]
 }
 
 
@@ -104,10 +111,18 @@ func (this *Direction) ToString() string {
         stringBuffer.Append(this.GetOtherName())
         stringBuffer.Append(" Value: ")
         stringBuffer.Appendint(this.Value)
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *Direction) String() string {
     return this.ToString()
 }
 
+
+var Direction_classInit JavaClassInit
+func Direction_EnsureInitialized() {
+Direction_classInit.Ensure(func() {
+Direction_DirectionArray = make([]*Direction, 13)
+})
+}
+func Direction_DirectionArray_Access() *[]*Direction { Direction_EnsureInitialized(); return &Direction_DirectionArray }

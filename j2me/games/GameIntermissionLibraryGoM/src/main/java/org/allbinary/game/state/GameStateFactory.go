@@ -50,7 +50,7 @@ type GameStateFactory struct {
     SHOW_HIGH_SCORE_GAME_STATE *GameState
 }
 
-var GameStateFactory_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GameStateFactory_Instance any 
 
 func (this *GameStateFactory) initFields() {
     this.Index = 0
@@ -62,15 +62,22 @@ func (this *GameStateFactory) initFields() {
 
 
 func GameStateFactory_GetInstance() *GameStateFactory {
-        if GameStateFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GameStateFactory_Instance = NewGameStateFactory()
+GameStateFactory_EnsureInitialized()
+
+        if (*GameStateFactory_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GameStateFactory_Instance_Access()) = NewGameStateFactory()
         }
-        return func() *GameStateFactory { value := any(GameStateFactory_Instance); if value == nil { var zero *GameStateFactory; return zero }; return value.(*GameStateFactory) }()
+        return func() *GameStateFactory { value := any((*GameStateFactory_Instance_Access())); if value == nil { var zero *GameStateFactory; return zero }; return value.(*GameStateFactory) }()
 }
 
 
 func NewGameStateFactory() *GameStateFactory {
-    this := &GameStateFactory{}
+javaObject := new(GameStateFactory)
+ return JavaInit_NewGameStateFactory(javaObject, javaObject) }
+func JavaInit_NewGameStateFactory(this *GameStateFactory, javaSelf any) *GameStateFactory {
+GameStateFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -80,3 +87,10 @@ func (this *GameStateFactory) CreateGameState(name string) *GameState {
         return NewGameState(name, Java_PostIncrement(&this.Index))
 }
 
+var GameStateFactory_classInit JavaClassInit
+func GameStateFactory_EnsureInitialized() {
+GameStateFactory_classInit.Ensure(func() {
+GameStateFactory_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GameStateFactory_Instance_Access() *any { GameStateFactory_EnsureInitialized(); return &GameStateFactory_Instance }

@@ -234,7 +234,7 @@ type CommonDataFileStrings struct {
     ENCRYPTED_EXTENSION string
 }
 
-var CommonDataFileStrings_Instance *CommonDataFileStrings = NewCommonDataFileStrings()
+var CommonDataFileStrings_Instance *CommonDataFileStrings 
 
 func (this *CommonDataFileStrings) initFields() {
     this.XML = "xml"
@@ -429,13 +429,28 @@ func (this *CommonDataFileStrings) initFields() {
 }
 
 func NewCommonDataFileStrings() *CommonDataFileStrings {
-    this := &CommonDataFileStrings{}
+javaObject := new(CommonDataFileStrings)
+ return JavaInit_NewCommonDataFileStrings(javaObject, javaObject) }
+func JavaInit_NewCommonDataFileStrings(this *CommonDataFileStrings, javaSelf any) *CommonDataFileStrings {
+CommonDataFileStrings_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func CommonDataFileStrings_GetInstance() *CommonDataFileStrings {
-        return CommonDataFileStrings_Instance
+CommonDataFileStrings_EnsureInitialized()
+
+        return (*CommonDataFileStrings_Instance_Access())
 }
 
+
+var CommonDataFileStrings_classInit JavaClassInit
+func CommonDataFileStrings_EnsureInitialized() {
+CommonDataFileStrings_classInit.Ensure(func() {
+CommonDataFileStrings_Instance = NewCommonDataFileStrings()
+})
+}
+func CommonDataFileStrings_Instance_Access() **CommonDataFileStrings { CommonDataFileStrings_EnsureInitialized(); return &CommonDataFileStrings_Instance }

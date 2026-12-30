@@ -57,12 +57,17 @@ func (this *LoadTextures) LoadTextures_() *LoadTextures {
 
 
 func NewLoadTextures() *LoadTextures {
-    this := &LoadTextures{}
+javaObject := new(LoadTextures)
+ return JavaInit_NewLoadTextures(javaObject, javaObject) }
+func JavaInit_NewLoadTextures(this *LoadTextures, javaSelf any) *LoadTextures {
+    
     return this
 }
 
 
 // throws Exception
 func (this *LoadTextures) Load(gl GL10) {
+gl = JavaDesktopDynamic(gl)
+
 }
 

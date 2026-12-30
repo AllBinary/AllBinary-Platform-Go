@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type TimeDelayHelper struct {
+javaDesktopSelf any
+
     StartTime int64
     ElapsedTimeAtPause int64
     Delay int
@@ -82,7 +84,12 @@ func (this *TimeDelayHelper) initFields() {
 
 
 func NewTimeDelayHelper(delay int) *TimeDelayHelper {
-    this := &TimeDelayHelper{}
+javaObject := new(TimeDelayHelper)
+ return JavaInit_NewTimeDelayHelper(javaObject, javaObject, delay) }
+func JavaInit_NewTimeDelayHelper(this *TimeDelayHelper, javaSelf any, delay int) *TimeDelayHelper {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         this.Delay = delay
         this.SetStartTimeTNT()
@@ -202,8 +209,8 @@ func (this *TimeDelayHelper) ToStringAt(currentTime int64) string {
         var elapsed int64 = this.GetElapsed(currentTime); _ = elapsed
         if elapsed > 0 {
             var commonLabels *CommonLabels = CommonLabels_GetInstance(); _ = commonLabels
-            var elapsedAsString string = fmt.Sprint(elapsed); _ = elapsedAsString
-            return fmt.Sprint(NewStringMaker().Append(commonLabels.START).Appendlong(this.StartTime).Append(commonLabels.CURRENT).Appendlong(currentTime).Append(commonLabels.ELAPSED).Append(elapsedAsString))
+            var elapsedAsString string = JavaDesktopString(elapsed); _ = elapsedAsString
+            return JavaDesktopString(NewStringMaker().Append(commonLabels.START).Appendlong(this.StartTime).Append(commonLabels.CURRENT).Appendlong(currentTime).Append(commonLabels.ELAPSED).Append(elapsedAsString))
         } else {
             return StringUtil_GetInstance().EMPTY_STRING
         }
@@ -216,8 +223,8 @@ func (this *TimeDelayHelper) ToString() string {
         var elapsed int64 = this.GetElapsed(currentTime); _ = elapsed
         if elapsed > 0 {
             var commonLabels *CommonLabels = CommonLabels_GetInstance(); _ = commonLabels
-            var elapsedAsString string = fmt.Sprint(elapsed); _ = elapsedAsString
-            return fmt.Sprint(NewStringMaker().Append(commonLabels.START).Appendlong(this.StartTime).Append(commonLabels.CURRENT).Appendlong(currentTime).Append(commonLabels.ELAPSED).Append(elapsedAsString))
+            var elapsedAsString string = JavaDesktopString(elapsed); _ = elapsedAsString
+            return JavaDesktopString(NewStringMaker().Append(commonLabels.START).Appendlong(this.StartTime).Append(commonLabels.CURRENT).Appendlong(currentTime).Append(commonLabels.ELAPSED).Append(elapsedAsString))
         } else {
             return StringUtil_GetInstance().EMPTY_STRING
         }
@@ -228,3 +235,6 @@ func (this *TimeDelayHelper) String() string {
     return this.ToString()
 }
 
+
+func (this *TimeDelayHelper) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *TimeDelayHelper) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

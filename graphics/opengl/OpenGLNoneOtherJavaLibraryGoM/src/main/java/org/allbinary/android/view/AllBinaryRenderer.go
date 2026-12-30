@@ -45,16 +45,23 @@ var _ = unicode.IsDigit
 type AllBinaryRenderer struct {
 }
 
-var AllBinaryRenderer_Instance *AllBinaryRenderer = NewAllBinaryRenderer()
+var AllBinaryRenderer_Instance *AllBinaryRenderer 
 
 func NewAllBinaryRenderer() *AllBinaryRenderer {
-    this := &AllBinaryRenderer{}
+javaObject := new(AllBinaryRenderer)
+ return JavaInit_NewAllBinaryRenderer(javaObject, javaObject) }
+func JavaInit_NewAllBinaryRenderer(this *AllBinaryRenderer, javaSelf any) *AllBinaryRenderer {
+AllBinaryRenderer_EnsureInitialized()
+
+    
     return this
 }
 
 
 func AllBinaryRenderer_GetInstance() *AllBinaryRenderer {
-        return AllBinaryRenderer_Instance
+AllBinaryRenderer_EnsureInitialized()
+
+        return (*AllBinaryRenderer_Instance_Access())
 }
 
 
@@ -65,3 +72,11 @@ func (this *AllBinaryRenderer) SetRunnable(runnable Runnable) {
 func (this *AllBinaryRenderer) ClearRunnable() {
 }
 
+
+var AllBinaryRenderer_classInit JavaClassInit
+func AllBinaryRenderer_EnsureInitialized() {
+AllBinaryRenderer_classInit.Ensure(func() {
+AllBinaryRenderer_Instance = NewAllBinaryRenderer()
+})
+}
+func AllBinaryRenderer_Instance_Access() **AllBinaryRenderer { AllBinaryRenderer_EnsureInitialized(); return &AllBinaryRenderer_Instance }

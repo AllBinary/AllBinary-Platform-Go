@@ -48,7 +48,7 @@ type NoHighScoresFactory struct {
     NO_HIGH_SCORES []IHighScores
 }
 
-var NoHighScoresFactory_Instance *NoHighScoresFactory = NewNoHighScoresFactory()
+var NoHighScoresFactory_Instance *NoHighScoresFactory 
 
 func (this *NoHighScoresFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -57,19 +57,28 @@ func (this *NoHighScoresFactory) initFields() {
 
 
 func NoHighScoresFactory_GetInstance() *NoHighScoresFactory {
-        return NoHighScoresFactory_Instance
+NoHighScoresFactory_EnsureInitialized()
+
+        return (*NoHighScoresFactory_Instance_Access())
 }
 
 
 func NewNoHighScoresFactory() *NoHighScoresFactory {
-    this := &NoHighScoresFactory{}
-    this.HighScoresBase = *NewHighScoresBase()
+javaObject := new(NoHighScoresFactory)
+ return JavaInit_NewNoHighScoresFactory(javaObject, javaObject) }
+func JavaInit_NewNoHighScoresFactory(this *NoHighScoresFactory, javaSelf any) *NoHighScoresFactory {
+NoHighScoresFactory_EnsureInitialized()
+
+    
+    JavaInit_NewHighScoresBase(&this.HighScoresBase, javaSelf)
     this.initFields()
     return this
 }
 
 
 func (this *NoHighScoresFactory) FetchHighScores(gameInfo *GameInfo, highScoresResultsListener HighScoresResultsListener) {
+highScoresResultsListener = JavaDesktopDynamic(highScoresResultsListener)
+
         this.LogUtil.PutF("Getting No HighScores", this, "fetchHighScores")
         highScoresResultsListener.SetHighScoresArray(this.NO_HIGH_SCORES)
 }
@@ -79,3 +88,10 @@ func (this *NoHighScoresFactory) CreateHighScoresHelper() HighScoresHelperBaseIn
         return NewHighScoresHelperBase()
 }
 
+var NoHighScoresFactory_classInit JavaClassInit
+func NoHighScoresFactory_EnsureInitialized() {
+NoHighScoresFactory_classInit.Ensure(func() {
+NoHighScoresFactory_Instance = NewNoHighScoresFactory()
+})
+}
+func NoHighScoresFactory_Instance_Access() **NoHighScoresFactory { NoHighScoresFactory_EnsureInitialized(); return &NoHighScoresFactory_Instance }

@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type HackRotationSpriteIndexedAnimation struct {
+javaDesktopSelf any
+
     RotationAnimation
     Sprite ISprite
     Image IImage
@@ -77,8 +79,25 @@ func (this *HackRotationSpriteIndexedAnimation) initFields() {
 
 
 func NewHackRotationSpriteIndexedAnimation(sprite ISprite, image IImage, angleInfo *AngleInfo, animationBehavior IAnimationBehavior) *HackRotationSpriteIndexedAnimation {
-    this := &HackRotationSpriteIndexedAnimation{}
-        this.RotationAnimation = *NewRotationAnimation(angleInfo, CircularIndexUtil_CreateInstance(360 / int(angleInfo.GetAngleIncrementInfo().GetAngleIncrement())), animationBehavior)
+sprite = JavaDesktopDynamic(sprite)
+
+image = JavaDesktopDynamic(image)
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(HackRotationSpriteIndexedAnimation)
+ return JavaInit_NewHackRotationSpriteIndexedAnimation(javaObject, javaObject, sprite, image, angleInfo, animationBehavior) }
+func JavaInit_NewHackRotationSpriteIndexedAnimation(this *HackRotationSpriteIndexedAnimation, javaSelf any, sprite ISprite, image IImage, angleInfo *AngleInfo, animationBehavior IAnimationBehavior) *HackRotationSpriteIndexedAnimation {
+this.javaDesktopSelf = javaSelf
+
+sprite = JavaDesktopDynamic(sprite)
+
+image = JavaDesktopDynamic(image)
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewRotationAnimation(&this.RotationAnimation, javaSelf, angleInfo, CircularIndexUtil_CreateInstance(360 / int(angleInfo.GetAngleIncrementInfo().GetAngleIncrement())), animationBehavior)
         this.initFields()
         this.Sprite = sprite
         this.Image = image
@@ -93,18 +112,24 @@ func (this *HackRotationSpriteIndexedAnimation) GetAnimationSize() int {
 
 
 func (this *HackRotationSpriteIndexedAnimation) PaintFrame(g IGraphics, frame int, x int, y int) {
-        this.SetFrame(frame)
-        this.PaintXY(g, x, y)
+g = JavaDesktopDynamic(g)
+
+        JavaDesktopDynamic[IHackRotationSpriteIndexedAnimation](this).SetFrame(frame)
+        JavaDesktopDynamic[IHackRotationSpriteIndexedAnimation](this).PaintXY(g, x, y)
 }
 
 
 func (this *HackRotationSpriteIndexedAnimation) PaintXY(g IGraphics, x int, y int) {
+g = JavaDesktopDynamic(g)
+
         this.Sprite.SetPosition(x, y)
         this.Paint(g)
 }
 
 
 func (this *HackRotationSpriteIndexedAnimation) Paint(g IGraphics) {
+g = JavaDesktopDynamic(g)
+
         this.Sprite.Paint(g)
 }
 
@@ -142,3 +167,5 @@ func (this *HackRotationSpriteIndexedAnimation) GetSequence() []int {
         return PrimitiveIntUtil_GetArrayInstance()
 }
 
+func (this *HackRotationSpriteIndexedAnimation) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *HackRotationSpriteIndexedAnimation) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

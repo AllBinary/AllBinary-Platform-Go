@@ -14,7 +14,8 @@
  */
 // Generated Code Do Not Modify
 
-package allbinary
+package ag
+// GoLazyPackageConverter: moved to the ag Go package (uses ag classes)
 
 import (
     "errors"
@@ -28,6 +29,7 @@ import (
     "strings"
     "time"
     "unicode"
+    . "org/allbinary"
 )
 
 var _ = errors.New
@@ -41,6 +43,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
+var _ = Java_Equals
 
 type RTSPlayerLeftGameInputProcessor struct {
     RTSPlayerGameInputProcessor
@@ -49,14 +52,22 @@ type RTSPlayerLeftGameInputProcessor struct {
 
 
 func NewRTSPlayerLeftGameInputProcessor(rtsPlayerGameInput IRTSPlayerGameInput) *RTSPlayerLeftGameInputProcessor {
-    this := &RTSPlayerLeftGameInputProcessor{}
-        this.RTSPlayerGameInputProcessor = *NewRTSPlayerGameInputProcessor(rtsPlayerGameInput)
+rtsPlayerGameInput = JavaDesktopDynamic(rtsPlayerGameInput)
+
+javaObject := new(RTSPlayerLeftGameInputProcessor)
+ return JavaInit_NewRTSPlayerLeftGameInputProcessor(javaObject, javaObject, rtsPlayerGameInput) }
+func JavaInit_NewRTSPlayerLeftGameInputProcessor(this *RTSPlayerLeftGameInputProcessor, javaSelf any, rtsPlayerGameInput IRTSPlayerGameInput) *RTSPlayerLeftGameInputProcessor {
+rtsPlayerGameInput = JavaDesktopDynamic(rtsPlayerGameInput)
+
+    
+        JavaInit_NewRTSPlayerGameInputProcessor(&this.RTSPlayerGameInputProcessor, javaSelf, rtsPlayerGameInput)
     return this
 }
 
 
 // throws Exception
 func (this *RTSPlayerLeftGameInputProcessor) ProcessEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
         this.RtsPlayerGameInput.Left()
 }
-

@@ -54,8 +54,11 @@ func (this *PaintableComposite) initFields() {
 
 
 func NewPaintableComposite(paintableArray []PaintableInterface) *PaintableComposite {
-    this := &PaintableComposite{}
-    this.Paintable = *NewPaintable()
+javaObject := new(PaintableComposite)
+ return JavaInit_NewPaintableComposite(javaObject, javaObject, paintableArray) }
+func JavaInit_NewPaintableComposite(this *PaintableComposite, javaSelf any, paintableArray []PaintableInterface) *PaintableComposite {
+    
+    JavaInit_NewPaintable(&this.Paintable, javaSelf)
     this.initFields()
         this.PaintableArray = paintableArray
     return this
@@ -63,6 +66,8 @@ func NewPaintableComposite(paintableArray []PaintableInterface) *PaintableCompos
 
 
 func (this *PaintableComposite) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         for index := int(len(this.PaintableArray) - 1); index >= 0; index-- {
             this.PaintableArray[index].Paint(graphics)
         }
@@ -70,6 +75,8 @@ func (this *PaintableComposite) Paint(graphics IGraphics) {
 
 
 func (this *PaintableComposite) PaintThreed(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         for index := int(len(this.PaintableArray) - 1); index >= 0; index-- {
             this.PaintableArray[index].PaintThreed(graphics)
         }

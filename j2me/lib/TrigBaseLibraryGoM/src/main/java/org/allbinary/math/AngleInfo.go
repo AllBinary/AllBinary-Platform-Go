@@ -63,7 +63,10 @@ func AngleInfo_GetInstance(angleIncrement int16) *AngleInfo {
 
 
 func NewAngleInfo(angleIncrementInfo *AngleIncrementInfo) *AngleInfo {
-    this := &AngleInfo{}
+javaObject := new(AngleInfo)
+ return JavaInit_NewAngleInfo(javaObject, javaObject, angleIncrementInfo) }
+func JavaInit_NewAngleInfo(this *AngleInfo, javaSelf any, angleIncrementInfo *AngleIncrementInfo) *AngleInfo {
+    
     this.initFields()
         this.AngleIncrementInfo = angleIncrementInfo
     return this
@@ -97,7 +100,7 @@ func (this *AngleInfo) ToString() string {
         stringBuffer.Appendshort(this.Angle)
         stringBuffer.Append(CommonSeps_GetInstance().SPACE)
         stringBuffer.Append(StringUtil_GetInstance().ToString(this.GetAngleIncrementInfo()))
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *AngleInfo) String() string {

@@ -53,17 +53,21 @@ type LifeLayer struct {
 
 
 func NewLifeLayer() *LifeLayer {
-    this := &LifeLayer{}
-        this.AllBinaryLayer = *NewAllBinaryLayer(StringUtil_GetInstance().EMPTY_STRING, NewRectangle(PointFactory_GetInstance().ZERO_ZERO, 0, 0), ViewPosition_GetInstanceD())
+javaObject := new(LifeLayer)
+ return JavaInit_NewLifeLayer(javaObject, javaObject) }
+func JavaInit_NewLifeLayer(this *LifeLayer, javaSelf any) *LifeLayer {
+    
+        JavaInit_NewAllBinaryLayer(&this.AllBinaryLayer, javaSelf, StringUtil_GetInstance().EMPTY_STRING, NewRectangle(PointFactory_GetInstance().ZERO_ZERO, 0, 0), ViewPosition_GetInstanceD())
     return this
 }
 
 
 func (this *LifeLayer) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
 
 func (this *LifeLayer) Visit(lifeInterface *Life) {
         lifeInterface.Add(int16(Java_Int(1)))
 }
-

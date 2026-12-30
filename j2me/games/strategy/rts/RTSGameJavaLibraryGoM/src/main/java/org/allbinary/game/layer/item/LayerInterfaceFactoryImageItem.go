@@ -56,8 +56,19 @@ func (this *LayerInterfaceFactoryImageItem) initFields() {
 
 
 func NewLayerInterfaceFactoryImageItem(label string, img IImage, layout int, altText string, basicColor *BasicColor, animationArray []IAnimation, layerInterfaceFactoryInterface LayerInterfaceFactoryInterface) *LayerInterfaceFactoryImageItem {
-    this := &LayerInterfaceFactoryImageItem{}
-        this.ABCustomImageItem = *NewABCustomImageItem(label, img, layout, altText, basicColor, 0)
+layerInterfaceFactoryInterface = JavaDesktopDynamic(layerInterfaceFactoryInterface)
+
+img = JavaDesktopDynamic(img)
+
+javaObject := new(LayerInterfaceFactoryImageItem)
+ return JavaInit_NewLayerInterfaceFactoryImageItem(javaObject, javaObject, label, img, layout, altText, basicColor, animationArray, layerInterfaceFactoryInterface) }
+func JavaInit_NewLayerInterfaceFactoryImageItem(this *LayerInterfaceFactoryImageItem, javaSelf any, label string, img IImage, layout int, altText string, basicColor *BasicColor, animationArray []IAnimation, layerInterfaceFactoryInterface LayerInterfaceFactoryInterface) *LayerInterfaceFactoryImageItem {
+layerInterfaceFactoryInterface = JavaDesktopDynamic(layerInterfaceFactoryInterface)
+
+img = JavaDesktopDynamic(img)
+
+    
+        JavaInit_NewABCustomImageItem(&this.ABCustomImageItem, javaSelf, label, img, layout, altText, basicColor, 0)
         this.initFields()
         this.AnimationArray = animationArray
         this.LayerInterfaceFactoryInterface = layerInterfaceFactoryInterface
@@ -71,9 +82,10 @@ func (this *LayerInterfaceFactoryImageItem) GetLayerInterfaceFactoryInterface() 
 
 
 func (this *LayerInterfaceFactoryImageItem) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.ABCustomImageItem.PaintXY(graphics, x, y)
         for index := int(len(this.AnimationArray)); Java_PreDecrement(&index) >= 0;  {
             this.AnimationArray[index].PaintXY(graphics, x, y)
         }
 }
-

@@ -49,15 +49,23 @@ type HealthBarTwodAnimation struct {
 
 
 func NewHealthBarTwodAnimation(layerInterface IAllBinaryLayer, location int) *HealthBarTwodAnimation {
-    this := &HealthBarTwodAnimation{}
-        this.HealthBarAnimation = *NewHealthBarAnimation(layerInterface, location)
+layerInterface = JavaDesktopDynamic(layerInterface)
+
+javaObject := new(HealthBarTwodAnimation)
+ return JavaInit_NewHealthBarTwodAnimation(javaObject, javaObject, layerInterface, location) }
+func JavaInit_NewHealthBarTwodAnimation(this *HealthBarTwodAnimation, javaSelf any, layerInterface IAllBinaryLayer, location int) *HealthBarTwodAnimation {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
+    
+        JavaInit_NewHealthBarAnimation(&this.HealthBarAnimation, javaSelf, layerInterface, location)
     return this
 }
 
 
 func (this *HealthBarTwodAnimation) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         var ax int = this.AllbinaryLayer.GetViewPosition().GetX(); _ = ax
         this.BasicSetColorUtil.SetBasicColorP3(graphics, this.BasicColor, this.ColorP)
         graphics.FillRect(ax, this.GetY() - 1, this.X2, this.Thickness)
 }
-

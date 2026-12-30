@@ -47,4 +47,3 @@ type GameMidletEventListener interface {
     OnGameEnd(eventObject IAllBinaryEventObject)
 }
 
-

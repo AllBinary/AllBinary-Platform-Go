@@ -47,4 +47,3 @@ type DestroyedEventListenerInterface interface {
     OnDestroyed(destroyedEvent *DestroyedEvent)
 }
 
-

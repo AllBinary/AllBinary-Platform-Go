@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type AllBinarySensor struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
     CommonStrings *CommonStrings
 }
@@ -63,7 +65,7 @@ func (this *AllBinarySensor) AllBinarySensor_() *AllBinarySensor {
     return this
 }
 
-var AllBinarySensor_NULL_ALLBINARY_SENSOR IAllBinarySensor = NewAllBinarySensor()
+var AllBinarySensor_NULL_ALLBINARY_SENSOR IAllBinarySensor 
 var AllBinarySensor_Max int = 100
 
 func (this *AllBinarySensor) initFields() {
@@ -73,7 +75,14 @@ func (this *AllBinarySensor) initFields() {
 
 
 func NewAllBinarySensor() *AllBinarySensor {
-    this := &AllBinarySensor{}
+javaObject := new(AllBinarySensor)
+ return JavaInit_NewAllBinarySensor(javaObject, javaObject) }
+func JavaInit_NewAllBinarySensor(this *AllBinarySensor, javaSelf any) *AllBinarySensor {
+this.javaDesktopSelf = javaSelf
+
+AllBinarySensor_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -89,11 +98,15 @@ func (this *AllBinarySensor) Update() {
 
 
 func AllBinarySensor_SetMax(max_ int) {
+AllBinarySensor_EnsureInitialized()
+
         AllBinarySensor_Max = max_
 }
 
 
 func AllBinarySensor_GetMax() int {
+AllBinarySensor_EnsureInitialized()
+
         return AllBinarySensor_Max
 }
 
@@ -112,3 +125,14 @@ func (this *AllBinarySensor) OnSensorChange() {
         ForcedLogUtil_Log(this.CommonStrings.NOT_IMPLEMENTED, this)
 }
 
+
+var AllBinarySensor_classInit JavaClassInit
+func AllBinarySensor_EnsureInitialized() {
+AllBinarySensor_classInit.Ensure(func() {
+AllBinarySensor_NULL_ALLBINARY_SENSOR = NewAllBinarySensor()
+})
+}
+func AllBinarySensor_NULL_ALLBINARY_SENSOR_Access() *IAllBinarySensor { AllBinarySensor_EnsureInitialized(); return &AllBinarySensor_NULL_ALLBINARY_SENSOR }
+
+func (this *AllBinarySensor) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *AllBinarySensor) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

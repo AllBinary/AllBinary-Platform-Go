@@ -47,7 +47,10 @@ type LicensedDemoSetupFactory struct {
 
 
 func NewLicensedDemoSetupFactory() *LicensedDemoSetupFactory {
-    this := &LicensedDemoSetupFactory{}
+javaObject := new(LicensedDemoSetupFactory)
+ return JavaInit_NewLicensedDemoSetupFactory(javaObject, javaObject) }
+func JavaInit_NewLicensedDemoSetupFactory(this *LicensedDemoSetupFactory, javaSelf any) *LicensedDemoSetupFactory {
+    
     return this
 }
 
@@ -55,4 +58,3 @@ func NewLicensedDemoSetupFactory() *LicensedDemoSetupFactory {
 func (this *LicensedDemoSetupFactory) GetInstance() IDemoSetup {
         return NewDemoSetup()
 }
-

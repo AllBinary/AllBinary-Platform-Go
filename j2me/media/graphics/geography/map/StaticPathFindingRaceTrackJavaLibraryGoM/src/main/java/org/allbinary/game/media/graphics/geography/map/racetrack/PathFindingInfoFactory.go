@@ -46,23 +46,32 @@ type PathFindingInfoFactory struct {
     BasePathFindingInfoFactory
 }
 
-var PathFindingInfoFactory_Instance *PathFindingInfoFactory = NewPathFindingInfoFactory()
+var PathFindingInfoFactory_Instance *PathFindingInfoFactory 
 
 
 func PathFindingInfoFactory_GetInstance() *PathFindingInfoFactory {
-        return PathFindingInfoFactory_Instance
+PathFindingInfoFactory_EnsureInitialized()
+
+        return (*PathFindingInfoFactory_Instance_Access())
 }
 
 
 func NewPathFindingInfoFactory() *PathFindingInfoFactory {
-    this := &PathFindingInfoFactory{}
-    this.BasePathFindingInfoFactory = *NewBasePathFindingInfoFactory()
+javaObject := new(PathFindingInfoFactory)
+ return JavaInit_NewPathFindingInfoFactory(javaObject, javaObject) }
+func JavaInit_NewPathFindingInfoFactory(this *PathFindingInfoFactory, javaSelf any) *PathFindingInfoFactory {
+PathFindingInfoFactory_EnsureInitialized()
+
+    
+    JavaInit_NewBasePathFindingInfoFactory(&this.BasePathFindingInfoFactory, javaSelf)
     return this
 }
 
 
 // throws Exception
 func (this *PathFindingInfoFactory) GetInstancePathFindingInfo(geographicMapInterface IBasicGeographicMap, graphArray [][]int) *PathFindingInfo {
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
         PreLogUtil_Put(commonStrings.START, this, commonStrings.GET_INSTANCE)
         var pathFindingInfo *PathFindingInfo = NewPathFindingInfo(NewPathFindingNodeCostInfoFactoryBase(), NewBasicArrayListS(1), NewBasicArrayListS(1)); _ = pathFindingInfo
@@ -71,3 +80,10 @@ func (this *PathFindingInfoFactory) GetInstancePathFindingInfo(geographicMapInte
         return pathFindingInfo
 }
 
+var PathFindingInfoFactory_classInit JavaClassInit
+func PathFindingInfoFactory_EnsureInitialized() {
+PathFindingInfoFactory_classInit.Ensure(func() {
+PathFindingInfoFactory_Instance = NewPathFindingInfoFactory()
+})
+}
+func PathFindingInfoFactory_Instance_Access() **PathFindingInfoFactory { PathFindingInfoFactory_EnsureInitialized(); return &PathFindingInfoFactory_Instance }

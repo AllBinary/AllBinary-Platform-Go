@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GameRunnable struct {
+javaDesktopSelf any
+
     WAIT int
     FAST int
     WaitInMillis int64
@@ -70,7 +72,12 @@ func (this *GameRunnable) initFields() {
 
 
 func NewGameRunnable() *GameRunnable {
-    this := &GameRunnable{}
+javaObject := new(GameRunnable)
+ return JavaInit_NewGameRunnable(javaObject, javaObject) }
+func JavaInit_NewGameRunnable(this *GameRunnable, javaSelf any) *GameRunnable {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
     return this
 }
@@ -86,3 +93,6 @@ func (this *GameRunnable) ProcessLoopSleep() {
         time.Sleep(time.Duration(this.WaitInMillis) * time.Millisecond)
 }
 
+
+func (this *GameRunnable) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GameRunnable) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type SensorGameUpdateProcessor struct {
+javaDesktopSelf any
+
     InputSensor IAllBinarySensor
 }
 
@@ -67,13 +69,20 @@ func (this *SensorGameUpdateProcessor) initFields() {
 }
 
 func NewSensorGameUpdateProcessor() *SensorGameUpdateProcessor {
-    this := &SensorGameUpdateProcessor{}
+javaObject := new(SensorGameUpdateProcessor)
+ return JavaInit_NewSensorGameUpdateProcessor(javaObject, javaObject) }
+func JavaInit_NewSensorGameUpdateProcessor(this *SensorGameUpdateProcessor, javaSelf any) *SensorGameUpdateProcessor {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
     return this
 }
 
 
 func (this *SensorGameUpdateProcessor) SetInputSensor(inputSensor IAllBinarySensor) {
+inputSensor = JavaDesktopDynamic(inputSensor)
+
         this.InputSensor = inputSensor
 }
 
@@ -107,3 +116,5 @@ func (this *SensorGameUpdateProcessor) SetNoSensors() {
         this.SetInputSensor(NoAllBinarySensor_GetInstance())
 }
 
+func (this *SensorGameUpdateProcessor) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *SensorGameUpdateProcessor) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

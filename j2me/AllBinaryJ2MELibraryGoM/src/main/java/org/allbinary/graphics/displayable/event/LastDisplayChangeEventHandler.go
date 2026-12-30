@@ -46,24 +46,43 @@ type LastDisplayChangeEventHandler struct {
     BasicEventHandler
 }
 
-var LastDisplayChangeEventHandler_SINGLETON *LastDisplayChangeEventHandler = NewLastDisplayChangeEventHandler()
+var LastDisplayChangeEventHandler_SINGLETON *LastDisplayChangeEventHandler 
 
 
 func LastDisplayChangeEventHandler_GetInstance() *LastDisplayChangeEventHandler {
-        return LastDisplayChangeEventHandler_SINGLETON
+LastDisplayChangeEventHandler_EnsureInitialized()
+
+        return (*LastDisplayChangeEventHandler_SINGLETON_Access())
 }
 
 
 func NewLastDisplayChangeEventHandler() *LastDisplayChangeEventHandler {
-    this := &LastDisplayChangeEventHandler{}
-    this.BasicEventHandler = *NewBasicEventHandler()
+javaObject := new(LastDisplayChangeEventHandler)
+ return JavaInit_NewLastDisplayChangeEventHandler(javaObject, javaObject) }
+func JavaInit_NewLastDisplayChangeEventHandler(this *LastDisplayChangeEventHandler, javaSelf any) *LastDisplayChangeEventHandler {
+LastDisplayChangeEventHandler_EnsureInitialized()
+
+    
+    JavaInit_NewBasicEventHandler(&this.BasicEventHandler, javaSelf)
     return this
 }
 
 
 // throws Exception
 func (this *LastDisplayChangeEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
+eventObject = JavaDesktopDynamic(eventObject)
+
         var displayChangeEventListener DisplayChangeEventListener = (func() DisplayChangeEventListener { value := any(eventListenerInterface); if value == nil { var zero DisplayChangeEventListener; return zero }; return value.(DisplayChangeEventListener) }()); _ = displayChangeEventListener
         displayChangeEventListener.OnDisplayChangeEvent(func() *DisplayChangeEvent { value := any(eventObject); if value == nil { var zero *DisplayChangeEvent; return zero }; return value.(*DisplayChangeEvent) }())
 }
 
+
+var LastDisplayChangeEventHandler_classInit JavaClassInit
+func LastDisplayChangeEventHandler_EnsureInitialized() {
+LastDisplayChangeEventHandler_classInit.Ensure(func() {
+LastDisplayChangeEventHandler_SINGLETON = NewLastDisplayChangeEventHandler()
+})
+}
+func LastDisplayChangeEventHandler_SINGLETON_Access() **LastDisplayChangeEventHandler { LastDisplayChangeEventHandler_EnsureInitialized(); return &LastDisplayChangeEventHandler_SINGLETON }

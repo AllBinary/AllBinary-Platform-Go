@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type HighScoresBase struct {
+javaDesktopSelf any
+
     CommonStrings *CommonStrings
 }
 
@@ -67,18 +69,27 @@ func (this *HighScoresBase) initFields() {
 
 
 func NewHighScoresBase() *HighScoresBase {
-    this := &HighScoresBase{}
+javaObject := new(HighScoresBase)
+ return JavaInit_NewHighScoresBase(javaObject, javaObject) }
+func JavaInit_NewHighScoresBase(this *HighScoresBase, javaSelf any) *HighScoresBase {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
     return this
 }
 
 
 func (this *HighScoresBase) FetchHighScores(gameInfo *GameInfo, highScoresResultsListener HighScoresResultsListener) {
+highScoresResultsListener = JavaDesktopDynamic(highScoresResultsListener)
+
         panic(errors.New(fmt.Sprint()))
 }
 
 
 func (this *HighScoresBase) FetchHighScoresPreload(gameInfo *GameInfo, highScoresResultsListener HighScoresResultsListener, preload bool) {
+highScoresResultsListener = JavaDesktopDynamic(highScoresResultsListener)
+
         panic(errors.New(fmt.Sprint()))
 }
 
@@ -87,3 +98,5 @@ func (this *HighScoresBase) CreateHighScoresHelper() HighScoresHelperBaseInterfa
         panic(errors.New(fmt.Sprint()))
 }
 
+func (this *HighScoresBase) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *HighScoresBase) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

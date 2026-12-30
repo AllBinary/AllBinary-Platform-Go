@@ -54,8 +54,15 @@ func (this *MidletExitProcessor) initFields() {
 
 
 func NewMidletExitProcessor(midlet IMIDlet) *MidletExitProcessor {
-    this := &MidletExitProcessor{}
-    this.Processor = *NewProcessor()
+midlet = JavaDesktopDynamic(midlet)
+
+javaObject := new(MidletExitProcessor)
+ return JavaInit_NewMidletExitProcessor(javaObject, javaObject, midlet) }
+func JavaInit_NewMidletExitProcessor(this *MidletExitProcessor, javaSelf any, midlet IMIDlet) *MidletExitProcessor {
+midlet = JavaDesktopDynamic(midlet)
+
+    
+    JavaInit_NewProcessor(&this.Processor, javaSelf)
     this.initFields()
         this.Midlet = midlet
     return this

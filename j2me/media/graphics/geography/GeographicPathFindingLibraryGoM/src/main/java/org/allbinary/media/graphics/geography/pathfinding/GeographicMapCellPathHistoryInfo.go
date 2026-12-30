@@ -52,15 +52,18 @@ type GeographicMapCellPathHistoryInfo struct {
 
 
 func (this *GeographicMapCellPathHistoryInfo) initFields() {
-    this.PreviousGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION
-    this.PreviousOnPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION
-    this.NextUnvisitedOnPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION
-    this.NextOnPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION
-    this.NextChosenOnPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION
+    this.PreviousGeographicMapCellPosition = (*SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION_Access())
+    this.PreviousOnPathGeographicMapCellPosition = (*SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION_Access())
+    this.NextUnvisitedOnPathGeographicMapCellPosition = (*SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION_Access())
+    this.NextOnPathGeographicMapCellPosition = (*SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION_Access())
+    this.NextChosenOnPathGeographicMapCellPosition = (*SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION_Access())
 }
 
 func NewGeographicMapCellPathHistoryInfo() *GeographicMapCellPathHistoryInfo {
-    this := &GeographicMapCellPathHistoryInfo{}
+javaObject := new(GeographicMapCellPathHistoryInfo)
+ return JavaInit_NewGeographicMapCellPathHistoryInfo(javaObject, javaObject) }
+func JavaInit_NewGeographicMapCellPathHistoryInfo(this *GeographicMapCellPathHistoryInfo, javaSelf any) *GeographicMapCellPathHistoryInfo {
+    
     this.initFields()
     return this
 }
@@ -72,6 +75,8 @@ func (this *GeographicMapCellPathHistoryInfo) GetPreviousGeographicMapCellPositi
 
 
 func (this *GeographicMapCellPathHistoryInfo) SetPreviousGeographicMapCellPosition(previousGeographicMapCellPosition IGeographicMapCellPosition) {
+previousGeographicMapCellPosition = JavaDesktopDynamic(previousGeographicMapCellPosition)
+
         this.PreviousGeographicMapCellPosition = previousGeographicMapCellPosition
 }
 
@@ -82,6 +87,8 @@ func (this *GeographicMapCellPathHistoryInfo) GetPreviousOnPathGeographicMapCell
 
 
 func (this *GeographicMapCellPathHistoryInfo) SetPreviousOnPathGeographicMapCellPosition(previousOnPathGeographicMapCellPosition IGeographicMapCellPosition) {
+previousOnPathGeographicMapCellPosition = JavaDesktopDynamic(previousOnPathGeographicMapCellPosition)
+
         this.PreviousOnPathGeographicMapCellPosition = previousOnPathGeographicMapCellPosition
 }
 
@@ -92,6 +99,8 @@ func (this *GeographicMapCellPathHistoryInfo) GetNextUnvisitedOnPathGeographicMa
 
 
 func (this *GeographicMapCellPathHistoryInfo) SetNextUnvisitedOnPathGeographicMapCellPosition(nextUnvisitedOnPathGeographicMapCellPosition IGeographicMapCellPosition) {
+nextUnvisitedOnPathGeographicMapCellPosition = JavaDesktopDynamic(nextUnvisitedOnPathGeographicMapCellPosition)
+
         this.NextUnvisitedOnPathGeographicMapCellPosition = nextUnvisitedOnPathGeographicMapCellPosition
 }
 
@@ -102,6 +111,8 @@ func (this *GeographicMapCellPathHistoryInfo) GetNextOnPathGeographicMapCellPosi
 
 
 func (this *GeographicMapCellPathHistoryInfo) SetNextOnPathGeographicMapCellPosition(nextOnPathGeographicMapCellPosition IGeographicMapCellPosition) {
+nextOnPathGeographicMapCellPosition = JavaDesktopDynamic(nextOnPathGeographicMapCellPosition)
+
         this.NextOnPathGeographicMapCellPosition = nextOnPathGeographicMapCellPosition
 }
 
@@ -112,6 +123,7 @@ func (this *GeographicMapCellPathHistoryInfo) GetNextChosenOnPathGeographicMapCe
 
 
 func (this *GeographicMapCellPathHistoryInfo) SetNextChosenOnPathGeographicMapCellPosition(nextChosenOnPathGeographicMapCellPosition IGeographicMapCellPosition) {
+nextChosenOnPathGeographicMapCellPosition = JavaDesktopDynamic(nextChosenOnPathGeographicMapCellPosition)
+
         this.NextChosenOnPathGeographicMapCellPosition = nextChosenOnPathGeographicMapCellPosition
 }
-

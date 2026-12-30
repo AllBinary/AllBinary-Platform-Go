@@ -47,7 +47,7 @@ type LapInfo struct {
     TotalLaps int
 }
 
-var LapInfo_NULL_LAP_INFO *LapInfo = NewLapInfo(-1)
+var LapInfo_NULL_LAP_INFO *LapInfo 
 
 func (this *LapInfo) initFields() {
     
@@ -56,7 +56,12 @@ func (this *LapInfo) initFields() {
 
 
 func NewLapInfo(totalLaps int) *LapInfo {
-    this := &LapInfo{}
+javaObject := new(LapInfo)
+ return JavaInit_NewLapInfo(javaObject, javaObject, totalLaps) }
+func JavaInit_NewLapInfo(this *LapInfo, javaSelf any, totalLaps int) *LapInfo {
+LapInfo_EnsureInitialized()
+
+    
     this.initFields()
         this.TotalLaps = totalLaps
         this.NumberOfLaps = 1
@@ -95,10 +100,17 @@ func (this *LapInfo) ToString() string {
         stringBuffer.Appendint(this.GetCurrentLap())
         stringBuffer.Append(" Total Laps: ")
         stringBuffer.Appendint(this.GetTotalLaps())
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *LapInfo) String() string {
     return this.ToString()
 }
 
+var LapInfo_classInit JavaClassInit
+func LapInfo_EnsureInitialized() {
+LapInfo_classInit.Ensure(func() {
+LapInfo_NULL_LAP_INFO = NewLapInfo(-1)
+})
+}
+func LapInfo_NULL_LAP_INFO_Access() **LapInfo { LapInfo_EnsureInitialized(); return &LapInfo_NULL_LAP_INFO }

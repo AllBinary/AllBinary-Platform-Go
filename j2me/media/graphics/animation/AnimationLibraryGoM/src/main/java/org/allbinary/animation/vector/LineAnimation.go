@@ -60,8 +60,11 @@ func (this *LineAnimation) initFields() {
 
 
 func NewLineAnimation(basicColor *BasicColor) *LineAnimation {
-    this := &LineAnimation{}
-    this.Animation = *NewAnimation()
+javaObject := new(LineAnimation)
+ return JavaInit_NewLineAnimation(javaObject, javaObject, basicColor) }
+func JavaInit_NewLineAnimation(this *LineAnimation, javaSelf any, basicColor *BasicColor) *LineAnimation {
+    
+    JavaInit_NewAnimation(&this.Animation, javaSelf)
     this.initFields()
         this.SetBasicColorP(basicColor)
     return this
@@ -91,6 +94,8 @@ func (this *LineAnimation) SetPosition(x int, y int, z int) {
 
 
 func (this *LineAnimation) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         var currentLine [][]int = this.Line; _ = currentLine
         this.BasicSetColorUtil.SetBasicColorP3(graphics, this.GetBasicColorP(), this.GetColor())
         graphics.DrawLine(currentLine[0][0], currentLine[0][1], currentLine[1][0], currentLine[1][1])

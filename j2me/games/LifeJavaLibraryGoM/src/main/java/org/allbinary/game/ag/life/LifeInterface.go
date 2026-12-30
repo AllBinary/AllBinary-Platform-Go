@@ -54,4 +54,3 @@ type LifeInterface interface {
     IsAlive() bool
 }
 
-

@@ -48,7 +48,9 @@ type ShakeEvent struct {
 
 
 func NewShakeEvent() *ShakeEvent {
-    this := &ShakeEvent{}
+javaObject := new(ShakeEvent)
+ return JavaInit_NewShakeEvent(javaObject, javaObject) }
+func JavaInit_NewShakeEvent(this *ShakeEvent, javaSelf any) *ShakeEvent {
+    
     return this
 }
-

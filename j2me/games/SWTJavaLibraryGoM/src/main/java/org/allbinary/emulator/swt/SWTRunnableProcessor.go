@@ -46,17 +46,24 @@ type SWTRunnableProcessor struct {
     SWTProcessor
 }
 
-var SWTRunnableProcessor_InstanceR *SWTRunnableProcessor = NewSWTRunnableProcessor()
+var SWTRunnableProcessor_InstanceR *SWTRunnableProcessor 
 
 
 func SWTRunnableProcessor_GetInstance() *SWTRunnableProcessor {
-        return SWTRunnableProcessor_InstanceR
+SWTRunnableProcessor_EnsureInitialized()
+
+        return (*SWTRunnableProcessor_InstanceR_Access())
 }
 
 
 func NewSWTRunnableProcessor() *SWTRunnableProcessor {
-    this := &SWTRunnableProcessor{}
-    this.SWTProcessor = *NewSWTProcessor()
+javaObject := new(SWTRunnableProcessor)
+ return JavaInit_NewSWTRunnableProcessor(javaObject, javaObject) }
+func JavaInit_NewSWTRunnableProcessor(this *SWTRunnableProcessor, javaSelf any) *SWTRunnableProcessor {
+SWTRunnableProcessor_EnsureInitialized()
+
+    
+    JavaInit_NewSWTProcessor(&this.SWTProcessor, javaSelf)
     return this
 }
 
@@ -65,3 +72,11 @@ func (this *SWTRunnableProcessor) Process(display *EclipseDisplay) {
         this.Runnable.Run()
 }
 
+
+var SWTRunnableProcessor_classInit JavaClassInit
+func SWTRunnableProcessor_EnsureInitialized() {
+SWTRunnableProcessor_classInit.Ensure(func() {
+SWTRunnableProcessor_InstanceR = NewSWTRunnableProcessor()
+})
+}
+func SWTRunnableProcessor_InstanceR_Access() **SWTRunnableProcessor { SWTRunnableProcessor_EnsureInitialized(); return &SWTRunnableProcessor_InstanceR }

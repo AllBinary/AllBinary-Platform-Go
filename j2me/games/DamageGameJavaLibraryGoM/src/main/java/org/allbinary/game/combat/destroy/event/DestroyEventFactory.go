@@ -55,7 +55,14 @@ func (this *DestroyEventFactory) initFields() {
 
 
 func NewDestroyEventFactory(combatGameCanvas IAllBinaryGameCanvas) *DestroyEventFactory {
-    this := &DestroyEventFactory{}
+combatGameCanvas = JavaDesktopDynamic(combatGameCanvas)
+
+javaObject := new(DestroyEventFactory)
+ return JavaInit_NewDestroyEventFactory(javaObject, javaObject, combatGameCanvas) }
+func JavaInit_NewDestroyEventFactory(this *DestroyEventFactory, javaSelf any, combatGameCanvas IAllBinaryGameCanvas) *DestroyEventFactory {
+combatGameCanvas = JavaDesktopDynamic(combatGameCanvas)
+
+    
     this.initFields()
         this.CombatGameCanvas = combatGameCanvas
     return this
@@ -65,4 +72,3 @@ func NewDestroyEventFactory(combatGameCanvas IAllBinaryGameCanvas) *DestroyEvent
 func (this *DestroyEventFactory) GetInstance() IAllBinaryEventObject {
         return NewDestroyedEvent(this.CombatGameCanvas)
 }
-

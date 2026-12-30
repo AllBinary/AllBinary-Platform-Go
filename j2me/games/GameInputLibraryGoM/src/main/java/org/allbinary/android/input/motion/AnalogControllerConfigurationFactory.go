@@ -49,7 +49,7 @@ type AnalogControllerConfigurationFactory struct {
     AnalogControllerConfigurationEvent *AnalogControllerConfigurationEvent
 }
 
-var AnalogControllerConfigurationFactory_Instance *AnalogControllerConfigurationFactory = NewAnalogControllerConfigurationFactory()
+var AnalogControllerConfigurationFactory_Instance *AnalogControllerConfigurationFactory 
 
 func (this *AnalogControllerConfigurationFactory) initFields() {
     this.SCALE_FACTOR = ScaleFactorFactory_GetInstance().DEFAULT_SCALE_FACTOR
@@ -60,12 +60,19 @@ func (this *AnalogControllerConfigurationFactory) initFields() {
 
 
 func AnalogControllerConfigurationFactory_GetInstance() *AnalogControllerConfigurationFactory {
-        return AnalogControllerConfigurationFactory_Instance
+AnalogControllerConfigurationFactory_EnsureInitialized()
+
+        return (*AnalogControllerConfigurationFactory_Instance_Access())
 }
 
 
 func NewAnalogControllerConfigurationFactory() *AnalogControllerConfigurationFactory {
-    this := &AnalogControllerConfigurationFactory{}
+javaObject := new(AnalogControllerConfigurationFactory)
+ return JavaInit_NewAnalogControllerConfigurationFactory(javaObject, javaObject) }
+func JavaInit_NewAnalogControllerConfigurationFactory(this *AnalogControllerConfigurationFactory, javaSelf any) *AnalogControllerConfigurationFactory {
+AnalogControllerConfigurationFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -82,3 +89,11 @@ func (this *AnalogControllerConfigurationFactory) SetAvailable(available bool) {
         AnalogControllerConfigurationEventHandler_GetInstance().FireEvent(this.AnalogControllerConfigurationEvent)
 }
 
+
+var AnalogControllerConfigurationFactory_classInit JavaClassInit
+func AnalogControllerConfigurationFactory_EnsureInitialized() {
+AnalogControllerConfigurationFactory_classInit.Ensure(func() {
+AnalogControllerConfigurationFactory_Instance = NewAnalogControllerConfigurationFactory()
+})
+}
+func AnalogControllerConfigurationFactory_Instance_Access() **AnalogControllerConfigurationFactory { AnalogControllerConfigurationFactory_EnsureInitialized(); return &AnalogControllerConfigurationFactory_Instance }

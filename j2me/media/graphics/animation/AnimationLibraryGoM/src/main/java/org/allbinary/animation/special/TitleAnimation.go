@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type TitleAnimation struct {
+javaDesktopSelf any
+
     SpecialAnimation
     SystemWrapper *ABSystemWrapper
     DeltaX float32
@@ -58,6 +60,28 @@ type TitleAnimation struct {
     LastFrameStartTime int64
     DisplayInfoSingleton *DisplayInfoSingleton
     CLEAR_COLOR *BasicColor
+}
+
+// The Java class TitleAnimation has subclasses so its variables are this interface
+type ITitleAnimation interface {
+    ISpecialAnimation
+    TitleAnimation_() *TitleAnimation
+    NextFrame()
+    IsComplete() bool
+    SetSequence(sequence []int)
+    GetSequence() []int
+    GetSize() int
+    GetFrame() int
+    SetFrame(frame int)
+    SetLastFrame()
+    Reset()
+    PreviousFrame()
+    PaintFrameXY(graphics IGraphics, frame int, x int, y int)
+    PaintXY(graphics IGraphics, ax int, ay int)
+}
+
+func (this *TitleAnimation) TitleAnimation_() *TitleAnimation {
+    return this
 }
 
 
@@ -79,14 +103,23 @@ func (this *TitleAnimation) initFields() {
 }
 
 
-func TitleAnimation_CreateAnimation(animationInterfaceArray []IIndexedAnimation, basicColorArray []*BasicColor, dxArray []int, dyArray []int, y int, width int) *TitleAnimation {
+func TitleAnimation_CreateAnimation(animationInterfaceArray []IIndexedAnimation, basicColorArray []*BasicColor, dxArray []int, dyArray []int, y int, width int) ITitleAnimation {
         return NewTitleAnimation(animationInterfaceArray, basicColorArray, dxArray, dyArray, y, width, NewIndexedAnimationBehavior(1, 250))
 }
 
 
 func NewTitleAnimation(animationInterfaceArray []IIndexedAnimation, basicColorArray []*BasicColor, dxArray []int, dyArray []int, y int, width int, animationBehavior IAnimationBehavior) *TitleAnimation {
-    this := &TitleAnimation{}
-        this.SpecialAnimation = *NewSpecialAnimation(animationBehavior)
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(TitleAnimation)
+ return JavaInit_NewTitleAnimation(javaObject, javaObject, animationInterfaceArray, basicColorArray, dxArray, dyArray, y, width, animationBehavior) }
+func JavaInit_NewTitleAnimation(this *TitleAnimation, javaSelf any, animationInterfaceArray []IIndexedAnimation, basicColorArray []*BasicColor, dxArray []int, dyArray []int, y int, width int, animationBehavior IAnimationBehavior) *TitleAnimation {
+this.javaDesktopSelf = javaSelf
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewSpecialAnimation(&this.SpecialAnimation, javaSelf, animationBehavior)
         this.initFields()
         this.LastFrameStartTime = this.SystemWrapper.CurrentTimeMillis()
         this.AnimationInterfaceArray = animationInterfaceArray
@@ -172,12 +205,16 @@ func (this *TitleAnimation) PreviousFrame() {
 
 
 func (this *TitleAnimation) PaintFrameXY(graphics IGraphics, frame int, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.SetFrame(frame)
-        this.PaintXY(graphics, x, y)
+        JavaDesktopDynamic[ITitleAnimation](this).PaintXY(graphics, x, y)
 }
 
 
 func (this *TitleAnimation) PaintXY(graphics IGraphics, ax int, ay int) {
+graphics = JavaDesktopDynamic(graphics)
+
         var x int = 0; _ = x
         if this.WidthP != Integer_MIN_VALUE {
             x = ((this.DisplayInfoSingleton.GetLastWidth() - this.WidthP) / 2)
@@ -194,3 +231,5 @@ func (this *TitleAnimation) PaintXY(graphics IGraphics, ax int, ay int) {
         }
 }
 
+func (this *TitleAnimation) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *TitleAnimation) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

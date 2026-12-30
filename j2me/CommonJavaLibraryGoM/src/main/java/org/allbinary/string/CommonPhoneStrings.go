@@ -62,7 +62,7 @@ type CommonPhoneStrings struct {
     FIRE string
 }
 
-var CommonPhoneStrings_Instance *CommonPhoneStrings = NewCommonPhoneStrings()
+var CommonPhoneStrings_Instance *CommonPhoneStrings 
 
 func (this *CommonPhoneStrings) initFields() {
     this.UP = "UP"
@@ -85,13 +85,28 @@ func (this *CommonPhoneStrings) initFields() {
 }
 
 func NewCommonPhoneStrings() *CommonPhoneStrings {
-    this := &CommonPhoneStrings{}
+javaObject := new(CommonPhoneStrings)
+ return JavaInit_NewCommonPhoneStrings(javaObject, javaObject) }
+func JavaInit_NewCommonPhoneStrings(this *CommonPhoneStrings, javaSelf any) *CommonPhoneStrings {
+CommonPhoneStrings_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func CommonPhoneStrings_GetInstance() *CommonPhoneStrings {
-        return CommonPhoneStrings_Instance
+CommonPhoneStrings_EnsureInitialized()
+
+        return (*CommonPhoneStrings_Instance_Access())
 }
 
+
+var CommonPhoneStrings_classInit JavaClassInit
+func CommonPhoneStrings_EnsureInitialized() {
+CommonPhoneStrings_classInit.Ensure(func() {
+CommonPhoneStrings_Instance = NewCommonPhoneStrings()
+})
+}
+func CommonPhoneStrings_Instance_Access() **CommonPhoneStrings { CommonPhoneStrings_EnsureInitialized(); return &CommonPhoneStrings_Instance }

@@ -48,4 +48,3 @@ type TimeFiredInterface interface {
     GetLastFireTime() int64
 }
 
-

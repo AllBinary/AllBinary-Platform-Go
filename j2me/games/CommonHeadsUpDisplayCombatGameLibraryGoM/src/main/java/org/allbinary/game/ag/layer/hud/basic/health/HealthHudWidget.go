@@ -68,7 +68,7 @@ func (this *HealthHudWidget) initFields() {
     
     
     this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
-    this.TimeDelayHelper = NoTimeDelayHelper_SINGLETON
+    this.TimeDelayHelper = (*NoTimeDelayHelper_SINGLETON_Access())
     this.SlowBeatTimeDelayHelper = NewTimeDelayHelper(1280)
     this.MediumBeatTimeDelayHelper = NewTimeDelayHelper(640)
     this.FastBeatTimeDelayHelper = NewTimeDelayHelper(320)
@@ -76,8 +76,15 @@ func (this *HealthHudWidget) initFields() {
 
 
 func NewHealthHudWidget(animationInterface IAnimation, healthInterface *Health, location int, direction int) *HealthHudWidget {
-    this := &HealthHudWidget{}
-        this.BasicHud = *NewBasicHud(location, direction, 2, BasicColorFactory_GetInstance().WHITE)
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+javaObject := new(HealthHudWidget)
+ return JavaInit_NewHealthHudWidget(javaObject, javaObject, animationInterface, healthInterface, location, direction) }
+func JavaInit_NewHealthHudWidget(this *HealthHudWidget, javaSelf any, animationInterface IAnimation, healthInterface *Health, location int, direction int) *HealthHudWidget {
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+    
+        JavaInit_NewBasicHud(&this.BasicHud, javaSelf, location, direction, 2, BasicColorFactory_GetInstance().WHITE)
         this.initFields()
         this.AnimationInterface = animationInterface
         this.HealthInterface = healthInterface
@@ -109,7 +116,7 @@ func (this *HealthHudWidget) SetX(x int) {
 
 func (this *HealthHudWidget) OnHealthChange() {
         this.Max = (this.HealthInterface.GetHealth() / this.HealthScale)
-        this.TimeDelayHelper = NoTimeDelayHelper_SINGLETON
+        this.TimeDelayHelper = (*NoTimeDelayHelper_SINGLETON_Access())
         if this.Max <= 1 && this.HealthInterface.IsAlive() {
             this.Max = 1
             if this.HealthScale - this.HealthInterface.GetHealth() > (this.HealthScale * 2) / 3 {
@@ -124,6 +131,8 @@ func (this *HealthHudWidget) OnHealthChange() {
 
 
 func (this *HealthHudWidget) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
         for index := int(0); index < this.Max; index++ {
             if this.TimeDelayHelper.IsTime(this.GameTickTimeDelayHelper.StartTime) {
@@ -134,5 +143,6 @@ func (this *HealthHudWidget) Paint(graphics IGraphics) {
 
 
 func (this *HealthHudWidget) PaintThreed(graphics IGraphics) {
-}
+graphics = JavaDesktopDynamic(graphics)
 
+}

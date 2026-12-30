@@ -45,21 +45,30 @@ var _ = unicode.IsDigit
 type VectorAnimationUtil struct {
 }
 
-var VectorAnimationUtil_Instance *VectorAnimationUtil = NewVectorAnimationUtil()
+var VectorAnimationUtil_Instance *VectorAnimationUtil 
 
 
 func VectorAnimationUtil_GetInstance() *VectorAnimationUtil {
-        return VectorAnimationUtil_Instance
+VectorAnimationUtil_EnsureInitialized()
+
+        return (*VectorAnimationUtil_Instance_Access())
 }
 
 
 func NewVectorAnimationUtil() *VectorAnimationUtil {
-    this := &VectorAnimationUtil{}
+javaObject := new(VectorAnimationUtil)
+ return JavaInit_NewVectorAnimationUtil(javaObject, javaObject) }
+func JavaInit_NewVectorAnimationUtil(this *VectorAnimationUtil, javaSelf any) *VectorAnimationUtil {
+VectorAnimationUtil_EnsureInitialized()
+
+    
     return this
 }
 
 
 func (this *VectorAnimationUtil) ToAnimationArrayFromListOfPointListWithPointsPerFrame(vector IBasicArrayList, pointsPerFrame int) [][][]int {
+vector = JavaDesktopDynamic(vector)
+
         var size int = vector.Size(); _ = size
         var points [][][]int = func() [][][]int { array := make([][][]int, size); for index := range array { array[index] = make([][]int, pointsPerFrame); for index2 := range array[index] { array[index][index2] = make([]int, 2) } }; return array }(); _ = points
         var nextBasicArrayList IBasicArrayList; _ = nextBasicArrayList
@@ -77,6 +86,8 @@ func (this *VectorAnimationUtil) ToAnimationArrayFromListOfPointListWithPointsPe
 
 
 func (this *VectorAnimationUtil) ToAnimationArrayFromListOfPointList(vector IBasicArrayList) [][][]int {
+vector = JavaDesktopDynamic(vector)
+
         var size int = vector.Size(); _ = size
         var points [][][]int = func() [][][]int { array := make([][][]int, size); for index := range array { array[index] = make([][]int, 0); for index2 := range array[index] { array[index][index2] = make([]int, 0) } }; return array }(); _ = points
         var nextBasicArrayList IBasicArrayList; _ = nextBasicArrayList
@@ -95,6 +106,8 @@ func (this *VectorAnimationUtil) ToAnimationArrayFromListOfPointList(vector IBas
 
 
 func (this *VectorAnimationUtil) ToFrameArrayFromPointBasicArrayList(list IBasicArrayList) [][]int {
+list = JavaDesktopDynamic(list)
+
         var points [][]int = func() [][]int { array := make([][]int, list.Size()); for index := range array { array[index] = make([]int, 2) }; return array }(); _ = points
         var size int = list.Size(); _ = size
         for index := int(0); index < size; index++ {
@@ -105,3 +118,10 @@ func (this *VectorAnimationUtil) ToFrameArrayFromPointBasicArrayList(list IBasic
         return points
 }
 
+var VectorAnimationUtil_classInit JavaClassInit
+func VectorAnimationUtil_EnsureInitialized() {
+VectorAnimationUtil_classInit.Ensure(func() {
+VectorAnimationUtil_Instance = NewVectorAnimationUtil()
+})
+}
+func VectorAnimationUtil_Instance_Access() **VectorAnimationUtil { VectorAnimationUtil_EnsureInitialized(); return &VectorAnimationUtil_Instance }

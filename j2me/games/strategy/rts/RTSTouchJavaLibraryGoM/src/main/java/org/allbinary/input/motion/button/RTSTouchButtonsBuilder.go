@@ -53,8 +53,11 @@ func (this *RTSTouchButtonsBuilder) initFields() {
 }
 
 func NewRTSTouchButtonsBuilder() *RTSTouchButtonsBuilder {
-    this := &RTSTouchButtonsBuilder{}
-    this.BaseTouchInput = *NewBaseTouchInput()
+javaObject := new(RTSTouchButtonsBuilder)
+ return JavaInit_NewRTSTouchButtonsBuilder(javaObject, javaObject) }
+func JavaInit_NewRTSTouchButtonsBuilder(this *RTSTouchButtonsBuilder, javaSelf any) *RTSTouchButtonsBuilder {
+    
+    JavaInit_NewBaseTouchInput(&this.BaseTouchInput, javaSelf)
     this.initFields()
     return this
 }
@@ -83,4 +86,3 @@ func (this *RTSTouchButtonsBuilder) GetList() IBasicArrayList {
         panic("unreachable")
     panic("unreachable")
 }
-

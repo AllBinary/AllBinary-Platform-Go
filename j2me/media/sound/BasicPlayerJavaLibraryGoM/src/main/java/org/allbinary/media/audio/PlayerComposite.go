@@ -64,7 +64,14 @@ func (this *PlayerComposite) initFields() {
 
 
 func NewPlayerComposite(player Player, repeatTime int) *PlayerComposite {
-    this := &PlayerComposite{}
+player = JavaDesktopDynamic(player)
+
+javaObject := new(PlayerComposite)
+ return JavaInit_NewPlayerComposite(javaObject, javaObject, player, repeatTime) }
+func JavaInit_NewPlayerComposite(this *PlayerComposite, javaSelf any, player Player, repeatTime int) *PlayerComposite {
+player = JavaDesktopDynamic(player)
+
+    
     this.initFields()
         this.Player = player
         this.TimeElapsedHelper.TimeDelayHelper_().Delay = repeatTime
@@ -74,11 +81,15 @@ func NewPlayerComposite(player Player, repeatTime int) *PlayerComposite {
 
 // synchronized
 func (this *PlayerComposite) AddPlayerListener(playerListener PlayerListener) {
+playerListener = JavaDesktopDynamic(playerListener)
+
         this.Player.AddPlayerListener(playerListener)
 }
 
 
 func (this *PlayerComposite) RemovePlayerListener(playerListener PlayerListener) {
+playerListener = JavaDesktopDynamic(playerListener)
+
         this.Player.RemovePlayerListener(playerListener)
 }
 

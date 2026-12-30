@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GeographicMapCellHistoryProgressBase struct {
+javaDesktopSelf any
+
 }
 
 // The Java class GeographicMapCellHistoryProgressBase has subclasses so its variables are this interface
@@ -56,16 +58,25 @@ func (this *GeographicMapCellHistoryProgressBase) GeographicMapCellHistoryProgre
     return this
 }
 
-var GeographicMapCellHistoryProgressBase_Instance IGeographicMapCellHistoryProgressBase = NewGeographicMapCellHistoryProgressBase()
+var GeographicMapCellHistoryProgressBase_Instance IGeographicMapCellHistoryProgressBase 
 
 
 func GeographicMapCellHistoryProgressBase_GetInstance() IGeographicMapCellHistoryProgressBase {
-        return GeographicMapCellHistoryProgressBase_Instance
+GeographicMapCellHistoryProgressBase_EnsureInitialized()
+
+        return (*GeographicMapCellHistoryProgressBase_Instance_Access())
 }
 
 
 func NewGeographicMapCellHistoryProgressBase() *GeographicMapCellHistoryProgressBase {
-    this := &GeographicMapCellHistoryProgressBase{}
+javaObject := new(GeographicMapCellHistoryProgressBase)
+ return JavaInit_NewGeographicMapCellHistoryProgressBase(javaObject, javaObject) }
+func JavaInit_NewGeographicMapCellHistoryProgressBase(this *GeographicMapCellHistoryProgressBase, javaSelf any) *GeographicMapCellHistoryProgressBase {
+this.javaDesktopSelf = javaSelf
+
+GeographicMapCellHistoryProgressBase_EnsureInitialized()
+
+    
     return this
 }
 
@@ -79,3 +90,13 @@ func (this *GeographicMapCellHistoryProgressBase) IsAnyProgress() bool {
         panic(errors.New(fmt.Sprint()))
 }
 
+var GeographicMapCellHistoryProgressBase_classInit JavaClassInit
+func GeographicMapCellHistoryProgressBase_EnsureInitialized() {
+GeographicMapCellHistoryProgressBase_classInit.Ensure(func() {
+GeographicMapCellHistoryProgressBase_Instance = NewGeographicMapCellHistoryProgressBase()
+})
+}
+func GeographicMapCellHistoryProgressBase_Instance_Access() *IGeographicMapCellHistoryProgressBase { GeographicMapCellHistoryProgressBase_EnsureInitialized(); return &GeographicMapCellHistoryProgressBase_Instance }
+
+func (this *GeographicMapCellHistoryProgressBase) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GeographicMapCellHistoryProgressBase) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

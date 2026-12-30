@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type PickedUpLayerInterfaceFactory struct {
+javaDesktopSelf any
+
     PickedUpLayerInterfaceFactoryBase
     PickedUpLayerType *PickedUpLayerType
     IconLayer *IconLayer
@@ -71,8 +73,17 @@ func (this *PickedUpLayerInterfaceFactory) initFields() {
 
 
 func NewPickedUpLayerInterfaceFactory(pickeUpLayerType *PickedUpLayerType, iconLayer *IconLayer, animationInterface IAnimation) *PickedUpLayerInterfaceFactory {
-    this := &PickedUpLayerInterfaceFactory{}
-    this.PickedUpLayerInterfaceFactoryBase = *NewPickedUpLayerInterfaceFactoryBase()
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+javaObject := new(PickedUpLayerInterfaceFactory)
+ return JavaInit_NewPickedUpLayerInterfaceFactory(javaObject, javaObject, pickeUpLayerType, iconLayer, animationInterface) }
+func JavaInit_NewPickedUpLayerInterfaceFactory(this *PickedUpLayerInterfaceFactory, javaSelf any, pickeUpLayerType *PickedUpLayerType, iconLayer *IconLayer, animationInterface IAnimation) *PickedUpLayerInterfaceFactory {
+this.javaDesktopSelf = javaSelf
+
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+    
+    JavaInit_NewPickedUpLayerInterfaceFactoryBase(&this.PickedUpLayerInterfaceFactoryBase, javaSelf)
     this.initFields()
         this.PickedUpLayerType = pickeUpLayerType
         this.AnimationInterface = animationInterface
@@ -95,3 +106,5 @@ func (this *PickedUpLayerInterfaceFactory) GetPickedUpLayerType() *PickedUpLayer
         return this.PickedUpLayerType
 }
 
+func (this *PickedUpLayerInterfaceFactory) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *PickedUpLayerInterfaceFactory) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

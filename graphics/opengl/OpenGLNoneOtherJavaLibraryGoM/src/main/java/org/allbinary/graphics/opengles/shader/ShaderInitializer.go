@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ShaderInitializer struct {
+javaDesktopSelf any
+
     CommonStrings *CommonStrings
 }
 
@@ -56,25 +58,47 @@ func (this *ShaderInitializer) ShaderInitializer_() *ShaderInitializer {
     return this
 }
 
-var ShaderInitializer_Instance IShaderInitializer = NewShaderInitializer()
+var ShaderInitializer_Instance IShaderInitializer 
 
 func (this *ShaderInitializer) initFields() {
     this.CommonStrings = CommonStrings_GetInstance()
 }
 
 func NewShaderInitializer() *ShaderInitializer {
-    this := &ShaderInitializer{}
+javaObject := new(ShaderInitializer)
+ return JavaInit_NewShaderInitializer(javaObject, javaObject) }
+func JavaInit_NewShaderInitializer(this *ShaderInitializer, javaSelf any) *ShaderInitializer {
+this.javaDesktopSelf = javaSelf
+
+ShaderInitializer_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func ShaderInitializer_GetInstance() IShaderInitializer {
-        return ShaderInitializer_Instance
+ShaderInitializer_EnsureInitialized()
+
+        return (*ShaderInitializer_Instance_Access())
 }
 
 
 func (this *ShaderInitializer) Init(gl GL10, shader []*Shader, attributeArray []string) int {
+gl = JavaDesktopDynamic(gl)
+
         return -1
 }
 
+
+var ShaderInitializer_classInit JavaClassInit
+func ShaderInitializer_EnsureInitialized() {
+ShaderInitializer_classInit.Ensure(func() {
+ShaderInitializer_Instance = NewShaderInitializer()
+})
+}
+func ShaderInitializer_Instance_Access() *IShaderInitializer { ShaderInitializer_EnsureInitialized(); return &ShaderInitializer_Instance }
+
+func (this *ShaderInitializer) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ShaderInitializer) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

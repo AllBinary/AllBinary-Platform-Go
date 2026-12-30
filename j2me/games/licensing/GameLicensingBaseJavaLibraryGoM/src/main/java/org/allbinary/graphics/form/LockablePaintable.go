@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type LockablePaintable struct {
+javaDesktopSelf any
+
     ItemPaintable
     Animation IAnimation
     LockedIndex int
@@ -69,8 +71,13 @@ func (this *LockablePaintable) initFields() {
 
 
 func NewLockablePaintable(lockedIndex int) *LockablePaintable {
-    this := &LockablePaintable{}
-    this.ItemPaintable = *NewItemPaintable()
+javaObject := new(LockablePaintable)
+ return JavaInit_NewLockablePaintable(javaObject, javaObject, lockedIndex) }
+func JavaInit_NewLockablePaintable(this *LockablePaintable, javaSelf any, lockedIndex int) *LockablePaintable {
+this.javaDesktopSelf = javaSelf
+
+    
+    JavaInit_NewItemPaintable(&this.ItemPaintable, javaSelf)
     this.initFields()
         this.LockedIndex = lockedIndex
     return this
@@ -78,6 +85,8 @@ func NewLockablePaintable(lockedIndex int) *LockablePaintable {
 
 
 func (this *LockablePaintable) Paint(graphics IGraphics, currentIndex int, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         if LockedUtil_GetInstance().IsLocked() && currentIndex >= this.GetLockedIndex() {
             this.GetAnimation().PaintXY(graphics, x, y)
         }
@@ -93,3 +102,5 @@ func (this *LockablePaintable) GetAnimation() IAnimation {
         return this.Animation
 }
 
+func (this *LockablePaintable) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *LockablePaintable) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -46,26 +46,35 @@ type BasicGeographicMapUtil struct {
     LogUtil *LogUtil
 }
 
-var BasicGeographicMapUtil_Instance *BasicGeographicMapUtil = NewBasicGeographicMapUtil()
+var BasicGeographicMapUtil_Instance *BasicGeographicMapUtil 
 
 func (this *BasicGeographicMapUtil) initFields() {
     this.LogUtil = LogUtil_GetInstance()
 }
 
 func NewBasicGeographicMapUtil() *BasicGeographicMapUtil {
-    this := &BasicGeographicMapUtil{}
+javaObject := new(BasicGeographicMapUtil)
+ return JavaInit_NewBasicGeographicMapUtil(javaObject, javaObject) }
+func JavaInit_NewBasicGeographicMapUtil(this *BasicGeographicMapUtil, javaSelf any) *BasicGeographicMapUtil {
+BasicGeographicMapUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func BasicGeographicMapUtil_GetInstance() *BasicGeographicMapUtil {
-        return BasicGeographicMapUtil_Instance
+BasicGeographicMapUtil_EnsureInitialized()
+
+        return (*BasicGeographicMapUtil_Instance_Access())
 }
 
 
 // throws Exception
 func (this *BasicGeographicMapUtil) GetBorderingRow(direction int, oldGeographicMapCellPosition IGeographicMapCellPosition) int {
+oldGeographicMapCellPosition = JavaDesktopDynamic(oldGeographicMapCellPosition)
+
         var LOCATION_CHANGE int = 1; _ = LOCATION_CHANGE
         switch direction {
             case 0:
@@ -77,7 +86,7 @@ func (this *BasicGeographicMapUtil) GetBorderingRow(direction int, oldGeographic
             case 3:
                 return oldGeographicMapCellPosition.GetRow() - LOCATION_CHANGE
             default:
-                panic(errors.New(fmt.Sprint("Only Four Directions")))
+                panic(errors.New(JavaDesktopString("Only Four Directions")))
         }
     panic("unreachable")
 }
@@ -85,6 +94,8 @@ func (this *BasicGeographicMapUtil) GetBorderingRow(direction int, oldGeographic
 
 // throws Exception
 func (this *BasicGeographicMapUtil) GetBorderingColumn(direction int, oldGeographicMapCellPosition IGeographicMapCellPosition) int {
+oldGeographicMapCellPosition = JavaDesktopDynamic(oldGeographicMapCellPosition)
+
         var LOCATION_CHANGE int = 1; _ = LOCATION_CHANGE
         switch direction {
             case 0:
@@ -96,7 +107,7 @@ func (this *BasicGeographicMapUtil) GetBorderingColumn(direction int, oldGeograp
             case 3:
                 return oldGeographicMapCellPosition.GetColumn()
             default:
-                panic(errors.New(fmt.Sprint("Only Four Directions")))
+                panic(errors.New(JavaDesktopString("Only Four Directions")))
         }
     panic("unreachable")
 }
@@ -104,11 +115,15 @@ func (this *BasicGeographicMapUtil) GetBorderingColumn(direction int, oldGeograp
 
 // throws Exception
 func (this *BasicGeographicMapUtil) IsSameCellPosition(fromGeographicMapCellPosition IGeographicMapCellPosition, toGeographicMapCellPosition IGeographicMapCellPosition) bool {
+fromGeographicMapCellPosition = JavaDesktopDynamic(fromGeographicMapCellPosition)
+
+toGeographicMapCellPosition = JavaDesktopDynamic(toGeographicMapCellPosition)
+
         var fromColumn int = fromGeographicMapCellPosition.GetColumn(); _ = fromColumn
         var fromRow int = fromGeographicMapCellPosition.GetRow(); _ = fromRow
         var goColumn int = toGeographicMapCellPosition.GetColumn(); _ = goColumn
         var goRow int = toGeographicMapCellPosition.GetRow(); _ = goRow
-        if fromColumn == goColumn && fromRow == goRow {
+        if (int32(fromColumn) == int32(goColumn)) && (int32(fromRow) == int32(goRow)) {
             return true
         } else {
             return false
@@ -154,3 +169,10 @@ func (this *BasicGeographicMapUtil) SetPosition(geographicMapInterfaceArray []IB
         }
 }
 
+var BasicGeographicMapUtil_classInit JavaClassInit
+func BasicGeographicMapUtil_EnsureInitialized() {
+BasicGeographicMapUtil_classInit.Ensure(func() {
+BasicGeographicMapUtil_Instance = NewBasicGeographicMapUtil()
+})
+}
+func BasicGeographicMapUtil_Instance_Access() **BasicGeographicMapUtil { BasicGeographicMapUtil_EnsureInitialized(); return &BasicGeographicMapUtil_Instance }

@@ -54,8 +54,15 @@ func (this *GameOptionsForm) initFields() {
 
 
 func NewGameOptionsForm(commandListener CommandListener, title string, backgrounBasicColor *BasicColor, foregroundBasicColor *BasicColor) *GameOptionsForm {
-    this := &GameOptionsForm{}
-        this.CommandForm = *NewCommandForm(commandListener, title, backgrounBasicColor, foregroundBasicColor)
+commandListener = JavaDesktopDynamic(commandListener)
+
+javaObject := new(GameOptionsForm)
+ return JavaInit_NewGameOptionsForm(javaObject, javaObject, commandListener, title, backgrounBasicColor, foregroundBasicColor) }
+func JavaInit_NewGameOptionsForm(this *GameOptionsForm, javaSelf any, commandListener CommandListener, title string, backgrounBasicColor *BasicColor, foregroundBasicColor *BasicColor) *GameOptionsForm {
+commandListener = JavaDesktopDynamic(commandListener)
+
+    
+        JavaInit_NewCommandForm(&this.CommandForm, javaSelf, commandListener, title, backgrounBasicColor, foregroundBasicColor)
         this.initFields()
         this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
         this.AddConfiguration()
@@ -71,6 +78,8 @@ func NewGameOptionsForm(commandListener CommandListener, title string, backgroun
 
 // throws Exception
 func (this *GameOptionsForm) CloseClientInformation(abeClientInformation AbeClientInformationInterface) {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
         this.CommandForm.Close()
         this.Save(abeClientInformation)
 }
@@ -117,7 +126,7 @@ func (this *GameOptionsForm) AddConfiguration() {
         for index := int(0); index < size; index++ {
             gameConfiguration = func() IGameConfiguration { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IGameConfiguration; return zero }; return value.(IGameConfiguration) }()
             stringMaker.Delete(0, stringMaker.Length())
-            this.LogUtil.PutF(fmt.Sprint(stringMaker.Append(NAME).Append(fmt.Sprint(gameConfiguration))), this, METHOD_NAME)
+            this.LogUtil.PutF(JavaDesktopString(stringMaker.Append(NAME).Append(JavaDesktopString(gameConfiguration))), this, METHOD_NAME)
             gauge = NewGameConfigurationGauge(gameConfiguration)
             gauge.SetDefaultCommand(GAUGE_CHANGE)
             gauge.SetItemCommandListener(NewGameFeatureItemCommandListener(this))
@@ -127,20 +136,24 @@ func (this *GameOptionsForm) AddConfiguration() {
 
 
 func (this *GameOptionsForm) InitCommands(cmdListener CommandListener) {
+cmdListener = JavaDesktopDynamic(cmdListener)
+
         var gameCommandsFactory *GameCommandsFactory = GameCommandsFactory_GetInstance(); _ = gameCommandsFactory
         this.RemoveAllCommands()
         this.AddCommand(gameCommandsFactory.CLOSE_OPTIONS)
         this.AddCommand(gameCommandsFactory.DEFAULT_OPTIONS)
-        this.SetCommandListener(cmdListener)
+        JavaDesktopDynamic[IDisplayable](this).SetCommandListener(cmdListener)
 }
 
 
 // throws Exception
 func (this *GameOptionsForm) Save(abeClientInformation AbeClientInformationInterface) {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
         var size int = this.Size(); _ = size
         var item ILcduiItem; _ = item
         for index := int(0); index < size; index++ {
-            item = Java_Arg[ILcduiItem](this.Get(index))
+            item = this.Get(index)
             if func() bool { _, ok := any(item).(*GameConfigurationGauge); return ok }() {
                 GameConfigurationUtil_GetInstance().Update(func() *GameConfigurationGauge { value := any(item); if value == nil { var zero *GameConfigurationGauge; return zero }; return value.(*GameConfigurationGauge) }())
             } else if func() bool { _, ok := any(item).(ITextField); return ok }() {
@@ -150,7 +163,7 @@ func (this *GameOptionsForm) Save(abeClientInformation AbeClientInformationInter
         GameConfigurationUtil_GetInstance().UpdateCompetitionValue()
         var hashtable *ABHashtable[any, any] = StdUtil_GetInstance().CreateHashtable(); _ = hashtable
         var SCALE IGameConfiguration = GameConfigurationCentral_GetInstance().SCALE; _ = SCALE
-        hashtable.Put(SCALE.GetName(), fmt.Sprint(int(SCALE.GetValue())))
+        hashtable.Put(SCALE.GetName(), JavaDesktopString(int(SCALE.GetValue())))
         var keyValuePersistance IKeyValuePersistance = GameConfigurationPersistanceSingleton_GetInstance(); _ = keyValuePersistance
         keyValuePersistance.Clear()
         keyValuePersistance.LoadAll(abeClientInformation)
@@ -163,4 +176,3 @@ func (this *GameOptionsForm) Save(abeClientInformation AbeClientInformationInter
             keyValuePersistance.Delete(abeClientInformation, int(integer))
         }
 }
-

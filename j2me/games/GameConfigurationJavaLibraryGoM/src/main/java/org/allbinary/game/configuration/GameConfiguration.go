@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GameConfiguration struct {
+javaDesktopSelf any
+
     Name string
     DefaultValue int
     Value int
@@ -74,12 +76,12 @@ func (this *GameConfiguration) GameConfiguration_() *GameConfiguration {
     return this
 }
 
-var GameConfiguration_MIN_VALUE int = int(Integer_MIN_VALUE)
+var GameConfiguration_MIN_VALUE int 
 
 func (this *GameConfiguration) initFields() {
     this.Name = StringUtil_GetInstance().EMPTY_STRING
     this.DefaultValue = SmallIntegerSingletonFactory_GetInstance().GetAt(0)
-    this.Value = GameConfiguration_MIN_VALUE
+    this.Value = (*GameConfiguration_MIN_VALUE_Access())
     this.MinValue = this.DefaultValue
     this.MaxValue = this.DefaultValue
     this.Modifiable = BooleanFactory_GetInstance().TRUE
@@ -87,7 +89,14 @@ func (this *GameConfiguration) initFields() {
 
 
 func NewGameConfiguration(name string, defaultValue int, minValue int, maxValue int) *GameConfiguration {
-    this := &GameConfiguration{}
+javaObject := new(GameConfiguration)
+ return JavaInit_NewGameConfiguration(javaObject, javaObject, name, defaultValue, minValue, maxValue) }
+func JavaInit_NewGameConfiguration(this *GameConfiguration, javaSelf any, name string, defaultValue int, minValue int, maxValue int) *GameConfiguration {
+this.javaDesktopSelf = javaSelf
+
+GameConfiguration_EnsureInitialized()
+
+    
     this.initFields()
         this.SetName(name)
         this.SetDefaultValue(defaultValue)
@@ -104,7 +113,7 @@ func (this *GameConfiguration) SetValue(value int) {
         if this.Value != value {
             var oldValue int = this.Value; _ = oldValue
             this.Value = value
-            GameFeatureEventHandler_GetInstance().FireEvent(NewGameFeatureEvent(this, fmt.Sprint(NewStringMaker().Append(this.Name).Append(" value: from: ").Appendint(int(oldValue)).Append(" to ").Appendint(int(this.Value)))))
+            GameFeatureEventHandler_GetInstance().FireEvent(NewGameFeatureEvent(this, JavaDesktopString(NewStringMaker().Append(this.Name).Append(" value: from: ").Appendint(int(oldValue)).Append(" to ").Appendint(int(this.Value)))))
         }
 }
 
@@ -174,7 +183,7 @@ func (this *GameConfiguration) ToString() string {
         stringBuffer.Appendint(int(this.GetDefaultValue()))
         stringBuffer.Append(" Modifiable: ")
         stringBuffer.Appendboolean(this.IsModifiable())
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *GameConfiguration) String() string {
@@ -191,3 +200,14 @@ func (this *GameConfiguration) IsModifiable() bool {
         return this.Modifiable
 }
 
+
+var GameConfiguration_classInit JavaClassInit
+func GameConfiguration_EnsureInitialized() {
+GameConfiguration_classInit.Ensure(func() {
+GameConfiguration_MIN_VALUE = int(Integer_MIN_VALUE)
+})
+}
+func GameConfiguration_MIN_VALUE_Access() *int { GameConfiguration_EnsureInitialized(); return &GameConfiguration_MIN_VALUE }
+
+func (this *GameConfiguration) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GameConfiguration) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

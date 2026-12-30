@@ -46,21 +46,28 @@ type CompleteMotionGestureInputToGameMotionGestureInput struct {
     LogUtil *LogUtil
 }
 
-var CompleteMotionGestureInputToGameMotionGestureInput_Instance *CompleteMotionGestureInputToGameMotionGestureInput = NewCompleteMotionGestureInputToGameMotionGestureInput()
+var CompleteMotionGestureInputToGameMotionGestureInput_Instance *CompleteMotionGestureInputToGameMotionGestureInput 
 
 func (this *CompleteMotionGestureInputToGameMotionGestureInput) initFields() {
     this.LogUtil = LogUtil_GetInstance()
 }
 
 func NewCompleteMotionGestureInputToGameMotionGestureInput() *CompleteMotionGestureInputToGameMotionGestureInput {
-    this := &CompleteMotionGestureInputToGameMotionGestureInput{}
+javaObject := new(CompleteMotionGestureInputToGameMotionGestureInput)
+ return JavaInit_NewCompleteMotionGestureInputToGameMotionGestureInput(javaObject, javaObject) }
+func JavaInit_NewCompleteMotionGestureInputToGameMotionGestureInput(this *CompleteMotionGestureInputToGameMotionGestureInput, javaSelf any) *CompleteMotionGestureInputToGameMotionGestureInput {
+CompleteMotionGestureInputToGameMotionGestureInput_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func CompleteMotionGestureInputToGameMotionGestureInput_GetInstance() *CompleteMotionGestureInputToGameMotionGestureInput {
-        return CompleteMotionGestureInputToGameMotionGestureInput_Instance
+CompleteMotionGestureInputToGameMotionGestureInput_EnsureInitialized()
+
+        return (*CompleteMotionGestureInputToGameMotionGestureInput_Instance_Access())
 }
 
 
@@ -110,3 +117,10 @@ func (this *CompleteMotionGestureInputToGameMotionGestureInput) Init() {
         }
 }
 
+var CompleteMotionGestureInputToGameMotionGestureInput_classInit JavaClassInit
+func CompleteMotionGestureInputToGameMotionGestureInput_EnsureInitialized() {
+CompleteMotionGestureInputToGameMotionGestureInput_classInit.Ensure(func() {
+CompleteMotionGestureInputToGameMotionGestureInput_Instance = NewCompleteMotionGestureInputToGameMotionGestureInput()
+})
+}
+func CompleteMotionGestureInputToGameMotionGestureInput_Instance_Access() **CompleteMotionGestureInputToGameMotionGestureInput { CompleteMotionGestureInputToGameMotionGestureInput_EnsureInitialized(); return &CompleteMotionGestureInputToGameMotionGestureInput_Instance }

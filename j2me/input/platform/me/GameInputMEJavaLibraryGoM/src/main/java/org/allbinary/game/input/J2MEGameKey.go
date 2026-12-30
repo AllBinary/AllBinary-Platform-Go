@@ -49,8 +49,11 @@ type J2MEGameKey struct {
 
 
 func NewJ2MEGameKey(key int, keyName string) *J2MEGameKey {
-    this := &J2MEGameKey{}
-        this.Input = *NewInput(key, keyName)
+javaObject := new(J2MEGameKey)
+ return JavaInit_NewJ2MEGameKey(javaObject, javaObject, key, keyName) }
+func JavaInit_NewJ2MEGameKey(this *J2MEGameKey, javaSelf any, key int, keyName string) *J2MEGameKey {
+    
+        JavaInit_NewInput(&this.Input, javaSelf, key, keyName)
         var id int = this.GetId(); _ = id
         if id >= 0 {
             var inputFactory *InputFactory = InputFactory_GetInstance(); _ = inputFactory
@@ -61,7 +64,7 @@ func NewJ2MEGameKey(key int, keyName string) *J2MEGameKey {
 
 
 func (this *J2MEGameKey) ToString() string {
-        return fmt.Sprint(NewStringMaker().Append("J2MEGameKey: ").Append(this.Input.ToString()))
+        return JavaDesktopString(NewStringMaker().Append("J2MEGameKey: ").Append(this.Input.ToString()))
 }
 
 func (this *J2MEGameKey) String() string {

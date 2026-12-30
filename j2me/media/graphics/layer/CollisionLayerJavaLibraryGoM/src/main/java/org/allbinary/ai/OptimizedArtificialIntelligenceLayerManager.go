@@ -49,8 +49,10 @@ type OptimizedArtificialIntelligenceLayerManager struct {
 
 
 func NewOptimizedArtificialIntelligenceLayerManager() *OptimizedArtificialIntelligenceLayerManager {
-    this := &OptimizedArtificialIntelligenceLayerManager{}
-        this.LayerManager = *NewLayerManager(LayerManagerNoDebug_GetInstance())
+javaObject := new(OptimizedArtificialIntelligenceLayerManager)
+ return JavaInit_NewOptimizedArtificialIntelligenceLayerManager(javaObject, javaObject) }
+func JavaInit_NewOptimizedArtificialIntelligenceLayerManager(this *OptimizedArtificialIntelligenceLayerManager, javaSelf any) *OptimizedArtificialIntelligenceLayerManager {
+    
+        JavaInit_NewLayerManager(&this.LayerManager, javaSelf, LayerManagerNoDebug_GetInstance())
     return this
 }
-

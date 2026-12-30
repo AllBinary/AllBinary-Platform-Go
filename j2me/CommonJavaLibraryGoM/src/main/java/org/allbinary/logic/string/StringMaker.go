@@ -41,7 +41,10 @@ func (this *StringMaker) initFields() {
 
 
 func NewStringMaker() *StringMaker {
-    this := &StringMaker{}
+javaObject := new(StringMaker)
+ return JavaInit_NewStringMaker(javaObject, javaObject) }
+func JavaInit_NewStringMaker(this *StringMaker, javaSelf any) *StringMaker {
+    
     this.initFields()
         this.CharArray = make([]rune, 20)
     return this
@@ -74,31 +77,31 @@ func (this *StringMaker) AppendCharArray(charArray []rune, start int, end int) *
 
 
 func (this *StringMaker) Appendbyte(b int8) *StringMaker {
-        this.Append(fmt.Sprint(b))
+        this.Append(JavaDesktopString(b))
         return this
 }
 
 
 func (this *StringMaker) Appendshort(b int16) *StringMaker {
-        this.Append(fmt.Sprint(b))
+        this.Append(JavaDesktopString(b))
         return this
 }
 
 
 func (this *StringMaker) Appendint(i int) *StringMaker {
-        this.Append(fmt.Sprint(i))
+        this.Append(JavaDesktopString(i))
         return this
 }
 
 
 func (this *StringMaker) Appendlong(l int64) *StringMaker {
-        this.Append(fmt.Sprint(l))
+        this.Append(JavaDesktopString(l))
         return this
 }
 
 
 func (this *StringMaker) Appendfloat(f float32) *StringMaker {
-        this.Append(fmt.Sprint(f))
+        this.Append(JavaDesktopString(f))
         return this
 }
 

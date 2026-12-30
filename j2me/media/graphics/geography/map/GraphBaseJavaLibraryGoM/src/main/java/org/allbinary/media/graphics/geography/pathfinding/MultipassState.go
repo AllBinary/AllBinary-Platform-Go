@@ -56,7 +56,10 @@ func (this *MultipassState) initFields() {
 }
 
 func NewMultipassState() *MultipassState {
-    this := &MultipassState{}
+javaObject := new(MultipassState)
+ return JavaInit_NewMultipassState(javaObject, javaObject) }
+func JavaInit_NewMultipassState(this *MultipassState, javaSelf any) *MultipassState {
+    
     this.initFields()
     return this
 }

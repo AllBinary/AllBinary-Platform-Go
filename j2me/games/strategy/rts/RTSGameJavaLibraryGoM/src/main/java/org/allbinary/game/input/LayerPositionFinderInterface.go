@@ -46,4 +46,3 @@ type LayerPositionFinderInterface interface {
     GetLayerInterface(geographicMapCellPosition IGeographicMapCellPosition) IAllBinaryLayer
 }
 
-

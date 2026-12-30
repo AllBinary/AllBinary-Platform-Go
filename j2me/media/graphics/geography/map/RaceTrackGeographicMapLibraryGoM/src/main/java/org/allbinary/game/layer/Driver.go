@@ -48,7 +48,7 @@ type Driver struct {
     Aggression *Aggression
 }
 
-var Driver_NULL_DRIVER *Driver = NewDriver(SmallIntegerSingletonFactory_GetInstance().GetAt(0), SmallIntegerSingletonFactory_GetInstance().GetAt(0), NewAggression(SmallIntegerSingletonFactory_GetInstance().GetAt(0), SmallIntegerSingletonFactory_GetInstance().GetAt(0), SmallIntegerSingletonFactory_GetInstance().GetAt(0)))
+var Driver_NULL_DRIVER *Driver 
 
 func (this *Driver) initFields() {
     this.TurnSpeed = SmallIntegerSingletonFactory_GetInstance().GetAt(0)
@@ -58,7 +58,12 @@ func (this *Driver) initFields() {
 
 
 func NewDriver(turnSpeed int, trackPathSelectionSkill int, aggression *Aggression) *Driver {
-    this := &Driver{}
+javaObject := new(Driver)
+ return JavaInit_NewDriver(javaObject, javaObject, turnSpeed, trackPathSelectionSkill, aggression) }
+func JavaInit_NewDriver(this *Driver, javaSelf any, turnSpeed int, trackPathSelectionSkill int, aggression *Aggression) *Driver {
+Driver_EnsureInitialized()
+
+    
     this.initFields()
         this.SetTurnSpeed(turnSpeed)
         this.SetTrackPathSelectionSkill(trackPathSelectionSkill)
@@ -96,3 +101,10 @@ func (this *Driver) SetAggression(aggression *Aggression) {
         this.Aggression = aggression
 }
 
+var Driver_classInit JavaClassInit
+func Driver_EnsureInitialized() {
+Driver_classInit.Ensure(func() {
+Driver_NULL_DRIVER = NewDriver(SmallIntegerSingletonFactory_GetInstance().GetAt(0), SmallIntegerSingletonFactory_GetInstance().GetAt(0), NewAggression(SmallIntegerSingletonFactory_GetInstance().GetAt(0), SmallIntegerSingletonFactory_GetInstance().GetAt(0), SmallIntegerSingletonFactory_GetInstance().GetAt(0)))
+})
+}
+func Driver_NULL_DRIVER_Access() **Driver { Driver_EnsureInitialized(); return &Driver_NULL_DRIVER }

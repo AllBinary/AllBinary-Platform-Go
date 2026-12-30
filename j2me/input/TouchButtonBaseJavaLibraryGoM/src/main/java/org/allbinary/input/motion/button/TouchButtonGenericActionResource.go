@@ -46,17 +46,32 @@ type TouchButtonGenericActionResource struct {
     TouchButtonResource
 }
 
-var TouchButtonGenericActionResource_Instance ITouchButtonResource = NewTouchButtonGenericActionResource()
+var TouchButtonGenericActionResource_Instance ITouchButtonResource 
 
 
 func TouchButtonGenericActionResource_GetInstance() ITouchButtonResource {
-        return TouchButtonGenericActionResource_Instance
+TouchButtonGenericActionResource_EnsureInitialized()
+
+        return (*TouchButtonGenericActionResource_Instance_Access())
 }
 
 
 func NewTouchButtonGenericActionResource() *TouchButtonGenericActionResource {
-    this := &TouchButtonGenericActionResource{}
-        this.TouchButtonResource = *NewTouchButtonResource("/touch_button_generic_action_64_by_64.png", "/touch_button_generic_action_hint_64_by_64.png")
+javaObject := new(TouchButtonGenericActionResource)
+ return JavaInit_NewTouchButtonGenericActionResource(javaObject, javaObject) }
+func JavaInit_NewTouchButtonGenericActionResource(this *TouchButtonGenericActionResource, javaSelf any) *TouchButtonGenericActionResource {
+TouchButtonGenericActionResource_EnsureInitialized()
+
+    
+        JavaInit_NewTouchButtonResource(&this.TouchButtonResource, javaSelf, "/touch_button_generic_action_64_by_64.png", "/touch_button_generic_action_hint_64_by_64.png")
     return this
 }
 
+
+var TouchButtonGenericActionResource_classInit JavaClassInit
+func TouchButtonGenericActionResource_EnsureInitialized() {
+TouchButtonGenericActionResource_classInit.Ensure(func() {
+TouchButtonGenericActionResource_Instance = NewTouchButtonGenericActionResource()
+})
+}
+func TouchButtonGenericActionResource_Instance_Access() *ITouchButtonResource { TouchButtonGenericActionResource_EnsureInitialized(); return &TouchButtonGenericActionResource_Instance }

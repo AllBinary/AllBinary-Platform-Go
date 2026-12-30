@@ -54,4 +54,3 @@ type VelocityInterface interface {
     SetMaxReverseVelocity(maxReverseVelocity int)
 }
 
-

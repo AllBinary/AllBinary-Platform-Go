@@ -55,7 +55,18 @@ func (this *MotionGestureToMotionGestureActionAssociation) initFields() {
 
 
 func NewMotionGestureToMotionGestureActionAssociation(list IBasicArrayList, commandAction ICompleteMotionGestureInputEvent) *MotionGestureToMotionGestureActionAssociation {
-    this := &MotionGestureToMotionGestureActionAssociation{}
+list = JavaDesktopDynamic(list)
+
+commandAction = JavaDesktopDynamic(commandAction)
+
+javaObject := new(MotionGestureToMotionGestureActionAssociation)
+ return JavaInit_NewMotionGestureToMotionGestureActionAssociation(javaObject, javaObject, list, commandAction) }
+func JavaInit_NewMotionGestureToMotionGestureActionAssociation(this *MotionGestureToMotionGestureActionAssociation, javaSelf any, list IBasicArrayList, commandAction ICompleteMotionGestureInputEvent) *MotionGestureToMotionGestureActionAssociation {
+list = JavaDesktopDynamic(list)
+
+commandAction = JavaDesktopDynamic(commandAction)
+
+    
     this.initFields()
         this.List = list
         this.MotionGestureAction = commandAction
@@ -69,6 +80,8 @@ func (this *MotionGestureToMotionGestureActionAssociation) GetMotionGesture() IB
 
 
 func (this *MotionGestureToMotionGestureActionAssociation) SetMotionGestures(list IBasicArrayList) {
+list = JavaDesktopDynamic(list)
+
         this.List = list
 }
 
@@ -79,11 +92,15 @@ func (this *MotionGestureToMotionGestureActionAssociation) GetCommandAction() IC
 
 
 func (this *MotionGestureToMotionGestureActionAssociation) SetMotionGestureAction(commandAction ICompleteMotionGestureInputEvent) {
+commandAction = JavaDesktopDynamic(commandAction)
+
         this.MotionGestureAction = commandAction
 }
 
 
 func (this *MotionGestureToMotionGestureActionAssociation) IsMotionGestureArrayEquals(aList IBasicArrayList) bool {
+aList = JavaDesktopDynamic(aList)
+
         var size int = aList.Size(); _ = size
         if this.List.Size() != size {
             return false

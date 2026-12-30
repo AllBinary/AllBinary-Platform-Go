@@ -48,7 +48,7 @@ type AbPathData struct {
     SEPARATOR string
 }
 
-var AbPathData_Instance *AbPathData = NewAbPathData()
+var AbPathData_Instance *AbPathData 
 
 func (this *AbPathData) initFields() {
     this.EXTENSION_SEP = CommonSeps_GetInstance().PERIOD
@@ -58,12 +58,19 @@ func (this *AbPathData) initFields() {
 
 
 func AbPathData_GetInstance() *AbPathData {
-        return AbPathData_Instance
+AbPathData_EnsureInitialized()
+
+        return (*AbPathData_Instance_Access())
 }
 
 
 func NewAbPathData() *AbPathData {
-    this := &AbPathData{}
+javaObject := new(AbPathData)
+ return JavaInit_NewAbPathData(javaObject, javaObject) }
+func JavaInit_NewAbPathData(this *AbPathData, javaSelf any) *AbPathData {
+AbPathData_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -138,3 +145,11 @@ func (this *AbPathData) RemoveNameFromPath(path string) string {
     panic("unreachable")
 }
 
+
+var AbPathData_classInit JavaClassInit
+func AbPathData_EnsureInitialized() {
+AbPathData_classInit.Ensure(func() {
+AbPathData_Instance = NewAbPathData()
+})
+}
+func AbPathData_Instance_Access() **AbPathData { AbPathData_EnsureInitialized(); return &AbPathData_Instance }

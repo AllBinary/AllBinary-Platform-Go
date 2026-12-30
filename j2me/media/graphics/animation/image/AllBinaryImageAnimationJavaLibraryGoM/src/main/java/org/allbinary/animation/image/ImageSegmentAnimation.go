@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ImageSegmentAnimation struct {
+javaDesktopSelf any
+
     ImageAnimation
     StartX int
     StartY int
@@ -90,8 +92,21 @@ func (this *ImageSegmentAnimation) initFields() {
 
 
 func NewImageSegmentAnimation(image IImage, sequenceArray []int, animationBehavior IAnimationBehavior) *ImageSegmentAnimation {
-    this := &ImageSegmentAnimation{}
-        this.ImageAnimation = *NewImageAnimation(image, animationBehavior)
+image = JavaDesktopDynamic(image)
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(ImageSegmentAnimation)
+ return JavaInit_NewImageSegmentAnimation(javaObject, javaObject, image, sequenceArray, animationBehavior) }
+func JavaInit_NewImageSegmentAnimation(this *ImageSegmentAnimation, javaSelf any, image IImage, sequenceArray []int, animationBehavior IAnimationBehavior) *ImageSegmentAnimation {
+this.javaDesktopSelf = javaSelf
+
+image = JavaDesktopDynamic(image)
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewImageAnimation(&this.ImageAnimation, javaSelf, image, animationBehavior)
         this.initFields()
         this.StartX = 0
         this.StartY = 0
@@ -139,6 +154,8 @@ func (this *ImageSegmentAnimation) GetSequence() []int {
 
 
 func (this *ImageSegmentAnimation) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
 
@@ -181,3 +198,5 @@ func (this *ImageSegmentAnimation) SetDrawHeight(drawHeight int) {
         this.DrawHeight = drawHeight
 }
 
+func (this *ImageSegmentAnimation) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ImageSegmentAnimation) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

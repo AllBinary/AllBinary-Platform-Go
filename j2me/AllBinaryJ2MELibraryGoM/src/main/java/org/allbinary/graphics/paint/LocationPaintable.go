@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type LocationPaintable struct {
+javaDesktopSelf any
+
 }
 
 // Implements LocationPaintableInterface
@@ -57,19 +59,41 @@ func (this *LocationPaintable) LocationPaintable_() *LocationPaintable {
     return this
 }
 
-var LocationPaintable_Instance ILocationPaintable = NewLocationPaintable()
+var LocationPaintable_Instance ILocationPaintable 
 
 func NewLocationPaintable() *LocationPaintable {
-    this := &LocationPaintable{}
+javaObject := new(LocationPaintable)
+ return JavaInit_NewLocationPaintable(javaObject, javaObject) }
+func JavaInit_NewLocationPaintable(this *LocationPaintable, javaSelf any) *LocationPaintable {
+this.javaDesktopSelf = javaSelf
+
+LocationPaintable_EnsureInitialized()
+
+    
     return this
 }
 
 
 func LocationPaintable_GetInstance() ILocationPaintable {
-        return LocationPaintable_Instance
+LocationPaintable_EnsureInitialized()
+
+        return (*LocationPaintable_Instance_Access())
 }
 
 
 func (this *LocationPaintable) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
+
+var LocationPaintable_classInit JavaClassInit
+func LocationPaintable_EnsureInitialized() {
+LocationPaintable_classInit.Ensure(func() {
+LocationPaintable_Instance = NewLocationPaintable()
+})
+}
+func LocationPaintable_Instance_Access() *ILocationPaintable { LocationPaintable_EnsureInitialized(); return &LocationPaintable_Instance }
+
+func (this *LocationPaintable) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *LocationPaintable) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

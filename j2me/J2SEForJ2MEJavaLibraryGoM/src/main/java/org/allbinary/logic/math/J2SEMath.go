@@ -45,16 +45,23 @@ var _ = unicode.IsDigit
 type J2SEMath struct {
 }
 
-var J2SEMath_Instance *J2SEMath = NewJ2SEMath()
+var J2SEMath_Instance *J2SEMath 
 
 func NewJ2SEMath() *J2SEMath {
-    this := &J2SEMath{}
+javaObject := new(J2SEMath)
+ return JavaInit_NewJ2SEMath(javaObject, javaObject) }
+func JavaInit_NewJ2SEMath(this *J2SEMath, javaSelf any) *J2SEMath {
+J2SEMath_EnsureInitialized()
+
+    
     return this
 }
 
 
 func J2SEMath_GetInstance() *J2SEMath {
-        return J2SEMath_Instance
+J2SEMath_EnsureInitialized()
+
+        return (*J2SEMath_Instance_Access())
 }
 
 
@@ -72,3 +79,11 @@ func (this *J2SEMath) Absdouble(value float64) float64 {
         return func() float64 { if (value < 0.0) { return -value }; return value }()
 }
 
+
+var J2SEMath_classInit JavaClassInit
+func J2SEMath_EnsureInitialized() {
+J2SEMath_classInit.Ensure(func() {
+J2SEMath_Instance = NewJ2SEMath()
+})
+}
+func J2SEMath_Instance_Access() **J2SEMath { J2SEMath_EnsureInitialized(); return &J2SEMath_Instance }

@@ -49,7 +49,7 @@ type TrackballMotionGestureFactory struct {
     DOWN *MotionGestureInput
 }
 
-var TrackballMotionGestureFactory_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var TrackballMotionGestureFactory_Instance any 
 
 func (this *TrackballMotionGestureFactory) initFields() {
     
@@ -60,15 +60,22 @@ func (this *TrackballMotionGestureFactory) initFields() {
 
 
 func TrackballMotionGestureFactory_GetInstance() *TrackballMotionGestureFactory {
-        if TrackballMotionGestureFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            TrackballMotionGestureFactory_Instance = NewTrackballMotionGestureFactory()
+TrackballMotionGestureFactory_EnsureInitialized()
+
+        if (*TrackballMotionGestureFactory_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*TrackballMotionGestureFactory_Instance_Access()) = NewTrackballMotionGestureFactory()
         }
-        return func() *TrackballMotionGestureFactory { value := any(TrackballMotionGestureFactory_Instance); if value == nil { var zero *TrackballMotionGestureFactory; return zero }; return value.(*TrackballMotionGestureFactory) }()
+        return func() *TrackballMotionGestureFactory { value := any((*TrackballMotionGestureFactory_Instance_Access())); if value == nil { var zero *TrackballMotionGestureFactory; return zero }; return value.(*TrackballMotionGestureFactory) }()
 }
 
 
 func NewTrackballMotionGestureFactory() *TrackballMotionGestureFactory {
-    this := &TrackballMotionGestureFactory{}
+javaObject := new(TrackballMotionGestureFactory)
+ return JavaInit_NewTrackballMotionGestureFactory(javaObject, javaObject) }
+func JavaInit_NewTrackballMotionGestureFactory(this *TrackballMotionGestureFactory, javaSelf any) *TrackballMotionGestureFactory {
+TrackballMotionGestureFactory_EnsureInitialized()
+
+    
     this.initFields()
         var MAX int = InputFactory_GetInstance().MAX; _ = MAX
         this.LEFT = NewMotionGestureInput(MAX - 26, "L Trackball")
@@ -78,3 +85,11 @@ func NewTrackballMotionGestureFactory() *TrackballMotionGestureFactory {
     return this
 }
 
+
+var TrackballMotionGestureFactory_classInit JavaClassInit
+func TrackballMotionGestureFactory_EnsureInitialized() {
+TrackballMotionGestureFactory_classInit.Ensure(func() {
+TrackballMotionGestureFactory_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func TrackballMotionGestureFactory_Instance_Access() *any { TrackballMotionGestureFactory_EnsureInitialized(); return &TrackballMotionGestureFactory_Instance }

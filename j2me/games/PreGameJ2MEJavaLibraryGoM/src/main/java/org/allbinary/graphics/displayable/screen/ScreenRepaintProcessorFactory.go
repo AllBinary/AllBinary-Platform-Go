@@ -45,21 +45,30 @@ var _ = unicode.IsDigit
 type ScreenRepaintProcessorFactory struct {
 }
 
-var ScreenRepaintProcessorFactory_Instance *ScreenRepaintProcessorFactory = NewScreenRepaintProcessorFactory()
+var ScreenRepaintProcessorFactory_Instance *ScreenRepaintProcessorFactory 
 
 
 func ScreenRepaintProcessorFactory_GetInstance() *ScreenRepaintProcessorFactory {
-        return ScreenRepaintProcessorFactory_Instance
+ScreenRepaintProcessorFactory_EnsureInitialized()
+
+        return (*ScreenRepaintProcessorFactory_Instance_Access())
 }
 
 
 func NewScreenRepaintProcessorFactory() *ScreenRepaintProcessorFactory {
-    this := &ScreenRepaintProcessorFactory{}
+javaObject := new(ScreenRepaintProcessorFactory)
+ return JavaInit_NewScreenRepaintProcessorFactory(javaObject, javaObject) }
+func JavaInit_NewScreenRepaintProcessorFactory(this *ScreenRepaintProcessorFactory, javaSelf any) *ScreenRepaintProcessorFactory {
+ScreenRepaintProcessorFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func (this *ScreenRepaintProcessorFactory) Create(displayable IDisplayable) IProcessor {
+displayable = JavaDesktopDynamic(displayable)
+
         if !J2MEUtil_IsJ2ME() {
             return NewScreenRepaintProcessor(displayable)
         } else {
@@ -68,3 +77,11 @@ func (this *ScreenRepaintProcessorFactory) Create(displayable IDisplayable) IPro
     panic("unreachable")
 }
 
+
+var ScreenRepaintProcessorFactory_classInit JavaClassInit
+func ScreenRepaintProcessorFactory_EnsureInitialized() {
+ScreenRepaintProcessorFactory_classInit.Ensure(func() {
+ScreenRepaintProcessorFactory_Instance = NewScreenRepaintProcessorFactory()
+})
+}
+func ScreenRepaintProcessorFactory_Instance_Access() **ScreenRepaintProcessorFactory { ScreenRepaintProcessorFactory_EnsureInitialized(); return &ScreenRepaintProcessorFactory_Instance }

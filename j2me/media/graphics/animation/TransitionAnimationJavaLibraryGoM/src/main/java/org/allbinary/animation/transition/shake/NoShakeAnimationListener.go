@@ -46,11 +46,23 @@ type NoShakeAnimationListener struct {
     ShakeAnimationListener
 }
 
-var NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENER IShakeAnimationListener = NewNoShakeAnimationListener()
+var NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENER IShakeAnimationListener 
 
 func NewNoShakeAnimationListener() *NoShakeAnimationListener {
-    this := &NoShakeAnimationListener{}
-    this.ShakeAnimationListener = *NewShakeAnimationListener()
+javaObject := new(NoShakeAnimationListener)
+ return JavaInit_NewNoShakeAnimationListener(javaObject, javaObject) }
+func JavaInit_NewNoShakeAnimationListener(this *NoShakeAnimationListener, javaSelf any) *NoShakeAnimationListener {
+NoShakeAnimationListener_EnsureInitialized()
+
+    
+    JavaInit_NewShakeAnimationListener(&this.ShakeAnimationListener, javaSelf)
     return this
 }
 
+var NoShakeAnimationListener_classInit JavaClassInit
+func NoShakeAnimationListener_EnsureInitialized() {
+NoShakeAnimationListener_classInit.Ensure(func() {
+NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENER = NewNoShakeAnimationListener()
+})
+}
+func NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENER_Access() *IShakeAnimationListener { NoShakeAnimationListener_EnsureInitialized(); return &NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENER }

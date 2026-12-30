@@ -49,8 +49,11 @@ type UsernameValidator struct {
 
 
 func NewUsernameValidator(textFieldItem *ABTextFieldItem, min_ int, max_ int, allowOnEmpty bool) *UsernameValidator {
-    this := &UsernameValidator{}
-        this.TextFieldItemValidator = *NewTextFieldItemValidator(textFieldItem, min_, max_, allowOnEmpty)
+javaObject := new(UsernameValidator)
+ return JavaInit_NewUsernameValidator(javaObject, javaObject, textFieldItem, min_, max_, allowOnEmpty) }
+func JavaInit_NewUsernameValidator(this *UsernameValidator, javaSelf any, textFieldItem *ABTextFieldItem, min_ int, max_ int, allowOnEmpty bool) *UsernameValidator {
+    
+        JavaInit_NewTextFieldItemValidator(&this.TextFieldItemValidator, javaSelf, textFieldItem, min_, max_, allowOnEmpty)
     return this
 }
 

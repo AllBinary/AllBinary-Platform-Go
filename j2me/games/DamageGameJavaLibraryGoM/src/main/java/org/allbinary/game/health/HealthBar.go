@@ -60,8 +60,19 @@ func (this *HealthBar) initFields() {
 
 
 func NewHealthBar(layerInterface IAllBinaryLayer, healthInterface *Health, animationInterface IHealthBarAnimation, direction int) *HealthBar {
-    this := &HealthBar{}
-    this.Paintable = *NewPaintable()
+layerInterface = JavaDesktopDynamic(layerInterface)
+
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+javaObject := new(HealthBar)
+ return JavaInit_NewHealthBar(javaObject, javaObject, layerInterface, healthInterface, animationInterface, direction) }
+func JavaInit_NewHealthBar(this *HealthBar, javaSelf any, layerInterface IAllBinaryLayer, healthInterface *Health, animationInterface IHealthBarAnimation, direction int) *HealthBar {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+    
+    JavaInit_NewPaintable(&this.Paintable, javaSelf)
     this.initFields()
         this.AllbinaryLayer = layerInterface
         this.AnimationInterface = animationInterface
@@ -78,11 +89,14 @@ func (this *HealthBar) OnHealthChange() {
 
 
 func (this *HealthBar) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.AnimationInterface.PaintXY(graphics, 0, 0)
 }
 
 
 func (this *HealthBar) PaintThreed(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.AnimationInterface.PaintThreedXYZ(graphics, 0, 0, 0)
 }
-

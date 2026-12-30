@@ -62,12 +62,19 @@ func (this *PooledThread) initFields() {
 
 
 func NewPooledThread(threadPool IThreadPool) *PooledThread {
-    this := &PooledThread{}
+threadPool = JavaDesktopDynamic(threadPool)
+
+javaObject := new(PooledThread)
+ return JavaInit_NewPooledThread(javaObject, javaObject, threadPool) }
+func JavaInit_NewPooledThread(this *PooledThread, javaSelf any, threadPool IThreadPool) *PooledThread {
+threadPool = JavaDesktopDynamic(threadPool)
+
+    
         this.Thread = *NewThread(threadPool.CreateName())
         this.initFields()
         this.LogUtil.PutF(this.CommonStrings.CONSTRUCTOR, this, this.CommonStrings.CONSTRUCTOR)
         this.ThreadPool = threadPool
-    this.Thread.Target = this
+    this.Thread.Target = JavaDesktopAs(this.Thread.Target, this)
     return this
 }
 
@@ -104,7 +111,7 @@ func (this *PooledThread) Run() {
                         e := Java_ToError(recovered)
                         _ = e
                 var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
-                logUtil.Put(fmt.Sprint(NewStringMaker().Append(this.CommonStrings.EXCEPTION_LABEL).Append(StringUtil_GetInstance().ToString(task2))), this, this.CommonStrings.RUN, e)
+                logUtil.Put(JavaDesktopString(NewStringMaker().Append(this.CommonStrings.EXCEPTION_LABEL).Append(StringUtil_GetInstance().ToString(task2))), this, this.CommonStrings.RUN, e)
                     }
                 }()
                 task2.Run()

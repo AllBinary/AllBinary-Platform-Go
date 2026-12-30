@@ -50,7 +50,7 @@ type MyCommandsFactory struct {
     RESUME_COMMAND ICommand
 }
 
-var MyCommandsFactory_Instance *MyCommandsFactory = NewMyCommandsFactory()
+var MyCommandsFactory_Instance *MyCommandsFactory 
 
 func (this *MyCommandsFactory) initFields() {
     this.NO_COMMAND = NewCommand(StringUtil_GetInstance().EMPTY_STRING, StringUtil_GetInstance().EMPTY_STRING, -1, -1)
@@ -62,13 +62,28 @@ func (this *MyCommandsFactory) initFields() {
 
 
 func MyCommandsFactory_GetInstance() *MyCommandsFactory {
-        return MyCommandsFactory_Instance
+MyCommandsFactory_EnsureInitialized()
+
+        return (*MyCommandsFactory_Instance_Access())
 }
 
 
 func NewMyCommandsFactory() *MyCommandsFactory {
-    this := &MyCommandsFactory{}
+javaObject := new(MyCommandsFactory)
+ return JavaInit_NewMyCommandsFactory(javaObject, javaObject) }
+func JavaInit_NewMyCommandsFactory(this *MyCommandsFactory, javaSelf any) *MyCommandsFactory {
+MyCommandsFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
+
+var MyCommandsFactory_classInit JavaClassInit
+func MyCommandsFactory_EnsureInitialized() {
+MyCommandsFactory_classInit.Ensure(func() {
+MyCommandsFactory_Instance = NewMyCommandsFactory()
+})
+}
+func MyCommandsFactory_Instance_Access() **MyCommandsFactory { MyCommandsFactory_EnsureInitialized(); return &MyCommandsFactory_Instance }

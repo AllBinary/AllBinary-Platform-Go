@@ -59,7 +59,7 @@ type DirectionFactory struct {
     ALL_DIRECTION *Direction
 }
 
-var DirectionFactory_Instance *DirectionFactory = NewDirectionFactory()
+var DirectionFactory_Instance *DirectionFactory 
 
 func (this *DirectionFactory) initFields() {
     this.NAME = "DIRECTION"
@@ -80,22 +80,37 @@ func (this *DirectionFactory) initFields() {
 
 
 func DirectionFactory_GetInstance() *DirectionFactory {
-        return DirectionFactory_Instance
+DirectionFactory_EnsureInitialized()
+
+        return (*DirectionFactory_Instance_Access())
 }
 
 
 func NewDirectionFactory() *DirectionFactory {
-    this := &DirectionFactory{}
+javaObject := new(DirectionFactory)
+ return JavaInit_NewDirectionFactory(javaObject, javaObject) }
+func JavaInit_NewDirectionFactory(this *DirectionFactory, javaSelf any) *DirectionFactory {
+DirectionFactory_EnsureInitialized()
+
+    
     this.initFields()
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         var commonSeps *CommonSeps = CommonSeps_GetInstance(); _ = commonSeps
-        this.UP_LEFT = NewDirection("UP LEFT", fmt.Sprint(stringBuffer.Append(this.UP.GetOtherName()).Append(commonSeps.SPACE).Append(this.LEFT.GetOtherName())), 4, 0)
+        this.UP_LEFT = NewDirection("UP LEFT", JavaDesktopString(stringBuffer.Append(this.UP.GetOtherName()).Append(commonSeps.SPACE).Append(this.LEFT.GetOtherName())), 4, 0)
         stringBuffer.Delete(0, stringBuffer.Length())
-        this.UP_RIGHT = NewDirection("UP RIGHT", fmt.Sprint(stringBuffer.Append(this.UP.GetOtherName()).Append(commonSeps.SPACE).Append(this.RIGHT.GetOtherName())), 5, 0)
+        this.UP_RIGHT = NewDirection("UP RIGHT", JavaDesktopString(stringBuffer.Append(this.UP.GetOtherName()).Append(commonSeps.SPACE).Append(this.RIGHT.GetOtherName())), 5, 0)
         stringBuffer.Delete(0, stringBuffer.Length())
-        this.DOWN_LEFT = NewDirection("DOWN LEFT", fmt.Sprint(stringBuffer.Append(this.DOWN.GetOtherName()).Append(commonSeps.SPACE).Append(this.LEFT.GetOtherName())), 6, 0)
+        this.DOWN_LEFT = NewDirection("DOWN LEFT", JavaDesktopString(stringBuffer.Append(this.DOWN.GetOtherName()).Append(commonSeps.SPACE).Append(this.LEFT.GetOtherName())), 6, 0)
         stringBuffer.Delete(0, stringBuffer.Length())
-        this.DOWN_RIGHT = NewDirection("DOWN RIGHT", fmt.Sprint(stringBuffer.Append(this.DOWN.GetOtherName()).Append(commonSeps.SPACE).Append(this.RIGHT.GetOtherName())), 7, 0)
+        this.DOWN_RIGHT = NewDirection("DOWN RIGHT", JavaDesktopString(stringBuffer.Append(this.DOWN.GetOtherName()).Append(commonSeps.SPACE).Append(this.RIGHT.GetOtherName())), 7, 0)
     return this
 }
 
+
+var DirectionFactory_classInit JavaClassInit
+func DirectionFactory_EnsureInitialized() {
+DirectionFactory_classInit.Ensure(func() {
+DirectionFactory_Instance = NewDirectionFactory()
+})
+}
+func DirectionFactory_Instance_Access() **DirectionFactory { DirectionFactory_EnsureInitialized(); return &DirectionFactory_Instance }

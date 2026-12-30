@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ShakeAnimationListener struct {
+javaDesktopSelf any
+
 }
 
 // The Java class ShakeAnimationListener has subclasses so its variables are this interface
@@ -61,7 +63,12 @@ func (this *ShakeAnimationListener) ShakeAnimationListener_() *ShakeAnimationLis
 
 
 func NewShakeAnimationListener() *ShakeAnimationListener {
-    this := &ShakeAnimationListener{}
+javaObject := new(ShakeAnimationListener)
+ return JavaInit_NewShakeAnimationListener(javaObject, javaObject) }
+func JavaInit_NewShakeAnimationListener(this *ShakeAnimationListener, javaSelf any) *ShakeAnimationListener {
+this.javaDesktopSelf = javaSelf
+
+    
     return this
 }
 
@@ -86,3 +93,5 @@ func (this *ShakeAnimationListener) GetType() int {
         return 0
 }
 
+func (this *ShakeAnimationListener) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ShakeAnimationListener) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

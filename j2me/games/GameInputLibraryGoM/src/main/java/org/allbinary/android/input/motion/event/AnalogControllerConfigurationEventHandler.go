@@ -47,7 +47,7 @@ type AnalogControllerConfigurationEventHandler struct {
     List IBasicArrayList
 }
 
-var AnalogControllerConfigurationEventHandler_Instance *AnalogControllerConfigurationEventHandler = NewAnalogControllerConfigurationEventHandler()
+var AnalogControllerConfigurationEventHandler_Instance *AnalogControllerConfigurationEventHandler 
 
 func (this *AnalogControllerConfigurationEventHandler) initFields() {
     this.List = NewBasicArrayListD()
@@ -55,19 +55,28 @@ func (this *AnalogControllerConfigurationEventHandler) initFields() {
 
 
 func AnalogControllerConfigurationEventHandler_GetInstance() *AnalogControllerConfigurationEventHandler {
-        return AnalogControllerConfigurationEventHandler_Instance
+AnalogControllerConfigurationEventHandler_EnsureInitialized()
+
+        return (*AnalogControllerConfigurationEventHandler_Instance_Access())
 }
 
 
 func NewAnalogControllerConfigurationEventHandler() *AnalogControllerConfigurationEventHandler {
-    this := &AnalogControllerConfigurationEventHandler{}
-    this.BasicEventHandler = *NewBasicEventHandler()
+javaObject := new(AnalogControllerConfigurationEventHandler)
+ return JavaInit_NewAnalogControllerConfigurationEventHandler(javaObject, javaObject) }
+func JavaInit_NewAnalogControllerConfigurationEventHandler(this *AnalogControllerConfigurationEventHandler, javaSelf any) *AnalogControllerConfigurationEventHandler {
+AnalogControllerConfigurationEventHandler_EnsureInitialized()
+
+    
+    JavaInit_NewBasicEventHandler(&this.BasicEventHandler, javaSelf)
     this.initFields()
     return this
 }
 
 
 func (this *AnalogControllerConfigurationEventHandler) AddListener(analogControllerConfigurationEventListenerInterface AnalogControllerConfigurationEventListenerInterface) {
+analogControllerConfigurationEventListenerInterface = JavaDesktopDynamic(analogControllerConfigurationEventListenerInterface)
+
         if !this.List.Contains(analogControllerConfigurationEventListenerInterface) {
             this.List.Add(analogControllerConfigurationEventListenerInterface)
         }
@@ -81,6 +90,8 @@ func (this *AnalogControllerConfigurationEventHandler) RemoveAllListeners() {
 
 
 func (this *AnalogControllerConfigurationEventHandler) RemoveListener(eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
         this.List.Remove(eventListenerInterface)
         this.BasicEventHandler.RemoveListener(eventListenerInterface)
 }
@@ -88,6 +99,8 @@ func (this *AnalogControllerConfigurationEventHandler) RemoveListener(eventListe
 
 // throws Exception
 func (this *AnalogControllerConfigurationEventHandler) FireEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         for index := int(this.List.Size()); Java_PreDecrement(&index) >= 0;  {
             if tryControl1 := func() (tryControl1 int) {
                 defer func() {
@@ -110,7 +123,19 @@ func (this *AnalogControllerConfigurationEventHandler) FireEvent(eventObject IAl
 
 // throws Exception
 func (this *AnalogControllerConfigurationEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
+eventObject = JavaDesktopDynamic(eventObject)
+
         var analogControllerConfigurationEventListenerInterface AnalogControllerConfigurationEventListenerInterface = (func() AnalogControllerConfigurationEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero AnalogControllerConfigurationEventListenerInterface; return zero }; return value.(AnalogControllerConfigurationEventListenerInterface) }()); _ = analogControllerConfigurationEventListenerInterface
         analogControllerConfigurationEventListenerInterface.OnAnalogControllerConfigurationEvent(func() *AnalogControllerConfigurationEvent { value := any(eventObject); if value == nil { var zero *AnalogControllerConfigurationEvent; return zero }; return value.(*AnalogControllerConfigurationEvent) }())
 }
 
+
+var AnalogControllerConfigurationEventHandler_classInit JavaClassInit
+func AnalogControllerConfigurationEventHandler_EnsureInitialized() {
+AnalogControllerConfigurationEventHandler_classInit.Ensure(func() {
+AnalogControllerConfigurationEventHandler_Instance = NewAnalogControllerConfigurationEventHandler()
+})
+}
+func AnalogControllerConfigurationEventHandler_Instance_Access() **AnalogControllerConfigurationEventHandler { AnalogControllerConfigurationEventHandler_EnsureInitialized(); return &AnalogControllerConfigurationEventHandler_Instance }

@@ -55,7 +55,7 @@ type CountedLayerInterfaceFactoryPart struct {
 
 // Implements PartInterface, UpdateMyFontInterface
 
-var CountedLayerInterfaceFactoryPart_NULL_COUNTED_LAYER_INTERFACE_FACTORY *CountedLayerInterfaceFactoryPart = NewCountedLayerInterfaceFactoryPart(0, CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY)
+var CountedLayerInterfaceFactoryPart_NULL_COUNTED_LAYER_INTERFACE_FACTORY *CountedLayerInterfaceFactoryPart 
 
 func (this *CountedLayerInterfaceFactoryPart) initFields() {
     this.UpdateMyFontProcessor = NewUpdateMyFontProcessor(this)
@@ -64,13 +64,22 @@ func (this *CountedLayerInterfaceFactoryPart) initFields() {
     
     this.TotalString = NullUtil_GetInstance().NULL_CHAR_ARRAY
     
-    this.CountedPickedUpLayerInterfaceFactory = CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY
+    this.CountedPickedUpLayerInterfaceFactory = (*CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY_Access())
     
 }
 
 
 func NewCountedLayerInterfaceFactoryPart(total int, countedPickedUpLayerInterfaceFactory ICountedPickedUpLayerInterfaceFactory) *CountedLayerInterfaceFactoryPart {
-    this := &CountedLayerInterfaceFactoryPart{}
+countedPickedUpLayerInterfaceFactory = JavaDesktopDynamic(countedPickedUpLayerInterfaceFactory)
+
+javaObject := new(CountedLayerInterfaceFactoryPart)
+ return JavaInit_NewCountedLayerInterfaceFactoryPart(javaObject, javaObject, total, countedPickedUpLayerInterfaceFactory) }
+func JavaInit_NewCountedLayerInterfaceFactoryPart(this *CountedLayerInterfaceFactoryPart, javaSelf any, total int, countedPickedUpLayerInterfaceFactory ICountedPickedUpLayerInterfaceFactory) *CountedLayerInterfaceFactoryPart {
+countedPickedUpLayerInterfaceFactory = JavaDesktopDynamic(countedPickedUpLayerInterfaceFactory)
+
+CountedLayerInterfaceFactoryPart_EnsureInitialized()
+
+    
     this.initFields()
         this.PrimitiveLongUtil = PrimitiveLongUtil_CreatePowerOfTen(1000)
         this.Init(total, countedPickedUpLayerInterfaceFactory)
@@ -79,6 +88,8 @@ func NewCountedLayerInterfaceFactoryPart(total int, countedPickedUpLayerInterfac
 
 
 func (this *CountedLayerInterfaceFactoryPart) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var font IFont = graphics.GetFont(); _ = font
         this.SetXOffset(font.CharsWidth(this.TotalString, 0, this.PrimitiveLongUtil.GetCurrentTotalDigits()) + (font.GetSize() >> 1))
         this.MyFontProcessor = MyFontProcessor_GetInstance()
@@ -86,6 +97,8 @@ func (this *CountedLayerInterfaceFactoryPart) UpdateMeasurement(graphics IGraphi
 
 
 func (this *CountedLayerInterfaceFactoryPart) Init(total int, countedPickedUpLayerInterfaceFactory ICountedPickedUpLayerInterfaceFactory) {
+countedPickedUpLayerInterfaceFactory = JavaDesktopDynamic(countedPickedUpLayerInterfaceFactory)
+
         this.SetCountedPickedUpLayerInterfaceFactory(countedPickedUpLayerInterfaceFactory)
         this.Total = total
 }
@@ -97,7 +110,7 @@ func (this *CountedLayerInterfaceFactoryPart) GetInstance(hashtable *ABHashtable
             this.SetTotal(this.Total - 1)
             return this.GetCountedPickedUpLayerInterfaceFactory().GetNextInstance(hashtable, x, y, z)
         } else {
-            panic(errors.New(fmt.Sprint("No more left. Could use a listener to automatically remove")))
+            panic(errors.New(JavaDesktopString("No more left. Could use a listener to automatically remove")))
         }
     panic("unreachable")
 }
@@ -116,11 +129,15 @@ func (this *CountedLayerInterfaceFactoryPart) SetTotal(total int) {
 
 
 func (this *CountedLayerInterfaceFactoryPart) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
 }
 
 
 func (this *CountedLayerInterfaceFactoryPart) PaintThreed(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
 
@@ -130,6 +147,8 @@ func (this *CountedLayerInterfaceFactoryPart) GetAnimationInterface() IAnimation
 
 
 func (this *CountedLayerInterfaceFactoryPart) SetAnimationInterface(animationInterface IAnimation) {
+animationInterface = JavaDesktopDynamic(animationInterface)
+
         this.AnimationInterface = animationInterface
 }
 
@@ -155,6 +174,15 @@ func (this *CountedLayerInterfaceFactoryPart) GetCountedPickedUpLayerInterfaceFa
 
 
 func (this *CountedLayerInterfaceFactoryPart) SetCountedPickedUpLayerInterfaceFactory(countedPickedUpLayerInterfaceFactory ICountedPickedUpLayerInterfaceFactory) {
+countedPickedUpLayerInterfaceFactory = JavaDesktopDynamic(countedPickedUpLayerInterfaceFactory)
+
         this.CountedPickedUpLayerInterfaceFactory = countedPickedUpLayerInterfaceFactory
 }
 
+var CountedLayerInterfaceFactoryPart_classInit JavaClassInit
+func CountedLayerInterfaceFactoryPart_EnsureInitialized() {
+CountedLayerInterfaceFactoryPart_classInit.Ensure(func() {
+CountedLayerInterfaceFactoryPart_NULL_COUNTED_LAYER_INTERFACE_FACTORY = NewCountedLayerInterfaceFactoryPart(0, (*CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY_Access()))
+})
+}
+func CountedLayerInterfaceFactoryPart_NULL_COUNTED_LAYER_INTERFACE_FACTORY_Access() **CountedLayerInterfaceFactoryPart { CountedLayerInterfaceFactoryPart_EnsureInitialized(); return &CountedLayerInterfaceFactoryPart_NULL_COUNTED_LAYER_INTERFACE_FACTORY }

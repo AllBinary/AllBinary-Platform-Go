@@ -122,7 +122,7 @@ func (this *ProgressCanvas) initFields() {
     this.InProgress = false
     this.IN_GAME_PROCESSOR = NewProgressCanvas_Anonymous1(this, NewProcessor())
     this.InGameProcessor = Processor_GetInstance()
-    this.ProgressEndListener = ProgressEndListener_Instance
+    this.ProgressEndListener = (*ProgressEndListener_Instance_Access())
     this.BackgroundLabel = "Background AI Game Loading..."
     this.START_BACKGROUND = "startBackground"
     this.ADD_PORTION = "addPortion"
@@ -131,8 +131,11 @@ func (this *ProgressCanvas) initFields() {
 
 
 func NewProgressCanvas(title string, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *ProgressCanvas {
-    this := &ProgressCanvas{}
-        this.RunnableCanvas = *NewRunnableCanvas(NullCommandListener_NULL_COMMAND_LISTENER, CanvasStrings_GetInstance().EMPTY_CHILD_NAME_LIST, false)
+javaObject := new(ProgressCanvas)
+ return JavaInit_NewProgressCanvas(javaObject, javaObject, title, backgroundBasicColor, foregroundBasicColor) }
+func JavaInit_NewProgressCanvas(this *ProgressCanvas, javaSelf any, title string, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *ProgressCanvas {
+    
+        JavaInit_NewRunnableCanvas(&this.RunnableCanvas, javaSelf, (*NullCommandListener_NULL_COMMAND_LISTENER_Access()), CanvasStrings_GetInstance().EMPTY_CHILD_NAME_LIST, false)
         this.initFields()
         this.BackgroundBasicColor = backgroundBasicColor
         this.Gauge = NewABCustomGaugeItem(StringUtil_GetInstance().EMPTY_STRING, int(this.MaxValue), 0, backgroundBasicColor, foregroundBasicColor)
@@ -141,6 +144,8 @@ func NewProgressCanvas(title string, backgroundBasicColor *BasicColor, foregroun
 
 
 func (this *ProgressCanvas) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var font IFont = graphics.GetFont(); _ = font
         this.Gauge.SetHeight(font.GetHeight() + 2)
         this.MyFontProcessor = MyFontProcessor_GetInstance()
@@ -148,16 +153,22 @@ func (this *ProgressCanvas) UpdateMeasurement(graphics IGraphics) {
 
 
 func (this *ProgressCanvas) Init(gameMidlet IAllBinaryMidlet) {
+gameMidlet = JavaDesktopDynamic(gameMidlet)
+
         this.AllbinaryMidlet = gameMidlet
 }
 
 
 // throws Exception
 func (this *ProgressCanvas) Update(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
 
 func (this *ProgressCanvas) InitCommands(cmdListener CommandListener) {
+cmdListener = JavaDesktopDynamic(cmdListener)
+
 }
 
 
@@ -192,7 +203,7 @@ func (this *ProgressCanvas) StartBackground(background bool) {
 
 
 func (this *ProgressCanvas) EndActual() {
-        this.AllbinaryMidlet.CommandAction(GameCommandsFactory_GetInstance().SHOW_GAME_CANVAS, NullCanvas_NULL_CANVAS)
+        this.AllbinaryMidlet.CommandAction(GameCommandsFactory_GetInstance().SHOW_GAME_CANVAS, (*NullCanvas_NULL_CANVAS_Access()))
         this.InProgress = false
         this.InGame()
 }
@@ -232,13 +243,13 @@ func (this *ProgressCanvas) EndIfPaintedSinceStart() {
 
 
 func (this *ProgressCanvas) AddEarlyPortion(value int, text string, index int) {
-        this.SetText(fmt.Sprint(NewStringMaker().Append(text).Append(fmt.Sprint(SmallIntegerSingletonFactory_GetInstance().GetAt(index)))))
+        this.SetText(JavaDesktopString(NewStringMaker().Append(text).Append(JavaDesktopString(SmallIntegerSingletonFactory_GetInstance().GetAt(index)))))
         this.Gauge.SetValue(this.Gauge.GetValue() + this.GetMaxValue() / float32(value))
 }
 
 
 func (this *ProgressCanvas) AddPortion(value int, text string, index int) {
-        this.SetText(fmt.Sprint(NewStringMaker().Append(text).Append(fmt.Sprint(SmallIntegerSingletonFactory_GetInstance().GetAt(index)))))
+        this.SetText(JavaDesktopString(NewStringMaker().Append(text).Append(JavaDesktopString(SmallIntegerSingletonFactory_GetInstance().GetAt(index)))))
         PreLogUtil_Put(this.Text, this, this.ADD_PORTION)
         this.Gauge.SetValue(this.Gauge.GetValue() + this.GetMaxValue() / float32(value))
 }
@@ -260,11 +271,15 @@ func (this *ProgressCanvas) SetValue(value int) {
 
 
 func (this *ProgressCanvas) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.Paintable.Paint(graphics)
 }
 
 
 func (this *ProgressCanvas) Paint2(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
         graphics.SetColor(this.BackgroundBasicColor.IntValue())
         graphics.FillRect(0, 0, this.DisplayInfo.GetLastWidth(), this.DisplayInfo.GetLastHeight())
@@ -274,6 +289,8 @@ func (this *ProgressCanvas) Paint2(graphics IGraphics) {
 
 
 func (this *ProgressCanvas) PaintThreed(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
 
@@ -309,8 +326,12 @@ type ProgressCanvas_Anonymous1 struct {
 }
 
 func NewProgressCanvas_Anonymous1(outer *ProgressCanvas, base *Processor) *ProgressCanvas_Anonymous1 {
-    this := &ProgressCanvas_Anonymous1{}
+javaObject := new(ProgressCanvas_Anonymous1)
+ return JavaInit_NewProgressCanvas_Anonymous1(javaObject, javaObject, outer, base) }
+func JavaInit_NewProgressCanvas_Anonymous1(this *ProgressCanvas_Anonymous1, javaSelf any, outer *ProgressCanvas, base *Processor) *ProgressCanvas_Anonymous1 {
+    
     this.Processor = *base
+this.Processor.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_pathFindingThreadPool = PathFindingThreadPool_GetInstance()
     return this

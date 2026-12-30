@@ -51,26 +51,33 @@ type BooleanFactory struct {
     NO string
 }
 
-var BooleanFactory_Instance *BooleanFactory = NewBooleanFactory()
+var BooleanFactory_Instance *BooleanFactory 
 
 func (this *BooleanFactory) initFields() {
     this.TRUE = true
     this.FALSE = false
-    this.TRUE_STRING = fmt.Sprint(this.TRUE)
-    this.FALSE_STRING = fmt.Sprint(this.FALSE)
+    this.TRUE_STRING = JavaDesktopString(this.TRUE)
+    this.FALSE_STRING = JavaDesktopString(this.FALSE)
     this.YES = "yes"
     this.NO = "no"
 }
 
 func NewBooleanFactory() *BooleanFactory {
-    this := &BooleanFactory{}
+javaObject := new(BooleanFactory)
+ return JavaInit_NewBooleanFactory(javaObject, javaObject) }
+func JavaInit_NewBooleanFactory(this *BooleanFactory, javaSelf any) *BooleanFactory {
+BooleanFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func BooleanFactory_GetInstance() *BooleanFactory {
-        return BooleanFactory_Instance
+BooleanFactory_EnsureInitialized()
+
+        return (*BooleanFactory_Instance_Access())
 }
 
 
@@ -83,3 +90,11 @@ func (this *BooleanFactory) ToStringb(bool_ bool) string {
     panic("unreachable")
 }
 
+
+var BooleanFactory_classInit JavaClassInit
+func BooleanFactory_EnsureInitialized() {
+BooleanFactory_classInit.Ensure(func() {
+BooleanFactory_Instance = NewBooleanFactory()
+})
+}
+func BooleanFactory_Instance_Access() **BooleanFactory { BooleanFactory_EnsureInitialized(); return &BooleanFactory_Instance }

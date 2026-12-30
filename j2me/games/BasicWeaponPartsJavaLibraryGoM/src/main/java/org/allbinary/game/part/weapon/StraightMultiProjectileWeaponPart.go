@@ -43,10 +43,23 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type StraightMultiProjectileWeaponPart struct {
+javaDesktopSelf any
+
     BasicWeaponPart
     WeaponLayerCircularStaticPool *WeaponLayerCircularPool
     Total int
     NoDecimalTrigTable *NoDecimalTrigTable
+}
+
+// The Java class StraightMultiProjectileWeaponPart has subclasses so its variables are this interface
+type IStraightMultiProjectileWeaponPart interface {
+    IBasicWeaponPart
+    StraightMultiProjectileWeaponPart_() *StraightMultiProjectileWeaponPart
+    ProcessScore(allbinaryLayerManager IAllBinaryLayerManager, angle int16, otherAngle int16, weaponProperties *WeaponProperties, scoreableInterface ScoreableInterface)
+}
+
+func (this *StraightMultiProjectileWeaponPart) StraightMultiProjectileWeaponPart_() *StraightMultiProjectileWeaponPart {
+    return this
 }
 
 
@@ -57,14 +70,37 @@ func (this *StraightMultiProjectileWeaponPart) initFields() {
 }
 
 
-func StraightMultiProjectileWeaponPart_CreateStraightMultiProjectileWeaponPart(animationInterface IAnimation, weaponLayerCircularStaticPool *WeaponLayerCircularPool) *StraightMultiProjectileWeaponPart {
-        return NewStraightMultiProjectileWeaponPart(animationInterface, AllBinaryLayer_NULL_ALLBINARY_LAYER, weaponLayerCircularStaticPool, 2, WeaponProperties_NULL_WEAPON_PROPERTIES, NoScoreable_GetInstance(), RelativeRelationship_NULL_RELATIVE_RELATIONSHIP)
+func StraightMultiProjectileWeaponPart_CreateStraightMultiProjectileWeaponPart(animationInterface IAnimation, weaponLayerCircularStaticPool *WeaponLayerCircularPool) IStraightMultiProjectileWeaponPart {
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+        return NewStraightMultiProjectileWeaponPart(animationInterface, (*AllBinaryLayer_NULL_ALLBINARY_LAYER_Access()), weaponLayerCircularStaticPool, 2, (*WeaponProperties_NULL_WEAPON_PROPERTIES_Access()), NoScoreable_GetInstance(), (*RelativeRelationship_NULL_RELATIVE_RELATIONSHIP_Access()))
 }
 
 
 func NewStraightMultiProjectileWeaponPart(animationInterface IAnimation, sourceLayerInterface IAllBinaryLayer, weaponLayerCircularStaticPool *WeaponLayerCircularPool, total int, weaponProperties *WeaponProperties, scoreableInterface ScoreableInterface, relativeRelationship IRelativeRelationship) *StraightMultiProjectileWeaponPart {
-    this := &StraightMultiProjectileWeaponPart{}
-        this.BasicWeaponPart = *NewBasicWeaponPart(animationInterface, sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship)
+scoreableInterface = JavaDesktopDynamic(scoreableInterface)
+
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+sourceLayerInterface = JavaDesktopDynamic(sourceLayerInterface)
+
+relativeRelationship = JavaDesktopDynamic(relativeRelationship)
+
+javaObject := new(StraightMultiProjectileWeaponPart)
+ return JavaInit_NewStraightMultiProjectileWeaponPart(javaObject, javaObject, animationInterface, sourceLayerInterface, weaponLayerCircularStaticPool, total, weaponProperties, scoreableInterface, relativeRelationship) }
+func JavaInit_NewStraightMultiProjectileWeaponPart(this *StraightMultiProjectileWeaponPart, javaSelf any, animationInterface IAnimation, sourceLayerInterface IAllBinaryLayer, weaponLayerCircularStaticPool *WeaponLayerCircularPool, total int, weaponProperties *WeaponProperties, scoreableInterface ScoreableInterface, relativeRelationship IRelativeRelationship) *StraightMultiProjectileWeaponPart {
+scoreableInterface = JavaDesktopDynamic(scoreableInterface)
+
+this.javaDesktopSelf = javaSelf
+
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+sourceLayerInterface = JavaDesktopDynamic(sourceLayerInterface)
+
+relativeRelationship = JavaDesktopDynamic(relativeRelationship)
+
+    
+        JavaInit_NewBasicWeaponPart(&this.BasicWeaponPart, javaSelf, animationInterface, sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship)
         this.initFields()
         this.Total = total
         this.WeaponLayerCircularStaticPool = weaponLayerCircularStaticPool
@@ -74,6 +110,10 @@ func NewStraightMultiProjectileWeaponPart(animationInterface IAnimation, sourceL
 
 // throws Exception
 func (this *StraightMultiProjectileWeaponPart) ProcessScore(allbinaryLayerManager IAllBinaryLayerManager, angle int16, otherAngle int16, weaponProperties *WeaponProperties, scoreableInterface ScoreableInterface) {
+scoreableInterface = JavaDesktopDynamic(scoreableInterface)
+
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
         var sourceLayerInterface IAllBinaryLayer = this.GetOwnerLayerInterface(); _ = sourceLayerInterface
         var reducedWidth int = (sourceLayerInterface.GetWidth() * 8 / 10); _ = reducedWidth
         var halfWidth int = (reducedWidth >> 1); _ = halfWidth
@@ -97,3 +137,5 @@ func (this *StraightMultiProjectileWeaponPart) ProcessScore(allbinaryLayerManage
         }
 }
 
+func (this *StraightMultiProjectileWeaponPart) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *StraightMultiProjectileWeaponPart) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

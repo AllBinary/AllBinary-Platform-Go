@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BasicPersitance struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
     CommonStrings *CommonStrings
     PersistanceStrings *PersistanceStrings
@@ -81,7 +83,12 @@ func (this *BasicPersitance) initFields() {
 
 
 func NewBasicPersitance(recordId string) *BasicPersitance {
-    this := &BasicPersitance{}
+javaObject := new(BasicPersitance)
+ return JavaInit_NewBasicPersitance(javaObject, javaObject, recordId) }
+func JavaInit_NewBasicPersitance(this *BasicPersitance, javaSelf any, recordId string) *BasicPersitance {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         this.RecordId = recordId
     return this
@@ -90,12 +97,16 @@ func NewBasicPersitance(recordId string) *BasicPersitance {
 
 // throws Exception
 func (this *BasicPersitance) DeleteRecoreStore(abeClientInformation AbeClientInformationInterface) {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
         RecordStore_DeleteRecordStore(this.GetRecordId(abeClientInformation))
 }
 
 
 // throws Exception
 func (this *BasicPersitance) DeleteAll(abeClientInformation AbeClientInformationInterface) {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
         var size int = this.IdList.Size(); _ = size
         for index := int(0); index < size; index++ {
             var integer int = func() int { value := any(this.IdList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero int; return zero }; return value.(int) }(); _ = integer
@@ -107,7 +118,9 @@ func (this *BasicPersitance) DeleteAll(abeClientInformation AbeClientInformation
 
 // throws Exception
 func (this *BasicPersitance) Delete(abeClientInformation AbeClientInformationInterface, deleteId int) {
-        var recordStore IRecordStore = NullRecordStore_NULL_RECORD_STORE; _ = recordStore
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+        var recordStore IRecordStore = (*NullRecordStore_NULL_RECORD_STORE_Access()); _ = recordStore
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -120,7 +133,7 @@ func (this *BasicPersitance) Delete(abeClientInformation AbeClientInformationInt
                 recordStore.CloseRecordStore()
             }
             }()
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.PersistanceStrings.DELETING_WITH_ID).Appendint(deleteId)), this, this.CommonStrings.Delete)
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.PersistanceStrings.DELETING_WITH_ID).Appendint(deleteId)), this, this.CommonStrings.Delete)
             recordStore = RecordStore_OpenRecordStore(this.GetRecordId(abeClientInformation), true)
             recordStore.DeleteRecord(deleteId)
             return
@@ -131,6 +144,8 @@ func (this *BasicPersitance) Delete(abeClientInformation AbeClientInformationInt
 
 
 func (this *BasicPersitance) GetRecordId(abeClientInformation AbeClientInformationInterface) string {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
         return this.PlatformRecordIdUtil.GetRecordId(abeClientInformation, this.RecordId)
 }
 
@@ -150,3 +165,6 @@ func (this *BasicPersitance) Clear() {
         this.IdList.Clear()
 }
 
+
+func (this *BasicPersitance) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BasicPersitance) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

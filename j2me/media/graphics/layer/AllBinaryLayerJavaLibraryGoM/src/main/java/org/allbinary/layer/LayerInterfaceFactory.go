@@ -48,7 +48,7 @@ type LayerInterfaceFactory struct {
     HASHTABLE_LABEL string
 }
 
-var LayerInterfaceFactory_SINGLETON *LayerInterfaceFactory = NewLayerInterfaceFactory()
+var LayerInterfaceFactory_SINGLETON *LayerInterfaceFactory 
 
 func (this *LayerInterfaceFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -57,14 +57,21 @@ func (this *LayerInterfaceFactory) initFields() {
 }
 
 func NewLayerInterfaceFactory() *LayerInterfaceFactory {
-    this := &LayerInterfaceFactory{}
+javaObject := new(LayerInterfaceFactory)
+ return JavaInit_NewLayerInterfaceFactory(javaObject, javaObject) }
+func JavaInit_NewLayerInterfaceFactory(this *LayerInterfaceFactory, javaSelf any) *LayerInterfaceFactory {
+LayerInterfaceFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func LayerInterfaceFactory_GetInstance() *LayerInterfaceFactory {
-        return LayerInterfaceFactory_SINGLETON
+LayerInterfaceFactory_EnsureInitialized()
+
+        return (*LayerInterfaceFactory_SINGLETON_Access())
 }
 
 
@@ -76,14 +83,24 @@ func (this *LayerInterfaceFactory) Init() {
 // throws Exception
 func (this *LayerInterfaceFactory) GetNexInstance(hashtable *ABHashtable[any, any], x int, y int, z int) IAllBinaryLayer {
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.HASHTABLE_LABEL).Append(StringUtil_GetInstance().ToString(hashtable))), this, commonStrings.GET_INSTANCE)
-        var typeInteger int = func() int { value := any(hashtable.Get(func() any { value := any(Layer_ID); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero int; return zero }; return value.(int) }(); _ = typeInteger
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.HASHTABLE_LABEL).Append(StringUtil_GetInstance().ToString(hashtable))), this, commonStrings.GET_INSTANCE)
+        var typeInteger int = func() int { value := any(hashtable.Get(func() any { value := any((*Layer_ID_Access())); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero int; return zero }; return value.(int) }(); _ = typeInteger
         var layerInterfaceFactoryInterface LayerInterfaceFactoryInterface = func() LayerInterfaceFactoryInterface { value := any(this.List.BasicArrayList_().ObjectArray[int(typeInteger) - 1]); if value == nil { var zero LayerInterfaceFactoryInterface; return zero }; return value.(LayerInterfaceFactoryInterface) }(); _ = layerInterfaceFactoryInterface
         return layerInterfaceFactoryInterface.GetNextInstance(hashtable, x, y, z)
 }
 
 
 func (this *LayerInterfaceFactory) Add(layerInterfaceFactoryInterface LayerInterfaceFactoryInterface) {
+layerInterfaceFactoryInterface = JavaDesktopDynamic(layerInterfaceFactoryInterface)
+
         this.List.Add(layerInterfaceFactoryInterface)
 }
 
+
+var LayerInterfaceFactory_classInit JavaClassInit
+func LayerInterfaceFactory_EnsureInitialized() {
+LayerInterfaceFactory_classInit.Ensure(func() {
+LayerInterfaceFactory_SINGLETON = NewLayerInterfaceFactory()
+})
+}
+func LayerInterfaceFactory_SINGLETON_Access() **LayerInterfaceFactory { LayerInterfaceFactory_EnsureInitialized(); return &LayerInterfaceFactory_SINGLETON }

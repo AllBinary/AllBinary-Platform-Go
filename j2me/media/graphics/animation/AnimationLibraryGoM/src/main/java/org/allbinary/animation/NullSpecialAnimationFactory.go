@@ -47,17 +47,24 @@ type NullSpecialAnimationFactory struct {
 
 // Implements AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface
 
-var NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORY *NullSpecialAnimationFactory = NewNullSpecialAnimationFactory()
+var NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORY *NullSpecialAnimationFactory 
 
 
 func NewNullSpecialAnimationFactory() *NullSpecialAnimationFactory {
-    this := &NullSpecialAnimationFactory{}
+javaObject := new(NullSpecialAnimationFactory)
+ return JavaInit_NewNullSpecialAnimationFactory(javaObject, javaObject) }
+func JavaInit_NewNullSpecialAnimationFactory(this *NullSpecialAnimationFactory, javaSelf any) *NullSpecialAnimationFactory {
+NullSpecialAnimationFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func NullSpecialAnimationFactory_GetFactoryInstance() *NullSpecialAnimationFactory {
-        return NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORY
+NullSpecialAnimationFactory_EnsureInitialized()
+
+        return (*NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORY_Access())
 }
 
 
@@ -69,6 +76,8 @@ func (this *NullSpecialAnimationFactory) GetInstance(instanceId int) IAnimation 
 
 // throws Exception
 func (this *NullSpecialAnimationFactory) GetInstanceAnimation(animationInterface IAnimation) IAnimation {
+animationInterface = JavaDesktopDynamic(animationInterface)
+
         return SpecialAnimation_GetInstance()
 }
 
@@ -76,3 +85,11 @@ func (this *NullSpecialAnimationFactory) GetInstanceAnimation(animationInterface
 func (this *NullSpecialAnimationFactory) SetInitialScale(scaleProperties *ScaleProperties) {
 }
 
+
+var NullSpecialAnimationFactory_classInit JavaClassInit
+func NullSpecialAnimationFactory_EnsureInitialized() {
+NullSpecialAnimationFactory_classInit.Ensure(func() {
+NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORY = NewNullSpecialAnimationFactory()
+})
+}
+func NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORY_Access() **NullSpecialAnimationFactory { NullSpecialAnimationFactory_EnsureInitialized(); return &NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORY }

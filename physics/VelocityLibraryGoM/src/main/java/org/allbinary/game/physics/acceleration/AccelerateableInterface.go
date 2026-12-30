@@ -46,4 +46,3 @@ type AccelerateableInterface interface {
     Accelerate(accelerate *BasicDecimal)
 }
 
-

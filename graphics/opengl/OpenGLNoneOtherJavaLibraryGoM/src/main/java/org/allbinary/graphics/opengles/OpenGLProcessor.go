@@ -29,6 +29,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type OpenGLProcessor struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
     CommonStrings *CommonStrings
 }
@@ -50,12 +52,22 @@ func (this *OpenGLProcessor) initFields() {
 }
 
 func NewOpenGLProcessor() *OpenGLProcessor {
-    this := &OpenGLProcessor{}
+javaObject := new(OpenGLProcessor)
+ return JavaInit_NewOpenGLProcessor(javaObject, javaObject) }
+func JavaInit_NewOpenGLProcessor(this *OpenGLProcessor, javaSelf any) *OpenGLProcessor {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
     return this
 }
 
 
 func (this *OpenGLProcessor) Process(gl GL10) {
+gl = JavaDesktopDynamic(gl)
+
 }
 
+
+func (this *OpenGLProcessor) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *OpenGLProcessor) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

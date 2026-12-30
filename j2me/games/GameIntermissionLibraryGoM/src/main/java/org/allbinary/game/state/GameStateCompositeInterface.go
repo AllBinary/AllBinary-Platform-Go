@@ -47,4 +47,3 @@ type GameStateCompositeInterface interface {
     GetGameState() *GameState
 }
 
-

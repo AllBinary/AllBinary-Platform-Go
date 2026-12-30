@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type CircleAnimation struct {
+javaDesktopSelf any
+
     Animation
     TOTAL_ANGLE int
     Width int
@@ -74,8 +76,13 @@ func (this *CircleAnimation) initFields() {
 
 
 func NewCircleAnimation(width int, height int, basicColor *BasicColor) *CircleAnimation {
-    this := &CircleAnimation{}
-    this.Animation = *NewAnimation()
+javaObject := new(CircleAnimation)
+ return JavaInit_NewCircleAnimation(javaObject, javaObject, width, height, basicColor) }
+func JavaInit_NewCircleAnimation(this *CircleAnimation, javaSelf any, width int, height int, basicColor *BasicColor) *CircleAnimation {
+this.javaDesktopSelf = javaSelf
+
+    
+    JavaInit_NewAnimation(&this.Animation, javaSelf)
     this.initFields()
         this.Width = width
         this.Height = height
@@ -89,6 +96,8 @@ func (this *CircleAnimation) NextFrame() {
 
 
 func (this *CircleAnimation) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.BasicSetColorUtil.SetBasicColorP3(graphics, this.GetBasicColorP(), this.GetColor())
         graphics.DrawArc(x, y, this.Width, this.Height, 0, this.TOTAL_ANGLE)
 }
@@ -103,3 +112,6 @@ func (this *CircleAnimation) SetBasicColorP(basicColor *BasicColor) {
         this.Animation.SetBasicColorP(basicColor)
 }
 
+
+func (this *CircleAnimation) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *CircleAnimation) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

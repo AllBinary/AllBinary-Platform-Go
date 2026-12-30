@@ -49,4 +49,3 @@ type DropCellPositionGeneratorInterface interface {
     IsDropAllowedAt(geographicMapCellPosition IGeographicMapCellPosition) bool
 }
 
-

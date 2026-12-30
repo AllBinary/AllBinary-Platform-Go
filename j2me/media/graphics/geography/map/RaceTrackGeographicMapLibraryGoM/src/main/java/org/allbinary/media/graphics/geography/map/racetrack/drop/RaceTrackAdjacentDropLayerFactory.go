@@ -47,7 +47,7 @@ type RaceTrackAdjacentDropLayerFactory struct {
     BasicArrayListUtil *BasicArrayListUtil
 }
 
-var RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORY *RaceTrackAdjacentDropLayerFactory = NewRaceTrackAdjacentDropLayerFactory()
+var RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORY *RaceTrackAdjacentDropLayerFactory 
 
 func (this *RaceTrackAdjacentDropLayerFactory) initFields() {
     this.List = NewBasicArrayListD()
@@ -56,7 +56,12 @@ func (this *RaceTrackAdjacentDropLayerFactory) initFields() {
 
 
 func NewRaceTrackAdjacentDropLayerFactory() *RaceTrackAdjacentDropLayerFactory {
-    this := &RaceTrackAdjacentDropLayerFactory{}
+javaObject := new(RaceTrackAdjacentDropLayerFactory)
+ return JavaInit_NewRaceTrackAdjacentDropLayerFactory(javaObject, javaObject) }
+func JavaInit_NewRaceTrackAdjacentDropLayerFactory(this *RaceTrackAdjacentDropLayerFactory, javaSelf any) *RaceTrackAdjacentDropLayerFactory {
+RaceTrackAdjacentDropLayerFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -68,7 +73,9 @@ func (this *RaceTrackAdjacentDropLayerFactory) Clear() {
 
 
 func RaceTrackAdjacentDropLayerFactory_GetInstance() *RaceTrackAdjacentDropLayerFactory {
-        return RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORY
+RaceTrackAdjacentDropLayerFactory_EnsureInitialized()
+
+        return (*RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORY_Access())
 }
 
 
@@ -83,6 +90,15 @@ func (this *RaceTrackAdjacentDropLayerFactory) GetRandomInstance() LayerInterfac
 
 
 func (this *RaceTrackAdjacentDropLayerFactory) Add(layerInterfaceFactoryInterface LayerInterfaceFactoryInterface) {
+layerInterfaceFactoryInterface = JavaDesktopDynamic(layerInterfaceFactoryInterface)
+
         this.List.Add(layerInterfaceFactoryInterface)
 }
 
+var RaceTrackAdjacentDropLayerFactory_classInit JavaClassInit
+func RaceTrackAdjacentDropLayerFactory_EnsureInitialized() {
+RaceTrackAdjacentDropLayerFactory_classInit.Ensure(func() {
+RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORY = NewRaceTrackAdjacentDropLayerFactory()
+})
+}
+func RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORY_Access() **RaceTrackAdjacentDropLayerFactory { RaceTrackAdjacentDropLayerFactory_EnsureInitialized(); return &RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORY }

@@ -54,8 +54,11 @@ func (this *PreGameLockableFormPaintableFactory) initFields() {
 
 
 func NewPreGameLockableFormPaintableFactory(lockedIndex int) *PreGameLockableFormPaintableFactory {
-    this := &PreGameLockableFormPaintableFactory{}
-    this.ItemPaintableFactory = *NewItemPaintableFactory()
+javaObject := new(PreGameLockableFormPaintableFactory)
+ return JavaInit_NewPreGameLockableFormPaintableFactory(javaObject, javaObject, lockedIndex) }
+func JavaInit_NewPreGameLockableFormPaintableFactory(this *PreGameLockableFormPaintableFactory, javaSelf any, lockedIndex int) *PreGameLockableFormPaintableFactory {
+    
+    JavaInit_NewItemPaintableFactory(&this.ItemPaintableFactory, javaSelf)
     this.initFields()
         this.LockedIndex = lockedIndex
     return this
@@ -64,6 +67,7 @@ func NewPreGameLockableFormPaintableFactory(lockedIndex int) *PreGameLockableFor
 
 // throws Exception
 func (this *PreGameLockableFormPaintableFactory) GetInstanceItemPaintable(paintableForm IPaintableForm) IItemPaintable {
+paintableForm = JavaDesktopDynamic(paintableForm)
+
         return NewPreGameLockablePaintable(func() IScrollCurrentSelectionForm { value := any(paintableForm); if value == nil { var zero IScrollCurrentSelectionForm; return zero }; return value.(IScrollCurrentSelectionForm) }(), this.LockedIndex)
 }
-

@@ -75,8 +75,11 @@ func (this *BasicPopupMenuPaintable) initFields() {
 
 
 func NewBasicPopupMenuPaintable(rectangle *Rectangle, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *BasicPopupMenuPaintable {
-    this := &BasicPopupMenuPaintable{}
-    this.Paintable = *NewPaintable()
+javaObject := new(BasicPopupMenuPaintable)
+ return JavaInit_NewBasicPopupMenuPaintable(javaObject, javaObject, rectangle, backgroundBasicColor, foregroundBasicColor) }
+func JavaInit_NewBasicPopupMenuPaintable(this *BasicPopupMenuPaintable, javaSelf any, rectangle *Rectangle, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *BasicPopupMenuPaintable {
+    
+    JavaInit_NewPaintable(&this.Paintable, javaSelf)
     this.initFields()
         this.ForegroundBasicColor = foregroundBasicColor
         this.Label = BasicPopupMenuPaintable_NAME
@@ -92,12 +95,14 @@ func NewBasicPopupMenuPaintable(rectangle *Rectangle, backgroundBasicColor *Basi
 
 
 func (this *BasicPopupMenuPaintable) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var font IFont = graphics.GetFont(); _ = font
         var features *Features = Features_GetInstance(); _ = features
         var isOpenGL bool = features.IsDefault(OpenGLFeatureFactory_GetInstance().OPENGL); _ = isOpenGL
         this.DrawStringUtil.UpdateMeasurement(graphics, this.Label)
         var BORDER int = 0; _ = BORDER
-        if J2MEUtil_IsHTML() || isOpenGL {
+        if J2MEUtil_IsHTML() || isOpenGL || MyFontProcessor_GetInstance().IsFontLoaded() {
             BORDER = MyFontProcessor_DefaultCharWidth(font) / 2
         } else if AndroidUtil_IsAndroid() || J2MEUtil_IsJ2SE() || SWTUtil_IsSWT {
             BORDER = MyFontProcessor_DefaultCharWidth(font)
@@ -115,6 +120,10 @@ func (this *BasicPopupMenuPaintable) UpdateMeasurement(graphics IGraphics) {
             }
         }
         this.Offset = (this.HeightOffset >> 1) + (func() int { if SWTJOGLProcessor_GetInstance().IsJOGL() { return 4 }; return 0 }())
+        if !TextAnimation_IsFontTextureOffset() {
+            this.BORDER = this.Rectangle.GetWidth() >> 1
+            this.Offset = (this.Rectangle.GetHeight() - (font.GetHeight() * len(this.Label))) >> 1
+        }
         this.MyFontProcessor = MyFontProcessor_GetInstance()
 }
 
@@ -134,6 +143,8 @@ func (this *BasicPopupMenuPaintable) Init(rectangle *Rectangle) {
 
 
 func (this *BasicPopupMenuPaintable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
         var point IGPoint = this.Rectangle.GetPoint(); _ = point
         var x int = point.GetX(); _ = x
@@ -145,4 +156,3 @@ func (this *BasicPopupMenuPaintable) Paint(graphics IGraphics) {
         this.DrawStringUtil.PaintVerticle(graphics, this.Label, x + this.BORDER, y + this.Offset, 0)
         graphics.DrawRect(x, y, width, height)
 }
-

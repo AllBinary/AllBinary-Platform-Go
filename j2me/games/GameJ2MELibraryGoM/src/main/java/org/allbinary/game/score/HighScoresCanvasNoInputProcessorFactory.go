@@ -49,7 +49,10 @@ type HighScoresCanvasNoInputProcessorFactory struct {
 
 
 func NewHighScoresCanvasNoInputProcessorFactory() *HighScoresCanvasNoInputProcessorFactory {
-    this := &HighScoresCanvasNoInputProcessorFactory{}
+javaObject := new(HighScoresCanvasNoInputProcessorFactory)
+ return JavaInit_NewHighScoresCanvasNoInputProcessorFactory(javaObject, javaObject) }
+func JavaInit_NewHighScoresCanvasNoInputProcessorFactory(this *HighScoresCanvasNoInputProcessorFactory, javaSelf any) *HighScoresCanvasNoInputProcessorFactory {
+    
     return this
 }
 
@@ -57,4 +60,3 @@ func NewHighScoresCanvasNoInputProcessorFactory() *HighScoresCanvasNoInputProces
 func (this *HighScoresCanvasNoInputProcessorFactory) GetInstance(highScoresCanvas *HighScoresCanvas) IHighScoresCanvasInputProcessor {
         return NewHighScoresCanvasInputProcessor(highScoresCanvas)
 }
-

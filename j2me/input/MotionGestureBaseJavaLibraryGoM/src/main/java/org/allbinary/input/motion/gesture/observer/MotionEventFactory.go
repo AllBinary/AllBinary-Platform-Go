@@ -58,7 +58,10 @@ func (this *MotionEventFactory) initFields() {
 
 
 func NewMotionEventFactory(source any, id int) *MotionEventFactory {
-    this := &MotionEventFactory{}
+javaObject := new(MotionEventFactory)
+ return JavaInit_NewMotionEventFactory(javaObject, javaObject, source, id) }
+func JavaInit_NewMotionEventFactory(this *MotionEventFactory, javaSelf any, source any, id int) *MotionEventFactory {
+    
     this.initFields()
         this.Source = source
         this.Id = id

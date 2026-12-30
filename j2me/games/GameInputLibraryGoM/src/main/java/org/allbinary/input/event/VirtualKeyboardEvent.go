@@ -49,8 +49,11 @@ type VirtualKeyboardEvent struct {
 
 
 func NewVirtualKeyboardEvent(anyType any) *VirtualKeyboardEvent {
-    this := &VirtualKeyboardEvent{}
-        this.AllBinaryEventObject = *NewAllBinaryEventObject(anyType)
+javaObject := new(VirtualKeyboardEvent)
+ return JavaInit_NewVirtualKeyboardEvent(javaObject, javaObject, anyType) }
+func JavaInit_NewVirtualKeyboardEvent(this *VirtualKeyboardEvent, javaSelf any, anyType any) *VirtualKeyboardEvent {
+    
+        JavaInit_NewAllBinaryEventObject(&this.AllBinaryEventObject, javaSelf, anyType)
     return this
 }
 

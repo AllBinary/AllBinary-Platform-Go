@@ -55,8 +55,11 @@ func (this *HighScoresHelper) initFields() {
 }
 
 func NewHighScoresHelper() *HighScoresHelper {
-    this := &HighScoresHelper{}
-    this.HighScoresHelperBase = *NewHighScoresHelperBase()
+javaObject := new(HighScoresHelper)
+ return JavaInit_NewHighScoresHelper(javaObject, javaObject) }
+func JavaInit_NewHighScoresHelper(this *HighScoresHelper, javaSelf any) *HighScoresHelper {
+    
+    JavaInit_NewHighScoresHelperBase(&this.HighScoresHelperBase, javaSelf)
     this.initFields()
     return this
 }
@@ -95,4 +98,3 @@ func (this *HighScoresHelper) IsAnyHighScores() bool {
         }
         return anyScores
 }
-

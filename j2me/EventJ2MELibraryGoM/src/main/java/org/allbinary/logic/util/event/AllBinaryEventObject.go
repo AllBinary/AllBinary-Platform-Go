@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type AllBinaryEventObject struct {
+javaDesktopSelf any
+
     Source any
 }
 
@@ -57,7 +59,7 @@ func (this *AllBinaryEventObject) AllBinaryEventObject_() *AllBinaryEventObject 
     return this
 }
 
-var AllBinaryEventObject_NULL_EVENT IAllBinaryEventObject = NewAllBinaryEventObject(NullUtil_GetInstance().NULL_OBJECT)
+var AllBinaryEventObject_NULL_EVENT IAllBinaryEventObject 
 
 func (this *AllBinaryEventObject) initFields() {
     
@@ -65,7 +67,14 @@ func (this *AllBinaryEventObject) initFields() {
 
 
 func NewAllBinaryEventObject(anyType any) *AllBinaryEventObject {
-    this := &AllBinaryEventObject{}
+javaObject := new(AllBinaryEventObject)
+ return JavaInit_NewAllBinaryEventObject(javaObject, javaObject, anyType) }
+func JavaInit_NewAllBinaryEventObject(this *AllBinaryEventObject, javaSelf any, anyType any) *AllBinaryEventObject {
+this.javaDesktopSelf = javaSelf
+
+AllBinaryEventObject_EnsureInitialized()
+
+    
     this.initFields()
         this.Source = anyType
     return this
@@ -81,3 +90,14 @@ func (this *AllBinaryEventObject) SetSource(source any) {
         this.Source = source
 }
 
+
+var AllBinaryEventObject_classInit JavaClassInit
+func AllBinaryEventObject_EnsureInitialized() {
+AllBinaryEventObject_classInit.Ensure(func() {
+AllBinaryEventObject_NULL_EVENT = NewAllBinaryEventObject(NullUtil_GetInstance().NULL_OBJECT)
+})
+}
+func AllBinaryEventObject_NULL_EVENT_Access() *IAllBinaryEventObject { AllBinaryEventObject_EnsureInitialized(); return &AllBinaryEventObject_NULL_EVENT }
+
+func (this *AllBinaryEventObject) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *AllBinaryEventObject) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

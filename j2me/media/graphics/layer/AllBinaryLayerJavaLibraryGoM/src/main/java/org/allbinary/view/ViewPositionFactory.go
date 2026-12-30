@@ -49,7 +49,10 @@ type ViewPositionFactory struct {
 
 
 func NewViewPositionFactory() *ViewPositionFactory {
-    this := &ViewPositionFactory{}
+javaObject := new(ViewPositionFactory)
+ return JavaInit_NewViewPositionFactory(javaObject, javaObject) }
+func JavaInit_NewViewPositionFactory(this *ViewPositionFactory, javaSelf any) *ViewPositionFactory {
+    
     return this
 }
 

@@ -46,24 +46,42 @@ type TrackingEventHandler struct {
     BasicEventHandler
 }
 
-var TrackingEventHandler_Instance *TrackingEventHandler = NewTrackingEventHandler()
+var TrackingEventHandler_Instance *TrackingEventHandler 
 
 
 func TrackingEventHandler_GetInstance() *TrackingEventHandler {
-        return TrackingEventHandler_Instance
+TrackingEventHandler_EnsureInitialized()
+
+        return (*TrackingEventHandler_Instance_Access())
 }
 
 
 func NewTrackingEventHandler() *TrackingEventHandler {
-    this := &TrackingEventHandler{}
-    this.BasicEventHandler = *NewBasicEventHandler()
+javaObject := new(TrackingEventHandler)
+ return JavaInit_NewTrackingEventHandler(javaObject, javaObject) }
+func JavaInit_NewTrackingEventHandler(this *TrackingEventHandler, javaSelf any) *TrackingEventHandler {
+TrackingEventHandler_EnsureInitialized()
+
+    
+    JavaInit_NewBasicEventHandler(&this.BasicEventHandler, javaSelf)
     return this
 }
 
 
 // throws Exception
 func (this *TrackingEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
+eventObject = JavaDesktopDynamic(eventObject)
+
         var trackingEventListenerInterface TrackingEventListenerInterface = func() TrackingEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero TrackingEventListenerInterface; return zero }; return value.(TrackingEventListenerInterface) }(); _ = trackingEventListenerInterface
         trackingEventListenerInterface.OnMovement(func() *TrackingEvent { value := any(eventObject); if value == nil { var zero *TrackingEvent; return zero }; return value.(*TrackingEvent) }())
 }
 
+var TrackingEventHandler_classInit JavaClassInit
+func TrackingEventHandler_EnsureInitialized() {
+TrackingEventHandler_classInit.Ensure(func() {
+TrackingEventHandler_Instance = NewTrackingEventHandler()
+})
+}
+func TrackingEventHandler_Instance_Access() **TrackingEventHandler { TrackingEventHandler_EnsureInitialized(); return &TrackingEventHandler_Instance }

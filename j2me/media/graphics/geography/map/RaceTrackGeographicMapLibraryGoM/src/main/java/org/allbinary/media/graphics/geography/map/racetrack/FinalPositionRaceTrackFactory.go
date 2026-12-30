@@ -45,24 +45,46 @@ var _ = unicode.IsDigit
 type FinalPositionRaceTrackFactory struct {
 }
 
+var FinalPositionRaceTrackFactory_CLASS_LOCK_OBJECT *SynchObject 
 var FinalPositionRaceTrackFactory_FIRST_POSITION int = 1
-var FinalPositionRaceTrackFactory_Index int = FinalPositionRaceTrackFactory_FIRST_POSITION
+var FinalPositionRaceTrackFactory_Index int 
 
 
 func NewFinalPositionRaceTrackFactory() *FinalPositionRaceTrackFactory {
-    this := &FinalPositionRaceTrackFactory{}
+javaObject := new(FinalPositionRaceTrackFactory)
+ return JavaInit_NewFinalPositionRaceTrackFactory(javaObject, javaObject) }
+func JavaInit_NewFinalPositionRaceTrackFactory(this *FinalPositionRaceTrackFactory, javaSelf any) *FinalPositionRaceTrackFactory {
+FinalPositionRaceTrackFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
-// synchronized
 func FinalPositionRaceTrackFactory_GetInstance() int {
-        return Java_PostIncrement(&FinalPositionRaceTrackFactory_Index)
+FinalPositionRaceTrackFactory_EnsureInitialized()
+
+        { // synchronized (FinalPositionRaceTrackFactory_CLASS_LOCK_OBJECT)
+            return Java_PostIncrement(&(*FinalPositionRaceTrackFactory_Index_Access()))
+        }
+    panic("unreachable")
 }
 
 
-// synchronized
 func FinalPositionRaceTrackFactory_Reset() {
-        FinalPositionRaceTrackFactory_Index = FinalPositionRaceTrackFactory_FIRST_POSITION
+FinalPositionRaceTrackFactory_EnsureInitialized()
+
+        { // synchronized (FinalPositionRaceTrackFactory_CLASS_LOCK_OBJECT)
+            (*FinalPositionRaceTrackFactory_Index_Access()) = FinalPositionRaceTrackFactory_FIRST_POSITION
+        }
 }
 
+var FinalPositionRaceTrackFactory_classInit JavaClassInit
+func FinalPositionRaceTrackFactory_EnsureInitialized() {
+FinalPositionRaceTrackFactory_classInit.Ensure(func() {
+FinalPositionRaceTrackFactory_CLASS_LOCK_OBJECT = NewSynchObject()
+FinalPositionRaceTrackFactory_Index = FinalPositionRaceTrackFactory_FIRST_POSITION
+})
+}
+func FinalPositionRaceTrackFactory_CLASS_LOCK_OBJECT_Access() **SynchObject { FinalPositionRaceTrackFactory_EnsureInitialized(); return &FinalPositionRaceTrackFactory_CLASS_LOCK_OBJECT }
+func FinalPositionRaceTrackFactory_Index_Access() *int { FinalPositionRaceTrackFactory_EnsureInitialized(); return &FinalPositionRaceTrackFactory_Index }

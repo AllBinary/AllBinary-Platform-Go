@@ -54,8 +54,15 @@ func (this *FormPaintable) initFields() {
 
 
 func NewFormPaintable(form IPaintableForm) *FormPaintable {
-    this := &FormPaintable{}
-    this.Paintable = *NewPaintable()
+form = JavaDesktopDynamic(form)
+
+javaObject := new(FormPaintable)
+ return JavaInit_NewFormPaintable(javaObject, javaObject, form) }
+func JavaInit_NewFormPaintable(this *FormPaintable, javaSelf any, form IPaintableForm) *FormPaintable {
+form = JavaDesktopDynamic(form)
+
+    
+    JavaInit_NewPaintable(&this.Paintable, javaSelf)
     this.initFields()
         this.Form = form
     return this
@@ -63,6 +70,8 @@ func NewFormPaintable(form IPaintableForm) *FormPaintable {
 
 
 func (this *FormPaintable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.Form.Paint(graphics)
 }
 

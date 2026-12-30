@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type MultiPlayerGameLayer struct {
+javaDesktopSelf any
+
     CollidableDestroyableDamageableLayer
 }
 
@@ -65,14 +67,23 @@ func (this *MultiPlayerGameLayer) MultiPlayerGameLayer_() *MultiPlayerGameLayer 
 
 
 func NewMultiPlayerGameLayer(remoteInfo *RemoteInfo, groupInterface []*Group, name string, layerInfo *Rectangle, viewPosition IViewPositionBase) *MultiPlayerGameLayer {
-    this := &MultiPlayerGameLayer{}
-        this.CollidableDestroyableDamageableLayer = *NewCollidableDestroyableDamageableLayer(groupInterface, name, layerInfo, viewPosition)
+viewPosition = JavaDesktopDynamic(viewPosition)
+
+javaObject := new(MultiPlayerGameLayer)
+ return JavaInit_NewMultiPlayerGameLayer(javaObject, javaObject, remoteInfo, groupInterface, name, layerInfo, viewPosition) }
+func JavaInit_NewMultiPlayerGameLayer(this *MultiPlayerGameLayer, javaSelf any, remoteInfo *RemoteInfo, groupInterface []*Group, name string, layerInfo *Rectangle, viewPosition IViewPositionBase) *MultiPlayerGameLayer {
+this.javaDesktopSelf = javaSelf
+
+viewPosition = JavaDesktopDynamic(viewPosition)
+
+    
+        JavaInit_NewCollidableDestroyableDamageableLayer(&this.CollidableDestroyableDamageableLayer, javaSelf, groupInterface, name, layerInfo, viewPosition)
     return this
 }
 
 
 func (this *MultiPlayerGameLayer) GetMultiplayerBehavior() IMultiplayerBehavior {
-        return MultiplayerBehavior_NULL_MULTIPLAYER_BEHAVIOR
+        return (*MultiplayerBehavior_NULL_MULTIPLAYER_BEHAVIOR_Access())
 }
 
 
@@ -88,3 +99,5 @@ func (this *MultiPlayerGameLayer) GetFiring() int16 {
         return 0
 }
 
+func (this *MultiPlayerGameLayer) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *MultiPlayerGameLayer) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

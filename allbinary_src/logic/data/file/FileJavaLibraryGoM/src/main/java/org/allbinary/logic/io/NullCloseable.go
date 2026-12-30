@@ -47,10 +47,15 @@ type NullCloseable struct {
 
 // Implements Closeable
 
-var NullCloseable_NULL_CLOSEABLE *NullCloseable = NewNullCloseable()
+var NullCloseable_NULL_CLOSEABLE *NullCloseable 
 
 func NewNullCloseable() *NullCloseable {
-    this := &NullCloseable{}
+javaObject := new(NullCloseable)
+ return JavaInit_NewNullCloseable(javaObject, javaObject) }
+func JavaInit_NewNullCloseable(this *NullCloseable, javaSelf any) *NullCloseable {
+NullCloseable_EnsureInitialized()
+
+    
     return this
 }
 
@@ -59,3 +64,11 @@ func NewNullCloseable() *NullCloseable {
 func (this *NullCloseable) Close() {
 }
 
+
+var NullCloseable_classInit JavaClassInit
+func NullCloseable_EnsureInitialized() {
+NullCloseable_classInit.Ensure(func() {
+NullCloseable_NULL_CLOSEABLE = NewNullCloseable()
+})
+}
+func NullCloseable_NULL_CLOSEABLE_Access() **NullCloseable { NullCloseable_EnsureInitialized(); return &NullCloseable_NULL_CLOSEABLE }

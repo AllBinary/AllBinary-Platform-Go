@@ -59,7 +59,10 @@ func (this *CustomMapGeneratorBase) CustomMapGeneratorBase_() *CustomMapGenerato
 
 
 func NewCustomMapGeneratorBase() *CustomMapGeneratorBase {
-    this := &CustomMapGeneratorBase{}
+javaObject := new(CustomMapGeneratorBase)
+ return JavaInit_NewCustomMapGeneratorBase(javaObject, javaObject) }
+func JavaInit_NewCustomMapGeneratorBase(this *CustomMapGeneratorBase, javaSelf any) *CustomMapGeneratorBase {
+    
     return this
 }
 
@@ -78,4 +81,3 @@ func (this *CustomMapGeneratorBase) GetCustomMapArray() [][]int {
 func (this *CustomMapGeneratorBase) GetCustomType(column int, row int, currentType int) int {
         return -1
 }
-

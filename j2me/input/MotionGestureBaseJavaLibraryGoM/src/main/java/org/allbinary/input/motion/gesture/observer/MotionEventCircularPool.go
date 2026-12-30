@@ -60,7 +60,10 @@ func MotionEventCircularPool_CreatePool(id int) *MotionEventCircularPool {
 
 
 func NewMotionEventCircularPool(id int) *MotionEventCircularPool {
-    this := &MotionEventCircularPool{}
+javaObject := new(MotionEventCircularPool)
+ return JavaInit_NewMotionEventCircularPool(javaObject, javaObject, id) }
+func JavaInit_NewMotionEventCircularPool(this *MotionEventCircularPool, javaSelf any, id int) *MotionEventCircularPool {
+    
     this.initFields()
         this.EventPool.InitAllBinaryEventCircularPool(NewMotionEventFactory(this.EventPool, id))
     return this

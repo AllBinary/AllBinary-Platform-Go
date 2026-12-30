@@ -51,13 +51,15 @@ type FallingPickupLayerFactory struct {
 
 
 func NewFallingPickupLayerFactory() *FallingPickupLayerFactory {
-    this := &FallingPickupLayerFactory{}
+javaObject := new(FallingPickupLayerFactory)
+ return JavaInit_NewFallingPickupLayerFactory(javaObject, javaObject) }
+func JavaInit_NewFallingPickupLayerFactory(this *FallingPickupLayerFactory, javaSelf any) *FallingPickupLayerFactory {
+    
     return this
 }
 
 
 // throws Exception
 func (this *FallingPickupLayerFactory) GetInstance() IAllBinaryLayer {
-        return NewFallingPickupLayer(RemoteInfo_REMOTE_INFO)
+        return NewFallingPickupLayer((*RemoteInfo_REMOTE_INFO_Access()))
 }
-

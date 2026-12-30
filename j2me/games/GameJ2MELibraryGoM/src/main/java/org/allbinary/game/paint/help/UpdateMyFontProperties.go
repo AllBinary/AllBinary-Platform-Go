@@ -64,8 +64,10 @@ func (this *UpdateMyFontProperties) initFields() {
 }
 
 func NewUpdateMyFontProperties() *UpdateMyFontProperties {
-    this := &UpdateMyFontProperties{}
+javaObject := new(UpdateMyFontProperties)
+ return JavaInit_NewUpdateMyFontProperties(javaObject, javaObject) }
+func JavaInit_NewUpdateMyFontProperties(this *UpdateMyFontProperties, javaSelf any) *UpdateMyFontProperties {
+    
     this.initFields()
     return this
 }
-

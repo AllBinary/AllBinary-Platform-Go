@@ -46,21 +46,28 @@ type LevelLayersFinder struct {
     EnumerationUtil *EnumerationUtil
 }
 
-var LevelLayersFinder_Instance *LevelLayersFinder = NewLevelLayersFinder()
+var LevelLayersFinder_Instance *LevelLayersFinder 
 
 func (this *LevelLayersFinder) initFields() {
     this.EnumerationUtil = EnumerationUtil_GetInstance()
 }
 
 func NewLevelLayersFinder() *LevelLayersFinder {
-    this := &LevelLayersFinder{}
+javaObject := new(LevelLayersFinder)
+ return JavaInit_NewLevelLayersFinder(javaObject, javaObject) }
+func JavaInit_NewLevelLayersFinder(this *LevelLayersFinder, javaSelf any) *LevelLayersFinder {
+LevelLayersFinder_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func LevelLayersFinder_GetInstance() *LevelLayersFinder {
-        return LevelLayersFinder_Instance
+LevelLayersFinder_EnsureInitialized()
+
+        return (*LevelLayersFinder_Instance_Access())
 }
 
 
@@ -73,7 +80,7 @@ func (this *LevelLayersFinder) Get(hashtable *ABHashtable[any, any]) IBasicArray
         var cachedIntegerCanBeNull int; _ = cachedIntegerCanBeNull
         for this.EnumerationUtil.HasMoreElements(enumeration) {
             layerHashtableCanBeNull = func() *ABHashtable[any, any] { value := any(hashtable.Get(func() any { value := any(this.EnumerationUtil.NextElement(enumeration)); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero *ABHashtable[any, any]; return zero }; return value.(*ABHashtable[any, any]) }()
-            integerCanBeNull = func() int { value := any(layerHashtableCanBeNull.Get(func() any { value := any(Layer_ID); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero int; return zero }; return value.(int) }()
+            integerCanBeNull = func() int { value := any(layerHashtableCanBeNull.Get(func() any { value := any((*Layer_ID_Access())); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero int; return zero }; return value.(int) }()
             cachedIntegerCanBeNull = smallIntegerSingletonFactory.GetAt(int(integerCanBeNull))
             if !list.Contains(cachedIntegerCanBeNull) {
                 list.Add(cachedIntegerCanBeNull)
@@ -82,3 +89,11 @@ func (this *LevelLayersFinder) Get(hashtable *ABHashtable[any, any]) IBasicArray
         return list
 }
 
+
+var LevelLayersFinder_classInit JavaClassInit
+func LevelLayersFinder_EnsureInitialized() {
+LevelLayersFinder_classInit.Ensure(func() {
+LevelLayersFinder_Instance = NewLevelLayersFinder()
+})
+}
+func LevelLayersFinder_Instance_Access() **LevelLayersFinder { LevelLayersFinder_EnsureInitialized(); return &LevelLayersFinder_Instance }

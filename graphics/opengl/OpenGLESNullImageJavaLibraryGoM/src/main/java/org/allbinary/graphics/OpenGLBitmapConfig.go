@@ -53,7 +53,10 @@ func (this *OpenGLBitmapConfig) initFields() {
 
 
 func NewOpenGLBitmapConfig(bitmapConfig any) *OpenGLBitmapConfig {
-    this := &OpenGLBitmapConfig{}
+javaObject := new(OpenGLBitmapConfig)
+ return JavaInit_NewOpenGLBitmapConfig(javaObject, javaObject, bitmapConfig) }
+func JavaInit_NewOpenGLBitmapConfig(this *OpenGLBitmapConfig, javaSelf any, bitmapConfig any) *OpenGLBitmapConfig {
+    
     this.initFields()
         this.BitmapConfig = bitmapConfig
     return this

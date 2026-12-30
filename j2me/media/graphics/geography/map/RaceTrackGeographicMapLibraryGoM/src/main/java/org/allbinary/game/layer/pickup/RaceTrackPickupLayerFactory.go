@@ -49,7 +49,10 @@ type RaceTrackPickupLayerFactory struct {
 
 
 func NewRaceTrackPickupLayerFactory() *RaceTrackPickupLayerFactory {
-    this := &RaceTrackPickupLayerFactory{}
+javaObject := new(RaceTrackPickupLayerFactory)
+ return JavaInit_NewRaceTrackPickupLayerFactory(javaObject, javaObject) }
+func JavaInit_NewRaceTrackPickupLayerFactory(this *RaceTrackPickupLayerFactory, javaSelf any) *RaceTrackPickupLayerFactory {
+    
     return this
 }
 
@@ -58,4 +61,3 @@ func NewRaceTrackPickupLayerFactory() *RaceTrackPickupLayerFactory {
 func (this *RaceTrackPickupLayerFactory) GetInstance() IAllBinaryLayer {
         return NewRaceTrackPickupLayer()
 }
-

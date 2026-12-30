@@ -14,7 +14,8 @@
  */
 // Generated Code Do Not Modify
 
-package allbinary
+package ag
+// GoLazyPackageConverter: moved to the ag Go package (uses ag classes)
 
 import (
     "errors"
@@ -28,6 +29,7 @@ import (
     "strings"
     "time"
     "unicode"
+    . "org/allbinary"
 )
 
 var _ = errors.New
@@ -41,6 +43,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
+var _ = Java_Equals
 
 type MultiSelectPaintable struct {
     SelectionHudPaintable
@@ -66,14 +69,19 @@ func (this *MultiSelectPaintable) initFields() {
 
 
 func NewMultiSelectPaintable() *MultiSelectPaintable {
-    this := &MultiSelectPaintable{}
-    this.SelectionHudPaintable = *NewSelectionHudPaintable()
+javaObject := new(MultiSelectPaintable)
+ return JavaInit_NewMultiSelectPaintable(javaObject, javaObject) }
+func JavaInit_NewMultiSelectPaintable(this *MultiSelectPaintable, javaSelf any) *MultiSelectPaintable {
+    
+    JavaInit_NewSelectionHudPaintable(&this.SelectionHudPaintable, javaSelf)
     this.initFields()
     return this
 }
 
 
 func (this *MultiSelectPaintable) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.SelectionHudPaintable.UpdateMeasurement(graphics)
         var font IFont = graphics.GetFont(); _ = font
         this.TotalWidth = font.StringWidth(this.TOTAL)
@@ -82,6 +90,8 @@ func (this *MultiSelectPaintable) UpdateMeasurement(graphics IGraphics) {
 
 
 func (this *MultiSelectPaintable) Update_Java(list IBasicArrayList) {
+list = JavaDesktopDynamic(list)
+
         this.Clear()
         var size int = list.Size(); _ = size
         this.TotalCharArray = this.GetPrimitiveLongUtil().GetCharArray(size)
@@ -100,7 +110,7 @@ func (this *MultiSelectPaintable) Update_Java(list IBasicArrayList) {
                 stringBuffer.Append(COMMA_SEP)
             }
         }
-        this.RootNamesString = fmt.Sprint(stringBuffer)
+        this.RootNamesString = JavaDesktopString(stringBuffer)
 }
 
 
@@ -110,6 +120,8 @@ func (this *MultiSelectPaintable) Clear() {
 
 
 func (this *MultiSelectPaintable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         graphics.SetColor(this.BackgroundColor)
         graphics.DrawRect(this.GetX(), this.Y, this.GetWidth(), this.GetHeight())
         graphics.SetColor(this.GetColor())
@@ -117,4 +129,3 @@ func (this *MultiSelectPaintable) Paint(graphics IGraphics) {
         graphics.DrawChars(this.TotalCharArray, 0, this.GetPrimitiveLongUtil().GetCurrentTotalDigits(), this.TextX + this.TotalWidth, this.Y, 0)
         graphics.DrawString(this.RootNamesString, this.TextX, this.TextLine2Y, 0)
 }
-

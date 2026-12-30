@@ -67,7 +67,10 @@ func (this *RaceTrackInfo) initFields() {
 
 
 func NewRaceTrackInfo(id int, name string, raceTrackFrictionProperties *RaceTrackFrictionProperties, foregroundBasicColor *BasicColor, backgroundBasicColor *BasicColor, qualifyTime int, worstContinuePosition int, totalLaps int) *RaceTrackInfo {
-    this := &RaceTrackInfo{}
+javaObject := new(RaceTrackInfo)
+ return JavaInit_NewRaceTrackInfo(javaObject, javaObject, id, name, raceTrackFrictionProperties, foregroundBasicColor, backgroundBasicColor, qualifyTime, worstContinuePosition, totalLaps) }
+func JavaInit_NewRaceTrackInfo(this *RaceTrackInfo, javaSelf any, id int, name string, raceTrackFrictionProperties *RaceTrackFrictionProperties, foregroundBasicColor *BasicColor, backgroundBasicColor *BasicColor, qualifyTime int, worstContinuePosition int, totalLaps int) *RaceTrackInfo {
+    
     this.initFields()
         this.Id = id
         this.Name = name
@@ -159,4 +162,3 @@ func (this *RaceTrackInfo) GetRaceTrackFrictionProperties() *RaceTrackFrictionPr
 func (this *RaceTrackInfo) SetRaceTrackFrictionProperties(raceTrackFrictionProperties *RaceTrackFrictionProperties) {
         this.RaceTrackFrictionProperties = raceTrackFrictionProperties
 }
-

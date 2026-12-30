@@ -46,21 +46,28 @@ type ColorTemperatureUtil struct {
     BasicColorFactory *BasicColorFactory
 }
 
-var ColorTemperatureUtil_Instance *ColorTemperatureUtil = NewColorTemperatureUtil()
+var ColorTemperatureUtil_Instance *ColorTemperatureUtil 
 
 func (this *ColorTemperatureUtil) initFields() {
     this.BasicColorFactory = BasicColorFactory_GetInstance()
 }
 
 func NewColorTemperatureUtil() *ColorTemperatureUtil {
-    this := &ColorTemperatureUtil{}
+javaObject := new(ColorTemperatureUtil)
+ return JavaInit_NewColorTemperatureUtil(javaObject, javaObject) }
+func JavaInit_NewColorTemperatureUtil(this *ColorTemperatureUtil, javaSelf any) *ColorTemperatureUtil {
+ColorTemperatureUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func ColorTemperatureUtil_GetInstance() *ColorTemperatureUtil {
-        return ColorTemperatureUtil_Instance
+ColorTemperatureUtil_EnsureInitialized()
+
+        return (*ColorTemperatureUtil_Instance_Access())
 }
 
 
@@ -84,3 +91,11 @@ func (this *ColorTemperatureUtil) GetBasicColor(thirdTemp int) *BasicColor {
         return basicColor
 }
 
+
+var ColorTemperatureUtil_classInit JavaClassInit
+func ColorTemperatureUtil_EnsureInitialized() {
+ColorTemperatureUtil_classInit.Ensure(func() {
+ColorTemperatureUtil_Instance = NewColorTemperatureUtil()
+})
+}
+func ColorTemperatureUtil_Instance_Access() **ColorTemperatureUtil { ColorTemperatureUtil_EnsureInitialized(); return &ColorTemperatureUtil_Instance }

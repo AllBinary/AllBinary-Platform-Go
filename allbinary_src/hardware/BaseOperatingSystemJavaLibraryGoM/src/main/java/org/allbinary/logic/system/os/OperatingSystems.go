@@ -57,7 +57,7 @@ type OperatingSystems struct {
     UnknownSpecificOSAllowed bool
 }
 
-var OperatingSystems_Instance *OperatingSystems = NewOperatingSystems()
+var OperatingSystems_Instance *OperatingSystems 
 
 func (this *OperatingSystems) initFields() {
     this.LINUX = "Linux"
@@ -76,7 +76,12 @@ func (this *OperatingSystems) initFields() {
 
 
 func NewOperatingSystems() *OperatingSystems {
-    this := &OperatingSystems{}
+javaObject := new(OperatingSystems)
+ return JavaInit_NewOperatingSystems(javaObject, javaObject) }
+func JavaInit_NewOperatingSystems(this *OperatingSystems, javaSelf any) *OperatingSystems {
+OperatingSystems_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -93,6 +98,16 @@ func (this *OperatingSystems) SetUnknownSpecificOSAllowed(aUnknownSpecificOSAllo
 
 
 func OperatingSystems_GetInstance() *OperatingSystems {
-        return OperatingSystems_Instance
+OperatingSystems_EnsureInitialized()
+
+        return (*OperatingSystems_Instance_Access())
 }
 
+
+var OperatingSystems_classInit JavaClassInit
+func OperatingSystems_EnsureInitialized() {
+OperatingSystems_classInit.Ensure(func() {
+OperatingSystems_Instance = NewOperatingSystems()
+})
+}
+func OperatingSystems_Instance_Access() **OperatingSystems { OperatingSystems_EnsureInitialized(); return &OperatingSystems_Instance }

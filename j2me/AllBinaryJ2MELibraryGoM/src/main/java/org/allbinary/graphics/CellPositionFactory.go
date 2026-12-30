@@ -50,7 +50,7 @@ type CellPositionFactory struct {
     Rows int
 }
 
-var CellPositionFactory_SINGLETON *CellPositionFactory = NewCellPositionFactory()
+var CellPositionFactory_SINGLETON *CellPositionFactory 
 
 func (this *CellPositionFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -62,12 +62,19 @@ func (this *CellPositionFactory) initFields() {
 
 
 func CellPositionFactory_GetInstance() *CellPositionFactory {
-        return CellPositionFactory_SINGLETON
+CellPositionFactory_EnsureInitialized()
+
+        return (*CellPositionFactory_SINGLETON_Access())
 }
 
 
 func NewCellPositionFactory() *CellPositionFactory {
-    this := &CellPositionFactory{}
+javaObject := new(CellPositionFactory)
+ return JavaInit_NewCellPositionFactory(javaObject, javaObject) }
+func JavaInit_NewCellPositionFactory(this *CellPositionFactory, javaSelf any) *CellPositionFactory {
+CellPositionFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -80,7 +87,7 @@ func (this *CellPositionFactory) Init(columns int, rows int) {
         stringBuffer.Appendint(columns)
         stringBuffer.Append(" rows: ")
         stringBuffer.Appendint(rows)
-        this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, commonStrings.INIT)
+        this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, commonStrings.INIT)
         this.CellPositionArray = func() [][]ICellPosition { array := make([][]ICellPosition, columns); for index := range array { array[index] = make([]ICellPosition, rows) }; return array }()
         this.Columns = columns
         this.Rows = rows
@@ -99,7 +106,7 @@ func (this *CellPositionFactory) GetInstanceColRow(i_column int, i_row int) ICel
                     e := Java_ToError(recovered)
                     _ = e
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-            this.LogUtil.Put(fmt.Sprint(NewStringMaker().Append("columns: ").Appendint(this.GetColumns()).Append(" rows: ").Appendint(this.GetRows()).Append(" col: ").Appendint(i_column).Append(" row: ").Appendint(i_row)), this, commonStrings.GET_INSTANCE, e)
+            this.LogUtil.Put(JavaDesktopString(NewStringMaker().Append("columns: ").Appendint(this.GetColumns()).Append(" rows: ").Appendint(this.GetRows()).Append(" col: ").Appendint(i_column).Append(" row: ").Appendint(i_row)), this, commonStrings.GET_INSTANCE, e)
             tryControl1, tryResult1 = 1, this.NONE; return
                 }
             }()
@@ -132,3 +139,11 @@ func (this *CellPositionFactory) GetRows() int {
         return this.Rows
 }
 
+
+var CellPositionFactory_classInit JavaClassInit
+func CellPositionFactory_EnsureInitialized() {
+CellPositionFactory_classInit.Ensure(func() {
+CellPositionFactory_SINGLETON = NewCellPositionFactory()
+})
+}
+func CellPositionFactory_SINGLETON_Access() **CellPositionFactory { CellPositionFactory_EnsureInitialized(); return &CellPositionFactory_SINGLETON }

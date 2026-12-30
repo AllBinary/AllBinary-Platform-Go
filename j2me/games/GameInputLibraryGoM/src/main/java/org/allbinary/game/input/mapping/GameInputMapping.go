@@ -50,12 +50,15 @@ type GameInputMapping struct {
 
 func (this *GameInputMapping) initFields() {
     this.Name = StringUtil_GetInstance().EMPTY_STRING
-    this.GameKey = GameKey_NULL_GAME_KEY
+    this.GameKey = (*GameKey_NULL_GAME_KEY_Access())
 }
 
 
 func NewGameInputMapping(name string, gameKey *GameKey) *GameInputMapping {
-    this := &GameInputMapping{}
+javaObject := new(GameInputMapping)
+ return JavaInit_NewGameInputMapping(javaObject, javaObject, name, gameKey) }
+func JavaInit_NewGameInputMapping(this *GameInputMapping, javaSelf any, name string, gameKey *GameKey) *GameInputMapping {
+    
     this.initFields()
         this.SetName(name)
         this.SetGameKey(gameKey)

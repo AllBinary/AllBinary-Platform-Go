@@ -49,7 +49,10 @@ type NullPriorityRunnable struct {
 
 
 func NewNullPriorityRunnable() *NullPriorityRunnable {
-    this := &NullPriorityRunnable{}
+javaObject := new(NullPriorityRunnable)
+ return JavaInit_NewNullPriorityRunnable(javaObject, javaObject) }
+func JavaInit_NewNullPriorityRunnable(this *NullPriorityRunnable, javaSelf any) *NullPriorityRunnable {
+    
     return this
 }
 

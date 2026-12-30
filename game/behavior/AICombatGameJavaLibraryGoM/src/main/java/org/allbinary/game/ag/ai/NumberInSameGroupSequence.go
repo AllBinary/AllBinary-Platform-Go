@@ -80,7 +80,10 @@ func NumberInSameGroupSequence_GetInstance() *NumberInSameGroupSequence {
 
 
 func NewNumberInSameGroupSequence() *NumberInSameGroupSequence {
-    this := &NumberInSameGroupSequence{}
+javaObject := new(NumberInSameGroupSequence)
+ return JavaInit_NewNumberInSameGroupSequence(javaObject, javaObject) }
+func JavaInit_NewNumberInSameGroupSequence(this *NumberInSameGroupSequence, javaSelf any) *NumberInSameGroupSequence {
+    
     this.initFields()
         var smallIntegerSingletonFactory *SmallIntegerSingletonFactory = SmallIntegerSingletonFactory_GetInstance(); _ = smallIntegerSingletonFactory
         this.NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO = smallIntegerSingletonFactory.GetAt(100)
@@ -96,4 +99,3 @@ func NewNumberInSameGroupSequence() *NumberInSameGroupSequence {
         this.NUMBER_ON_SAME_TEAM_SEQUENCE = []int{this.NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO, this.NUMBER_ON_SAME_TEAM_SEQUENCE_ONE, this.NUMBER_ON_SAME_TEAM_SEQUENCE_THREE, this.NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR, this.NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE, this.NUMBER_ON_SAME_TEAM_SEQUENCE_SIX, this.NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN, this.NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT, this.NUMBER_ON_SAME_TEAM_SEQUENCE_NINE}
     return this
 }
-

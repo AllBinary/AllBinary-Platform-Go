@@ -69,7 +69,7 @@ type GameKeyFactory struct {
     LEVEL_UP *GameKey
 }
 
-var GameKeyFactory_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GameKeyFactory_Instance any 
 
 func (this *GameKeyFactory) initFields() {
     this.NONE = NewGameKey(InputFactory_GetInstance().MAX - 1, "None")
@@ -99,16 +99,31 @@ func (this *GameKeyFactory) initFields() {
 }
 
 func NewGameKeyFactory() *GameKeyFactory {
-    this := &GameKeyFactory{}
+javaObject := new(GameKeyFactory)
+ return JavaInit_NewGameKeyFactory(javaObject, javaObject) }
+func JavaInit_NewGameKeyFactory(this *GameKeyFactory, javaSelf any) *GameKeyFactory {
+GameKeyFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GameKeyFactory_GetInstance() *GameKeyFactory {
-        if GameKeyFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GameKeyFactory_Instance = NewGameKeyFactory()
+GameKeyFactory_EnsureInitialized()
+
+        if (*GameKeyFactory_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GameKeyFactory_Instance_Access()) = NewGameKeyFactory()
         }
-        return func() *GameKeyFactory { value := any(GameKeyFactory_Instance); if value == nil { var zero *GameKeyFactory; return zero }; return value.(*GameKeyFactory) }()
+        return func() *GameKeyFactory { value := any((*GameKeyFactory_Instance_Access())); if value == nil { var zero *GameKeyFactory; return zero }; return value.(*GameKeyFactory) }()
 }
 
+
+var GameKeyFactory_classInit JavaClassInit
+func GameKeyFactory_EnsureInitialized() {
+GameKeyFactory_classInit.Ensure(func() {
+GameKeyFactory_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GameKeyFactory_Instance_Access() *any { GameKeyFactory_EnsureInitialized(); return &GameKeyFactory_Instance }

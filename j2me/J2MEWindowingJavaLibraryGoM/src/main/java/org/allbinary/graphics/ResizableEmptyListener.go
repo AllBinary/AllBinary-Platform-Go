@@ -49,7 +49,10 @@ type ResizableEmptyListener struct {
 
 
 func NewResizableEmptyListener() *ResizableEmptyListener {
-    this := &ResizableEmptyListener{}
+javaObject := new(ResizableEmptyListener)
+ return JavaInit_NewResizableEmptyListener(javaObject, javaObject) }
+func JavaInit_NewResizableEmptyListener(this *ResizableEmptyListener, javaSelf any) *ResizableEmptyListener {
+    
     return this
 }
 

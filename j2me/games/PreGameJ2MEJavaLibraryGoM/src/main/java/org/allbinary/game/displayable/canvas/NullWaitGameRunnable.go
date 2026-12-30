@@ -46,16 +46,31 @@ type NullWaitGameRunnable struct {
     GameRunnable
 }
 
-var NullWaitGameRunnable_Instance IGameRunnable = NewNullWaitGameRunnable()
+var NullWaitGameRunnable_Instance IGameRunnable 
 
 func NewNullWaitGameRunnable() *NullWaitGameRunnable {
-    this := &NullWaitGameRunnable{}
-    this.GameRunnable = *NewGameRunnable()
+javaObject := new(NullWaitGameRunnable)
+ return JavaInit_NewNullWaitGameRunnable(javaObject, javaObject) }
+func JavaInit_NewNullWaitGameRunnable(this *NullWaitGameRunnable, javaSelf any) *NullWaitGameRunnable {
+NullWaitGameRunnable_EnsureInitialized()
+
+    
+    JavaInit_NewGameRunnable(&this.GameRunnable, javaSelf)
     return this
 }
 
 
 func NullWaitGameRunnable_GetInstance() IGameRunnable {
-        return NullWaitGameRunnable_Instance
+NullWaitGameRunnable_EnsureInitialized()
+
+        return (*NullWaitGameRunnable_Instance_Access())
 }
 
+
+var NullWaitGameRunnable_classInit JavaClassInit
+func NullWaitGameRunnable_EnsureInitialized() {
+NullWaitGameRunnable_classInit.Ensure(func() {
+NullWaitGameRunnable_Instance = NewNullWaitGameRunnable()
+})
+}
+func NullWaitGameRunnable_Instance_Access() *IGameRunnable { NullWaitGameRunnable_EnsureInitialized(); return &NullWaitGameRunnable_Instance }

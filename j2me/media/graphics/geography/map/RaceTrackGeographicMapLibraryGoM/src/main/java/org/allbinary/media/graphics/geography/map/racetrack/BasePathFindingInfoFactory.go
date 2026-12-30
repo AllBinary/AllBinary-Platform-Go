@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BasePathFindingInfoFactory struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
 }
 
@@ -65,7 +67,12 @@ func (this *BasePathFindingInfoFactory) initFields() {
 }
 
 func NewBasePathFindingInfoFactory() *BasePathFindingInfoFactory {
-    this := &BasePathFindingInfoFactory{}
+javaObject := new(BasePathFindingInfoFactory)
+ return JavaInit_NewBasePathFindingInfoFactory(javaObject, javaObject) }
+func JavaInit_NewBasePathFindingInfoFactory(this *BasePathFindingInfoFactory, javaSelf any) *BasePathFindingInfoFactory {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
     return this
 }
@@ -73,24 +80,32 @@ func NewBasePathFindingInfoFactory() *BasePathFindingInfoFactory {
 
 // throws Exception
 func (this *BasePathFindingInfoFactory) Init(geographicMapInterface IBasicGeographicMap, pathFindingInfo *PathFindingInfo, mapArray [][]int) {
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
         geographicMapInterface.GetGeographicMapCellPositionFactory().Visit(NewRaceTrackGeographicMapCellPositionFactoryInitVisitor(this, this, geographicMapInterface, pathFindingInfo, mapArray))
 }
 
 
 // throws Exception
 func (this *BasePathFindingInfoFactory) AddStartPathFindingNode(pathFindingInfo *PathFindingInfo, startGeographicMapCellPosition IGeographicMapCellPosition) {
+startGeographicMapCellPosition = JavaDesktopDynamic(startGeographicMapCellPosition)
+
         pathFindingInfo.AddStartPathFindingNode(NewPathFindingNode(NullUtil_GetInstance().NULL_OBJECT, startGeographicMapCellPosition))
 }
 
 
 // throws Exception
 func (this *BasePathFindingInfoFactory) AddEndPathFindingNode(pathFindingInfo *PathFindingInfo, endGeographicMapCellPosition IGeographicMapCellPosition) {
+endGeographicMapCellPosition = JavaDesktopDynamic(endGeographicMapCellPosition)
+
         pathFindingInfo.AddEndPathFindingNode(NewPathFindingNode(NullUtil_GetInstance().NULL_OBJECT, endGeographicMapCellPosition))
 }
 
 
 // throws Exception
 func (this *BasePathFindingInfoFactory) GetInstancePathFindingInfo(geographicMapInterface IBasicGeographicMap, graphArray [][]int) *PathFindingInfo {
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
         panic(errors.New(fmt.Sprint()))
 }
 
@@ -118,7 +133,18 @@ func (this *RaceTrackGeographicMapCellPositionFactoryInitVisitor) initFields() {
     
 
     func NewRaceTrackGeographicMapCellPositionFactoryInitVisitor(outer *BasePathFindingInfoFactory, pathFindingInfoFactory IBasePathFindingInfoFactory, geographicMapInterface IBasicGeographicMap, pathFindingInfo *PathFindingInfo, mapArray [][]int) *RaceTrackGeographicMapCellPositionFactoryInitVisitor {
-        this := &RaceTrackGeographicMapCellPositionFactoryInitVisitor{}
+pathFindingInfoFactory = JavaDesktopDynamic(pathFindingInfoFactory)
+
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
+javaObject := new(RaceTrackGeographicMapCellPositionFactoryInitVisitor)
+ return JavaInit_NewRaceTrackGeographicMapCellPositionFactoryInitVisitor(javaObject, javaObject, outer, pathFindingInfoFactory, geographicMapInterface, pathFindingInfo, mapArray) }
+func JavaInit_NewRaceTrackGeographicMapCellPositionFactoryInitVisitor(this *RaceTrackGeographicMapCellPositionFactoryInitVisitor, javaSelf any, outer *BasePathFindingInfoFactory, pathFindingInfoFactory IBasePathFindingInfoFactory, geographicMapInterface IBasicGeographicMap, pathFindingInfo *PathFindingInfo, mapArray [][]int) *RaceTrackGeographicMapCellPositionFactoryInitVisitor {
+pathFindingInfoFactory = JavaDesktopDynamic(pathFindingInfoFactory)
+
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
+        
         this.Outer = outer
         this.initFields()
             this.PathFindingInfoFactory = pathFindingInfoFactory
@@ -134,6 +160,10 @@ func (this *RaceTrackGeographicMapCellPositionFactoryInitVisitor) initFields() {
 
     // throws Exception
     func (this *RaceTrackGeographicMapCellPositionFactoryInitVisitor) Visit(tiledLayer IAllBinaryTiledLayer, cellPosition IGeographicMapCellPosition) {
+cellPosition = JavaDesktopDynamic(cellPosition)
+
+tiledLayer = JavaDesktopDynamic(tiledLayer)
+
             var row int = cellPosition.GetRow(); _ = row
             var column int = cellPosition.GetColumn(); _ = column
             if tryControl1 := func() (tryControl1 int) {
@@ -142,7 +172,7 @@ func (this *RaceTrackGeographicMapCellPositionFactoryInitVisitor) initFields() {
                         e := Java_ToError(recovered)
                         _ = e
                 var commonSeps *CommonSeps = CommonSeps_GetInstance(); _ = commonSeps
-                this.PathFindingInfoFactory.BasePathFindingInfoFactory_().LogUtil.Put(fmt.Sprint(NewStringMaker().Append(commonSeps.BRACKET_OPEN).Appendint(row).Append(commonSeps.BRACKET_CLOSE).Append(commonSeps.BRACKET_OPEN).Appendint(column).Append("] in [").Appendint(len(this.MapArray)).Append(commonSeps.BRACKET_CLOSE).Append(commonSeps.BRACKET_OPEN).Appendint(len(this.MapArray[0])).Append(commonSeps.BRACKET_CLOSE)), this, "visit", e)
+                this.PathFindingInfoFactory.BasePathFindingInfoFactory_().LogUtil.Put(JavaDesktopString(NewStringMaker().Append(commonSeps.BRACKET_OPEN).Appendint(row).Append(commonSeps.BRACKET_CLOSE).Append(commonSeps.BRACKET_OPEN).Appendint(column).Append("] in [").Appendint(len(this.MapArray)).Append(commonSeps.BRACKET_CLOSE).Append(commonSeps.BRACKET_OPEN).Appendint(len(this.MapArray[0])).Append(commonSeps.BRACKET_CLOSE)), this, "visit", e)
                 panic(e)
                     }
                 }()
@@ -170,3 +200,5 @@ func (this *RaceTrackGeographicMapCellPositionFactoryInitVisitor) initFields() {
             }
     }
 
+func (this *BasePathFindingInfoFactory) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BasePathFindingInfoFactory) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

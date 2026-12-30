@@ -46,20 +46,34 @@ type LicenseStrings struct {
     LOCKED string
 }
 
-var LicenseStrings_Instance *LicenseStrings = NewLicenseStrings()
+var LicenseStrings_Instance *LicenseStrings 
 
 func (this *LicenseStrings) initFields() {
     this.LOCKED = "Demo Locked Feature"
 }
 
 func NewLicenseStrings() *LicenseStrings {
-    this := &LicenseStrings{}
+javaObject := new(LicenseStrings)
+ return JavaInit_NewLicenseStrings(javaObject, javaObject) }
+func JavaInit_NewLicenseStrings(this *LicenseStrings, javaSelf any) *LicenseStrings {
+LicenseStrings_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func LicenseStrings_GetInstance() *LicenseStrings {
-        return LicenseStrings_Instance
+LicenseStrings_EnsureInitialized()
+
+        return (*LicenseStrings_Instance_Access())
 }
 
+var LicenseStrings_classInit JavaClassInit
+func LicenseStrings_EnsureInitialized() {
+LicenseStrings_classInit.Ensure(func() {
+LicenseStrings_Instance = NewLicenseStrings()
+})
+}
+func LicenseStrings_Instance_Access() **LicenseStrings { LicenseStrings_EnsureInitialized(); return &LicenseStrings_Instance }

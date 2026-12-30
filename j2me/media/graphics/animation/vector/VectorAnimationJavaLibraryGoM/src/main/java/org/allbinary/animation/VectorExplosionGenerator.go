@@ -49,7 +49,7 @@ type VectorExplosionGenerator struct {
     RandomRotationFactory *RandomRotationFactory
 }
 
-var VectorExplosionGenerator_Instance *VectorExplosionGenerator = NewVectorExplosionGenerator()
+var VectorExplosionGenerator_Instance *VectorExplosionGenerator 
 
 func (this *VectorExplosionGenerator) initFields() {
     this.RANDOM = NewVectorExplosionType()
@@ -60,12 +60,19 @@ func (this *VectorExplosionGenerator) initFields() {
 
 
 func VectorExplosionGenerator_GetInstance() *VectorExplosionGenerator {
-        return VectorExplosionGenerator_Instance
+VectorExplosionGenerator_EnsureInitialized()
+
+        return (*VectorExplosionGenerator_Instance_Access())
 }
 
 
 func NewVectorExplosionGenerator() *VectorExplosionGenerator {
-    this := &VectorExplosionGenerator{}
+javaObject := new(VectorExplosionGenerator)
+ return JavaInit_NewVectorExplosionGenerator(javaObject, javaObject) }
+func JavaInit_NewVectorExplosionGenerator(this *VectorExplosionGenerator, javaSelf any) *VectorExplosionGenerator {
+VectorExplosionGenerator_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -73,6 +80,8 @@ func NewVectorExplosionGenerator() *VectorExplosionGenerator {
 
 // throws Exception
 func (this *VectorExplosionGenerator) CreateList(list IBasicArrayList, howMuch int, type_ *VectorExplosionType) IBasicArrayList {
+list = JavaDesktopDynamic(list)
+
         var point IGPoint; _ = point
         var size int = list.Size(); _ = size
         var points [][]int = func() [][]int { array := make([][]int, size); for index := range array { array[index] = make([]int, 2) }; return array }(); _ = points
@@ -130,6 +139,8 @@ func (this *VectorExplosionGenerator) GetInstanceStartFrame(points [][]int, howM
 
 // throws Exception
 func (this *VectorExplosionGenerator) CreateListFromPoints(tempBasicArrayList IBasicArrayList, points [][]int, howMuch int, type_ *VectorExplosionType) IBasicArrayList {
+tempBasicArrayList = JavaDesktopDynamic(tempBasicArrayList)
+
         var index int = 0; _ = index
         var pointBasicArrayList IBasicArrayList = NewBasicArrayListD(); _ = pointBasicArrayList
         var sectionBasicArrayList IBasicArrayList; _ = sectionBasicArrayList
@@ -164,7 +175,7 @@ func (this *VectorExplosionGenerator) CreateListFromPoints(tempBasicArrayList IB
 // throws Exception
 func (this *VectorExplosionGenerator) CreatePointsBasicArrayList(points [][]int) IBasicArrayList {
         if len(points) == 0 {
-            panic(errors.New(fmt.Sprint("Not Points Provided")))
+            panic(errors.New(JavaDesktopString("Not Points Provided")))
         }
         var firstPointBasicArrayList IBasicArrayList = NewBasicArrayListS(len(points)); _ = firstPointBasicArrayList
         var pointFactory *PointFactory = PointFactory_GetInstance(); _ = pointFactory
@@ -174,3 +185,10 @@ func (this *VectorExplosionGenerator) CreatePointsBasicArrayList(points [][]int)
         return firstPointBasicArrayList
 }
 
+var VectorExplosionGenerator_classInit JavaClassInit
+func VectorExplosionGenerator_EnsureInitialized() {
+VectorExplosionGenerator_classInit.Ensure(func() {
+VectorExplosionGenerator_Instance = NewVectorExplosionGenerator()
+})
+}
+func VectorExplosionGenerator_Instance_Access() **VectorExplosionGenerator { VectorExplosionGenerator_EnsureInitialized(); return &VectorExplosionGenerator_Instance }

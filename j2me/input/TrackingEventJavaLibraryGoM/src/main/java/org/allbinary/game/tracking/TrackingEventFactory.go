@@ -50,7 +50,10 @@ type TrackingEventFactory struct {
 
 
 func NewTrackingEventFactory() *TrackingEventFactory {
-    this := &TrackingEventFactory{}
+javaObject := new(TrackingEventFactory)
+ return JavaInit_NewTrackingEventFactory(javaObject, javaObject) }
+func JavaInit_NewTrackingEventFactory(this *TrackingEventFactory, javaSelf any) *TrackingEventFactory {
+    
     return this
 }
 
@@ -58,4 +61,3 @@ func NewTrackingEventFactory() *TrackingEventFactory {
 func (this *TrackingEventFactory) GetInstance() IAllBinaryEventObject {
         return NewTrackingEvent(TrackingEventHandler_GetInstance())
 }
-

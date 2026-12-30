@@ -46,25 +46,42 @@ type PlatformRecordIdUtil struct {
     PLATFORM_SHORT_NAME string
 }
 
-var PlatformRecordIdUtil_Instance *PlatformRecordIdUtil = NewPlatformRecordIdUtil()
+var PlatformRecordIdUtil_Instance *PlatformRecordIdUtil 
 
 func (this *PlatformRecordIdUtil) initFields() {
     this.PLATFORM_SHORT_NAME = "JME"
 }
 
 func NewPlatformRecordIdUtil() *PlatformRecordIdUtil {
-    this := &PlatformRecordIdUtil{}
+javaObject := new(PlatformRecordIdUtil)
+ return JavaInit_NewPlatformRecordIdUtil(javaObject, javaObject) }
+func JavaInit_NewPlatformRecordIdUtil(this *PlatformRecordIdUtil, javaSelf any) *PlatformRecordIdUtil {
+PlatformRecordIdUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func PlatformRecordIdUtil_GetInstance() *PlatformRecordIdUtil {
-        return PlatformRecordIdUtil_Instance
+PlatformRecordIdUtil_EnsureInitialized()
+
+        return (*PlatformRecordIdUtil_Instance_Access())
 }
 
 
 func (this *PlatformRecordIdUtil) GetRecordId(abeClientInformation AbeClientInformationInterface, baseRecordId string) string {
-        return fmt.Sprint(NewStringMaker().Append(abeClientInformation.ToShortString()).Append(CommonSeps_GetInstance().UNDERSCORE).Append(this.PLATFORM_SHORT_NAME).Append(baseRecordId))
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+        return JavaDesktopString(NewStringMaker().Append(abeClientInformation.ToShortString()).Append(CommonSeps_GetInstance().UNDERSCORE).Append(this.PLATFORM_SHORT_NAME).Append(baseRecordId))
 }
 
+
+var PlatformRecordIdUtil_classInit JavaClassInit
+func PlatformRecordIdUtil_EnsureInitialized() {
+PlatformRecordIdUtil_classInit.Ensure(func() {
+PlatformRecordIdUtil_Instance = NewPlatformRecordIdUtil()
+})
+}
+func PlatformRecordIdUtil_Instance_Access() **PlatformRecordIdUtil { PlatformRecordIdUtil_EnsureInitialized(); return &PlatformRecordIdUtil_Instance }

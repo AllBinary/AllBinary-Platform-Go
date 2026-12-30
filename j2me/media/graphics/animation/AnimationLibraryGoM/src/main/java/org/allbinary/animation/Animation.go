@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type Animation struct {
+javaDesktopSelf any
+
     BasicSetColorUtil IBasicColorSetUtil
     BasicColor *BasicColor
     ColorP int
@@ -93,7 +95,12 @@ func (this *Animation) initFields() {
 
 
 func NewAnimation() *Animation {
-    this := &Animation{}
+javaObject := new(Animation)
+ return JavaInit_NewAnimation(javaObject, javaObject) }
+func JavaInit_NewAnimation(this *Animation, javaSelf any) *Animation {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
     return this
 }
@@ -110,11 +117,15 @@ func (this *Animation) NextFrame() {
 
 
 func (this *Animation) PaintXY(graphics IGraphics, x int, y int) {
-        this.BasicSetColorUtil.SetBasicColorP3(graphics, this.GetBasicColorP(), this.GetColor())
+graphics = JavaDesktopDynamic(graphics)
+
+        this.BasicSetColorUtil.SetBasicColorP3(graphics, JavaDesktopDynamic[IAnimation](this).GetBasicColorP(), this.GetColor())
 }
 
 
 func (this *Animation) PaintThreedXYZ(graphics IGraphics, x int, y int, z int) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
 
@@ -169,6 +180,8 @@ func (this *Animation) SetMaxScale(maxScaleX float32, maxScaleY float32) {
 
 // throws Exception
 func (this *Animation) Set(gl GL) {
+gl = JavaDesktopDynamic(gl)
+
 }
 
 
@@ -189,3 +202,5 @@ func (this *Animation) GetDy() int {
         return 0
 }
 
+func (this *Animation) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *Animation) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

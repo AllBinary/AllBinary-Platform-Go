@@ -46,13 +46,27 @@ type RaceTrackGameFeature struct {
     GameFeature
 }
 
-var RaceTrackGameFeature_MINI_MAP IGameFeature = NewRaceTrackGameFeature("Mini Map")
-var RaceTrackGameFeature_AUTO_FINISH_AI IGameFeature = NewRaceTrackGameFeature("Auto Finish AI")
+var RaceTrackGameFeature_MINI_MAP IGameFeature 
+var RaceTrackGameFeature_AUTO_FINISH_AI IGameFeature 
 
 
 func NewRaceTrackGameFeature(name string) *RaceTrackGameFeature {
-    this := &RaceTrackGameFeature{}
-        this.GameFeature = *NewGameFeature(name)
+javaObject := new(RaceTrackGameFeature)
+ return JavaInit_NewRaceTrackGameFeature(javaObject, javaObject, name) }
+func JavaInit_NewRaceTrackGameFeature(this *RaceTrackGameFeature, javaSelf any, name string) *RaceTrackGameFeature {
+RaceTrackGameFeature_EnsureInitialized()
+
+    
+        JavaInit_NewGameFeature(&this.GameFeature, javaSelf, name)
     return this
 }
 
+var RaceTrackGameFeature_classInit JavaClassInit
+func RaceTrackGameFeature_EnsureInitialized() {
+RaceTrackGameFeature_classInit.Ensure(func() {
+RaceTrackGameFeature_MINI_MAP = NewRaceTrackGameFeature("Mini Map")
+RaceTrackGameFeature_AUTO_FINISH_AI = NewRaceTrackGameFeature("Auto Finish AI")
+})
+}
+func RaceTrackGameFeature_MINI_MAP_Access() *IGameFeature { RaceTrackGameFeature_EnsureInitialized(); return &RaceTrackGameFeature_MINI_MAP }
+func RaceTrackGameFeature_AUTO_FINISH_AI_Access() *IGameFeature { RaceTrackGameFeature_EnsureInitialized(); return &RaceTrackGameFeature_AUTO_FINISH_AI }

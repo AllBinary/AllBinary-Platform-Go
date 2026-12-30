@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ColorFillBasePaintable struct {
+javaDesktopSelf any
+
     Paintable
     BasicColor *BasicColor
     ColorP int
@@ -73,8 +75,13 @@ func (this *ColorFillBasePaintable) initFields() {
 
 
 func NewColorFillBasePaintable(basicColor *BasicColor) *ColorFillBasePaintable {
-    this := &ColorFillBasePaintable{}
-    this.Paintable = *NewPaintable()
+javaObject := new(ColorFillBasePaintable)
+ return JavaInit_NewColorFillBasePaintable(javaObject, javaObject, basicColor) }
+func JavaInit_NewColorFillBasePaintable(this *ColorFillBasePaintable, javaSelf any, basicColor *BasicColor) *ColorFillBasePaintable {
+this.javaDesktopSelf = javaSelf
+
+    
+    JavaInit_NewPaintable(&this.Paintable, javaSelf)
     this.initFields()
         this.SetBasicColorP(basicColor)
     return this
@@ -103,5 +110,9 @@ func (this *ColorFillBasePaintable) SetColor(color int) {
 
 
 func (this *ColorFillBasePaintable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
+func (this *ColorFillBasePaintable) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ColorFillBasePaintable) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

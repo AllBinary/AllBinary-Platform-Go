@@ -47,12 +47,15 @@ type ABCharacter struct {
 
 
 func NewABCharacter() *ABCharacter {
-    this := &ABCharacter{}
+javaObject := new(ABCharacter)
+ return JavaInit_NewABCharacter(javaObject, javaObject) }
+func JavaInit_NewABCharacter(this *ABCharacter, javaSelf any) *ABCharacter {
+    
     return this
 }
 
 
 func ABCharacter_ToString(ch rune) string {
-        return fmt.Sprint(ch)
+        return JavaDesktopString(ch)
 }
 

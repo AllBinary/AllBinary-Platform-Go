@@ -47,7 +47,10 @@ type LicenseServerInitFileUtil struct {
 
 
 func NewLicenseServerInitFileUtil() *LicenseServerInitFileUtil {
-    this := &LicenseServerInitFileUtil{}
+javaObject := new(LicenseServerInitFileUtil)
+ return JavaInit_NewLicenseServerInitFileUtil(javaObject, javaObject) }
+func JavaInit_NewLicenseServerInitFileUtil(this *LicenseServerInitFileUtil, javaSelf any) *LicenseServerInitFileUtil {
+    
     return this
 }
 
@@ -58,4 +61,3 @@ func (this *LicenseServerInitFileUtil) Init() {
 
 func (this *LicenseServerInitFileUtil) Write() {
 }
-

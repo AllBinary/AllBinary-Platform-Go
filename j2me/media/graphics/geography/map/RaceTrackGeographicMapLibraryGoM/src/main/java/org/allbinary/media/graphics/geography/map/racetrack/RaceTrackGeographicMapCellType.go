@@ -56,8 +56,11 @@ func (this *RaceTrackGeographicMapCellType) initFields() {
 
 
 func NewRaceTrackGeographicMapCellType(name string, type_ int, travelCost int, reset int) *RaceTrackGeographicMapCellType {
-    this := &RaceTrackGeographicMapCellType{}
-        this.GeographicMapCellType = *NewGeographicMapCellType(type_, reset)
+javaObject := new(RaceTrackGeographicMapCellType)
+ return JavaInit_NewRaceTrackGeographicMapCellType(javaObject, javaObject, name, type_, travelCost, reset) }
+func JavaInit_NewRaceTrackGeographicMapCellType(this *RaceTrackGeographicMapCellType, javaSelf any, name string, type_ int, travelCost int, reset int) *RaceTrackGeographicMapCellType {
+    
+        JavaInit_NewGeographicMapCellType(&this.GeographicMapCellType, javaSelf, type_, reset)
         this.initFields()
         this.Name = name
         this.TravelCost = travelCost
@@ -68,4 +71,3 @@ func NewRaceTrackGeographicMapCellType(name string, type_ int, travelCost int, r
 func (this *RaceTrackGeographicMapCellType) GetTravelCost() int {
         return this.TravelCost
 }
-

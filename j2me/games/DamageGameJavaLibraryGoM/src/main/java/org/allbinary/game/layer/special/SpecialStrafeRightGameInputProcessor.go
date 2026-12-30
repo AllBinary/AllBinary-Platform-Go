@@ -49,14 +49,22 @@ type SpecialStrafeRightGameInputProcessor struct {
 
 
 func NewSpecialStrafeRightGameInputProcessor(collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer) *SpecialStrafeRightGameInputProcessor {
-    this := &SpecialStrafeRightGameInputProcessor{}
-        this.SpecialGameInputProcessor = *NewSpecialGameInputProcessor(collidableDestroyableDamageableLayer)
+collidableDestroyableDamageableLayer = JavaDesktopDynamic(collidableDestroyableDamageableLayer)
+
+javaObject := new(SpecialStrafeRightGameInputProcessor)
+ return JavaInit_NewSpecialStrafeRightGameInputProcessor(javaObject, javaObject, collidableDestroyableDamageableLayer) }
+func JavaInit_NewSpecialStrafeRightGameInputProcessor(this *SpecialStrafeRightGameInputProcessor, javaSelf any, collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer) *SpecialStrafeRightGameInputProcessor {
+collidableDestroyableDamageableLayer = JavaDesktopDynamic(collidableDestroyableDamageableLayer)
+
+    
+        JavaInit_NewSpecialGameInputProcessor(&this.SpecialGameInputProcessor, javaSelf, collidableDestroyableDamageableLayer)
     return this
 }
 
 
 // throws Exception
 func (this *SpecialStrafeRightGameInputProcessor) ProcessEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
         this.CollidableDestroyableDamageableLayer.StrafeRight()
 }
-

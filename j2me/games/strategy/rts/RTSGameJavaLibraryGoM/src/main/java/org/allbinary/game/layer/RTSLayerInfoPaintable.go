@@ -54,8 +54,11 @@ func (this *RTSLayerInfoPaintable) initFields() {
 
 
 func NewRTSLayerInfoPaintable() *RTSLayerInfoPaintable {
-    this := &RTSLayerInfoPaintable{}
-    this.InitUpdatePaintable = *NewInitUpdatePaintable()
+javaObject := new(RTSLayerInfoPaintable)
+ return JavaInit_NewRTSLayerInfoPaintable(javaObject, javaObject) }
+func JavaInit_NewRTSLayerInfoPaintable(this *RTSLayerInfoPaintable, javaSelf any) *RTSLayerInfoPaintable {
+    
+    JavaInit_NewInitUpdatePaintable(&this.InitUpdatePaintable, javaSelf)
     this.initFields()
     return this
 }
@@ -67,17 +70,22 @@ func (this *RTSLayerInfoPaintable) Update() {
 
 
 func (this *RTSLayerInfoPaintable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.InitUpdatePaintableField.Paint(graphics)
 }
 
 
 func (this *RTSLayerInfoPaintable) UpdateRTSLayerInfoInit(hudPaintable IInitUpdatePaintable) {
+hudPaintable = JavaDesktopDynamic(hudPaintable)
+
         this.InitUpdatePaintableField = hudPaintable
 }
 
 
 func (this *RTSLayerInfoPaintable) UpdateRTSLayerInfoSelection(hudPaintable ISelectionHudPaintable) {
+hudPaintable = JavaDesktopDynamic(hudPaintable)
+
         hudPaintable.UpdateSelectionInfo()
         this.InitUpdatePaintableField = hudPaintable
 }
-

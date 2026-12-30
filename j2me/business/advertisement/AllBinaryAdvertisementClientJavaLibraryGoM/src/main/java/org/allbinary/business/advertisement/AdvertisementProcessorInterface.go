@@ -59,7 +59,10 @@ func (this *AdvertisementProcessorInterface) AdvertisementProcessorInterface_() 
 
 
 func NewAdvertisementProcessorInterface() *AdvertisementProcessorInterface {
-    this := &AdvertisementProcessorInterface{}
+javaObject := new(AdvertisementProcessorInterface)
+ return JavaInit_NewAdvertisementProcessorInterface(javaObject, javaObject) }
+func JavaInit_NewAdvertisementProcessorInterface(this *AdvertisementProcessorInterface, javaSelf any) *AdvertisementProcessorInterface {
+    
     return this
 }
 
@@ -74,4 +77,3 @@ func (this *AdvertisementProcessorInterface) Start() {
 
 func (this *AdvertisementProcessorInterface) Stop() {
 }
-

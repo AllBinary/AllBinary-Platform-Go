@@ -45,16 +45,23 @@ var _ = unicode.IsDigit
 type FrameUtil struct {
 }
 
-var FrameUtil_Instance *FrameUtil = NewFrameUtil()
+var FrameUtil_Instance *FrameUtil 
 
 
 func FrameUtil_GetInstance() *FrameUtil {
-        return FrameUtil_Instance
+FrameUtil_EnsureInitialized()
+
+        return (*FrameUtil_Instance_Access())
 }
 
 
 func NewFrameUtil() *FrameUtil {
-    this := &FrameUtil{}
+javaObject := new(FrameUtil)
+ return JavaInit_NewFrameUtil(javaObject, javaObject) }
+func JavaInit_NewFrameUtil(this *FrameUtil, javaSelf any) *FrameUtil {
+FrameUtil_EnsureInitialized()
+
+    
     return this
 }
 
@@ -87,3 +94,11 @@ func (this *FrameUtil) AdjustAngleToFrameAngle(currentAngle int) int {
         return currentAngle
 }
 
+
+var FrameUtil_classInit JavaClassInit
+func FrameUtil_EnsureInitialized() {
+FrameUtil_classInit.Ensure(func() {
+FrameUtil_Instance = NewFrameUtil()
+})
+}
+func FrameUtil_Instance_Access() **FrameUtil { FrameUtil_EnsureInitialized(); return &FrameUtil_Instance }

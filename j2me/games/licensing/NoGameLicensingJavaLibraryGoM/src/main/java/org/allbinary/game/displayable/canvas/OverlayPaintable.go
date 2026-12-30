@@ -54,8 +54,11 @@ func (this *OverlayPaintable) initFields() {
 
 
 func NewOverlayPaintable() *OverlayPaintable {
-    this := &OverlayPaintable{}
-    this.InitUpdatePaintable = *NewInitUpdatePaintable()
+javaObject := new(OverlayPaintable)
+ return JavaInit_NewOverlayPaintable(javaObject, javaObject) }
+func JavaInit_NewOverlayPaintable(this *OverlayPaintable, javaSelf any) *OverlayPaintable {
+    
+    JavaInit_NewInitUpdatePaintable(&this.InitUpdatePaintable, javaSelf)
     this.initFields()
     return this
 }
@@ -79,5 +82,6 @@ func (this *OverlayPaintable) Update() {
 
 
 func (this *OverlayPaintable) Paint(graphics IGraphics) {
-}
+graphics = JavaDesktopDynamic(graphics)
 
+}

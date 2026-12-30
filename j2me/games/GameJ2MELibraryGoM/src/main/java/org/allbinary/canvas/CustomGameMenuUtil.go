@@ -47,12 +47,17 @@ type CustomGameMenuUtil struct {
 
 
 func NewCustomGameMenuUtil() *CustomGameMenuUtil {
-    this := &CustomGameMenuUtil{}
+javaObject := new(CustomGameMenuUtil)
+ return JavaInit_NewCustomGameMenuUtil(javaObject, javaObject) }
+func JavaInit_NewCustomGameMenuUtil(this *CustomGameMenuUtil, javaSelf any) *CustomGameMenuUtil {
+    
     return this
 }
 
 
 func CustomGameMenuUtil_Add(canvas IMyCanvas) {
+canvas = JavaDesktopDynamic(canvas)
+
         var gameCommandsFactory *GameCommandsFactory = GameCommandsFactory_GetInstance(); _ = gameCommandsFactory
         if AppletUtil_IsAppletLoader(canvas) {
         } else if J2MEUtil_IsHTML() {
@@ -60,4 +65,3 @@ func CustomGameMenuUtil_Add(canvas IMyCanvas) {
             canvas.AddCommand(gameCommandsFactory.EXIT_COMMAND)
         }
 }
-

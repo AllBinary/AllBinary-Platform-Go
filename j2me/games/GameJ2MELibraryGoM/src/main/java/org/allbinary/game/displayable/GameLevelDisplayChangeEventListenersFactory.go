@@ -46,25 +46,34 @@ type GameLevelDisplayChangeEventListenersFactory struct {
     List IBasicArrayList
 }
 
-var GameLevelDisplayChangeEventListenersFactory_Instance *GameLevelDisplayChangeEventListenersFactory = NewGameLevelDisplayChangeEventListenersFactory()
+var GameLevelDisplayChangeEventListenersFactory_Instance *GameLevelDisplayChangeEventListenersFactory 
 
 func (this *GameLevelDisplayChangeEventListenersFactory) initFields() {
     this.List = NewBasicArrayListD()
 }
 
 func NewGameLevelDisplayChangeEventListenersFactory() *GameLevelDisplayChangeEventListenersFactory {
-    this := &GameLevelDisplayChangeEventListenersFactory{}
+javaObject := new(GameLevelDisplayChangeEventListenersFactory)
+ return JavaInit_NewGameLevelDisplayChangeEventListenersFactory(javaObject, javaObject) }
+func JavaInit_NewGameLevelDisplayChangeEventListenersFactory(this *GameLevelDisplayChangeEventListenersFactory, javaSelf any) *GameLevelDisplayChangeEventListenersFactory {
+GameLevelDisplayChangeEventListenersFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GameLevelDisplayChangeEventListenersFactory_GetInstance() *GameLevelDisplayChangeEventListenersFactory {
-        return GameLevelDisplayChangeEventListenersFactory_Instance
+GameLevelDisplayChangeEventListenersFactory_EnsureInitialized()
+
+        return (*GameLevelDisplayChangeEventListenersFactory_Instance_Access())
 }
 
 
 func (this *GameLevelDisplayChangeEventListenersFactory) Add(displayChangeEventListener DisplayChangeEventListener) {
+displayChangeEventListener = JavaDesktopDynamic(displayChangeEventListener)
+
         this.List.Add(displayChangeEventListener)
         DisplayChangeEventHandler_GetInstance().AddListenerInterface(displayChangeEventListener)
 }
@@ -80,3 +89,10 @@ func (this *GameLevelDisplayChangeEventListenersFactory) Clear() {
         this.List.Clear()
 }
 
+var GameLevelDisplayChangeEventListenersFactory_classInit JavaClassInit
+func GameLevelDisplayChangeEventListenersFactory_EnsureInitialized() {
+GameLevelDisplayChangeEventListenersFactory_classInit.Ensure(func() {
+GameLevelDisplayChangeEventListenersFactory_Instance = NewGameLevelDisplayChangeEventListenersFactory()
+})
+}
+func GameLevelDisplayChangeEventListenersFactory_Instance_Access() **GameLevelDisplayChangeEventListenersFactory { GameLevelDisplayChangeEventListenersFactory_EnsureInitialized(); return &GameLevelDisplayChangeEventListenersFactory_Instance }

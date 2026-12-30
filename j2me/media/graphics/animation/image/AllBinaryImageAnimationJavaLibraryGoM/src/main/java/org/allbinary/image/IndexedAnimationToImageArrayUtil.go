@@ -47,13 +47,18 @@ type IndexedAnimationToImageArrayUtil struct {
 
 
 func NewIndexedAnimationToImageArrayUtil() *IndexedAnimationToImageArrayUtil {
-    this := &IndexedAnimationToImageArrayUtil{}
+javaObject := new(IndexedAnimationToImageArrayUtil)
+ return JavaInit_NewIndexedAnimationToImageArrayUtil(javaObject, javaObject) }
+func JavaInit_NewIndexedAnimationToImageArrayUtil(this *IndexedAnimationToImageArrayUtil, javaSelf any) *IndexedAnimationToImageArrayUtil {
+    
     return this
 }
 
 
 // throws Exception
 func IndexedAnimationToImageArrayUtil_GetInstance(width int, height int, sequentialAnimationInterface IIndexedAnimation) []IImage {
+sequentialAnimationInterface = JavaDesktopDynamic(sequentialAnimationInterface)
+
         var size int = sequentialAnimationInterface.GetAnimationSize(); _ = size
         var imageArray []IImage = make([]IImage, size); _ = imageArray
         for index := int(0); index < size; index++ {
@@ -62,4 +67,3 @@ func IndexedAnimationToImageArrayUtil_GetInstance(width int, height int, sequent
         }
         return imageArray
 }
-

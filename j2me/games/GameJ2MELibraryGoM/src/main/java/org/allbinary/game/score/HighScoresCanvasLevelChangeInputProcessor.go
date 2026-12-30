@@ -58,20 +58,25 @@ func (this *HighScoresCanvasLevelChangeInputProcessor) initFields() {
     this.DisplayInfoSingleton = DisplayInfoSingleton_GetInstance()
     this.INSTRUCTIONS = "(Right = Next Track, Left = Previous Track)"
     this.MyFontProcessor = NewUpdateMyFontProcessor(this)
-    this.Anchor = Anchor_TOP_LEFT
+    this.Anchor = (*Anchor_TOP_LEFT_Access())
     this.FontHeight = 0
 }
 
 
 func NewHighScoresCanvasLevelChangeInputProcessor(highScoresCanvas *HighScoresCanvas) *HighScoresCanvasLevelChangeInputProcessor {
-    this := &HighScoresCanvasLevelChangeInputProcessor{}
-        this.HighScoresCanvasInputProcessor = *NewHighScoresCanvasInputProcessor(highScoresCanvas)
+javaObject := new(HighScoresCanvasLevelChangeInputProcessor)
+ return JavaInit_NewHighScoresCanvasLevelChangeInputProcessor(javaObject, javaObject, highScoresCanvas) }
+func JavaInit_NewHighScoresCanvasLevelChangeInputProcessor(this *HighScoresCanvasLevelChangeInputProcessor, javaSelf any, highScoresCanvas *HighScoresCanvas) *HighScoresCanvasLevelChangeInputProcessor {
+    
+        JavaInit_NewHighScoresCanvasInputProcessor(&this.HighScoresCanvasInputProcessor, javaSelf, highScoresCanvas)
         this.initFields()
     return this
 }
 
 
 func (this *HighScoresCanvasLevelChangeInputProcessor) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var font IFont = graphics.GetFont(); _ = font
         this.FontHeight = font.GetHeight()
         this.MyFontProcessor = MyFontProcessor_GetInstance()
@@ -88,28 +93,30 @@ func (this *HighScoresCanvasLevelChangeInputProcessor) Close() {
 }
 
 
-// synchronized
 func (this *HighScoresCanvasLevelChangeInputProcessor) Update() {
-        var list IBasicArrayList = this.GetGameKeyEventList(); _ = list
-        var size int = list.Size(); _ = size
-        for index := int(0); index < size; index++ {
-            var anyType any = list.BasicArrayList_().ObjectArray[index]; _ = anyType
-            var key int = GameKeyEventUtil_GetKey(anyType); _ = key
-            if key == Canvas_RIGHT {
-                this.GetHighScoresCanvas().GetGameInfo().NextGameLevel()
-            } else if key == Canvas_LEFT {
-                this.GetHighScoresCanvas().GetGameInfo().PreviousGameLevel()
+        { // synchronized (this.LockObject)
+            var list IBasicArrayList = this.GetGameKeyEventList(); _ = list
+            var size int = list.Size(); _ = size
+            for index := int(0); index < size; index++ {
+                var anyType any = list.BasicArrayList_().ObjectArray[index]; _ = anyType
+                var key int = GameKeyEventUtil_GetKey(anyType); _ = key
+                if key == Canvas_RIGHT {
+                    this.GetHighScoresCanvas().GetGameInfo().NextGameLevel()
+                } else if key == Canvas_LEFT {
+                    this.GetHighScoresCanvas().GetGameInfo().PreviousGameLevel()
+                }
+                this.GetHighScoresCanvas().ExecuteUpdate()
             }
-            this.GetHighScoresCanvas().ExecuteUpdate()
+            list.Clear()
         }
-        list.Clear()
 }
 
 
 func (this *HighScoresCanvasLevelChangeInputProcessor) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
         var width int = this.DisplayInfoSingleton.GetLastWidth(); _ = width
         var topScoresWidth int = (graphics.GetFont().StringWidth(this.INSTRUCTIONS) >> 1); _ = topScoresWidth
         graphics.DrawString(this.INSTRUCTIONS, (width >> 1) - topScoresWidth, this.FontHeight * 2, this.Anchor)
 }
-

@@ -14,7 +14,8 @@
  */
 // Generated Code Do Not Modify
 
-package allbinary
+package ag
+// GoLazyPackageConverter: moved to the ag Go package (uses ag classes)
 
 import (
     "errors"
@@ -28,6 +29,7 @@ import (
     "strings"
     "time"
     "unicode"
+    . "org/allbinary"
 )
 
 var _ = errors.New
@@ -41,6 +43,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
+var _ = Java_Equals
 
 type UpgradableWideRTSLayerPaintable struct {
     RTSLayerCompositePaintable
@@ -54,20 +57,27 @@ func (this *UpgradableWideRTSLayerPaintable) initFields() {
 
 
 func NewUpgradableWideRTSLayerPaintable(upgradableRTSLayerHudPaintable *UpgradableRTSLayerHudPaintable) *UpgradableWideRTSLayerPaintable {
-    this := &UpgradableWideRTSLayerPaintable{}
-        this.RTSLayerCompositePaintable = *NewRTSLayerCompositePaintable(upgradableRTSLayerHudPaintable)
+javaObject := new(UpgradableWideRTSLayerPaintable)
+ return JavaInit_NewUpgradableWideRTSLayerPaintable(javaObject, javaObject, upgradableRTSLayerHudPaintable) }
+func JavaInit_NewUpgradableWideRTSLayerPaintable(this *UpgradableWideRTSLayerPaintable, javaSelf any, upgradableRTSLayerHudPaintable *UpgradableRTSLayerHudPaintable) *UpgradableWideRTSLayerPaintable {
+    
+        JavaInit_NewRTSLayerCompositePaintable(&this.RTSLayerCompositePaintable, javaSelf, upgradableRTSLayerHudPaintable)
         this.initFields()
     return this
 }
 
 
 func (this *UpgradableWideRTSLayerPaintable) Update(rtsLayer IRTSLayer) {
+rtsLayer = JavaDesktopDynamic(rtsLayer)
+
         this.RTSLayerCompositePaintable.Update(rtsLayer)
-        this.SetCost(fmt.Sprint(NewStringMaker().Append(this.GetUpgradeCost()).Append(CommonSeps_GetInstance().SPACE).Append(this.GetDownGradeCost())))
+        this.SetCost(JavaDesktopString(NewStringMaker().Append(this.GetUpgradeCost()).Append(CommonSeps_GetInstance().SPACE).Append(this.GetDownGradeCost())))
 }
 
 
 func (this *UpgradableWideRTSLayerPaintable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         graphics.DrawString(this.GetCost(), this.UpgradableRTSLayerHudPaintable.TextX, this.UpgradableRTSLayerHudPaintable.CostY, 0)
 }
 
@@ -80,4 +90,3 @@ func (this *UpgradableWideRTSLayerPaintable) SetCost(cost string) {
 func (this *UpgradableWideRTSLayerPaintable) GetCost() string {
         return this.Cost
 }
-

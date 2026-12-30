@@ -49,13 +49,22 @@ type UniformLightColorOpenGLProcessor struct {
 
 
 func NewUniformLightColorOpenGLProcessor(shaderComposite IShaderComposite, handleIndex int) *UniformLightColorOpenGLProcessor {
-    this := &UniformLightColorOpenGLProcessor{}
-    this.OpenGLObject3dProcessor = *NewOpenGLObject3dProcessor()
+shaderComposite = JavaDesktopDynamic(shaderComposite)
+
+javaObject := new(UniformLightColorOpenGLProcessor)
+ return JavaInit_NewUniformLightColorOpenGLProcessor(javaObject, javaObject, shaderComposite, handleIndex) }
+func JavaInit_NewUniformLightColorOpenGLProcessor(this *UniformLightColorOpenGLProcessor, javaSelf any, shaderComposite IShaderComposite, handleIndex int) *UniformLightColorOpenGLProcessor {
+shaderComposite = JavaDesktopDynamic(shaderComposite)
+
+    
+    JavaInit_NewOpenGLObject3dProcessor(&this.OpenGLObject3dProcessor, javaSelf)
     return this
 }
 
 
 func (this *UniformLightColorOpenGLProcessor) Process_1(gl GL10, unused any) {
+gl = JavaDesktopDynamic(gl)
+
 }
 
 // Java overloads of UniformLightColorOpenGLProcessor.process

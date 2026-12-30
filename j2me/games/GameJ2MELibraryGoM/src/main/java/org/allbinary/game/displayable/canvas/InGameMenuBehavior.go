@@ -46,50 +46,76 @@ type InGameMenuBehavior struct {
     BaseMenuBehavior
 }
 
-var InGameMenuBehavior_InstanceC *InGameMenuBehavior = NewInGameMenuBehavior()
+var InGameMenuBehavior_InstanceC *InGameMenuBehavior 
 
 func NewInGameMenuBehavior() *InGameMenuBehavior {
-    this := &InGameMenuBehavior{}
-    this.BaseMenuBehavior = *NewBaseMenuBehavior()
+javaObject := new(InGameMenuBehavior)
+ return JavaInit_NewInGameMenuBehavior(javaObject, javaObject) }
+func JavaInit_NewInGameMenuBehavior(this *InGameMenuBehavior, javaSelf any) *InGameMenuBehavior {
+InGameMenuBehavior_EnsureInitialized()
+
+    
+    JavaInit_NewBaseMenuBehavior(&this.BaseMenuBehavior, javaSelf)
     return this
 }
 
 
 func InGameMenuBehavior_GetInstance() *InGameMenuBehavior {
-        return InGameMenuBehavior_InstanceC
+InGameMenuBehavior_EnsureInitialized()
+
+        return (*InGameMenuBehavior_InstanceC_Access())
 }
 
 
 // throws Exception
 func (this *InGameMenuBehavior) OnDisplayChangeEvent(allBinaryGameCanvas IAllBinaryGameCanvas, displayChangeEvent *DisplayChangeEvent) {
+allBinaryGameCanvas = JavaDesktopDynamic(allBinaryGameCanvas)
+
         allBinaryGameCanvas.UpdateMenuFromEvent(displayChangeEvent)
 }
 
 
 func (this *InGameMenuBehavior) InitSpecialPaint(allBinaryGameCanvas IAllBinaryGameCanvas) {
+allBinaryGameCanvas = JavaDesktopDynamic(allBinaryGameCanvas)
+
         allBinaryGameCanvas.SetNonBotPaintableP(NewGameCanvasNonBotPaintable(allBinaryGameCanvas))
 }
 
 
 // throws Exception
 func (this *InGameMenuBehavior) InitMenu(allBinaryGameCanvas IAllBinaryGameCanvas) {
+allBinaryGameCanvas = JavaDesktopDynamic(allBinaryGameCanvas)
+
         allBinaryGameCanvas.InitMenu2()
 }
 
 
 // throws Exception
 func (this *InGameMenuBehavior) UpdateMenu(allBinaryGameCanvas IAllBinaryGameCanvas) {
+allBinaryGameCanvas = JavaDesktopDynamic(allBinaryGameCanvas)
+
         allBinaryGameCanvas.InitMenu2()
 }
 
 
 // throws Exception
 func (this *InGameMenuBehavior) PopupMenu(allBinaryGameCanvas IAllBinaryGameCanvas) {
+allBinaryGameCanvas = JavaDesktopDynamic(allBinaryGameCanvas)
+
         allBinaryGameCanvas.PopupMenu2()
 }
 
 
 func (this *InGameMenuBehavior) CloseMenu(allBinaryGameCanvas IAllBinaryGameCanvas) {
+allBinaryGameCanvas = JavaDesktopDynamic(allBinaryGameCanvas)
+
         allBinaryGameCanvas.CloseMenu2()
 }
 
+var InGameMenuBehavior_classInit JavaClassInit
+func InGameMenuBehavior_EnsureInitialized() {
+InGameMenuBehavior_classInit.Ensure(func() {
+InGameMenuBehavior_InstanceC = NewInGameMenuBehavior()
+})
+}
+func InGameMenuBehavior_InstanceC_Access() **InGameMenuBehavior { InGameMenuBehavior_EnsureInitialized(); return &InGameMenuBehavior_InstanceC }

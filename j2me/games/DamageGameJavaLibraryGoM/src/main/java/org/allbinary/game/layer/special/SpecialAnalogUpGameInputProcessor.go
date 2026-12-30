@@ -49,14 +49,22 @@ type SpecialAnalogUpGameInputProcessor struct {
 
 
 func NewSpecialAnalogUpGameInputProcessor(collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer) *SpecialAnalogUpGameInputProcessor {
-    this := &SpecialAnalogUpGameInputProcessor{}
-        this.SpecialGameInputProcessor = *NewSpecialGameInputProcessor(collidableDestroyableDamageableLayer)
+collidableDestroyableDamageableLayer = JavaDesktopDynamic(collidableDestroyableDamageableLayer)
+
+javaObject := new(SpecialAnalogUpGameInputProcessor)
+ return JavaInit_NewSpecialAnalogUpGameInputProcessor(javaObject, javaObject, collidableDestroyableDamageableLayer) }
+func JavaInit_NewSpecialAnalogUpGameInputProcessor(this *SpecialAnalogUpGameInputProcessor, javaSelf any, collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer) *SpecialAnalogUpGameInputProcessor {
+collidableDestroyableDamageableLayer = JavaDesktopDynamic(collidableDestroyableDamageableLayer)
+
+    
+        JavaInit_NewSpecialGameInputProcessor(&this.SpecialGameInputProcessor, javaSelf, collidableDestroyableDamageableLayer)
     return this
 }
 
 
 // throws Exception
 func (this *SpecialAnalogUpGameInputProcessor) ProcessAnalog(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent, yAnalogValue int) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
         this.CollidableDestroyableDamageableLayer.UpAnalog(yAnalogValue)
 }
-

@@ -55,7 +55,10 @@ func (this *ResourceLoadingLevel) initFields() {
 
 
 func NewResourceLoadingLevel(name string, level int) *ResourceLoadingLevel {
-    this := &ResourceLoadingLevel{}
+javaObject := new(ResourceLoadingLevel)
+ return JavaInit_NewResourceLoadingLevel(javaObject, javaObject, name, level) }
+func JavaInit_NewResourceLoadingLevel(this *ResourceLoadingLevel, javaSelf any, name string, level int) *ResourceLoadingLevel {
+    
     this.initFields()
         this.Name = name
         this.Level = level

@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GameFeature struct {
+javaDesktopSelf any
+
     Feature
 }
 
@@ -59,8 +61,15 @@ func (this *GameFeature) GameFeature_() *GameFeature {
 
 
 func NewGameFeature(name string) *GameFeature {
-    this := &GameFeature{}
-        this.Feature = *NewFeature(name)
+javaObject := new(GameFeature)
+ return JavaInit_NewGameFeature(javaObject, javaObject, name) }
+func JavaInit_NewGameFeature(this *GameFeature, javaSelf any, name string) *GameFeature {
+this.javaDesktopSelf = javaSelf
+
+    
+        JavaInit_NewFeature(&this.Feature, javaSelf, name)
     return this
 }
 
+func (this *GameFeature) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GameFeature) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -97,7 +97,7 @@ type CommonStrings struct {
     SIZE string
 }
 
-var CommonStrings_Instance *CommonStrings = NewCommonStrings()
+var CommonStrings_Instance *CommonStrings 
 
 func (this *CommonStrings) initFields() {
     this.EMPTY = "Empty"
@@ -155,13 +155,28 @@ func (this *CommonStrings) initFields() {
 }
 
 func NewCommonStrings() *CommonStrings {
-    this := &CommonStrings{}
+javaObject := new(CommonStrings)
+ return JavaInit_NewCommonStrings(javaObject, javaObject) }
+func JavaInit_NewCommonStrings(this *CommonStrings, javaSelf any) *CommonStrings {
+CommonStrings_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func CommonStrings_GetInstance() *CommonStrings {
-        return CommonStrings_Instance
+CommonStrings_EnsureInitialized()
+
+        return (*CommonStrings_Instance_Access())
 }
 
+
+var CommonStrings_classInit JavaClassInit
+func CommonStrings_EnsureInitialized() {
+CommonStrings_classInit.Ensure(func() {
+CommonStrings_Instance = NewCommonStrings()
+})
+}
+func CommonStrings_Instance_Access() **CommonStrings { CommonStrings_EnsureInitialized(); return &CommonStrings_Instance }

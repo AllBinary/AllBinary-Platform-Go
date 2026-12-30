@@ -75,13 +75,32 @@ func (this *ImageCaptionIndexedAnimationFactory) initFields() {
     
     
     
-    this.ScaleProperties = ScaleProperties_Instance
+    this.ScaleProperties = (*ScaleProperties_Instance_Access())
     
 }
 
 
 func NewImageCaptionIndexedAnimationFactory(captionImage IImage, spriteMovieImage IImage, soundInterface ISound, frameWidth int, frameHeight int, captionDx int, captionDy int, dx int, dy int, time int, animationBehaviorFactory IAnimationBehaviorFactory) *ImageCaptionIndexedAnimationFactory {
-    this := &ImageCaptionIndexedAnimationFactory{}
+captionImage = JavaDesktopDynamic(captionImage)
+
+spriteMovieImage = JavaDesktopDynamic(spriteMovieImage)
+
+soundInterface = JavaDesktopDynamic(soundInterface)
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+javaObject := new(ImageCaptionIndexedAnimationFactory)
+ return JavaInit_NewImageCaptionIndexedAnimationFactory(javaObject, javaObject, captionImage, spriteMovieImage, soundInterface, frameWidth, frameHeight, captionDx, captionDy, dx, dy, time, animationBehaviorFactory) }
+func JavaInit_NewImageCaptionIndexedAnimationFactory(this *ImageCaptionIndexedAnimationFactory, javaSelf any, captionImage IImage, spriteMovieImage IImage, soundInterface ISound, frameWidth int, frameHeight int, captionDx int, captionDy int, dx int, dy int, time int, animationBehaviorFactory IAnimationBehaviorFactory) *ImageCaptionIndexedAnimationFactory {
+captionImage = JavaDesktopDynamic(captionImage)
+
+spriteMovieImage = JavaDesktopDynamic(spriteMovieImage)
+
+soundInterface = JavaDesktopDynamic(soundInterface)
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+    
     this.initFields()
         if animationBehaviorFactory == AnimationBehaviorFactory_GetInstance() {
             ForcedLogUtil_Log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", this)
@@ -109,7 +128,7 @@ func (this *ImageCaptionIndexedAnimationFactory) GetInstance(instanceId int) IAn
         var movieIndexedAnimationInterface IIndexedAnimation = NewSpriteIndexedAnimation(sprite, this.SpriteMovieImage, BasicColorUtil_GetInstance().ZERO_ARRAY, this.AnimationBehaviorFactory.GetOrCreateInstance()); _ = movieIndexedAnimationInterface
         var player Player = this.SoundInterface.GetPlayerP(); _ = player
         if player == nil {
-            panic(errors.New(fmt.Sprint("Sound Was not Initialized")))
+            panic(errors.New(JavaDesktopString("Sound Was not Initialized")))
         }
         return NewCaptionIndexedAnimation(animationInterface, movieIndexedAnimationInterface, player, this.CaptionDx, this.CaptionDy, this.Dx, this.Dy, this.Time, this.AnimationBehaviorFactory.GetOrCreateInstance())
 }
@@ -118,4 +137,3 @@ func (this *ImageCaptionIndexedAnimationFactory) GetInstance(instanceId int) IAn
 func (this *ImageCaptionIndexedAnimationFactory) SetInitialScale(scaleProperties *ScaleProperties) {
         this.ScaleProperties = scaleProperties
 }
-

@@ -63,7 +63,10 @@ func (this *TouchButtonLocationHelper) initFields() {
 
 
 func NewTouchButtonLocationHelper() *TouchButtonLocationHelper {
-    this := &TouchButtonLocationHelper{}
+javaObject := new(TouchButtonLocationHelper)
+ return JavaInit_NewTouchButtonLocationHelper(javaObject, javaObject) }
+func JavaInit_NewTouchButtonLocationHelper(this *TouchButtonLocationHelper, javaSelf any) *TouchButtonLocationHelper {
+    
     this.initFields()
         var buttonSize int = CommonButtons_GetInstance().STANDARD_BUTTON_SIZE; _ = buttonSize
         var displayInfo *DisplayInfoSingleton = DisplayInfoSingleton_GetInstance(); _ = displayInfo
@@ -121,7 +124,7 @@ func (this *TouchButtonLocationHelper) ToString() string {
         stringBuffer.Appendint(this.ColumnsRemainderHalf)
         stringBuffer.Append(" rowsRemainderHalf: ")
         stringBuffer.Appendint(this.RowsRemainderHalf)
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *TouchButtonLocationHelper) String() string {

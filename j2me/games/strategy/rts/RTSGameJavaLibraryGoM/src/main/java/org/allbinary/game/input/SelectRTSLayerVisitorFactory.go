@@ -14,7 +14,8 @@
  */
 // Generated Code Do Not Modify
 
-package allbinary
+package ag
+// GoLazyPackageConverter: moved to the ag Go package (uses ag classes)
 
 import (
     "errors"
@@ -28,6 +29,7 @@ import (
     "strings"
     "time"
     "unicode"
+    . "org/allbinary"
 )
 
 var _ = errors.New
@@ -41,22 +43,30 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
+var _ = Java_Equals
 
 type SelectRTSLayerVisitorFactory struct {
 }
 
 // Implements SelectRTSLayerVisitorFactoryInterface
 
-var SelectRTSLayerVisitorFactory_Instance *SelectRTSLayerVisitorFactory = NewSelectRTSLayerVisitorFactory()
+var SelectRTSLayerVisitorFactory_Instance *SelectRTSLayerVisitorFactory 
 
 
 func SelectRTSLayerVisitorFactory_GetInstance() *SelectRTSLayerVisitorFactory {
-        return SelectRTSLayerVisitorFactory_Instance
+SelectRTSLayerVisitorFactory_EnsureInitialized()
+
+        return (*SelectRTSLayerVisitorFactory_Instance_Access())
 }
 
 
 func NewSelectRTSLayerVisitorFactory() *SelectRTSLayerVisitorFactory {
-    this := &SelectRTSLayerVisitorFactory{}
+javaObject := new(SelectRTSLayerVisitorFactory)
+ return JavaInit_NewSelectRTSLayerVisitorFactory(javaObject, javaObject) }
+func JavaInit_NewSelectRTSLayerVisitorFactory(this *SelectRTSLayerVisitorFactory, javaSelf any) *SelectRTSLayerVisitorFactory {
+SelectRTSLayerVisitorFactory_EnsureInitialized()
+
+    
     return this
 }
 
@@ -65,3 +75,10 @@ func (this *SelectRTSLayerVisitorFactory) Create(selectedRTSLayersPlayerGameInpu
         return NewSelectRTSLayerVisitor()
 }
 
+var SelectRTSLayerVisitorFactory_classInit JavaClassInit
+func SelectRTSLayerVisitorFactory_EnsureInitialized() {
+SelectRTSLayerVisitorFactory_classInit.Ensure(func() {
+SelectRTSLayerVisitorFactory_Instance = NewSelectRTSLayerVisitorFactory()
+})
+}
+func SelectRTSLayerVisitorFactory_Instance_Access() **SelectRTSLayerVisitorFactory { SelectRTSLayerVisitorFactory_EnsureInitialized(); return &SelectRTSLayerVisitorFactory_Instance }

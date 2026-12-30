@@ -51,7 +51,7 @@ type SoundStrings struct {
     CLOSING_SOUND string
 }
 
-var SoundStrings_Instance *SoundStrings = NewSoundStrings()
+var SoundStrings_Instance *SoundStrings 
 
 func (this *SoundStrings) initFields() {
     this.STOP_ALL = "stopAll"
@@ -63,13 +63,28 @@ func (this *SoundStrings) initFields() {
 }
 
 func NewSoundStrings() *SoundStrings {
-    this := &SoundStrings{}
+javaObject := new(SoundStrings)
+ return JavaInit_NewSoundStrings(javaObject, javaObject) }
+func JavaInit_NewSoundStrings(this *SoundStrings, javaSelf any) *SoundStrings {
+SoundStrings_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func SoundStrings_GetInstance() *SoundStrings {
-        return SoundStrings_Instance
+SoundStrings_EnsureInitialized()
+
+        return (*SoundStrings_Instance_Access())
 }
 
+
+var SoundStrings_classInit JavaClassInit
+func SoundStrings_EnsureInitialized() {
+SoundStrings_classInit.Ensure(func() {
+SoundStrings_Instance = NewSoundStrings()
+})
+}
+func SoundStrings_Instance_Access() **SoundStrings { SoundStrings_EnsureInitialized(); return &SoundStrings_Instance }

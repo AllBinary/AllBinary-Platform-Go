@@ -46,4 +46,3 @@ type ArtificialIntelligenceFactoryInterface interface {
     GetInstance(anyType any) IArtificialIntelligence
 }
 
-

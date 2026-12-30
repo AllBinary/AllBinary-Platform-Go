@@ -46,4 +46,3 @@ type HealthListenerInterface interface {
     OnHealthChange()
 }
 
-

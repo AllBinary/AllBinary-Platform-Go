@@ -47,7 +47,7 @@ type PathFindingNodeCostInfoData struct {
     MAX_NODE_COST int
 }
 
-var PathFindingNodeCostInfoData_Instance *PathFindingNodeCostInfoData = NewPathFindingNodeCostInfoData()
+var PathFindingNodeCostInfoData_Instance *PathFindingNodeCostInfoData 
 
 func (this *PathFindingNodeCostInfoData) initFields() {
     this.MAX_TOTAL_COST = Integer_MAX_VALUE
@@ -56,13 +56,27 @@ func (this *PathFindingNodeCostInfoData) initFields() {
 
 
 func PathFindingNodeCostInfoData_GetInstance() *PathFindingNodeCostInfoData {
-        return PathFindingNodeCostInfoData_Instance
+PathFindingNodeCostInfoData_EnsureInitialized()
+
+        return (*PathFindingNodeCostInfoData_Instance_Access())
 }
 
 
 func NewPathFindingNodeCostInfoData() *PathFindingNodeCostInfoData {
-    this := &PathFindingNodeCostInfoData{}
+javaObject := new(PathFindingNodeCostInfoData)
+ return JavaInit_NewPathFindingNodeCostInfoData(javaObject, javaObject) }
+func JavaInit_NewPathFindingNodeCostInfoData(this *PathFindingNodeCostInfoData, javaSelf any) *PathFindingNodeCostInfoData {
+PathFindingNodeCostInfoData_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
+var PathFindingNodeCostInfoData_classInit JavaClassInit
+func PathFindingNodeCostInfoData_EnsureInitialized() {
+PathFindingNodeCostInfoData_classInit.Ensure(func() {
+PathFindingNodeCostInfoData_Instance = NewPathFindingNodeCostInfoData()
+})
+}
+func PathFindingNodeCostInfoData_Instance_Access() **PathFindingNodeCostInfoData { PathFindingNodeCostInfoData_EnsureInitialized(); return &PathFindingNodeCostInfoData_Instance }

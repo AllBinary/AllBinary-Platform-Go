@@ -70,7 +70,7 @@ func (this *WaypointBase) WaypointBase_() *WaypointBase {
     return this
 }
 
-var WaypointBase_NULL_WAYPOINT_BASE IWaypointBase = NewWaypointBase(NoSound_GetInstance())
+var WaypointBase_NULL_WAYPOINT_BASE IWaypointBase 
 
 func (this *WaypointBase) initFields() {
     this.ConnectedWaypointList = NewBasicArrayListD()
@@ -80,7 +80,16 @@ func (this *WaypointBase) initFields() {
 
 
 func NewWaypointBase(sound ISound) *WaypointBase {
-    this := &WaypointBase{}
+sound = JavaDesktopDynamic(sound)
+
+javaObject := new(WaypointBase)
+ return JavaInit_NewWaypointBase(javaObject, javaObject, sound) }
+func JavaInit_NewWaypointBase(this *WaypointBase, javaSelf any, sound ISound) *WaypointBase {
+sound = JavaDesktopDynamic(sound)
+
+WaypointBase_EnsureInitialized()
+
+    
     this.initFields()
         this.Sound = sound
     return this
@@ -94,6 +103,8 @@ func (this *WaypointBase) GetSound() ISound {
 
 // throws Exception
 func (this *WaypointBase) SetAllBinaryGameLayerManager(allBinaryGameLayerManager IAllBinaryGameLayerManager) {
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
         this.AllBinaryGameLayerManagerP = allBinaryGameLayerManager
 }
 
@@ -104,36 +115,48 @@ func (this *WaypointBase) GetConnectedWaypointList() IBasicArrayList {
 
 
 func (this *WaypointBase) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         ForcedLogUtil_Log(EventStrings_GetInstance().PERFORMANCE_MESSAGE, this)
 }
 
 
 // throws Exception
 func (this *WaypointBase) GetPathFindingInfo(geographicMapCellPosition IGeographicMapCellPosition) *PathFindingInfo {
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
         panic(errors.New(fmt.Sprint()))
 }
 
 
 // throws Exception
 func (this *WaypointBase) GetPathsList(geographicMapCellPosition IGeographicMapCellPosition, pathFindingInfo *PathFindingInfo, multipassState *MultipassState) IBasicArrayList {
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
         panic(errors.New(fmt.Sprint()))
 }
 
 
 // throws Exception
 func (this *WaypointBase) GetPathsListRunnable(geographicMapCellPosition IGeographicMapCellPosition) IBasicArrayList {
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
         panic(errors.New(fmt.Sprint()))
 }
 
 
 // throws Exception
 func (this *WaypointBase) GetPathsListFromCacheOnly(geographicMapCellPosition IGeographicMapCellPosition) IBasicArrayList {
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
         panic(errors.New(fmt.Sprint()))
 }
 
 
 // throws Exception
 func (this *WaypointBase) Visit(unitLayer PathFindingLayerInterface) {
+unitLayer = JavaDesktopDynamic(unitLayer)
+
 }
 
 
@@ -145,3 +168,10 @@ func (this *WaypointBase) GetType() int {
         return 0
 }
 
+var WaypointBase_classInit JavaClassInit
+func WaypointBase_EnsureInitialized() {
+WaypointBase_classInit.Ensure(func() {
+WaypointBase_NULL_WAYPOINT_BASE = NewWaypointBase(NoSound_GetInstance())
+})
+}
+func WaypointBase_NULL_WAYPOINT_BASE_Access() *IWaypointBase { WaypointBase_EnsureInitialized(); return &WaypointBase_NULL_WAYPOINT_BASE }

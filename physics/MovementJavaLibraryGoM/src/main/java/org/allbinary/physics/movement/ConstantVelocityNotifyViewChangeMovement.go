@@ -58,10 +58,13 @@ func (this *ConstantVelocityNotifyViewChangeMovement) initFields() {
 
 
 func NewConstantVelocityNotifyViewChangeMovement() *ConstantVelocityNotifyViewChangeMovement {
-    this := &ConstantVelocityNotifyViewChangeMovement{}
-    this.Movement = *NewMovement()
+javaObject := new(ConstantVelocityNotifyViewChangeMovement)
+ return JavaInit_NewConstantVelocityNotifyViewChangeMovement(javaObject, javaObject) }
+func JavaInit_NewConstantVelocityNotifyViewChangeMovement(this *ConstantVelocityNotifyViewChangeMovement, javaSelf any) *ConstantVelocityNotifyViewChangeMovement {
+    
+    JavaInit_NewMovement(&this.Movement, javaSelf)
     this.initFields()
-        this.SpeedBasicDecimal = BasicDecimal_ZERO_BIGDECIMAL
+        this.SpeedBasicDecimal = (*BasicDecimal_ZERO_BIGDECIMAL_Access())
         this.BasicVelocityProperties = NewBasicVelocityProperties()
     return this
 }
@@ -75,6 +78,8 @@ func (this *ConstantVelocityNotifyViewChangeMovement) Init(speedBasicDecimal *Ba
 
 
 func (this *ConstantVelocityNotifyViewChangeMovement) MoveOutsideRadius(layer IAllBinaryLayer, radius int64, angle int, otherAngle int) {
+layer = JavaDesktopDynamic(layer)
+
         var scaleFactorValue int = this.SpeedBasicDecimal.GetScaledFactorValue(); _ = scaleFactorValue
         var xVector int = int((this.AxisMathVectorUtil.CalculateX(radius, angle) / int64(scaleFactorValue))); _ = xVector
         var yVector int = int((this.AxisMathVectorUtil.CalculateY(radius, angle) / int64(scaleFactorValue))); _ = yVector
@@ -85,6 +90,8 @@ func (this *ConstantVelocityNotifyViewChangeMovement) MoveOutsideRadius(layer IA
 
 // throws Exception
 func (this *ConstantVelocityNotifyViewChangeMovement) Process(layer IAllBinaryGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         var x int = this.BasicVelocityProperties.GetVelocityXBasicDecimalP().GetScaled(); _ = x
         var y int = this.BasicVelocityProperties.GetVelocityYBasicDecimalP().GetScaled(); _ = y
         var z int = this.BasicVelocityProperties.GetVelocityZBasicDecimalP().GetScaled(); _ = z
@@ -98,4 +105,3 @@ func (this *ConstantVelocityNotifyViewChangeMovement) Process(layer IAllBinaryGa
 func (this *ConstantVelocityNotifyViewChangeMovement) Stop() {
         this.BasicVelocityProperties.Zero()
 }
-

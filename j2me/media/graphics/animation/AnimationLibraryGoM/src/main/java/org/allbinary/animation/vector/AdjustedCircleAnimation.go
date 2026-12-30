@@ -70,8 +70,11 @@ func AdjustedCircleAnimation_CreateW(width int, height int, innerWidth int, basi
 
 
 func NewAdjustedCircleAnimation(width int, height int, basicColor *BasicColor) *AdjustedCircleAnimation {
-    this := &AdjustedCircleAnimation{}
-        this.CircleAnimation = *NewCircleAnimation(width, height, basicColor)
+javaObject := new(AdjustedCircleAnimation)
+ return JavaInit_NewAdjustedCircleAnimation(javaObject, javaObject, width, height, basicColor) }
+func JavaInit_NewAdjustedCircleAnimation(this *AdjustedCircleAnimation, javaSelf any, width int, height int, basicColor *BasicColor) *AdjustedCircleAnimation {
+    
+        JavaInit_NewCircleAnimation(&this.CircleAnimation, javaSelf, width, height, basicColor)
         this.initFields()
     return this
 }
@@ -96,6 +99,8 @@ func (this *AdjustedCircleAnimation) Init(innerWidth int) {
 
 
 func (this *AdjustedCircleAnimation) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.BasicSetColorUtil.SetBasicColorP3(graphics, this.GetBasicColorP(), this.GetColor())
         graphics.DrawArc(x + this.XAdjustment, y + this.YAdjustment, this.Width, this.Height, 0, this.TOTAL_ANGLE)
 }

@@ -53,7 +53,10 @@ func (this *GameState) initFields() {
 
 
 func NewGameState(name string, state int) *GameState {
-    this := &GameState{}
+javaObject := new(GameState)
+ return JavaInit_NewGameState(javaObject, javaObject, name, state) }
+func JavaInit_NewGameState(this *GameState, javaSelf any, name string, state int) *GameState {
+    
     this.initFields()
         this.Name = name
     return this
@@ -67,4 +70,3 @@ func (this *GameState) ToString() string {
 func (this *GameState) String() string {
     return this.ToString()
 }
-

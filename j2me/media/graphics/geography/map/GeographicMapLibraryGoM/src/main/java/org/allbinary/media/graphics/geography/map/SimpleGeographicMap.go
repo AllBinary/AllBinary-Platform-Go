@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type SimpleGeographicMap struct {
+javaDesktopSelf any
+
     CommonStrings *CommonStrings
     Id int
     Name string
@@ -86,7 +88,16 @@ func (this *SimpleGeographicMap) initFields() {
 
 
 func NewSimpleGeographicMap(id int, name string, cellTypeIdToGeographicMapCellType []int, tiledLayer IAllBinaryTiledLayer, foregroundBasicColor *BasicColor, backgroundBasicColor *BasicColor) *SimpleGeographicMap {
-    this := &SimpleGeographicMap{}
+tiledLayer = JavaDesktopDynamic(tiledLayer)
+
+javaObject := new(SimpleGeographicMap)
+ return JavaInit_NewSimpleGeographicMap(javaObject, javaObject, id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor) }
+func JavaInit_NewSimpleGeographicMap(this *SimpleGeographicMap, javaSelf any, id int, name string, cellTypeIdToGeographicMapCellType []int, tiledLayer IAllBinaryTiledLayer, foregroundBasicColor *BasicColor, backgroundBasicColor *BasicColor) *SimpleGeographicMap {
+this.javaDesktopSelf = javaSelf
+
+tiledLayer = JavaDesktopDynamic(tiledLayer)
+
+    
     this.initFields()
         this.Id = id
         this.Name = name
@@ -119,6 +130,8 @@ func (this *SimpleGeographicMap) GetAllBinaryTiledLayer() IAllBinaryTiledLayer {
 
 // throws Exception
 func (this *SimpleGeographicMap) GetCellTypeAt(cellPosition IGeographicMapCellPosition) IGeographicMapCellType {
+cellPosition = JavaDesktopDynamic(cellPosition)
+
         var i_column int = cellPosition.GetColumn(); _ = i_column
         var i_row int = cellPosition.GetRow(); _ = i_row
         var cellTypeId int = this.TiledLayer.GetCell(i_column, i_row); _ = cellTypeId
@@ -153,3 +166,5 @@ func (this *SimpleGeographicMap) SetBackgroundBasicColor(backgroundBasicColor *B
         this.BackgroundBasicColor = backgroundBasicColor
 }
 
+func (this *SimpleGeographicMap) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *SimpleGeographicMap) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

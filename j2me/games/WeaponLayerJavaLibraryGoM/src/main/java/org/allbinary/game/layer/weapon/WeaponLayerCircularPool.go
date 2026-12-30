@@ -49,17 +49,23 @@ type WeaponLayerCircularPool struct {
 
 
 func NewWeaponLayerCircularPool() *WeaponLayerCircularPool {
-    this := &WeaponLayerCircularPool{}
-    this.AllBinaryLayerCircularPool = *NewAllBinaryLayerCircularPool()
+javaObject := new(WeaponLayerCircularPool)
+ return JavaInit_NewWeaponLayerCircularPool(javaObject, javaObject) }
+func JavaInit_NewWeaponLayerCircularPool(this *WeaponLayerCircularPool, javaSelf any) *WeaponLayerCircularPool {
+    
+    JavaInit_NewAllBinaryLayerCircularPool(&this.AllBinaryLayerCircularPool, javaSelf)
     return this
 }
 
 
 // throws Exception
 func (this *WeaponLayerCircularPool) GetInstanceWeaponLayer(sourceLayerInterface IAllBinaryLayer, x int, y int, z int, angle int, otherAngle int, weaponProperties *WeaponProperties, scoreable ScoreableInterface) IWeaponLayer {
+scoreable = JavaDesktopDynamic(scoreable)
+
+sourceLayerInterface = JavaDesktopDynamic(sourceLayerInterface)
+
         var weaponLayer IWeaponLayer = func() IWeaponLayer { value := any(this.AllBinaryLayerCircularPool.GetNextInstance()); if value == nil { var zero IWeaponLayer; return zero }; return value.(IWeaponLayer) }(); _ = weaponLayer
         weaponLayer.InitXYZ(x, y, z)
         weaponLayer.Init(sourceLayerInterface, angle, otherAngle, weaponProperties, scoreable)
         return weaponLayer
 }
-

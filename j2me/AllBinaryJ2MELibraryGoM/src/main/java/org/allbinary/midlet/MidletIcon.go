@@ -48,7 +48,10 @@ type MidletIcon struct {
 var MidletIcon_RESOURCE string = "icon"
 
 func NewMidletIcon() *MidletIcon {
-    this := &MidletIcon{}
+javaObject := new(MidletIcon)
+ return JavaInit_NewMidletIcon(javaObject, javaObject) }
+func JavaInit_NewMidletIcon(this *MidletIcon, javaSelf any) *MidletIcon {
+    
     return this
 }
 

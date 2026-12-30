@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GameKeyCompleteMotionGestureInputEvent struct {
+javaDesktopSelf any
+
     CompleteMotionGestureInputEvent
     GameKeyEventFactory *GameKeyEventFactory
     SOURCE_ID int
@@ -73,19 +75,24 @@ func (this *GameKeyCompleteMotionGestureInputEvent) GameKeyCompleteMotionGesture
 func (this *GameKeyCompleteMotionGestureInputEvent) initFields() {
     this.GameKeyEventFactory = GameKeyEventFactory_GetInstance()
     this.SOURCE_ID = this.GameKeyEventFactory.MOTION_GESTURE_SOURCE_ID
-    this.GameKey = GameKey_NULL_GAME_KEY
-    this.GameKeyEvent = GameKeyEvent_NONE
+    this.GameKey = (*GameKey_NULL_GAME_KEY_Access())
+    this.GameKeyEvent = (*GameKeyEvent_NONE_Access())
     
 }
 
 
 func NewGameKeyCompleteMotionGestureInputEvent(name string, motionGestureInput *MotionGestureInput, inputToGameKeyMapping *InputToGameKeyMapping) *GameKeyCompleteMotionGestureInputEvent {
-    this := &GameKeyCompleteMotionGestureInputEvent{}
-        this.CompleteMotionGestureInputEvent = *NewCompleteMotionGestureInputEvent(name, motionGestureInput)
+javaObject := new(GameKeyCompleteMotionGestureInputEvent)
+ return JavaInit_NewGameKeyCompleteMotionGestureInputEvent(javaObject, javaObject, name, motionGestureInput, inputToGameKeyMapping) }
+func JavaInit_NewGameKeyCompleteMotionGestureInputEvent(this *GameKeyCompleteMotionGestureInputEvent, javaSelf any, name string, motionGestureInput *MotionGestureInput, inputToGameKeyMapping *InputToGameKeyMapping) *GameKeyCompleteMotionGestureInputEvent {
+this.javaDesktopSelf = javaSelf
+
+    
+        JavaInit_NewCompleteMotionGestureInputEvent(&this.CompleteMotionGestureInputEvent, javaSelf, name, motionGestureInput)
         this.initFields()
         this.InputToGameKeyMapping = inputToGameKeyMapping
         GameKeyCompleteMotionGestureInputEventFactory_GetInstance().Add(this)
-        this.Update()
+        JavaDesktopDynamic[IGameKeyCompleteMotionGestureInputEvent](this).Update()
     return this
 }
 
@@ -133,3 +140,6 @@ func (this *GameKeyCompleteMotionGestureInputEvent) GetGameKey() *GameKey {
         return this.GameKey
 }
 
+
+func (this *GameKeyCompleteMotionGestureInputEvent) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GameKeyCompleteMotionGestureInputEvent) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

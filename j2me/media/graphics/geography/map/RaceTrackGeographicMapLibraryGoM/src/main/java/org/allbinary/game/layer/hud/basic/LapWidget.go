@@ -58,8 +58,11 @@ func (this *LapWidget) initFields() {
 
 
 func NewLapWidget(location int, direction int, basicColor *BasicColor) *LapWidget {
-    this := &LapWidget{}
-        this.BasicHud = *NewBasicHud(location, direction, 2, basicColor)
+javaObject := new(LapWidget)
+ return JavaInit_NewLapWidget(javaObject, javaObject, location, direction, basicColor) }
+func JavaInit_NewLapWidget(this *LapWidget, javaSelf any, location int, direction int, basicColor *BasicColor) *LapWidget {
+    
+        JavaInit_NewBasicHud(&this.BasicHud, javaSelf, location, direction, 2, basicColor)
         this.initFields()
         this.UpdateMaxHeight = 15
         this.UpdateMaxWidth = 40
@@ -74,11 +77,12 @@ func (this *LapWidget) Update(lapInfo *LapInfo) {
         stringBuffer.Appendint(lapInfo.GetCurrentLap())
         stringBuffer.Append(this.OF_STR)
         stringBuffer.Appendint(lapInfo.GetTotalLaps())
-        this.String_ = fmt.Sprint(stringBuffer)
+        this.String_ = JavaDesktopString(stringBuffer)
 }
 
 
 func (this *LapWidget) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.BasicHud.PaintString(graphics, this.String_)
 }
-

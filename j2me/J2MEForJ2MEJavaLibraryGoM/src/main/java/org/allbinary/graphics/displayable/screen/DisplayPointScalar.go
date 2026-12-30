@@ -45,16 +45,23 @@ var _ = unicode.IsDigit
 type DisplayPointScalar struct {
 }
 
-var DisplayPointScalar_Instance *DisplayPointScalar = NewDisplayPointScalar()
+var DisplayPointScalar_Instance *DisplayPointScalar 
 
 func NewDisplayPointScalar() *DisplayPointScalar {
-    this := &DisplayPointScalar{}
+javaObject := new(DisplayPointScalar)
+ return JavaInit_NewDisplayPointScalar(javaObject, javaObject) }
+func JavaInit_NewDisplayPointScalar(this *DisplayPointScalar, javaSelf any) *DisplayPointScalar {
+DisplayPointScalar_EnsureInitialized()
+
+    
     return this
 }
 
 
 func DisplayPointScalar_GetInstance() *DisplayPointScalar {
-        return DisplayPointScalar_Instance
+DisplayPointScalar_EnsureInitialized()
+
+        return (*DisplayPointScalar_Instance_Access())
 }
 
 
@@ -69,6 +76,16 @@ func (this *DisplayPointScalar) ProcessY(value int) int {
 
 
 func (this *DisplayPointScalar) Process(point IGPoint) IGPoint {
+point = JavaDesktopDynamic(point)
+
         return point
 }
 
+
+var DisplayPointScalar_classInit JavaClassInit
+func DisplayPointScalar_EnsureInitialized() {
+DisplayPointScalar_classInit.Ensure(func() {
+DisplayPointScalar_Instance = NewDisplayPointScalar()
+})
+}
+func DisplayPointScalar_Instance_Access() **DisplayPointScalar { DisplayPointScalar_EnsureInitialized(); return &DisplayPointScalar_Instance }

@@ -61,7 +61,18 @@ func (this *CommandRunnable) initFields() {
 
 
 func NewCommandRunnable(commandFormInputProcessor ICommandFormInputProcessor, command ICommand) *CommandRunnable {
-    this := &CommandRunnable{}
+command = JavaDesktopDynamic(command)
+
+commandFormInputProcessor = JavaDesktopDynamic(commandFormInputProcessor)
+
+javaObject := new(CommandRunnable)
+ return JavaInit_NewCommandRunnable(javaObject, javaObject, commandFormInputProcessor, command) }
+func JavaInit_NewCommandRunnable(this *CommandRunnable, javaSelf any, commandFormInputProcessor ICommandFormInputProcessor, command ICommand) *CommandRunnable {
+command = JavaDesktopDynamic(command)
+
+commandFormInputProcessor = JavaDesktopDynamic(commandFormInputProcessor)
+
+    
     this.initFields()
         this.CommandFormInputProcessor = commandFormInputProcessor
         this.Command = command

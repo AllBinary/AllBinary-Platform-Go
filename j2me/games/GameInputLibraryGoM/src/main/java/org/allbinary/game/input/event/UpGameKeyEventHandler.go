@@ -47,8 +47,8 @@ type UpGameKeyEventHandler struct {
     PlayerInputIdFactory *LocalPlayerInputIdFactory
 }
 
-var UpGameKeyEventHandler_Instance *UpGameKeyEventHandler = NewUpGameKeyEventHandler()
-var UpGameKeyEventHandler_InstanceArray []IUpGameKeyEventHandlerBase = []IUpGameKeyEventHandlerBase{NewUpGameKeyEventHandlerBase(), NewUpGameKeyEventHandlerBase(), NewUpGameKeyEventHandlerBase(), NewUpGameKeyEventHandlerBase(), NewUpGameKeyEventHandlerBase(), NewUpGameKeyEventHandlerBase()}
+var UpGameKeyEventHandler_Instance *UpGameKeyEventHandler 
+var UpGameKeyEventHandler_InstanceArray []IUpGameKeyEventHandlerBase 
 
 func (this *UpGameKeyEventHandler) initFields() {
     this.PlayerInputIdFactory = LocalPlayerInputIdFactory_GetInstance()
@@ -56,24 +56,31 @@ func (this *UpGameKeyEventHandler) initFields() {
 
 
 func UpGameKeyEventHandler_GetInstance() *UpGameKeyEventHandler {
-        return UpGameKeyEventHandler_Instance
+UpGameKeyEventHandler_EnsureInitialized()
+
+        return (*UpGameKeyEventHandler_Instance_Access())
 }
 
 
 func (this *UpGameKeyEventHandler) GetInstanceForDevice(deviceId int) IUpGameKeyEventHandlerBase {
         var playerInputId int = this.PlayerInputIdFactory.GetPlayerForDevice(deviceId); _ = playerInputId
-        return UpGameKeyEventHandler_InstanceArray[playerInputId]
+        return (*UpGameKeyEventHandler_InstanceArray_Access())[playerInputId]
 }
 
 
 func (this *UpGameKeyEventHandler) GetInstanceForPlayer(playerInputId int) IUpGameKeyEventHandlerBase {
-        return UpGameKeyEventHandler_InstanceArray[playerInputId]
+        return (*UpGameKeyEventHandler_InstanceArray_Access())[playerInputId]
 }
 
 
 func NewUpGameKeyEventHandler() *UpGameKeyEventHandler {
-    this := &UpGameKeyEventHandler{}
-    this.UpGameKeyEventHandlerBase = *NewUpGameKeyEventHandlerBase()
+javaObject := new(UpGameKeyEventHandler)
+ return JavaInit_NewUpGameKeyEventHandler(javaObject, javaObject) }
+func JavaInit_NewUpGameKeyEventHandler(this *UpGameKeyEventHandler, javaSelf any) *UpGameKeyEventHandler {
+UpGameKeyEventHandler_EnsureInitialized()
+
+    
+    JavaInit_NewUpGameKeyEventHandlerBase(&this.UpGameKeyEventHandlerBase, javaSelf)
     this.initFields()
     return this
 }
@@ -81,24 +88,38 @@ func NewUpGameKeyEventHandler() *UpGameKeyEventHandler {
 
 func (this *UpGameKeyEventHandler) RemoveAllListeners() {
         this.UpGameKeyEventHandlerBase.RemoveAllListeners()
-        for index := int(len(UpGameKeyEventHandler_InstanceArray) - 1); index >= 0; index-- {
-            UpGameKeyEventHandler_InstanceArray[index].RemoveAllListeners()
+        for index := int(len((*UpGameKeyEventHandler_InstanceArray_Access())) - 1); index >= 0; index-- {
+            (*UpGameKeyEventHandler_InstanceArray_Access())[index].RemoveAllListeners()
         }
 }
 
 
 func (this *UpGameKeyEventHandler) RemoveListenerSingleThreaded(eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
         this.UpGameKeyEventHandlerBase.RemoveListenerSingleThreaded(eventListenerInterface)
-        for index := int(len(UpGameKeyEventHandler_InstanceArray) - 1); index >= 0; index-- {
-            UpGameKeyEventHandler_InstanceArray[index].RemoveListenerSingleThreaded(eventListenerInterface)
+        for index := int(len((*UpGameKeyEventHandler_InstanceArray_Access())) - 1); index >= 0; index-- {
+            (*UpGameKeyEventHandler_InstanceArray_Access())[index].RemoveListenerSingleThreaded(eventListenerInterface)
         }
 }
 
 
 func (this *UpGameKeyEventHandler) RemoveListener(eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
         this.UpGameKeyEventHandlerBase.RemoveListener(eventListenerInterface)
-        for index := int(len(UpGameKeyEventHandler_InstanceArray) - 1); index >= 0; index-- {
-            UpGameKeyEventHandler_InstanceArray[index].RemoveListener(eventListenerInterface)
+        for index := int(len((*UpGameKeyEventHandler_InstanceArray_Access())) - 1); index >= 0; index-- {
+            (*UpGameKeyEventHandler_InstanceArray_Access())[index].RemoveListener(eventListenerInterface)
         }
 }
 
+
+var UpGameKeyEventHandler_classInit JavaClassInit
+func UpGameKeyEventHandler_EnsureInitialized() {
+UpGameKeyEventHandler_classInit.Ensure(func() {
+UpGameKeyEventHandler_Instance = NewUpGameKeyEventHandler()
+UpGameKeyEventHandler_InstanceArray = []IUpGameKeyEventHandlerBase{NewUpGameKeyEventHandlerBase(), NewUpGameKeyEventHandlerBase(), NewUpGameKeyEventHandlerBase(), NewUpGameKeyEventHandlerBase(), NewUpGameKeyEventHandlerBase(), NewUpGameKeyEventHandlerBase()}
+})
+}
+func UpGameKeyEventHandler_Instance_Access() **UpGameKeyEventHandler { UpGameKeyEventHandler_EnsureInitialized(); return &UpGameKeyEventHandler_Instance }
+func UpGameKeyEventHandler_InstanceArray_Access() *[]IUpGameKeyEventHandlerBase { UpGameKeyEventHandler_EnsureInitialized(); return &UpGameKeyEventHandler_InstanceArray }

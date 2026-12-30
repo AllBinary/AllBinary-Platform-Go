@@ -46,16 +46,23 @@ var _ = unicode.IsDigit
 type ImageFactory struct {
 }
 
-var ImageFactory_Instance *ImageFactory = NewImageFactory()
+var ImageFactory_Instance *ImageFactory 
 
 func NewImageFactory() *ImageFactory {
-    this := &ImageFactory{}
+javaObject := new(ImageFactory)
+ return JavaInit_NewImageFactory(javaObject, javaObject) }
+func JavaInit_NewImageFactory(this *ImageFactory, javaSelf any) *ImageFactory {
+ImageFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func ImageFactory_GetInstance() *ImageFactory {
-        return ImageFactory_Instance
+ImageFactory_EnsureInitialized()
+
+        return (*ImageFactory_Instance_Access())
 }
 
 
@@ -96,3 +103,11 @@ func (this *ImageFactory) CreateImageFromInputStream_2(inputStream IInputStream)
         return MIDPUtil_GetInstance().CreateImageFromInputStream(inputStream)
 }
 
+
+var ImageFactory_classInit JavaClassInit
+func ImageFactory_EnsureInitialized() {
+ImageFactory_classInit.Ensure(func() {
+ImageFactory_Instance = NewImageFactory()
+})
+}
+func ImageFactory_Instance_Access() **ImageFactory { ImageFactory_EnsureInitialized(); return &ImageFactory_Instance }

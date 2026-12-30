@@ -45,16 +45,31 @@ var _ = unicode.IsDigit
 type GameTickTimeDelayHelperFactory struct {
 }
 
-var GameTickTimeDelayHelperFactory_Instance *GameTickTimeDelayHelper = NewGameTickTimeDelayHelper(-1)
+var GameTickTimeDelayHelperFactory_Instance *GameTickTimeDelayHelper 
 
 
 func GameTickTimeDelayHelperFactory_GetInstance() *GameTickTimeDelayHelper {
-        return GameTickTimeDelayHelperFactory_Instance
+GameTickTimeDelayHelperFactory_EnsureInitialized()
+
+        return (*GameTickTimeDelayHelperFactory_Instance_Access())
 }
 
 
 func NewGameTickTimeDelayHelperFactory() *GameTickTimeDelayHelperFactory {
-    this := &GameTickTimeDelayHelperFactory{}
+javaObject := new(GameTickTimeDelayHelperFactory)
+ return JavaInit_NewGameTickTimeDelayHelperFactory(javaObject, javaObject) }
+func JavaInit_NewGameTickTimeDelayHelperFactory(this *GameTickTimeDelayHelperFactory, javaSelf any) *GameTickTimeDelayHelperFactory {
+GameTickTimeDelayHelperFactory_EnsureInitialized()
+
+    
     return this
 }
 
+
+var GameTickTimeDelayHelperFactory_classInit JavaClassInit
+func GameTickTimeDelayHelperFactory_EnsureInitialized() {
+GameTickTimeDelayHelperFactory_classInit.Ensure(func() {
+GameTickTimeDelayHelperFactory_Instance = NewGameTickTimeDelayHelper(-1)
+})
+}
+func GameTickTimeDelayHelperFactory_Instance_Access() **GameTickTimeDelayHelper { GameTickTimeDelayHelperFactory_EnsureInitialized(); return &GameTickTimeDelayHelperFactory_Instance }

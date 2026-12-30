@@ -53,7 +53,7 @@ type SensorFeatureFactory struct {
     ROLL *SensorFeature
 }
 
-var SensorFeatureFactory_Instance *SensorFeatureFactory = NewSensorFeatureFactory()
+var SensorFeatureFactory_Instance *SensorFeatureFactory 
 
 func (this *SensorFeatureFactory) initFields() {
     this.NO_ORIENTATION = NewSensorFeature("No Orientation")
@@ -68,13 +68,28 @@ func (this *SensorFeatureFactory) initFields() {
 
 
 func SensorFeatureFactory_GetInstance() *SensorFeatureFactory {
-        return SensorFeatureFactory_Instance
+SensorFeatureFactory_EnsureInitialized()
+
+        return (*SensorFeatureFactory_Instance_Access())
 }
 
 
 func NewSensorFeatureFactory() *SensorFeatureFactory {
-    this := &SensorFeatureFactory{}
+javaObject := new(SensorFeatureFactory)
+ return JavaInit_NewSensorFeatureFactory(javaObject, javaObject) }
+func JavaInit_NewSensorFeatureFactory(this *SensorFeatureFactory, javaSelf any) *SensorFeatureFactory {
+SensorFeatureFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
+
+var SensorFeatureFactory_classInit JavaClassInit
+func SensorFeatureFactory_EnsureInitialized() {
+SensorFeatureFactory_classInit.Ensure(func() {
+SensorFeatureFactory_Instance = NewSensorFeatureFactory()
+})
+}
+func SensorFeatureFactory_Instance_Access() **SensorFeatureFactory { SensorFeatureFactory_EnsureInitialized(); return &SensorFeatureFactory_Instance }

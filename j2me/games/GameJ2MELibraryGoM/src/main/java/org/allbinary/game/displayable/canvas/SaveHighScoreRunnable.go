@@ -59,7 +59,10 @@ func (this *SaveHighScoreRunnable) initFields() {
 
 
 func NewSaveHighScoreRunnable(isLast bool, textBox *HighScoreTextBox) *SaveHighScoreRunnable {
-    this := &SaveHighScoreRunnable{}
+javaObject := new(SaveHighScoreRunnable)
+ return JavaInit_NewSaveHighScoreRunnable(javaObject, javaObject, isLast, textBox) }
+func JavaInit_NewSaveHighScoreRunnable(this *SaveHighScoreRunnable, javaSelf any, isLast bool, textBox *HighScoreTextBox) *SaveHighScoreRunnable {
+    
     this.initFields()
         this.IsLast = isLast
         this.TextBox = textBox
@@ -89,4 +92,3 @@ func (this *SaveHighScoreRunnable) Run() {
             return
         }
 }
-

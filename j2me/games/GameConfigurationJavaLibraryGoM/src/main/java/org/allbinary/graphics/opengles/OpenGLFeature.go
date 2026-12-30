@@ -49,8 +49,11 @@ type OpenGLFeature struct {
 
 
 func NewOpenGLFeature(name string) *OpenGLFeature {
-    this := &OpenGLFeature{}
-        this.Feature = *NewFeature(name)
+javaObject := new(OpenGLFeature)
+ return JavaInit_NewOpenGLFeature(javaObject, javaObject, name) }
+func JavaInit_NewOpenGLFeature(this *OpenGLFeature, javaSelf any, name string) *OpenGLFeature {
+    
+        JavaInit_NewFeature(&this.Feature, javaSelf, name)
     return this
 }
 

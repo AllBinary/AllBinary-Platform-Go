@@ -55,7 +55,10 @@ func (this *BasicColorArrayIndexer) initFields() {
 
 
 func NewBasicColorArrayIndexer(basicColorArray []*BasicColor) *BasicColorArrayIndexer {
-    this := &BasicColorArrayIndexer{}
+javaObject := new(BasicColorArrayIndexer)
+ return JavaInit_NewBasicColorArrayIndexer(javaObject, javaObject, basicColorArray) }
+func JavaInit_NewBasicColorArrayIndexer(this *BasicColorArrayIndexer, javaSelf any, basicColorArray []*BasicColor) *BasicColorArrayIndexer {
+    
     this.initFields()
         this.BasicColorArray = basicColorArray
         this.CircularIndexUtil = CircularIndexUtil_CreateInstance(len(this.BasicColorArray))

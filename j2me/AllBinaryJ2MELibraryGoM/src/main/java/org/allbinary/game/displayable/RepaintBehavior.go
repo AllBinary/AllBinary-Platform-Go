@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type RepaintBehavior struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
     NAME string
 }
@@ -58,7 +60,7 @@ func (this *RepaintBehavior) RepaintBehavior_() *RepaintBehavior {
     return this
 }
 
-var RepaintBehavior_Instance IRepaintBehavior = NewRepaintBehavior()
+var RepaintBehavior_Instance IRepaintBehavior 
 
 func (this *RepaintBehavior) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -66,22 +68,35 @@ func (this *RepaintBehavior) initFields() {
 }
 
 func NewRepaintBehavior() *RepaintBehavior {
-    this := &RepaintBehavior{}
+javaObject := new(RepaintBehavior)
+ return JavaInit_NewRepaintBehavior(javaObject, javaObject) }
+func JavaInit_NewRepaintBehavior(this *RepaintBehavior, javaSelf any) *RepaintBehavior {
+this.javaDesktopSelf = javaSelf
+
+RepaintBehavior_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func RepaintBehavior_GetInstance() IRepaintBehavior {
-        return RepaintBehavior_Instance
+RepaintBehavior_EnsureInitialized()
+
+        return (*RepaintBehavior_Instance_Access())
 }
 
 
 func (this *RepaintBehavior) Repaint(canvas ICanvas) {
+canvas = JavaDesktopDynamic(canvas)
+
 }
 
 
 func (this *RepaintBehavior) OnChangeRepaint(canvas ICanvas) {
+canvas = JavaDesktopDynamic(canvas)
+
         var features *Features = Features_GetInstance(); _ = features
         var openGLFeatureFactory *OpenGLFeatureFactory = OpenGLFeatureFactory_GetInstance(); _ = openGLFeatureFactory
         if features.IsFeature(openGLFeatureFactory.OPENGL) {
@@ -92,3 +107,14 @@ func (this *RepaintBehavior) OnChangeRepaint(canvas ICanvas) {
         }
 }
 
+
+var RepaintBehavior_classInit JavaClassInit
+func RepaintBehavior_EnsureInitialized() {
+RepaintBehavior_classInit.Ensure(func() {
+RepaintBehavior_Instance = NewRepaintBehavior()
+})
+}
+func RepaintBehavior_Instance_Access() *IRepaintBehavior { RepaintBehavior_EnsureInitialized(); return &RepaintBehavior_Instance }
+
+func (this *RepaintBehavior) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *RepaintBehavior) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -43,11 +43,29 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type OnDemandResourcesFactory struct {
+javaDesktopSelf any
+
+}
+
+// The Java class OnDemandResourcesFactory has subclasses so its variables are this interface
+type IOnDemandResourcesFactory interface {
+    OnDemandResourcesFactory_() *OnDemandResourcesFactory
+    Size() int
+    Remove(layerId int) IOnDemandResources
+}
+
+func (this *OnDemandResourcesFactory) OnDemandResourcesFactory_() *OnDemandResourcesFactory {
+    return this
 }
 
 
 func NewOnDemandResourcesFactory() *OnDemandResourcesFactory {
-    this := &OnDemandResourcesFactory{}
+javaObject := new(OnDemandResourcesFactory)
+ return JavaInit_NewOnDemandResourcesFactory(javaObject, javaObject) }
+func JavaInit_NewOnDemandResourcesFactory(this *OnDemandResourcesFactory, javaSelf any) *OnDemandResourcesFactory {
+this.javaDesktopSelf = javaSelf
+
+    
     return this
 }
 
@@ -57,7 +75,9 @@ func (this *OnDemandResourcesFactory) Size() int {
 }
 
 
-func (this *OnDemandResourcesFactory) Remove(layerId int) *OnDemandResources {
-        return OnDemandResources_NULL_ON_DEMAND_RESOURCES
+func (this *OnDemandResourcesFactory) Remove(layerId int) IOnDemandResources {
+        return (*OnDemandResources_NULL_ON_DEMAND_RESOURCES_Access())
 }
 
+func (this *OnDemandResourcesFactory) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *OnDemandResourcesFactory) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

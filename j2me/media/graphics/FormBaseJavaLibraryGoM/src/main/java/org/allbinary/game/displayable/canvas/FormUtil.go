@@ -45,16 +45,23 @@ var _ = unicode.IsDigit
 type FormUtil struct {
 }
 
-var FormUtil_Instance *FormUtil = NewFormUtil()
+var FormUtil_Instance *FormUtil 
 
 func NewFormUtil() *FormUtil {
-    this := &FormUtil{}
+javaObject := new(FormUtil)
+ return JavaInit_NewFormUtil(javaObject, javaObject) }
+func JavaInit_NewFormUtil(this *FormUtil, javaSelf any) *FormUtil {
+FormUtil_EnsureInitialized()
+
+    
     return this
 }
 
 
 func FormUtil_GetInstance() *FormUtil {
-        return FormUtil_Instance
+FormUtil_EnsureInitialized()
+
+        return (*FormUtil_Instance_Access())
 }
 
 
@@ -65,3 +72,11 @@ func (this *FormUtil) CreateFormRectangle() *Rectangle {
         return rectangle
 }
 
+
+var FormUtil_classInit JavaClassInit
+func FormUtil_EnsureInitialized() {
+FormUtil_classInit.Ensure(func() {
+FormUtil_Instance = NewFormUtil()
+})
+}
+func FormUtil_Instance_Access() **FormUtil { FormUtil_EnsureInitialized(); return &FormUtil_Instance }

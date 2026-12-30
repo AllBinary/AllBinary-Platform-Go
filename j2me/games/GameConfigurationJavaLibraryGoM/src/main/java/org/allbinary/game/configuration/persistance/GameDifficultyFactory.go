@@ -46,21 +46,28 @@ type GameDifficultyFactory struct {
     Level int
 }
 
-var GameDifficultyFactory_Instance *GameDifficultyFactory = NewGameDifficultyFactory()
+var GameDifficultyFactory_Instance *GameDifficultyFactory 
 
 func (this *GameDifficultyFactory) initFields() {
     this.Level = 0
 }
 
 func NewGameDifficultyFactory() *GameDifficultyFactory {
-    this := &GameDifficultyFactory{}
+javaObject := new(GameDifficultyFactory)
+ return JavaInit_NewGameDifficultyFactory(javaObject, javaObject) }
+func JavaInit_NewGameDifficultyFactory(this *GameDifficultyFactory, javaSelf any) *GameDifficultyFactory {
+GameDifficultyFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GameDifficultyFactory_GetInstance() *GameDifficultyFactory {
-        return GameDifficultyFactory_Instance
+GameDifficultyFactory_EnsureInitialized()
+
+        return (*GameDifficultyFactory_Instance_Access())
 }
 
 
@@ -73,3 +80,11 @@ func (this *GameDifficultyFactory) GetLevel() int {
         return this.Level
 }
 
+
+var GameDifficultyFactory_classInit JavaClassInit
+func GameDifficultyFactory_EnsureInitialized() {
+GameDifficultyFactory_classInit.Ensure(func() {
+GameDifficultyFactory_Instance = NewGameDifficultyFactory()
+})
+}
+func GameDifficultyFactory_Instance_Access() **GameDifficultyFactory { GameDifficultyFactory_EnsureInitialized(); return &GameDifficultyFactory_Instance }

@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ItemPaintableFactory struct {
+javaDesktopSelf any
+
     ItemPaintable
 }
 
@@ -57,22 +59,44 @@ func (this *ItemPaintableFactory) ItemPaintableFactory_() *ItemPaintableFactory 
     return this
 }
 
-var ItemPaintableFactory_Instance IItemPaintableFactory = NewItemPaintableFactory()
+var ItemPaintableFactory_Instance IItemPaintableFactory 
 
 func NewItemPaintableFactory() *ItemPaintableFactory {
-    this := &ItemPaintableFactory{}
-    this.ItemPaintable = *NewItemPaintable()
+javaObject := new(ItemPaintableFactory)
+ return JavaInit_NewItemPaintableFactory(javaObject, javaObject) }
+func JavaInit_NewItemPaintableFactory(this *ItemPaintableFactory, javaSelf any) *ItemPaintableFactory {
+this.javaDesktopSelf = javaSelf
+
+ItemPaintableFactory_EnsureInitialized()
+
+    
+    JavaInit_NewItemPaintable(&this.ItemPaintable, javaSelf)
     return this
 }
 
 
 func ItemPaintableFactory_GetInstance() IItemPaintableFactory {
-        return ItemPaintableFactory_Instance
+ItemPaintableFactory_EnsureInitialized()
+
+        return (*ItemPaintableFactory_Instance_Access())
 }
 
 
 // throws Exception
 func (this *ItemPaintableFactory) GetInstanceItemPaintable(paintableForm IPaintableForm) IItemPaintable {
-        return ItemPaintableFactory_Instance
+paintableForm = JavaDesktopDynamic(paintableForm)
+
+        return (*ItemPaintableFactory_Instance_Access())
 }
 
+
+var ItemPaintableFactory_classInit JavaClassInit
+func ItemPaintableFactory_EnsureInitialized() {
+ItemPaintableFactory_classInit.Ensure(func() {
+ItemPaintableFactory_Instance = NewItemPaintableFactory()
+})
+}
+func ItemPaintableFactory_Instance_Access() *IItemPaintableFactory { ItemPaintableFactory_EnsureInitialized(); return &ItemPaintableFactory_Instance }
+
+func (this *ItemPaintableFactory) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ItemPaintableFactory) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

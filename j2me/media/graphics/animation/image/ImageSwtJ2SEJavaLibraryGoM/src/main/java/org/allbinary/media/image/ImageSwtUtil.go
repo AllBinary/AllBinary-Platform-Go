@@ -45,15 +45,29 @@ var _ = unicode.IsDigit
 type ImageSwtUtil struct {
 }
 
-var ImageSwtUtil_Instance *ImageSwtUtil = NewImageSwtUtil()
+var ImageSwtUtil_Instance *ImageSwtUtil 
 
 func NewImageSwtUtil() *ImageSwtUtil {
-    this := &ImageSwtUtil{}
+javaObject := new(ImageSwtUtil)
+ return JavaInit_NewImageSwtUtil(javaObject, javaObject) }
+func JavaInit_NewImageSwtUtil(this *ImageSwtUtil, javaSelf any) *ImageSwtUtil {
+ImageSwtUtil_EnsureInitialized()
+
+    
     return this
 }
 
 
 func ImageSwtUtil_GetInstance() *ImageSwtUtil {
-        return ImageSwtUtil_Instance
+ImageSwtUtil_EnsureInitialized()
+
+        return (*ImageSwtUtil_Instance_Access())
 }
 
+var ImageSwtUtil_classInit JavaClassInit
+func ImageSwtUtil_EnsureInitialized() {
+ImageSwtUtil_classInit.Ensure(func() {
+ImageSwtUtil_Instance = NewImageSwtUtil()
+})
+}
+func ImageSwtUtil_Instance_Access() **ImageSwtUtil { ImageSwtUtil_EnsureInitialized(); return &ImageSwtUtil_Instance }

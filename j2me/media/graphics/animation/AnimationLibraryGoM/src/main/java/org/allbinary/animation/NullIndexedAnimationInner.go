@@ -49,12 +49,17 @@ type NullIndexedAnimationInner struct {
 
 
 func NewNullIndexedAnimationInner() *NullIndexedAnimationInner {
-    this := &NullIndexedAnimationInner{}
-        this.NullIndexedAnimation = *NewNullIndexedAnimation(NewIndexedAnimationBehavior(1, 250))
+javaObject := new(NullIndexedAnimationInner)
+ return JavaInit_NewNullIndexedAnimationInner(javaObject, javaObject) }
+func JavaInit_NewNullIndexedAnimationInner(this *NullIndexedAnimationInner, javaSelf any) *NullIndexedAnimationInner {
+    
+        JavaInit_NewNullIndexedAnimation(&this.NullIndexedAnimation, javaSelf, NewIndexedAnimationBehavior(1, 250))
     return this
 }
 
 
 func (this *NullIndexedAnimationInner) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 

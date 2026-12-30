@@ -48,4 +48,3 @@ type GeographicMapCompositeInterface interface {
     SetGeographicMapInterface(geographicMapInterface []IBasicGeographicMap)
 }
 
-

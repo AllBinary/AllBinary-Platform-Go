@@ -59,13 +59,18 @@ func (this *Intermission) initFields() {
 
 
 func NewIntermission() *Intermission {
-    this := &Intermission{}
+javaObject := new(Intermission)
+ return JavaInit_NewIntermission(javaObject, javaObject) }
+func JavaInit_NewIntermission(this *Intermission, javaSelf any) *Intermission {
+    
     this.initFields()
     return this
 }
 
 
 func (this *Intermission) SetListener(enableListener IntermissionEnableListenerInterface) {
+enableListener = JavaDesktopDynamic(enableListener)
+
         this.IntermissionEnableListener = enableListener
 }
 
@@ -87,4 +92,3 @@ func (this *Intermission) SetEnabled(enabled bool) {
 func (this *Intermission) IsEnabled() bool {
         return this.Enabled
 }
-

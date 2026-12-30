@@ -47,15 +47,20 @@ type GeographicMapCellPositionFactory struct {
     LogUtil *LogUtil
 }
 
-var GeographicMapCellPositionFactory_Hashtable *ABHashtable[any, any] = StdUtil_GetInstance().CreateHashtable()
+var GeographicMapCellPositionFactory_Hashtable *ABHashtable[any, any] 
 
 func (this *GeographicMapCellPositionFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
 }
 
 func NewGeographicMapCellPositionFactory() *GeographicMapCellPositionFactory {
-    this := &GeographicMapCellPositionFactory{}
-    this.GeographicMapCellPositionBaseFactory = *NewGeographicMapCellPositionBaseFactory()
+javaObject := new(GeographicMapCellPositionFactory)
+ return JavaInit_NewGeographicMapCellPositionFactory(javaObject, javaObject) }
+func JavaInit_NewGeographicMapCellPositionFactory(this *GeographicMapCellPositionFactory, javaSelf any) *GeographicMapCellPositionFactory {
+GeographicMapCellPositionFactory_EnsureInitialized()
+
+    
+    JavaInit_NewGeographicMapCellPositionBaseFactory(&this.GeographicMapCellPositionBaseFactory, javaSelf)
     this.initFields()
     return this
 }
@@ -63,16 +68,18 @@ func NewGeographicMapCellPositionFactory() *GeographicMapCellPositionFactory {
 
 // throws Exception
 func (this *GeographicMapCellPositionFactory) GetInstance(geographicMapInterface IBasicGeographicMap) IBasicGeographicMapCellPositionFactory {
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
         var allBinaryTiledLayer IAllBinaryTiledLayer = geographicMapInterface.GetAllBinaryTiledLayer(); _ = allBinaryTiledLayer
-        var geographicMapCellPositionFactoryCanBeNull any = GeographicMapCellPositionFactory_Hashtable.Get(allBinaryTiledLayer.GetDataId()); _ = geographicMapCellPositionFactoryCanBeNull
+        var geographicMapCellPositionFactoryCanBeNull any = (*GeographicMapCellPositionFactory_Hashtable_Access()).Get(allBinaryTiledLayer.GetDataId()); _ = geographicMapCellPositionFactoryCanBeNull
         if geographicMapCellPositionFactoryCanBeNull == nil {
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Creating GeographicMapCellPositionFactory for TileLayer: ").Appendint(int(allBinaryTiledLayer.GetDataId()))), this, commonStrings.GET_INSTANCE)
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("Creating GeographicMapCellPositionFactory for TileLayer: ").Appendint(int(allBinaryTiledLayer.GetDataId()))), this, commonStrings.GET_INSTANCE)
             geographicMapCellPositionFactoryCanBeNull = NewBasicGeographicMapCellPositionFactory(geographicMapInterface)
-            GeographicMapCellPositionFactory_Hashtable.Put(allBinaryTiledLayer.GetDataId(), geographicMapCellPositionFactoryCanBeNull)
+            (*GeographicMapCellPositionFactory_Hashtable_Access()).Put(allBinaryTiledLayer.GetDataId(), geographicMapCellPositionFactoryCanBeNull)
             return func() IBasicGeographicMapCellPositionFactory { value := any(geographicMapCellPositionFactoryCanBeNull); if value == nil { var zero IBasicGeographicMapCellPositionFactory; return zero }; return value.(IBasicGeographicMapCellPositionFactory) }()
         } else {
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Reusing GeographicMapCellPositionFactory for TileLayer: ").Appendint(int(allBinaryTiledLayer.GetDataId()))), this, commonStrings.GET_INSTANCE)
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("Reusing GeographicMapCellPositionFactory for TileLayer: ").Appendint(int(allBinaryTiledLayer.GetDataId()))), this, commonStrings.GET_INSTANCE)
             return func() IBasicGeographicMapCellPositionFactory { value := any(geographicMapCellPositionFactoryCanBeNull); if value == nil { var zero IBasicGeographicMapCellPositionFactory; return zero }; return value.(IBasicGeographicMapCellPositionFactory) }()
         }
     panic("unreachable")
@@ -80,6 +87,15 @@ func (this *GeographicMapCellPositionFactory) GetInstance(geographicMapInterface
 
 
 func GeographicMapCellPositionFactory_GetHashtable() *ABHashtable[any, any] {
-        return GeographicMapCellPositionFactory_Hashtable
+GeographicMapCellPositionFactory_EnsureInitialized()
+
+        return (*GeographicMapCellPositionFactory_Hashtable_Access())
 }
 
+var GeographicMapCellPositionFactory_classInit JavaClassInit
+func GeographicMapCellPositionFactory_EnsureInitialized() {
+GeographicMapCellPositionFactory_classInit.Ensure(func() {
+GeographicMapCellPositionFactory_Hashtable = StdUtil_GetInstance().CreateHashtable()
+})
+}
+func GeographicMapCellPositionFactory_Hashtable_Access() **ABHashtable[any, any] { GeographicMapCellPositionFactory_EnsureInitialized(); return &GeographicMapCellPositionFactory_Hashtable }

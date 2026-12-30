@@ -61,7 +61,7 @@ type GameInputStrings struct {
     ENABLE_PLAYER_GAME_INPUT string
 }
 
-var GameInputStrings_Instance *GameInputStrings = NewGameInputStrings()
+var GameInputStrings_Instance *GameInputStrings 
 
 func (this *GameInputStrings) initFields() {
     this.PROCESS_INPUT = "processInput"
@@ -83,13 +83,28 @@ func (this *GameInputStrings) initFields() {
 }
 
 func NewGameInputStrings() *GameInputStrings {
-    this := &GameInputStrings{}
+javaObject := new(GameInputStrings)
+ return JavaInit_NewGameInputStrings(javaObject, javaObject) }
+func JavaInit_NewGameInputStrings(this *GameInputStrings, javaSelf any) *GameInputStrings {
+GameInputStrings_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GameInputStrings_GetInstance() *GameInputStrings {
-        return GameInputStrings_Instance
+GameInputStrings_EnsureInitialized()
+
+        return (*GameInputStrings_Instance_Access())
 }
 
+
+var GameInputStrings_classInit JavaClassInit
+func GameInputStrings_EnsureInitialized() {
+GameInputStrings_classInit.Ensure(func() {
+GameInputStrings_Instance = NewGameInputStrings()
+})
+}
+func GameInputStrings_Instance_Access() **GameInputStrings { GameInputStrings_EnsureInitialized(); return &GameInputStrings_Instance }

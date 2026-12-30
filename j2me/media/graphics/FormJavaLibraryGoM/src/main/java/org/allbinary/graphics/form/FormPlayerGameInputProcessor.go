@@ -54,8 +54,15 @@ func (this *FormPlayerGameInputProcessor) initFields() {
 
 
 func NewFormPlayerGameInputProcessor(playerGameInputCompositeInterface PlayerGameInputCompositeInterface) *FormPlayerGameInputProcessor {
-    this := &FormPlayerGameInputProcessor{}
-    this.Processor = *NewProcessor()
+playerGameInputCompositeInterface = JavaDesktopDynamic(playerGameInputCompositeInterface)
+
+javaObject := new(FormPlayerGameInputProcessor)
+ return JavaInit_NewFormPlayerGameInputProcessor(javaObject, javaObject, playerGameInputCompositeInterface) }
+func JavaInit_NewFormPlayerGameInputProcessor(this *FormPlayerGameInputProcessor, javaSelf any, playerGameInputCompositeInterface PlayerGameInputCompositeInterface) *FormPlayerGameInputProcessor {
+playerGameInputCompositeInterface = JavaDesktopDynamic(playerGameInputCompositeInterface)
+
+    
+    JavaInit_NewProcessor(&this.Processor, javaSelf)
     this.initFields()
         this.PlayerGameInputCompositeInterface = playerGameInputCompositeInterface
     return this

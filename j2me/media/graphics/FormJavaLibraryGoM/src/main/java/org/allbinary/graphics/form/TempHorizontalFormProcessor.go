@@ -54,8 +54,15 @@ func (this *TempHorizontalFormProcessor) initFields() {
 
 
 func NewTempHorizontalFormProcessor(scrollCurrentSelectionForm IScrollCurrentSelectionForm) *TempHorizontalFormProcessor {
-    this := &TempHorizontalFormProcessor{}
-    this.Processor = *NewProcessor()
+scrollCurrentSelectionForm = JavaDesktopDynamic(scrollCurrentSelectionForm)
+
+javaObject := new(TempHorizontalFormProcessor)
+ return JavaInit_NewTempHorizontalFormProcessor(javaObject, javaObject, scrollCurrentSelectionForm) }
+func JavaInit_NewTempHorizontalFormProcessor(this *TempHorizontalFormProcessor, javaSelf any, scrollCurrentSelectionForm IScrollCurrentSelectionForm) *TempHorizontalFormProcessor {
+scrollCurrentSelectionForm = JavaDesktopDynamic(scrollCurrentSelectionForm)
+
+    
+    JavaInit_NewProcessor(&this.Processor, javaSelf)
     this.initFields()
         this.ScrollCurrentSelectionForm = scrollCurrentSelectionForm
     return this

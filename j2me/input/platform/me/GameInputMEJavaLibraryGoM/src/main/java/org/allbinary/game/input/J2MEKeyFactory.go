@@ -46,7 +46,7 @@ type J2MEKeyFactory struct {
     GameKeyFactory *GameKeyFactory
 }
 
-var J2MEKeyFactory_Instance *J2MEKeyFactory = NewJ2MEKeyFactory()
+var J2MEKeyFactory_Instance *J2MEKeyFactory 
 
 func (this *J2MEKeyFactory) initFields() {
     this.GameKeyFactory = GameKeyFactory_GetInstance()
@@ -54,12 +54,19 @@ func (this *J2MEKeyFactory) initFields() {
 
 
 func J2MEKeyFactory_GetInstance() *J2MEKeyFactory {
-        return J2MEKeyFactory_Instance
+J2MEKeyFactory_EnsureInitialized()
+
+        return (*J2MEKeyFactory_Instance_Access())
 }
 
 
 func NewJ2MEKeyFactory() *J2MEKeyFactory {
-    this := &J2MEKeyFactory{}
+javaObject := new(J2MEKeyFactory)
+ return JavaInit_NewJ2MEKeyFactory(javaObject, javaObject) }
+func JavaInit_NewJ2MEKeyFactory(this *J2MEKeyFactory, javaSelf any) *J2MEKeyFactory {
+J2MEKeyFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -75,6 +82,8 @@ func (this *J2MEKeyFactory) Init() {
 
 
 func (this *J2MEKeyFactory) IsSubmission(input IInput) bool {
+input = JavaDesktopDynamic(input)
+
         if input == this.GameKeyFactory.FIRE {
             return true
         }
@@ -83,6 +92,8 @@ func (this *J2MEKeyFactory) IsSubmission(input IInput) bool {
 
 
 func (this *J2MEKeyFactory) IsDelete(input IInput) bool {
+input = JavaDesktopDynamic(input)
+
         if input == this.GameKeyFactory.GAME_D {
             return true
         }
@@ -91,11 +102,15 @@ func (this *J2MEKeyFactory) IsDelete(input IInput) bool {
 
 
 func (this *J2MEKeyFactory) IsBackSpace(input IInput) bool {
+input = JavaDesktopDynamic(input)
+
         return false
 }
 
 
 func (this *J2MEKeyFactory) IsUp(input IInput) bool {
+input = JavaDesktopDynamic(input)
+
         if input == this.GameKeyFactory.UP {
             return true
         }
@@ -104,6 +119,8 @@ func (this *J2MEKeyFactory) IsUp(input IInput) bool {
 
 
 func (this *J2MEKeyFactory) IsDown(input IInput) bool {
+input = JavaDesktopDynamic(input)
+
         if input == this.GameKeyFactory.DOWN {
             return true
         }
@@ -112,6 +129,8 @@ func (this *J2MEKeyFactory) IsDown(input IInput) bool {
 
 
 func (this *J2MEKeyFactory) IsLeft(input IInput) bool {
+input = JavaDesktopDynamic(input)
+
         if input == this.GameKeyFactory.LEFT {
             return true
         }
@@ -120,6 +139,8 @@ func (this *J2MEKeyFactory) IsLeft(input IInput) bool {
 
 
 func (this *J2MEKeyFactory) IsRight(input IInput) bool {
+input = JavaDesktopDynamic(input)
+
         if input == this.GameKeyFactory.RIGHT {
             return true
         }
@@ -128,9 +149,19 @@ func (this *J2MEKeyFactory) IsRight(input IInput) bool {
 
 
 func (this *J2MEKeyFactory) IsEnter(input IInput) bool {
+input = JavaDesktopDynamic(input)
+
         if input == this.GameKeyFactory.FIRE {
             return true
         }
         return false
 }
 
+
+var J2MEKeyFactory_classInit JavaClassInit
+func J2MEKeyFactory_EnsureInitialized() {
+J2MEKeyFactory_classInit.Ensure(func() {
+J2MEKeyFactory_Instance = NewJ2MEKeyFactory()
+})
+}
+func J2MEKeyFactory_Instance_Access() **J2MEKeyFactory { J2MEKeyFactory_EnsureInitialized(); return &J2MEKeyFactory_Instance }

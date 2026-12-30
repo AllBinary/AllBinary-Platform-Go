@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type AllBinaryLayerCircularPool struct {
+javaDesktopSelf any
+
     BaseCircularPool
 }
 
@@ -60,14 +62,21 @@ func (this *AllBinaryLayerCircularPool) AllBinaryLayerCircularPool_() *AllBinary
 
 
 func NewAllBinaryLayerCircularPool() *AllBinaryLayerCircularPool {
-    this := &AllBinaryLayerCircularPool{}
-    this.BaseCircularPool = *NewBaseCircularPool()
+javaObject := new(AllBinaryLayerCircularPool)
+ return JavaInit_NewAllBinaryLayerCircularPool(javaObject, javaObject) }
+func JavaInit_NewAllBinaryLayerCircularPool(this *AllBinaryLayerCircularPool, javaSelf any) *AllBinaryLayerCircularPool {
+this.javaDesktopSelf = javaSelf
+
+    
+    JavaInit_NewBaseCircularPool(&this.BaseCircularPool, javaSelf)
     return this
 }
 
 
 // throws Exception
 func (this *AllBinaryLayerCircularPool) InitAllBinaryLayerCircularPool(allbinaryLayerFactoryInterface AllBinaryLayerFactoryInterface, total int) {
+allbinaryLayerFactoryInterface = JavaDesktopDynamic(allbinaryLayerFactoryInterface)
+
         this.CircularIndexUtil = CircularIndexUtil_CreateInstance(total)
         this.OBJECT_ARRAY = make([]any, total)
         for localIndex := int(0); localIndex < total; localIndex++ {
@@ -75,3 +84,5 @@ func (this *AllBinaryLayerCircularPool) InitAllBinaryLayerCircularPool(allbinary
         }
 }
 
+func (this *AllBinaryLayerCircularPool) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *AllBinaryLayerCircularPool) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

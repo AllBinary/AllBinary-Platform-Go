@@ -59,19 +59,28 @@ func (this *OpenGLVUtilBase) OpenGLVUtilBase_() *OpenGLVUtilBase {
 
 
 func NewOpenGLVUtilBase() *OpenGLVUtilBase {
-    this := &OpenGLVUtilBase{}
+javaObject := new(OpenGLVUtilBase)
+ return JavaInit_NewOpenGLVUtilBase(javaObject, javaObject) }
+func JavaInit_NewOpenGLVUtilBase(this *OpenGLVUtilBase, javaSelf any) *OpenGLVUtilBase {
+    
     return this
 }
 
 
 func (this *OpenGLVUtilBase) GlTexEnvix(gl GL10, target int, pname int, param int) {
+gl = JavaDesktopDynamic(gl)
+
 }
 
 
 func (this *OpenGLVUtilBase) GlTexParameterix(gl GL10, target int, pname int, param int) {
+gl = JavaDesktopDynamic(gl)
+
 }
 
 
 func (this *OpenGLVUtilBase) GlGenerateMipmap(gl GL10, textureId int, target int, generateMipMap bool) {
+gl = JavaDesktopDynamic(gl)
+
 }
 

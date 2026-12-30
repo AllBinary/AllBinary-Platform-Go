@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type CollidableBaseBehaviorFactory struct {
+javaDesktopSelf any
+
 }
 
 // Implements CollidableBaseBehaviorFactoryInterface
@@ -59,7 +61,12 @@ func (this *CollidableBaseBehaviorFactory) CollidableBaseBehaviorFactory_() *Col
 
 
 func NewCollidableBaseBehaviorFactory() *CollidableBaseBehaviorFactory {
-    this := &CollidableBaseBehaviorFactory{}
+javaObject := new(CollidableBaseBehaviorFactory)
+ return JavaInit_NewCollidableBaseBehaviorFactory(javaObject, javaObject) }
+func JavaInit_NewCollidableBaseBehaviorFactory(this *CollidableBaseBehaviorFactory, javaSelf any) *CollidableBaseBehaviorFactory {
+this.javaDesktopSelf = javaSelf
+
+    
     return this
 }
 
@@ -68,3 +75,5 @@ func (this *CollidableBaseBehaviorFactory) CreateBehavior() ICollidableBaseBehav
         panic(errors.New(fmt.Sprint()))
 }
 
+func (this *CollidableBaseBehaviorFactory) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *CollidableBaseBehaviorFactory) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

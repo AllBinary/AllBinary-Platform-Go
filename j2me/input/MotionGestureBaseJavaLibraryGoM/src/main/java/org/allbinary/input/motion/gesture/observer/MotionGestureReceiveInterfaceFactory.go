@@ -47,7 +47,10 @@ type MotionGestureReceiveInterfaceFactory struct {
 
 
 func NewMotionGestureReceiveInterfaceFactory() *MotionGestureReceiveInterfaceFactory {
-    this := &MotionGestureReceiveInterfaceFactory{}
+javaObject := new(MotionGestureReceiveInterfaceFactory)
+ return JavaInit_NewMotionGestureReceiveInterfaceFactory(javaObject, javaObject) }
+func JavaInit_NewMotionGestureReceiveInterfaceFactory(this *MotionGestureReceiveInterfaceFactory, javaSelf any) *MotionGestureReceiveInterfaceFactory {
+    
     return this
 }
 

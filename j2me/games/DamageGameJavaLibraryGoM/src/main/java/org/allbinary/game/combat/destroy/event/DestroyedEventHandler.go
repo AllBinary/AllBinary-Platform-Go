@@ -47,50 +47,68 @@ type DestroyedEventHandler struct {
     List IBasicArrayList
 }
 
-var DestroyedEventHandler_Instance *DestroyedEventHandler = NewDestroyedEventHandler()
+var DestroyedEventHandler_CLASS_LOCK_OBJECT *SynchObject 
+var DestroyedEventHandler_Instance *DestroyedEventHandler 
 
 func (this *DestroyedEventHandler) initFields() {
     this.List = NewBasicArrayListD()
 }
 
 
-// synchronized
 func DestroyedEventHandler_GetInstance() *DestroyedEventHandler {
-        return DestroyedEventHandler_Instance
+DestroyedEventHandler_EnsureInitialized()
+
+        { // synchronized (DestroyedEventHandler_CLASS_LOCK_OBJECT)
+            return (*DestroyedEventHandler_Instance_Access())
+        }
+    panic("unreachable")
 }
 
 
 func NewDestroyedEventHandler() *DestroyedEventHandler {
-    this := &DestroyedEventHandler{}
-    this.BasicEventHandler = *NewBasicEventHandler()
+javaObject := new(DestroyedEventHandler)
+ return JavaInit_NewDestroyedEventHandler(javaObject, javaObject) }
+func JavaInit_NewDestroyedEventHandler(this *DestroyedEventHandler, javaSelf any) *DestroyedEventHandler {
+DestroyedEventHandler_EnsureInitialized()
+
+    
+    JavaInit_NewBasicEventHandler(&this.BasicEventHandler, javaSelf)
     this.initFields()
     return this
 }
 
 
 func (this *DestroyedEventHandler) AddListener(collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer) {
+collidableDestroyableDamageableLayer = JavaDesktopDynamic(collidableDestroyableDamageableLayer)
+
         if !this.List.Contains(collidableDestroyableDamageableLayer) {
             this.List.Add(collidableDestroyableDamageableLayer)
         }
 }
 
 
-// synchronized
 func (this *DestroyedEventHandler) RemoveAllListeners() {
-        this.List.Clear()
-        this.BasicEventHandler.RemoveAllListeners()
+        { // synchronized (this.LockObject)
+            this.List.Clear()
+            this.BasicEventHandler.RemoveAllListeners()
+        }
 }
 
 
-// synchronized
 func (this *DestroyedEventHandler) RemoveListener(eventListenerInterface EventListenerInterface) {
-        this.List.Remove(eventListenerInterface)
-        this.BasicEventHandler.RemoveListener(eventListenerInterface)
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
+        { // synchronized (this.LockObject)
+            this.List.Remove(eventListenerInterface)
+            this.BasicEventHandler.RemoveListener(eventListenerInterface)
+        }
 }
 
 
 // throws Exception
 func (this *DestroyedEventHandler) FireEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         for index := int(this.List.Size()); Java_PreDecrement(&index) >= 0;  {
             if tryControl1 := func() (tryControl1 int) {
                 defer func() {
@@ -113,7 +131,20 @@ func (this *DestroyedEventHandler) FireEvent(eventObject IAllBinaryEventObject) 
 
 // throws Exception
 func (this *DestroyedEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
+eventObject = JavaDesktopDynamic(eventObject)
+
         var destroyedEventListenerInterface DestroyedEventListenerInterface = func() DestroyedEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero DestroyedEventListenerInterface; return zero }; return value.(DestroyedEventListenerInterface) }(); _ = destroyedEventListenerInterface
         destroyedEventListenerInterface.OnDestroyed(func() *DestroyedEvent { value := any(eventObject); if value == nil { var zero *DestroyedEvent; return zero }; return value.(*DestroyedEvent) }())
 }
 
+var DestroyedEventHandler_classInit JavaClassInit
+func DestroyedEventHandler_EnsureInitialized() {
+DestroyedEventHandler_classInit.Ensure(func() {
+DestroyedEventHandler_CLASS_LOCK_OBJECT = NewSynchObject()
+DestroyedEventHandler_Instance = NewDestroyedEventHandler()
+})
+}
+func DestroyedEventHandler_CLASS_LOCK_OBJECT_Access() **SynchObject { DestroyedEventHandler_EnsureInitialized(); return &DestroyedEventHandler_CLASS_LOCK_OBJECT }
+func DestroyedEventHandler_Instance_Access() **DestroyedEventHandler { DestroyedEventHandler_EnsureInitialized(); return &DestroyedEventHandler_Instance }

@@ -45,22 +45,31 @@ var _ = unicode.IsDigit
 type AnimationFrameToImageUtil struct {
 }
 
-var AnimationFrameToImageUtil_Instance *AnimationFrameToImageUtil = NewAnimationFrameToImageUtil()
+var AnimationFrameToImageUtil_Instance *AnimationFrameToImageUtil 
 
 func NewAnimationFrameToImageUtil() *AnimationFrameToImageUtil {
-    this := &AnimationFrameToImageUtil{}
+javaObject := new(AnimationFrameToImageUtil)
+ return JavaInit_NewAnimationFrameToImageUtil(javaObject, javaObject) }
+func JavaInit_NewAnimationFrameToImageUtil(this *AnimationFrameToImageUtil, javaSelf any) *AnimationFrameToImageUtil {
+AnimationFrameToImageUtil_EnsureInitialized()
+
+    
     return this
 }
 
 
 func AnimationFrameToImageUtil_GetInstance() *AnimationFrameToImageUtil {
-        return AnimationFrameToImageUtil_Instance
+AnimationFrameToImageUtil_EnsureInitialized()
+
+        return (*AnimationFrameToImageUtil_Instance_Access())
 }
 
 
 // throws Exception
 func (this *AnimationFrameToImageUtil) GetInstanceTranslate(width int, height int, animationInterface IAnimation) IImage {
-        var image IImage = GameFeatureImageCacheFactory_GetInstance().Get(Java_ClassName(reflect.TypeOf(AnimationFrameToImageUtil_Instance)), ((width * 3) >> 1), ((height * 3) >> 1)); _ = image
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+        var image IImage = GameFeatureImageCacheFactory_GetInstance().Get(Java_ClassName(reflect.TypeOf((*AnimationFrameToImageUtil_Instance_Access()))), ((width * 3) >> 1), ((height * 3) >> 1)); _ = image
         var graphics IGraphics = image.GetGraphics(); _ = graphics
         var tranlateX int = (width >> 2); _ = tranlateX
         var tranlateY int = (height >> 2); _ = tranlateY
@@ -73,9 +82,18 @@ func (this *AnimationFrameToImageUtil) GetInstanceTranslate(width int, height in
 
 // throws Exception
 func (this *AnimationFrameToImageUtil) GetInstanceWH(width int, height int, animationInterface IAnimation) IImage {
-        var image IImage = GameFeatureImageCacheFactory_GetInstance().Get(Java_ClassName(reflect.TypeOf(AnimationFrameToImageUtil_Instance)), width, height); _ = image
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+        var image IImage = GameFeatureImageCacheFactory_GetInstance().Get(Java_ClassName(reflect.TypeOf((*AnimationFrameToImageUtil_Instance_Access()))), width, height); _ = image
         var graphics IGraphics = image.GetGraphics(); _ = graphics
         animationInterface.PaintXY(graphics, 0, 0)
         return image
 }
 
+var AnimationFrameToImageUtil_classInit JavaClassInit
+func AnimationFrameToImageUtil_EnsureInitialized() {
+AnimationFrameToImageUtil_classInit.Ensure(func() {
+AnimationFrameToImageUtil_Instance = NewAnimationFrameToImageUtil()
+})
+}
+func AnimationFrameToImageUtil_Instance_Access() **AnimationFrameToImageUtil { AnimationFrameToImageUtil_EnsureInitialized(); return &AnimationFrameToImageUtil_Instance }

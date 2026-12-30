@@ -43,11 +43,28 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ClientInformationFactory struct {
+javaDesktopSelf any
+
+}
+
+// The Java class ClientInformationFactory has subclasses so its variables are this interface
+type IClientInformationFactory interface {
+    ClientInformationFactory_() *ClientInformationFactory
+    GetInstance() IClientInformation
+}
+
+func (this *ClientInformationFactory) ClientInformationFactory_() *ClientInformationFactory {
+    return this
 }
 
 
 func NewClientInformationFactory() *ClientInformationFactory {
-    this := &ClientInformationFactory{}
+javaObject := new(ClientInformationFactory)
+ return JavaInit_NewClientInformationFactory(javaObject, javaObject) }
+func JavaInit_NewClientInformationFactory(this *ClientInformationFactory, javaSelf any) *ClientInformationFactory {
+this.javaDesktopSelf = javaSelf
+
+    
     return this
 }
 
@@ -60,3 +77,5 @@ func (this *ClientInformationFactory) GetInstance() IClientInformation {
         return NewClientInformation(stringUtil.NULL_STRING, stringUtil.NULL_STRING, stringUtil.NULL_STRING, stringUtil.NULL_STRING)
 }
 
+func (this *ClientInformationFactory) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ClientInformationFactory) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

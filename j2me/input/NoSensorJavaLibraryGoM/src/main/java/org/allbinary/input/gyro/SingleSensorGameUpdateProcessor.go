@@ -48,8 +48,11 @@ type SingleSensorGameUpdateProcessor struct {
 
 
 func NewSingleSensorGameUpdateProcessor() *SingleSensorGameUpdateProcessor {
-    this := &SingleSensorGameUpdateProcessor{}
-    this.SensorGameUpdateProcessor = *NewSensorGameUpdateProcessor()
+javaObject := new(SingleSensorGameUpdateProcessor)
+ return JavaInit_NewSingleSensorGameUpdateProcessor(javaObject, javaObject) }
+func JavaInit_NewSingleSensorGameUpdateProcessor(this *SingleSensorGameUpdateProcessor, javaSelf any) *SingleSensorGameUpdateProcessor {
+    
+    JavaInit_NewSensorGameUpdateProcessor(&this.SensorGameUpdateProcessor, javaSelf)
     return this
 }
 
@@ -62,4 +65,3 @@ func (this *SingleSensorGameUpdateProcessor) Process(anyType any) {
 // throws Exception
 func (this *SingleSensorGameUpdateProcessor) SendNotifications(anyType any) {
 }
-

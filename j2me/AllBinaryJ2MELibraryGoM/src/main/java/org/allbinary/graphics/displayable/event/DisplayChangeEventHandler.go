@@ -46,24 +46,43 @@ type DisplayChangeEventHandler struct {
     BasicEventHandler
 }
 
-var DisplayChangeEventHandler_SINGLETON *DisplayChangeEventHandler = NewDisplayChangeEventHandler()
+var DisplayChangeEventHandler_SINGLETON *DisplayChangeEventHandler 
 
 
 func DisplayChangeEventHandler_GetInstance() *DisplayChangeEventHandler {
-        return DisplayChangeEventHandler_SINGLETON
+DisplayChangeEventHandler_EnsureInitialized()
+
+        return (*DisplayChangeEventHandler_SINGLETON_Access())
 }
 
 
 func NewDisplayChangeEventHandler() *DisplayChangeEventHandler {
-    this := &DisplayChangeEventHandler{}
-    this.BasicEventHandler = *NewBasicEventHandler()
+javaObject := new(DisplayChangeEventHandler)
+ return JavaInit_NewDisplayChangeEventHandler(javaObject, javaObject) }
+func JavaInit_NewDisplayChangeEventHandler(this *DisplayChangeEventHandler, javaSelf any) *DisplayChangeEventHandler {
+DisplayChangeEventHandler_EnsureInitialized()
+
+    
+    JavaInit_NewBasicEventHandler(&this.BasicEventHandler, javaSelf)
     return this
 }
 
 
 // throws Exception
 func (this *DisplayChangeEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
+eventObject = JavaDesktopDynamic(eventObject)
+
         var displayChangeEventListener DisplayChangeEventListener = (func() DisplayChangeEventListener { value := any(eventListenerInterface); if value == nil { var zero DisplayChangeEventListener; return zero }; return value.(DisplayChangeEventListener) }()); _ = displayChangeEventListener
         displayChangeEventListener.OnDisplayChangeEvent(func() *DisplayChangeEvent { value := any(eventObject); if value == nil { var zero *DisplayChangeEvent; return zero }; return value.(*DisplayChangeEvent) }())
 }
 
+
+var DisplayChangeEventHandler_classInit JavaClassInit
+func DisplayChangeEventHandler_EnsureInitialized() {
+DisplayChangeEventHandler_classInit.Ensure(func() {
+DisplayChangeEventHandler_SINGLETON = NewDisplayChangeEventHandler()
+})
+}
+func DisplayChangeEventHandler_SINGLETON_Access() **DisplayChangeEventHandler { DisplayChangeEventHandler_EnsureInitialized(); return &DisplayChangeEventHandler_SINGLETON }

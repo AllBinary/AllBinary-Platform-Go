@@ -45,15 +45,30 @@ var _ = unicode.IsDigit
 type NoButtonsTouchInputFactory struct {
 }
 
-var NoButtonsTouchInputFactory_Instance IBaseTouchInput = NewBaseTouchInput()
+var NoButtonsTouchInputFactory_Instance IBaseTouchInput 
 
 func NewNoButtonsTouchInputFactory() *NoButtonsTouchInputFactory {
-    this := &NoButtonsTouchInputFactory{}
+javaObject := new(NoButtonsTouchInputFactory)
+ return JavaInit_NewNoButtonsTouchInputFactory(javaObject, javaObject) }
+func JavaInit_NewNoButtonsTouchInputFactory(this *NoButtonsTouchInputFactory, javaSelf any) *NoButtonsTouchInputFactory {
+NoButtonsTouchInputFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func NoButtonsTouchInputFactory_GetInstance() IBaseTouchInput {
-        return NoButtonsTouchInputFactory_Instance
+NoButtonsTouchInputFactory_EnsureInitialized()
+
+        return (*NoButtonsTouchInputFactory_Instance_Access())
 }
 
+
+var NoButtonsTouchInputFactory_classInit JavaClassInit
+func NoButtonsTouchInputFactory_EnsureInitialized() {
+NoButtonsTouchInputFactory_classInit.Ensure(func() {
+NoButtonsTouchInputFactory_Instance = NewBaseTouchInput()
+})
+}
+func NoButtonsTouchInputFactory_Instance_Access() *IBaseTouchInput { NoButtonsTouchInputFactory_EnsureInitialized(); return &NoButtonsTouchInputFactory_Instance }

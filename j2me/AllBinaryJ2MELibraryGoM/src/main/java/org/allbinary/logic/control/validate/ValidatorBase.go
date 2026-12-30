@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ValidatorBase struct {
+javaDesktopSelf any
+
 }
 
 // Implements ValidatorBaseInterface
@@ -60,16 +62,25 @@ func (this *ValidatorBase) ValidatorBase_() *ValidatorBase {
     return this
 }
 
-var ValidatorBase_Instance IValidatorBase = NewValidatorBase()
+var ValidatorBase_Instance IValidatorBase 
 
 
 func ValidatorBase_GetInstance() IValidatorBase {
-        return ValidatorBase_Instance
+ValidatorBase_EnsureInitialized()
+
+        return (*ValidatorBase_Instance_Access())
 }
 
 
 func NewValidatorBase() *ValidatorBase {
-    this := &ValidatorBase{}
+javaObject := new(ValidatorBase)
+ return JavaInit_NewValidatorBase(javaObject, javaObject) }
+func JavaInit_NewValidatorBase(this *ValidatorBase, javaSelf any) *ValidatorBase {
+this.javaDesktopSelf = javaSelf
+
+ValidatorBase_EnsureInitialized()
+
+    
     return this
 }
 
@@ -93,3 +104,14 @@ func (this *ValidatorBase) ToList() IBasicArrayList {
         return BasicArrayListUtil_GetInstance().GetImmutableInstance()
 }
 
+
+var ValidatorBase_classInit JavaClassInit
+func ValidatorBase_EnsureInitialized() {
+ValidatorBase_classInit.Ensure(func() {
+ValidatorBase_Instance = NewValidatorBase()
+})
+}
+func ValidatorBase_Instance_Access() *IValidatorBase { ValidatorBase_EnsureInitialized(); return &ValidatorBase_Instance }
+
+func (this *ValidatorBase) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ValidatorBase) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

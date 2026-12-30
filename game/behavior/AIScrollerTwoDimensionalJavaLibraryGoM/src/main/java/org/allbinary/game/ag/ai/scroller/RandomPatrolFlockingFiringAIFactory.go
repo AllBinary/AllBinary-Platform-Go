@@ -51,16 +51,22 @@ type RandomPatrolFlockingFiringAIFactory struct {
 
 
 func NewRandomPatrolFlockingFiringAIFactory() *RandomPatrolFlockingFiringAIFactory {
-    this := &RandomPatrolFlockingFiringAIFactory{}
+javaObject := new(RandomPatrolFlockingFiringAIFactory)
+ return JavaInit_NewRandomPatrolFlockingFiringAIFactory(javaObject, javaObject) }
+func JavaInit_NewRandomPatrolFlockingFiringAIFactory(this *RandomPatrolFlockingFiringAIFactory, javaSelf any) *RandomPatrolFlockingFiringAIFactory {
+    
     return this
 }
 
 
 // throws Exception
 func (this *RandomPatrolFlockingFiringAIFactory) GetInstance(hashtable *ABHashtable[any, any], ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) ArtificialIntelligenceInterface {
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
         var artificialIntelligenceInterface []ArtificialIntelligenceInterface = make([]ArtificialIntelligenceInterface, 2); _ = artificialIntelligenceInterface
         artificialIntelligenceInterface[0] = NewRandomPatrolAI(hashtable, ownerLayerInterface, gameInput)
         artificialIntelligenceInterface[1] = NewTimedFireAI(1800, ownerLayerInterface, gameInput)
         return NewArrayAI(artificialIntelligenceInterface, ownerLayerInterface, gameInput)
 }
-

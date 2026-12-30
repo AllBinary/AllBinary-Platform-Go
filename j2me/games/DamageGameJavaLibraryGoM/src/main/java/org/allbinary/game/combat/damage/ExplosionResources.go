@@ -49,7 +49,7 @@ type ExplosionResources struct {
     THIRD_EXPLOSION_RESOURCE string
 }
 
-var ExplosionResources_Instance *ExplosionResources = NewExplosionResources()
+var ExplosionResources_Instance *ExplosionResources 
 
 func (this *ExplosionResources) initFields() {
     this.EXPLOSION_90_RESOURCE = "/explosion_sprite_90_by_90.png"
@@ -60,13 +60,27 @@ func (this *ExplosionResources) initFields() {
 
 
 func ExplosionResources_GetInstance() *ExplosionResources {
-        return ExplosionResources_Instance
+ExplosionResources_EnsureInitialized()
+
+        return (*ExplosionResources_Instance_Access())
 }
 
 
 func NewExplosionResources() *ExplosionResources {
-    this := &ExplosionResources{}
+javaObject := new(ExplosionResources)
+ return JavaInit_NewExplosionResources(javaObject, javaObject) }
+func JavaInit_NewExplosionResources(this *ExplosionResources, javaSelf any) *ExplosionResources {
+ExplosionResources_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
+var ExplosionResources_classInit JavaClassInit
+func ExplosionResources_EnsureInitialized() {
+ExplosionResources_classInit.Ensure(func() {
+ExplosionResources_Instance = NewExplosionResources()
+})
+}
+func ExplosionResources_Instance_Access() **ExplosionResources { ExplosionResources_EnsureInitialized(); return &ExplosionResources_Instance }

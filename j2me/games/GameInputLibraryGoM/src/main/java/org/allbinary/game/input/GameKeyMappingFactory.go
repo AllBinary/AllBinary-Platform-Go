@@ -46,7 +46,7 @@ type GameKeyMappingFactory struct {
     IntKeyToGameKey []*GameKey
 }
 
-var GameKeyMappingFactory_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GameKeyMappingFactory_Instance any 
 
 func (this *GameKeyMappingFactory) initFields() {
     this.IntKeyToGameKey = make([]*GameKey, InputFactory_GetInstance().MAX)
@@ -54,15 +54,22 @@ func (this *GameKeyMappingFactory) initFields() {
 
 
 func GameKeyMappingFactory_GetInstance() *GameKeyMappingFactory {
-        if GameKeyMappingFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GameKeyMappingFactory_Instance = NewGameKeyMappingFactory()
+GameKeyMappingFactory_EnsureInitialized()
+
+        if (*GameKeyMappingFactory_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GameKeyMappingFactory_Instance_Access()) = NewGameKeyMappingFactory()
         }
-        return func() *GameKeyMappingFactory { value := any(GameKeyMappingFactory_Instance); if value == nil { var zero *GameKeyMappingFactory; return zero }; return value.(*GameKeyMappingFactory) }()
+        return func() *GameKeyMappingFactory { value := any((*GameKeyMappingFactory_Instance_Access())); if value == nil { var zero *GameKeyMappingFactory; return zero }; return value.(*GameKeyMappingFactory) }()
 }
 
 
 func NewGameKeyMappingFactory() *GameKeyMappingFactory {
-    this := &GameKeyMappingFactory{}
+javaObject := new(GameKeyMappingFactory)
+ return JavaInit_NewGameKeyMappingFactory(javaObject, javaObject) }
+func JavaInit_NewGameKeyMappingFactory(this *GameKeyMappingFactory, javaSelf any) *GameKeyMappingFactory {
+GameKeyMappingFactory_EnsureInitialized()
+
+    
     this.initFields()
         var gameKeyFactory *GameKeyFactory = GameKeyFactory_GetInstance(); _ = gameKeyFactory
         this.SetGameKey(gameKeyFactory.NONE)
@@ -102,3 +109,11 @@ func (this *GameKeyMappingFactory) SetGameKey(gameKey *GameKey) {
         this.IntKeyToGameKey[gameKey.GetId()] = gameKey
 }
 
+
+var GameKeyMappingFactory_classInit JavaClassInit
+func GameKeyMappingFactory_EnsureInitialized() {
+GameKeyMappingFactory_classInit.Ensure(func() {
+GameKeyMappingFactory_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GameKeyMappingFactory_Instance_Access() *any { GameKeyMappingFactory_EnsureInitialized(); return &GameKeyMappingFactory_Instance }

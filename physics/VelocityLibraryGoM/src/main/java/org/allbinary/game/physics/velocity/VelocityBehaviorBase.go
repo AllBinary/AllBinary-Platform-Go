@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type VelocityBehaviorBase struct {
+javaDesktopSelf any
+
 }
 
 // The Java class VelocityBehaviorBase has subclasses so its variables are this interface
@@ -59,19 +61,32 @@ func (this *VelocityBehaviorBase) VelocityBehaviorBase_() *VelocityBehaviorBase 
 
 
 func NewVelocityBehaviorBase() *VelocityBehaviorBase {
-    this := &VelocityBehaviorBase{}
+javaObject := new(VelocityBehaviorBase)
+ return JavaInit_NewVelocityBehaviorBase(javaObject, javaObject) }
+func JavaInit_NewVelocityBehaviorBase(this *VelocityBehaviorBase, javaSelf any) *VelocityBehaviorBase {
+this.javaDesktopSelf = javaSelf
+
+    
     return this
 }
 
 
 func (this *VelocityBehaviorBase) Reduce(velocityProperties IBasicVelocityProperties, nominator int, denominator int) {
+velocityProperties = JavaDesktopDynamic(velocityProperties)
+
 }
 
 
 func (this *VelocityBehaviorBase) ReduceX(velocityProperties IBasicVelocityProperties, nominator int, denominator int) {
+velocityProperties = JavaDesktopDynamic(velocityProperties)
+
 }
 
 
 func (this *VelocityBehaviorBase) ReduceY(velocityProperties IBasicVelocityProperties, nominator int, denominator int) {
+velocityProperties = JavaDesktopDynamic(velocityProperties)
+
 }
 
+func (this *VelocityBehaviorBase) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *VelocityBehaviorBase) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

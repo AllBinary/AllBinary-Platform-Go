@@ -45,20 +45,39 @@ var _ = unicode.IsDigit
 type FontDebugFactory struct {
 }
 
-var FontDebugFactory_Instance *FontDebugFactory = NewFontDebugFactory()
+var FontDebugFactory_Instance *FontDebugFactory 
 
 func NewFontDebugFactory() *FontDebugFactory {
-    this := &FontDebugFactory{}
+javaObject := new(FontDebugFactory)
+ return JavaInit_NewFontDebugFactory(javaObject, javaObject) }
+func JavaInit_NewFontDebugFactory(this *FontDebugFactory, javaSelf any) *FontDebugFactory {
+FontDebugFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func FontDebugFactory_GetInstance() *FontDebugFactory {
-        return FontDebugFactory_Instance
+FontDebugFactory_EnsureInitialized()
+
+        return (*FontDebugFactory_Instance_Access())
 }
 
 
 func (this *FontDebugFactory) SetFont(font IFont, graphics IGraphics) {
+font = JavaDesktopDynamic(font)
+
+graphics = JavaDesktopDynamic(graphics)
+
         graphics.SetFont(font)
 }
 
+
+var FontDebugFactory_classInit JavaClassInit
+func FontDebugFactory_EnsureInitialized() {
+FontDebugFactory_classInit.Ensure(func() {
+FontDebugFactory_Instance = NewFontDebugFactory()
+})
+}
+func FontDebugFactory_Instance_Access() **FontDebugFactory { FontDebugFactory_EnsureInitialized(); return &FontDebugFactory_Instance }

@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ItemIndexDx struct {
+javaDesktopSelf any
+
 }
 
 // The Java class ItemIndexDx has subclasses so its variables are this interface
@@ -55,21 +57,43 @@ func (this *ItemIndexDx) ItemIndexDx_() *ItemIndexDx {
     return this
 }
 
-var ItemIndexDx_Instance IItemIndexDx = NewItemIndexDx()
+var ItemIndexDx_Instance IItemIndexDx 
 
 func NewItemIndexDx() *ItemIndexDx {
-    this := &ItemIndexDx{}
+javaObject := new(ItemIndexDx)
+ return JavaInit_NewItemIndexDx(javaObject, javaObject) }
+func JavaInit_NewItemIndexDx(this *ItemIndexDx, javaSelf any) *ItemIndexDx {
+this.javaDesktopSelf = javaSelf
+
+ItemIndexDx_EnsureInitialized()
+
+    
     return this
 }
 
 
 func ItemIndexDx_GetInstance() IItemIndexDx {
-        return ItemIndexDx_Instance
+ItemIndexDx_EnsureInitialized()
+
+        return (*ItemIndexDx_Instance_Access())
 }
 
 
 // throws Exception
 func (this *ItemIndexDx) GetDx(index int, item IABCustomItem, dx int, dy int) int {
+item = JavaDesktopDynamic(item)
+
         return 0
 }
 
+
+var ItemIndexDx_classInit JavaClassInit
+func ItemIndexDx_EnsureInitialized() {
+ItemIndexDx_classInit.Ensure(func() {
+ItemIndexDx_Instance = NewItemIndexDx()
+})
+}
+func ItemIndexDx_Instance_Access() *IItemIndexDx { ItemIndexDx_EnsureInitialized(); return &ItemIndexDx_Instance }
+
+func (this *ItemIndexDx) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ItemIndexDx) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

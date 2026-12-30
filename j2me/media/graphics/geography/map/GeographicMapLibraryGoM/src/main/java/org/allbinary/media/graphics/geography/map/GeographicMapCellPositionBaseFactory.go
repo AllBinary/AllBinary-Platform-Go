@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GeographicMapCellPositionBaseFactory struct {
+javaDesktopSelf any
+
 }
 
 // The Java class GeographicMapCellPositionBaseFactory has subclasses so its variables are this interface
@@ -57,13 +59,22 @@ func (this *GeographicMapCellPositionBaseFactory) GeographicMapCellPositionBaseF
 
 
 func NewGeographicMapCellPositionBaseFactory() *GeographicMapCellPositionBaseFactory {
-    this := &GeographicMapCellPositionBaseFactory{}
+javaObject := new(GeographicMapCellPositionBaseFactory)
+ return JavaInit_NewGeographicMapCellPositionBaseFactory(javaObject, javaObject) }
+func JavaInit_NewGeographicMapCellPositionBaseFactory(this *GeographicMapCellPositionBaseFactory, javaSelf any) *GeographicMapCellPositionBaseFactory {
+this.javaDesktopSelf = javaSelf
+
+    
     return this
 }
 
 
 // throws Exception
 func (this *GeographicMapCellPositionBaseFactory) GetInstance(geographicMapInterface IBasicGeographicMap) IBasicGeographicMapCellPositionFactory {
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
         return NewBasicGeographicMapCellPositionFactory(geographicMapInterface)
 }
 
+func (this *GeographicMapCellPositionBaseFactory) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GeographicMapCellPositionBaseFactory) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

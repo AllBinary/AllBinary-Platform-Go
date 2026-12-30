@@ -47,4 +47,3 @@ type GameNotificationListenerInterface interface {
     OnGameNotificationEvent(gameNotificationEvent *GameNotificationEvent)
 }
 
-

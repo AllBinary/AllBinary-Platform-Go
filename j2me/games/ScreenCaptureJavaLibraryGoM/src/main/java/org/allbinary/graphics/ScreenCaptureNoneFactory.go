@@ -45,15 +45,30 @@ var _ = unicode.IsDigit
 type ScreenCaptureNoneFactory struct {
 }
 
-var ScreenCaptureNoneFactory_Instance IScreenCapture = NewScreenCapture()
+var ScreenCaptureNoneFactory_Instance IScreenCapture 
 
 func NewScreenCaptureNoneFactory() *ScreenCaptureNoneFactory {
-    this := &ScreenCaptureNoneFactory{}
+javaObject := new(ScreenCaptureNoneFactory)
+ return JavaInit_NewScreenCaptureNoneFactory(javaObject, javaObject) }
+func JavaInit_NewScreenCaptureNoneFactory(this *ScreenCaptureNoneFactory, javaSelf any) *ScreenCaptureNoneFactory {
+ScreenCaptureNoneFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func ScreenCaptureNoneFactory_GetInstance() IScreenCapture {
-        return ScreenCaptureNoneFactory_Instance
+ScreenCaptureNoneFactory_EnsureInitialized()
+
+        return (*ScreenCaptureNoneFactory_Instance_Access())
 }
 
+
+var ScreenCaptureNoneFactory_classInit JavaClassInit
+func ScreenCaptureNoneFactory_EnsureInitialized() {
+ScreenCaptureNoneFactory_classInit.Ensure(func() {
+ScreenCaptureNoneFactory_Instance = NewScreenCapture()
+})
+}
+func ScreenCaptureNoneFactory_Instance_Access() *IScreenCapture { ScreenCaptureNoneFactory_EnsureInitialized(); return &ScreenCaptureNoneFactory_Instance }

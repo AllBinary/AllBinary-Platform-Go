@@ -47,7 +47,7 @@ type ViewPositionEventHandler struct {
     List IBasicArrayList
 }
 
-var ViewPositionEventHandler_SINGLETON *ViewPositionEventHandler = NewViewPositionEventHandler()
+var ViewPositionEventHandler_SINGLETON *ViewPositionEventHandler 
 
 func (this *ViewPositionEventHandler) initFields() {
     this.List = NewBasicArrayListD()
@@ -55,19 +55,28 @@ func (this *ViewPositionEventHandler) initFields() {
 
 
 func ViewPositionEventHandler_GetInstance() *ViewPositionEventHandler {
-        return ViewPositionEventHandler_SINGLETON
+ViewPositionEventHandler_EnsureInitialized()
+
+        return (*ViewPositionEventHandler_SINGLETON_Access())
 }
 
 
 func NewViewPositionEventHandler() *ViewPositionEventHandler {
-    this := &ViewPositionEventHandler{}
-    this.BasicEventHandler = *NewBasicEventHandler()
+javaObject := new(ViewPositionEventHandler)
+ return JavaInit_NewViewPositionEventHandler(javaObject, javaObject) }
+func JavaInit_NewViewPositionEventHandler(this *ViewPositionEventHandler, javaSelf any) *ViewPositionEventHandler {
+ViewPositionEventHandler_EnsureInitialized()
+
+    
+    JavaInit_NewBasicEventHandler(&this.BasicEventHandler, javaSelf)
     this.initFields()
     return this
 }
 
 
 func (this *ViewPositionEventHandler) AddListener(layerInterface IAllBinaryLayer) {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         if !this.List.Contains(layerInterface) {
             this.List.Add(layerInterface)
         }
@@ -81,6 +90,8 @@ func (this *ViewPositionEventHandler) RemoveAllListeners() {
 
 
 func (this *ViewPositionEventHandler) RemoveListener(eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
         this.List.Remove(eventListenerInterface)
         this.BasicEventHandler.RemoveListener(eventListenerInterface)
 }
@@ -88,6 +99,8 @@ func (this *ViewPositionEventHandler) RemoveListener(eventListenerInterface Even
 
 // throws Exception
 func (this *ViewPositionEventHandler) FireEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         for index := int(this.List.Size()); Java_PreDecrement(&index) >= 0;  {
             if tryControl1 := func() (tryControl1 int) {
                 defer func() {
@@ -110,7 +123,19 @@ func (this *ViewPositionEventHandler) FireEvent(eventObject IAllBinaryEventObjec
 
 // throws Exception
 func (this *ViewPositionEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
+eventObject = JavaDesktopDynamic(eventObject)
+
         var viewPositionEventListenerInterface ViewPositionEventListenerInterface = (func() ViewPositionEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero ViewPositionEventListenerInterface; return zero }; return value.(ViewPositionEventListenerInterface) }()); _ = viewPositionEventListenerInterface
         viewPositionEventListenerInterface.OnChangeEvent(func() *ViewPositionEvent { value := any(eventObject); if value == nil { var zero *ViewPositionEvent; return zero }; return value.(*ViewPositionEvent) }())
 }
 
+
+var ViewPositionEventHandler_classInit JavaClassInit
+func ViewPositionEventHandler_EnsureInitialized() {
+ViewPositionEventHandler_classInit.Ensure(func() {
+ViewPositionEventHandler_SINGLETON = NewViewPositionEventHandler()
+})
+}
+func ViewPositionEventHandler_SINGLETON_Access() **ViewPositionEventHandler { ViewPositionEventHandler_EnsureInitialized(); return &ViewPositionEventHandler_SINGLETON }

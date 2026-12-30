@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type AbPath struct {
+javaDesktopSelf any
+
     CommonSeps *CommonSeps
     AbPathData *AbPathData
     AbPathUtil *PathUtil
@@ -109,7 +111,12 @@ func AbPath_CreateAbPath() IAbPath {
 
 
 func NewAbPath(aPath string, name string) *AbPath {
-    this := &AbPath{}
+javaObject := new(AbPath)
+ return JavaInit_NewAbPath(javaObject, javaObject, aPath, name) }
+func JavaInit_NewAbPath(this *AbPath, javaSelf any, aPath string, name string) *AbPath {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         var stringValidationUtil *StringValidationUtil = StringValidationUtil_GetInstance(); _ = stringValidationUtil
         if !stringValidationUtil.IsEmpty(aPath) {
@@ -163,7 +170,7 @@ func (this *AbPath) GetPathFromPath(aPath string) string {
                     beginIndex++
                     this.NumberOfSeps++
                     if this.NumberOfSeps > 2 {
-                        panic(errors.New(fmt.Sprint("Should Not Have More Than Two Seps")))
+                        panic(errors.New(JavaDesktopString("Should Not Have More Than Two Seps")))
                     }
                 }
                 tempPath = tempPath[beginIndex:len(tempPath)]
@@ -191,7 +198,7 @@ func (this *AbPath) ToString() string {
         }
         stringBuffer.Append(this.GetPath())
         stringBuffer.Append(this.NameP)
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *AbPath) String() string {
@@ -208,7 +215,7 @@ func (this *AbPath) ToFileSystemString() string {
             stringBuffer.Append(filePathData.PATH_START)
             stringBuffer.Append(FilePathUtil_Adjust(this.GetPath()))
             stringBuffer.Append(this.NameP)
-            return fmt.Sprint(stringBuffer)
+            return JavaDesktopString(stringBuffer)
         } else {
             return FilePathUtil_Adjust(this.GetPath()) + this.NameP
         }
@@ -225,3 +232,6 @@ func (this *AbPath) SetPath(path string) {
         this.Path = path
 }
 
+
+func (this *AbPath) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *AbPath) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -49,13 +49,18 @@ type OverScanColorFillPaintable struct {
 
 
 func NewOverScanColorFillPaintable(basicColor *BasicColor) *OverScanColorFillPaintable {
-    this := &OverScanColorFillPaintable{}
-        this.ColorFillPaintable = *NewColorFillPaintable(basicColor)
+javaObject := new(OverScanColorFillPaintable)
+ return JavaInit_NewOverScanColorFillPaintable(javaObject, javaObject, basicColor) }
+func JavaInit_NewOverScanColorFillPaintable(this *OverScanColorFillPaintable, javaSelf any, basicColor *BasicColor) *OverScanColorFillPaintable {
+    
+        JavaInit_NewColorFillPaintable(&this.ColorFillPaintable, javaSelf, basicColor)
     return this
 }
 
 
 func (this *OverScanColorFillPaintable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         graphics.SetColor(this.ColorP)
         graphics.FillRect(-graphics.GetClipX(), -graphics.GetClipY(), this.DisplayInfoSingleton.GetLastWidth() + (graphics.GetClipX() * 2), this.DisplayInfoSingleton.GetLastHeight() + (graphics.GetClipY() * 2))
 }

@@ -46,23 +46,37 @@ type LastFetchHighScoresFactory struct {
     HighScoresArray []IHighScores
 }
 
-var LastFetchHighScoresFactory_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var LastFetchHighScoresFactory_Instance any 
 
 func (this *LastFetchHighScoresFactory) initFields() {
     this.HighScoresArray = NoHighScoresFactory_GetInstance().NO_HIGH_SCORES
 }
 
 func NewLastFetchHighScoresFactory() *LastFetchHighScoresFactory {
-    this := &LastFetchHighScoresFactory{}
+javaObject := new(LastFetchHighScoresFactory)
+ return JavaInit_NewLastFetchHighScoresFactory(javaObject, javaObject) }
+func JavaInit_NewLastFetchHighScoresFactory(this *LastFetchHighScoresFactory, javaSelf any) *LastFetchHighScoresFactory {
+LastFetchHighScoresFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func LastFetchHighScoresFactory_GetInstance() *LastFetchHighScoresFactory {
-        if LastFetchHighScoresFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            LastFetchHighScoresFactory_Instance = NewLastFetchHighScoresFactory()
+LastFetchHighScoresFactory_EnsureInitialized()
+
+        if (*LastFetchHighScoresFactory_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*LastFetchHighScoresFactory_Instance_Access()) = NewLastFetchHighScoresFactory()
         }
-        return func() *LastFetchHighScoresFactory { value := any(LastFetchHighScoresFactory_Instance); if value == nil { var zero *LastFetchHighScoresFactory; return zero }; return value.(*LastFetchHighScoresFactory) }()
+        return func() *LastFetchHighScoresFactory { value := any((*LastFetchHighScoresFactory_Instance_Access())); if value == nil { var zero *LastFetchHighScoresFactory; return zero }; return value.(*LastFetchHighScoresFactory) }()
 }
 
+var LastFetchHighScoresFactory_classInit JavaClassInit
+func LastFetchHighScoresFactory_EnsureInitialized() {
+LastFetchHighScoresFactory_classInit.Ensure(func() {
+LastFetchHighScoresFactory_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func LastFetchHighScoresFactory_Instance_Access() *any { LastFetchHighScoresFactory_EnsureInitialized(); return &LastFetchHighScoresFactory_Instance }

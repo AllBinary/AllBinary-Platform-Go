@@ -46,17 +46,24 @@ type NoMenuInputProcessor struct {
     BasicMenuInputProcessor
 }
 
-var NoMenuInputProcessor_SINGLETON *NoMenuInputProcessor = NewNoMenuInputProcessor()
+var NoMenuInputProcessor_SINGLETON *NoMenuInputProcessor 
 
 
 func NoMenuInputProcessor_GetInstance() *NoMenuInputProcessor {
-        return NoMenuInputProcessor_SINGLETON
+NoMenuInputProcessor_EnsureInitialized()
+
+        return (*NoMenuInputProcessor_SINGLETON_Access())
 }
 
 
 func NewNoMenuInputProcessor() *NoMenuInputProcessor {
-    this := &NoMenuInputProcessor{}
-        this.BasicMenuInputProcessor = *NewBasicMenuInputProcessor(BasicArrayListUtil_GetInstance().GetImmutableInstance(), -1, NullCanvas_NULL_CANVAS)
+javaObject := new(NoMenuInputProcessor)
+ return JavaInit_NewNoMenuInputProcessor(javaObject, javaObject) }
+func JavaInit_NewNoMenuInputProcessor(this *NoMenuInputProcessor, javaSelf any) *NoMenuInputProcessor {
+NoMenuInputProcessor_EnsureInitialized()
+
+    
+        JavaInit_NewBasicMenuInputProcessor(&this.BasicMenuInputProcessor, javaSelf, BasicArrayListUtil_GetInstance().GetImmutableInstance(), -1, (*NullCanvas_NULL_CANVAS_Access()))
     return this
 }
 
@@ -74,3 +81,11 @@ func (this *NoMenuInputProcessor) OnUpGameKeyEvent(gameKeyEvent *GameKeyEvent) {
 func (this *NoMenuInputProcessor) OnMotionGestureEvent(motionGestureEvent *MotionGestureEvent) {
 }
 
+
+var NoMenuInputProcessor_classInit JavaClassInit
+func NoMenuInputProcessor_EnsureInitialized() {
+NoMenuInputProcessor_classInit.Ensure(func() {
+NoMenuInputProcessor_SINGLETON = NewNoMenuInputProcessor()
+})
+}
+func NoMenuInputProcessor_SINGLETON_Access() **NoMenuInputProcessor { NoMenuInputProcessor_EnsureInitialized(); return &NoMenuInputProcessor_SINGLETON }

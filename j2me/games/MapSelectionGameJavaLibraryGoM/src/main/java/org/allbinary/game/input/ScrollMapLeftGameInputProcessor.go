@@ -49,14 +49,18 @@ type ScrollMapLeftGameInputProcessor struct {
 
 
 func NewScrollMapLeftGameInputProcessor(scrollMapPlayerGameInput *ScrollMapPlayerGameInput) *ScrollMapLeftGameInputProcessor {
-    this := &ScrollMapLeftGameInputProcessor{}
-        this.ScrollMapGameInputProcessor = *NewScrollMapGameInputProcessor(scrollMapPlayerGameInput)
+javaObject := new(ScrollMapLeftGameInputProcessor)
+ return JavaInit_NewScrollMapLeftGameInputProcessor(javaObject, javaObject, scrollMapPlayerGameInput) }
+func JavaInit_NewScrollMapLeftGameInputProcessor(this *ScrollMapLeftGameInputProcessor, javaSelf any, scrollMapPlayerGameInput *ScrollMapPlayerGameInput) *ScrollMapLeftGameInputProcessor {
+    
+        JavaInit_NewScrollMapGameInputProcessor(&this.ScrollMapGameInputProcessor, javaSelf, scrollMapPlayerGameInput)
     return this
 }
 
 
 // throws Exception
 func (this *ScrollMapLeftGameInputProcessor) ProcessEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
         this.ScrollMapPlayerGameInput.Left()
 }
-

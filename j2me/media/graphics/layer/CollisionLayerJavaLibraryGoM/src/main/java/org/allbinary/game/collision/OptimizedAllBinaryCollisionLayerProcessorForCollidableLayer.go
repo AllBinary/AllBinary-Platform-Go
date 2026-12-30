@@ -49,14 +49,21 @@ type OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer struct {
 
 
 func NewOptimizedAllBinaryCollisionLayerProcessorForCollidableLayer() *OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer {
-    this := &OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer{}
-        this.LayerProcessor = *NewLayerProcessor(NewOptimizedAllBinaryCollisionLayerManager())
+javaObject := new(OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer)
+ return JavaInit_NewOptimizedAllBinaryCollisionLayerProcessorForCollidableLayer(javaObject, javaObject) }
+func JavaInit_NewOptimizedAllBinaryCollisionLayerProcessorForCollidableLayer(this *OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer, javaSelf any) *OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer {
+    
+        JavaInit_NewLayerProcessor(&this.LayerProcessor, javaSelf, NewOptimizedAllBinaryCollisionLayerManager())
     return this
 }
 
 
 // throws Exception
 func (this *OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer) ProcessAt(allBinaryLayerManager IAllBinaryLayerManager, layerInterface IAllBinaryLayer, startIndex int) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         var collidableInterfaceCompositeInterface ICollidableCompositeLayer = func() ICollidableCompositeLayer { value := any(layerInterface); if value == nil { var zero ICollidableCompositeLayer; return zero }; return value.(ICollidableCompositeLayer) }(); _ = collidableInterfaceCompositeInterface
         var collidableBase ICollidableBaseBehavior = collidableInterfaceCompositeInterface.GetCollidableInferface(); _ = collidableBase
         if collidableBase.IsCollidable(collidableInterfaceCompositeInterface) {
@@ -77,6 +84,8 @@ func (this *OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer) Process
 
 
 func (this *OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer) IsProcessorLayer(layerInterface IAllBinaryLayer) bool {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         if layerInterface.ImplmentsCollidableInterface() {
             return true
         } else {
@@ -84,4 +93,3 @@ func (this *OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer) IsProce
         }
     panic("unreachable")
 }
-

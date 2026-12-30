@@ -63,7 +63,10 @@ func (this *AnalogControllerHelper) initFields() {
 
 
 func NewAnalogControllerHelper(reduceTimeFactor int) *AnalogControllerHelper {
-    this := &AnalogControllerHelper{}
+javaObject := new(AnalogControllerHelper)
+ return JavaInit_NewAnalogControllerHelper(javaObject, javaObject, reduceTimeFactor) }
+func JavaInit_NewAnalogControllerHelper(this *AnalogControllerHelper, javaSelf any, reduceTimeFactor int) *AnalogControllerHelper {
+    
     this.initFields()
         this.ReduceTimeFactor = reduceTimeFactor
     return this
@@ -72,6 +75,8 @@ func NewAnalogControllerHelper(reduceTimeFactor int) *AnalogControllerHelper {
 
 // throws Exception
 func (this *AnalogControllerHelper) Right(collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer, xAnalogValue int) {
+collidableDestroyableDamageableLayer = JavaDesktopDynamic(collidableDestroyableDamageableLayer)
+
         this.RightTimeElapsedHelper.TimeDelayHelper_().Delay = ((this.SCALE_VALUE - xAnalogValue) >> this.ReduceTimeFactor)
         if this.RightTimeElapsedHelper.IsTimeTNT() {
             collidableDestroyableDamageableLayer.Right()
@@ -81,6 +86,8 @@ func (this *AnalogControllerHelper) Right(collidableDestroyableDamageableLayer I
 
 // throws Exception
 func (this *AnalogControllerHelper) Left(collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer, xAnalogValue int) {
+collidableDestroyableDamageableLayer = JavaDesktopDynamic(collidableDestroyableDamageableLayer)
+
         this.LeftTimeElapsedHelper.TimeDelayHelper_().Delay = ((this.SCALE_VALUE + xAnalogValue) >> this.ReduceTimeFactor)
         if this.LeftTimeElapsedHelper.IsTimeTNT() {
             collidableDestroyableDamageableLayer.Left()
@@ -90,6 +97,8 @@ func (this *AnalogControllerHelper) Left(collidableDestroyableDamageableLayer IC
 
 // throws Exception
 func (this *AnalogControllerHelper) Up(collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer, xAnalogValue int) {
+collidableDestroyableDamageableLayer = JavaDesktopDynamic(collidableDestroyableDamageableLayer)
+
         this.UpTimeElapsedHelper.TimeDelayHelper_().Delay = ((this.SCALE_VALUE - xAnalogValue) >> this.ReduceTimeFactor)
         if this.UpTimeElapsedHelper.IsTimeTNT() {
             collidableDestroyableDamageableLayer.Up()
@@ -99,9 +108,10 @@ func (this *AnalogControllerHelper) Up(collidableDestroyableDamageableLayer ICol
 
 // throws Exception
 func (this *AnalogControllerHelper) Down(collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer, xAnalogValue int) {
+collidableDestroyableDamageableLayer = JavaDesktopDynamic(collidableDestroyableDamageableLayer)
+
         this.DownTimeElapsedHelper.TimeDelayHelper_().Delay = ((this.SCALE_VALUE + xAnalogValue) >> this.ReduceTimeFactor)
         if this.DownTimeElapsedHelper.IsTimeTNT() {
             collidableDestroyableDamageableLayer.Down()
         }
 }
-

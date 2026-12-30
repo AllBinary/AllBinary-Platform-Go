@@ -46,21 +46,28 @@ type LockedFeatureNotificationUtil struct {
     GameNotificationEvent *GameNotificationEvent
 }
 
-var LockedFeatureNotificationUtil_Instance *LockedFeatureNotificationUtil = NewLockedFeatureNotificationUtil()
+var LockedFeatureNotificationUtil_Instance *LockedFeatureNotificationUtil 
 
 func (this *LockedFeatureNotificationUtil) initFields() {
     this.GameNotificationEvent = NewGameNotificationEvent(this, LicenseStrings_GetInstance().LOCKED, SmallIntegerSingletonFactory_GetInstance().GetAt(3), BasicColorFactory_GetInstance().RED, BooleanFactory_GetInstance().FALSE)
 }
 
 func NewLockedFeatureNotificationUtil() *LockedFeatureNotificationUtil {
-    this := &LockedFeatureNotificationUtil{}
+javaObject := new(LockedFeatureNotificationUtil)
+ return JavaInit_NewLockedFeatureNotificationUtil(javaObject, javaObject) }
+func JavaInit_NewLockedFeatureNotificationUtil(this *LockedFeatureNotificationUtil, javaSelf any) *LockedFeatureNotificationUtil {
+LockedFeatureNotificationUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func LockedFeatureNotificationUtil_GetInstance() *LockedFeatureNotificationUtil {
-        return LockedFeatureNotificationUtil_Instance
+LockedFeatureNotificationUtil_EnsureInitialized()
+
+        return (*LockedFeatureNotificationUtil_Instance_Access())
 }
 
 
@@ -78,3 +85,10 @@ func (this *LockedFeatureNotificationUtil) FireWithColor(basicColor *BasicColor)
         GameNotificationEventHandler_GetInstance().FireEvent(this.GameNotificationEvent)
 }
 
+var LockedFeatureNotificationUtil_classInit JavaClassInit
+func LockedFeatureNotificationUtil_EnsureInitialized() {
+LockedFeatureNotificationUtil_classInit.Ensure(func() {
+LockedFeatureNotificationUtil_Instance = NewLockedFeatureNotificationUtil()
+})
+}
+func LockedFeatureNotificationUtil_Instance_Access() **LockedFeatureNotificationUtil { LockedFeatureNotificationUtil_EnsureInitialized(); return &LockedFeatureNotificationUtil_Instance }

@@ -50,7 +50,7 @@ type GroupCommonFactory struct {
     TO_LABEL string
 }
 
-var GroupCommonFactory_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GroupCommonFactory_Instance any 
 
 func (this *GroupCommonFactory) initFields() {
     this.ID = SmallIntegerSingletonFactory_GetInstance().GetAt(10)
@@ -61,16 +61,31 @@ func (this *GroupCommonFactory) initFields() {
 }
 
 func NewGroupCommonFactory() *GroupCommonFactory {
-    this := &GroupCommonFactory{}
+javaObject := new(GroupCommonFactory)
+ return JavaInit_NewGroupCommonFactory(javaObject, javaObject) }
+func JavaInit_NewGroupCommonFactory(this *GroupCommonFactory, javaSelf any) *GroupCommonFactory {
+GroupCommonFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GroupCommonFactory_GetInstance() *GroupCommonFactory {
-        if GroupCommonFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GroupCommonFactory_Instance = NewGroupCommonFactory()
+GroupCommonFactory_EnsureInitialized()
+
+        if (*GroupCommonFactory_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GroupCommonFactory_Instance_Access()) = NewGroupCommonFactory()
         }
-        return func() *GroupCommonFactory { value := any(GroupCommonFactory_Instance); if value == nil { var zero *GroupCommonFactory; return zero }; return value.(*GroupCommonFactory) }()
+        return func() *GroupCommonFactory { value := any((*GroupCommonFactory_Instance_Access())); if value == nil { var zero *GroupCommonFactory; return zero }; return value.(*GroupCommonFactory) }()
 }
 
+
+var GroupCommonFactory_classInit JavaClassInit
+func GroupCommonFactory_EnsureInitialized() {
+GroupCommonFactory_classInit.Ensure(func() {
+GroupCommonFactory_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GroupCommonFactory_Instance_Access() *any { GroupCommonFactory_EnsureInitialized(); return &GroupCommonFactory_Instance }

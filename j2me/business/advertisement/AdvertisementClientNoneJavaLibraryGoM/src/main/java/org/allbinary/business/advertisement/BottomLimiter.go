@@ -49,7 +49,7 @@ type BottomLimiter struct {
     Higher int
 }
 
-var BottomLimiter_Instance *BottomLimiter = NewBottomLimiter()
+var BottomLimiter_Instance *BottomLimiter 
 
 func (this *BottomLimiter) initFields() {
     
@@ -60,12 +60,19 @@ func (this *BottomLimiter) initFields() {
 
 
 func BottomLimiter_GetInstance() *BottomLimiter {
-        return BottomLimiter_Instance
+BottomLimiter_EnsureInitialized()
+
+        return (*BottomLimiter_Instance_Access())
 }
 
 
 func NewBottomLimiter() *BottomLimiter {
-    this := &BottomLimiter{}
+javaObject := new(BottomLimiter)
+ return JavaInit_NewBottomLimiter(javaObject, javaObject) }
+func JavaInit_NewBottomLimiter(this *BottomLimiter, javaSelf any) *BottomLimiter {
+BottomLimiter_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -98,3 +105,10 @@ func (this *BottomLimiter) GetBottom() int {
         return this.Bottom
 }
 
+var BottomLimiter_classInit JavaClassInit
+func BottomLimiter_EnsureInitialized() {
+BottomLimiter_classInit.Ensure(func() {
+BottomLimiter_Instance = NewBottomLimiter()
+})
+}
+func BottomLimiter_Instance_Access() **BottomLimiter { BottomLimiter_EnsureInitialized(); return &BottomLimiter_Instance }

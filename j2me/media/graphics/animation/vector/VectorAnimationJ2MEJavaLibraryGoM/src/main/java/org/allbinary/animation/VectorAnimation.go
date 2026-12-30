@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type VectorAnimation struct {
+javaDesktopSelf any
+
     IndexedAnimation
     CurrentPoints [][][]int
     CircularIndexUtil *CircularIndexUtil
@@ -87,6 +89,8 @@ func (this *VectorAnimation) initFields() {
 
 
 func VectorAnimation_CreateVectorAnimation(currentPoints2 [][]int, basicColor *BasicColor, animationBehavior IAnimationBehavior) IVectorAnimation {
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
         var currentPoints [][][]int = func() [][][]int { array := make([][][]int, 1); for index := range array { array[index] = make([][]int, len(currentPoints2)); for index2 := range array[index] { array[index][index2] = make([]int, 2) } }; return array }(); _ = currentPoints
         var size int = len(currentPoints2); _ = size
         for index := int(0); index < size; index++ {
@@ -98,8 +102,17 @@ func VectorAnimation_CreateVectorAnimation(currentPoints2 [][]int, basicColor *B
 
 
 func NewVectorAnimation(currentPoints [][][]int, basicColor *BasicColor, animationBehavior IAnimationBehavior) *VectorAnimation {
-    this := &VectorAnimation{}
-        this.IndexedAnimation = *NewIndexedAnimation(animationBehavior)
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(VectorAnimation)
+ return JavaInit_NewVectorAnimation(javaObject, javaObject, currentPoints, basicColor, animationBehavior) }
+func JavaInit_NewVectorAnimation(this *VectorAnimation, javaSelf any, currentPoints [][][]int, basicColor *BasicColor, animationBehavior IAnimationBehavior) *VectorAnimation {
+this.javaDesktopSelf = javaSelf
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewIndexedAnimation(&this.IndexedAnimation, javaSelf, animationBehavior)
         this.initFields()
         this.SetPoints(currentPoints)
         this.SetBasicColorP(basicColor)
@@ -186,6 +199,8 @@ func (this *VectorAnimation) PreviousFrame() {
 
 
 func (this *VectorAnimation) PaintVectors(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -220,6 +235,8 @@ func (this *VectorAnimation) PaintVectors(graphics IGraphics, x int, y int) {
 
 
 func (this *VectorAnimation) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.BasicSetColorUtil.SetBasicColorP(graphics, this.BasicColor)
         this.PaintVectors(graphics, x, y)
 }
@@ -250,3 +267,5 @@ func (this *VectorAnimation) GetBasicColorP() *BasicColor {
         return this.IndexedAnimation.GetBasicColorP()
 }
 
+func (this *VectorAnimation) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *VectorAnimation) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

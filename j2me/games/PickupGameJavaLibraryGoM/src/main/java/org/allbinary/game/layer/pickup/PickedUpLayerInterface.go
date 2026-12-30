@@ -48,4 +48,3 @@ type PickedUpLayerInterface interface {
     SetPickedUp()
 }
 
-

@@ -47,7 +47,7 @@ type PlatformFormInputMappingFactory struct {
     InputToGameKeyMapping *InputToGameKeyMapping
 }
 
-var PlatformFormInputMappingFactory_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var PlatformFormInputMappingFactory_Instance any 
 
 func (this *PlatformFormInputMappingFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -55,17 +55,24 @@ func (this *PlatformFormInputMappingFactory) initFields() {
 }
 
 func NewPlatformFormInputMappingFactory() *PlatformFormInputMappingFactory {
-    this := &PlatformFormInputMappingFactory{}
+javaObject := new(PlatformFormInputMappingFactory)
+ return JavaInit_NewPlatformFormInputMappingFactory(javaObject, javaObject) }
+func JavaInit_NewPlatformFormInputMappingFactory(this *PlatformFormInputMappingFactory, javaSelf any) *PlatformFormInputMappingFactory {
+PlatformFormInputMappingFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func PlatformFormInputMappingFactory_GetInstance() *PlatformFormInputMappingFactory {
-        if PlatformFormInputMappingFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            PlatformFormInputMappingFactory_Instance = NewPlatformFormInputMappingFactory()
+PlatformFormInputMappingFactory_EnsureInitialized()
+
+        if (*PlatformFormInputMappingFactory_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*PlatformFormInputMappingFactory_Instance_Access()) = NewPlatformFormInputMappingFactory()
         }
-        return func() *PlatformFormInputMappingFactory { value := any(PlatformFormInputMappingFactory_Instance); if value == nil { var zero *PlatformFormInputMappingFactory; return zero }; return value.(*PlatformFormInputMappingFactory) }()
+        return func() *PlatformFormInputMappingFactory { value := any((*PlatformFormInputMappingFactory_Instance_Access())); if value == nil { var zero *PlatformFormInputMappingFactory; return zero }; return value.(*PlatformFormInputMappingFactory) }()
 }
 
 
@@ -96,3 +103,11 @@ func (this *PlatformFormInputMappingFactory) GetOrCreate() *InputToGameKeyMappin
         return this.InputToGameKeyMapping
 }
 
+
+var PlatformFormInputMappingFactory_classInit JavaClassInit
+func PlatformFormInputMappingFactory_EnsureInitialized() {
+PlatformFormInputMappingFactory_classInit.Ensure(func() {
+PlatformFormInputMappingFactory_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func PlatformFormInputMappingFactory_Instance_Access() *any { PlatformFormInputMappingFactory_EnsureInitialized(); return &PlatformFormInputMappingFactory_Instance }

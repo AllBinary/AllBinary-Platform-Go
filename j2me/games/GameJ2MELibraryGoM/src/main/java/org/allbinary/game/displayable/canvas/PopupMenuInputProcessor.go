@@ -60,8 +60,19 @@ func (this *PopupMenuInputProcessor) initFields() {
 
 
 func NewPopupMenuInputProcessor(gameKeyEventList IBasicArrayList, playerInputId int, gameCanvas IMyCanvas, rectangle *Rectangle) *PopupMenuInputProcessor {
-    this := &PopupMenuInputProcessor{}
-        this.BasicMenuInputProcessor = *NewBasicMenuInputProcessor(gameKeyEventList, playerInputId, gameCanvas)
+gameKeyEventList = JavaDesktopDynamic(gameKeyEventList)
+
+gameCanvas = JavaDesktopDynamic(gameCanvas)
+
+javaObject := new(PopupMenuInputProcessor)
+ return JavaInit_NewPopupMenuInputProcessor(javaObject, javaObject, gameKeyEventList, playerInputId, gameCanvas, rectangle) }
+func JavaInit_NewPopupMenuInputProcessor(this *PopupMenuInputProcessor, javaSelf any, gameKeyEventList IBasicArrayList, playerInputId int, gameCanvas IMyCanvas, rectangle *Rectangle) *PopupMenuInputProcessor {
+gameKeyEventList = JavaDesktopDynamic(gameKeyEventList)
+
+gameCanvas = JavaDesktopDynamic(gameCanvas)
+
+    
+        JavaInit_NewBasicMenuInputProcessor(&this.BasicMenuInputProcessor, javaSelf, gameKeyEventList, playerInputId, gameCanvas)
         this.initFields()
         this.Rectangle = rectangle
     return this
@@ -155,4 +166,3 @@ func (this *PopupMenuInputProcessor) ProcessMotionInput(motionGestureEvent *Moti
             }
         }
 }
-

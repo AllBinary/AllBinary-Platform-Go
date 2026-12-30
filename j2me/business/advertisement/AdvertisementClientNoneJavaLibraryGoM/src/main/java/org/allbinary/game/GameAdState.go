@@ -51,8 +51,15 @@ type GameAdState struct {
 
 
 func NewGameAdState(adConfiguration IAdConfiguration) *GameAdState {
-    this := &GameAdState{}
-        this.GameAdStateBase = *NewGameAdStateBase(adConfiguration)
+adConfiguration = JavaDesktopDynamic(adConfiguration)
+
+javaObject := new(GameAdState)
+ return JavaInit_NewGameAdState(javaObject, javaObject, adConfiguration) }
+func JavaInit_NewGameAdState(this *GameAdState, javaSelf any, adConfiguration IAdConfiguration) *GameAdState {
+adConfiguration = JavaDesktopDynamic(adConfiguration)
+
+    
+        JavaInit_NewGameAdStateBase(&this.GameAdStateBase, javaSelf, adConfiguration)
         VirtualKeyboardEventHandler_GetInstance().AddListenerInterface(this)
     return this
 }
@@ -64,6 +71,7 @@ func (this *GameAdState) OnVirtualKeyboardEvent(virtualKeyboardEvent *VirtualKey
 
 
 func (this *GameAdState) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         this.GameAdStateBase.OnEvent(eventObject)
 }
-

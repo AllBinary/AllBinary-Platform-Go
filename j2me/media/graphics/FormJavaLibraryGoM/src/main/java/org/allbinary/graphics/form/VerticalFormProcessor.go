@@ -54,8 +54,15 @@ func (this *VerticalFormProcessor) initFields() {
 
 
 func NewVerticalFormProcessor(scrollCurrentSelectionForm IScrollCurrentSelectionForm) *VerticalFormProcessor {
-    this := &VerticalFormProcessor{}
-    this.Processor = *NewProcessor()
+scrollCurrentSelectionForm = JavaDesktopDynamic(scrollCurrentSelectionForm)
+
+javaObject := new(VerticalFormProcessor)
+ return JavaInit_NewVerticalFormProcessor(javaObject, javaObject, scrollCurrentSelectionForm) }
+func JavaInit_NewVerticalFormProcessor(this *VerticalFormProcessor, javaSelf any, scrollCurrentSelectionForm IScrollCurrentSelectionForm) *VerticalFormProcessor {
+scrollCurrentSelectionForm = JavaDesktopDynamic(scrollCurrentSelectionForm)
+
+    
+    JavaInit_NewProcessor(&this.Processor, javaSelf)
     this.initFields()
         this.ScrollCurrentSelectionForm = scrollCurrentSelectionForm
     return this

@@ -45,25 +45,34 @@ func (this *FontDebugBase) FontDebugBase_() *FontDebugBase {
     return this
 }
 
-var FontDebugBase_InstanceBase IFontDebugBase = NewFontDebugBase()
+var FontDebugBase_InstanceBase IFontDebugBase 
 
 func (this *FontDebugBase) initFields() {
     this.SET_FONT = "setFont"
 }
 
 func NewFontDebugBase() *FontDebugBase {
-    this := &FontDebugBase{}
+javaObject := new(FontDebugBase)
+ return JavaInit_NewFontDebugBase(javaObject, javaObject) }
+func JavaInit_NewFontDebugBase(this *FontDebugBase, javaSelf any) *FontDebugBase {
+FontDebugBase_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func FontDebugBase_GetInstance() IFontDebugBase {
-        return FontDebugBase_InstanceBase
+FontDebugBase_EnsureInitialized()
+
+        return (*FontDebugBase_InstanceBase_Access())
 }
 
 
 func (this *FontDebugBase) DebugMetrics(currentFont IFont, convertedTextSize float32, displayMetrics any, stringBuffer *StringMaker) {
+currentFont = JavaDesktopDynamic(currentFont)
+
 }
 
 
@@ -72,5 +81,15 @@ func (this *FontDebugBase) DebugDpi(densityDpi int, stringBuffer *StringMaker) {
 
 
 func (this *FontDebugBase) DebugDimension(currentFont IFont, convertedTextSize float32, longestDimensionTotalPixels int, stringBuffer *StringMaker) {
+currentFont = JavaDesktopDynamic(currentFont)
+
 }
 
+
+var FontDebugBase_classInit JavaClassInit
+func FontDebugBase_EnsureInitialized() {
+FontDebugBase_classInit.Ensure(func() {
+FontDebugBase_InstanceBase = NewFontDebugBase()
+})
+}
+func FontDebugBase_InstanceBase_Access() *IFontDebugBase { FontDebugBase_EnsureInitialized(); return &FontDebugBase_InstanceBase }

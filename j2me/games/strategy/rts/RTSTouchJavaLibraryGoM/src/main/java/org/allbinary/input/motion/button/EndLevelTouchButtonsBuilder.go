@@ -53,8 +53,11 @@ func (this *EndLevelTouchButtonsBuilder) initFields() {
 }
 
 func NewEndLevelTouchButtonsBuilder() *EndLevelTouchButtonsBuilder {
-    this := &EndLevelTouchButtonsBuilder{}
-    this.TouchButtonsListBuilder = *NewTouchButtonsListBuilder()
+javaObject := new(EndLevelTouchButtonsBuilder)
+ return JavaInit_NewEndLevelTouchButtonsBuilder(javaObject, javaObject) }
+func JavaInit_NewEndLevelTouchButtonsBuilder(this *EndLevelTouchButtonsBuilder, javaSelf any) *EndLevelTouchButtonsBuilder {
+    
+    JavaInit_NewTouchButtonsListBuilder(&this.TouchButtonsListBuilder, javaSelf)
     this.initFields()
     return this
 }
@@ -84,4 +87,3 @@ func (this *EndLevelTouchButtonsBuilder) GetList() IBasicArrayList {
         panic("unreachable")
     panic("unreachable")
 }
-

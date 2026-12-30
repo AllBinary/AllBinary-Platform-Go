@@ -48,7 +48,7 @@ type HighScoreCommands struct {
     WORLD ICommand
 }
 
-var HighScoreCommands_Instance *HighScoreCommands = NewHighScoreCommands()
+var HighScoreCommands_Instance *HighScoreCommands 
 
 func (this *HighScoreCommands) initFields() {
     this.DISPLAY = NewCommand("Scores", StringUtil_GetInstance().EMPTY_STRING, Command_SCREEN, 1)
@@ -57,13 +57,27 @@ func (this *HighScoreCommands) initFields() {
 }
 
 func NewHighScoreCommands() *HighScoreCommands {
-    this := &HighScoreCommands{}
+javaObject := new(HighScoreCommands)
+ return JavaInit_NewHighScoreCommands(javaObject, javaObject) }
+func JavaInit_NewHighScoreCommands(this *HighScoreCommands, javaSelf any) *HighScoreCommands {
+HighScoreCommands_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func HighScoreCommands_GetInstance() *HighScoreCommands {
-        return HighScoreCommands_Instance
+HighScoreCommands_EnsureInitialized()
+
+        return (*HighScoreCommands_Instance_Access())
 }
 
+var HighScoreCommands_classInit JavaClassInit
+func HighScoreCommands_EnsureInitialized() {
+HighScoreCommands_classInit.Ensure(func() {
+HighScoreCommands_Instance = NewHighScoreCommands()
+})
+}
+func HighScoreCommands_Instance_Access() **HighScoreCommands { HighScoreCommands_EnsureInitialized(); return &HighScoreCommands_Instance }

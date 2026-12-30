@@ -46,4 +46,3 @@ type HealthInterfaceCompositeInterface interface {
     GetHealthInterface() *Health
 }
 
-

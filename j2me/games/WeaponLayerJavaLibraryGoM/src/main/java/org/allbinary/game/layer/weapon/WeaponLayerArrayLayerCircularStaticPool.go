@@ -50,7 +50,7 @@ type WeaponLayerArrayLayerCircularStaticPool struct {
     THREE_WEAPONLAYER_ARRAY [][]IWeaponLayer
 }
 
-var WeaponLayerArrayLayerCircularStaticPool_Instance *WeaponLayerArrayLayerCircularStaticPool = NewWeaponLayerArrayLayerCircularStaticPool()
+var WeaponLayerArrayLayerCircularStaticPool_Instance *WeaponLayerArrayLayerCircularStaticPool 
 
 func (this *WeaponLayerArrayLayerCircularStaticPool) initFields() {
     this.MAX = 5
@@ -61,14 +61,21 @@ func (this *WeaponLayerArrayLayerCircularStaticPool) initFields() {
 }
 
 func NewWeaponLayerArrayLayerCircularStaticPool() *WeaponLayerArrayLayerCircularStaticPool {
-    this := &WeaponLayerArrayLayerCircularStaticPool{}
+javaObject := new(WeaponLayerArrayLayerCircularStaticPool)
+ return JavaInit_NewWeaponLayerArrayLayerCircularStaticPool(javaObject, javaObject) }
+func JavaInit_NewWeaponLayerArrayLayerCircularStaticPool(this *WeaponLayerArrayLayerCircularStaticPool, javaSelf any) *WeaponLayerArrayLayerCircularStaticPool {
+WeaponLayerArrayLayerCircularStaticPool_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func WeaponLayerArrayLayerCircularStaticPool_GetInstance() *WeaponLayerArrayLayerCircularStaticPool {
-        return WeaponLayerArrayLayerCircularStaticPool_Instance
+WeaponLayerArrayLayerCircularStaticPool_EnsureInitialized()
+
+        return (*WeaponLayerArrayLayerCircularStaticPool_Instance_Access())
 }
 
 
@@ -103,3 +110,10 @@ func (this *WeaponLayerArrayLayerCircularStaticPool) GetInstanceArray(size int) 
         return weaponLayerArray
 }
 
+var WeaponLayerArrayLayerCircularStaticPool_classInit JavaClassInit
+func WeaponLayerArrayLayerCircularStaticPool_EnsureInitialized() {
+WeaponLayerArrayLayerCircularStaticPool_classInit.Ensure(func() {
+WeaponLayerArrayLayerCircularStaticPool_Instance = NewWeaponLayerArrayLayerCircularStaticPool()
+})
+}
+func WeaponLayerArrayLayerCircularStaticPool_Instance_Access() **WeaponLayerArrayLayerCircularStaticPool { WeaponLayerArrayLayerCircularStaticPool_EnsureInitialized(); return &WeaponLayerArrayLayerCircularStaticPool_Instance }

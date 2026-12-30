@@ -45,6 +45,8 @@ var _ = unicode.IsDigit
 var _ = Java_Equals
 
 type KeyPressesAI struct {
+javaDesktopSelf any
+
     BasicAI
     On bool
     Keys []int
@@ -74,10 +76,23 @@ func (this *KeyPressesAI) initFields() {
 
 
 func NewKeyPressesAI(hashtable *ABHashtable[any, any], ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *KeyPressesAI {
-    this := &KeyPressesAI{}
-        this.BasicAI = *NewBasicAI(ownerLayerInterface, gameInput)
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+javaObject := new(KeyPressesAI)
+ return JavaInit_NewKeyPressesAI(javaObject, javaObject, hashtable, ownerLayerInterface, gameInput) }
+func JavaInit_NewKeyPressesAI(this *KeyPressesAI, javaSelf any, hashtable *ABHashtable[any, any], ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *KeyPressesAI {
+this.javaDesktopSelf = javaSelf
+
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+    
+        JavaInit_NewBasicAI(&this.BasicAI, javaSelf, ownerLayerInterface, gameInput)
         this.initFields()
-        this.Keys = make([]int, hashtable.Size())
+        this.Keys = Java_IntegerNulls(make([]int, hashtable.Size()))
         var objectArray []any = HashtableUtil_GetInstance().GetKeysAsArray(hashtable); _ = objectArray
         var size int = len(objectArray); _ = size
         for index := int(0); index < size; index++ {
@@ -89,6 +104,8 @@ func NewKeyPressesAI(hashtable *ABHashtable[any, any], ownerLayerInterface IAllB
 
 // throws Exception
 func (this *KeyPressesAI) ProcessAI(allBinaryLayerManager IAllBinaryLayerManager) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
         if this.On {
             for index := int(0); index < len(this.Keys); index++ {
                 this.BasicAI.ProcessKeyAI(int(this.Keys[index]))
@@ -128,3 +145,5 @@ func (this *KeyPressesAI) IsOn() bool {
         return this.On
 }
 
+func (this *KeyPressesAI) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *KeyPressesAI) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

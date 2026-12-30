@@ -55,7 +55,7 @@ type GameStrings struct {
     STOP_GAME_CANVAS_RUNNABLE_INTERFACE string
 }
 
-var GameStrings_Instance *GameStrings = NewGameStrings()
+var GameStrings_Instance *GameStrings 
 
 func (this *GameStrings) initFields() {
     this.PROCESS_TICK = "processTick"
@@ -71,13 +71,27 @@ func (this *GameStrings) initFields() {
 }
 
 func NewGameStrings() *GameStrings {
-    this := &GameStrings{}
+javaObject := new(GameStrings)
+ return JavaInit_NewGameStrings(javaObject, javaObject) }
+func JavaInit_NewGameStrings(this *GameStrings, javaSelf any) *GameStrings {
+GameStrings_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GameStrings_GetInstance() *GameStrings {
-        return GameStrings_Instance
+GameStrings_EnsureInitialized()
+
+        return (*GameStrings_Instance_Access())
 }
 
+var GameStrings_classInit JavaClassInit
+func GameStrings_EnsureInitialized() {
+GameStrings_classInit.Ensure(func() {
+GameStrings_Instance = NewGameStrings()
+})
+}
+func GameStrings_Instance_Access() **GameStrings { GameStrings_EnsureInitialized(); return &GameStrings_Instance }

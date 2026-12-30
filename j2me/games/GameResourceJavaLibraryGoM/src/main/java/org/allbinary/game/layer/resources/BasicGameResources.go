@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BasicGameResources struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
     RESOURCE string
     RESOURCE_DESTROY string
@@ -60,7 +62,7 @@ func (this *BasicGameResources) BasicGameResources_() *BasicGameResources {
     return this
 }
 
-var BasicGameResources_StringBuffer *StringMaker = NewStringMaker()
+var BasicGameResources_StringBuffer *StringMaker 
 
 func (this *BasicGameResources) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -70,7 +72,14 @@ func (this *BasicGameResources) initFields() {
 
 
 func NewBasicGameResources() *BasicGameResources {
-    this := &BasicGameResources{}
+javaObject := new(BasicGameResources)
+ return JavaInit_NewBasicGameResources(javaObject, javaObject) }
+func JavaInit_NewBasicGameResources(this *BasicGameResources, javaSelf any) *BasicGameResources {
+this.javaDesktopSelf = javaSelf
+
+BasicGameResources_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -88,9 +97,9 @@ func (this *BasicGameResources) Init(ROOT string, SIZE []string) {
             }()
             var scale int = int(GameConfigurationCentral_GetInstance().SCALE.GetValue()); _ = scale
             if scale > 1 && scale - 1 < len(SIZE) {
-                this.Append(ROOT, SIZE[scale - 1])
+                JavaDesktopDynamic[IBasicGameResources](this).Append(ROOT, SIZE[scale - 1])
             } else {
-                panic(errors.New(fmt.Sprint(fmt.Sprint(NewStringMaker().Append("Invalid Value: ").Appendint(scale)))))
+                panic(errors.New(JavaDesktopString(JavaDesktopString(NewStringMaker().Append("Invalid Value: ").Appendint(scale)))))
             }
             return
         }(); tryControl1 == 1 {
@@ -103,17 +112,17 @@ func (this *BasicGameResources) Init(ROOT string, SIZE []string) {
 func (this *BasicGameResources) Append(ROOT string, sizeString string) {
         var DESTROY string = "_destroy"; _ = DESTROY
         var string_ string = this.GetString(); _ = string_
-        BasicGameResources_StringBuffer.Delete(0, BasicGameResources_StringBuffer.Length())
-        BasicGameResources_StringBuffer.Append(ROOT)
-        BasicGameResources_StringBuffer.Append(string_)
-        BasicGameResources_StringBuffer.Append(sizeString)
-        this.RESOURCE = fmt.Sprint(BasicGameResources_StringBuffer)
-        BasicGameResources_StringBuffer.Delete(0, BasicGameResources_StringBuffer.Length())
-        BasicGameResources_StringBuffer.Append(ROOT)
-        BasicGameResources_StringBuffer.Append(DESTROY)
-        BasicGameResources_StringBuffer.Append(string_)
-        BasicGameResources_StringBuffer.Append(sizeString)
-        this.RESOURCE_DESTROY = fmt.Sprint(BasicGameResources_StringBuffer)
+        (*BasicGameResources_StringBuffer_Access()).Delete(0, (*BasicGameResources_StringBuffer_Access()).Length())
+        (*BasicGameResources_StringBuffer_Access()).Append(ROOT)
+        (*BasicGameResources_StringBuffer_Access()).Append(string_)
+        (*BasicGameResources_StringBuffer_Access()).Append(sizeString)
+        this.RESOURCE = JavaDesktopString((*BasicGameResources_StringBuffer_Access()))
+        (*BasicGameResources_StringBuffer_Access()).Delete(0, (*BasicGameResources_StringBuffer_Access()).Length())
+        (*BasicGameResources_StringBuffer_Access()).Append(ROOT)
+        (*BasicGameResources_StringBuffer_Access()).Append(DESTROY)
+        (*BasicGameResources_StringBuffer_Access()).Append(string_)
+        (*BasicGameResources_StringBuffer_Access()).Append(sizeString)
+        this.RESOURCE_DESTROY = JavaDesktopString((*BasicGameResources_StringBuffer_Access()))
 }
 
 
@@ -122,3 +131,13 @@ func (this *BasicGameResources) GetString() string {
         return GameGraphicsResourceUtil_GetInstance().GetName()
 }
 
+var BasicGameResources_classInit JavaClassInit
+func BasicGameResources_EnsureInitialized() {
+BasicGameResources_classInit.Ensure(func() {
+BasicGameResources_StringBuffer = NewStringMaker()
+})
+}
+func BasicGameResources_StringBuffer_Access() **StringMaker { BasicGameResources_EnsureInitialized(); return &BasicGameResources_StringBuffer }
+
+func (this *BasicGameResources) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BasicGameResources) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

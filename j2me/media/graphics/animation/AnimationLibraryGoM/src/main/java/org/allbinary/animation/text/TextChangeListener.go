@@ -45,19 +45,34 @@ var _ = unicode.IsDigit
 type TextChangeListener struct {
 }
 
-var TextChangeListener_Instance *TextChangeListener = NewTextChangeListener()
+var TextChangeListener_Instance *TextChangeListener 
 
 func NewTextChangeListener() *TextChangeListener {
-    this := &TextChangeListener{}
+javaObject := new(TextChangeListener)
+ return JavaInit_NewTextChangeListener(javaObject, javaObject) }
+func JavaInit_NewTextChangeListener(this *TextChangeListener, javaSelf any) *TextChangeListener {
+TextChangeListener_EnsureInitialized()
+
+    
     return this
 }
 
 
 func TextChangeListener_GetInstance() *TextChangeListener {
-        return TextChangeListener_Instance
+TextChangeListener_EnsureInitialized()
+
+        return (*TextChangeListener_Instance_Access())
 }
 
 
 func (this *TextChangeListener) OnMeasure() {
 }
 
+
+var TextChangeListener_classInit JavaClassInit
+func TextChangeListener_EnsureInitialized() {
+TextChangeListener_classInit.Ensure(func() {
+TextChangeListener_Instance = NewTextChangeListener()
+})
+}
+func TextChangeListener_Instance_Access() **TextChangeListener { TextChangeListener_EnsureInitialized(); return &TextChangeListener_Instance }

@@ -49,7 +49,7 @@ type IntermissionFactory struct {
     SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE *GameState
 }
 
-var IntermissionFactory_Instance *IntermissionFactory = NewIntermissionFactory()
+var IntermissionFactory_Instance *IntermissionFactory 
 
 func (this *IntermissionFactory) initFields() {
     this.START_LEVEL_INTERMISSION_GAME_STATE = GameStateFactory_GetInstance().CreateGameState("START_LEVEL_INTERMISSION_GAME_STATE")
@@ -59,13 +59,27 @@ func (this *IntermissionFactory) initFields() {
 }
 
 func NewIntermissionFactory() *IntermissionFactory {
-    this := &IntermissionFactory{}
+javaObject := new(IntermissionFactory)
+ return JavaInit_NewIntermissionFactory(javaObject, javaObject) }
+func JavaInit_NewIntermissionFactory(this *IntermissionFactory, javaSelf any) *IntermissionFactory {
+IntermissionFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func IntermissionFactory_GetInstance() *IntermissionFactory {
-        return IntermissionFactory_Instance
+IntermissionFactory_EnsureInitialized()
+
+        return (*IntermissionFactory_Instance_Access())
 }
 
+var IntermissionFactory_classInit JavaClassInit
+func IntermissionFactory_EnsureInitialized() {
+IntermissionFactory_classInit.Ensure(func() {
+IntermissionFactory_Instance = NewIntermissionFactory()
+})
+}
+func IntermissionFactory_Instance_Access() **IntermissionFactory { IntermissionFactory_EnsureInitialized(); return &IntermissionFactory_Instance }

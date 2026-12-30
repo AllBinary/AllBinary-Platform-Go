@@ -76,8 +76,11 @@ func LevelHudWidget_CreateHud(maxlevel int, location int, direction int) *LevelH
 
 
 func NewLevelHudWidget(maxlevel int, location int, direction int) *LevelHudWidget {
-    this := &LevelHudWidget{}
-        this.BasicHud = *NewBasicHud(location, direction, 2, BasicColorFactory_GetInstance().GREY)
+javaObject := new(LevelHudWidget)
+ return JavaInit_NewLevelHudWidget(javaObject, javaObject, maxlevel, location, direction) }
+func JavaInit_NewLevelHudWidget(this *LevelHudWidget, javaSelf any, maxlevel int, location int, direction int) *LevelHudWidget {
+    
+        JavaInit_NewBasicHud(&this.BasicHud, javaSelf, location, direction, 2, BasicColorFactory_GetInstance().GREY)
         this.initFields()
         this.PrimitiveLongUtil = PrimitiveLongUtil_CreatePowerOfTen(1000)
         var LEVEL string = "Lv "; _ = LEVEL
@@ -91,9 +94,11 @@ func NewLevelHudWidget(maxlevel int, location int, direction int) *LevelHudWidge
 
 
 func (this *LevelHudWidget) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var font IFont = graphics.GetFont(); _ = font
-        this.UpdateMaxWidth = font.GetSize() * 4
         this.Offset = font.CharsWidth(this.LevelString, 0, len(this.LevelString)) + font.GetSize()
+        this.UpdateMaxWidth = max(font.GetSize() * 4, this.Offset + MyFontProcessor_DefaultStringWidth(font, 2))
         this.BasicHud.UpdateMeasurement(graphics)
 }
 
@@ -136,10 +141,13 @@ func (this *LevelHudWidget) IsComplete() bool {
 
 
 func (this *LevelHudWidget) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.BasicHud.PaintDX(graphics, this.LevelString, 0, len(this.LevelString), this.LevelNumberCharArray, 0, this.LevelNumberTotalDigits, this.Offset)
 }
 
 
 func (this *LevelHudWidget) PaintThreed(graphics IGraphics) {
-}
+graphics = JavaDesktopDynamic(graphics)
 
+}

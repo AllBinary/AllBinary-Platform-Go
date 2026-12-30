@@ -49,8 +49,11 @@ type AnalogControllerConfigurationEvent struct {
 
 
 func NewAnalogControllerConfigurationEvent(anyType any) *AnalogControllerConfigurationEvent {
-    this := &AnalogControllerConfigurationEvent{}
-        this.AllBinaryEventObject = *NewAllBinaryEventObject(anyType)
+javaObject := new(AnalogControllerConfigurationEvent)
+ return JavaInit_NewAnalogControllerConfigurationEvent(javaObject, javaObject, anyType) }
+func JavaInit_NewAnalogControllerConfigurationEvent(this *AnalogControllerConfigurationEvent, javaSelf any, anyType any) *AnalogControllerConfigurationEvent {
+    
+        JavaInit_NewAllBinaryEventObject(&this.AllBinaryEventObject, javaSelf, anyType)
     return this
 }
 

@@ -51,13 +51,24 @@ type TopToBottomImageAnimation struct {
 
 func (this *TopToBottomImageAnimation) initFields() {
     
-    this.Anchor = Anchor_TOP_LEFT
+    this.Anchor = (*Anchor_TOP_LEFT_Access())
 }
 
 
 func NewTopToBottomImageAnimation(image IImage, sequenceArray []int, animationBehavior IAnimationBehavior) *TopToBottomImageAnimation {
-    this := &TopToBottomImageAnimation{}
-        this.ImageSegmentAnimation = *NewImageSegmentAnimation(image, sequenceArray, animationBehavior)
+image = JavaDesktopDynamic(image)
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(TopToBottomImageAnimation)
+ return JavaInit_NewTopToBottomImageAnimation(javaObject, javaObject, image, sequenceArray, animationBehavior) }
+func JavaInit_NewTopToBottomImageAnimation(this *TopToBottomImageAnimation, javaSelf any, image IImage, sequenceArray []int, animationBehavior IAnimationBehavior) *TopToBottomImageAnimation {
+image = JavaDesktopDynamic(image)
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewImageSegmentAnimation(&this.ImageSegmentAnimation, javaSelf, image, sequenceArray, animationBehavior)
         this.initFields()
         this.CurrentHeight = 0
         if int(this.GetSequence()[0]) == -1 {
@@ -99,6 +110,7 @@ func (this *TopToBottomImageAnimation) Update() {
 
 
 func (this *TopToBottomImageAnimation) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         graphics.DrawRegion(this.GetImage(), this.GetStartX(), this.GetStartY(), this.GetDrawWidth(), this.CurrentHeight, Sprite_TRANS_NONE, x, y, this.Anchor)
 }
-

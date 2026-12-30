@@ -48,4 +48,3 @@ type HighScoresFactoryInterface interface {
     CreateHighScoresHelper() HighScoresHelperBaseInterface
 }
 
-

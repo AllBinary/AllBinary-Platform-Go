@@ -58,8 +58,15 @@ func (this *GameInputProcessorComposite) initFields() {
 
 
 func NewGameInputProcessorComposite(name string, gameInputProcessorInterface GameInputProcessorInterface) *GameInputProcessorComposite {
-    this := &GameInputProcessorComposite{}
-        this.PlayerGameInput = *NewPlayerGameInput(NewBasicArrayListD(), NewBasicArrayListD(), -1)
+gameInputProcessorInterface = JavaDesktopDynamic(gameInputProcessorInterface)
+
+javaObject := new(GameInputProcessorComposite)
+ return JavaInit_NewGameInputProcessorComposite(javaObject, javaObject, name, gameInputProcessorInterface) }
+func JavaInit_NewGameInputProcessorComposite(this *GameInputProcessorComposite, javaSelf any, name string, gameInputProcessorInterface GameInputProcessorInterface) *GameInputProcessorComposite {
+gameInputProcessorInterface = JavaDesktopDynamic(gameInputProcessorInterface)
+
+    
+        JavaInit_NewPlayerGameInput(&this.PlayerGameInput, javaSelf, NewBasicArrayListD(), NewBasicArrayListD(), -1)
         this.initFields()
         this.Name = name
         this.GameInputProcessorInterface = gameInputProcessorInterface
@@ -87,7 +94,7 @@ func (this *GameInputProcessorComposite) Update() {
 
 
 func (this *GameInputProcessorComposite) ToString() string {
-        return fmt.Sprint(NewStringMaker().Append(Java_ObjectToString(this)).Append(this.NAME_LABEL).Append(this.Name))
+        return JavaDesktopString(NewStringMaker().Append(Java_ObjectToString(this)).Append(this.NAME_LABEL).Append(this.Name))
 }
 
 func (this *GameInputProcessorComposite) String() string {

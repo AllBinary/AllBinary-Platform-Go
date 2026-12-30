@@ -55,7 +55,10 @@ func (this *VehicleProperties) initFields() {
 
 
 func NewVehicleProperties(velocityProperties *VelocityProperties, vehicleFrictionProperties *VehicleFrictionProperties) *VehicleProperties {
-    this := &VehicleProperties{}
+javaObject := new(VehicleProperties)
+ return JavaInit_NewVehicleProperties(javaObject, javaObject, velocityProperties, vehicleFrictionProperties) }
+func JavaInit_NewVehicleProperties(this *VehicleProperties, javaSelf any, velocityProperties *VelocityProperties, vehicleFrictionProperties *VehicleFrictionProperties) *VehicleProperties {
+    
     this.initFields()
         this.VelocityProperties = velocityProperties
         this.VehicleFrictionProperties = vehicleFrictionProperties
@@ -76,4 +79,3 @@ func (this *VehicleProperties) SetVehicleFrictionProperties(vehicleFrictionPrope
 func (this *VehicleProperties) GetVelocityProperties() *VelocityProperties {
         return this.VelocityProperties
 }
-

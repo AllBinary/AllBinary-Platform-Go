@@ -56,8 +56,15 @@ func (this *PreGameLockablePaintable) initFields() {
 
 
 func NewPreGameLockablePaintable(paintableForm IScrollCurrentSelectionForm, lockedIndex int) *PreGameLockablePaintable {
-    this := &PreGameLockablePaintable{}
-        this.LockablePaintable = *NewLockablePaintable(lockedIndex)
+paintableForm = JavaDesktopDynamic(paintableForm)
+
+javaObject := new(PreGameLockablePaintable)
+ return JavaInit_NewPreGameLockablePaintable(javaObject, javaObject, paintableForm, lockedIndex) }
+func JavaInit_NewPreGameLockablePaintable(this *PreGameLockablePaintable, javaSelf any, paintableForm IScrollCurrentSelectionForm, lockedIndex int) *PreGameLockablePaintable {
+paintableForm = JavaDesktopDynamic(paintableForm)
+
+    
+        JavaInit_NewLockablePaintable(&this.LockablePaintable, javaSelf, lockedIndex)
         this.initFields()
         this.PaintableForm = paintableForm
         this.HalfWidth = GameFeatureImageCacheFactory_GetInstance().GetWithKey(LockedResources_GetInstance().LOCKED_DEMO_GAME_FEATURE_RESOURCE).GetWidth() / 2
@@ -66,6 +73,8 @@ func NewPreGameLockablePaintable(paintableForm IScrollCurrentSelectionForm, lock
 
 
 func (this *PreGameLockablePaintable) Paint(graphics IGraphics, currentIndex int, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         if LockedUtil_GetInstance().IsLocked() && this.GetPaintableForm().GetSelectedIndex() >= this.GetLockedIndex() {
             this.GetAnimation().PaintXY(graphics, this.GetPaintableForm().GetDx() - this.HalfWidth, this.GetPaintableForm().GetDy() + 34)
         }
@@ -75,4 +84,3 @@ func (this *PreGameLockablePaintable) Paint(graphics IGraphics, currentIndex int
 func (this *PreGameLockablePaintable) GetPaintableForm() IScrollCurrentSelectionForm {
         return this.PaintableForm
 }
-

@@ -49,8 +49,15 @@ type VectorRotationAnimation struct {
 
 
 func NewVectorRotationAnimation(currentPoints [][][]int, basicColor *BasicColor, animationBehavior IAnimationBehavior) *VectorRotationAnimation {
-    this := &VectorRotationAnimation{}
-        this.VectorBaseRotationAnimation = *NewVectorBaseRotationAnimation(AngleInfo_GetInstance(int16((int(AngleFactory_GetInstance().TOTAL_ANGLE) / len(currentPoints)))), currentPoints, basicColor, animationBehavior)
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(VectorRotationAnimation)
+ return JavaInit_NewVectorRotationAnimation(javaObject, javaObject, currentPoints, basicColor, animationBehavior) }
+func JavaInit_NewVectorRotationAnimation(this *VectorRotationAnimation, javaSelf any, currentPoints [][][]int, basicColor *BasicColor, animationBehavior IAnimationBehavior) *VectorRotationAnimation {
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewVectorBaseRotationAnimation(&this.VectorBaseRotationAnimation, javaSelf, AngleInfo_GetInstance(int16((int(AngleFactory_GetInstance().TOTAL_ANGLE) / len(currentPoints)))), currentPoints, basicColor, animationBehavior)
         this.AngleInfo.AdjustAngle(this.GetFrame())
     return this
 }
@@ -63,6 +70,8 @@ func (this *VectorRotationAnimation) SetFrameByDirection(direction *Direction) {
 
 
 func (this *VectorRotationAnimation) SetFrameToAngle(angle IAngle) {
+angle = JavaDesktopDynamic(angle)
+
         this.AdjustFrameToAngle(angle)
 }
 
@@ -79,6 +88,7 @@ func (this *VectorRotationAnimation) AdjustFrame(newAngle int16) {
 
 
 func (this *VectorRotationAnimation) AdjustFrameToAngle(newAngle IAngle) {
+newAngle = JavaDesktopDynamic(newAngle)
+
         this.AdjustFrame(newAngle.GetValue())
 }
-

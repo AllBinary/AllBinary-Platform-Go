@@ -49,13 +49,16 @@ type TerrainEvent struct {
 
 
 func (this *TerrainEvent) initFields() {
-    this.BasicTerrainInfo = BasicTerrainInfo_NULL_BASIC_TERRAIN_INFO
+    this.BasicTerrainInfo = (*BasicTerrainInfo_NULL_BASIC_TERRAIN_INFO_Access())
 }
 
 
 func NewTerrainEvent(basicTerrainInfo any) *TerrainEvent {
-    this := &TerrainEvent{}
-        this.AllBinaryEventObject = *NewAllBinaryEventObject(basicTerrainInfo)
+javaObject := new(TerrainEvent)
+ return JavaInit_NewTerrainEvent(javaObject, javaObject, basicTerrainInfo) }
+func JavaInit_NewTerrainEvent(this *TerrainEvent, javaSelf any, basicTerrainInfo any) *TerrainEvent {
+    
+        JavaInit_NewAllBinaryEventObject(&this.AllBinaryEventObject, javaSelf, basicTerrainInfo)
         this.initFields()
         this.SetBasicTerrainInfo(this.BasicTerrainInfo)
     return this
@@ -66,8 +69,8 @@ func (this *TerrainEvent) ToString() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         stringBuffer.Append("TerrainEvent: \n")
         stringBuffer.Append("LayerInterface: ")
-        stringBuffer.Append(fmt.Sprint(this.BasicTerrainInfo))
-        return fmt.Sprint(stringBuffer)
+        stringBuffer.Append(JavaDesktopString(this.BasicTerrainInfo))
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *TerrainEvent) String() string {
@@ -88,4 +91,3 @@ func (this *TerrainEvent) SetBasicTerrainInfo(basicTerrainInfo *BasicTerrainInfo
 func (this *TerrainEvent) SetBasicTerrainInfoForCircularStaticPool(basicTerrainInfo *BasicTerrainInfo) {
         this.BasicTerrainInfo = basicTerrainInfo
 }
-

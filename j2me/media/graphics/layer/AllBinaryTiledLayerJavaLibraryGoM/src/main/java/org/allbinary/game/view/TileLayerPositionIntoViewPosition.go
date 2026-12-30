@@ -54,8 +54,11 @@ func (this *TileLayerPositionIntoViewPosition) initFields() {
 
 
 func NewTileLayerPositionIntoViewPosition() *TileLayerPositionIntoViewPosition {
-    this := &TileLayerPositionIntoViewPosition{}
-        this.ViewPosition = *NewViewPosition(0, 0, 0)
+javaObject := new(TileLayerPositionIntoViewPosition)
+ return JavaInit_NewTileLayerPositionIntoViewPosition(javaObject, javaObject) }
+func JavaInit_NewTileLayerPositionIntoViewPosition(this *TileLayerPositionIntoViewPosition, javaSelf any) *TileLayerPositionIntoViewPosition {
+    
+        JavaInit_NewViewPosition(&this.ViewPosition, javaSelf, 0, 0, 0)
         this.initFields()
     return this
 }
@@ -77,6 +80,7 @@ func (this *TileLayerPositionIntoViewPosition) GetZ() int {
 
 
 func (this *TileLayerPositionIntoViewPosition) SetTiledLayer(tiledLayer IAllBinaryTiledLayer) {
+tiledLayer = JavaDesktopDynamic(tiledLayer)
+
         this.TiledLayer = tiledLayer
 }
-

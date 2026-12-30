@@ -29,8 +29,7 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type AllBinaryTiledLayerFactoryInterface interface {
-    GetInstance(raceTrackInfo *RaceTrackInfo, raceTrackData *RaceTrackData) IAllBinaryTiledLayer
-    GetMiniInstance(raceTrackData *RaceTrackData) IAllBinaryTiledLayer
+    GetInstance(raceTrackInfo *RaceTrackInfo, raceTrackData IRaceTrackData) IAllBinaryTiledLayer
+    GetMiniInstance(raceTrackData IRaceTrackData) IAllBinaryTiledLayer
 }
-
 

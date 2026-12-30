@@ -44,6 +44,8 @@ var _ = unicode.IsDigit
 
 //SWTForJ2ME
 type ProgressMidlet struct {
+javaDesktopSelf any
+
     AllBinaryMidlet
     LogUtil *LogUtil
     AbeClientInformation AbeClientInformationInterface
@@ -68,11 +70,20 @@ func (this *ProgressMidlet) initFields() {
 }
 
 
-func NewProgressMidlet(clientInformationFactory *ClientInformationFactory) *ProgressMidlet {
-    this := &ProgressMidlet{}
-    this.AllBinaryMidlet = *NewAllBinaryMidlet()
+func NewProgressMidlet(clientInformationFactory IClientInformationFactory) *ProgressMidlet {
+clientInformationFactory = JavaDesktopDynamic(clientInformationFactory)
+
+javaObject := new(ProgressMidlet)
+ return JavaInit_NewProgressMidlet(javaObject, javaObject, clientInformationFactory) }
+func JavaInit_NewProgressMidlet(this *ProgressMidlet, javaSelf any, clientInformationFactory IClientInformationFactory) *ProgressMidlet {
+this.javaDesktopSelf = javaSelf
+
+clientInformationFactory = JavaDesktopDynamic(clientInformationFactory)
+
+    
+    JavaInit_NewAllBinaryMidlet(&this.AllBinaryMidlet, javaSelf)
     this.initFields()
-        this.PreInit()
+        JavaDesktopDynamic[IProgressMidlet](this).PreInit()
         this.AbeClientInformation = clientInformationFactory.GetInstance()
     return this
 }
@@ -114,3 +125,5 @@ func (this *ProgressMidlet) ExitProgress(isProgress bool) {
         }
 }
 
+func (this *ProgressMidlet) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ProgressMidlet) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -50,7 +50,7 @@ type TouchScreenFactory struct {
     TouchScreenType *TouchScreenType
 }
 
-var TouchScreenFactory_SINGLETON *TouchScreenFactory = NewTouchScreenFactory()
+var TouchScreenFactory_SINGLETON *TouchScreenFactory 
 
 func (this *TouchScreenFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -62,7 +62,12 @@ func (this *TouchScreenFactory) initFields() {
 
 
 func NewTouchScreenFactory() *TouchScreenFactory {
-    this := &TouchScreenFactory{}
+javaObject := new(TouchScreenFactory)
+ return JavaInit_NewTouchScreenFactory(javaObject, javaObject) }
+func JavaInit_NewTouchScreenFactory(this *TouchScreenFactory, javaSelf any) *TouchScreenFactory {
+TouchScreenFactory_EnsureInitialized()
+
+    
     this.initFields()
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -84,7 +89,9 @@ func NewTouchScreenFactory() *TouchScreenFactory {
 
 
 func TouchScreenFactory_GetInstance() *TouchScreenFactory {
-        return TouchScreenFactory_SINGLETON
+TouchScreenFactory_EnsureInitialized()
+
+        return (*TouchScreenFactory_SINGLETON_Access())
 }
 
 
@@ -138,10 +145,18 @@ func (this *TouchScreenFactory) ToString() string {
         stringBuffer.Appendboolean(this.IsMultiTouchDistinct())
         stringBuffer.Append(" TouchScreenType: ")
         stringBuffer.Append(StringUtil_GetInstance().ToString(this.GetTouchScreenType()))
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *TouchScreenFactory) String() string {
     return this.ToString()
 }
 
+
+var TouchScreenFactory_classInit JavaClassInit
+func TouchScreenFactory_EnsureInitialized() {
+TouchScreenFactory_classInit.Ensure(func() {
+TouchScreenFactory_SINGLETON = NewTouchScreenFactory()
+})
+}
+func TouchScreenFactory_SINGLETON_Access() **TouchScreenFactory { TouchScreenFactory_EnsureInitialized(); return &TouchScreenFactory_SINGLETON }

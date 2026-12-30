@@ -49,7 +49,7 @@ type LayerManagerEventHandler struct {
     DELETE string
 }
 
-var LayerManagerEventHandler_Instance *LayerManagerEventHandler = NewLayerManagerEventHandler()
+var LayerManagerEventHandler_Instance *LayerManagerEventHandler 
 
 func (this *LayerManagerEventHandler) initFields() {
     this.List = NewBasicArrayListD()
@@ -59,19 +59,28 @@ func (this *LayerManagerEventHandler) initFields() {
 
 
 func LayerManagerEventHandler_GetInstance() *LayerManagerEventHandler {
-        return LayerManagerEventHandler_Instance
+LayerManagerEventHandler_EnsureInitialized()
+
+        return (*LayerManagerEventHandler_Instance_Access())
 }
 
 
 func NewLayerManagerEventHandler() *LayerManagerEventHandler {
-    this := &LayerManagerEventHandler{}
-    this.BasicEventHandler = *NewBasicEventHandler()
+javaObject := new(LayerManagerEventHandler)
+ return JavaInit_NewLayerManagerEventHandler(javaObject, javaObject) }
+func JavaInit_NewLayerManagerEventHandler(this *LayerManagerEventHandler, javaSelf any) *LayerManagerEventHandler {
+LayerManagerEventHandler_EnsureInitialized()
+
+    
+    JavaInit_NewBasicEventHandler(&this.BasicEventHandler, javaSelf)
     this.initFields()
     return this
 }
 
 
 func (this *LayerManagerEventHandler) AddListener(layerManagerEventListener ILayerManagerEventListener) {
+layerManagerEventListener = JavaDesktopDynamic(layerManagerEventListener)
+
         if !this.List.Contains(layerManagerEventListener) {
             this.List.Add(layerManagerEventListener)
         }
@@ -85,6 +94,8 @@ func (this *LayerManagerEventHandler) RemoveAllListeners() {
 
 
 func (this *LayerManagerEventHandler) RemoveListener(eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
         this.List.Remove(eventListenerInterface)
         this.BasicEventHandler.RemoveListener(eventListenerInterface)
 }
@@ -92,6 +103,8 @@ func (this *LayerManagerEventHandler) RemoveListener(eventListenerInterface Even
 
 // throws Exception
 func (this *LayerManagerEventHandler) FireEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         for index := int(this.List.Size()); Java_PreDecrement(&index) >= 0;  {
             if tryControl1 := func() (tryControl1 int) {
                 defer func() {
@@ -115,6 +128,8 @@ func (this *LayerManagerEventHandler) FireEvent(eventObject IAllBinaryEventObjec
 // throws Exception
 // synchronized
 func (this *LayerManagerEventHandler) FireDeleteEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         for index := int(this.List.Size()); Java_PreDecrement(&index) >= 0;  {
             if tryControl1 := func() (tryControl1 int) {
                 defer func() {
@@ -158,7 +173,19 @@ func (this *LayerManagerEventHandler) FireDeleteEvent(eventObject IAllBinaryEven
 
 // throws Exception
 func (this *LayerManagerEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
+eventObject = JavaDesktopDynamic(eventObject)
+
         var layerManagerEventListenerInterface LayerManagerEventListenerInterface = (func() LayerManagerEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero LayerManagerEventListenerInterface; return zero }; return value.(LayerManagerEventListenerInterface) }()); _ = layerManagerEventListenerInterface
         layerManagerEventListenerInterface.OnCreateLayerManagerEvent(func() *LayerManagerEvent { value := any(eventObject); if value == nil { var zero *LayerManagerEvent; return zero }; return value.(*LayerManagerEvent) }())
 }
 
+
+var LayerManagerEventHandler_classInit JavaClassInit
+func LayerManagerEventHandler_EnsureInitialized() {
+LayerManagerEventHandler_classInit.Ensure(func() {
+LayerManagerEventHandler_Instance = NewLayerManagerEventHandler()
+})
+}
+func LayerManagerEventHandler_Instance_Access() **LayerManagerEventHandler { LayerManagerEventHandler_EnsureInitialized(); return &LayerManagerEventHandler_Instance }

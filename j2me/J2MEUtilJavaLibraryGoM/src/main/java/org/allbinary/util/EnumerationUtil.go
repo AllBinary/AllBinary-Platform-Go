@@ -46,16 +46,23 @@ var _ = unicode.IsDigit
 type EnumerationUtil struct {
 }
 
-var EnumerationUtil_Instance *EnumerationUtil = NewEnumerationUtil()
+var EnumerationUtil_Instance *EnumerationUtil 
 
 func NewEnumerationUtil() *EnumerationUtil {
-    this := &EnumerationUtil{}
+javaObject := new(EnumerationUtil)
+ return JavaInit_NewEnumerationUtil(javaObject, javaObject) }
+func JavaInit_NewEnumerationUtil(this *EnumerationUtil, javaSelf any) *EnumerationUtil {
+EnumerationUtil_EnsureInitialized()
+
+    
     return this
 }
 
 
 func EnumerationUtil_GetInstance() *EnumerationUtil {
-        return EnumerationUtil_Instance
+EnumerationUtil_EnsureInitialized()
+
+        return (*EnumerationUtil_Instance_Access())
 }
 
 
@@ -77,3 +84,11 @@ func (this *EnumerationUtil) GetAsArray(enumeration Enumeration) []any {
         return basicArrayList.ToArray()
 }
 
+
+var EnumerationUtil_classInit JavaClassInit
+func EnumerationUtil_EnsureInitialized() {
+EnumerationUtil_classInit.Ensure(func() {
+EnumerationUtil_Instance = NewEnumerationUtil()
+})
+}
+func EnumerationUtil_Instance_Access() **EnumerationUtil { EnumerationUtil_EnsureInitialized(); return &EnumerationUtil_Instance }

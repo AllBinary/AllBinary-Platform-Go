@@ -48,7 +48,7 @@ type CommonButtons struct {
     LARGE_BUTTON *Rectangle
 }
 
-var CommonButtons_Instance *CommonButtons = NewCommonButtons()
+var CommonButtons_Instance *CommonButtons 
 
 func (this *CommonButtons) initFields() {
     
@@ -58,12 +58,19 @@ func (this *CommonButtons) initFields() {
 
 
 func CommonButtons_GetInstance() *CommonButtons {
-        return CommonButtons_Instance
+CommonButtons_EnsureInitialized()
+
+        return (*CommonButtons_Instance_Access())
 }
 
 
 func NewCommonButtons() *CommonButtons {
-    this := &CommonButtons{}
+javaObject := new(CommonButtons)
+ return JavaInit_NewCommonButtons(javaObject, javaObject) }
+func JavaInit_NewCommonButtons(this *CommonButtons, javaSelf any) *CommonButtons {
+CommonButtons_EnsureInitialized()
+
+    
     this.initFields()
         var displayInfo *DisplayInfoSingleton = DisplayInfoSingleton_GetInstance(); _ = displayInfo
         var commonButtonSize int = 128; _ = commonButtonSize
@@ -85,3 +92,11 @@ func NewCommonButtons() *CommonButtons {
     return this
 }
 
+
+var CommonButtons_classInit JavaClassInit
+func CommonButtons_EnsureInitialized() {
+CommonButtons_classInit.Ensure(func() {
+CommonButtons_Instance = NewCommonButtons()
+})
+}
+func CommonButtons_Instance_Access() **CommonButtons { CommonButtons_EnsureInitialized(); return &CommonButtons_Instance }

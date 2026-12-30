@@ -49,8 +49,10 @@ type OptimizedAllBinaryCollisionLayerManager struct {
 
 
 func NewOptimizedAllBinaryCollisionLayerManager() *OptimizedAllBinaryCollisionLayerManager {
-    this := &OptimizedAllBinaryCollisionLayerManager{}
-        this.LayerManager = *NewLayerManager(LayerManagerNoDebug_GetInstance())
+javaObject := new(OptimizedAllBinaryCollisionLayerManager)
+ return JavaInit_NewOptimizedAllBinaryCollisionLayerManager(javaObject, javaObject) }
+func JavaInit_NewOptimizedAllBinaryCollisionLayerManager(this *OptimizedAllBinaryCollisionLayerManager, javaSelf any) *OptimizedAllBinaryCollisionLayerManager {
+    
+        JavaInit_NewLayerManager(&this.LayerManager, javaSelf, LayerManagerNoDebug_GetInstance())
     return this
 }
-

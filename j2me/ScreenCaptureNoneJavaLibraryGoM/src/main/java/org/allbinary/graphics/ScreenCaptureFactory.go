@@ -45,15 +45,29 @@ var _ = unicode.IsDigit
 type ScreenCaptureFactory struct {
 }
 
-var ScreenCaptureFactory_Instance IScreenCapture = ScreenCaptureNoneFactory_GetInstance()
+var ScreenCaptureFactory_Instance IScreenCapture 
 
 func NewScreenCaptureFactory() *ScreenCaptureFactory {
-    this := &ScreenCaptureFactory{}
+javaObject := new(ScreenCaptureFactory)
+ return JavaInit_NewScreenCaptureFactory(javaObject, javaObject) }
+func JavaInit_NewScreenCaptureFactory(this *ScreenCaptureFactory, javaSelf any) *ScreenCaptureFactory {
+ScreenCaptureFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func ScreenCaptureFactory_GetInstance() IScreenCapture {
-        return ScreenCaptureFactory_Instance
+ScreenCaptureFactory_EnsureInitialized()
+
+        return (*ScreenCaptureFactory_Instance_Access())
 }
 
+var ScreenCaptureFactory_classInit JavaClassInit
+func ScreenCaptureFactory_EnsureInitialized() {
+ScreenCaptureFactory_classInit.Ensure(func() {
+ScreenCaptureFactory_Instance = ScreenCaptureNoneFactory_GetInstance()
+})
+}
+func ScreenCaptureFactory_Instance_Access() *IScreenCapture { ScreenCaptureFactory_EnsureInitialized(); return &ScreenCaptureFactory_Instance }

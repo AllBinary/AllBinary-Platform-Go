@@ -47,7 +47,10 @@ type SynchObject struct {
 
 
 func NewSynchObject() *SynchObject {
-    this := &SynchObject{}
+javaObject := new(SynchObject)
+ return JavaInit_NewSynchObject(javaObject, javaObject) }
+func JavaInit_NewSynchObject(this *SynchObject, javaSelf any) *SynchObject {
+    
     return this
 }
 

@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type AllBinaryVibrationME struct {
+javaDesktopSelf any
+
 }
 
 // The Java class AllBinaryVibrationME has subclasses so its variables are this interface
@@ -57,7 +59,12 @@ func (this *AllBinaryVibrationME) AllBinaryVibrationME_() *AllBinaryVibrationME 
 
 
 func NewAllBinaryVibrationME() *AllBinaryVibrationME {
-    this := &AllBinaryVibrationME{}
+javaObject := new(AllBinaryVibrationME)
+ return JavaInit_NewAllBinaryVibrationME(javaObject, javaObject) }
+func JavaInit_NewAllBinaryVibrationME(this *AllBinaryVibrationME, javaSelf any) *AllBinaryVibrationME {
+this.javaDesktopSelf = javaSelf
+
+    
     return this
 }
 
@@ -65,3 +72,5 @@ func NewAllBinaryVibrationME() *AllBinaryVibrationME {
 func (this *AllBinaryVibrationME) Vibrate(duration int, type_ int, volume int) {
 }
 
+func (this *AllBinaryVibrationME) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *AllBinaryVibrationME) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

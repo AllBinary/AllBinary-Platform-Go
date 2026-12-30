@@ -56,8 +56,15 @@ func (this *AutoCompoundRotationAnimation) initFields() {
 
 
 func NewAutoCompoundRotationAnimation(animationInterfaceArray []IRotationAnimation, animationBehavior IAnimationBehavior) *AutoCompoundRotationAnimation {
-    this := &AutoCompoundRotationAnimation{}
-        this.RotationAnimation = *NewRotationAnimation(AngleInfo_GetInstance(AngleFactory_GetInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil_CreateInstance(4), animationBehavior)
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(AutoCompoundRotationAnimation)
+ return JavaInit_NewAutoCompoundRotationAnimation(javaObject, javaObject, animationInterfaceArray, animationBehavior) }
+func JavaInit_NewAutoCompoundRotationAnimation(this *AutoCompoundRotationAnimation, javaSelf any, animationInterfaceArray []IRotationAnimation, animationBehavior IAnimationBehavior) *AutoCompoundRotationAnimation {
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewRotationAnimation(&this.RotationAnimation, javaSelf, AngleInfo_GetInstance(AngleFactory_GetInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil_CreateInstance(4), animationBehavior)
         this.initFields()
         this.AnimationInterfaceArray = animationInterfaceArray
         this.CircularIndexUtil = CircularIndexUtil_CreateInstance(len(this.AnimationInterfaceArray))
@@ -119,11 +126,15 @@ func (this *AutoCompoundRotationAnimation) GetSequence() []int {
 
 
 func (this *AutoCompoundRotationAnimation) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.AnimationInterfaceArray[this.CircularIndexUtil.GetIndex()].PaintXY(graphics, x, y)
 }
 
 
 func (this *AutoCompoundRotationAnimation) PaintThreedXYZ(graphics IGraphics, x int, y int, z int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.AnimationInterfaceArray[this.CircularIndexUtil.GetIndex()].PaintThreedXYZ(graphics, x, y, z)
 }
 
@@ -160,11 +171,15 @@ func (this *AutoCompoundRotationAnimation) SetFrameByDirection(direction *Direct
 
 
 func (this *AutoCompoundRotationAnimation) SetFrameToAngle(angle IAngle) {
+angle = JavaDesktopDynamic(angle)
+
         this.AnimationInterfaceArray[this.CircularIndexUtil.GetIndex()].SetFrameToAngle(angle)
 }
 
 
 func (this *AutoCompoundRotationAnimation) AdjustFrameToAngle(newAngle IAngle) {
+newAngle = JavaDesktopDynamic(newAngle)
+
         this.AdjustFrame(newAngle.GetValue())
 }
 
@@ -191,6 +206,8 @@ func (this *AutoCompoundRotationAnimation) SetAnimationInterfaceArray(animationI
 
 // throws Exception
 func (this *AutoCompoundRotationAnimation) Set(gl GL) {
+gl = JavaDesktopDynamic(gl)
+
         for index := int(len(this.AnimationInterfaceArray)); Java_PreDecrement(&index) >= 0;  {
             this.AnimationInterfaceArray[index].Set(gl)
         }

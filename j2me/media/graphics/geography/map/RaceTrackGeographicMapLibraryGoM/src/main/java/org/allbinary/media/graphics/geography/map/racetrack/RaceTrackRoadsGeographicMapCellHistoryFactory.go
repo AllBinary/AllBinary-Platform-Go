@@ -45,16 +45,30 @@ var _ = unicode.IsDigit
 type RaceTrackRoadsGeographicMapCellHistoryFactory struct {
 }
 
-var RaceTrackRoadsGeographicMapCellHistoryFactory_GeographicMapCellHistory *GeographicMapCellHistory = NewGeographicMapCellHistory()
+var RaceTrackRoadsGeographicMapCellHistoryFactory_GeographicMapCellHistory *GeographicMapCellHistory 
 
 
 func NewRaceTrackRoadsGeographicMapCellHistoryFactory() *RaceTrackRoadsGeographicMapCellHistoryFactory {
-    this := &RaceTrackRoadsGeographicMapCellHistoryFactory{}
+javaObject := new(RaceTrackRoadsGeographicMapCellHistoryFactory)
+ return JavaInit_NewRaceTrackRoadsGeographicMapCellHistoryFactory(javaObject, javaObject) }
+func JavaInit_NewRaceTrackRoadsGeographicMapCellHistoryFactory(this *RaceTrackRoadsGeographicMapCellHistoryFactory, javaSelf any) *RaceTrackRoadsGeographicMapCellHistoryFactory {
+RaceTrackRoadsGeographicMapCellHistoryFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func RaceTrackRoadsGeographicMapCellHistoryFactory_GetInstance() *GeographicMapCellHistory {
-        return RaceTrackRoadsGeographicMapCellHistoryFactory_GeographicMapCellHistory
+RaceTrackRoadsGeographicMapCellHistoryFactory_EnsureInitialized()
+
+        return (*RaceTrackRoadsGeographicMapCellHistoryFactory_GeographicMapCellHistory_Access())
 }
 
+var RaceTrackRoadsGeographicMapCellHistoryFactory_classInit JavaClassInit
+func RaceTrackRoadsGeographicMapCellHistoryFactory_EnsureInitialized() {
+RaceTrackRoadsGeographicMapCellHistoryFactory_classInit.Ensure(func() {
+RaceTrackRoadsGeographicMapCellHistoryFactory_GeographicMapCellHistory = NewGeographicMapCellHistory()
+})
+}
+func RaceTrackRoadsGeographicMapCellHistoryFactory_GeographicMapCellHistory_Access() **GeographicMapCellHistory { RaceTrackRoadsGeographicMapCellHistoryFactory_EnsureInitialized(); return &RaceTrackRoadsGeographicMapCellHistoryFactory_GeographicMapCellHistory }

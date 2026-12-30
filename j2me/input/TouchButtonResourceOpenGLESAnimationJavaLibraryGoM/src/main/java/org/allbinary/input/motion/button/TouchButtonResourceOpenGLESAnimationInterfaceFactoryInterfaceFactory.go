@@ -49,8 +49,11 @@ type TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory struct
 
 
 func NewTouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory() *TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory {
-    this := &TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory{}
-        this.TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory = *NewTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory("OpenGL TouchButton Animations")
+javaObject := new(TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory)
+ return JavaInit_NewTouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory(javaObject, javaObject) }
+func JavaInit_NewTouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory(this *TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory, javaSelf any) *TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory {
+    
+        JavaInit_NewTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory(&this.TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory, javaSelf, "OpenGL TouchButton Animations")
     return this
 }
 
@@ -69,4 +72,3 @@ func (this *TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory
         }
     panic("unreachable")
 }
-

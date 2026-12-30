@@ -63,7 +63,18 @@ func (this *ExitRunnable) initFields() {
 
 
 func NewExitRunnable(midlet IAllBinaryMidlet, processor IProcessor, isProgress bool) *ExitRunnable {
-    this := &ExitRunnable{}
+midlet = JavaDesktopDynamic(midlet)
+
+processor = JavaDesktopDynamic(processor)
+
+javaObject := new(ExitRunnable)
+ return JavaInit_NewExitRunnable(javaObject, javaObject, midlet, processor, isProgress) }
+func JavaInit_NewExitRunnable(this *ExitRunnable, javaSelf any, midlet IAllBinaryMidlet, processor IProcessor, isProgress bool) *ExitRunnable {
+midlet = JavaDesktopDynamic(midlet)
+
+processor = JavaDesktopDynamic(processor)
+
+    
     this.initFields()
         this.Midlet = midlet
         this.IsProgress = isProgress
@@ -96,7 +107,7 @@ func (this *ExitRunnable) Run() {
             }()
             this.LogUtil.PutF(this.CommonStrings.START_RUNNABLE, this, this.CommonStrings.RUN)
             this.Midlet.DestroyAppInRunnable(false, this.IsProgress)
-            this.Midlet.SetDisplay(NullCanvas_NULL_CANVAS)
+            this.Midlet.SetDisplay((*NullCanvas_NULL_CANVAS_Access()))
             this.Midlet.NotifyDestroyed()
             this.LogUtil.PutF(this.CommonStrings.END_RUNNABLE, this, this.CommonStrings.RUN)
             this.Processor.Process()

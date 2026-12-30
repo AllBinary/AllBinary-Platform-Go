@@ -54,13 +54,34 @@ func (this *BasicProjectileWeaponPart) initFields() {
 
 
 func BasicProjectileWeaponPart_CreateBasicProjectileWeaponPart(animationInterface IAnimation, weaponLayerCircularStaticPool *WeaponLayerCircularPool) *BasicProjectileWeaponPart {
-        return NewBasicProjectileWeaponPart(animationInterface, AllBinaryLayer_NULL_ALLBINARY_LAYER, weaponLayerCircularStaticPool, WeaponProperties_NULL_WEAPON_PROPERTIES, NoScoreable_GetInstance(), RelativeRelationship_NULL_RELATIVE_RELATIONSHIP)
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+        return NewBasicProjectileWeaponPart(animationInterface, (*AllBinaryLayer_NULL_ALLBINARY_LAYER_Access()), weaponLayerCircularStaticPool, (*WeaponProperties_NULL_WEAPON_PROPERTIES_Access()), NoScoreable_GetInstance(), (*RelativeRelationship_NULL_RELATIVE_RELATIONSHIP_Access()))
 }
 
 
 func NewBasicProjectileWeaponPart(animationInterface IAnimation, sourceLayerInterface IAllBinaryLayer, weaponLayerCircularStaticPool *WeaponLayerCircularPool, weaponProperties *WeaponProperties, scoreableInterface ScoreableInterface, relativeRelationship IRelativeRelationship) *BasicProjectileWeaponPart {
-    this := &BasicProjectileWeaponPart{}
-        this.BasicWeaponPart = *NewBasicWeaponPart(animationInterface, sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship)
+scoreableInterface = JavaDesktopDynamic(scoreableInterface)
+
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+sourceLayerInterface = JavaDesktopDynamic(sourceLayerInterface)
+
+relativeRelationship = JavaDesktopDynamic(relativeRelationship)
+
+javaObject := new(BasicProjectileWeaponPart)
+ return JavaInit_NewBasicProjectileWeaponPart(javaObject, javaObject, animationInterface, sourceLayerInterface, weaponLayerCircularStaticPool, weaponProperties, scoreableInterface, relativeRelationship) }
+func JavaInit_NewBasicProjectileWeaponPart(this *BasicProjectileWeaponPart, javaSelf any, animationInterface IAnimation, sourceLayerInterface IAllBinaryLayer, weaponLayerCircularStaticPool *WeaponLayerCircularPool, weaponProperties *WeaponProperties, scoreableInterface ScoreableInterface, relativeRelationship IRelativeRelationship) *BasicProjectileWeaponPart {
+scoreableInterface = JavaDesktopDynamic(scoreableInterface)
+
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+sourceLayerInterface = JavaDesktopDynamic(sourceLayerInterface)
+
+relativeRelationship = JavaDesktopDynamic(relativeRelationship)
+
+    
+        JavaInit_NewBasicWeaponPart(&this.BasicWeaponPart, javaSelf, animationInterface, sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship)
         this.initFields()
         this.WeaponLayerCircularStaticPool = weaponLayerCircularStaticPool
     return this
@@ -69,7 +90,10 @@ func NewBasicProjectileWeaponPart(animationInterface IAnimation, sourceLayerInte
 
 // throws Exception
 func (this *BasicProjectileWeaponPart) ProcessScore(allbinaryLayerManager IAllBinaryLayerManager, angle int16, otherAngle int16, weaponProperties *WeaponProperties, scoreableInterface ScoreableInterface) {
+scoreableInterface = JavaDesktopDynamic(scoreableInterface)
+
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
         var weaponLayer IWeaponLayer = this.WeaponLayerCircularStaticPool.GetInstanceWeaponLayer(this.GetOwnerLayerInterface(), this.RelativeRelationship.GetX(), this.RelativeRelationship.GetY(), this.RelativeRelationship.GetZ(), int(angle), int(otherAngle), weaponProperties, scoreableInterface); _ = weaponLayer
         allbinaryLayerManager.Append(weaponLayer)
 }
-

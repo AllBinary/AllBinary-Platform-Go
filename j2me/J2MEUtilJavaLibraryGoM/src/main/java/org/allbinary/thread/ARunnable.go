@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ARunnable struct {
+javaDesktopSelf any
+
 }
 
 // Implements Runnable
@@ -59,7 +61,12 @@ func (this *ARunnable) ARunnable_() *ARunnable {
 
 
 func NewARunnable() *ARunnable {
-    this := &ARunnable{}
+javaObject := new(ARunnable)
+ return JavaInit_NewARunnable(javaObject, javaObject) }
+func JavaInit_NewARunnable(this *ARunnable, javaSelf any) *ARunnable {
+this.javaDesktopSelf = javaSelf
+
+    
     return this
 }
 
@@ -67,3 +74,5 @@ func NewARunnable() *ARunnable {
 func (this *ARunnable) Run() {
 }
 
+func (this *ARunnable) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ARunnable) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

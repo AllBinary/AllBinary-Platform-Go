@@ -55,7 +55,10 @@ func (this *RaceTrackFrictionProperties) initFields() {
 
 
 func NewRaceTrackFrictionProperties(roadFriction int, groundFriction int) *RaceTrackFrictionProperties {
-    this := &RaceTrackFrictionProperties{}
+javaObject := new(RaceTrackFrictionProperties)
+ return JavaInit_NewRaceTrackFrictionProperties(javaObject, javaObject, roadFriction, groundFriction) }
+func JavaInit_NewRaceTrackFrictionProperties(this *RaceTrackFrictionProperties, javaSelf any, roadFriction int, groundFriction int) *RaceTrackFrictionProperties {
+    
     this.initFields()
         this.ROAD_FRICTION_NOMINATOR = FrictionData_GetFrictionDenominator() - roadFriction
         this.GROUND_FRICTION_NOMINATOR = FrictionData_GetFrictionDenominator() - groundFriction
@@ -71,4 +74,3 @@ func (this *RaceTrackFrictionProperties) GetRoadFrictionNominator() int {
 func (this *RaceTrackFrictionProperties) GetGroundFrictionNominator() int {
         return this.GROUND_FRICTION_NOMINATOR
 }
-

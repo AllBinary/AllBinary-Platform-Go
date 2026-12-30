@@ -54,8 +54,11 @@ func (this *BasicGravityConstantVelocityMovement) initFields() {
 
 
 func NewBasicGravityConstantVelocityMovement(speedBasicDecimal *BasicDecimal) *BasicGravityConstantVelocityMovement {
-    this := &BasicGravityConstantVelocityMovement{}
-        this.BasicConstantVelocityMovement = *NewBasicConstantVelocityMovement(speedBasicDecimal, NewVelocityProperties(int(speedBasicDecimal.GetUnscaled()), int(speedBasicDecimal.GetUnscaled())))
+javaObject := new(BasicGravityConstantVelocityMovement)
+ return JavaInit_NewBasicGravityConstantVelocityMovement(javaObject, javaObject, speedBasicDecimal) }
+func JavaInit_NewBasicGravityConstantVelocityMovement(this *BasicGravityConstantVelocityMovement, javaSelf any, speedBasicDecimal *BasicDecimal) *BasicGravityConstantVelocityMovement {
+    
+        JavaInit_NewBasicConstantVelocityMovement(&this.BasicConstantVelocityMovement, javaSelf, speedBasicDecimal, NewVelocityProperties(int(speedBasicDecimal.GetUnscaled()), int(speedBasicDecimal.GetUnscaled())))
         this.initFields()
     return this
 }
@@ -63,7 +66,8 @@ func NewBasicGravityConstantVelocityMovement(speedBasicDecimal *BasicDecimal) *B
 
 // throws Exception
 func (this *BasicGravityConstantVelocityMovement) Process(layer IAllBinaryGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         this.BasicConstantVelocityMovement.Process(layer)
         this.GravityUtil.Process(this.GetVelocityProperties(), this.GravityUtil.GAME_GRAVITY_VELOCITY)
 }
-

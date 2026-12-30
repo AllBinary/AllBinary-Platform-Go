@@ -46,4 +46,3 @@ type DriverCompositeInterface interface {
     GetDriver() *Driver
 }
 
-

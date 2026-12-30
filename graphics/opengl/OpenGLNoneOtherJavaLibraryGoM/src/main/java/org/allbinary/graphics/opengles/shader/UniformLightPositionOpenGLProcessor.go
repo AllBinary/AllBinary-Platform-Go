@@ -49,13 +49,22 @@ type UniformLightPositionOpenGLProcessor struct {
 
 
 func NewUniformLightPositionOpenGLProcessor(shaderComposite IShaderComposite, handleIndex int) *UniformLightPositionOpenGLProcessor {
-    this := &UniformLightPositionOpenGLProcessor{}
-    this.OpenGLObject3dProcessor = *NewOpenGLObject3dProcessor()
+shaderComposite = JavaDesktopDynamic(shaderComposite)
+
+javaObject := new(UniformLightPositionOpenGLProcessor)
+ return JavaInit_NewUniformLightPositionOpenGLProcessor(javaObject, javaObject, shaderComposite, handleIndex) }
+func JavaInit_NewUniformLightPositionOpenGLProcessor(this *UniformLightPositionOpenGLProcessor, javaSelf any, shaderComposite IShaderComposite, handleIndex int) *UniformLightPositionOpenGLProcessor {
+shaderComposite = JavaDesktopDynamic(shaderComposite)
+
+    
+    JavaInit_NewOpenGLObject3dProcessor(&this.OpenGLObject3dProcessor, javaSelf)
     return this
 }
 
 
 func (this *UniformLightPositionOpenGLProcessor) Process_1(gl GL10, unused any) {
+gl = JavaDesktopDynamic(gl)
+
 }
 
 // Java overloads of UniformLightPositionOpenGLProcessor.process

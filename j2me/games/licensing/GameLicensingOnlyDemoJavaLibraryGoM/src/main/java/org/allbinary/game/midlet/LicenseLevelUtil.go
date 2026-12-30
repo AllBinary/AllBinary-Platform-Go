@@ -45,16 +45,23 @@ var _ = unicode.IsDigit
 type LicenseLevelUtil struct {
 }
 
-var LicenseLevelUtil_Instance *LicenseLevelUtil = NewLicenseLevelUtil()
+var LicenseLevelUtil_Instance *LicenseLevelUtil 
 
 func NewLicenseLevelUtil() *LicenseLevelUtil {
-    this := &LicenseLevelUtil{}
+javaObject := new(LicenseLevelUtil)
+ return JavaInit_NewLicenseLevelUtil(javaObject, javaObject) }
+func JavaInit_NewLicenseLevelUtil(this *LicenseLevelUtil, javaSelf any) *LicenseLevelUtil {
+LicenseLevelUtil_EnsureInitialized()
+
+    
     return this
 }
 
 
 func LicenseLevelUtil_GetInstance() *LicenseLevelUtil {
-        return LicenseLevelUtil_Instance
+LicenseLevelUtil_EnsureInitialized()
+
+        return (*LicenseLevelUtil_Instance_Access())
 }
 
 
@@ -62,3 +69,10 @@ func (this *LicenseLevelUtil) GetMaxLevel(maxLevel int, demoLevel int) int {
         return demoLevel
 }
 
+var LicenseLevelUtil_classInit JavaClassInit
+func LicenseLevelUtil_EnsureInitialized() {
+LicenseLevelUtil_classInit.Ensure(func() {
+LicenseLevelUtil_Instance = NewLicenseLevelUtil()
+})
+}
+func LicenseLevelUtil_Instance_Access() **LicenseLevelUtil { LicenseLevelUtil_EnsureInitialized(); return &LicenseLevelUtil_Instance }

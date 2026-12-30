@@ -48,7 +48,7 @@ type RaceGameStateFactory struct {
     RED_LIGHT_GAME_STATE *GameState
 }
 
-var RaceGameStateFactory_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var RaceGameStateFactory_Instance any 
 
 func (this *RaceGameStateFactory) initFields() {
     this.START_GAME_STATE = GameStateFactory_GetInstance().CreateGameState("START_GAME_STATE")
@@ -57,16 +57,30 @@ func (this *RaceGameStateFactory) initFields() {
 }
 
 func NewRaceGameStateFactory() *RaceGameStateFactory {
-    this := &RaceGameStateFactory{}
+javaObject := new(RaceGameStateFactory)
+ return JavaInit_NewRaceGameStateFactory(javaObject, javaObject) }
+func JavaInit_NewRaceGameStateFactory(this *RaceGameStateFactory, javaSelf any) *RaceGameStateFactory {
+RaceGameStateFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func RaceGameStateFactory_GetInstance() *RaceGameStateFactory {
-        if RaceGameStateFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            RaceGameStateFactory_Instance = NewRaceGameStateFactory()
+RaceGameStateFactory_EnsureInitialized()
+
+        if (*RaceGameStateFactory_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*RaceGameStateFactory_Instance_Access()) = NewRaceGameStateFactory()
         }
-        return func() *RaceGameStateFactory { value := any(RaceGameStateFactory_Instance); if value == nil { var zero *RaceGameStateFactory; return zero }; return value.(*RaceGameStateFactory) }()
+        return func() *RaceGameStateFactory { value := any((*RaceGameStateFactory_Instance_Access())); if value == nil { var zero *RaceGameStateFactory; return zero }; return value.(*RaceGameStateFactory) }()
 }
 
+var RaceGameStateFactory_classInit JavaClassInit
+func RaceGameStateFactory_EnsureInitialized() {
+RaceGameStateFactory_classInit.Ensure(func() {
+RaceGameStateFactory_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func RaceGameStateFactory_Instance_Access() *any { RaceGameStateFactory_EnsureInitialized(); return &RaceGameStateFactory_Instance }

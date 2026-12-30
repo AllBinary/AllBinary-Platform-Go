@@ -44,6 +44,7 @@ var _ = unicode.IsDigit
 
 type MiniMapLayer struct {
     AllBinaryLayer
+    LockObject *SynchObject
     AllBinaryTiledLayer IAllBinaryTiledLayer
     GeographicMapCellPositionFactory IBasicGeographicMapCellPositionFactory
     List IBasicArrayList
@@ -72,6 +73,7 @@ func (this *MiniMapLayer) MiniMapLayer_() *MiniMapLayer {
 
 
 func (this *MiniMapLayer) initFields() {
+    this.LockObject = NewSynchObject()
     
     
     
@@ -82,8 +84,19 @@ func (this *MiniMapLayer) initFields() {
 
 
 func NewMiniMapLayer(geographicMapInterface IBasicGeographicMap, viewPosition IViewPositionBase) *MiniMapLayer {
-    this := &MiniMapLayer{}
-        this.AllBinaryLayer = *NewAllBinaryLayer(StringUtil_GetInstance().EMPTY_STRING, NewRectangle(PointFactory_GetInstance().CreateXY(0, viewPosition.GetY()), geographicMapInterface.GetAllBinaryTiledLayer().GetWidth(), geographicMapInterface.GetAllBinaryTiledLayer().GetHeight()), viewPosition)
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
+viewPosition = JavaDesktopDynamic(viewPosition)
+
+javaObject := new(MiniMapLayer)
+ return JavaInit_NewMiniMapLayer(javaObject, javaObject, geographicMapInterface, viewPosition) }
+func JavaInit_NewMiniMapLayer(this *MiniMapLayer, javaSelf any, geographicMapInterface IBasicGeographicMap, viewPosition IViewPositionBase) *MiniMapLayer {
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
+viewPosition = JavaDesktopDynamic(viewPosition)
+
+    
+        JavaInit_NewAllBinaryLayer(&this.AllBinaryLayer, javaSelf, StringUtil_GetInstance().EMPTY_STRING, NewRectangle(PointFactory_GetInstance().CreateXY(0, viewPosition.GetY()), geographicMapInterface.GetAllBinaryTiledLayer().GetWidth(), geographicMapInterface.GetAllBinaryTiledLayer().GetHeight()), viewPosition)
         this.initFields()
         this.AllBinaryTiledLayer = geographicMapInterface.GetAllBinaryTiledLayer()
         this.GeographicMapCellPositionFactory = geographicMapInterface.GetGeographicMapCellPositionFactory()
@@ -104,52 +117,58 @@ func (this *MiniMapLayer) Init() {
 
 
 func (this *MiniMapLayer) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         ForcedLogUtil_Log(EventStrings_GetInstance().PERFORMANCE_MESSAGE, this)
 }
 
 
 // throws Exception
-// synchronized
 func (this *MiniMapLayer) OnRemoveGeographicMapCellPositionEvent(geographicMapCellPositionEvent *GeographicMapCellPositionEvent) {
-        var colorCompositeInterface ColorCompositeInterface = func() ColorCompositeInterface { value := any(geographicMapCellPositionEvent.GetSource()); if value == nil { var zero ColorCompositeInterface; return zero }; return value.(ColorCompositeInterface) }(); _ = colorCompositeInterface
-        var index int = this.List.IndexOf(colorCompositeInterface); _ = index
-        if index >= 0 {
-            this.List.RemoveAt(index)
-            this.BasicColorList.RemoveAt(index)
-            this.PositionList.RemoveAt(index)
+        { // synchronized (this.LockObject)
+            var colorCompositeInterface ColorCompositeInterface = func() ColorCompositeInterface { value := any(geographicMapCellPositionEvent.GetSource()); if value == nil { var zero ColorCompositeInterface; return zero }; return value.(ColorCompositeInterface) }(); _ = colorCompositeInterface
+            var index int = this.List.IndexOf(colorCompositeInterface); _ = index
+            if index >= 0 {
+                this.List.RemoveAt(index)
+                this.BasicColorList.RemoveAt(index)
+                this.PositionList.RemoveAt(index)
+            }
         }
 }
 
 
 // throws Exception
-// synchronized
 func (this *MiniMapLayer) OnGeographicMapCellPositionEvent(geographicMapCellPositionEvent *GeographicMapCellPositionEvent) {
-        var colorCompositeInterface ColorCompositeInterface = func() ColorCompositeInterface { value := any(geographicMapCellPositionEvent.GetSource()); if value == nil { var zero ColorCompositeInterface; return zero }; return value.(ColorCompositeInterface) }(); _ = colorCompositeInterface
-        var layerIndex int = -1; _ = layerIndex
-        var size int = this.List.Size(); _ = size
-        var nextColorCompositeInterface ColorCompositeInterface; _ = nextColorCompositeInterface
-        for index := int(0); index < size; index++ {
-            nextColorCompositeInterface = func() ColorCompositeInterface { value := any(this.List.Get(index)); if value == nil { var zero ColorCompositeInterface; return zero }; return value.(ColorCompositeInterface) }()
-            if nextColorCompositeInterface == colorCompositeInterface {
-                layerIndex = index
-                break
+        { // synchronized (this.LockObject)
+            var colorCompositeInterface ColorCompositeInterface = func() ColorCompositeInterface { value := any(geographicMapCellPositionEvent.GetSource()); if value == nil { var zero ColorCompositeInterface; return zero }; return value.(ColorCompositeInterface) }(); _ = colorCompositeInterface
+            var layerIndex int = -1; _ = layerIndex
+            var size int = this.List.Size(); _ = size
+            var nextColorCompositeInterface ColorCompositeInterface; _ = nextColorCompositeInterface
+            for index := int(0); index < size; index++ {
+                nextColorCompositeInterface = func() ColorCompositeInterface { value := any(this.List.Get(index)); if value == nil { var zero ColorCompositeInterface; return zero }; return value.(ColorCompositeInterface) }()
+                if nextColorCompositeInterface == colorCompositeInterface {
+                    layerIndex = index
+                    break
+                }
             }
-        }
-        var geographicMapCellPosition IGeographicMapCellPosition = this.GeographicMapCellPositionFactory.GetInstance(geographicMapCellPositionEvent.GetGeographicMapCellPosition()); _ = geographicMapCellPosition
-        var point IGPoint = geographicMapCellPosition.GetPoint(); _ = point
-        if layerIndex == -1 {
-            this.List.Add(colorCompositeInterface)
-            var basicColor *BasicColor = colorCompositeInterface.GetBasicColorP(); _ = basicColor
-            this.BasicColorList.Add(basicColor)
-            this.PositionList.Add(point)
-            layerIndex = this.BasicColorList.Size() - 1
-        } else {
-            this.PositionList.Set(layerIndex, point)
+            var geographicMapCellPosition IGeographicMapCellPosition = this.GeographicMapCellPositionFactory.GetInstance(geographicMapCellPositionEvent.GetGeographicMapCellPosition()); _ = geographicMapCellPosition
+            var point IGPoint = geographicMapCellPosition.GetPoint(); _ = point
+            if layerIndex == -1 {
+                this.List.Add(colorCompositeInterface)
+                var basicColor *BasicColor = colorCompositeInterface.GetBasicColorP(); _ = basicColor
+                this.BasicColorList.Add(basicColor)
+                this.PositionList.Add(point)
+                layerIndex = this.BasicColorList.Size() - 1
+            } else {
+                this.PositionList.Set(layerIndex, point)
+            }
         }
 }
 
 
 func (this *MiniMapLayer) PaintDots(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var localPositionList IBasicArrayList = this.PositionList; _ = localPositionList
         var localBasicColorList IBasicArrayList = this.BasicColorList; _ = localBasicColorList
         var length int = localPositionList.Size(); _ = length
@@ -166,7 +185,8 @@ func (this *MiniMapLayer) PaintDots(graphics IGraphics) {
 
 
 func (this *MiniMapLayer) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.AllBinaryTiledLayer.Paint(graphics)
         this.PaintDots(graphics)
 }
-

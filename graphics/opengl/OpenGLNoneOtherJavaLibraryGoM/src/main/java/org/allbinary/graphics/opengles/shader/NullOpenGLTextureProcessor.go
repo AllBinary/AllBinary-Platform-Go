@@ -45,15 +45,30 @@ var _ = unicode.IsDigit
 type NullOpenGLTextureProcessor struct {
 }
 
-var NullOpenGLTextureProcessor_Instance IOpenGLObject3dProcessor = NewOpenGLObject3dProcessor()
+var NullOpenGLTextureProcessor_Instance IOpenGLObject3dProcessor 
 
 func NewNullOpenGLTextureProcessor() *NullOpenGLTextureProcessor {
-    this := &NullOpenGLTextureProcessor{}
+javaObject := new(NullOpenGLTextureProcessor)
+ return JavaInit_NewNullOpenGLTextureProcessor(javaObject, javaObject) }
+func JavaInit_NewNullOpenGLTextureProcessor(this *NullOpenGLTextureProcessor, javaSelf any) *NullOpenGLTextureProcessor {
+NullOpenGLTextureProcessor_EnsureInitialized()
+
+    
     return this
 }
 
 
 func NullOpenGLTextureProcessor_GetInstance() IOpenGLObject3dProcessor {
-        return NullOpenGLTextureProcessor_Instance
+NullOpenGLTextureProcessor_EnsureInitialized()
+
+        return (*NullOpenGLTextureProcessor_Instance_Access())
 }
 
+
+var NullOpenGLTextureProcessor_classInit JavaClassInit
+func NullOpenGLTextureProcessor_EnsureInitialized() {
+NullOpenGLTextureProcessor_classInit.Ensure(func() {
+NullOpenGLTextureProcessor_Instance = NewOpenGLObject3dProcessor()
+})
+}
+func NullOpenGLTextureProcessor_Instance_Access() *IOpenGLObject3dProcessor { NullOpenGLTextureProcessor_EnsureInitialized(); return &NullOpenGLTextureProcessor_Instance }

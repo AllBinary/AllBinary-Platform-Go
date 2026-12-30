@@ -46,21 +46,28 @@ type HashtableUtil struct {
     EnumerationUtil *EnumerationUtil
 }
 
-var HashtableUtil_Instance *HashtableUtil = NewHashtableUtil()
+var HashtableUtil_Instance *HashtableUtil 
 
 func (this *HashtableUtil) initFields() {
     this.EnumerationUtil = EnumerationUtil_GetInstance()
 }
 
 func NewHashtableUtil() *HashtableUtil {
-    this := &HashtableUtil{}
+javaObject := new(HashtableUtil)
+ return JavaInit_NewHashtableUtil(javaObject, javaObject) }
+func JavaInit_NewHashtableUtil(this *HashtableUtil, javaSelf any) *HashtableUtil {
+HashtableUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func HashtableUtil_GetInstance() *HashtableUtil {
-        return HashtableUtil_Instance
+HashtableUtil_EnsureInitialized()
+
+        return (*HashtableUtil_Instance_Access())
 }
 
 
@@ -99,3 +106,11 @@ func (this *HashtableUtil) GetKeysAsList(hashtable *ABHashtable[any, any]) IBasi
         return list
 }
 
+
+var HashtableUtil_classInit JavaClassInit
+func HashtableUtil_EnsureInitialized() {
+HashtableUtil_classInit.Ensure(func() {
+HashtableUtil_Instance = NewHashtableUtil()
+})
+}
+func HashtableUtil_Instance_Access() **HashtableUtil { HashtableUtil_EnsureInitialized(); return &HashtableUtil_Instance }

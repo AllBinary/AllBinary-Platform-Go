@@ -47,22 +47,29 @@ type CollidableAlwaysPickupNeverCollideBehaviorFactory struct {
     Instance *CollidableAlwaysPickupNeverCollideBehavior
 }
 
-var CollidableAlwaysPickupNeverCollideBehaviorFactory_InstanceC *CollidableAlwaysPickupNeverCollideBehaviorFactory = NewCollidableAlwaysPickupNeverCollideBehaviorFactory()
+var CollidableAlwaysPickupNeverCollideBehaviorFactory_InstanceC *CollidableAlwaysPickupNeverCollideBehaviorFactory 
 
 func (this *CollidableAlwaysPickupNeverCollideBehaviorFactory) initFields() {
     this.Instance = NewCollidableAlwaysPickupNeverCollideBehavior()
 }
 
 func NewCollidableAlwaysPickupNeverCollideBehaviorFactory() *CollidableAlwaysPickupNeverCollideBehaviorFactory {
-    this := &CollidableAlwaysPickupNeverCollideBehaviorFactory{}
-    this.CollidableBaseBehaviorFactory = *NewCollidableBaseBehaviorFactory()
+javaObject := new(CollidableAlwaysPickupNeverCollideBehaviorFactory)
+ return JavaInit_NewCollidableAlwaysPickupNeverCollideBehaviorFactory(javaObject, javaObject) }
+func JavaInit_NewCollidableAlwaysPickupNeverCollideBehaviorFactory(this *CollidableAlwaysPickupNeverCollideBehaviorFactory, javaSelf any) *CollidableAlwaysPickupNeverCollideBehaviorFactory {
+CollidableAlwaysPickupNeverCollideBehaviorFactory_EnsureInitialized()
+
+    
+    JavaInit_NewCollidableBaseBehaviorFactory(&this.CollidableBaseBehaviorFactory, javaSelf)
     this.initFields()
     return this
 }
 
 
 func CollidableAlwaysPickupNeverCollideBehaviorFactory_GetInstance() *CollidableAlwaysPickupNeverCollideBehaviorFactory {
-        return CollidableAlwaysPickupNeverCollideBehaviorFactory_InstanceC
+CollidableAlwaysPickupNeverCollideBehaviorFactory_EnsureInitialized()
+
+        return (*CollidableAlwaysPickupNeverCollideBehaviorFactory_InstanceC_Access())
 }
 
 
@@ -70,3 +77,10 @@ func (this *CollidableAlwaysPickupNeverCollideBehaviorFactory) CreateBehavior() 
         return this.Instance
 }
 
+var CollidableAlwaysPickupNeverCollideBehaviorFactory_classInit JavaClassInit
+func CollidableAlwaysPickupNeverCollideBehaviorFactory_EnsureInitialized() {
+CollidableAlwaysPickupNeverCollideBehaviorFactory_classInit.Ensure(func() {
+CollidableAlwaysPickupNeverCollideBehaviorFactory_InstanceC = NewCollidableAlwaysPickupNeverCollideBehaviorFactory()
+})
+}
+func CollidableAlwaysPickupNeverCollideBehaviorFactory_InstanceC_Access() **CollidableAlwaysPickupNeverCollideBehaviorFactory { CollidableAlwaysPickupNeverCollideBehaviorFactory_EnsureInitialized(); return &CollidableAlwaysPickupNeverCollideBehaviorFactory_InstanceC }

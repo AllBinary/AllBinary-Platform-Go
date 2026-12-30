@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GameCommandCanvas struct {
+javaDesktopSelf any
+
     MyCanvas
     RepaintProcessor IProcessor
     GameInputStrings *GameInputStrings
@@ -125,16 +127,25 @@ func (this *GameCommandCanvas) initFields() {
 
 
 func NewGameCommandCanvas(cmdListener CommandListener, name string, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *GameCommandCanvas {
-    this := &GameCommandCanvas{}
-        this.MyCanvas = *NewMyCanvas(name, CanvasStrings_GetInstance().EMPTY_CHILD_NAME_LIST)
+cmdListener = JavaDesktopDynamic(cmdListener)
+
+javaObject := new(GameCommandCanvas)
+ return JavaInit_NewGameCommandCanvas(javaObject, javaObject, cmdListener, name, backgroundBasicColor, foregroundBasicColor) }
+func JavaInit_NewGameCommandCanvas(this *GameCommandCanvas, javaSelf any, cmdListener CommandListener, name string, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *GameCommandCanvas {
+cmdListener = JavaDesktopDynamic(cmdListener)
+
+this.javaDesktopSelf = javaSelf
+
+    
+        JavaInit_NewMyCanvas(&this.MyCanvas, javaSelf, name, CanvasStrings_GetInstance().EMPTY_CHILD_NAME_LIST)
         this.initFields()
         this.RepaintBehavior = RepaintBehavior_GetInstance()
         this.ForegroundBasicColor = foregroundBasicColor
         this.BackgroundBasicColor = backgroundBasicColor
         this.ForegroundColor = this.ForegroundBasicColor.IntValue()
         this.BackgroundColor = this.BackgroundBasicColor.IntValue()
-        this.InitCommands(cmdListener)
-        if cmdListener != NullCommandListener_NULL_COMMAND_LISTENER {
+        JavaDesktopDynamic[IGameCommandCanvas](this).InitCommands(cmdListener)
+        if cmdListener != (*NullCommandListener_NULL_COMMAND_LISTENER_Access()) {
             if tryControl1 := func() (tryControl1 int) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
@@ -155,6 +166,8 @@ func NewGameCommandCanvas(cmdListener CommandListener, name string, backgroundBa
 
 
 func (this *GameCommandCanvas) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -164,11 +177,11 @@ func (this *GameCommandCanvas) UpdateMeasurement(graphics IGraphics) {
                 }
             }()
             var font IFont = graphics.GetFont(); _ = font
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.CommonStrings.START).Append(this.CanvasStrings.FD_WIDTH).Appendint(MyFontProcessor_DefaultCharWidth(font)).Append(this.CanvasStrings.FD_HEIGHT).Appendint(font.GetHeight())), this, this.CanvasStrings.UPDATE_MEASUREMENT)
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.CommonStrings.START).Append(this.CanvasStrings.FD_WIDTH).Appendint(MyFontProcessor_DefaultCharWidth(font)).Append(this.CanvasStrings.FD_HEIGHT).Appendint(font.GetHeight())), this, this.CanvasStrings.UPDATE_MEASUREMENT)
             this.FontHeight = font.GetHeight()
             var rectangle *Rectangle = this.CreateRectangle(this.MenuForm.Size()); _ = rectangle
             this.MenuForm.Init(rectangle, FormTypeFactory_GetInstance().VERTICAL_CENTER_FORM)
-            this.Update()
+            JavaDesktopDynamic[IGameCommandCanvas](this).Update()
             return
         }(); tryControl1 == 1 {
             return
@@ -178,19 +191,23 @@ func (this *GameCommandCanvas) UpdateMeasurement(graphics IGraphics) {
 
 
 func (this *GameCommandCanvas) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         ForcedLogUtil_Log(EventStrings_GetInstance().PERFORMANCE_MESSAGE, this)
 }
 
 
 func (this *GameCommandCanvas) OnDisplayChangeEvent(displayChangeEvent *DisplayChangeEvent) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.CommonStrings.START).Append(fmt.Sprint(DisplayInfoSingleton_GetInstance()))), this, this.CanvasStrings.ON_DISPLAY_CHANGE_EVENT)
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.CommonStrings.START).Append(JavaDesktopString(DisplayInfoSingleton_GetInstance()))), this, this.CanvasStrings.ON_DISPLAY_CHANGE_EVENT)
         this.MyFontProcessor = this.UpdateMyFontProcessor
 }
 
 
 func (this *GameCommandCanvas) InitCommands(cmdListener CommandListener) {
+cmdListener = JavaDesktopDynamic(cmdListener)
+
         this.RemoveAllCommands()
-        this.AddCommand(GameCommandsFactory_GetInstance().CLOSE_AND_SHOW_GAME_CANVAS)
+        JavaDesktopDynamic[IMyCanvas](this).AddCommand(GameCommandsFactory_GetInstance().CLOSE_AND_SHOW_GAME_CANVAS)
         this.SetCommandListener(cmdListener)
 }
 
@@ -253,12 +270,12 @@ func (this *GameCommandCanvas) GetSourceId() int {
 
 
 func (this *GameCommandCanvas) KeyPressed(keyCode int) {
-        this.KeyPressedByDevice(keyCode, 0)
+        JavaDesktopDynamic[IGameCommandCanvas](this).KeyPressedByDevice(keyCode, 0)
 }
 
 
 func (this *GameCommandCanvas) KeyReleased(keyCode int) {
-        this.KeyReleasedByDevice(keyCode, 0)
+        JavaDesktopDynamic[IGameCommandCanvas](this).KeyReleasedByDevice(keyCode, 0)
 }
 
 
@@ -268,7 +285,7 @@ func (this *GameCommandCanvas) KeyRepeated(keyCode int) {
 
 
 func (this *GameCommandCanvas) KeyPressedByDevice(keyCode int, deviceId int) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(CommonSeps_GetInstance().SPACE).Appendint(keyCode)), this, this.GameInputStrings.KEY_PRESSED)
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(CommonSeps_GetInstance().SPACE).Appendint(keyCode)), this, this.GameInputStrings.KEY_PRESSED)
         this.AddGameKeyEvent(keyCode, 0, false)
 }
 
@@ -300,7 +317,7 @@ func (this *GameCommandCanvas) AddGameKeyEvent(keyCode int, deviceId int, repeat
                 this.DownGameKeyEventHandler.FireEvent(gameKeyEvent)
                 this.DownGameKeyEventHandler.GetInstanceForDevice(deviceId).FireEvent(gameKeyEvent)
             } else {
-                this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.GameInputStrings.NO_KEY).Appendint(keyCode)), this, this.GameInputStrings.ADD_KEY_EVENT)
+                this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.GameInputStrings.NO_KEY).Appendint(keyCode)), this, this.GameInputStrings.ADD_KEY_EVENT)
             }
             return
         }(); tryControl1 == 1 {
@@ -324,7 +341,7 @@ func (this *GameCommandCanvas) RemoveGameKeyEvent(keyCode int, deviceId int, rep
                 this.UpGameKeyEventHandler.FireEvent(gameKeyEvent)
                 this.UpGameKeyEventHandler.GetInstanceForDevice(deviceId).FireEvent(gameKeyEvent)
             } else {
-                this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.GameInputStrings.NO_KEY).Appendint(keyCode)), this, this.GameInputStrings.REMOVE_KEY_EVENT)
+                this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.GameInputStrings.NO_KEY).Appendint(keyCode)), this, this.GameInputStrings.REMOVE_KEY_EVENT)
             }
             return
         }(); tryControl1 == 1 {
@@ -334,6 +351,8 @@ func (this *GameCommandCanvas) RemoveGameKeyEvent(keyCode int, deviceId int, rep
 
 
 func (this *GameCommandCanvas) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
         this.MenuPaintable.Paint(graphics)
         this.RepaintBehavior.Repaint(this)
@@ -341,6 +360,8 @@ func (this *GameCommandCanvas) Paint(graphics IGraphics) {
 
 
 func (this *GameCommandCanvas) SetMenuInputProcessor(menuInputProcessor IBasicMenuInputProcessor) {
+menuInputProcessor = JavaDesktopDynamic(menuInputProcessor)
+
         this.MenuInputProcessor = menuInputProcessor
 }
 
@@ -349,3 +370,6 @@ func (this *GameCommandCanvas) GetMenuInputProcessor() IBasicMenuInputProcessor 
         return this.MenuInputProcessor
 }
 
+
+func (this *GameCommandCanvas) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GameCommandCanvas) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

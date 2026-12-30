@@ -31,20 +31,29 @@ var _ = unicode.IsDigit
 type OpenGLUtil struct {
 }
 
-var OpenGLUtil_Instance *OpenGLUtil = NewOpenGLUtil()
+var OpenGLUtil_Instance *OpenGLUtil 
 
 func NewOpenGLUtil() *OpenGLUtil {
-    this := &OpenGLUtil{}
+javaObject := new(OpenGLUtil)
+ return JavaInit_NewOpenGLUtil(javaObject, javaObject) }
+func JavaInit_NewOpenGLUtil(this *OpenGLUtil, javaSelf any) *OpenGLUtil {
+OpenGLUtil_EnsureInitialized()
+
+    
     return this
 }
 
 
 func OpenGLUtil_GetInstance() *OpenGLUtil {
-        return OpenGLUtil_Instance
+OpenGLUtil_EnsureInitialized()
+
+        return (*OpenGLUtil_Instance_Access())
 }
 
 
 func (this *OpenGLUtil) AddImage(image IImage) IImage {
+image = JavaDesktopDynamic(image)
+
         return image
 }
 
@@ -56,3 +65,11 @@ func (this *OpenGLUtil) Clear() {
 func (this *OpenGLUtil) AddRunnable(runnable Runnable) {
 }
 
+
+var OpenGLUtil_classInit JavaClassInit
+func OpenGLUtil_EnsureInitialized() {
+OpenGLUtil_classInit.Ensure(func() {
+OpenGLUtil_Instance = NewOpenGLUtil()
+})
+}
+func OpenGLUtil_Instance_Access() **OpenGLUtil { OpenGLUtil_EnsureInitialized(); return &OpenGLUtil_Instance }

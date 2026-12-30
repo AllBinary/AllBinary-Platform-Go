@@ -46,33 +46,48 @@ type MusicThreadPool struct {
     ThreadPool
 }
 
-var MusicThreadPool_THREAD_POOL IThreadPool = NewThreadPool("Music", 2, ThreadPool_NORMAL_PRIORITY)
+var MusicThreadPool_THREAD_POOL IThreadPool 
 
 
 func MusicThreadPool_GetInstance() IThreadPool {
-        return MusicThreadPool_THREAD_POOL
+MusicThreadPool_EnsureInitialized()
+
+        return (*MusicThreadPool_THREAD_POOL_Access())
 }
 
 
 func NewMusicThreadPool(poolName string, numThreads int, priority int) *MusicThreadPool {
-    this := &MusicThreadPool{}
-        this.ThreadPool = *NewThreadPool(poolName, numThreads, priority)
+javaObject := new(MusicThreadPool)
+ return JavaInit_NewMusicThreadPool(javaObject, javaObject, poolName, numThreads, priority) }
+func JavaInit_NewMusicThreadPool(this *MusicThreadPool, javaSelf any, poolName string, numThreads int, priority int) *MusicThreadPool {
+MusicThreadPool_EnsureInitialized()
+
+    
+        JavaInit_NewThreadPool(&this.ThreadPool, javaSelf, poolName, numThreads, priority)
     return this
 }
 
 
 func (this *MusicThreadPool) RunTask(task Runnable) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(StringUtil_GetInstance().ToString(task)).Appendlong(time.Now().UnixMilli())), this, this.ThreadPoolStrings.ADD_TASK)
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(StringUtil_GetInstance().ToString(task)).Appendlong(time.Now().UnixMilli())), this, this.ThreadPoolStrings.ADD_TASK)
         this.ThreadPool.RunTask(task)
 }
 
 
 func (this *MusicThreadPool) StartTask(task Runnable) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.ThreadPoolStrings.START_TASK).Append(StringUtil_GetInstance().ToString(task)).Appendlong(time.Now().UnixMilli())), this, this.CommonStrings.RUN)
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.ThreadPoolStrings.START_TASK).Append(StringUtil_GetInstance().ToString(task)).Appendlong(time.Now().UnixMilli())), this, this.CommonStrings.RUN)
 }
 
 
 func (this *MusicThreadPool) CompletedTask(task Runnable) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.ThreadPoolStrings.COMPLETE_TASK).Append(StringUtil_GetInstance().ToString(task)).Appendlong(time.Now().UnixMilli())), this, this.CommonStrings.RUN)
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.ThreadPoolStrings.COMPLETE_TASK).Append(StringUtil_GetInstance().ToString(task)).Appendlong(time.Now().UnixMilli())), this, this.CommonStrings.RUN)
 }
 
+
+var MusicThreadPool_classInit JavaClassInit
+func MusicThreadPool_EnsureInitialized() {
+MusicThreadPool_classInit.Ensure(func() {
+MusicThreadPool_THREAD_POOL = NewThreadPool("Music", 2, (*ThreadPool_NORMAL_PRIORITY_Access()))
+})
+}
+func MusicThreadPool_THREAD_POOL_Access() *IThreadPool { MusicThreadPool_EnsureInitialized(); return &MusicThreadPool_THREAD_POOL }

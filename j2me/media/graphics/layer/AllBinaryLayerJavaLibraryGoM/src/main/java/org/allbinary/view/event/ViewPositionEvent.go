@@ -49,8 +49,11 @@ type ViewPositionEvent struct {
 
 
 func NewViewPositionEvent(anyType any) *ViewPositionEvent {
-    this := &ViewPositionEvent{}
-        this.AllBinaryEventObject = *NewAllBinaryEventObject(anyType)
+javaObject := new(ViewPositionEvent)
+ return JavaInit_NewViewPositionEvent(javaObject, javaObject, anyType) }
+func JavaInit_NewViewPositionEvent(this *ViewPositionEvent, javaSelf any, anyType any) *ViewPositionEvent {
+    
+        JavaInit_NewAllBinaryEventObject(&this.AllBinaryEventObject, javaSelf, anyType)
     return this
 }
 

@@ -60,7 +60,7 @@ type CommonLabels struct {
     COLON_SEP string
 }
 
-var CommonLabels_Instance *CommonLabels = NewCommonLabels()
+var CommonLabels_Instance *CommonLabels 
 
 func (this *CommonLabels) initFields() {
     this.WIDTH_LABEL = " Width: "
@@ -81,13 +81,28 @@ func (this *CommonLabels) initFields() {
 }
 
 func NewCommonLabels() *CommonLabels {
-    this := &CommonLabels{}
+javaObject := new(CommonLabels)
+ return JavaInit_NewCommonLabels(javaObject, javaObject) }
+func JavaInit_NewCommonLabels(this *CommonLabels, javaSelf any) *CommonLabels {
+CommonLabels_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func CommonLabels_GetInstance() *CommonLabels {
-        return CommonLabels_Instance
+CommonLabels_EnsureInitialized()
+
+        return (*CommonLabels_Instance_Access())
 }
 
+
+var CommonLabels_classInit JavaClassInit
+func CommonLabels_EnsureInitialized() {
+CommonLabels_classInit.Ensure(func() {
+CommonLabels_Instance = NewCommonLabels()
+})
+}
+func CommonLabels_Instance_Access() **CommonLabels { CommonLabels_EnsureInitialized(); return &CommonLabels_Instance }

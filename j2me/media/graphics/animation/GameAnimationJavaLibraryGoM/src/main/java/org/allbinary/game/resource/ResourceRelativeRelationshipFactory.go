@@ -43,12 +43,30 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ResourceRelativeRelationshipFactory struct {
+javaDesktopSelf any
+
     BasicArrayListUtil *BasicArrayListUtil
     Hashtable *ABHashtable[any, any]
     Initialized bool
 }
 
 // Implements ResourceRelativeRelationshipFactoryInterface
+
+// The Java class ResourceRelativeRelationshipFactory has subclasses so its variables are this interface
+type IResourceRelativeRelationshipFactory interface {
+    ResourceRelativeRelationshipFactory_() *ResourceRelativeRelationshipFactory
+    Init(level int)
+    GetResourceRelativeRelationshipList(resource string) IBasicArrayList
+    AddResourceRelativeRelationship(resource string, hardPoint IRelativeRelationship)
+    IsLoadingLevel(level int) bool
+    IsFeature() bool
+    SetInitialized(initialized bool)
+    IsInitialized() bool
+}
+
+func (this *ResourceRelativeRelationshipFactory) ResourceRelativeRelationshipFactory_() *ResourceRelativeRelationshipFactory {
+    return this
+}
 
 
 func (this *ResourceRelativeRelationshipFactory) initFields() {
@@ -58,7 +76,12 @@ func (this *ResourceRelativeRelationshipFactory) initFields() {
 }
 
 func NewResourceRelativeRelationshipFactory() *ResourceRelativeRelationshipFactory {
-    this := &ResourceRelativeRelationshipFactory{}
+javaObject := new(ResourceRelativeRelationshipFactory)
+ return JavaInit_NewResourceRelativeRelationshipFactory(javaObject, javaObject) }
+func JavaInit_NewResourceRelativeRelationshipFactory(this *ResourceRelativeRelationshipFactory, javaSelf any) *ResourceRelativeRelationshipFactory {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
     return this
 }
@@ -82,6 +105,8 @@ func (this *ResourceRelativeRelationshipFactory) GetResourceRelativeRelationship
 
 // throws Exception
 func (this *ResourceRelativeRelationshipFactory) AddResourceRelativeRelationship(resource string, hardPoint IRelativeRelationship) {
+hardPoint = JavaDesktopDynamic(hardPoint)
+
         var list IBasicArrayList = this.GetResourceRelativeRelationshipList(resource); _ = list
         if list == this.BasicArrayListUtil.GetImmutableInstance() {
             list = NewBasicArrayListD()
@@ -110,3 +135,5 @@ func (this *ResourceRelativeRelationshipFactory) IsInitialized() bool {
         return this.Initialized
 }
 
+func (this *ResourceRelativeRelationshipFactory) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ResourceRelativeRelationshipFactory) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

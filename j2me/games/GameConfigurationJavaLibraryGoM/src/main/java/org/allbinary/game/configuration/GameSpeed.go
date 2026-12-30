@@ -45,10 +45,15 @@ var _ = unicode.IsDigit
 type GameSpeed struct {
 }
 
-var GameSpeed_Instance *GameSpeed = NewGameSpeed()
+var GameSpeed_Instance *GameSpeed 
 
 func NewGameSpeed() *GameSpeed {
-    this := &GameSpeed{}
+javaObject := new(GameSpeed)
+ return JavaInit_NewGameSpeed(javaObject, javaObject) }
+func JavaInit_NewGameSpeed(this *GameSpeed, javaSelf any) *GameSpeed {
+GameSpeed_EnsureInitialized()
+
+    
     return this
 }
 
@@ -66,6 +71,16 @@ func (this *GameSpeed) GetDelay() int {
 
 
 func GameSpeed_GetInstance() *GameSpeed {
-        return GameSpeed_Instance
+GameSpeed_EnsureInitialized()
+
+        return (*GameSpeed_Instance_Access())
 }
 
+
+var GameSpeed_classInit JavaClassInit
+func GameSpeed_EnsureInitialized() {
+GameSpeed_classInit.Ensure(func() {
+GameSpeed_Instance = NewGameSpeed()
+})
+}
+func GameSpeed_Instance_Access() **GameSpeed { GameSpeed_EnsureInitialized(); return &GameSpeed_Instance }

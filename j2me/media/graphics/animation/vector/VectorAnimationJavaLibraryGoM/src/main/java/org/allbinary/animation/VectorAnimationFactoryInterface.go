@@ -46,4 +46,3 @@ type VectorAnimationFactoryInterface interface {
     GetInstance(points [][][]int, basicColor *BasicColor) IVectorAnimation
 }
 
-

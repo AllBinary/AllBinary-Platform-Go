@@ -51,13 +51,17 @@ type NullAI struct {
 
 
 func NewNullAI() *NullAI {
-    this := &NullAI{}
-    this.ArtificialIntelligence = *NewArtificialIntelligence()
+javaObject := new(NullAI)
+ return JavaInit_NewNullAI(javaObject, javaObject) }
+func JavaInit_NewNullAI(this *NullAI, javaSelf any) *NullAI {
+    
+    JavaInit_NewArtificialIntelligence(&this.ArtificialIntelligence, javaSelf)
     return this
 }
 
 
 // throws Exception
 func (this *NullAI) ProcessAI(allBinaryLayerManager IAllBinaryLayerManager) {
-}
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
 
+}

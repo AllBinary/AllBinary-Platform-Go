@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type CaptionAnimationHelperBase struct {
+javaDesktopSelf any
+
     Animation
 }
 
@@ -60,11 +62,18 @@ func (this *CaptionAnimationHelperBase) CaptionAnimationHelperBase_() *CaptionAn
     return this
 }
 
-var CaptionAnimationHelperBase_INSTANCE ICaptionAnimationHelperBase = NewCaptionAnimationHelperBase()
+var CaptionAnimationHelperBase_INSTANCE ICaptionAnimationHelperBase 
 
 func NewCaptionAnimationHelperBase() *CaptionAnimationHelperBase {
-    this := &CaptionAnimationHelperBase{}
-    this.Animation = *NewAnimation()
+javaObject := new(CaptionAnimationHelperBase)
+ return JavaInit_NewCaptionAnimationHelperBase(javaObject, javaObject) }
+func JavaInit_NewCaptionAnimationHelperBase(this *CaptionAnimationHelperBase, javaSelf any) *CaptionAnimationHelperBase {
+this.javaDesktopSelf = javaSelf
+
+CaptionAnimationHelperBase_EnsureInitialized()
+
+    
+    JavaInit_NewAnimation(&this.Animation, javaSelf)
     return this
 }
 
@@ -83,5 +92,18 @@ func (this *CaptionAnimationHelperBase) Update(message string, basicColor *Basic
 
 
 func (this *CaptionAnimationHelperBase) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
+
+var CaptionAnimationHelperBase_classInit JavaClassInit
+func CaptionAnimationHelperBase_EnsureInitialized() {
+CaptionAnimationHelperBase_classInit.Ensure(func() {
+CaptionAnimationHelperBase_INSTANCE = NewCaptionAnimationHelperBase()
+})
+}
+func CaptionAnimationHelperBase_INSTANCE_Access() *ICaptionAnimationHelperBase { CaptionAnimationHelperBase_EnsureInitialized(); return &CaptionAnimationHelperBase_INSTANCE }
+
+func (this *CaptionAnimationHelperBase) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *CaptionAnimationHelperBase) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

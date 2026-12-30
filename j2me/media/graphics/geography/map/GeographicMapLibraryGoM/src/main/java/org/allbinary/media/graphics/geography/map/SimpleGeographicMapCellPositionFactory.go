@@ -47,15 +47,29 @@ type SimpleGeographicMapCellPositionFactory struct {
 
 // Implements GeographicMapCellPositionFactoryInterface
 
-var SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION IGeographicMapCellPosition = NewGeographicMapCellPosition(-1, -1, -1, -1, -1, -1)
+var SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION IGeographicMapCellPosition 
 
 func NewSimpleGeographicMapCellPositionFactory() *SimpleGeographicMapCellPositionFactory {
-    this := &SimpleGeographicMapCellPositionFactory{}
+javaObject := new(SimpleGeographicMapCellPositionFactory)
+ return JavaInit_NewSimpleGeographicMapCellPositionFactory(javaObject, javaObject) }
+func JavaInit_NewSimpleGeographicMapCellPositionFactory(this *SimpleGeographicMapCellPositionFactory, javaSelf any) *SimpleGeographicMapCellPositionFactory {
+SimpleGeographicMapCellPositionFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func (this *SimpleGeographicMapCellPositionFactory) GetInstance(geographicMapInterface IBasicGeographicMap, i_column int, i_row int, columns int, rows int, width int, height int) IGeographicMapCellPosition {
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
         return NewGeographicMapCellPosition(i_column, i_row, columns, rows, width, height)
 }
 
+var SimpleGeographicMapCellPositionFactory_classInit JavaClassInit
+func SimpleGeographicMapCellPositionFactory_EnsureInitialized() {
+SimpleGeographicMapCellPositionFactory_classInit.Ensure(func() {
+SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION = NewGeographicMapCellPosition(-1, -1, -1, -1, -1, -1)
+})
+}
+func SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION_Access() *IGeographicMapCellPosition { SimpleGeographicMapCellPositionFactory_EnsureInitialized(); return &SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION }

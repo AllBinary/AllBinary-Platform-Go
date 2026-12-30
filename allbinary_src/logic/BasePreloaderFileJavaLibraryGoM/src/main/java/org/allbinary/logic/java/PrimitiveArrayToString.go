@@ -47,7 +47,10 @@ type PrimitiveArrayToString struct {
 
 
 func NewPrimitiveArrayToString() *PrimitiveArrayToString {
-    this := &PrimitiveArrayToString{}
+javaObject := new(PrimitiveArrayToString)
+ return JavaInit_NewPrimitiveArrayToString(javaObject, javaObject) }
+func JavaInit_NewPrimitiveArrayToString(this *PrimitiveArrayToString, javaSelf any) *PrimitiveArrayToString {
+    
     return this
 }
 
@@ -57,6 +60,6 @@ func PrimitiveArrayToString_ToString(floats []float32) string {
         for index := int(0); index < len(floats); index++ {
             stringBuffer.Appendfloat(floats[index])
         }
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 

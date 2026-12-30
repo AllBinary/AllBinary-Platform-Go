@@ -46,21 +46,28 @@ type GameLimitedCommandTextItemArrayFactory struct {
     CommandTextItemArrayFactory *CommandTextItemArrayFactory
 }
 
-var GameLimitedCommandTextItemArrayFactory_Instance *GameLimitedCommandTextItemArrayFactory = NewGameLimitedCommandTextItemArrayFactory()
+var GameLimitedCommandTextItemArrayFactory_Instance *GameLimitedCommandTextItemArrayFactory 
 
 func (this *GameLimitedCommandTextItemArrayFactory) initFields() {
     this.CommandTextItemArrayFactory = NewCommandTextItemArrayFactory(NewLimitCommandsVisitor())
 }
 
 func NewGameLimitedCommandTextItemArrayFactory() *GameLimitedCommandTextItemArrayFactory {
-    this := &GameLimitedCommandTextItemArrayFactory{}
+javaObject := new(GameLimitedCommandTextItemArrayFactory)
+ return JavaInit_NewGameLimitedCommandTextItemArrayFactory(javaObject, javaObject) }
+func JavaInit_NewGameLimitedCommandTextItemArrayFactory(this *GameLimitedCommandTextItemArrayFactory, javaSelf any) *GameLimitedCommandTextItemArrayFactory {
+GameLimitedCommandTextItemArrayFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GameLimitedCommandTextItemArrayFactory_GetInstance() *GameLimitedCommandTextItemArrayFactory {
-        return GameLimitedCommandTextItemArrayFactory_Instance
+GameLimitedCommandTextItemArrayFactory_EnsureInitialized()
+
+        return (*GameLimitedCommandTextItemArrayFactory_Instance_Access())
 }
 
 
@@ -68,3 +75,10 @@ func (this *GameLimitedCommandTextItemArrayFactory) GetCommandTextItemArrayFacto
         return this.CommandTextItemArrayFactory
 }
 
+var GameLimitedCommandTextItemArrayFactory_classInit JavaClassInit
+func GameLimitedCommandTextItemArrayFactory_EnsureInitialized() {
+GameLimitedCommandTextItemArrayFactory_classInit.Ensure(func() {
+GameLimitedCommandTextItemArrayFactory_Instance = NewGameLimitedCommandTextItemArrayFactory()
+})
+}
+func GameLimitedCommandTextItemArrayFactory_Instance_Access() **GameLimitedCommandTextItemArrayFactory { GameLimitedCommandTextItemArrayFactory_EnsureInitialized(); return &GameLimitedCommandTextItemArrayFactory_Instance }

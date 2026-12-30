@@ -54,8 +54,11 @@ func (this *ImmutableBasicArrayList) initFields() {
 
 
 func NewImmutableBasicArrayList(name string, size int) *ImmutableBasicArrayList {
-    this := &ImmutableBasicArrayList{}
-        this.BasicArrayListS = *NewBasicArrayListS(size)
+javaObject := new(ImmutableBasicArrayList)
+ return JavaInit_NewImmutableBasicArrayList(javaObject, javaObject, name, size) }
+func JavaInit_NewImmutableBasicArrayList(this *ImmutableBasicArrayList, javaSelf any, name string, size int) *ImmutableBasicArrayList {
+    
+        JavaInit_NewBasicArrayListS(&this.BasicArrayListS, javaSelf, size)
         this.initFields()
         this.Name = name
     return this

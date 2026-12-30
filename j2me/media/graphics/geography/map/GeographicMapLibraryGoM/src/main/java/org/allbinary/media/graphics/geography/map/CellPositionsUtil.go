@@ -47,7 +47,7 @@ type CellPositionsUtil struct {
     SurroundArray [][]int
 }
 
-var CellPositionsUtil_Instance *CellPositionsUtil = NewCellPositionsUtil()
+var CellPositionsUtil_Instance *CellPositionsUtil 
 
 func (this *CellPositionsUtil) initFields() {
     this.ReusableSingleThreadedSurroundingList = NewBasicArrayListS(8)
@@ -55,19 +55,32 @@ func (this *CellPositionsUtil) initFields() {
 }
 
 func NewCellPositionsUtil() *CellPositionsUtil {
-    this := &CellPositionsUtil{}
+javaObject := new(CellPositionsUtil)
+ return JavaInit_NewCellPositionsUtil(javaObject, javaObject) }
+func JavaInit_NewCellPositionsUtil(this *CellPositionsUtil, javaSelf any) *CellPositionsUtil {
+CellPositionsUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func CellPositionsUtil_GetInstance() *CellPositionsUtil {
-        return CellPositionsUtil_Instance
+CellPositionsUtil_EnsureInitialized()
+
+        return (*CellPositionsUtil_Instance_Access())
 }
 
 
 // throws Exception
 func (this *CellPositionsUtil) GetAll(geographicMapInterface IBasicGeographicMap, topRightGeographicMapCellPosition IGeographicMapCellPosition, columns int, rows int, reusableList IBasicArrayList) IBasicArrayList {
+topRightGeographicMapCellPosition = JavaDesktopDynamic(topRightGeographicMapCellPosition)
+
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
+reusableList = JavaDesktopDynamic(reusableList)
+
         reusableList.Clear()
         var geographicMapCellPositionFactory IBasicGeographicMapCellPositionFactory = geographicMapInterface.GetGeographicMapCellPositionFactory(); _ = geographicMapCellPositionFactory
         var lastColumn int = topRightGeographicMapCellPosition.GetColumn() + columns; _ = lastColumn
@@ -87,6 +100,12 @@ func (this *CellPositionsUtil) GetAll(geographicMapInterface IBasicGeographicMap
 
 // throws Exception
 func (this *CellPositionsUtil) GetAllSurrounding(geographicMapInterface IBasicGeographicMap, occupyList IBasicArrayList, reusableList IBasicArrayList) IBasicArrayList {
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
+occupyList = JavaDesktopDynamic(occupyList)
+
+reusableList = JavaDesktopDynamic(reusableList)
+
         reusableList.Clear()
         for index := int(occupyList.Size() - 1); index >= 0; index-- {
             var layerGeographicMapCellPosition IGeographicMapCellPosition = func() IGeographicMapCellPosition { value := any(occupyList.Get(index)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }(); _ = layerGeographicMapCellPosition
@@ -104,6 +123,12 @@ func (this *CellPositionsUtil) GetAllSurrounding(geographicMapInterface IBasicGe
 
 // throws Exception
 func (this *CellPositionsUtil) GetAllSurroundingAt(geographicMapInterface IBasicGeographicMap, layerGeographicMapCellPosition IGeographicMapCellPosition, reusableSurroundingList IBasicArrayList) IBasicArrayList {
+layerGeographicMapCellPosition = JavaDesktopDynamic(layerGeographicMapCellPosition)
+
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
+reusableSurroundingList = JavaDesktopDynamic(reusableSurroundingList)
+
         reusableSurroundingList.Clear()
         var geographicMapCellPositionFactory IBasicGeographicMapCellPositionFactory = geographicMapInterface.GetGeographicMapCellPositionFactory(); _ = geographicMapCellPositionFactory
         var tiledLayer IAllBinaryTiledLayer = geographicMapInterface.GetAllBinaryTiledLayer(); _ = tiledLayer
@@ -120,3 +145,10 @@ func (this *CellPositionsUtil) GetAllSurroundingAt(geographicMapInterface IBasic
         return reusableSurroundingList
 }
 
+var CellPositionsUtil_classInit JavaClassInit
+func CellPositionsUtil_EnsureInitialized() {
+CellPositionsUtil_classInit.Ensure(func() {
+CellPositionsUtil_Instance = NewCellPositionsUtil()
+})
+}
+func CellPositionsUtil_Instance_Access() **CellPositionsUtil { CellPositionsUtil_EnsureInitialized(); return &CellPositionsUtil_Instance }

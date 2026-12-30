@@ -46,10 +46,15 @@ type NullReader struct {
     Reader
 }
 
-var NullReader_NULL_READER *NullReader = NewNullReader()
+var NullReader_NULL_READER *NullReader 
 
 func NewNullReader() *NullReader {
-    this := &NullReader{}
+javaObject := new(NullReader)
+ return JavaInit_NewNullReader(javaObject, javaObject) }
+func JavaInit_NewNullReader(this *NullReader, javaSelf any) *NullReader {
+NullReader_EnsureInitialized()
+
+    
     this.Reader = *NewReader()
     return this
 }
@@ -95,3 +100,11 @@ func (this *NullReader) Skip(n int64) int64 {
 func (this *NullReader) Close() {
 }
 
+
+var NullReader_classInit JavaClassInit
+func NullReader_EnsureInitialized() {
+NullReader_classInit.Ensure(func() {
+NullReader_NULL_READER = NewNullReader()
+})
+}
+func NullReader_NULL_READER_Access() **NullReader { NullReader_EnsureInitialized(); return &NullReader_NULL_READER }

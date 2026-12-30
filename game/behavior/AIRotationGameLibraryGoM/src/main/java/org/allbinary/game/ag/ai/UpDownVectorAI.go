@@ -58,8 +58,19 @@ func (this *UpDownVectorAI) initFields() {
 
 
 func NewUpDownVectorAI(ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *UpDownVectorAI {
-    this := &UpDownVectorAI{}
-        this.BasicAI = *NewBasicAI(ownerLayerInterface, gameInput)
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+javaObject := new(UpDownVectorAI)
+ return JavaInit_NewUpDownVectorAI(javaObject, javaObject, ownerLayerInterface, gameInput) }
+func JavaInit_NewUpDownVectorAI(this *UpDownVectorAI, javaSelf any, ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *UpDownVectorAI {
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+    
+        JavaInit_NewBasicAI(&this.BasicAI, javaSelf, ownerLayerInterface, gameInput)
         this.initFields()
         var velocityInterfaceCompositeInterface VelocityInterfaceCompositeInterface = func() VelocityInterfaceCompositeInterface { value := any(this.GetOwnerLayerInterface()); if value == nil { var zero VelocityInterfaceCompositeInterface; return zero }; return value.(VelocityInterfaceCompositeInterface) }(); _ = velocityInterfaceCompositeInterface
         this.VelocityInterface = velocityInterfaceCompositeInterface.GetVelocityProperties()
@@ -70,6 +81,8 @@ func NewUpDownVectorAI(ownerLayerInterface IAllBinaryLayer, gameInput IGameInput
 
 // throws Exception
 func (this *UpDownVectorAI) ProcessAI(allBinaryLayerManager IAllBinaryLayerManager) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
         var y int = this.GetOwnerLayerInterface().GetHeight() * 270; _ = y
         if this.Index < 5 {
             var basicDecimal *BasicDecimal = this.VelocityInterface.GetVelocityYBasicDecimalP(); _ = basicDecimal
@@ -86,4 +99,3 @@ func (this *UpDownVectorAI) ProcessAI(allBinaryLayerManager IAllBinaryLayerManag
             this.ProcessAI(allBinaryLayerManager)
         }
 }
-

@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ImageArrayAnimation struct {
+javaDesktopSelf any
+
     IndexedAnimation
     ImageArray []IImage
     TotalFrames int
@@ -74,16 +76,25 @@ func (this *ImageArrayAnimation) ImageArrayAnimation_() *ImageArrayAnimation {
 
 
 func (this *ImageArrayAnimation) initFields() {
-    this.ImageArray = NullImage_NULL_IMAGE_ARRAY
+    this.ImageArray = (*NullImage_NULL_IMAGE_ARRAY_Access())
     
-    this.CircularIndexUtil = CircularIndexUtil_NULL_CIRCULAR_INDEX_UTIL
-    this.Anchor = Anchor_TOP_LEFT
+    this.CircularIndexUtil = (*CircularIndexUtil_NULL_CIRCULAR_INDEX_UTIL_Access())
+    this.Anchor = (*Anchor_TOP_LEFT_Access())
 }
 
 
 func NewImageArrayAnimation(imageArray []IImage, animationBehavior IAnimationBehavior) *ImageArrayAnimation {
-    this := &ImageArrayAnimation{}
-        this.IndexedAnimation = *NewIndexedAnimation(animationBehavior)
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(ImageArrayAnimation)
+ return JavaInit_NewImageArrayAnimation(javaObject, javaObject, imageArray, animationBehavior) }
+func JavaInit_NewImageArrayAnimation(this *ImageArrayAnimation, javaSelf any, imageArray []IImage, animationBehavior IAnimationBehavior) *ImageArrayAnimation {
+this.javaDesktopSelf = javaSelf
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewIndexedAnimation(&this.IndexedAnimation, javaSelf, animationBehavior)
         this.initFields()
         this.SetImageArray(imageArray)
     return this
@@ -148,6 +159,10 @@ func (this *ImageArrayAnimation) SetImageArray(imageArray []IImage) {
 
 
 func (this *ImageArrayAnimation) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         graphics.DrawImage(this.ImageArray[this.CircularIndexUtil.GetIndex()], x, y, this.Anchor)
 }
 
+func (this *ImageArrayAnimation) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ImageArrayAnimation) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

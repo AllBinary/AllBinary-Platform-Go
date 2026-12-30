@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ViewPosition struct {
+javaDesktopSelf any
+
     ViewPositionBase
     AllbinaryLayer IAllBinaryLayer
 }
@@ -66,7 +68,7 @@ func (this *ViewPosition) ViewPosition_() *ViewPosition {
 
 
 func (this *ViewPosition) initFields() {
-    this.AllbinaryLayer = AllBinaryLayer_NULL_ALLBINARY_LAYER
+    this.AllbinaryLayer = (*AllBinaryLayer_NULL_ALLBINARY_LAYER_Access())
 }
 
 
@@ -76,8 +78,13 @@ func ViewPosition_GetInstanceD() IViewPosition {
 
 
 func NewViewPosition(x int, y int, z int) *ViewPosition {
-    this := &ViewPosition{}
-        this.ViewPositionBase = *NewViewPositionBase(x, y, z)
+javaObject := new(ViewPosition)
+ return JavaInit_NewViewPosition(javaObject, javaObject, x, y, z) }
+func JavaInit_NewViewPosition(this *ViewPosition, javaSelf any, x int, y int, z int) *ViewPosition {
+this.javaDesktopSelf = javaSelf
+
+    
+        JavaInit_NewViewPositionBase(&this.ViewPositionBase, javaSelf, x, y, z)
         this.initFields()
     return this
 }
@@ -99,17 +106,17 @@ func (this *ViewPosition) GetZ() int {
 
 
 func (this *ViewPosition) GetX2() int {
-        return this.GetX() + this.AllbinaryLayer.GetWidth()
+        return JavaDesktopDynamic[IViewPosition](this).GetX() + this.AllbinaryLayer.GetWidth()
 }
 
 
 func (this *ViewPosition) GetY2() int {
-        return this.GetY() + this.AllbinaryLayer.GetHeight()
+        return JavaDesktopDynamic[IViewPosition](this).GetY() + this.AllbinaryLayer.GetHeight()
 }
 
 
 func (this *ViewPosition) GetZ2() int {
-        return int((int64(this.GetZ()) + this.AllbinaryLayer.GetDepth()))
+        return int((int64(JavaDesktopDynamic[IViewPosition](this).GetZ()) + this.AllbinaryLayer.GetDepth()))
 }
 
 
@@ -117,3 +124,6 @@ func (this *ViewPosition) SetAllbinaryLayer(allbinaryLayer any) {
         this.AllbinaryLayer = func() IAllBinaryLayer { value := any(allbinaryLayer); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }()
 }
 
+
+func (this *ViewPosition) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ViewPosition) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

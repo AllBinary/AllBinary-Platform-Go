@@ -46,21 +46,38 @@ type ChangedGameFeatureListener struct {
     BaseChangedGameFeatureListener
 }
 
-var ChangedGameFeatureListener_GameFeatureListener *ChangedGameFeatureListener = NewChangedGameFeatureListener()
+var ChangedGameFeatureListener_GameFeatureListener *ChangedGameFeatureListener 
 
 func NewChangedGameFeatureListener() *ChangedGameFeatureListener {
-    this := &ChangedGameFeatureListener{}
-    this.BaseChangedGameFeatureListener = *NewBaseChangedGameFeatureListener()
+javaObject := new(ChangedGameFeatureListener)
+ return JavaInit_NewChangedGameFeatureListener(javaObject, javaObject) }
+func JavaInit_NewChangedGameFeatureListener(this *ChangedGameFeatureListener, javaSelf any) *ChangedGameFeatureListener {
+ChangedGameFeatureListener_EnsureInitialized()
+
+    
+    JavaInit_NewBaseChangedGameFeatureListener(&this.BaseChangedGameFeatureListener, javaSelf)
     return this
 }
 
 
 func ChangedGameFeatureListener_GetInstance() *ChangedGameFeatureListener {
-        return ChangedGameFeatureListener_GameFeatureListener
+ChangedGameFeatureListener_EnsureInitialized()
+
+        return (*ChangedGameFeatureListener_GameFeatureListener_Access())
 }
 
 
 func (this *ChangedGameFeatureListener) IsChangedGameConfiguration(gameConfiguration IGameConfiguration) bool {
+gameConfiguration = JavaDesktopDynamic(gameConfiguration)
+
         return this.List.Contains(gameConfiguration)
 }
 
+
+var ChangedGameFeatureListener_classInit JavaClassInit
+func ChangedGameFeatureListener_EnsureInitialized() {
+ChangedGameFeatureListener_classInit.Ensure(func() {
+ChangedGameFeatureListener_GameFeatureListener = NewChangedGameFeatureListener()
+})
+}
+func ChangedGameFeatureListener_GameFeatureListener_Access() **ChangedGameFeatureListener { ChangedGameFeatureListener_EnsureInitialized(); return &ChangedGameFeatureListener_GameFeatureListener }

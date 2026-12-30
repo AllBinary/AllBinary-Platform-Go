@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type Processor struct {
+javaDesktopSelf any
+
 }
 
 // The Java class Processor has subclasses so its variables are this interface
@@ -56,16 +58,25 @@ func (this *Processor) Processor_() *Processor {
     return this
 }
 
-var Processor_SINGLETON IProcessor = NewProcessor()
+var Processor_SINGLETON IProcessor 
 
 func NewProcessor() *Processor {
-    this := &Processor{}
+javaObject := new(Processor)
+ return JavaInit_NewProcessor(javaObject, javaObject) }
+func JavaInit_NewProcessor(this *Processor, javaSelf any) *Processor {
+this.javaDesktopSelf = javaSelf
+
+Processor_EnsureInitialized()
+
+    
     return this
 }
 
 
 func Processor_GetInstance() IProcessor {
-        return Processor_SINGLETON
+Processor_EnsureInitialized()
+
+        return (*Processor_SINGLETON_Access())
 }
 
 
@@ -78,3 +89,13 @@ func (this *Processor) Process() {
 func (this *Processor) Processt(timeDelta int64) {
 }
 
+var Processor_classInit JavaClassInit
+func Processor_EnsureInitialized() {
+Processor_classInit.Ensure(func() {
+Processor_SINGLETON = NewProcessor()
+})
+}
+func Processor_SINGLETON_Access() *IProcessor { Processor_EnsureInitialized(); return &Processor_SINGLETON }
+
+func (this *Processor) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *Processor) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

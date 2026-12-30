@@ -49,20 +49,29 @@ type OptimizedTickableLayerProcessor struct {
 
 
 func NewOptimizedTickableLayerProcessor() *OptimizedTickableLayerProcessor {
-    this := &OptimizedTickableLayerProcessor{}
-        this.LayerProcessor = *NewLayerProcessor(NewOptimizedTickableLayerManager())
+javaObject := new(OptimizedTickableLayerProcessor)
+ return JavaInit_NewOptimizedTickableLayerProcessor(javaObject, javaObject) }
+func JavaInit_NewOptimizedTickableLayerProcessor(this *OptimizedTickableLayerProcessor, javaSelf any) *OptimizedTickableLayerProcessor {
+    
+        JavaInit_NewLayerProcessor(&this.LayerProcessor, javaSelf, NewOptimizedTickableLayerManager())
     return this
 }
 
 
 // throws Exception
 func (this *OptimizedTickableLayerProcessor) ProcessAt(allBinaryLayerManager IAllBinaryLayerManager, layerInterface IAllBinaryLayer, index int) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         var tickableInterface IAllBinaryGameLayer = func() IAllBinaryGameLayer { value := any(layerInterface); if value == nil { var zero IAllBinaryGameLayer; return zero }; return value.(IAllBinaryGameLayer) }(); _ = tickableInterface
         tickableInterface.ProcessTick(allBinaryLayerManager)
 }
 
 
 func (this *OptimizedTickableLayerProcessor) IsProcessorLayer(layerInterface IAllBinaryLayer) bool {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         if layerInterface.ImplmentsTickableInterface() {
             return true
         } else {
@@ -70,4 +79,3 @@ func (this *OptimizedTickableLayerProcessor) IsProcessorLayer(layerInterface IAl
         }
     panic("unreachable")
 }
-

@@ -63,7 +63,10 @@ func RotationAnimationFactory_CreateFactory() *RotationAnimationFactory {
 
 
 func NewRotationAnimationFactory(totalAngle int16, angleIncrement int16) *RotationAnimationFactory {
-    this := &RotationAnimationFactory{}
+javaObject := new(RotationAnimationFactory)
+ return JavaInit_NewRotationAnimationFactory(javaObject, javaObject, totalAngle, angleIncrement) }
+func JavaInit_NewRotationAnimationFactory(this *RotationAnimationFactory, javaSelf any, totalAngle int16, angleIncrement int16) *RotationAnimationFactory {
+    
     this.initFields()
         this.TotalAngle = totalAngle
         this.AngleIncrement = angleIncrement
@@ -79,6 +82,8 @@ func (this *RotationAnimationFactory) GetInstance(instanceId int) IAnimation {
 
 // throws Exception
 func (this *RotationAnimationFactory) GetInstanceAnimation(animationInterface IAnimation) IAnimation {
+animationInterface = JavaDesktopDynamic(animationInterface)
+
         return NullRotationAnimation_CreateTotalAngle(AngleInfo_GetInstance(this.AngleIncrement), this.TotalAngle, AnimationBehavior_GetInstance())
 }
 

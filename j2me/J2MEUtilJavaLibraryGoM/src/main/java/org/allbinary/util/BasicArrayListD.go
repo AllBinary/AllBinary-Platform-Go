@@ -59,8 +59,11 @@ func (this *BasicArrayListD) BasicArrayListD_() *BasicArrayListD {
 
 
 func NewBasicArrayListD() *BasicArrayListD {
-    this := &BasicArrayListD{}
-        this.BasicArrayListS = *NewBasicArrayListS(7)
+javaObject := new(BasicArrayListD)
+ return JavaInit_NewBasicArrayListD(javaObject, javaObject) }
+func JavaInit_NewBasicArrayListD(this *BasicArrayListD, javaSelf any) *BasicArrayListD {
+    
+        JavaInit_NewBasicArrayListS(&this.BasicArrayListS, javaSelf, 7)
     return this
 }
 

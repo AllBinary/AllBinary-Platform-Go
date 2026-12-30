@@ -46,20 +46,35 @@ type CustomItemUtil struct {
     CUSTOM_ITEM_ARRAY []IABCustomItem
 }
 
-var CustomItemUtil_Instance *CustomItemUtil = NewCustomItemUtil()
+var CustomItemUtil_Instance *CustomItemUtil 
 
 func (this *CustomItemUtil) initFields() {
     this.CUSTOM_ITEM_ARRAY = make([]IABCustomItem, 0)
 }
 
 func NewCustomItemUtil() *CustomItemUtil {
-    this := &CustomItemUtil{}
+javaObject := new(CustomItemUtil)
+ return JavaInit_NewCustomItemUtil(javaObject, javaObject) }
+func JavaInit_NewCustomItemUtil(this *CustomItemUtil, javaSelf any) *CustomItemUtil {
+CustomItemUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func CustomItemUtil_GetInstance() *CustomItemUtil {
-        return CustomItemUtil_Instance
+CustomItemUtil_EnsureInitialized()
+
+        return (*CustomItemUtil_Instance_Access())
 }
 
+
+var CustomItemUtil_classInit JavaClassInit
+func CustomItemUtil_EnsureInitialized() {
+CustomItemUtil_classInit.Ensure(func() {
+CustomItemUtil_Instance = NewCustomItemUtil()
+})
+}
+func CustomItemUtil_Instance_Access() **CustomItemUtil { CustomItemUtil_EnsureInitialized(); return &CustomItemUtil_Instance }

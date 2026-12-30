@@ -55,7 +55,14 @@ func (this *CommandTextItemArrayFactory) initFields() {
 
 
 func NewCommandTextItemArrayFactory(visitorInterface IVisitor) *CommandTextItemArrayFactory {
-    this := &CommandTextItemArrayFactory{}
+visitorInterface = JavaDesktopDynamic(visitorInterface)
+
+javaObject := new(CommandTextItemArrayFactory)
+ return JavaInit_NewCommandTextItemArrayFactory(javaObject, javaObject, visitorInterface) }
+func JavaInit_NewCommandTextItemArrayFactory(this *CommandTextItemArrayFactory, javaSelf any, visitorInterface IVisitor) *CommandTextItemArrayFactory {
+visitorInterface = JavaDesktopDynamic(visitorInterface)
+
+    
     this.initFields()
         this.VisitorInterface = visitorInterface
     return this

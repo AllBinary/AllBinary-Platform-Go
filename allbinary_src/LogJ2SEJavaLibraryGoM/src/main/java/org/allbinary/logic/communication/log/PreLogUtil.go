@@ -50,7 +50,10 @@ var PreLogUtil_LOG_SUCCESS string = "org.allbinary: "
 
 
 func NewPreLogUtil() *PreLogUtil {
-    this := &PreLogUtil{}
+javaObject := new(PreLogUtil)
+ return JavaInit_NewPreLogUtil(javaObject, javaObject) }
+func JavaInit_NewPreLogUtil(this *PreLogUtil, javaSelf any) *PreLogUtil {
+    
     return this
 }
 
@@ -81,4 +84,3 @@ func PreLogUtil_PutSE(specialMessage string, className string, functionName stri
         fmt.Print(PreLogUtil_LOG_SUCCESS)
         fmt.Println(message)
 }
-

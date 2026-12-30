@@ -49,8 +49,15 @@ type MiddleRelativeLayerRelationship struct {
 
 
 func NewMiddleRelativeLayerRelationship(layer IAllBinaryLayer) *MiddleRelativeLayerRelationship {
-    this := &MiddleRelativeLayerRelationship{}
-        this.RelativeLayerRelationship = *NewRelativeLayerRelationship(layer, PointFactory_GetInstance().CreateXY(layer.GetHalfWidth(), layer.GetHalfHeight()), BasicArrayListUtil_GetInstance().GetImmutableInstance())
+layer = JavaDesktopDynamic(layer)
+
+javaObject := new(MiddleRelativeLayerRelationship)
+ return JavaInit_NewMiddleRelativeLayerRelationship(javaObject, javaObject, layer) }
+func JavaInit_NewMiddleRelativeLayerRelationship(this *MiddleRelativeLayerRelationship, javaSelf any, layer IAllBinaryLayer) *MiddleRelativeLayerRelationship {
+layer = JavaDesktopDynamic(layer)
+
+    
+        JavaInit_NewRelativeLayerRelationship(&this.RelativeLayerRelationship, javaSelf, layer, PointFactory_GetInstance().CreateXY(layer.GetHalfWidth(), layer.GetHalfHeight()), BasicArrayListUtil_GetInstance().GetImmutableInstance())
     return this
 }
 

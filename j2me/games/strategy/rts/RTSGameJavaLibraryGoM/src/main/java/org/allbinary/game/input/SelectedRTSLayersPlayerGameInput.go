@@ -14,7 +14,8 @@
  */
 // Generated Code Do Not Modify
 
-package allbinary
+package ag
+// GoLazyPackageConverter: moved to the ag Go package (uses ag classes)
 
 import (
     "errors"
@@ -28,6 +29,7 @@ import (
     "strings"
     "time"
     "unicode"
+    . "org/allbinary"
 )
 
 var _ = errors.New
@@ -41,6 +43,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
+var _ = Java_Equals
 
 type SelectedRTSLayersPlayerGameInput struct {
     PlayerGameInput
@@ -74,8 +77,23 @@ func (this *SelectedRTSLayersPlayerGameInput) initFields() {
 
 
 func NewSelectedRTSLayersPlayerGameInput(towerInfoPaintable *RTSLayerInfoPaintable, rtsPlayerLayerInterface RTSPlayerLayerInterface, list IBasicArrayList, playerInputId int, selectRTSLayerVisitorFactoryInterface SelectRTSLayerVisitorFactoryInterface) *SelectedRTSLayersPlayerGameInput {
-    this := &SelectedRTSLayersPlayerGameInput{}
-        this.PlayerGameInput = *NewPlayerGameInput(list, NewBasicArrayListD(), playerInputId)
+rtsPlayerLayerInterface = JavaDesktopDynamic(rtsPlayerLayerInterface)
+
+selectRTSLayerVisitorFactoryInterface = JavaDesktopDynamic(selectRTSLayerVisitorFactoryInterface)
+
+list = JavaDesktopDynamic(list)
+
+javaObject := new(SelectedRTSLayersPlayerGameInput)
+ return JavaInit_NewSelectedRTSLayersPlayerGameInput(javaObject, javaObject, towerInfoPaintable, rtsPlayerLayerInterface, list, playerInputId, selectRTSLayerVisitorFactoryInterface) }
+func JavaInit_NewSelectedRTSLayersPlayerGameInput(this *SelectedRTSLayersPlayerGameInput, javaSelf any, towerInfoPaintable *RTSLayerInfoPaintable, rtsPlayerLayerInterface RTSPlayerLayerInterface, list IBasicArrayList, playerInputId int, selectRTSLayerVisitorFactoryInterface SelectRTSLayerVisitorFactoryInterface) *SelectedRTSLayersPlayerGameInput {
+rtsPlayerLayerInterface = JavaDesktopDynamic(rtsPlayerLayerInterface)
+
+selectRTSLayerVisitorFactoryInterface = JavaDesktopDynamic(selectRTSLayerVisitorFactoryInterface)
+
+list = JavaDesktopDynamic(list)
+
+    
+        JavaInit_NewPlayerGameInput(&this.PlayerGameInput, javaSelf, list, NewBasicArrayListD(), playerInputId)
         this.initFields()
         this.InitInputProcessors()
         this.RtsPlayerLayerInterface = rtsPlayerLayerInterface
@@ -92,6 +110,8 @@ func NewSelectedRTSLayersPlayerGameInput(towerInfoPaintable *RTSLayerInfoPaintab
 
 // throws Exception
 func (this *SelectedRTSLayersPlayerGameInput) SetAllBinaryGameLayerManager(allBinaryGameLayerManager IAllBinaryGameLayerManager) {
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
         var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(allBinaryGameLayerManager); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
         var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
         this.UpgradeGameNotificationEvent.SetBasicColorP(geographicMapInterface.GetForegroundBasicColor())
@@ -101,6 +121,8 @@ func (this *SelectedRTSLayersPlayerGameInput) SetAllBinaryGameLayerManager(allBi
 
 
 func (this *SelectedRTSLayersPlayerGameInput) IsSelected(rtsLayer IRTSLayer) bool {
+rtsLayer = JavaDesktopDynamic(rtsLayer)
+
         if this.SelectedRTSLayersList.Contains(rtsLayer) {
             return true
         } else {
@@ -175,13 +197,15 @@ func (this *SelectedRTSLayersPlayerGameInput) InitInputProcessors() {
 // throws Exception
 func (this *SelectedRTSLayersPlayerGameInput) ProcessInputKey(key int) {
         if this.SelectedRTSLayersList != nil {
-            this.InputProcessorArray[key].ProcessEvent(AllBinaryGameLayerManager_GetNullInstance(), GameKeyEvent_NONE)
+            this.InputProcessorArray[key].ProcessEvent(AllBinaryGameLayerManager_GetNullInstance(), (*GameKeyEvent_NONE_Access()))
         }
 }
 
 
 // throws Exception
 func (this *SelectedRTSLayersPlayerGameInput) ProcessInput(layerManager IAllBinaryLayerManager) {
+layerManager = JavaDesktopDynamic(layerManager)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -200,7 +224,7 @@ func (this *SelectedRTSLayersPlayerGameInput) ProcessInput(layerManager IAllBina
             if this.IsSingleKeyProcessing {
                 this.Clear()
             } else {
-                this.Update()
+                JavaDesktopDynamic[IGameInput](this).Update()
             }
             return
         }(); tryControl1 == 1 {
@@ -215,6 +239,8 @@ func (this *SelectedRTSLayersPlayerGameInput) GetSelectedBasicArrayList() IBasic
 
 
 func (this *SelectedRTSLayersPlayerGameInput) AddSelectedRTSLayer(selectedLayer IRTSLayer) {
+selectedLayer = JavaDesktopDynamic(selectedLayer)
+
         this.PaintSelectedRTSLayersList = BasicArrayListUtil_GetInstance().GetImmutableInstance()
         if selectedLayer == CollidableDestroyableDamageableLayer_GetNullInstance() {
             this.DeselectAll()
@@ -229,12 +255,14 @@ func (this *SelectedRTSLayersPlayerGameInput) AddSelectedRTSLayer(selectedLayer 
 
 
 func (this *SelectedRTSLayersPlayerGameInput) SetSelectedRTSLayer(selectedLayer ICollidableDestroyableDamageableLayer) {
+selectedLayer = JavaDesktopDynamic(selectedLayer)
+
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         stringBuffer.Append("Selected Layer: ")
         if selectedLayer != nil {
             stringBuffer.Append(selectedLayer.GetName())
         }
-        this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "setSelectedRTSLayer")
+        this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, "setSelectedRTSLayer")
         this.PaintSelectedRTSLayersList = BasicArrayListUtil_GetInstance().GetImmutableInstance()
         this.SelectRTSLayerVisitorInterface.Visit(selectedLayer)
         this.DeselectAll()
@@ -243,7 +271,7 @@ func (this *SelectedRTSLayersPlayerGameInput) SetSelectedRTSLayer(selectedLayer 
             var tempList IBasicArrayList = this.GetPreSelectedRTSLayersList(); _ = tempList
             this.PreSelectedRTSLayersList = this.SelectedRTSLayersList
             this.SelectedRTSLayersList = tempList
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Preselected: ").Append(fmt.Sprint(this.PreSelectedRTSLayersList))), this, "setSelectedRTSLayer")
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("Preselected: ").Append(JavaDesktopString(this.PreSelectedRTSLayersList))), this, "setSelectedRTSLayer")
         }
         if selectedLayer != CollidableDestroyableDamageableLayer_GetNullInstance() {
             this.SelectedRTSLayersList.Add(selectedLayer)
@@ -265,8 +293,8 @@ func (this *SelectedRTSLayersPlayerGameInput) GetLastSelectedRtsLayer() ICollida
 func (this *SelectedRTSLayersPlayerGameInput) SelectAllPreselected() {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         stringBuffer.Append("Select all Preselected: ")
-        stringBuffer.Append(fmt.Sprint(this.PreSelectedRTSLayersList))
-        this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "selectAllPreselected")
+        stringBuffer.Append(JavaDesktopString(this.PreSelectedRTSLayersList))
+        this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, "selectAllPreselected")
         for index := int(this.PreSelectedRTSLayersList.Size() - 1); index >= 0; index-- {
             var rtsLayer IRTSLayer = func() IRTSLayer { value := any(this.PreSelectedRTSLayersList.Get(index)); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = rtsLayer
             rtsLayer.Select()
@@ -277,8 +305,8 @@ func (this *SelectedRTSLayersPlayerGameInput) SelectAllPreselected() {
 func (this *SelectedRTSLayersPlayerGameInput) DeselectAllPreselected() {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         stringBuffer.Append("Deselect all Preselected: ")
-        stringBuffer.Append(fmt.Sprint(this.PreSelectedRTSLayersList))
-        this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "deselectAllPreselected")
+        stringBuffer.Append(JavaDesktopString(this.PreSelectedRTSLayersList))
+        this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, "deselectAllPreselected")
         for index := int(this.PreSelectedRTSLayersList.Size() - 1); index >= 0; index-- {
             var rtsLayer IRTSLayer = func() IRTSLayer { value := any(this.PreSelectedRTSLayersList.Get(index)); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }(); _ = rtsLayer
             rtsLayer.Deselect()
@@ -311,4 +339,3 @@ func (this *SelectedRTSLayersPlayerGameInput) GetPaintSelectedRTSLayersList() IB
 func (this *SelectedRTSLayersPlayerGameInput) GetPreSelectedRTSLayersList() IBasicArrayList {
         return this.PreSelectedRTSLayersList
 }
-

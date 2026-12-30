@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type KeyValuePersistance struct {
+javaDesktopSelf any
+
     BasicPersitance
     TsUtil *TsUtil
 }
@@ -68,8 +70,13 @@ func (this *KeyValuePersistance) initFields() {
 
 
 func NewKeyValuePersistance(recordId string) *KeyValuePersistance {
-    this := &KeyValuePersistance{}
-        this.BasicPersitance = *NewBasicPersitance(recordId)
+javaObject := new(KeyValuePersistance)
+ return JavaInit_NewKeyValuePersistance(javaObject, javaObject, recordId) }
+func JavaInit_NewKeyValuePersistance(this *KeyValuePersistance, javaSelf any, recordId string) *KeyValuePersistance {
+this.javaDesktopSelf = javaSelf
+
+    
+        JavaInit_NewBasicPersitance(&this.BasicPersitance, javaSelf, recordId)
         this.initFields()
     return this
 }
@@ -77,13 +84,17 @@ func NewKeyValuePersistance(recordId string) *KeyValuePersistance {
 
 // throws Exception
 func (this *KeyValuePersistance) LoadAll(abeClientInformation AbeClientInformationInterface) {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
         this.LoadAllSize(abeClientInformation, 1)
 }
 
 
 // throws Exception
 func (this *KeyValuePersistance) LoadAllSize(abeClientInformation AbeClientInformationInterface, size int) {
-        var recordStore IRecordStore = NullRecordStore_NULL_RECORD_STORE; _ = recordStore
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+        var recordStore IRecordStore = (*NullRecordStore_NULL_RECORD_STORE_Access()); _ = recordStore
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -97,7 +108,7 @@ func (this *KeyValuePersistance) LoadAllSize(abeClientInformation AbeClientInfor
             }
             }()
             recordStore = RecordStore_OpenRecordStore(this.GetRecordId(abeClientInformation), true)
-            var recordEnum RecordEnumeration = recordStore.EnumerateRecords(NullRecordFilter_NULL_RECORD_FILTER, NullRecordComparator_NULL_RECORD_COMPARATOR, true); _ = recordEnum
+            var recordEnum RecordEnumeration = recordStore.EnumerateRecords((*NullRecordFilter_NULL_RECORD_FILTER_Access()), (*NullRecordComparator_NULL_RECORD_COMPARATOR_Access()), true); _ = recordEnum
             var hashtable *ABHashtable[string, string]; _ = hashtable
             var name string; _ = name
             var value string; _ = value
@@ -109,7 +120,7 @@ func (this *KeyValuePersistance) LoadAllSize(abeClientInformation AbeClientInfor
             for recordEnum.HasNextElement() {
                 var id int = recordEnum.NextRecordId(); _ = id
                 stringBuffer.Delete(0, stringBuffer.Length())
-                this.LogUtil.PutF(fmt.Sprint(stringBuffer.Append(this.PersistanceStrings.LOADING_ID).Appendint(id)), this, this.PersistanceStrings.LOAD_ALL)
+                this.LogUtil.PutF(JavaDesktopString(stringBuffer.Append(this.PersistanceStrings.LOADING_ID).Appendint(id)), this, this.PersistanceStrings.LOAD_ALL)
                 recordAsBytes = this.TsUtil.GetRecord(recordStore, id)
                 if recordAsBytes != nil {
                     byteArrayInputStream = NewByteArrayInputStream(recordAsBytes)
@@ -134,7 +145,9 @@ func (this *KeyValuePersistance) LoadAllSize(abeClientInformation AbeClientInfor
 
 // throws Exception
 func (this *KeyValuePersistance) Save(abeClientInformation AbeClientInformationInterface, hashtable *ABHashtable[any, any]) {
-        var recordStore IRecordStore = NullRecordStore_NULL_RECORD_STORE; _ = recordStore
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+        var recordStore IRecordStore = (*NullRecordStore_NULL_RECORD_STORE_Access()); _ = recordStore
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -147,7 +160,7 @@ func (this *KeyValuePersistance) Save(abeClientInformation AbeClientInformationI
                 recordStore.CloseRecordStore()
             }
             }()
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.PersistanceStrings.SAVING).Append(StringUtil_GetInstance().ToString(hashtable))), this, this.CommonStrings.SAVE)
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.PersistanceStrings.SAVING).Append(StringUtil_GetInstance().ToString(hashtable))), this, this.CommonStrings.SAVE)
             recordStore = RecordStore_OpenRecordStore(this.GetRecordId(abeClientInformation), true)
             var byteArrayOutputStream *ByteArrayOutputStream = NewByteArrayOutputStream(); _ = byteArrayOutputStream
             var outputStream IDataOutputStream = NewDataOutputStream(byteArrayOutputStream); _ = outputStream
@@ -164,7 +177,7 @@ func (this *KeyValuePersistance) Save(abeClientInformation AbeClientInformationI
                 outputStream.WriteUTF(value)
             }
             var tsUtil *TsUtil = TsUtil_GetInstance(); _ = tsUtil
-            var savedGameBytes []int8 = tsUtil.GetByteArray(fmt.Sprint(byteArrayOutputStream)); _ = savedGameBytes
+            var savedGameBytes []int8 = tsUtil.GetByteArray(JavaDesktopString(byteArrayOutputStream)); _ = savedGameBytes
             recordStore.AddRecord(savedGameBytes, 0, len(savedGameBytes))
             return
         }(); tryControl1 == 1 {
@@ -178,3 +191,6 @@ func (this *KeyValuePersistance) Get(index int) *ABHashtable[any, any] {
         return hashtable
 }
 
+
+func (this *KeyValuePersistance) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *KeyValuePersistance) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -46,7 +46,7 @@ type GameOptionsFormFactory struct {
     LogUtil *LogUtil
 }
 
-var GameOptionsFormFactory_Instance *GameOptionsFormFactory = NewGameOptionsFormFactory()
+var GameOptionsFormFactory_Instance *GameOptionsFormFactory 
 
 func (this *GameOptionsFormFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -54,18 +54,27 @@ func (this *GameOptionsFormFactory) initFields() {
 
 
 func NewGameOptionsFormFactory() *GameOptionsFormFactory {
-    this := &GameOptionsFormFactory{}
+javaObject := new(GameOptionsFormFactory)
+ return JavaInit_NewGameOptionsFormFactory(javaObject, javaObject) }
+func JavaInit_NewGameOptionsFormFactory(this *GameOptionsFormFactory, javaSelf any) *GameOptionsFormFactory {
+GameOptionsFormFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GameOptionsFormFactory_GetInstance() *GameOptionsFormFactory {
-        return GameOptionsFormFactory_Instance
+GameOptionsFormFactory_EnsureInitialized()
+
+        return (*GameOptionsFormFactory_Instance_Access())
 }
 
 
 func (this *GameOptionsFormFactory) Init(commandListener CommandListener, title string, backgrounBasicColor *BasicColor, foregroundBasicColor *BasicColor) ICommandForm {
+commandListener = JavaDesktopDynamic(commandListener)
+
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 ICommandForm) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -85,3 +94,10 @@ func (this *GameOptionsFormFactory) Init(commandListener CommandListener, title 
     panic("unreachable")
 }
 
+var GameOptionsFormFactory_classInit JavaClassInit
+func GameOptionsFormFactory_EnsureInitialized() {
+GameOptionsFormFactory_classInit.Ensure(func() {
+GameOptionsFormFactory_Instance = NewGameOptionsFormFactory()
+})
+}
+func GameOptionsFormFactory_Instance_Access() **GameOptionsFormFactory { GameOptionsFormFactory_EnsureInitialized(); return &GameOptionsFormFactory_Instance }

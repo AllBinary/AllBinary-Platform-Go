@@ -56,8 +56,19 @@ func (this *BasicPaintablesCanvas) initFields() {
 
 
 func NewBasicPaintablesCanvas(cmdListener CommandListener, name string, allBinaryGameLayerManager IAllBinaryGameLayerManager, paintableArray []IPaintable) *BasicPaintablesCanvas {
-    this := &BasicPaintablesCanvas{}
-        this.GameCommandCanvas = *NewGameCommandCanvas(cmdListener, name, allBinaryGameLayerManager.GetBackgroundBasicColor(), allBinaryGameLayerManager.GetForegroundBasicColor())
+cmdListener = JavaDesktopDynamic(cmdListener)
+
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
+javaObject := new(BasicPaintablesCanvas)
+ return JavaInit_NewBasicPaintablesCanvas(javaObject, javaObject, cmdListener, name, allBinaryGameLayerManager, paintableArray) }
+func JavaInit_NewBasicPaintablesCanvas(this *BasicPaintablesCanvas, javaSelf any, cmdListener CommandListener, name string, allBinaryGameLayerManager IAllBinaryGameLayerManager, paintableArray []IPaintable) *BasicPaintablesCanvas {
+cmdListener = JavaDesktopDynamic(cmdListener)
+
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
+    
+        JavaInit_NewGameCommandCanvas(&this.GameCommandCanvas, javaSelf, cmdListener, name, allBinaryGameLayerManager.GetBackgroundBasicColor(), allBinaryGameLayerManager.GetForegroundBasicColor())
         this.initFields()
         this.PaintableArray = paintableArray
         this.ColorFillPaintable = ColorFillPaintableFactory_GetInstance().GetInstance(allBinaryGameLayerManager.GetBackgroundBasicColor(), false)
@@ -66,6 +77,8 @@ func NewBasicPaintablesCanvas(cmdListener CommandListener, name string, allBinar
 
 
 func (this *BasicPaintablesCanvas) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.ColorFillPaintable.Paint(graphics)
         graphics.SetColor(this.ForegroundColor)
         for index := int(len(this.PaintableArray) - 1); index >= 0; index-- {
@@ -73,4 +86,3 @@ func (this *BasicPaintablesCanvas) Paint(graphics IGraphics) {
         }
         this.GameCommandCanvas.Paint(graphics)
 }
-

@@ -46,20 +46,35 @@ type AbPathUtil struct {
     NO_ABPATH IAbPath
 }
 
-var AbPathUtil_Instance *AbPathUtil = NewAbPathUtil()
+var AbPathUtil_Instance *AbPathUtil 
 
 func (this *AbPathUtil) initFields() {
     this.NO_ABPATH = AbPath_CreateAbPath()
 }
 
 func NewAbPathUtil() *AbPathUtil {
-    this := &AbPathUtil{}
+javaObject := new(AbPathUtil)
+ return JavaInit_NewAbPathUtil(javaObject, javaObject) }
+func JavaInit_NewAbPathUtil(this *AbPathUtil, javaSelf any) *AbPathUtil {
+AbPathUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func AbPathUtil_GetInstance() *AbPathUtil {
-        return AbPathUtil_Instance
+AbPathUtil_EnsureInitialized()
+
+        return (*AbPathUtil_Instance_Access())
 }
 
+
+var AbPathUtil_classInit JavaClassInit
+func AbPathUtil_EnsureInitialized() {
+AbPathUtil_classInit.Ensure(func() {
+AbPathUtil_Instance = NewAbPathUtil()
+})
+}
+func AbPathUtil_Instance_Access() **AbPathUtil { AbPathUtil_EnsureInitialized(); return &AbPathUtil_Instance }

@@ -45,15 +45,30 @@ var _ = unicode.IsDigit
 type LicenseStupidTimerFactory struct {
 }
 
-var LicenseStupidTimerFactory_Instance *StupidTimer = NewStupidTimer()
+var LicenseStupidTimerFactory_Instance *StupidTimer 
 
 func NewLicenseStupidTimerFactory() *LicenseStupidTimerFactory {
-    this := &LicenseStupidTimerFactory{}
+javaObject := new(LicenseStupidTimerFactory)
+ return JavaInit_NewLicenseStupidTimerFactory(javaObject, javaObject) }
+func JavaInit_NewLicenseStupidTimerFactory(this *LicenseStupidTimerFactory, javaSelf any) *LicenseStupidTimerFactory {
+LicenseStupidTimerFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func LicenseStupidTimerFactory_GetInstance() *StupidTimer {
-        return LicenseStupidTimerFactory_Instance
+LicenseStupidTimerFactory_EnsureInitialized()
+
+        return (*LicenseStupidTimerFactory_Instance_Access())
 }
 
+
+var LicenseStupidTimerFactory_classInit JavaClassInit
+func LicenseStupidTimerFactory_EnsureInitialized() {
+LicenseStupidTimerFactory_classInit.Ensure(func() {
+LicenseStupidTimerFactory_Instance = NewStupidTimer()
+})
+}
+func LicenseStupidTimerFactory_Instance_Access() **StupidTimer { LicenseStupidTimerFactory_EnsureInitialized(); return &LicenseStupidTimerFactory_Instance }

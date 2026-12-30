@@ -49,8 +49,11 @@ type NormalJ2MEDefaultGameInputMapping struct {
 
 
 func NewNormalJ2MEDefaultGameInputMapping() *NormalJ2MEDefaultGameInputMapping {
-    this := &NormalJ2MEDefaultGameInputMapping{}
-        this.PersistentInputMapping = *NewPersistentInputMapping(GamePersistanceStrings_GetInstance().DEFAULT_INPUT_MAPPING_RECORD_ID)
+javaObject := new(NormalJ2MEDefaultGameInputMapping)
+ return JavaInit_NewNormalJ2MEDefaultGameInputMapping(javaObject, javaObject) }
+func JavaInit_NewNormalJ2MEDefaultGameInputMapping(this *NormalJ2MEDefaultGameInputMapping, javaSelf any) *NormalJ2MEDefaultGameInputMapping {
+    
+        JavaInit_NewPersistentInputMapping(&this.PersistentInputMapping, javaSelf, GamePersistanceStrings_GetInstance().DEFAULT_INPUT_MAPPING_RECORD_ID)
         var inputToGameKeyMapping *InputToGameKeyMapping = this.GetInputMapping(); _ = inputToGameKeyMapping
         var gameKeyFactory *GameKeyFactory = GameKeyFactory_GetInstance(); _ = gameKeyFactory
         inputToGameKeyMapping.Add(gameKeyFactory.UP, gameKeyFactory.KEY_NUM2)

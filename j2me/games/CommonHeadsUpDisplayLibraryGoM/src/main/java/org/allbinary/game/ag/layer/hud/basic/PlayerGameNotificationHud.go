@@ -45,6 +45,8 @@ var _ = unicode.IsDigit
 var _ = Java_Equals
 
 type PlayerGameNotificationHud struct {
+javaDesktopSelf any
+
     GameNotificationHud
     GameTickTimeDelayHelper *GameTickTimeDelayHelper
     EMPTY_STRING string
@@ -65,6 +67,26 @@ type PlayerGameNotificationHud struct {
 
 // Implements UpdateMyFontInterface
 
+// The Java class PlayerGameNotificationHud has subclasses so its variables are this interface
+type IPlayerGameNotificationHud interface {
+    IGameNotificationHud
+    PlayerGameNotificationHud_() *PlayerGameNotificationHud
+    UpdateMeasurement(graphics IGraphics)
+    GetPoint(x int, y int) IGPoint
+    Add(string_ string, seconds int, basicColor *BasicColor, permanent bool)
+    ProcessTick()
+    SetAndRemove()
+    SetAndRemoveProcess()
+    SetNextUnremoveable()
+    SetNextUnremoveableProcess()
+    Clear()
+    Paint(graphics IGraphics)
+}
+
+func (this *PlayerGameNotificationHud) PlayerGameNotificationHud_() *PlayerGameNotificationHud {
+    return this
+}
+
 
 func (this *PlayerGameNotificationHud) initFields() {
     this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
@@ -80,14 +102,19 @@ func (this *PlayerGameNotificationHud) initFields() {
     this.PERMANENT_GAME_NOTIFICATION = "Permanent Game Notification: "
     this.LastString = StringUtil_GetInstance().EMPTY_STRING
     this.String_ = this.EMPTY_STRING
-    this.Point = CustomGPoint_NULL_CUSTOM_POINT
+    this.Point = (*CustomGPoint_NULL_CUSTOM_POINT_Access())
     
 }
 
 
 func NewPlayerGameNotificationHud(location int, direction int, bufferZone int, basicColor *BasicColor) *PlayerGameNotificationHud {
-    this := &PlayerGameNotificationHud{}
-        this.GameNotificationHud = *NewGameNotificationHud(location, direction, bufferZone, basicColor)
+javaObject := new(PlayerGameNotificationHud)
+ return JavaInit_NewPlayerGameNotificationHud(javaObject, javaObject, location, direction, bufferZone, basicColor) }
+func JavaInit_NewPlayerGameNotificationHud(this *PlayerGameNotificationHud, javaSelf any, location int, direction int, bufferZone int, basicColor *BasicColor) *PlayerGameNotificationHud {
+this.javaDesktopSelf = javaSelf
+
+    
+        JavaInit_NewGameNotificationHud(&this.GameNotificationHud, javaSelf, location, direction, bufferZone, basicColor)
         this.initFields()
         this.CircularIndexUtil = CircularIndexUtil_CreateInstance(0)
         var gameNotificationEventHandler *GameNotificationEventHandler = GameNotificationEventHandler_GetInstance(); _ = gameNotificationEventHandler
@@ -98,6 +125,8 @@ func NewPlayerGameNotificationHud(location int, direction int, bufferZone int, b
 
 
 func (this *PlayerGameNotificationHud) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -132,7 +161,7 @@ func (this *PlayerGameNotificationHud) Add(string_ string, seconds int, basicCol
         if permanent {
             if this.LastString != string_ {
                 this.LastString = string_
-                this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.PERMANENT_GAME_NOTIFICATION).Append(string_)), this, this.CommonStrings.ADD)
+                this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.PERMANENT_GAME_NOTIFICATION).Append(string_)), this, this.CommonStrings.ADD)
             }
             this.PermanentGameNotification.Add(string_, seconds, basicColor)
             this.CircularIndexUtil.SetSize(this.PermanentGameNotification.GetSize())
@@ -166,12 +195,13 @@ func (this *PlayerGameNotificationHud) ProcessTick() {
 func (this *PlayerGameNotificationHud) SetAndRemove() {
         this.String_ = func() string { value := any(this.GameNotification.StringList.RemoveAt(0)); if value == nil { var zero string; return zero }; return value.(string) }()
         this.Processor = this.SetAndRemoveProcessor
+        this.MyFontProcessor = this.UpdateMyFontProcessor
 }
 
 
 // throws Exception
 func (this *PlayerGameNotificationHud) SetAndRemoveProcess() {
-        this.SetX((this.DisplayInfo.GetLastWidth() - this.Width) >> 1)
+        JavaDesktopDynamic[IBasicHud](this).SetX((this.DisplayInfo.GetLastWidth() - this.Width) >> 1)
         this.Point.SetX(this.GetX())
         this.Point.SetY(this.GetY())
         var time int = func() int { value := any(this.GameNotification.TimeList.RemoveAt(0)); if value == nil { var zero int; return zero }; return value.(int) }(); _ = time
@@ -189,13 +219,14 @@ func (this *PlayerGameNotificationHud) SetNextUnremoveable() {
         var index int = this.CircularIndexUtil.GetIndex(); _ = index
         this.String_ = func() string { value := any(this.PermanentGameNotification.StringList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero string; return zero }; return value.(string) }()
         this.Processor = this.NextUnremoveableProcessor
+        this.MyFontProcessor = this.UpdateMyFontProcessor
 }
 
 
 // throws Exception
 func (this *PlayerGameNotificationHud) SetNextUnremoveableProcess() {
         var index int = this.CircularIndexUtil.GetIndex(); _ = index
-        this.SetX((this.DisplayInfo.GetLastWidth() - this.Width) >> 1)
+        JavaDesktopDynamic[IBasicHud](this).SetX((this.DisplayInfo.GetLastWidth() - this.Width) >> 1)
         this.Point.SetX(this.GetX())
         this.Point.SetY(this.GetY())
         var time int = func() int { value := any(this.PermanentGameNotification.TimeList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero int; return zero }; return value.(int) }(); _ = time
@@ -212,7 +243,11 @@ func (this *PlayerGameNotificationHud) Clear() {
 
 
 func (this *PlayerGameNotificationHud) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
         this.GameNotificationHud.PaintString(graphics, this.String_)
 }
 
+func (this *PlayerGameNotificationHud) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *PlayerGameNotificationHud) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

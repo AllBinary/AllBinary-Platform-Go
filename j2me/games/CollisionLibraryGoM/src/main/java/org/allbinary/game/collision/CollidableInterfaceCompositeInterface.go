@@ -46,4 +46,3 @@ type CollidableInterfaceCompositeInterface interface {
     GetCollidableInferface() ICollidableBaseBehavior
 }
 
-

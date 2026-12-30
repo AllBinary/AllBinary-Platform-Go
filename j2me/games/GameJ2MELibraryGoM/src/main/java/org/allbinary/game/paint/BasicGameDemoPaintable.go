@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BasicGameDemoPaintable struct {
+javaDesktopSelf any
+
     StatePaintable
     MainDemoStatePaintable IPaintable
     OwnershipPaintable IPaintable
@@ -76,8 +78,25 @@ func (this *BasicGameDemoPaintable) initFields() {
 
 
 func NewBasicGameDemoPaintable(mainDemoStatePaintable IPaintable, ownershipPaintable IPaintable, helpPaintableInterface IPaintable) *BasicGameDemoPaintable {
-    this := &BasicGameDemoPaintable{}
-    this.StatePaintable = *NewStatePaintable()
+mainDemoStatePaintable = JavaDesktopDynamic(mainDemoStatePaintable)
+
+ownershipPaintable = JavaDesktopDynamic(ownershipPaintable)
+
+helpPaintableInterface = JavaDesktopDynamic(helpPaintableInterface)
+
+javaObject := new(BasicGameDemoPaintable)
+ return JavaInit_NewBasicGameDemoPaintable(javaObject, javaObject, mainDemoStatePaintable, ownershipPaintable, helpPaintableInterface) }
+func JavaInit_NewBasicGameDemoPaintable(this *BasicGameDemoPaintable, javaSelf any, mainDemoStatePaintable IPaintable, ownershipPaintable IPaintable, helpPaintableInterface IPaintable) *BasicGameDemoPaintable {
+this.javaDesktopSelf = javaSelf
+
+mainDemoStatePaintable = JavaDesktopDynamic(mainDemoStatePaintable)
+
+ownershipPaintable = JavaDesktopDynamic(ownershipPaintable)
+
+helpPaintableInterface = JavaDesktopDynamic(helpPaintableInterface)
+
+    
+    JavaInit_NewStatePaintable(&this.StatePaintable, javaSelf)
     this.initFields()
         this.MainDemoStatePaintable = mainDemoStatePaintable
         this.SetCurrentStatePaintable(NullPaintable_GetInstance())
@@ -99,6 +118,8 @@ func (this *BasicGameDemoPaintable) SetState(state int) {
 
 
 func (this *BasicGameDemoPaintable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.GetCurrentStatePaintable().Paint(graphics)
 }
 
@@ -109,6 +130,8 @@ func (this *BasicGameDemoPaintable) GetHelpPaintableInterface() IPaintable {
 
 
 func (this *BasicGameDemoPaintable) SetCurrentStatePaintable(currentStatePaintable IPaintable) {
+currentStatePaintable = JavaDesktopDynamic(currentStatePaintable)
+
         this.CurrentStatePaintable = currentStatePaintable
 }
 
@@ -122,3 +145,5 @@ func (this *BasicGameDemoPaintable) GetMainDemoStatePaintable() IPaintable {
         return this.MainDemoStatePaintable
 }
 
+func (this *BasicGameDemoPaintable) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BasicGameDemoPaintable) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

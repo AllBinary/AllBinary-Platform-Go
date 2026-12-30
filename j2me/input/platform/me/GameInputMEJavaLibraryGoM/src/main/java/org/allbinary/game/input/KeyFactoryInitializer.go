@@ -55,7 +55,10 @@ func (this *KeyFactoryInitializer) initFields() {
 }
 
 func NewKeyFactoryInitializer() *KeyFactoryInitializer {
-    this := &KeyFactoryInitializer{}
+javaObject := new(KeyFactoryInitializer)
+ return JavaInit_NewKeyFactoryInitializer(javaObject, javaObject) }
+func JavaInit_NewKeyFactoryInitializer(this *KeyFactoryInitializer, javaSelf any) *KeyFactoryInitializer {
+    
     this.KeyFactoryInitializer_Init = *NewInit()
     this.initFields()
     return this

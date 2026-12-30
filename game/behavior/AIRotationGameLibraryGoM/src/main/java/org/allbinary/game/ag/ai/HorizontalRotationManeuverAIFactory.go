@@ -51,12 +51,18 @@ type HorizontalRotationManeuverAIFactory struct {
 
 
 func NewHorizontalRotationManeuverAIFactory() *HorizontalRotationManeuverAIFactory {
-    this := &HorizontalRotationManeuverAIFactory{}
+javaObject := new(HorizontalRotationManeuverAIFactory)
+ return JavaInit_NewHorizontalRotationManeuverAIFactory(javaObject, javaObject) }
+func JavaInit_NewHorizontalRotationManeuverAIFactory(this *HorizontalRotationManeuverAIFactory, javaSelf any) *HorizontalRotationManeuverAIFactory {
+    
     return this
 }
 
 
 func (this *HorizontalRotationManeuverAIFactory) GetInstance(hashtable *ABHashtable[any, any], ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) ArtificialIntelligenceInterface {
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
         return NewHorizontaRotationManeuverAI(ownerLayerInterface, gameInput)
 }
-

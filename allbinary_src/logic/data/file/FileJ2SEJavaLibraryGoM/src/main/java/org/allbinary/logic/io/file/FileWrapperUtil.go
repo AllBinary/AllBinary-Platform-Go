@@ -47,7 +47,10 @@ type FileWrapperUtil struct {
 
 
 func NewFileWrapperUtil() *FileWrapperUtil {
-    this := &FileWrapperUtil{}
+javaObject := new(FileWrapperUtil)
+ return JavaInit_NewFileWrapperUtil(javaObject, javaObject) }
+func JavaInit_NewFileWrapperUtil(this *FileWrapperUtil, javaSelf any) *FileWrapperUtil {
+    
     return this
 }
 
@@ -83,7 +86,7 @@ func FileWrapperUtil_WrapFile(file *File) *AbFile {
                     e := Java_ToError(recovered)
                     _ = e
             PreLogUtil_PutSE("Exception Wrapping File", "FileWrapperUtil", "wrapFile", e)
-            tryControl1, tryResult1 = 1, AbFile_NULL_FILE; return
+            tryControl1, tryResult1 = 1, (*AbFile_NULL_FILE_Access()); return
                 }
             }()
             tryControl1, tryResult1 = 1, NewAbFile(file); return

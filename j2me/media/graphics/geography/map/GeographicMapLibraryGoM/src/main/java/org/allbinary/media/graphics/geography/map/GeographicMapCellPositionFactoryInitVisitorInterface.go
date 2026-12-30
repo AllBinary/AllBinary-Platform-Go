@@ -46,4 +46,3 @@ type GeographicMapCellPositionFactoryInitVisitorInterface interface {
     Visit(tiledLayer IAllBinaryTiledLayer, cellPosition IGeographicMapCellPosition)
 }
 
-

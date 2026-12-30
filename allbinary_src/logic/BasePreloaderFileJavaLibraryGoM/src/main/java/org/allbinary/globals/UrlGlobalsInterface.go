@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type UrlGlobalsInterface struct {
+javaDesktopSelf any
+
 }
 
 // The Java class UrlGlobalsInterface has subclasses so its variables are this interface
@@ -60,7 +62,12 @@ func (this *UrlGlobalsInterface) UrlGlobalsInterface_() *UrlGlobalsInterface {
 
 
 func NewUrlGlobalsInterface() *UrlGlobalsInterface {
-    this := &UrlGlobalsInterface{}
+javaObject := new(UrlGlobalsInterface)
+ return JavaInit_NewUrlGlobalsInterface(javaObject, javaObject) }
+func JavaInit_NewUrlGlobalsInterface(this *UrlGlobalsInterface, javaSelf any) *UrlGlobalsInterface {
+this.javaDesktopSelf = javaSelf
+
+    
     return this
 }
 
@@ -85,3 +92,6 @@ func (this *UrlGlobalsInterface) IsTestingMode() bool {
         return false
 }
 
+
+func (this *UrlGlobalsInterface) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *UrlGlobalsInterface) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

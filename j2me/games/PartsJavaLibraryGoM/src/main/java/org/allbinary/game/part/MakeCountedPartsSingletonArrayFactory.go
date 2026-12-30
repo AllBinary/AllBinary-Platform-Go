@@ -47,7 +47,7 @@ type MakeCountedPartsSingletonArrayFactory struct {
     List IBasicArrayList
 }
 
-var MakeCountedPartsSingletonArrayFactory_Instance *MakeCountedPartsSingletonArrayFactory = NewMakeCountedPartsSingletonArrayFactory()
+var MakeCountedPartsSingletonArrayFactory_Instance *MakeCountedPartsSingletonArrayFactory 
 
 func (this *MakeCountedPartsSingletonArrayFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -55,14 +55,21 @@ func (this *MakeCountedPartsSingletonArrayFactory) initFields() {
 }
 
 func NewMakeCountedPartsSingletonArrayFactory() *MakeCountedPartsSingletonArrayFactory {
-    this := &MakeCountedPartsSingletonArrayFactory{}
+javaObject := new(MakeCountedPartsSingletonArrayFactory)
+ return JavaInit_NewMakeCountedPartsSingletonArrayFactory(javaObject, javaObject) }
+func JavaInit_NewMakeCountedPartsSingletonArrayFactory(this *MakeCountedPartsSingletonArrayFactory, javaSelf any) *MakeCountedPartsSingletonArrayFactory {
+MakeCountedPartsSingletonArrayFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func MakeCountedPartsSingletonArrayFactory_GetInstance() *MakeCountedPartsSingletonArrayFactory {
-        return MakeCountedPartsSingletonArrayFactory_Instance
+MakeCountedPartsSingletonArrayFactory_EnsureInitialized()
+
+        return (*MakeCountedPartsSingletonArrayFactory_Instance_Access())
 }
 
 
@@ -85,7 +92,7 @@ func (this *MakeCountedPartsSingletonArrayFactory) GetUpdated(partInterfaceArray
         stringBuffer.Append(" Counted: ")
         stringBuffer.Appendint(countedBasicArrayList.Size())
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-        this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, commonStrings.GET_INSTANCE)
+        this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, commonStrings.GET_INSTANCE)
         var newPartInterfaceArray []PartInterface = make([]PartInterface, this.List.Size()); _ = newPartInterfaceArray
         var newSize int = len(newPartInterfaceArray); _ = newSize
         for index := int(0); index < newSize; index++ {
@@ -94,3 +101,10 @@ func (this *MakeCountedPartsSingletonArrayFactory) GetUpdated(partInterfaceArray
         return newPartInterfaceArray
 }
 
+var MakeCountedPartsSingletonArrayFactory_classInit JavaClassInit
+func MakeCountedPartsSingletonArrayFactory_EnsureInitialized() {
+MakeCountedPartsSingletonArrayFactory_classInit.Ensure(func() {
+MakeCountedPartsSingletonArrayFactory_Instance = NewMakeCountedPartsSingletonArrayFactory()
+})
+}
+func MakeCountedPartsSingletonArrayFactory_Instance_Access() **MakeCountedPartsSingletonArrayFactory { MakeCountedPartsSingletonArrayFactory_EnsureInitialized(); return &MakeCountedPartsSingletonArrayFactory_Instance }

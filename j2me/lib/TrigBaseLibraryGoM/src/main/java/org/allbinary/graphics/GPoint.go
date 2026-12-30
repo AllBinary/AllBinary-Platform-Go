@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GPoint struct {
+javaDesktopSelf any
+
     X int
     Y int
     Z int
@@ -74,12 +76,19 @@ func (this *GPoint) initFields() {
 
 
 func GPoint_GetInstance(point IGPoint) IGPoint {
+point = JavaDesktopDynamic(point)
+
         return NewGPoint(point.GetX(), point.GetY(), point.GetZ())
 }
 
 
 func NewGPoint(x int, y int, z int) *GPoint {
-    this := &GPoint{}
+javaObject := new(GPoint)
+ return JavaInit_NewGPoint(javaObject, javaObject, x, y, z) }
+func JavaInit_NewGPoint(this *GPoint, javaSelf any, x int, y int, z int) *GPoint {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         this.X = x
         this.Y = y
@@ -119,7 +128,7 @@ func (this *GPoint) GetRawZ() int {
 
 
 func (this *GPoint) ToString() string {
-        return GPoint_ToStringStatic(this.GetX(), this.GetY(), this.GetZ())
+        return GPoint_ToStringStatic(JavaDesktopDynamic[IGPoint](this).GetX(), JavaDesktopDynamic[IGPoint](this).GetY(), JavaDesktopDynamic[IGPoint](this).GetZ())
 }
 
 func (this *GPoint) String() string {
@@ -139,6 +148,9 @@ func GPoint_ToStringStatic(x int, y int, z int) string {
         stringBuffer.Append(CommonSeps_GetInstance().SPACE)
         stringBuffer.Append(positionStrings.Z_LABEL)
         stringBuffer.Appendint(z)
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
+
+func (this *GPoint) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GPoint) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

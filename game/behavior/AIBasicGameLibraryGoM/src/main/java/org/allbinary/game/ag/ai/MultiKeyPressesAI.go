@@ -58,8 +58,19 @@ func (this *MultiKeyPressesAI) initFields() {
 
 
 func NewMultiKeyPressesAI(hashtable *ABHashtable[any, any], ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *MultiKeyPressesAI {
-    this := &MultiKeyPressesAI{}
-        this.KeyPressesAI = *NewKeyPressesAI(hashtable, ownerLayerInterface, gameInput)
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+javaObject := new(MultiKeyPressesAI)
+ return JavaInit_NewMultiKeyPressesAI(javaObject, javaObject, hashtable, ownerLayerInterface, gameInput) }
+func JavaInit_NewMultiKeyPressesAI(this *MultiKeyPressesAI, javaSelf any, hashtable *ABHashtable[any, any], ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *MultiKeyPressesAI {
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+    
+        JavaInit_NewKeyPressesAI(&this.KeyPressesAI, javaSelf, hashtable, ownerLayerInterface, gameInput)
         this.initFields()
         this.Update()
     return this
@@ -68,6 +79,8 @@ func NewMultiKeyPressesAI(hashtable *ABHashtable[any, any], ownerLayerInterface 
 
 // throws Exception
 func (this *MultiKeyPressesAI) ProcessAI(allBinaryLayerManager IAllBinaryLayerManager) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
 }
 
 
@@ -119,4 +132,3 @@ func (this *MultiKeyPressesAI) Enable() {
             this.Update()
         }
 }
-

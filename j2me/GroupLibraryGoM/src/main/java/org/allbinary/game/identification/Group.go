@@ -59,7 +59,10 @@ func (this *Group) initFields() {
 
 
 func NewGroup(teamName string, teamId int16) *Group {
-    this := &Group{}
+javaObject := new(Group)
+ return JavaInit_NewGroup(javaObject, javaObject, teamName, teamId) }
+func JavaInit_NewGroup(this *Group, javaSelf any, teamName string, teamId int16) *Group {
+    
     this.initFields()
         this.TeamId = teamId
         this.SetName(teamName)
@@ -80,7 +83,7 @@ func (this *Group) SetName(name string) {
         stringBuffer.Append(this.Name)
         stringBuffer.Append(groupCommonFactory.ID_LABEL)
         stringBuffer.Appendshort(this.TeamId)
-        this.String_ = fmt.Sprint(stringBuffer)
+        this.String_ = JavaDesktopString(stringBuffer)
 }
 
 

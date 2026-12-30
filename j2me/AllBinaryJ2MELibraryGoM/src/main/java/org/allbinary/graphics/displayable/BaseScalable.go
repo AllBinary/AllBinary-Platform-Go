@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BaseScalable struct {
+javaDesktopSelf any
+
 }
 
 // Implements ScalableListener
@@ -62,7 +64,12 @@ func (this *BaseScalable) BaseScalable_() *BaseScalable {
 
 
 func NewBaseScalable() *BaseScalable {
-    this := &BaseScalable{}
+javaObject := new(BaseScalable)
+ return JavaInit_NewBaseScalable(javaObject, javaObject) }
+func JavaInit_NewBaseScalable(this *BaseScalable, javaSelf any) *BaseScalable {
+this.javaDesktopSelf = javaSelf
+
+    
     return this
 }
 
@@ -85,3 +92,6 @@ func (this *BaseScalable) GetTop(yOffset int) int {
 func (this *BaseScalable) Scale(ratio float32) {
 }
 
+
+func (this *BaseScalable) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BaseScalable) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

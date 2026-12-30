@@ -47,13 +47,18 @@ type RandomTranslation struct {
 
 
 func NewRandomTranslation() *RandomTranslation {
-    this := &RandomTranslation{}
+javaObject := new(RandomTranslation)
+ return JavaInit_NewRandomTranslation(javaObject, javaObject) }
+func JavaInit_NewRandomTranslation(this *RandomTranslation, javaSelf any) *RandomTranslation {
+    
     return this
 }
 
 
 // throws Exception
 func RandomTranslation_GetInstance(vector IBasicArrayList, howMuch int) IBasicArrayList {
+vector = JavaDesktopDynamic(vector)
+
         var myRandomFactory *MyRandomFactory = MyRandomFactory_GetInstance(); _ = myRandomFactory
         var x int = -myRandomFactory.GetNextInt(howMuch); _ = x
         var y int = myRandomFactory.GetNextInt(howMuch); _ = y

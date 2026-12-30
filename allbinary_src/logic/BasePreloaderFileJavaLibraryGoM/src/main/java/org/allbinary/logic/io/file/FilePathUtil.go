@@ -49,7 +49,10 @@ type FilePathUtil struct {
 
 
 func NewFilePathUtil() *FilePathUtil {
-    this := &FilePathUtil{}
+javaObject := new(FilePathUtil)
+ return JavaInit_NewFilePathUtil(javaObject, javaObject) }
+func JavaInit_NewFilePathUtil(this *FilePathUtil, javaSelf any) *FilePathUtil {
+    
     return this
 }
 

@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type CompleteMotionGestureInputEvent struct {
+javaDesktopSelf any
+
     AllBinaryEventObject
     LogUtil *LogUtil
     Name string
@@ -74,8 +76,13 @@ func (this *CompleteMotionGestureInputEvent) initFields() {
 
 
 func NewCompleteMotionGestureInputEvent(name string, motionGestureInput *MotionGestureInput) *CompleteMotionGestureInputEvent {
-    this := &CompleteMotionGestureInputEvent{}
-        this.AllBinaryEventObject = *NewAllBinaryEventObject(motionGestureInput)
+javaObject := new(CompleteMotionGestureInputEvent)
+ return JavaInit_NewCompleteMotionGestureInputEvent(javaObject, javaObject, name, motionGestureInput) }
+func JavaInit_NewCompleteMotionGestureInputEvent(this *CompleteMotionGestureInputEvent, javaSelf any, name string, motionGestureInput *MotionGestureInput) *CompleteMotionGestureInputEvent {
+this.javaDesktopSelf = javaSelf
+
+    
+        JavaInit_NewAllBinaryEventObject(&this.AllBinaryEventObject, javaSelf, motionGestureInput)
         this.initFields()
         this.SetName(name)
         if tryControl1 := func() (tryControl1 int) {
@@ -115,3 +122,6 @@ func (this *CompleteMotionGestureInputEvent) GetMotionGestureInput() *MotionGest
         return this.MotionGestureInput
 }
 
+
+func (this *CompleteMotionGestureInputEvent) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *CompleteMotionGestureInputEvent) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

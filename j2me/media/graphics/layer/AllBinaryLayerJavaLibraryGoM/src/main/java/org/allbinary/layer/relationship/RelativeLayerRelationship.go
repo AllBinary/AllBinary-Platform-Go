@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type RelativeLayerRelationship struct {
+javaDesktopSelf any
+
     RelativeRelationship
     Layer IAllBinaryLayer
 }
@@ -62,13 +64,30 @@ func (this *RelativeLayerRelationship) RelativeLayerRelationship_() *RelativeLay
 
 
 func (this *RelativeLayerRelationship) initFields() {
-    this.Layer = AllBinaryLayer_NULL_ALLBINARY_LAYER
+    this.Layer = (*AllBinaryLayer_NULL_ALLBINARY_LAYER_Access())
 }
 
 
 func NewRelativeLayerRelationship(layer IAllBinaryLayer, point IGPoint, typesAllowedList IBasicArrayList) *RelativeLayerRelationship {
-    this := &RelativeLayerRelationship{}
-        this.RelativeRelationship = *NewRelativeRelationship(point, typesAllowedList)
+layer = JavaDesktopDynamic(layer)
+
+point = JavaDesktopDynamic(point)
+
+typesAllowedList = JavaDesktopDynamic(typesAllowedList)
+
+javaObject := new(RelativeLayerRelationship)
+ return JavaInit_NewRelativeLayerRelationship(javaObject, javaObject, layer, point, typesAllowedList) }
+func JavaInit_NewRelativeLayerRelationship(this *RelativeLayerRelationship, javaSelf any, layer IAllBinaryLayer, point IGPoint, typesAllowedList IBasicArrayList) *RelativeLayerRelationship {
+this.javaDesktopSelf = javaSelf
+
+layer = JavaDesktopDynamic(layer)
+
+point = JavaDesktopDynamic(point)
+
+typesAllowedList = JavaDesktopDynamic(typesAllowedList)
+
+    
+        JavaInit_NewRelativeRelationship(&this.RelativeRelationship, javaSelf, point, typesAllowedList)
         this.initFields()
         this.Layer = layer
     return this
@@ -89,3 +108,6 @@ func (this *RelativeLayerRelationship) GetZ() int {
         return this.Layer.GetZP() + this.RelativeRelationship.GetZ()
 }
 
+
+func (this *RelativeLayerRelationship) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *RelativeLayerRelationship) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

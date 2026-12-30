@@ -51,7 +51,7 @@ type MineWeaponResources struct {
     DROP_ICON_RESOURCE string
 }
 
-var MineWeaponResources_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var MineWeaponResources_Instance any 
 
 func (this *MineWeaponResources) initFields() {
     this.DROP_TEXT_RESOURCE = "/mine_drop_text_20_by_20.png"
@@ -61,16 +61,23 @@ func (this *MineWeaponResources) initFields() {
 
 
 func MineWeaponResources_GetInstance() *MineWeaponResources {
-        if MineWeaponResources_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            MineWeaponResources_Instance = NewMineWeaponResources()
+MineWeaponResources_EnsureInitialized()
+
+        if (*MineWeaponResources_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*MineWeaponResources_Instance_Access()) = NewMineWeaponResources()
         }
-        return func() *MineWeaponResources { value := any(MineWeaponResources_Instance); if value == nil { var zero *MineWeaponResources; return zero }; return value.(*MineWeaponResources) }()
+        return func() *MineWeaponResources { value := any((*MineWeaponResources_Instance_Access())); if value == nil { var zero *MineWeaponResources; return zero }; return value.(*MineWeaponResources) }()
 }
 
 
 func NewMineWeaponResources() *MineWeaponResources {
-    this := &MineWeaponResources{}
-    this.BasicGameResources = *NewBasicGameResources()
+javaObject := new(MineWeaponResources)
+ return JavaInit_NewMineWeaponResources(javaObject, javaObject) }
+func JavaInit_NewMineWeaponResources(this *MineWeaponResources, javaSelf any) *MineWeaponResources {
+MineWeaponResources_EnsureInitialized()
+
+    
+    JavaInit_NewBasicGameResources(&this.BasicGameResources, javaSelf)
     this.initFields()
         var ROOT string = "/mine"; _ = ROOT
         var SMALL string = "_20_by_20.png"; _ = SMALL
@@ -83,3 +90,10 @@ func NewMineWeaponResources() *MineWeaponResources {
     return this
 }
 
+var MineWeaponResources_classInit JavaClassInit
+func MineWeaponResources_EnsureInitialized() {
+MineWeaponResources_classInit.Ensure(func() {
+MineWeaponResources_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func MineWeaponResources_Instance_Access() *any { MineWeaponResources_EnsureInitialized(); return &MineWeaponResources_Instance }

@@ -47,10 +47,15 @@ type NullPlayerGameInputComposite struct {
 
 // Implements PlayerGameInputCompositeInterface
 
-var NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITE *NullPlayerGameInputComposite = NewNullPlayerGameInputComposite()
+var NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITE *NullPlayerGameInputComposite 
 
 func NewNullPlayerGameInputComposite() *NullPlayerGameInputComposite {
-    this := &NullPlayerGameInputComposite{}
+javaObject := new(NullPlayerGameInputComposite)
+ return JavaInit_NewNullPlayerGameInputComposite(javaObject, javaObject) }
+func JavaInit_NewNullPlayerGameInputComposite(this *NullPlayerGameInputComposite, javaSelf any) *NullPlayerGameInputComposite {
+NullPlayerGameInputComposite_EnsureInitialized()
+
+    
     return this
 }
 
@@ -62,6 +67,8 @@ func (this *NullPlayerGameInputComposite) GetName() string {
 
 // throws Exception
 func (this *NullPlayerGameInputComposite) ProcessInput(layerManager IAllBinaryLayerManager) {
+layerManager = JavaDesktopDynamic(layerManager)
+
 }
 
 
@@ -73,3 +80,11 @@ func (this *NullPlayerGameInputComposite) GetPlayerGameInput() IPlayerGameInput 
         return NoPlayerGameInput_GetInstance()
 }
 
+
+var NullPlayerGameInputComposite_classInit JavaClassInit
+func NullPlayerGameInputComposite_EnsureInitialized() {
+NullPlayerGameInputComposite_classInit.Ensure(func() {
+NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITE = NewNullPlayerGameInputComposite()
+})
+}
+func NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITE_Access() **NullPlayerGameInputComposite { NullPlayerGameInputComposite_EnsureInitialized(); return &NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITE }

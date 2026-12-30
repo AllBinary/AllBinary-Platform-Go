@@ -61,13 +61,16 @@ func (this *HighScore) initFields() {
 
 
 func NewHighScore(id int, name string, gameInfo *GameInfo, score int64) *HighScore {
-    this := &HighScore{}
+javaObject := new(HighScore)
+ return JavaInit_NewHighScore(javaObject, javaObject, id, name, gameInfo, score) }
+func JavaInit_NewHighScore(this *HighScore, javaSelf any, id int, name string, gameInfo *GameInfo, score int64) *HighScore {
+    
     this.initFields()
         this.Id = id
         this.Name = name
         this.GameInfo = gameInfo
         this.Score = score
-        this.ScoreString = fmt.Sprint(this.Score)
+        this.ScoreString = JavaDesktopString(this.Score)
     return this
 }
 
@@ -114,10 +117,9 @@ func (this *HighScore) SetName(name string) {
 
 func (this *HighScore) ToString() string {
         var commonSeps *CommonSeps = CommonSeps_GetInstance(); _ = commonSeps
-        return fmt.Sprint(NewStringMaker().Append(this.Name).Append(commonSeps.COLON).Appendlong(this.Score).Append(commonSeps.FORWARD_SLASH).Append(this.ScoreString))
+        return JavaDesktopString(NewStringMaker().Append(this.Name).Append(commonSeps.COLON).Appendlong(this.Score).Append(commonSeps.FORWARD_SLASH).Append(this.ScoreString))
 }
 
 func (this *HighScore) String() string {
     return this.ToString()
 }
-

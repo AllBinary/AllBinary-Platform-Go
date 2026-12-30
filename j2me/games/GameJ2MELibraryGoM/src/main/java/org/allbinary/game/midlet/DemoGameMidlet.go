@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type DemoGameMidlet struct {
+javaDesktopSelf any
+
     GameMidlet
 }
 
@@ -68,9 +70,18 @@ func (this *DemoGameMidlet) DemoGameMidlet_() *DemoGameMidlet {
 
 
 
-func NewDemoGameMidlet(clientInformationFactory *ClientInformationFactory) *DemoGameMidlet {
-    this := &DemoGameMidlet{}
-        this.GameMidlet = *NewGameMidlet(clientInformationFactory)
+func NewDemoGameMidlet(clientInformationFactory IClientInformationFactory) *DemoGameMidlet {
+clientInformationFactory = JavaDesktopDynamic(clientInformationFactory)
+
+javaObject := new(DemoGameMidlet)
+ return JavaInit_NewDemoGameMidlet(javaObject, javaObject, clientInformationFactory) }
+func JavaInit_NewDemoGameMidlet(this *DemoGameMidlet, javaSelf any, clientInformationFactory IClientInformationFactory) *DemoGameMidlet {
+this.javaDesktopSelf = javaSelf
+
+clientInformationFactory = JavaDesktopDynamic(clientInformationFactory)
+
+    
+        JavaInit_NewGameMidlet(&this.GameMidlet, javaSelf, clientInformationFactory)
     return this
 }
 
@@ -95,19 +106,21 @@ func (this *DemoGameMidlet) GetHighestLevel() int {
 // throws Exception
 func (this *DemoGameMidlet) CreateDemoGameCanvasRunnableInterface() GameCanvasRunnableInterface {
         this.LogUtil.PutF(this.CommonStrings.NOT_IMPLEMENTED, this, this.CommonStrings.CREATE)
-        return NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLE
+        return (*NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLE_Access())
 }
 
 
 // throws Exception
 func (this *DemoGameMidlet) CreateGameCanvasRunnable(allBinaryGameLayerManager IAllBinaryGameLayerManager) GameCanvasRunnableInterface {
-        panic(errors.New(fmt.Sprint(this.CommonStrings.NOT_IMPLEMENTED)))
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
+        panic(errors.New(JavaDesktopString(this.CommonStrings.NOT_IMPLEMENTED)))
 }
 
 
 // throws Exception
 func (this *DemoGameMidlet) CreateGameCanvasRunnableInterface() GameCanvasRunnableInterface {
-        return this.CreateGameCanvasRunnable(this.CreateGameLayerManager())
+        return JavaDesktopDynamic[IDemoGameMidlet](this).CreateGameCanvasRunnable(JavaDesktopDynamic[IGameMidlet](this).CreateGameLayerManager())
 }
 
 
@@ -120,26 +133,28 @@ func (this *DemoGameMidlet) PostDemoSetup() {
 
 
 // throws Exception
-// synchronized
 func (this *DemoGameMidlet) SetDemo() {
-        this.LogUtil.PutF(this.CommonStrings.START, this, "setDemo")
-        var progressCanvas IProgressCanvas = ProgressCanvasFactory_GetInstance(); _ = progressCanvas
-        progressCanvas.Start()
-        PrimaryThreadPool_GetInstance().RunTask(NewDemoRunnable(this))
+        { // synchronized (this.LockObject)
+            this.LogUtil.PutF(this.CommonStrings.START, this, "setDemo")
+            var progressCanvas IProgressCanvas = ProgressCanvasFactory_GetInstance(); _ = progressCanvas
+            progressCanvas.Start()
+            PrimaryThreadPool_GetInstance().RunTask(NewDemoRunnable(this))
+        }
 }
 
 
 // throws Exception
-// synchronized
 func (this *DemoGameMidlet) CreateGame() {
-        var CREATE_GAME string = "createGame"; _ = CREATE_GAME
-        this.LogUtil.PutF(this.CommonStrings.START, this, CREATE_GAME)
-        var progressCanvas IProgressCanvas = ProgressCanvasFactory_GetInstance(); _ = progressCanvas
-        progressCanvas.Start()
-        var hashtable *ABHashtable[any, any] = this.GetStartStateHashtable(); _ = hashtable
-        this.SetStartStateHashtable(StdUtil_GetInstance().NULL_TABLE)
-        PrimaryThreadPool_GetInstance().RunTask(NewCreateGameRunnable(this, hashtable))
-        this.LogUtil.PutF(this.CommonStrings.END, this, CREATE_GAME)
+        { // synchronized (this.LockObject)
+            var CREATE_GAME string = "createGame"; _ = CREATE_GAME
+            this.LogUtil.PutF(this.CommonStrings.START, this, CREATE_GAME)
+            var progressCanvas IProgressCanvas = ProgressCanvasFactory_GetInstance(); _ = progressCanvas
+            progressCanvas.Start()
+            var hashtable *ABHashtable[any, any] = this.GetStartStateHashtable(); _ = hashtable
+            this.SetStartStateHashtable(StdUtil_GetInstance().NULL_TABLE)
+            PrimaryThreadPool_GetInstance().RunTask(NewCreateGameRunnable(this, hashtable))
+            this.LogUtil.PutF(this.CommonStrings.END, this, CREATE_GAME)
+        }
 }
 
 
@@ -147,3 +162,5 @@ func (this *DemoGameMidlet) IsReady() bool {
         return true
 }
 
+func (this *DemoGameMidlet) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *DemoGameMidlet) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

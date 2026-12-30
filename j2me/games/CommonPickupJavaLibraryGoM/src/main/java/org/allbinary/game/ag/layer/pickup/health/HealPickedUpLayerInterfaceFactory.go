@@ -51,7 +51,7 @@ type HealPickedUpLayerInterfaceFactory struct {
 
 // Implements PickupProcessorInterface
 
-var HealPickedUpLayerInterfaceFactory_PickedUpLayerInterfaceFactoryInterface PickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY
+var HealPickedUpLayerInterfaceFactory_PickedUpLayerInterfaceFactoryInterface PickedUpLayerInterfaceFactoryInterface 
 
 func (this *HealPickedUpLayerInterfaceFactory) initFields() {
     this.Pool = NewHealLayerCircularStaticPool(NewHealLayerFactory(), 1)
@@ -60,13 +60,20 @@ func (this *HealPickedUpLayerInterfaceFactory) initFields() {
 
 // throws Exception
 func HealPickedUpLayerInterfaceFactory_Init() {
-        HealPickedUpLayerInterfaceFactory_PickedUpLayerInterfaceFactoryInterface = NewHealPickedUpLayerInterfaceFactory()
+HealPickedUpLayerInterfaceFactory_EnsureInitialized()
+
+        (*HealPickedUpLayerInterfaceFactory_PickedUpLayerInterfaceFactoryInterface_Access()) = NewHealPickedUpLayerInterfaceFactory()
 }
 
 
 func NewHealPickedUpLayerInterfaceFactory() *HealPickedUpLayerInterfaceFactory {
-    this := &HealPickedUpLayerInterfaceFactory{}
-        this.PickedUpLayerInterfaceFactory = *NewPickedUpLayerInterfaceFactory(PickedUpLayerTypeFactory_GetInstance().HEAL, IconLayerFactory_GetInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory_GetInstance().Get(HealthResources_GetInstance().RESOURCE).GetInstance(0), 10, 10), FeaturedAnimationInterfaceFactoryInterfaceFactory_GetInstance().Get(HealthResources_GetInstance().RESOURCE).GetInstance(0))
+javaObject := new(HealPickedUpLayerInterfaceFactory)
+ return JavaInit_NewHealPickedUpLayerInterfaceFactory(javaObject, javaObject) }
+func JavaInit_NewHealPickedUpLayerInterfaceFactory(this *HealPickedUpLayerInterfaceFactory, javaSelf any) *HealPickedUpLayerInterfaceFactory {
+HealPickedUpLayerInterfaceFactory_EnsureInitialized()
+
+    
+        JavaInit_NewPickedUpLayerInterfaceFactory(&this.PickedUpLayerInterfaceFactory, javaSelf, PickedUpLayerTypeFactory_GetInstance().HEAL, IconLayerFactory_GetInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory_GetInstance().Get(HealthResources_GetInstance().RESOURCE).GetInstance(0), 10, 10), FeaturedAnimationInterfaceFactoryInterfaceFactory_GetInstance().Get(HealthResources_GetInstance().RESOURCE).GetInstance(0))
         this.initFields()
     return this
 }
@@ -78,12 +85,23 @@ func (this *HealPickedUpLayerInterfaceFactory) GetTotal() int {
 
 
 func HealPickedUpLayerInterfaceFactory_GetInstance() PickedUpLayerInterfaceFactoryInterface {
-        return HealPickedUpLayerInterfaceFactory_PickedUpLayerInterfaceFactoryInterface
+HealPickedUpLayerInterfaceFactory_EnsureInitialized()
+
+        return (*HealPickedUpLayerInterfaceFactory_PickedUpLayerInterfaceFactoryInterface_Access())
 }
 
 
 // throws Exception
 func (this *HealPickedUpLayerInterfaceFactory) Process(sourceLayerInterface IAllBinaryLayer) {
+sourceLayerInterface = JavaDesktopDynamic(sourceLayerInterface)
+
         this.Pool.Visit(sourceLayerInterface)
 }
 
+var HealPickedUpLayerInterfaceFactory_classInit JavaClassInit
+func HealPickedUpLayerInterfaceFactory_EnsureInitialized() {
+HealPickedUpLayerInterfaceFactory_classInit.Ensure(func() {
+HealPickedUpLayerInterfaceFactory_PickedUpLayerInterfaceFactoryInterface = (*CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY_Access())
+})
+}
+func HealPickedUpLayerInterfaceFactory_PickedUpLayerInterfaceFactoryInterface_Access() *PickedUpLayerInterfaceFactoryInterface { HealPickedUpLayerInterfaceFactory_EnsureInitialized(); return &HealPickedUpLayerInterfaceFactory_PickedUpLayerInterfaceFactoryInterface }

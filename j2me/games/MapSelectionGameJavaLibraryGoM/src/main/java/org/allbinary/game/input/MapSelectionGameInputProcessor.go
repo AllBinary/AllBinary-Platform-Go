@@ -70,8 +70,19 @@ func (this *MapSelectionGameInputProcessor) initFields() {
 
 
 func NewMapSelectionGameInputProcessor(gameCanvas IAllBinaryGameCanvas, raceTrackGeographicMapInterfaceFactoryInterface MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface, mapSelectorPaintable *PreGameSelectorPaintable, lockedIndex int) *MapSelectionGameInputProcessor {
-    this := &MapSelectionGameInputProcessor{}
-    this.Processor = *NewProcessor()
+raceTrackGeographicMapInterfaceFactoryInterface = JavaDesktopDynamic(raceTrackGeographicMapInterfaceFactoryInterface)
+
+gameCanvas = JavaDesktopDynamic(gameCanvas)
+
+javaObject := new(MapSelectionGameInputProcessor)
+ return JavaInit_NewMapSelectionGameInputProcessor(javaObject, javaObject, gameCanvas, raceTrackGeographicMapInterfaceFactoryInterface, mapSelectorPaintable, lockedIndex) }
+func JavaInit_NewMapSelectionGameInputProcessor(this *MapSelectionGameInputProcessor, javaSelf any, gameCanvas IAllBinaryGameCanvas, raceTrackGeographicMapInterfaceFactoryInterface MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface, mapSelectorPaintable *PreGameSelectorPaintable, lockedIndex int) *MapSelectionGameInputProcessor {
+raceTrackGeographicMapInterfaceFactoryInterface = JavaDesktopDynamic(raceTrackGeographicMapInterfaceFactoryInterface)
+
+gameCanvas = JavaDesktopDynamic(gameCanvas)
+
+    
+    JavaInit_NewProcessor(&this.Processor, javaSelf)
     this.initFields()
         this.GameCanvas = gameCanvas
         this.RaceTrackGeographicMapInterfaceFactoryInterface = raceTrackGeographicMapInterfaceFactoryInterface
@@ -90,6 +101,8 @@ func (this *MapSelectionGameInputProcessor) Process() {
 
 // throws Exception
 func (this *MapSelectionGameInputProcessor) OnInput(list IBasicArrayList) {
+list = JavaDesktopDynamic(list)
+
         var size int = list.Size(); _ = size
         for index := int(0); index < size; index++ {
             var anyType any = list.Get(index); _ = anyType
@@ -119,6 +132,8 @@ func (this *MapSelectionGameInputProcessor) OnInput(list IBasicArrayList) {
 
 // throws Exception
 func (this *MapSelectionGameInputProcessor) ProcessInput(layerManager IAllBinaryLayerManager) {
+layerManager = JavaDesktopDynamic(layerManager)
+
 }
 
 
@@ -148,9 +163,12 @@ func (this *MapSelectionRunnable) initFields() {
     
 
     func NewMapSelectionRunnable(outer *MapSelectionGameInputProcessor, inputProcessor *MapSelectionGameInputProcessor) *MapSelectionRunnable {
-        this := &MapSelectionRunnable{}
+javaObject := new(MapSelectionRunnable)
+ return JavaInit_NewMapSelectionRunnable(javaObject, javaObject, outer, inputProcessor) }
+func JavaInit_NewMapSelectionRunnable(this *MapSelectionRunnable, javaSelf any, outer *MapSelectionGameInputProcessor, inputProcessor *MapSelectionGameInputProcessor) *MapSelectionRunnable {
+        
         this.Outer = outer
-        this.ABRunnable = *NewABRunnable()
+        JavaInit_NewABRunnable(&this.ABRunnable, javaSelf)
         this.initFields()
             this.InputProcessor = inputProcessor
         return this
@@ -182,4 +200,3 @@ func (this *MapSelectionRunnable) initFields() {
                 return
             }
     }
-

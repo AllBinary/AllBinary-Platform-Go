@@ -46,24 +46,43 @@ type MovedMotionGesturesHandler struct {
     BasicEventHandler
 }
 
-var MovedMotionGesturesHandler_SINGLETON *MovedMotionGesturesHandler = NewMovedMotionGesturesHandler()
+var MovedMotionGesturesHandler_SINGLETON *MovedMotionGesturesHandler 
 
 
 func MovedMotionGesturesHandler_GetInstance() *MovedMotionGesturesHandler {
-        return MovedMotionGesturesHandler_SINGLETON
+MovedMotionGesturesHandler_EnsureInitialized()
+
+        return (*MovedMotionGesturesHandler_SINGLETON_Access())
 }
 
 
 func NewMovedMotionGesturesHandler() *MovedMotionGesturesHandler {
-    this := &MovedMotionGesturesHandler{}
-    this.BasicEventHandler = *NewBasicEventHandler()
+javaObject := new(MovedMotionGesturesHandler)
+ return JavaInit_NewMovedMotionGesturesHandler(javaObject, javaObject) }
+func JavaInit_NewMovedMotionGesturesHandler(this *MovedMotionGesturesHandler, javaSelf any) *MovedMotionGesturesHandler {
+MovedMotionGesturesHandler_EnsureInitialized()
+
+    
+    JavaInit_NewBasicEventHandler(&this.BasicEventHandler, javaSelf)
     return this
 }
 
 
 // throws Exception
 func (this *MovedMotionGesturesHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
+eventObject = JavaDesktopDynamic(eventObject)
+
         var baseMotionGestureEventListener BaseMotionGestureEventListener = func() BaseMotionGestureEventListener { value := any(eventListenerInterface); if value == nil { var zero BaseMotionGestureEventListener; return zero }; return value.(BaseMotionGestureEventListener) }(); _ = baseMotionGestureEventListener
         baseMotionGestureEventListener.OnMotionGestureEvent(func() *MotionGestureEvent { value := any(eventObject); if value == nil { var zero *MotionGestureEvent; return zero }; return value.(*MotionGestureEvent) }())
 }
 
+
+var MovedMotionGesturesHandler_classInit JavaClassInit
+func MovedMotionGesturesHandler_EnsureInitialized() {
+MovedMotionGesturesHandler_classInit.Ensure(func() {
+MovedMotionGesturesHandler_SINGLETON = NewMovedMotionGesturesHandler()
+})
+}
+func MovedMotionGesturesHandler_SINGLETON_Access() **MovedMotionGesturesHandler { MovedMotionGesturesHandler_EnsureInitialized(); return &MovedMotionGesturesHandler_SINGLETON }

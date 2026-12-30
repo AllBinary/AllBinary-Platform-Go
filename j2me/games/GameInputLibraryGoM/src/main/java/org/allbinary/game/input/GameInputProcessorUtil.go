@@ -47,7 +47,10 @@ type GameInputProcessorUtil struct {
 
 
 func NewGameInputProcessorUtil() *GameInputProcessorUtil {
-    this := &GameInputProcessorUtil{}
+javaObject := new(GameInputProcessorUtil)
+ return JavaInit_NewGameInputProcessorUtil(javaObject, javaObject) }
+func JavaInit_NewGameInputProcessorUtil(this *GameInputProcessorUtil, javaSelf any) *GameInputProcessorUtil {
+    
     return this
 }
 

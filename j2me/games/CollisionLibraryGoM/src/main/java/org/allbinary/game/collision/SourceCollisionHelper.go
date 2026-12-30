@@ -49,16 +49,24 @@ type SourceCollisionHelper struct {
 
 
 func NewSourceCollisionHelper(layerInterface IAllBinaryLayer) *SourceCollisionHelper {
-    this := &SourceCollisionHelper{}
-        this.CollisionHelper = *NewCollisionHelper(layerInterface)
+layerInterface = JavaDesktopDynamic(layerInterface)
+
+javaObject := new(SourceCollisionHelper)
+ return JavaInit_NewSourceCollisionHelper(javaObject, javaObject, layerInterface) }
+func JavaInit_NewSourceCollisionHelper(this *SourceCollisionHelper, javaSelf any, layerInterface IAllBinaryLayer) *SourceCollisionHelper {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
+    
+        JavaInit_NewCollisionHelper(&this.CollisionHelper, javaSelf, layerInterface)
     return this
 }
 
 
 func (this *SourceCollisionHelper) IsCollidable(layerInterface ICollidableCompositeLayer) bool {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         if this.SourceLayerInterface != layerInterface {
             return true
         }
         return false
 }
-

@@ -45,11 +45,26 @@ var _ = unicode.IsDigit
 type RectangleFactory struct {
 }
 
-var RectangleFactory_SINGLETON *Rectangle = NewRectangle(PointFactory_GetInstance().ZERO_ZERO, 0, 0)
-var RectangleFactory_ARRAY_OF_ARRAYS [][]*Rectangle = func() [][]*Rectangle { array := make([][]*Rectangle, 0); for index := range array { array[index] = make([]*Rectangle, 0) }; return array }()
+var RectangleFactory_SINGLETON *Rectangle 
+var RectangleFactory_ARRAY_OF_ARRAYS [][]*Rectangle 
 
 func NewRectangleFactory() *RectangleFactory {
-    this := &RectangleFactory{}
+javaObject := new(RectangleFactory)
+ return JavaInit_NewRectangleFactory(javaObject, javaObject) }
+func JavaInit_NewRectangleFactory(this *RectangleFactory, javaSelf any) *RectangleFactory {
+RectangleFactory_EnsureInitialized()
+
+    
     return this
 }
 
+
+var RectangleFactory_classInit JavaClassInit
+func RectangleFactory_EnsureInitialized() {
+RectangleFactory_classInit.Ensure(func() {
+RectangleFactory_SINGLETON = NewRectangle(PointFactory_GetInstance().ZERO_ZERO, 0, 0)
+RectangleFactory_ARRAY_OF_ARRAYS = func() [][]*Rectangle { array := make([][]*Rectangle, 0); for index := range array { array[index] = make([]*Rectangle, 0) }; return array }()
+})
+}
+func RectangleFactory_SINGLETON_Access() **Rectangle { RectangleFactory_EnsureInitialized(); return &RectangleFactory_SINGLETON }
+func RectangleFactory_ARRAY_OF_ARRAYS_Access() *[][]*Rectangle { RectangleFactory_EnsureInitialized(); return &RectangleFactory_ARRAY_OF_ARRAYS }

@@ -49,4 +49,3 @@ type DemoGameMidletEventListener interface {
     OnDemoGameMidletEvent(demoGameMidletEvent *DemoGameMidletEvent)
 }
 
-

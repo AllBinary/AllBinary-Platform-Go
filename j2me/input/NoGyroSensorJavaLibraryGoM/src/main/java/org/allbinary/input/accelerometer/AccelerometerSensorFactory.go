@@ -45,31 +45,47 @@ var _ = unicode.IsDigit
 type AccelerometerSensorFactory struct {
 }
 
-var AccelerometerSensorFactory_AllBinaryAccelerometerSensor IAllBinaryOrientationSensor = AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSOR
+var AccelerometerSensorFactory_AllBinaryAccelerometerSensor IAllBinaryOrientationSensor 
 
 func NewAccelerometerSensorFactory() *AccelerometerSensorFactory {
-    this := &AccelerometerSensorFactory{}
+javaObject := new(AccelerometerSensorFactory)
+ return JavaInit_NewAccelerometerSensorFactory(javaObject, javaObject) }
+func JavaInit_NewAccelerometerSensorFactory(this *AccelerometerSensorFactory, javaSelf any) *AccelerometerSensorFactory {
+AccelerometerSensorFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 // throws Exception
 func AccelerometerSensorFactory_Init() {
+AccelerometerSensorFactory_EnsureInitialized()
+
         var features *Features = Features_GetInstance(); _ = features
         var sensorFeatureFactory *SensorFeatureFactory = SensorFeatureFactory_GetInstance(); _ = sensorFeatureFactory
         if features.IsFeature(sensorFeatureFactory.ORIENTATION_SENSORS) {
-            panic(errors.New(fmt.Sprint("No Orientation Sensors")))
+            panic(errors.New(JavaDesktopString("No Orientation Sensors")))
         } else if features.IsFeature(sensorFeatureFactory.SIMULATED_ORIENTATION_SENSORS) {
-            panic(errors.New(fmt.Sprint("No Simulation Sensors")))
+            panic(errors.New(JavaDesktopString("No Simulation Sensors")))
         } else if features.IsFeature(sensorFeatureFactory.NO_ORIENTATION) {
-            AccelerometerSensorFactory_AllBinaryAccelerometerSensor = NewNoAccelerometerSensor()
+            (*AccelerometerSensorFactory_AllBinaryAccelerometerSensor_Access()) = NewNoAccelerometerSensor()
         } else {
-            panic(errors.New(fmt.Sprint("Not Such SensorFeature")))
+            panic(errors.New(JavaDesktopString("Not Such SensorFeature")))
         }
 }
 
 
 func AccelerometerSensorFactory_GetInstance() IAllBinaryOrientationSensor {
-        return AccelerometerSensorFactory_AllBinaryAccelerometerSensor
+AccelerometerSensorFactory_EnsureInitialized()
+
+        return (*AccelerometerSensorFactory_AllBinaryAccelerometerSensor_Access())
 }
 
+var AccelerometerSensorFactory_classInit JavaClassInit
+func AccelerometerSensorFactory_EnsureInitialized() {
+AccelerometerSensorFactory_classInit.Ensure(func() {
+AccelerometerSensorFactory_AllBinaryAccelerometerSensor = (*AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSOR_Access())
+})
+}
+func AccelerometerSensorFactory_AllBinaryAccelerometerSensor_Access() *IAllBinaryOrientationSensor { AccelerometerSensorFactory_EnsureInitialized(); return &AccelerometerSensorFactory_AllBinaryAccelerometerSensor }

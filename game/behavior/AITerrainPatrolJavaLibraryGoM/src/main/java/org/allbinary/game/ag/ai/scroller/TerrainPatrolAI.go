@@ -60,8 +60,19 @@ func (this *TerrainPatrolAI) initFields() {
 
 
 func NewTerrainPatrolAI(hashtable *ABHashtable[any, any], ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *TerrainPatrolAI {
-    this := &TerrainPatrolAI{}
-        this.PacePatrolAI = *NewPacePatrolAI(hashtable, ownerLayerInterface, gameInput)
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+javaObject := new(TerrainPatrolAI)
+ return JavaInit_NewTerrainPatrolAI(javaObject, javaObject, hashtable, ownerLayerInterface, gameInput) }
+func JavaInit_NewTerrainPatrolAI(this *TerrainPatrolAI, javaSelf any, hashtable *ABHashtable[any, any], ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *TerrainPatrolAI {
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+    
+        JavaInit_NewPacePatrolAI(&this.PacePatrolAI, javaSelf, hashtable, ownerLayerInterface, gameInput)
         this.initFields()
         TerrainEventHandler_GetInstance(ownerLayerInterface).AddListener(this.TerrainEventListener)
         this.TerrainEventListener.OnTerrainEvent(TerrainEventCircularStaticPool_GetInstance().GetNext(this.CLIFF))
@@ -83,7 +94,7 @@ func (this *TerrainPatrolAI) ChangeDirectionIfCliffReached() {
             var basicTerrainInfo *BasicTerrainInfo = terrainEvent.GetBasicTerrainInfo(); _ = basicTerrainInfo
             var angle IAngle = basicTerrainInfo.GetAngle(); _ = angle
             if angle == this.DOWN {
-                this.NextDirection()
+                JavaDesktopDynamic[IBasePatrolAI](this).NextDirection()
                 if !this.IsFollowLimitedByTerrain {
                     this.LogUtil.PutF("Following Limited", this, "onTerrainEvent")
                     this.IsFollowLimitedByTerrain = true
@@ -91,4 +102,3 @@ func (this *TerrainPatrolAI) ChangeDirectionIfCliffReached() {
             }
         }
 }
-

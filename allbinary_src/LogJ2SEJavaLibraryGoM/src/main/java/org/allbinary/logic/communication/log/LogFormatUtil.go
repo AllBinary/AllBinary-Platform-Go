@@ -59,7 +59,7 @@ type LogFormatUtil struct {
     NullUtil *NullUtil
 }
 
-var LogFormatUtil_Instance *LogFormatUtil = NewLogFormatUtil()
+var LogFormatUtil_Instance *LogFormatUtil 
 
 func (this *LogFormatUtil) initFields() {
     this.TimeStampUtil = TimeStampUtil_GetInstance()
@@ -79,12 +79,19 @@ func (this *LogFormatUtil) initFields() {
 
 
 func LogFormatUtil_GetInstance() *LogFormatUtil {
-        return LogFormatUtil_Instance
+LogFormatUtil_EnsureInitialized()
+
+        return (*LogFormatUtil_Instance_Access())
 }
 
 
 func NewLogFormatUtil() *LogFormatUtil {
-    this := &LogFormatUtil{}
+javaObject := new(LogFormatUtil)
+ return JavaInit_NewLogFormatUtil(javaObject, javaObject) }
+func JavaInit_NewLogFormatUtil(this *LogFormatUtil, javaSelf any) *LogFormatUtil {
+LogFormatUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -96,7 +103,7 @@ func (this *LogFormatUtil) Get(className string, functionName string, specialMes
         stringBuffer.Append(this.SPECIAL_MESSAGE)
         stringBuffer.Append(specialMessage)
         stringBuffer.Append(this.CommonSeps.NEW_LINE)
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 
@@ -105,7 +112,7 @@ func (this *LogFormatUtil) GetS(className string, functionName string, specialMe
         stringBuffer.Append(this.SPECIAL_MESSAGE)
         stringBuffer.Append(specialMessage)
         stringBuffer.Append(this.CommonSeps.NEW_LINE)
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 
@@ -125,7 +132,7 @@ func (this *LogFormatUtil) GetO(exception any) string {
         if exception != this.NullUtil.NULL_OBJECT {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             stringBuffer.Append(this.LOG_ERROR)
-            var exceptionAsString string = fmt.Sprint(exception); _ = exceptionAsString
+            var exceptionAsString string = JavaDesktopString(exception); _ = exceptionAsString
             stringBuffer.Append(exceptionAsString)
             stringBuffer.Append(this.STACK_TRACE)
             if exception != this.NullUtil.NULL_OBJECT {
@@ -133,10 +140,17 @@ func (this *LogFormatUtil) GetO(exception any) string {
             } else {
                 stringBuffer.Append(this.StringUtil.NULL_STRING)
             }
-            return fmt.Sprint(stringBuffer)
+            return JavaDesktopString(stringBuffer)
         } else {
             return StringUtil_GetInstance().EMPTY_STRING
         }
     panic("unreachable")
 }
 
+var LogFormatUtil_classInit JavaClassInit
+func LogFormatUtil_EnsureInitialized() {
+LogFormatUtil_classInit.Ensure(func() {
+LogFormatUtil_Instance = NewLogFormatUtil()
+})
+}
+func LogFormatUtil_Instance_Access() **LogFormatUtil { LogFormatUtil_EnsureInitialized(); return &LogFormatUtil_Instance }

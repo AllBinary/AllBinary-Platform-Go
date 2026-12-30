@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type CollidableBaseBehavior struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
     CommonStrings *CommonStrings
     LayerCollisionUtil *LayerCollisionUtil
@@ -80,7 +82,12 @@ func (this *CollidableBaseBehavior) initFields() {
 
 
 func NewCollidableBaseBehavior(collidable bool) *CollidableBaseBehavior {
-    this := &CollidableBaseBehavior{}
+javaObject := new(CollidableBaseBehavior)
+ return JavaInit_NewCollidableBaseBehavior(javaObject, javaObject, collidable) }
+func JavaInit_NewCollidableBaseBehavior(this *CollidableBaseBehavior, javaSelf any, collidable bool) *CollidableBaseBehavior {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         this.Collidable = collidable
     return this
@@ -102,37 +109,63 @@ func (this *CollidableBaseBehavior) SetCollidable(collidable bool) {
 
 
 func (this *CollidableBaseBehavior) IsCollidable(ownerLayer ICollidableCompositeLayer) bool {
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
         return this.Collidable
 }
 
 
 // throws Exception
 func (this *CollidableBaseBehavior) Collide(ownerLayer ICollidableCompositeLayer, allbinaryCollidableLayer ICollidableCompositeLayer) {
-        panic(errors.New(fmt.Sprint(fmt.Sprint(NewStringMaker().Append(this.CommonStrings.NOT_IMPLEMENTED).Append(CommonLabels_GetInstance().COLON_SEP).Append(Java_ClassName(reflect.TypeOf(this)))))))
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
+allbinaryCollidableLayer = JavaDesktopDynamic(allbinaryCollidableLayer)
+
+        panic(errors.New(JavaDesktopString(JavaDesktopString(NewStringMaker().Append(this.CommonStrings.NOT_IMPLEMENTED).Append(CommonLabels_GetInstance().COLON_SEP).Append(Java_ClassName(reflect.TypeOf(this)))))))
 }
 
 
 func (this *CollidableBaseBehavior) IsCollision(ownerLayer ICollidableCompositeLayer, collisionLayer ICollidableCompositeLayer) bool {
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
+collisionLayer = JavaDesktopDynamic(collisionLayer)
+
         return this.LayerCollisionUtil.IsCollision(ownerLayer, collisionLayer)
 }
 
 
 func (this *CollidableBaseBehavior) IsCollisionInterface(ownerLayer ICollidableCompositeLayer, collidableInterfaceCompositeInterface CollidableInterfaceCompositeInterface) bool {
+collidableInterfaceCompositeInterface = JavaDesktopDynamic(collidableInterfaceCompositeInterface)
+
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
         return this.LayerCollisionUtil.IsCollision(ownerLayer, func() IAllBinaryLayer { value := any(collidableInterfaceCompositeInterface); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }())
 }
 
 
 // throws Exception
 func (this *CollidableBaseBehavior) CollideInterface(ownerLayer ICollidableCompositeLayer, collidableInterfaceCompositeInterface CollidableInterfaceCompositeInterface) {
-        panic(errors.New(fmt.Sprint(this.CommonStrings.NOT_IMPLEMENTED)))
+collidableInterfaceCompositeInterface = JavaDesktopDynamic(collidableInterfaceCompositeInterface)
+
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
+        panic(errors.New(JavaDesktopString(this.CommonStrings.NOT_IMPLEMENTED)))
 }
 
 
 func (this *CollidableBaseBehavior) Paint(ownerLayer ICollidableCompositeLayer, graphics IGraphics) {
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
 
 func (this *CollidableBaseBehavior) GetCollisionTypeWith(layerInterface IAllBinaryLayer) *CollisionType {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         return CollisionTypeFactory_GetInstance().NONE
 }
 
+func (this *CollidableBaseBehavior) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *CollidableBaseBehavior) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

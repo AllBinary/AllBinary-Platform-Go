@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type HighScoresHelperBase struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
     HighScoresArrayP []IHighScores
 }
@@ -72,7 +74,12 @@ func (this *HighScoresHelperBase) initFields() {
 }
 
 func NewHighScoresHelperBase() *HighScoresHelperBase {
-    this := &HighScoresHelperBase{}
+javaObject := new(HighScoresHelperBase)
+ return JavaInit_NewHighScoresHelperBase(javaObject, javaObject) }
+func JavaInit_NewHighScoresHelperBase(this *HighScoresHelperBase, javaSelf any) *HighScoresHelperBase {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
     return this
 }
@@ -81,7 +88,7 @@ func NewHighScoresHelperBase() *HighScoresHelperBase {
 func (this *HighScoresHelperBase) SetHighScoresArray(highScoresArrayP []IHighScores) {
         if highScoresArrayP != nil {
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(commonStrings.START).Appendint(len(highScoresArrayP))), this, "setHighScoresArray")
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(commonStrings.START).Appendint(len(highScoresArrayP))), this, "setHighScoresArray")
         } else {
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
             this.LogUtil.PutF(commonStrings.START, this, "setHighScoresArray")
@@ -101,6 +108,8 @@ func (this *HighScoresHelperBase) IsAnyHighScores() bool {
 
 
 func (this *HighScoresHelperBase) SetSelectedHighScores(selectedHighScores IHighScores) {
+selectedHighScores = JavaDesktopDynamic(selectedHighScores)
+
 }
 
 
@@ -117,3 +126,5 @@ func (this *HighScoresHelperBase) GetHighScoresArray() []IHighScores {
 func (this *HighScoresHelperBase) SelectHighScores() {
 }
 
+func (this *HighScoresHelperBase) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *HighScoresHelperBase) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

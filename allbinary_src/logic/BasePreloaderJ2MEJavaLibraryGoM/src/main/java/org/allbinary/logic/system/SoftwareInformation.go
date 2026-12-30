@@ -57,11 +57,14 @@ func (this *SoftwareInformation) initFields() {
 
 
 func NewSoftwareInformation(name string, version string, shortName string) *SoftwareInformation {
-    this := &SoftwareInformation{}
+javaObject := new(SoftwareInformation)
+ return JavaInit_NewSoftwareInformation(javaObject, javaObject, name, version, shortName) }
+func JavaInit_NewSoftwareInformation(this *SoftwareInformation, javaSelf any, name string, version string, shortName string) *SoftwareInformation {
+    
     this.initFields()
         this.Name = name
         this.Version = version
-        this.ShortName = fmt.Sprint(NewStringMaker().Append(shortName).Append(KotlinUtil_GetShortName()))
+        this.ShortName = JavaDesktopString(NewStringMaker().Append(shortName).Append(KotlinUtil_GetShortName()))
     return this
 }
 
@@ -90,7 +93,7 @@ func (this *SoftwareInformation) ToString() string {
         stringBuffer.Append(CommonSeps_GetInstance().SPACE)
         stringBuffer.Append(VERSION)
         stringBuffer.Append(this.GetVersion())
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *SoftwareInformation) String() string {

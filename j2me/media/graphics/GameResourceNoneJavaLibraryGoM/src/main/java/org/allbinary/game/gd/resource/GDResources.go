@@ -47,7 +47,7 @@ type GDResources struct {
     CurrentLayoutRequiredTotal int
 }
 
-var GDResources_Instance *GDResources = NewGDResources()
+var GDResources_Instance *GDResources 
 
 func (this *GDResources) initFields() {
     this.ResourceStringArray = []string{}
@@ -55,13 +55,28 @@ func (this *GDResources) initFields() {
 }
 
 func NewGDResources() *GDResources {
-    this := &GDResources{}
+javaObject := new(GDResources)
+ return JavaInit_NewGDResources(javaObject, javaObject) }
+func JavaInit_NewGDResources(this *GDResources, javaSelf any) *GDResources {
+GDResources_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GDResources_GetInstance() *GDResources {
-        return GDResources_Instance
+GDResources_EnsureInitialized()
+
+        return (*GDResources_Instance_Access())
 }
 
+
+var GDResources_classInit JavaClassInit
+func GDResources_EnsureInitialized() {
+GDResources_classInit.Ensure(func() {
+GDResources_Instance = NewGDResources()
+})
+}
+func GDResources_Instance_Access() **GDResources { GDResources_EnsureInitialized(); return &GDResources_Instance }

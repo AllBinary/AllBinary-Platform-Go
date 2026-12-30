@@ -51,13 +51,16 @@ type GeographicMapCellHistoryProgress struct {
 
 func (this *GeographicMapCellHistoryProgress) initFields() {
     this.TotalVisitedArray = NullUtil_GetInstance().NULL_INT_ARRAY
-    this.GeographicMapCellHistoryArray = GeographicMapCellHistory_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY
+    this.GeographicMapCellHistoryArray = (*GeographicMapCellHistory_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY_Access())
 }
 
 
 func NewGeographicMapCellHistoryProgress(geographicMapCellHistoryArray []*GeographicMapCellHistory) *GeographicMapCellHistoryProgress {
-    this := &GeographicMapCellHistoryProgress{}
-    this.GeographicMapCellHistoryProgressBase = *NewGeographicMapCellHistoryProgressBase()
+javaObject := new(GeographicMapCellHistoryProgress)
+ return JavaInit_NewGeographicMapCellHistoryProgress(javaObject, javaObject, geographicMapCellHistoryArray) }
+func JavaInit_NewGeographicMapCellHistoryProgress(this *GeographicMapCellHistoryProgress, javaSelf any, geographicMapCellHistoryArray []*GeographicMapCellHistory) *GeographicMapCellHistoryProgress {
+    
+    JavaInit_NewGeographicMapCellHistoryProgressBase(&this.GeographicMapCellHistoryProgressBase, javaSelf)
     this.initFields()
         this.GeographicMapCellHistoryArray = geographicMapCellHistoryArray
         this.Init()
@@ -85,4 +88,3 @@ func (this *GeographicMapCellHistoryProgress) IsAnyProgress() bool {
         }
         return isProgressing
 }
-

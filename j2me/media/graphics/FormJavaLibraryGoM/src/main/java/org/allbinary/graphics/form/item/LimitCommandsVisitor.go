@@ -54,8 +54,11 @@ func (this *LimitCommandsVisitor) initFields() {
 
 
 func NewLimitCommandsVisitor() *LimitCommandsVisitor {
-    this := &LimitCommandsVisitor{}
-    this.Visitor = *NewVisitor()
+javaObject := new(LimitCommandsVisitor)
+ return JavaInit_NewLimitCommandsVisitor(javaObject, javaObject) }
+func JavaInit_NewLimitCommandsVisitor(this *LimitCommandsVisitor, javaSelf any) *LimitCommandsVisitor {
+    
+    JavaInit_NewVisitor(&this.Visitor, javaSelf)
     this.initFields()
         var displayInfo *DisplayInfoSingleton = DisplayInfoSingleton_GetInstance(); _ = displayInfo
         this.IsNotSmallDisplay = (displayInfo.IsPortrait() && displayInfo.GetLastHeight() > ScreenInfo_GetInstance().SMALL_WIDTH) || (!displayInfo.IsPortrait() && displayInfo.GetLastHeight() > ScreenInfo_GetInstance().SMALL_HEIGHT)

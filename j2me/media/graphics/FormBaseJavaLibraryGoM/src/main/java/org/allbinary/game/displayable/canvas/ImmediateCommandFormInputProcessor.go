@@ -56,8 +56,23 @@ func (this *ImmediateCommandFormInputProcessor) initFields() {
 
 
 func NewImmediateCommandFormInputProcessor(gameKeyEventList IBasicArrayList, playerInputId int, gameCommandCanvas IGameCommandCanvas, form IScrollSelectionForm) *ImmediateCommandFormInputProcessor {
-    this := &ImmediateCommandFormInputProcessor{}
-        this.CommandFormInputProcessor = *NewCommandFormInputProcessor(gameKeyEventList, playerInputId, gameCommandCanvas, form)
+gameKeyEventList = JavaDesktopDynamic(gameKeyEventList)
+
+gameCommandCanvas = JavaDesktopDynamic(gameCommandCanvas)
+
+form = JavaDesktopDynamic(form)
+
+javaObject := new(ImmediateCommandFormInputProcessor)
+ return JavaInit_NewImmediateCommandFormInputProcessor(javaObject, javaObject, gameKeyEventList, playerInputId, gameCommandCanvas, form) }
+func JavaInit_NewImmediateCommandFormInputProcessor(this *ImmediateCommandFormInputProcessor, javaSelf any, gameKeyEventList IBasicArrayList, playerInputId int, gameCommandCanvas IGameCommandCanvas, form IScrollSelectionForm) *ImmediateCommandFormInputProcessor {
+gameKeyEventList = JavaDesktopDynamic(gameKeyEventList)
+
+gameCommandCanvas = JavaDesktopDynamic(gameCommandCanvas)
+
+form = JavaDesktopDynamic(form)
+
+    
+        JavaInit_NewCommandFormInputProcessor(&this.CommandFormInputProcessor, javaSelf, gameKeyEventList, playerInputId, gameCommandCanvas, form)
         this.initFields()
         this.GameCommandCanvas = gameCommandCanvas
     return this

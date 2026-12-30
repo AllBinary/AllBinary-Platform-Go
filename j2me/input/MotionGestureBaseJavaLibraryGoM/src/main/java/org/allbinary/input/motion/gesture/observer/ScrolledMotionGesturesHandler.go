@@ -46,24 +46,43 @@ type ScrolledMotionGesturesHandler struct {
     BasicEventHandler
 }
 
-var ScrolledMotionGesturesHandler_SINGLETON *ScrolledMotionGesturesHandler = NewScrolledMotionGesturesHandler()
+var ScrolledMotionGesturesHandler_SINGLETON *ScrolledMotionGesturesHandler 
 
 
 func ScrolledMotionGesturesHandler_GetInstance() *ScrolledMotionGesturesHandler {
-        return ScrolledMotionGesturesHandler_SINGLETON
+ScrolledMotionGesturesHandler_EnsureInitialized()
+
+        return (*ScrolledMotionGesturesHandler_SINGLETON_Access())
 }
 
 
 func NewScrolledMotionGesturesHandler() *ScrolledMotionGesturesHandler {
-    this := &ScrolledMotionGesturesHandler{}
-    this.BasicEventHandler = *NewBasicEventHandler()
+javaObject := new(ScrolledMotionGesturesHandler)
+ return JavaInit_NewScrolledMotionGesturesHandler(javaObject, javaObject) }
+func JavaInit_NewScrolledMotionGesturesHandler(this *ScrolledMotionGesturesHandler, javaSelf any) *ScrolledMotionGesturesHandler {
+ScrolledMotionGesturesHandler_EnsureInitialized()
+
+    
+    JavaInit_NewBasicEventHandler(&this.BasicEventHandler, javaSelf)
     return this
 }
 
 
 // throws Exception
 func (this *ScrolledMotionGesturesHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
+eventObject = JavaDesktopDynamic(eventObject)
+
         var baseMotionGestureEventListener BaseMotionGestureEventListener = func() BaseMotionGestureEventListener { value := any(eventListenerInterface); if value == nil { var zero BaseMotionGestureEventListener; return zero }; return value.(BaseMotionGestureEventListener) }(); _ = baseMotionGestureEventListener
         baseMotionGestureEventListener.OnScrolledMotionGestureEvent(func() *MotionGestureEvent { value := any(eventObject); if value == nil { var zero *MotionGestureEvent; return zero }; return value.(*MotionGestureEvent) }())
 }
 
+
+var ScrolledMotionGesturesHandler_classInit JavaClassInit
+func ScrolledMotionGesturesHandler_EnsureInitialized() {
+ScrolledMotionGesturesHandler_classInit.Ensure(func() {
+ScrolledMotionGesturesHandler_SINGLETON = NewScrolledMotionGesturesHandler()
+})
+}
+func ScrolledMotionGesturesHandler_SINGLETON_Access() **ScrolledMotionGesturesHandler { ScrolledMotionGesturesHandler_EnsureInitialized(); return &ScrolledMotionGesturesHandler_SINGLETON }

@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type HighScoresCanvasInputProcessor struct {
+javaDesktopSelf any
+
     PlayerGameInput
     HighScoresCanvas *HighScoresCanvas
 }
@@ -71,8 +73,13 @@ func (this *HighScoresCanvasInputProcessor) initFields() {
 
 
 func NewHighScoresCanvasInputProcessor(highScoresCanvas *HighScoresCanvas) *HighScoresCanvasInputProcessor {
-    this := &HighScoresCanvasInputProcessor{}
-        this.PlayerGameInput = *NewPlayerGameInput(NewBasicArrayListD(), NewBasicArrayListD(), -1)
+javaObject := new(HighScoresCanvasInputProcessor)
+ return JavaInit_NewHighScoresCanvasInputProcessor(javaObject, javaObject, highScoresCanvas) }
+func JavaInit_NewHighScoresCanvasInputProcessor(this *HighScoresCanvasInputProcessor, javaSelf any, highScoresCanvas *HighScoresCanvas) *HighScoresCanvasInputProcessor {
+this.javaDesktopSelf = javaSelf
+
+    
+        JavaInit_NewPlayerGameInput(&this.PlayerGameInput, javaSelf, NewBasicArrayListD(), NewBasicArrayListD(), -1)
         this.initFields()
         this.HighScoresCanvas = highScoresCanvas
     return this
@@ -87,28 +94,33 @@ func (this *HighScoresCanvasInputProcessor) Close() {
 }
 
 
-// synchronized
 func (this *HighScoresCanvasInputProcessor) OnPressGameKeyEvent(gameKeyEvent *GameKeyEvent) {
-        this.PlayerGameInput.OnPressGameKeyEvent(gameKeyEvent)
-        this.Update()
+        { // synchronized (this.LockObject)
+            this.PlayerGameInput.OnPressGameKeyEvent(gameKeyEvent)
+            JavaDesktopDynamic[IGameInput](this).Update()
+        }
 }
 
 
-// synchronized
 func (this *HighScoresCanvasInputProcessor) OnDownGameKeyEvent(gameKeyEvent *GameKeyEvent) {
-        this.PlayerGameInput.OnDownGameKeyEvent(gameKeyEvent)
-        this.Update()
+        { // synchronized (this.LockObject)
+            this.PlayerGameInput.OnDownGameKeyEvent(gameKeyEvent)
+            JavaDesktopDynamic[IGameInput](this).Update()
+        }
 }
 
 
-// synchronized
 func (this *HighScoresCanvasInputProcessor) OnUpGameKeyEvent(gameKeyEvent *GameKeyEvent) {
-        this.PlayerGameInput.OnUpGameKeyEvent(gameKeyEvent)
-        this.Update()
+        { // synchronized (this.LockObject)
+            this.PlayerGameInput.OnUpGameKeyEvent(gameKeyEvent)
+            JavaDesktopDynamic[IGameInput](this).Update()
+        }
 }
 
 
 func (this *HighScoresCanvasInputProcessor) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
 
@@ -116,3 +128,5 @@ func (this *HighScoresCanvasInputProcessor) GetHighScoresCanvas() *HighScoresCan
         return this.HighScoresCanvas
 }
 
+func (this *HighScoresCanvasInputProcessor) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *HighScoresCanvasInputProcessor) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

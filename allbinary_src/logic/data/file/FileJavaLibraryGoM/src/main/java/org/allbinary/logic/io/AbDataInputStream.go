@@ -49,7 +49,10 @@ type AbDataInputStream struct {
 
 
 func NewAbDataInputStream(out IInputStream) *AbDataInputStream {
-    this := &AbDataInputStream{}
+javaObject := new(AbDataInputStream)
+ return JavaInit_NewAbDataInputStream(javaObject, javaObject, out) }
+func JavaInit_NewAbDataInputStream(this *AbDataInputStream, javaSelf any, out IInputStream) *AbDataInputStream {
+    
         this.DataInputStream = *NewDataInputStream(out)
     return this
 }

@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type SelectionHudPaintable struct {
+javaDesktopSelf any
+
     InitUpdatePaintable
     Y int
     PrimitiveLongUtil *PrimitiveLongUtil
@@ -110,16 +112,23 @@ func (this *SelectionHudPaintable) initFields() {
 
 
 func NewSelectionHudPaintable() *SelectionHudPaintable {
-    this := &SelectionHudPaintable{}
-    this.InitUpdatePaintable = *NewInitUpdatePaintable()
+javaObject := new(SelectionHudPaintable)
+ return JavaInit_NewSelectionHudPaintable(javaObject, javaObject) }
+func JavaInit_NewSelectionHudPaintable(this *SelectionHudPaintable, javaSelf any) *SelectionHudPaintable {
+this.javaDesktopSelf = javaSelf
+
+    
+    JavaInit_NewInitUpdatePaintable(&this.InitUpdatePaintable, javaSelf)
     this.initFields()
-        this.Update()
+        JavaDesktopDynamic[ISelectionHudPaintable](this).Update()
         this.PrimitiveLongUtil = PrimitiveLongUtil_CreatePowerOfTen(10000)
     return this
 }
 
 
 func (this *SelectionHudPaintable) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var commonButtons *CommonButtons = CommonButtons_GetInstance(); _ = commonButtons
         var font IFont = graphics.GetFont(); _ = font
         this.SetHeight(commonButtons.STANDARD_BUTTON_SIZE + font.GetHeight())
@@ -153,6 +162,8 @@ func (this *SelectionHudPaintable) GetPrimitiveLongUtil() *PrimitiveLongUtil {
 
 
 func (this *SelectionHudPaintable) SetAnimationInterface(animationInterface IAnimation) {
+animationInterface = JavaDesktopDynamic(animationInterface)
+
         this.AnimationInterface = animationInterface
 }
 
@@ -214,6 +225,8 @@ func (this *SelectionHudPaintable) GetX() int {
 
 
 func (this *SelectionHudPaintable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
         graphics.SetColor(this.BackgroundColor)
         graphics.DrawRect(this.GetX(), this.Y, this.GetWidth(), this.GetHeight())
@@ -221,3 +234,5 @@ func (this *SelectionHudPaintable) Paint(graphics IGraphics) {
         graphics.DrawString(this.GetName(), this.TextX, this.Y, 0)
 }
 
+func (this *SelectionHudPaintable) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *SelectionHudPaintable) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

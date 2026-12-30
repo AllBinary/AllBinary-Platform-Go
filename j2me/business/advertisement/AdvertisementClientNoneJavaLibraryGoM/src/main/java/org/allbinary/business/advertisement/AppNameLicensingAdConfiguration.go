@@ -35,8 +35,10 @@ type AppNameLicensingAdConfiguration struct {
 
 
 func NewAppNameLicensingAdConfiguration() *AppNameLicensingAdConfiguration {
-    this := &AppNameLicensingAdConfiguration{}
-        this.AdConfiguration = *NewAdConfiguration([]any{StringUtil_GetInstance().EMPTY_STRING, StringUtil_GetInstance().EMPTY_STRING, StringUtil_GetInstance().EMPTY_STRING})
+javaObject := new(AppNameLicensingAdConfiguration)
+ return JavaInit_NewAppNameLicensingAdConfiguration(javaObject, javaObject) }
+func JavaInit_NewAppNameLicensingAdConfiguration(this *AppNameLicensingAdConfiguration, javaSelf any) *AppNameLicensingAdConfiguration {
+    
+        JavaInit_NewAdConfiguration(&this.AdConfiguration, javaSelf, []any{StringUtil_GetInstance().EMPTY_STRING, StringUtil_GetInstance().EMPTY_STRING, StringUtil_GetInstance().EMPTY_STRING})
     return this
 }
-

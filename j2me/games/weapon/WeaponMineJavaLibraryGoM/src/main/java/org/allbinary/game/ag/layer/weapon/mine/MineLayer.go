@@ -57,15 +57,22 @@ func (this *MineLayer) initFields() {
 
 
 func NewMineLayer(viewPosition IViewPositionBase) *MineLayer {
-    this := &MineLayer{}
-        this.SimpleWeaponLayer = *NewSimpleWeaponLayer(MineLayer_NAME, RemoteInfo_REMOTE_INFO, -1, NoMovementFactory_GetInstance().GetMovmentInstance(), FeaturedAnimationInterfaceFactoryInterfaceFactory_GetInstance().Get(MineWeaponResources_GetInstance().RESOURCE).GetInstance(0), SimpleWeaponLayer_CreateDestroyed(), NewRectangle(PointFactory_GetInstance().ZERO_ZERO, 10, 10), viewPosition)
+viewPosition = JavaDesktopDynamic(viewPosition)
+
+javaObject := new(MineLayer)
+ return JavaInit_NewMineLayer(javaObject, javaObject, viewPosition) }
+func JavaInit_NewMineLayer(this *MineLayer, javaSelf any, viewPosition IViewPositionBase) *MineLayer {
+viewPosition = JavaDesktopDynamic(viewPosition)
+
+    
+        JavaInit_NewSimpleWeaponLayer(&this.SimpleWeaponLayer, javaSelf, MineLayer_NAME, (*RemoteInfo_REMOTE_INFO_Access()), -1, NoMovementFactory_GetInstance().GetMovmentInstance(), FeaturedAnimationInterfaceFactoryInterfaceFactory_GetInstance().Get(MineWeaponResources_GetInstance().RESOURCE).GetInstance(0), SimpleWeaponLayer_CreateDestroyed(), NewRectangle(PointFactory_GetInstance().ZERO_ZERO, 10, 10), viewPosition)
         this.initFields()
     return this
 }
 
 
 func (this *MineLayer) InitXYZ(x int, y int, z int) {
-        this.SetPosition(x + 5, y + 5, z)
+        JavaDesktopDynamic[IAllBinaryLayer](this).SetPosition(x + 5, y + 5, z)
         this.ViewPositionEventHandler.AddListener(func() IAllBinaryLayer { value := any(this); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }())
         SecondaryPlayerQueueFactory_GetInstance().Add(DropWeaponSound_GetInstance())
 }
@@ -88,4 +95,3 @@ func (this *MineLayer) SetDestroyed(destroyed bool) {
             this.ViewPositionEventHandler.RemoveListener(this)
         }
 }
-

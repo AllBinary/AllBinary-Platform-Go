@@ -70,7 +70,10 @@ func (this *CountedLayersHudPaintable) initFields() {
 
 
 func NewCountedLayersHudPaintable(partInterfaceArray []PartInterface, dropSize int, startIndex int, countedTotalStringColor int, countedPartsBorder int) *CountedLayersHudPaintable {
-    this := &CountedLayersHudPaintable{}
+javaObject := new(CountedLayersHudPaintable)
+ return JavaInit_NewCountedLayersHudPaintable(javaObject, javaObject, partInterfaceArray, dropSize, startIndex, countedTotalStringColor, countedPartsBorder) }
+func JavaInit_NewCountedLayersHudPaintable(this *CountedLayersHudPaintable, javaSelf any, partInterfaceArray []PartInterface, dropSize int, startIndex int, countedTotalStringColor int, countedPartsBorder int) *CountedLayersHudPaintable {
+    
     this.initFields()
         this.PartInterfaceArray = partInterfaceArray
         this.StartIndex = startIndex
@@ -82,6 +85,8 @@ func NewCountedLayersHudPaintable(partInterfaceArray []PartInterface, dropSize i
 
 
 func (this *CountedLayersHudPaintable) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var font IFont = graphics.GetFont(); _ = font
         this.Height = font.GetHeight()
         if this.DropSize > font.GetHeight() {
@@ -96,6 +101,8 @@ func (this *CountedLayersHudPaintable) UpdateMeasurement(graphics IGraphics) {
 
 
 func (this *CountedLayersHudPaintable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
         var lastWidth int = this.DisplayInfoSingleton.GetLastWidth(); _ = lastWidth
         var widthEdge int = lastWidth - this.DropSize; _ = widthEdge
@@ -129,5 +136,6 @@ func (this *CountedLayersHudPaintable) Paint(graphics IGraphics) {
 
 
 func (this *CountedLayersHudPaintable) PaintThreed(graphics IGraphics) {
-}
+graphics = JavaDesktopDynamic(graphics)
 
+}

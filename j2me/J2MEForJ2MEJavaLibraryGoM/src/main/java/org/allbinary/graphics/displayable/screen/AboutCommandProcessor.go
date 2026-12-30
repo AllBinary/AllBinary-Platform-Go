@@ -45,20 +45,41 @@ var _ = unicode.IsDigit
 type AboutCommandProcessor struct {
 }
 
-var AboutCommandProcessor_Instance *AboutCommandProcessor = NewAboutCommandProcessor()
+var AboutCommandProcessor_Instance *AboutCommandProcessor 
 
 func NewAboutCommandProcessor() *AboutCommandProcessor {
-    this := &AboutCommandProcessor{}
+javaObject := new(AboutCommandProcessor)
+ return JavaInit_NewAboutCommandProcessor(javaObject, javaObject) }
+func JavaInit_NewAboutCommandProcessor(this *AboutCommandProcessor, javaSelf any) *AboutCommandProcessor {
+AboutCommandProcessor_EnsureInitialized()
+
+    
     return this
 }
 
 
 func AboutCommandProcessor_GetInstance() *AboutCommandProcessor {
-        return AboutCommandProcessor_Instance
+AboutCommandProcessor_EnsureInitialized()
+
+        return (*AboutCommandProcessor_Instance_Access())
 }
 
 
 func (this *AboutCommandProcessor) Process(midletCommandListener CommandListener, command ICommand, canvas ICanvas) {
+midletCommandListener = JavaDesktopDynamic(midletCommandListener)
+
+command = JavaDesktopDynamic(command)
+
+canvas = JavaDesktopDynamic(canvas)
+
         midletCommandListener.CommandAction(command, canvas)
 }
 
+
+var AboutCommandProcessor_classInit JavaClassInit
+func AboutCommandProcessor_EnsureInitialized() {
+AboutCommandProcessor_classInit.Ensure(func() {
+AboutCommandProcessor_Instance = NewAboutCommandProcessor()
+})
+}
+func AboutCommandProcessor_Instance_Access() **AboutCommandProcessor { AboutCommandProcessor_EnsureInitialized(); return &AboutCommandProcessor_Instance }

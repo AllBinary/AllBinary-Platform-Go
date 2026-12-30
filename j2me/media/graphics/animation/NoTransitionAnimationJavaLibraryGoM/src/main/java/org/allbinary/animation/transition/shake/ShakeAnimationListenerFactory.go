@@ -47,7 +47,10 @@ type ShakeAnimationListenerFactory struct {
 
 
 func NewShakeAnimationListenerFactory() *ShakeAnimationListenerFactory {
-    this := &ShakeAnimationListenerFactory{}
+javaObject := new(ShakeAnimationListenerFactory)
+ return JavaInit_NewShakeAnimationListenerFactory(javaObject, javaObject) }
+func JavaInit_NewShakeAnimationListenerFactory(this *ShakeAnimationListenerFactory, javaSelf any) *ShakeAnimationListenerFactory {
+    
     return this
 }
 
@@ -55,4 +58,3 @@ func NewShakeAnimationListenerFactory() *ShakeAnimationListenerFactory {
 func ShakeAnimationListenerFactory_GetInstance() IShakeAnimationListener {
         return NewNoShakeAnimationListener()
 }
-

@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BasicWeaponPart struct {
+javaDesktopSelf any
+
     AnimationInterface IAnimation
     OwnerLayerInterface IAllBinaryLayer
     WeaponProperties *WeaponProperties
@@ -72,24 +74,51 @@ func (this *BasicWeaponPart) BasicWeaponPart_() *BasicWeaponPart {
     return this
 }
 
-var BasicWeaponPart_NULL_BASIC_WEAPON_PART IBasicWeaponPart = BasicWeaponPart_CreateBasicWeaponPart(NullAnimationFactory_GetFactoryInstance().GetInstance(0))
+var BasicWeaponPart_NULL_BASIC_WEAPON_PART IBasicWeaponPart 
 
 func (this *BasicWeaponPart) initFields() {
     this.AnimationInterface = NullAnimationFactory_GetFactoryInstance().GetInstance(0)
-    this.OwnerLayerInterface = AllBinaryLayer_NULL_ALLBINARY_LAYER
-    this.WeaponProperties = WeaponProperties_NULL_WEAPON_PROPERTIES
+    this.OwnerLayerInterface = (*AllBinaryLayer_NULL_ALLBINARY_LAYER_Access())
+    this.WeaponProperties = (*WeaponProperties_NULL_WEAPON_PROPERTIES_Access())
     this.ScoreableInterface = NoScoreable_GetInstance()
-    this.RelativeRelationship = RelativeRelationship_NULL_RELATIVE_RELATIONSHIP
+    this.RelativeRelationship = (*RelativeRelationship_NULL_RELATIVE_RELATIONSHIP_Access())
 }
 
 
 func BasicWeaponPart_CreateBasicWeaponPart(animationInterface IAnimation) IBasicWeaponPart {
-        return NewBasicWeaponPart(animationInterface, AllBinaryLayer_NULL_ALLBINARY_LAYER, WeaponProperties_NULL_WEAPON_PROPERTIES, NoScoreable_GetInstance(), RelativeRelationship_NULL_RELATIVE_RELATIONSHIP)
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+BasicWeaponPart_EnsureInitialized()
+
+        return NewBasicWeaponPart(animationInterface, (*AllBinaryLayer_NULL_ALLBINARY_LAYER_Access()), (*WeaponProperties_NULL_WEAPON_PROPERTIES_Access()), NoScoreable_GetInstance(), (*RelativeRelationship_NULL_RELATIVE_RELATIONSHIP_Access()))
 }
 
 
 func NewBasicWeaponPart(animationInterface IAnimation, sourceLayerInterface IAllBinaryLayer, weaponProperties *WeaponProperties, scoreableInterface ScoreableInterface, relativeRelationship IRelativeRelationship) *BasicWeaponPart {
-    this := &BasicWeaponPart{}
+scoreableInterface = JavaDesktopDynamic(scoreableInterface)
+
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+sourceLayerInterface = JavaDesktopDynamic(sourceLayerInterface)
+
+relativeRelationship = JavaDesktopDynamic(relativeRelationship)
+
+javaObject := new(BasicWeaponPart)
+ return JavaInit_NewBasicWeaponPart(javaObject, javaObject, animationInterface, sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship) }
+func JavaInit_NewBasicWeaponPart(this *BasicWeaponPart, javaSelf any, animationInterface IAnimation, sourceLayerInterface IAllBinaryLayer, weaponProperties *WeaponProperties, scoreableInterface ScoreableInterface, relativeRelationship IRelativeRelationship) *BasicWeaponPart {
+scoreableInterface = JavaDesktopDynamic(scoreableInterface)
+
+this.javaDesktopSelf = javaSelf
+
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+sourceLayerInterface = JavaDesktopDynamic(sourceLayerInterface)
+
+relativeRelationship = JavaDesktopDynamic(relativeRelationship)
+
+BasicWeaponPart_EnsureInitialized()
+
+    
     this.initFields()
         this.Init(sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship)
         this.SetAnimationInterface(animationInterface)
@@ -98,6 +127,12 @@ func NewBasicWeaponPart(animationInterface IAnimation, sourceLayerInterface IAll
 
 
 func (this *BasicWeaponPart) Init(sourceLayerInterface IAllBinaryLayer, weaponProperties *WeaponProperties, scoreableInterface ScoreableInterface, relativeRelationship IRelativeRelationship) {
+scoreableInterface = JavaDesktopDynamic(scoreableInterface)
+
+sourceLayerInterface = JavaDesktopDynamic(sourceLayerInterface)
+
+relativeRelationship = JavaDesktopDynamic(relativeRelationship)
+
         this.SetOwnerLayerInterface(sourceLayerInterface)
         this.SetWeaponProperties(weaponProperties)
         this.ScoreableInterface = scoreableInterface
@@ -107,13 +142,19 @@ func (this *BasicWeaponPart) Init(sourceLayerInterface IAllBinaryLayer, weaponPr
 
 // throws Exception
 func (this *BasicWeaponPart) Process(allbinaryLayerManager IAllBinaryLayerManager, angle int16, otherAngle int16) {
-        this.ProcessScore(allbinaryLayerManager, angle, otherAngle, this.GetWeaponProperties(), this.ScoreableInterface)
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
+        JavaDesktopDynamic[IBasicWeaponPart](this).ProcessScore(allbinaryLayerManager, angle, otherAngle, this.GetWeaponProperties(), this.ScoreableInterface)
 }
 
 
 // throws Exception
 func (this *BasicWeaponPart) ProcessScore(allbinaryLayerManager IAllBinaryLayerManager, angle int16, otherAngle int16, weaponProperties *WeaponProperties, scoreableInterface ScoreableInterface) {
-        panic(errors.New(fmt.Sprint(CommonStrings_GetInstance().NOT_IMPLEMENTED)))
+scoreableInterface = JavaDesktopDynamic(scoreableInterface)
+
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
+        panic(errors.New(JavaDesktopString(CommonStrings_GetInstance().NOT_IMPLEMENTED)))
 }
 
 
@@ -123,6 +164,8 @@ func (this *BasicWeaponPart) GetOwnerLayerInterface() IAllBinaryLayer {
 
 
 func (this *BasicWeaponPart) SetOwnerLayerInterface(ownerLayerInterface IAllBinaryLayer) {
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
         this.OwnerLayerInterface = ownerLayerInterface
 }
 
@@ -133,11 +176,15 @@ func (this *BasicWeaponPart) GetAnimationInterface() IAnimation {
 
 
 func (this *BasicWeaponPart) SetAnimationInterface(animationInterface IAnimation) {
+animationInterface = JavaDesktopDynamic(animationInterface)
+
         this.AnimationInterface = animationInterface
 }
 
 
 func (this *BasicWeaponPart) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var viewPosition IViewPositionBase = this.GetOwnerLayerInterface().GetViewPosition(); _ = viewPosition
         var viewX int = viewPosition.GetX(); _ = viewX
         var viewY int = viewPosition.GetY(); _ = viewY
@@ -146,6 +193,8 @@ func (this *BasicWeaponPart) Paint(graphics IGraphics) {
 
 
 func (this *BasicWeaponPart) PaintThreed(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
 
@@ -158,3 +207,13 @@ func (this *BasicWeaponPart) SetWeaponProperties(weaponProperties *WeaponPropert
         this.WeaponProperties = weaponProperties
 }
 
+var BasicWeaponPart_classInit JavaClassInit
+func BasicWeaponPart_EnsureInitialized() {
+BasicWeaponPart_classInit.Ensure(func() {
+BasicWeaponPart_NULL_BASIC_WEAPON_PART = BasicWeaponPart_CreateBasicWeaponPart(NullAnimationFactory_GetFactoryInstance().GetInstance(0))
+})
+}
+func BasicWeaponPart_NULL_BASIC_WEAPON_PART_Access() *IBasicWeaponPart { BasicWeaponPart_EnsureInitialized(); return &BasicWeaponPart_NULL_BASIC_WEAPON_PART }
+
+func (this *BasicWeaponPart) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BasicWeaponPart) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

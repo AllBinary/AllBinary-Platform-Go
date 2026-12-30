@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type Visitor struct {
+javaDesktopSelf any
+
     NullUtil *NullUtil
 }
 
@@ -58,14 +60,21 @@ func (this *Visitor) Visitor_() *Visitor {
     return this
 }
 
-var Visitor_Instance IVisitor = NewVisitor()
+var Visitor_Instance IVisitor 
 
 func (this *Visitor) initFields() {
     this.NullUtil = NullUtil_GetInstance()
 }
 
 func NewVisitor() *Visitor {
-    this := &Visitor{}
+javaObject := new(Visitor)
+ return JavaInit_NewVisitor(javaObject, javaObject) }
+func JavaInit_NewVisitor(this *Visitor, javaSelf any) *Visitor {
+this.javaDesktopSelf = javaSelf
+
+Visitor_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -77,6 +86,18 @@ func (this *Visitor) Visit(anyType any) any {
 
 
 func Visitor_GetInstance() IVisitor {
-        return Visitor_Instance
+Visitor_EnsureInitialized()
+
+        return (*Visitor_Instance_Access())
 }
 
+var Visitor_classInit JavaClassInit
+func Visitor_EnsureInitialized() {
+Visitor_classInit.Ensure(func() {
+Visitor_Instance = NewVisitor()
+})
+}
+func Visitor_Instance_Access() *IVisitor { Visitor_EnsureInitialized(); return &Visitor_Instance }
+
+func (this *Visitor) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *Visitor) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

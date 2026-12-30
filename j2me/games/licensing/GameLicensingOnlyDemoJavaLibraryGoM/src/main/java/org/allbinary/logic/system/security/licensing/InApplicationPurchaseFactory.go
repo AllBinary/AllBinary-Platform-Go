@@ -37,16 +37,23 @@ var _ = unicode.IsDigit
 type InApplicationPurchaseFactory struct {
 }
 
-var InApplicationPurchaseFactory_Instance *InApplicationPurchaseFactory = NewInApplicationPurchaseFactory()
+var InApplicationPurchaseFactory_Instance *InApplicationPurchaseFactory 
 
 
 func InApplicationPurchaseFactory_GetInstance() *InApplicationPurchaseFactory {
-        return InApplicationPurchaseFactory_Instance
+InApplicationPurchaseFactory_EnsureInitialized()
+
+        return (*InApplicationPurchaseFactory_Instance_Access())
 }
 
 
 func NewInApplicationPurchaseFactory() *InApplicationPurchaseFactory {
-    this := &InApplicationPurchaseFactory{}
+javaObject := new(InApplicationPurchaseFactory)
+ return JavaInit_NewInApplicationPurchaseFactory(javaObject, javaObject) }
+func JavaInit_NewInApplicationPurchaseFactory(this *InApplicationPurchaseFactory, javaSelf any) *InApplicationPurchaseFactory {
+InApplicationPurchaseFactory_EnsureInitialized()
+
+    
     return this
 }
 
@@ -101,3 +108,10 @@ func (this *InApplicationPurchaseFactory) IsEnabled() bool {
         return false
 }
 
+var InApplicationPurchaseFactory_classInit JavaClassInit
+func InApplicationPurchaseFactory_EnsureInitialized() {
+InApplicationPurchaseFactory_classInit.Ensure(func() {
+InApplicationPurchaseFactory_Instance = NewInApplicationPurchaseFactory()
+})
+}
+func InApplicationPurchaseFactory_Instance_Access() **InApplicationPurchaseFactory { InApplicationPurchaseFactory_EnsureInitialized(); return &InApplicationPurchaseFactory_Instance }

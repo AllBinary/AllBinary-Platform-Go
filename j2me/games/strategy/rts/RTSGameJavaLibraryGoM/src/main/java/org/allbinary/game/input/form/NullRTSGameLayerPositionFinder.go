@@ -47,22 +47,38 @@ type NullRTSGameLayerPositionFinder struct {
 
 // Implements LayerPositionFinderInterface
 
-var NullRTSGameLayerPositionFinder_Instance *NullRTSGameLayerPositionFinder = NewNullRTSGameLayerPositionFinder()
+var NullRTSGameLayerPositionFinder_Instance *NullRTSGameLayerPositionFinder 
 
 
 func NullRTSGameLayerPositionFinder_GetInstance() *NullRTSGameLayerPositionFinder {
-        return NullRTSGameLayerPositionFinder_Instance
+NullRTSGameLayerPositionFinder_EnsureInitialized()
+
+        return (*NullRTSGameLayerPositionFinder_Instance_Access())
 }
 
 
 func NewNullRTSGameLayerPositionFinder() *NullRTSGameLayerPositionFinder {
-    this := &NullRTSGameLayerPositionFinder{}
+javaObject := new(NullRTSGameLayerPositionFinder)
+ return JavaInit_NewNullRTSGameLayerPositionFinder(javaObject, javaObject) }
+func JavaInit_NewNullRTSGameLayerPositionFinder(this *NullRTSGameLayerPositionFinder, javaSelf any) *NullRTSGameLayerPositionFinder {
+NullRTSGameLayerPositionFinder_EnsureInitialized()
+
+    
     return this
 }
 
 
 func (this *NullRTSGameLayerPositionFinder) GetLayerInterface(geographicMapCellPosition IGeographicMapCellPosition) IAllBinaryLayer {
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
         var layerInterface IAllBinaryLayer = DropCellPositionHistory_GetInstance().GetLayerInterface(geographicMapCellPosition); _ = layerInterface
         return layerInterface
 }
 
+var NullRTSGameLayerPositionFinder_classInit JavaClassInit
+func NullRTSGameLayerPositionFinder_EnsureInitialized() {
+NullRTSGameLayerPositionFinder_classInit.Ensure(func() {
+NullRTSGameLayerPositionFinder_Instance = NewNullRTSGameLayerPositionFinder()
+})
+}
+func NullRTSGameLayerPositionFinder_Instance_Access() **NullRTSGameLayerPositionFinder { NullRTSGameLayerPositionFinder_EnsureInitialized(); return &NullRTSGameLayerPositionFinder_Instance }

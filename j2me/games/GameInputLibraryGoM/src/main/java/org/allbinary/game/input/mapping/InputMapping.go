@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type InputMapping struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
     CommonStrings *CommonStrings
     Hashtable *ABHashtable[any, any]
@@ -78,7 +80,12 @@ func (this *InputMapping) initFields() {
 
 
 func NewInputMapping() *InputMapping {
-    this := &InputMapping{}
+javaObject := new(InputMapping)
+ return JavaInit_NewInputMapping(javaObject, javaObject) }
+func JavaInit_NewInputMapping(this *InputMapping, javaSelf any) *InputMapping {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
     return this
 }
@@ -106,13 +113,17 @@ func (this *InputMapping) RemoveAll() {
 
 
 func (this *InputMapping) Remove(input IInput, mappedToInput IInput) {
+input = JavaDesktopDynamic(input)
+
+mappedToInput = JavaDesktopDynamic(mappedToInput)
+
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         var stringUtil *StringUtil = StringUtil_GetInstance(); _ = stringUtil
         stringBuffer.Append(CommonLabels_GetInstance().START_LABEL)
         stringBuffer.Append(stringUtil.ToString(input))
         stringBuffer.Append(" == ")
         stringBuffer.Append(stringUtil.ToString(mappedToInput))
-        this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "InputMapping::remove")
+        this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, "InputMapping::remove")
         var list IBasicArrayList = this.GetMappedInput(input); _ = list
         if list.Contains(mappedToInput) {
             list.Remove(mappedToInput)
@@ -122,25 +133,29 @@ func (this *InputMapping) Remove(input IInput, mappedToInput IInput) {
             stringBuffer.Append(stringUtil.ToString(input))
             stringBuffer.Append(" == ")
             stringBuffer.Append(stringUtil.ToString(mappedToInput))
-            this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "InputMapping::remove")
+            this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, "InputMapping::remove")
         } else {
             stringBuffer.Delete(0, stringBuffer.Length())
             stringBuffer.Append("Not Deleted: ")
             stringBuffer.Append(stringUtil.ToString(input))
             stringBuffer.Append(" == ")
             stringBuffer.Append(stringUtil.ToString(mappedToInput))
-            this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "InputMapping::remove")
+            this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, "InputMapping::remove")
         }
 }
 
 
 // throws Exception
 func (this *InputMapping) AddMapping(inputToGameKeyMapping *InputToGameKeyMapping) {
-        panic(errors.New(fmt.Sprint(this.CommonStrings.NOT_IMPLEMENTED)))
+        panic(errors.New(JavaDesktopString(this.CommonStrings.NOT_IMPLEMENTED)))
 }
 
 
 func (this *InputMapping) Add(input IInput, mappedToInput IInput) {
+input = JavaDesktopDynamic(input)
+
+mappedToInput = JavaDesktopDynamic(mappedToInput)
+
         var list IBasicArrayList = this.GetMappedInput(input); _ = list
         if !list.Contains(mappedToInput) {
             list.Add(mappedToInput)
@@ -150,11 +165,15 @@ func (this *InputMapping) Add(input IInput, mappedToInput IInput) {
 
 
 func (this *InputMapping) IsMapped(input IInput) bool {
+input = JavaDesktopDynamic(input)
+
         return this.MappedList.Contains(input)
 }
 
 
 func (this *InputMapping) GetMappedInput(id IInput) IBasicArrayList {
+id = JavaDesktopDynamic(id)
+
         var mappingInputCanBeNullList any = this.Hashtable.Get(id); _ = mappingInputCanBeNullList
         if mappingInputCanBeNullList == nil {
             var list IBasicArrayList = NewBasicArrayListD(); _ = list
@@ -169,3 +188,6 @@ func (this *InputMapping) GetHashtable() *ABHashtable[any, any] {
         return this.Hashtable
 }
 
+
+func (this *InputMapping) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *InputMapping) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

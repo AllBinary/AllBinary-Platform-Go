@@ -59,19 +59,30 @@ func (this *OpenGLESDeviceImageTranslate) initFields() {
 }
 
 func NewOpenGLESDeviceImageTranslate() *OpenGLESDeviceImageTranslate {
-    this := &OpenGLESDeviceImageTranslate{}
-    this.OpenGLESImageTranslate = *NewOpenGLESImageTranslate()
+javaObject := new(OpenGLESDeviceImageTranslate)
+ return JavaInit_NewOpenGLESDeviceImageTranslate(javaObject, javaObject) }
+func JavaInit_NewOpenGLESDeviceImageTranslate(this *OpenGLESDeviceImageTranslate, javaSelf any) *OpenGLESDeviceImageTranslate {
+    
+    JavaInit_NewOpenGLESImageTranslate(&this.OpenGLESImageTranslate, javaSelf)
     this.initFields()
     return this
 }
 
 
 func (this *OpenGLESDeviceImageTranslate) Translate(gl GL10, openGLESImage IOpenGLESImage, x float32, y float32) {
+gl = JavaDesktopDynamic(gl)
+
+openGLESImage = JavaDesktopDynamic(openGLESImage)
+
         openGLESImage.OpenGLESImage_().ImageProcessor.Translate(gl, this.TranslateX + (openGLESImage.OpenGLESImage_().OpenGLESImageProperties.ScaleX * x), this.TranslateY + (openGLESImage.OpenGLESImage_().OpenGLESImageProperties.ScaleY * y))
 }
 
 
 func (this *OpenGLESDeviceImageTranslate) Translate2(gl GL10, openGLESImage IOpenGLESImage) {
+gl = JavaDesktopDynamic(gl)
+
+openGLESImage = JavaDesktopDynamic(openGLESImage)
+
         openGLESImage.OpenGLESImage_().ImageProcessor.Translate(gl, this.TranslateX2, this.TranslateY2)
 }
 

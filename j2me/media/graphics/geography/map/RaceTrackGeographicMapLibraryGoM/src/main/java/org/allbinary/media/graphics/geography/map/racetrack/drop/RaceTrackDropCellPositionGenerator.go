@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type RaceTrackDropCellPositionGenerator struct {
+javaDesktopSelf any
+
     BaseDropCellPositionGenerator
     List IBasicArrayList
     TimeDelayHelper ITimeDelayHelper
@@ -72,15 +74,20 @@ func (this *RaceTrackDropCellPositionGenerator) initFields() {
     this.List = NewBasicArrayListD()
     
     this.STRAIGHTAWAY = 4
-    this.RaceTrackGeographicMap = NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAP
+    this.RaceTrackGeographicMap = (*NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAP_Access())
     this.RaceTrackGeographicMapCellTypeFactory = GeographicMapCellTypeFactory_GetInstance()
     this.BasicArrayListUtil = BasicArrayListUtil_GetInstance()
 }
 
 
 func NewRaceTrackDropCellPositionGenerator() *RaceTrackDropCellPositionGenerator {
-    this := &RaceTrackDropCellPositionGenerator{}
-    this.BaseDropCellPositionGenerator = *NewBaseDropCellPositionGenerator()
+javaObject := new(RaceTrackDropCellPositionGenerator)
+ return JavaInit_NewRaceTrackDropCellPositionGenerator(javaObject, javaObject) }
+func JavaInit_NewRaceTrackDropCellPositionGenerator(this *RaceTrackDropCellPositionGenerator, javaSelf any) *RaceTrackDropCellPositionGenerator {
+this.javaDesktopSelf = javaSelf
+
+    
+    JavaInit_NewBaseDropCellPositionGenerator(&this.BaseDropCellPositionGenerator, javaSelf)
     this.initFields()
         this.TimeDelayHelper = NewTimeDelayHelper(10000)
     return this
@@ -94,6 +101,8 @@ func (this *RaceTrackDropCellPositionGenerator) Init() {
 
 // throws Exception
 func (this *RaceTrackDropCellPositionGenerator) IsDropAllowedAt(geographicMapCellPosition IGeographicMapCellPosition) bool {
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
         var raceTrackGeographicMapCellType *RaceTrackGeographicMapCellType = func() *RaceTrackGeographicMapCellType { value := any(this.RaceTrackGeographicMap.GetCellTypeAt(geographicMapCellPosition)); if value == nil { var zero *RaceTrackGeographicMapCellType; return zero }; return value.(*RaceTrackGeographicMapCellType) }(); _ = raceTrackGeographicMapCellType
         var raceTrackGeographicMapCellTypeFactory IRaceTrackGeographicMapCellTypeFactory = func() IRaceTrackGeographicMapCellTypeFactory { value := any(this.RaceTrackGeographicMapCellTypeFactory); if value == nil { var zero IRaceTrackGeographicMapCellTypeFactory; return zero }; return value.(IRaceTrackGeographicMapCellTypeFactory) }(); _ = raceTrackGeographicMapCellTypeFactory
         if raceTrackGeographicMapCellType == raceTrackGeographicMapCellTypeFactory.RaceTrackGeographicMapCellTypeFactory_().HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE || raceTrackGeographicMapCellType == raceTrackGeographicMapCellTypeFactory.RaceTrackGeographicMapCellTypeFactory_().VERTICAL_STRAIGHT_ROAD_CELL_TYPE {
@@ -105,6 +114,10 @@ func (this *RaceTrackDropCellPositionGenerator) IsDropAllowedAt(geographicMapCel
 
 // throws Exception
 func (this *RaceTrackDropCellPositionGenerator) Update(allBinaryGameLayerManager IAllBinaryGameLayerManager, geographicMapInterface IBasicGeographicMap) {
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
         this.Init()
         var baseRaceTrackGeographicMap IBaseRaceTrackGeographicMap = func() IBaseRaceTrackGeographicMap { value := any(geographicMapInterface); if value == nil { var zero IBaseRaceTrackGeographicMap; return zero }; return value.(IBaseRaceTrackGeographicMap) }(); _ = baseRaceTrackGeographicMap
         this.RaceTrackGeographicMap = baseRaceTrackGeographicMap
@@ -133,22 +146,28 @@ func (this *RaceTrackDropCellPositionGenerator) Update(allBinaryGameLayerManager
         }
         var size int = this.List.Size(); _ = size
         for index := int(size - 1); index >= 0; index-- {
-            this.Drop(allBinaryGameLayerManager, index)
+            JavaDesktopDynamic[IRaceTrackDropCellPositionGenerator](this).Drop(allBinaryGameLayerManager, index)
         }
 }
 
 
 // throws Exception
 func (this *RaceTrackDropCellPositionGenerator) ProcessTick(allBinaryLayerManager IAllBinaryLayerManager) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
         if this.TimeDelayHelper.IsTime(GameTickTimeDelayHelperFactory_GetInstance().StartTime) {
             var index int = this.BasicArrayListUtil.GetRandomIndex(this.List); _ = index
-            this.Drop(allBinaryLayerManager, index)
+            JavaDesktopDynamic[IRaceTrackDropCellPositionGenerator](this).Drop(allBinaryLayerManager, index)
         }
 }
 
 
 // throws Exception
 func (this *RaceTrackDropCellPositionGenerator) Drop(allBinaryLayerManager IAllBinaryLayerManager, index int) {
-        panic(errors.New(fmt.Sprint(CommonStrings_GetInstance().NOT_IMPLEMENTED)))
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
+        panic(errors.New(JavaDesktopString(CommonStrings_GetInstance().NOT_IMPLEMENTED)))
 }
 
+func (this *RaceTrackDropCellPositionGenerator) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *RaceTrackDropCellPositionGenerator) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

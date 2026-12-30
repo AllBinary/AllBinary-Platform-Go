@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type HealthBarAnimation struct {
+javaDesktopSelf any
+
     Animation
     BasicColorFactory *BasicColorFactory
     X2 int
@@ -74,14 +76,23 @@ func (this *HealthBarAnimation) initFields() {
 
 
 func NewHealthBarAnimation(layerInterface IAllBinaryLayer, location int) *HealthBarAnimation {
-    this := &HealthBarAnimation{}
-    this.Animation = *NewAnimation()
+layerInterface = JavaDesktopDynamic(layerInterface)
+
+javaObject := new(HealthBarAnimation)
+ return JavaInit_NewHealthBarAnimation(javaObject, javaObject, layerInterface, location) }
+func JavaInit_NewHealthBarAnimation(this *HealthBarAnimation, javaSelf any, layerInterface IAllBinaryLayer, location int) *HealthBarAnimation {
+this.javaDesktopSelf = javaSelf
+
+layerInterface = JavaDesktopDynamic(layerInterface)
+
+    
+    JavaInit_NewAnimation(&this.Animation, javaSelf)
     this.initFields()
         this.AllbinaryLayer = layerInterface
         this.Location = location
         var basicHudFactory *BasicHudFactory = BasicHudFactory_GetInstance(); _ = basicHudFactory
         if this.Location != basicHudFactory.TOPLEFT && this.Location != basicHudFactory.BOTTOMLEFT {
-            panic(errors.New(fmt.Sprint("Location Not Valid")))
+            panic(errors.New(JavaDesktopString("Location Not Valid")))
         }
         if layerInterface.GetWidth() > 40 {
             this.Thickness = 3
@@ -123,3 +134,5 @@ func (this *HealthBarAnimation) GetY() int {
         return -1
 }
 
+func (this *HealthBarAnimation) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *HealthBarAnimation) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

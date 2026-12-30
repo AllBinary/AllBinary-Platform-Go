@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BaseTouchInput struct {
+javaDesktopSelf any
+
     CommonStrings *CommonStrings
     BasicArrayListUtil *BasicArrayListUtil
 }
@@ -66,7 +68,12 @@ func (this *BaseTouchInput) initFields() {
 
 
 func NewBaseTouchInput() *BaseTouchInput {
-    this := &BaseTouchInput{}
+javaObject := new(BaseTouchInput)
+ return JavaInit_NewBaseTouchInput(javaObject, javaObject) }
+func JavaInit_NewBaseTouchInput(this *BaseTouchInput, javaSelf any) *BaseTouchInput {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
     return this
 }
@@ -85,3 +92,5 @@ func (this *BaseTouchInput) String() string {
     return this.ToString()
 }
 
+func (this *BaseTouchInput) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BaseTouchInput) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

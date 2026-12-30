@@ -45,15 +45,30 @@ var _ = unicode.IsDigit
 type RendererInitializedStupidTimerFactory struct {
 }
 
-var RendererInitializedStupidTimerFactory_Instance *StupidTimer = NewStupidTimer()
+var RendererInitializedStupidTimerFactory_Instance *StupidTimer 
 
 func NewRendererInitializedStupidTimerFactory() *RendererInitializedStupidTimerFactory {
-    this := &RendererInitializedStupidTimerFactory{}
+javaObject := new(RendererInitializedStupidTimerFactory)
+ return JavaInit_NewRendererInitializedStupidTimerFactory(javaObject, javaObject) }
+func JavaInit_NewRendererInitializedStupidTimerFactory(this *RendererInitializedStupidTimerFactory, javaSelf any) *RendererInitializedStupidTimerFactory {
+RendererInitializedStupidTimerFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func RendererInitializedStupidTimerFactory_GetInstance() *StupidTimer {
-        return RendererInitializedStupidTimerFactory_Instance
+RendererInitializedStupidTimerFactory_EnsureInitialized()
+
+        return (*RendererInitializedStupidTimerFactory_Instance_Access())
 }
 
+
+var RendererInitializedStupidTimerFactory_classInit JavaClassInit
+func RendererInitializedStupidTimerFactory_EnsureInitialized() {
+RendererInitializedStupidTimerFactory_classInit.Ensure(func() {
+RendererInitializedStupidTimerFactory_Instance = NewStupidTimer()
+})
+}
+func RendererInitializedStupidTimerFactory_Instance_Access() **StupidTimer { RendererInitializedStupidTimerFactory_EnsureInitialized(); return &RendererInitializedStupidTimerFactory_Instance }

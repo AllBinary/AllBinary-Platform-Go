@@ -49,8 +49,15 @@ type AutoCompoundRotationAnimationInterfaceFactory struct {
 
 
 func NewAutoCompoundRotationAnimationInterfaceFactory(basicAnimationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface, animationBehaviorFactory IAnimationBehaviorFactory) *AutoCompoundRotationAnimationInterfaceFactory {
-    this := &AutoCompoundRotationAnimationInterfaceFactory{}
-        this.CompoundAnimationInterfaceFactory = *NewCompoundAnimationInterfaceFactory(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+javaObject := new(AutoCompoundRotationAnimationInterfaceFactory)
+ return JavaInit_NewAutoCompoundRotationAnimationInterfaceFactory(javaObject, javaObject, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory) }
+func JavaInit_NewAutoCompoundRotationAnimationInterfaceFactory(this *AutoCompoundRotationAnimationInterfaceFactory, javaSelf any, basicAnimationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface, animationBehaviorFactory IAnimationBehaviorFactory) *AutoCompoundRotationAnimationInterfaceFactory {
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+    
+        JavaInit_NewCompoundAnimationInterfaceFactory(&this.CompoundAnimationInterfaceFactory, javaSelf, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
     return this
 }
 

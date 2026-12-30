@@ -43,19 +43,39 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type TopULayerBounds struct {
+javaDesktopSelf any
+
     LayerBounds
+}
+
+// The Java class TopULayerBounds has subclasses so its variables are this interface
+type ITopULayerBounds interface {
+    ILayerBounds
+    TopULayerBounds_() *TopULayerBounds
+    Visit(boundsVisitorInterface BoundsVisitorInterface)
+}
+
+func (this *TopULayerBounds) TopULayerBounds_() *TopULayerBounds {
+    return this
 }
 
 
 
 func NewTopULayerBounds(rectangle *Rectangle) *TopULayerBounds {
-    this := &TopULayerBounds{}
-        this.LayerBounds = *NewLayerBounds(rectangle)
+javaObject := new(TopULayerBounds)
+ return JavaInit_NewTopULayerBounds(javaObject, javaObject, rectangle) }
+func JavaInit_NewTopULayerBounds(this *TopULayerBounds, javaSelf any, rectangle *Rectangle) *TopULayerBounds {
+this.javaDesktopSelf = javaSelf
+
+    
+        JavaInit_NewLayerBounds(&this.LayerBounds, javaSelf, rectangle)
     return this
 }
 
 
 func (this *TopULayerBounds) Visit(boundsVisitorInterface BoundsVisitorInterface) {
+boundsVisitorInterface = JavaDesktopDynamic(boundsVisitorInterface)
+
         if boundsVisitorInterface.GetX() > this.Rectangle.GetMaxX() {
             boundsVisitorInterface.MaxX()
         }
@@ -67,3 +87,5 @@ func (this *TopULayerBounds) Visit(boundsVisitorInterface BoundsVisitorInterface
         }
 }
 
+func (this *TopULayerBounds) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *TopULayerBounds) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

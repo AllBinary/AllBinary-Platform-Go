@@ -49,8 +49,11 @@ type GPointCircularPool struct {
 
 
 func NewGPointCircularPool(size int) *GPointCircularPool {
-    this := &GPointCircularPool{}
-    this.BaseCircularPool = *NewBaseCircularPool()
+javaObject := new(GPointCircularPool)
+ return JavaInit_NewGPointCircularPool(javaObject, javaObject, size) }
+func JavaInit_NewGPointCircularPool(this *GPointCircularPool, javaSelf any, size int) *GPointCircularPool {
+    
+    JavaInit_NewBaseCircularPool(&this.BaseCircularPool, javaSelf)
         this.CircularIndexUtil = CircularIndexUtil_CreateInstance(size)
         this.OBJECT_ARRAY = make([]any, size)
         for index := int(size - 1); index >= 0; index-- {

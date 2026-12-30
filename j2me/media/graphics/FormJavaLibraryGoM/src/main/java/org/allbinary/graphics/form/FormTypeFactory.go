@@ -50,7 +50,7 @@ type FormTypeFactory struct {
     VERTICAL_CENTER_FORM *FormType
 }
 
-var FormTypeFactory_Instance *FormTypeFactory = NewFormTypeFactory()
+var FormTypeFactory_Instance *FormTypeFactory 
 
 func (this *FormTypeFactory) initFields() {
     this.UNK = "Unknown FormType"
@@ -61,14 +61,21 @@ func (this *FormTypeFactory) initFields() {
 }
 
 func NewFormTypeFactory() *FormTypeFactory {
-    this := &FormTypeFactory{}
+javaObject := new(FormTypeFactory)
+ return JavaInit_NewFormTypeFactory(javaObject, javaObject) }
+func JavaInit_NewFormTypeFactory(this *FormTypeFactory, javaSelf any) *FormTypeFactory {
+FormTypeFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func FormTypeFactory_GetInstance() *FormTypeFactory {
-        return FormTypeFactory_Instance
+FormTypeFactory_EnsureInitialized()
+
+        return (*FormTypeFactory_Instance_Access())
 }
 
 
@@ -83,3 +90,11 @@ func (this *FormTypeFactory) GetFormType() *FormType {
         return formType
 }
 
+
+var FormTypeFactory_classInit JavaClassInit
+func FormTypeFactory_EnsureInitialized() {
+FormTypeFactory_classInit.Ensure(func() {
+FormTypeFactory_Instance = NewFormTypeFactory()
+})
+}
+func FormTypeFactory_Instance_Access() **FormTypeFactory { FormTypeFactory_EnsureInitialized(); return &FormTypeFactory_Instance }

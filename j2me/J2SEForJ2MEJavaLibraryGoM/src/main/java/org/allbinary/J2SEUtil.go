@@ -46,16 +46,23 @@ var _ = unicode.IsDigit
 type J2SEUtil struct {
 }
 
-var J2SEUtil_Instance *J2SEUtil = NewJ2SEUtil()
+var J2SEUtil_Instance *J2SEUtil 
 
 func NewJ2SEUtil() *J2SEUtil {
-    this := &J2SEUtil{}
+javaObject := new(J2SEUtil)
+ return JavaInit_NewJ2SEUtil(javaObject, javaObject) }
+func JavaInit_NewJ2SEUtil(this *J2SEUtil, javaSelf any) *J2SEUtil {
+J2SEUtil_EnsureInitialized()
+
+    
     return this
 }
 
 
 func J2SEUtil_GetInstance() *J2SEUtil {
-        return J2SEUtil_Instance
+J2SEUtil_EnsureInitialized()
+
+        return (*J2SEUtil_Instance_Access())
 }
 
 
@@ -76,3 +83,11 @@ func (this *J2SEUtil) GetSetAsArray(set Set[string]) []any {
         return objectArray
 }
 
+
+var J2SEUtil_classInit JavaClassInit
+func J2SEUtil_EnsureInitialized() {
+J2SEUtil_classInit.Ensure(func() {
+J2SEUtil_Instance = NewJ2SEUtil()
+})
+}
+func J2SEUtil_Instance_Access() **J2SEUtil { J2SEUtil_EnsureInitialized(); return &J2SEUtil_Instance }

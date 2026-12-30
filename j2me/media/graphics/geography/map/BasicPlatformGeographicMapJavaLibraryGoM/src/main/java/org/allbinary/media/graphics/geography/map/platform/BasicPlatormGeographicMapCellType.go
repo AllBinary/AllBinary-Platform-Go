@@ -61,7 +61,14 @@ func BasicPlatormGeographicMapCellType_CreateType(type_ int) *BasicPlatormGeogra
 
 
 func NewBasicPlatormGeographicMapCellType(types IBasicArrayList) *BasicPlatormGeographicMapCellType {
-    this := &BasicPlatormGeographicMapCellType{}
+types = JavaDesktopDynamic(types)
+
+javaObject := new(BasicPlatormGeographicMapCellType)
+ return JavaInit_NewBasicPlatormGeographicMapCellType(javaObject, javaObject, types) }
+func JavaInit_NewBasicPlatormGeographicMapCellType(this *BasicPlatormGeographicMapCellType, javaSelf any, types IBasicArrayList) *BasicPlatormGeographicMapCellType {
+types = JavaDesktopDynamic(types)
+
+    
     this.initFields()
         var size int = types.Size(); _ = size
         var typeArray []int = make([]int, size); _ = typeArray
@@ -70,7 +77,7 @@ func NewBasicPlatormGeographicMapCellType(types IBasicArrayList) *BasicPlatormGe
         for index := int(0); index < size; index++ {
             typeAsInteger = (func() int { value := any(types.Get(index)); if value == nil { var zero int; return zero }; return value.(int) }())
             type_ = int(typeAsInteger)
-            NewGeographicMapCellType(type_, 0)
+            GeographicMapCellTypeFactory_GetOrCreate(type_)
             typeArray[index] = type_
         }
         this.Types = typeArray
@@ -79,6 +86,8 @@ func NewBasicPlatormGeographicMapCellType(types IBasicArrayList) *BasicPlatormGe
 
 
 func (this *BasicPlatormGeographicMapCellType) IsType(type_ IGeographicMapCellType) bool {
+type_ = JavaDesktopDynamic(type_)
+
         return this.HasType(type_.GetType())
 }
 
@@ -92,4 +101,3 @@ func (this *BasicPlatormGeographicMapCellType) HasType(type_ int) bool {
         }
         return false
 }
-

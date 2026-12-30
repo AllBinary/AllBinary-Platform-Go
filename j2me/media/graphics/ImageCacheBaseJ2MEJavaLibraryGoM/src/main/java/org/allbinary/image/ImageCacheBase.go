@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ImageCacheBase struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
     ImageFactory *ImageFactory
     Hashtable *ABHashtable[any, any]
@@ -92,7 +94,12 @@ func (this *ImageCacheBase) initFields() {
 
 
 func NewImageCacheBase() *ImageCacheBase {
-    this := &ImageCacheBase{}
+javaObject := new(ImageCacheBase)
+ return JavaInit_NewImageCacheBase(javaObject, javaObject) }
+func JavaInit_NewImageCacheBase(this *ImageCacheBase, javaSelf any) *ImageCacheBase {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         for index := int(len(this.ListOfList) - 1); index >= 0; index-- {
             this.ListOfList[index] = NewBasicArrayListD()
@@ -107,7 +114,7 @@ func NewImageCacheBase() *ImageCacheBase {
 func (this *ImageCacheBase) GetImage(resourceId any) IImage {
         var imageCanBeNull any = this.Hashtable.Get(resourceId); _ = imageCanBeNull
         if imageCanBeNull == nil {
-            return NullImage_NULL_IMAGE
+            return (*NullImage_NULL_IMAGE_Access())
         }
         return func() IImage { value := any(imageCanBeNull); if value == nil { var zero IImage; return zero }; return value.(IImage) }()
 }
@@ -118,7 +125,7 @@ func (this *ImageCacheBase) ReleaseAll() {
             this.AvailableListOfList[index].Clear()
             this.AvailableListOfList[index].AddAllList(this.ListOfList[index])
         }
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("ImageCache: ").Append(this.ToString())), this, "releaseAll")
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("ImageCache: ").Append(this.ToString())), this, "releaseAll")
 }
 
 
@@ -142,7 +149,7 @@ func (this *ImageCacheBase) GetFromAvailable(foundIndex int, width int, height i
                 return func() IImage { value := any(list.RemoveAt(list.Size() - 1)); if value == nil { var zero IImage; return zero }; return value.(IImage) }()
             }
         }
-        return NullImage_NULL_IMAGE
+        return (*NullImage_NULL_IMAGE_Access())
 }
 
 
@@ -187,7 +194,7 @@ func (this *ImageCacheBase) ToString() string {
             stringBuffer.Append(" available: ")
             stringBuffer.Appendint(totalAvailable)
         }
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *ImageCacheBase) String() string {
@@ -201,9 +208,14 @@ func (this *ImageCacheBase) GetHashtableP() *ABHashtable[any, any] {
 
 
 func (this *ImageCacheBase) Init(image IImage) {
+image = JavaDesktopDynamic(image)
+
 }
 
 
 func (this *ImageCacheBase) InitProgress() {
 }
 
+
+func (this *ImageCacheBase) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ImageCacheBase) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

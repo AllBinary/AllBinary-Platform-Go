@@ -55,14 +55,19 @@ func (this *RaceTrackPickupLayer) initFields() {
 
 
 func NewRaceTrackPickupLayer() *RaceTrackPickupLayer {
-    this := &RaceTrackPickupLayer{}
-        this.PickupLayer = *NewPickupLayer(RaceTrackPickupLayer_NAME, RemoteInfo_REMOTE_INFO, 0, CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY, NullAnimationFactory_GetFactoryInstance().GetInstance(0), NewRectangle(PointFactory_GetInstance().ZERO_ZERO, 0, 0), NewTileLayerPositionIntoViewPosition())
+javaObject := new(RaceTrackPickupLayer)
+ return JavaInit_NewRaceTrackPickupLayer(javaObject, javaObject) }
+func JavaInit_NewRaceTrackPickupLayer(this *RaceTrackPickupLayer, javaSelf any) *RaceTrackPickupLayer {
+    
+        JavaInit_NewPickupLayer(&this.PickupLayer, javaSelf, RaceTrackPickupLayer_NAME, (*RemoteInfo_REMOTE_INFO_Access()), 0, (*CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY_Access()), NullAnimationFactory_GetFactoryInstance().GetInstance(0), NewRectangle(PointFactory_GetInstance().ZERO_ZERO, 0, 0), NewTileLayerPositionIntoViewPosition())
         this.initFields()
     return this
 }
 
 
 func (this *RaceTrackPickupLayer) SetTiledLayer(tiledLayer IAllBinaryTiledLayer) {
+tiledLayer = JavaDesktopDynamic(tiledLayer)
+
         var viewPosition *TileLayerPositionIntoViewPosition = func() *TileLayerPositionIntoViewPosition { value := any(this.GetViewPosition()); if value == nil { var zero *TileLayerPositionIntoViewPosition; return zero }; return value.(*TileLayerPositionIntoViewPosition) }(); _ = viewPosition
         viewPosition.SetTiledLayer(tiledLayer)
         this.ViewPositionEventHandler.AddListener(func() IAllBinaryLayer { value := any(this); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }())
@@ -75,4 +80,3 @@ func (this *RaceTrackPickupLayer) SetDestroyed(destroyed bool) {
             this.ViewPositionEventHandler.RemoveListener(this)
         }
 }
-

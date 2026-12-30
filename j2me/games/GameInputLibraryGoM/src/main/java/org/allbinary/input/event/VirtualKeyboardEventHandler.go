@@ -48,7 +48,7 @@ type VirtualKeyboardEventHandler struct {
     HIDE_EVENT *VirtualKeyboardEvent
 }
 
-var VirtualKeyboardEventHandler_GameKeyEventHandler *VirtualKeyboardEventHandler = NewVirtualKeyboardEventHandler()
+var VirtualKeyboardEventHandler_GameKeyEventHandler *VirtualKeyboardEventHandler 
 
 func (this *VirtualKeyboardEventHandler) initFields() {
     this.SHOW_EVENT = NewVirtualKeyboardEvent(BooleanFactory_GetInstance().TRUE)
@@ -57,20 +57,31 @@ func (this *VirtualKeyboardEventHandler) initFields() {
 
 
 func NewVirtualKeyboardEventHandler() *VirtualKeyboardEventHandler {
-    this := &VirtualKeyboardEventHandler{}
-    this.BasicEventHandler = *NewBasicEventHandler()
+javaObject := new(VirtualKeyboardEventHandler)
+ return JavaInit_NewVirtualKeyboardEventHandler(javaObject, javaObject) }
+func JavaInit_NewVirtualKeyboardEventHandler(this *VirtualKeyboardEventHandler, javaSelf any) *VirtualKeyboardEventHandler {
+VirtualKeyboardEventHandler_EnsureInitialized()
+
+    
+    JavaInit_NewBasicEventHandler(&this.BasicEventHandler, javaSelf)
     this.initFields()
     return this
 }
 
 
 func VirtualKeyboardEventHandler_GetInstance() *VirtualKeyboardEventHandler {
-        return VirtualKeyboardEventHandler_GameKeyEventHandler
+VirtualKeyboardEventHandler_EnsureInitialized()
+
+        return (*VirtualKeyboardEventHandler_GameKeyEventHandler_Access())
 }
 
 
 // throws Exception
 func (this *VirtualKeyboardEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
+eventObject = JavaDesktopDynamic(eventObject)
+
         var virtualKeyboardEventListenerInterface VirtualKeyboardEventListenerInterface = func() VirtualKeyboardEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero VirtualKeyboardEventListenerInterface; return zero }; return value.(VirtualKeyboardEventListenerInterface) }(); _ = virtualKeyboardEventListenerInterface
         virtualKeyboardEventListenerInterface.OnVirtualKeyboardEvent(func() *VirtualKeyboardEvent { value := any(eventObject); if value == nil { var zero *VirtualKeyboardEvent; return zero }; return value.(*VirtualKeyboardEvent) }())
 }
@@ -86,7 +97,7 @@ func (this *VirtualKeyboardEventHandler) Open() {
                 }
             }()
             time.Sleep(time.Duration(120) * time.Millisecond)
-            this.FireEvent(this.SHOW_EVENT)
+            JavaDesktopDynamic[IBasicEventHandler](this).FireEvent(this.SHOW_EVENT)
             return
         }(); tryControl1 == 1 {
             return
@@ -105,10 +116,18 @@ func (this *VirtualKeyboardEventHandler) Close() {
                 }
             }()
             time.Sleep(time.Duration(120) * time.Millisecond)
-            this.FireEvent(this.HIDE_EVENT)
+            JavaDesktopDynamic[IBasicEventHandler](this).FireEvent(this.HIDE_EVENT)
             return
         }(); tryControl1 == 1 {
             return
         }
 }
 
+
+var VirtualKeyboardEventHandler_classInit JavaClassInit
+func VirtualKeyboardEventHandler_EnsureInitialized() {
+VirtualKeyboardEventHandler_classInit.Ensure(func() {
+VirtualKeyboardEventHandler_GameKeyEventHandler = NewVirtualKeyboardEventHandler()
+})
+}
+func VirtualKeyboardEventHandler_GameKeyEventHandler_Access() **VirtualKeyboardEventHandler { VirtualKeyboardEventHandler_EnsureInitialized(); return &VirtualKeyboardEventHandler_GameKeyEventHandler }

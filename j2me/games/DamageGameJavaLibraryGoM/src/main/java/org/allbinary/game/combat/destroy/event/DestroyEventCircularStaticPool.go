@@ -46,7 +46,7 @@ type DestroyEventCircularStaticPool struct {
     EVENT_POOL *AllBinaryEventCircularPool
 }
 
-var DestroyEventCircularStaticPool_Instance *DestroyEventCircularStaticPool = NewDestroyEventCircularStaticPool()
+var DestroyEventCircularStaticPool_Instance *DestroyEventCircularStaticPool 
 
 func (this *DestroyEventCircularStaticPool) initFields() {
     this.EVENT_POOL = NewAllBinaryEventCircularPool(20)
@@ -54,26 +54,44 @@ func (this *DestroyEventCircularStaticPool) initFields() {
 
 
 func DestroyEventCircularStaticPool_GetInstance() *DestroyEventCircularStaticPool {
-        return DestroyEventCircularStaticPool_Instance
+DestroyEventCircularStaticPool_EnsureInitialized()
+
+        return (*DestroyEventCircularStaticPool_Instance_Access())
 }
 
 
 func NewDestroyEventCircularStaticPool() *DestroyEventCircularStaticPool {
-    this := &DestroyEventCircularStaticPool{}
+javaObject := new(DestroyEventCircularStaticPool)
+ return JavaInit_NewDestroyEventCircularStaticPool(javaObject, javaObject) }
+func JavaInit_NewDestroyEventCircularStaticPool(this *DestroyEventCircularStaticPool, javaSelf any) *DestroyEventCircularStaticPool {
+DestroyEventCircularStaticPool_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func (this *DestroyEventCircularStaticPool) Init(combatGameCanvas IAllBinaryGameCanvas) {
+combatGameCanvas = JavaDesktopDynamic(combatGameCanvas)
+
         this.EVENT_POOL.InitAllBinaryEventCircularPool(NewDestroyEventFactory(combatGameCanvas))
 }
 
 
 // throws Exception
 func (this *DestroyEventCircularStaticPool) GetInstanceForLayer(layerInterface IAllBinaryLayer) *DestroyedEvent {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         var destroyedEvent *DestroyedEvent = func() *DestroyedEvent { value := any(this.EVENT_POOL.GetNextInstance()); if value == nil { var zero *DestroyedEvent; return zero }; return value.(*DestroyedEvent) }(); _ = destroyedEvent
         destroyedEvent.SetLayerInterfaceForCircularStaticPool(layerInterface)
         return destroyedEvent
 }
 
+var DestroyEventCircularStaticPool_classInit JavaClassInit
+func DestroyEventCircularStaticPool_EnsureInitialized() {
+DestroyEventCircularStaticPool_classInit.Ensure(func() {
+DestroyEventCircularStaticPool_Instance = NewDestroyEventCircularStaticPool()
+})
+}
+func DestroyEventCircularStaticPool_Instance_Access() **DestroyEventCircularStaticPool { DestroyEventCircularStaticPool_EnsureInitialized(); return &DestroyEventCircularStaticPool_Instance }

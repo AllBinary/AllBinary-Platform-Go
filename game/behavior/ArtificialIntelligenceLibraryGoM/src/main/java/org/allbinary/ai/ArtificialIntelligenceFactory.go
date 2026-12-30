@@ -43,13 +43,20 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ArtificialIntelligenceFactory struct {
+javaDesktopSelf any
+
 }
 
 // Implements ArtificialIntelligenceFactoryInterface
 
 
 func NewArtificialIntelligenceFactory() *ArtificialIntelligenceFactory {
-    this := &ArtificialIntelligenceFactory{}
+javaObject := new(ArtificialIntelligenceFactory)
+ return JavaInit_NewArtificialIntelligenceFactory(javaObject, javaObject) }
+func JavaInit_NewArtificialIntelligenceFactory(this *ArtificialIntelligenceFactory, javaSelf any) *ArtificialIntelligenceFactory {
+this.javaDesktopSelf = javaSelf
+
+    
     return this
 }
 
@@ -59,3 +66,5 @@ func (this *ArtificialIntelligenceFactory) GetInstance(anyType any) IArtificialI
         panic(errors.New(fmt.Sprint()))
 }
 
+func (this *ArtificialIntelligenceFactory) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ArtificialIntelligenceFactory) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

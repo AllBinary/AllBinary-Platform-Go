@@ -47,17 +47,32 @@ type GameBeginSound struct {
     CompositeSound
 }
 
-var GameBeginSound_SoundInterface ISound = NewGameBeginSound()
+var GameBeginSound_SoundInterface ISound 
 
 
 func NewGameBeginSound() *GameBeginSound {
-    this := &GameBeginSound{}
-        this.CompositeSound = *NewCompositeSound("resource:/wav/begin.wav")
+javaObject := new(GameBeginSound)
+ return JavaInit_NewGameBeginSound(javaObject, javaObject) }
+func JavaInit_NewGameBeginSound(this *GameBeginSound, javaSelf any) *GameBeginSound {
+GameBeginSound_EnsureInitialized()
+
+    
+        JavaInit_NewCompositeSound(&this.CompositeSound, javaSelf, "resource:/wav/begin.wav")
     return this
 }
 
 
 func GameBeginSound_GetInstance() ISound {
-        return GameBeginSound_SoundInterface
+GameBeginSound_EnsureInitialized()
+
+        return (*GameBeginSound_SoundInterface_Access())
 }
 
+
+var GameBeginSound_classInit JavaClassInit
+func GameBeginSound_EnsureInitialized() {
+GameBeginSound_classInit.Ensure(func() {
+GameBeginSound_SoundInterface = NewGameBeginSound()
+})
+}
+func GameBeginSound_SoundInterface_Access() *ISound { GameBeginSound_EnsureInitialized(); return &GameBeginSound_SoundInterface }

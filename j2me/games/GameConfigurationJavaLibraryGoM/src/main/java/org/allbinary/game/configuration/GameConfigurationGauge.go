@@ -49,8 +49,15 @@ type GameConfigurationGauge struct {
 
 
 func NewGameConfigurationGauge(gameConfiguration IGameConfiguration) *GameConfigurationGauge {
-    this := &GameConfigurationGauge{}
-        this.Gauge = *NewGauge(gameConfiguration.GetName(), gameConfiguration.IsModifiable(), int(gameConfiguration.GetMaxValue()) - int(gameConfiguration.GetMinValue()), int(gameConfiguration.GetValue()) - int(gameConfiguration.GetMinValue()))
+gameConfiguration = JavaDesktopDynamic(gameConfiguration)
+
+javaObject := new(GameConfigurationGauge)
+ return JavaInit_NewGameConfigurationGauge(javaObject, javaObject, gameConfiguration) }
+func JavaInit_NewGameConfigurationGauge(this *GameConfigurationGauge, javaSelf any, gameConfiguration IGameConfiguration) *GameConfigurationGauge {
+gameConfiguration = JavaDesktopDynamic(gameConfiguration)
+
+    
+        JavaInit_NewGauge(&this.Gauge, javaSelf, gameConfiguration.GetName(), gameConfiguration.IsModifiable(), int(gameConfiguration.GetMaxValue()) - int(gameConfiguration.GetMinValue()), int(gameConfiguration.GetValue()) - int(gameConfiguration.GetMinValue()))
     return this
 }
 

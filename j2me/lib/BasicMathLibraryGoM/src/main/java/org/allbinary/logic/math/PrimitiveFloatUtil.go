@@ -48,7 +48,10 @@ type PrimitiveFloatUtil struct {
 
 
 func NewPrimitiveFloatUtil() *PrimitiveFloatUtil {
-    this := &PrimitiveFloatUtil{}
+javaObject := new(PrimitiveFloatUtil)
+ return JavaInit_NewPrimitiveFloatUtil(javaObject, javaObject) }
+func JavaInit_NewPrimitiveFloatUtil(this *PrimitiveFloatUtil, javaSelf any) *PrimitiveFloatUtil {
+    
     return this
 }
 

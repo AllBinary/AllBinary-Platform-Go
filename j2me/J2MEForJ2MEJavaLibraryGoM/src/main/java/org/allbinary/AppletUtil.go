@@ -48,7 +48,10 @@ type AppletUtil struct {
 
 
 func NewAppletUtil() *AppletUtil {
-    this := &AppletUtil{}
+javaObject := new(AppletUtil)
+ return JavaInit_NewAppletUtil(javaObject, javaObject) }
+func JavaInit_NewAppletUtil(this *AppletUtil, javaSelf any) *AppletUtil {
+    
     return this
 }
 

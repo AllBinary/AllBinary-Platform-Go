@@ -46,4 +46,3 @@ type TrackListenerInterface interface {
     Finished(layerInterface IAllBinaryLayer)
 }
 
-

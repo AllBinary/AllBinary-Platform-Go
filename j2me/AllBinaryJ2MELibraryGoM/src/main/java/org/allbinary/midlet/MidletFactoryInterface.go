@@ -57,7 +57,10 @@ func (this *MidletFactoryInterface) MidletFactoryInterface_() *MidletFactoryInte
 
 
 func NewMidletFactoryInterface() *MidletFactoryInterface {
-    this := &MidletFactoryInterface{}
+javaObject := new(MidletFactoryInterface)
+ return JavaInit_NewMidletFactoryInterface(javaObject, javaObject) }
+func JavaInit_NewMidletFactoryInterface(this *MidletFactoryInterface, javaSelf any) *MidletFactoryInterface {
+    
     return this
 }
 

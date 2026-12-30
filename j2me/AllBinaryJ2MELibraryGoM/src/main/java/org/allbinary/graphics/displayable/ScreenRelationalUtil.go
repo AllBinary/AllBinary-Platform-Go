@@ -31,20 +31,29 @@ var _ = unicode.IsDigit
 type ScreenRelationalUtil struct {
 }
 
-var ScreenRelationalUtil_Instance *ScreenRelationalUtil = NewScreenRelationalUtil()
+var ScreenRelationalUtil_Instance *ScreenRelationalUtil 
 
 func NewScreenRelationalUtil() *ScreenRelationalUtil {
-    this := &ScreenRelationalUtil{}
+javaObject := new(ScreenRelationalUtil)
+ return JavaInit_NewScreenRelationalUtil(javaObject, javaObject) }
+func JavaInit_NewScreenRelationalUtil(this *ScreenRelationalUtil, javaSelf any) *ScreenRelationalUtil {
+ScreenRelationalUtil_EnsureInitialized()
+
+    
     return this
 }
 
 
 func ScreenRelationalUtil_GetInstance() *ScreenRelationalUtil {
-        return ScreenRelationalUtil_Instance
+ScreenRelationalUtil_EnsureInitialized()
+
+        return (*ScreenRelationalUtil_Instance_Access())
 }
 
 
 func (this *ScreenRelationalUtil) GetScaleImage(image IImage) float32 {
+image = JavaDesktopDynamic(image)
+
         return this.GetScaleWH(image.GetWidth(), image.GetHeight())
 }
 
@@ -77,3 +86,11 @@ func (this *ScreenRelationalUtil) GetScaledHeightAdd(aWidth int, aHeight int, ad
         return int((this.GetScaleWHA(aWidth, aHeight, add) * float32(aHeight)))
 }
 
+
+var ScreenRelationalUtil_classInit JavaClassInit
+func ScreenRelationalUtil_EnsureInitialized() {
+ScreenRelationalUtil_classInit.Ensure(func() {
+ScreenRelationalUtil_Instance = NewScreenRelationalUtil()
+})
+}
+func ScreenRelationalUtil_Instance_Access() **ScreenRelationalUtil { ScreenRelationalUtil_EnsureInitialized(); return &ScreenRelationalUtil_Instance }

@@ -77,8 +77,27 @@ func (this *HighScoresCanvas) initFields() {
 
 
 func NewHighScoresCanvas(commandListener CommandListener, allBinaryGameLayerManager IAllBinaryGameLayerManager, gameInfo *GameInfo, paintable *HighScoresPaintable, highScoresFactoryInterface HighScoresFactoryInterface, highScoresCanvasInputProcessorFactoryInterface HighScoresCanvasInputProcessorFactoryInterface) *HighScoresCanvas {
-    this := &HighScoresCanvas{}
-        this.GameCommandCanvas = *NewGameCommandCanvas(commandListener, HighScoresCanvas_NAME, allBinaryGameLayerManager.GetBackgroundBasicColor(), allBinaryGameLayerManager.GetForegroundBasicColor())
+commandListener = JavaDesktopDynamic(commandListener)
+
+highScoresFactoryInterface = JavaDesktopDynamic(highScoresFactoryInterface)
+
+highScoresCanvasInputProcessorFactoryInterface = JavaDesktopDynamic(highScoresCanvasInputProcessorFactoryInterface)
+
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
+javaObject := new(HighScoresCanvas)
+ return JavaInit_NewHighScoresCanvas(javaObject, javaObject, commandListener, allBinaryGameLayerManager, gameInfo, paintable, highScoresFactoryInterface, highScoresCanvasInputProcessorFactoryInterface) }
+func JavaInit_NewHighScoresCanvas(this *HighScoresCanvas, javaSelf any, commandListener CommandListener, allBinaryGameLayerManager IAllBinaryGameLayerManager, gameInfo *GameInfo, paintable *HighScoresPaintable, highScoresFactoryInterface HighScoresFactoryInterface, highScoresCanvasInputProcessorFactoryInterface HighScoresCanvasInputProcessorFactoryInterface) *HighScoresCanvas {
+commandListener = JavaDesktopDynamic(commandListener)
+
+highScoresFactoryInterface = JavaDesktopDynamic(highScoresFactoryInterface)
+
+highScoresCanvasInputProcessorFactoryInterface = JavaDesktopDynamic(highScoresCanvasInputProcessorFactoryInterface)
+
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
+    
+        JavaInit_NewGameCommandCanvas(&this.GameCommandCanvas, javaSelf, commandListener, HighScoresCanvas_NAME, allBinaryGameLayerManager.GetBackgroundBasicColor(), allBinaryGameLayerManager.GetForegroundBasicColor())
         this.initFields()
         this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
         this.HighScoresPaintable = paintable
@@ -101,8 +120,10 @@ func NewHighScoresCanvas(commandListener CommandListener, allBinaryGameLayerMana
 
 
 func (this *HighScoresCanvas) InitCommands(cmdListener CommandListener) {
+cmdListener = JavaDesktopDynamic(cmdListener)
+
         this.RemoveAllCommands()
-        this.AddCommand(GameCommandsFactory_GetInstance().CLOSE_AND_SHOW_GAME_CANVAS)
+        JavaDesktopDynamic[IMyCanvas](this).AddCommand(GameCommandsFactory_GetInstance().CLOSE_AND_SHOW_GAME_CANVAS)
         this.SetCommandListener(cmdListener)
 }
 
@@ -121,6 +142,8 @@ func (this *HighScoresCanvas) Close() {
 
 
 func (this *HighScoresCanvas) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.ColorFillPaintable.Paint(graphics)
         this.Paintable.Paint(graphics)
         if this.WaitPaintable != this.Paintable {
@@ -163,7 +186,7 @@ func (this *HighScoresCanvas) SetHighScoresArray(highScoresArray []IHighScores) 
                 }
             }()
             if highScoresArray != nil {
-                this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.CommonStrings.START).Appendint(len(highScoresArray))), this, "setHighScoresArray")
+                this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.CommonStrings.START).Appendint(len(highScoresArray))), this, "setHighScoresArray")
             } else {
                 this.LogUtil.PutF(this.CommonStrings.START, this, "setHighScoresArray")
             }
@@ -179,7 +202,9 @@ func (this *HighScoresCanvas) SetHighScoresArray(highScoresArray []IHighScores) 
 
 // throws Exception
 func (this *HighScoresCanvas) UpdateCommand(command ICommand) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.CommonStrings.START).Append(this.StringUtil.ToString(command))), this, this.CommonStrings.UPDATE)
+command = JavaDesktopDynamic(command)
+
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.CommonStrings.START).Append(this.StringUtil.ToString(command))), this, this.CommonStrings.UPDATE)
         var gameCommandsFactory *GameCommandsFactory = GameCommandsFactory_GetInstance(); _ = gameCommandsFactory
         if this.HighScoreCommandsFactory.IsHighScoreCommand(command) {
             var index int = this.HighScoreCommandsFactory.GetIndex(command); _ = index
@@ -193,10 +218,10 @@ func (this *HighScoresCanvas) UpdateCommand(command ICommand) {
             } else {
                 this.GetHighScoresPaintable().SetHighScores(NullHighScoresSingletonFactory_GetInstance())
             }
-            if index != nextIndex {
+            if (int32(index) != int32(nextIndex)) {
                 this.RemoveAllCommands()
-                this.AddCommand(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS)
-                this.AddCommand(this.HighScoreCommandsFactory.HIGH_SCORE_COMMANDS[nextIndex])
+                JavaDesktopDynamic[IMyCanvas](this).AddCommand(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS)
+                JavaDesktopDynamic[IMyCanvas](this).AddCommand(this.HighScoreCommandsFactory.HIGH_SCORE_COMMANDS[nextIndex])
             }
         }
         this.CurrentCommand = command
@@ -213,7 +238,8 @@ func (this *HighScoresCanvas) GetGameInfo() *GameInfo {
 
 
 func (this *HighScoresCanvas) SetPaintable(paintable IPaintable) {
+paintable = JavaDesktopDynamic(paintable)
+
         this.Paintable = paintable
         this.RepaintBehavior.OnChangeRepaint(this)
 }
-

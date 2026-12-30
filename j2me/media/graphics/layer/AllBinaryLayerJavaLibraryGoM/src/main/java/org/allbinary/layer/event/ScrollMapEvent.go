@@ -56,8 +56,11 @@ func (this *ScrollMapEvent) initFields() {
 
 
 func NewScrollMapEvent(anyType any) *ScrollMapEvent {
-    this := &ScrollMapEvent{}
-        this.AllBinaryEventObject = *NewAllBinaryEventObject(anyType)
+javaObject := new(ScrollMapEvent)
+ return JavaInit_NewScrollMapEvent(javaObject, javaObject, anyType) }
+func JavaInit_NewScrollMapEvent(this *ScrollMapEvent, javaSelf any, anyType any) *ScrollMapEvent {
+    
+        JavaInit_NewAllBinaryEventObject(&this.AllBinaryEventObject, javaSelf, anyType)
         this.initFields()
     return this
 }

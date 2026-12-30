@@ -46,17 +46,32 @@ type TouchButtonDownResource struct {
     TouchButtonResource
 }
 
-var TouchButtonDownResource_Instance ITouchButtonResource = NewTouchButtonDownResource()
+var TouchButtonDownResource_Instance ITouchButtonResource 
 
 
 func TouchButtonDownResource_GetInstance() ITouchButtonResource {
-        return TouchButtonDownResource_Instance
+TouchButtonDownResource_EnsureInitialized()
+
+        return (*TouchButtonDownResource_Instance_Access())
 }
 
 
 func NewTouchButtonDownResource() *TouchButtonDownResource {
-    this := &TouchButtonDownResource{}
-        this.TouchButtonResource = *NewTouchButtonResource("/touch_button_down_arrow_64_by_64.png", "/touch_button_down_arrow_hint_64_by_64.png")
+javaObject := new(TouchButtonDownResource)
+ return JavaInit_NewTouchButtonDownResource(javaObject, javaObject) }
+func JavaInit_NewTouchButtonDownResource(this *TouchButtonDownResource, javaSelf any) *TouchButtonDownResource {
+TouchButtonDownResource_EnsureInitialized()
+
+    
+        JavaInit_NewTouchButtonResource(&this.TouchButtonResource, javaSelf, "/touch_button_down_arrow_64_by_64.png", "/touch_button_down_arrow_hint_64_by_64.png")
     return this
 }
 
+
+var TouchButtonDownResource_classInit JavaClassInit
+func TouchButtonDownResource_EnsureInitialized() {
+TouchButtonDownResource_classInit.Ensure(func() {
+TouchButtonDownResource_Instance = NewTouchButtonDownResource()
+})
+}
+func TouchButtonDownResource_Instance_Access() *ITouchButtonResource { TouchButtonDownResource_EnsureInitialized(); return &TouchButtonDownResource_Instance }

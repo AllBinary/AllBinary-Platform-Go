@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type CompositeSound struct {
+javaDesktopSelf any
+
     Sound
 }
 
@@ -60,8 +62,13 @@ func (this *CompositeSound) CompositeSound_() *CompositeSound {
 
 
 func NewCompositeSound(resource string) *CompositeSound {
-    this := &CompositeSound{}
-        this.Sound = *NewSound(resource)
+javaObject := new(CompositeSound)
+ return JavaInit_NewCompositeSound(javaObject, javaObject, resource) }
+func JavaInit_NewCompositeSound(this *CompositeSound, javaSelf any, resource string) *CompositeSound {
+this.javaDesktopSelf = javaSelf
+
+    
+        JavaInit_NewSound(&this.Sound, javaSelf, resource)
     return this
 }
 
@@ -71,3 +78,5 @@ func (this *CompositeSound) Init() {
         this.SetPlayerP(NewPlayerComposite(AllBinaryMediaManager_CreatePlayer(this.GetResource()), 570))
 }
 
+func (this *CompositeSound) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *CompositeSound) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

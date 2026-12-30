@@ -65,7 +65,14 @@ func (this *ReleaseControlledMotionGestureListener) initFields() {
 
 
 func NewReleaseControlledMotionGestureListener(signed CompleteMotionGestureListenerInterface) *ReleaseControlledMotionGestureListener {
-    this := &ReleaseControlledMotionGestureListener{}
+signed = JavaDesktopDynamic(signed)
+
+javaObject := new(ReleaseControlledMotionGestureListener)
+ return JavaInit_NewReleaseControlledMotionGestureListener(javaObject, javaObject, signed) }
+func JavaInit_NewReleaseControlledMotionGestureListener(this *ReleaseControlledMotionGestureListener, javaSelf any, signed CompleteMotionGestureListenerInterface) *ReleaseControlledMotionGestureListener {
+signed = JavaDesktopDynamic(signed)
+
+    
     this.initFields()
         this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
         this.Signed = signed
@@ -74,6 +81,8 @@ func NewReleaseControlledMotionGestureListener(signed CompleteMotionGestureListe
 
 
 func (this *ReleaseControlledMotionGestureListener) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         ForcedLogUtil_Log(this.CommonStrings.NOT_IMPLEMENTED, this)
 }
 
@@ -135,7 +144,7 @@ func (this *ReleaseControlledMotionGestureListener) Released(ev *MotionGestureEv
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            this.LogUtil.Put(fmt.Sprint(NewStringMaker().Append(this.CommonStrings.EXCEPTION_LABEL).Append(StringUtil_GetInstance().ToString(ev.GetMotionGesture()))), this, "release", e)
+            this.LogUtil.Put(JavaDesktopString(NewStringMaker().Append(this.CommonStrings.EXCEPTION_LABEL).Append(StringUtil_GetInstance().ToString(ev.GetMotionGesture()))), this, "release", e)
                 }
             }()
             if this.IsMouseGestureOccurring == false {

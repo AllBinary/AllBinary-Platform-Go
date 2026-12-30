@@ -55,7 +55,10 @@ func (this *NullCompleteMotionGestureReceiver) initFields() {
 
 
 func NewNullCompleteMotionGestureReceiver() *NullCompleteMotionGestureReceiver {
-    this := &NullCompleteMotionGestureReceiver{}
+javaObject := new(NullCompleteMotionGestureReceiver)
+ return JavaInit_NewNullCompleteMotionGestureReceiver(javaObject, javaObject) }
+func JavaInit_NewNullCompleteMotionGestureReceiver(this *NullCompleteMotionGestureReceiver, javaSelf any) *NullCompleteMotionGestureReceiver {
+    
     this.initFields()
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
         this.LogUtil.PutF("Null Gesture Reciever", this, commonStrings.CONSTRUCTOR)
@@ -65,5 +68,7 @@ func NewNullCompleteMotionGestureReceiver() *NullCompleteMotionGestureReceiver {
 
 // throws Exception
 func (this *NullCompleteMotionGestureReceiver) OnMotionGestureCompleted(list IBasicArrayList) {
+list = JavaDesktopDynamic(list)
+
 }
 

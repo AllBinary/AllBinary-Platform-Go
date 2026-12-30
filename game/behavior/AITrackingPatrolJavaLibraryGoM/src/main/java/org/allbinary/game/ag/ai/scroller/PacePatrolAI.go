@@ -45,6 +45,8 @@ var _ = unicode.IsDigit
 var _ = Java_Equals
 
 type PacePatrolAI struct {
+javaDesktopSelf any
+
     BasePatrolAI
     TrackingList IBasicArrayList
     FiringDistance int
@@ -79,8 +81,21 @@ func (this *PacePatrolAI) initFields() {
 
 
 func NewPacePatrolAI(hashtable *ABHashtable[any, any], ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *PacePatrolAI {
-    this := &PacePatrolAI{}
-        this.BasePatrolAI = *NewBasePatrolAI(hashtable, ownerLayerInterface, gameInput)
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+javaObject := new(PacePatrolAI)
+ return JavaInit_NewPacePatrolAI(javaObject, javaObject, hashtable, ownerLayerInterface, gameInput) }
+func JavaInit_NewPacePatrolAI(this *PacePatrolAI, javaSelf any, hashtable *ABHashtable[any, any], ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *PacePatrolAI {
+this.javaDesktopSelf = javaSelf
+
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+    
+        JavaInit_NewBasePatrolAI(&this.BasePatrolAI, javaSelf, hashtable, ownerLayerInterface, gameInput)
         this.initFields()
         TrackingEventHandler_GetInstance().AddListenerInterface(this)
         this.TrackingList = NewBasicArrayListD()
@@ -90,7 +105,9 @@ func NewPacePatrolAI(hashtable *ABHashtable[any, any], ownerLayerInterface IAllB
 
 // throws Exception
 func (this *PacePatrolAI) ProcessAI(allBinaryLayerManager IAllBinaryLayerManager) {
-        this.Update()
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
+        JavaDesktopDynamic[IBasePatrolAI](this).Update()
         var direction *Direction = this.SetFiringDirectionForTargetIfInRange(); _ = direction
         var directionFactory *DirectionFactory = DirectionFactory_GetInstance(); _ = directionFactory
         if direction == directionFactory.LEFT {
@@ -152,6 +169,8 @@ func (this *PacePatrolAI) Disable() {
 
 
 func (this *PacePatrolAI) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         ForcedLogUtil_Log(EventStrings_GetInstance().PERFORMANCE_MESSAGE, this)
 }
 
@@ -171,3 +190,5 @@ func (this *PacePatrolAI) SetFiringDistance(firingDistance int) {
         this.FiringDistance = firingDistance
 }
 
+func (this *PacePatrolAI) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *PacePatrolAI) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -46,20 +46,39 @@ var _ = unicode.IsDigit
 type MEUtil struct {
 }
 
-var MEUtil_Instance *MEUtil = NewMEUtil()
+var MEUtil_Instance *MEUtil 
 
 func NewMEUtil() *MEUtil {
-    this := &MEUtil{}
+javaObject := new(MEUtil)
+ return JavaInit_NewMEUtil(javaObject, javaObject) }
+func JavaInit_NewMEUtil(this *MEUtil, javaSelf any) *MEUtil {
+MEUtil_EnsureInitialized()
+
+    
     return this
 }
 
 
 func MEUtil_GetInstance() *MEUtil {
-        return MEUtil_Instance
+MEUtil_EnsureInitialized()
+
+        return (*MEUtil_Instance_Access())
 }
 
 
 func (this *MEUtil) AppendItem(form ICommandForm, item ILcduiItem) {
+form = JavaDesktopDynamic(form)
+
+item = JavaDesktopDynamic(item)
+
         MIDPUtil_GetInstance().AppendItem(form, item)
 }
 
+
+var MEUtil_classInit JavaClassInit
+func MEUtil_EnsureInitialized() {
+MEUtil_classInit.Ensure(func() {
+MEUtil_Instance = NewMEUtil()
+})
+}
+func MEUtil_Instance_Access() **MEUtil { MEUtil_EnsureInitialized(); return &MEUtil_Instance }

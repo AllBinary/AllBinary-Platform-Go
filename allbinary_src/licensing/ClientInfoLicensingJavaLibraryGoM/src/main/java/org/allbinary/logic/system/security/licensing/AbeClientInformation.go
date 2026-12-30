@@ -44,6 +44,8 @@ var _ = unicode.IsDigit
 
 // This is the information sent to the license server
 type AbeClientInformation struct {
+javaDesktopSelf any
+
     ClientInformation
     LogUtil *LogUtil
 }
@@ -66,8 +68,13 @@ func (this *AbeClientInformation) initFields() {
 
 
 func NewAbeClientInformation(name string, version string, specialName string, shortName string) *AbeClientInformation {
-    this := &AbeClientInformation{}
-        this.ClientInformation = *NewClientInformation(name, version, specialName, shortName)
+javaObject := new(AbeClientInformation)
+ return JavaInit_NewAbeClientInformation(javaObject, javaObject, name, version, specialName, shortName) }
+func JavaInit_NewAbeClientInformation(this *AbeClientInformation, javaSelf any, name string, version string, specialName string, shortName string) *AbeClientInformation {
+this.javaDesktopSelf = javaSelf
+
+    
+        JavaInit_NewClientInformation(&this.ClientInformation, javaSelf, name, version, specialName, shortName)
         this.initFields()
     return this
 }
@@ -94,10 +101,12 @@ func (this *AbeClientInformation) Init() {
                 this.SetLicenseId(NONE)
             }
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-            PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append("Special Name: ").Append(this.GetSpecialName())), this, commonStrings.CONSTRUCTOR)
+            PreLogUtil_Put(JavaDesktopString(NewStringMaker().Append("Special Name: ").Append(this.GetSpecialName())), this, commonStrings.CONSTRUCTOR)
             return
         }(); tryControl1 == 1 {
             return
         }
 }
 
+func (this *AbeClientInformation) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *AbeClientInformation) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

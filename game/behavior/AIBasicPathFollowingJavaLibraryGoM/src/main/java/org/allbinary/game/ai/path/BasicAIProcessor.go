@@ -63,7 +63,14 @@ func (this *BasicAIProcessor) initFields() {
 
 
 func NewBasicAIProcessor(name string, geographicMapCellHistory *GeographicMapCellHistory, geographicMapCellPathHistoryInfo *GeographicMapCellPathHistoryInfo, chosenPathList IBasicArrayList, angleInfo *AngleInfo, seed int) *BasicAIProcessor {
-    this := &BasicAIProcessor{}
+chosenPathList = JavaDesktopDynamic(chosenPathList)
+
+javaObject := new(BasicAIProcessor)
+ return JavaInit_NewBasicAIProcessor(javaObject, javaObject, name, geographicMapCellHistory, geographicMapCellPathHistoryInfo, chosenPathList, angleInfo, seed) }
+func JavaInit_NewBasicAIProcessor(this *BasicAIProcessor, javaSelf any, name string, geographicMapCellHistory *GeographicMapCellHistory, geographicMapCellPathHistoryInfo *GeographicMapCellPathHistoryInfo, chosenPathList IBasicArrayList, angleInfo *AngleInfo, seed int) *BasicAIProcessor {
+chosenPathList = JavaDesktopDynamic(chosenPathList)
+
+    
     this.initFields()
         this.Name = name
         this.GeographicMapCellHistory = geographicMapCellHistory
@@ -77,6 +84,8 @@ func NewBasicAIProcessor(name string, geographicMapCellHistory *GeographicMapCel
 
 
 func (this *BasicAIProcessor) SetNewPath(geographicMapCellHistory *GeographicMapCellHistory, chosenPathList IBasicArrayList) {
+chosenPathList = JavaDesktopDynamic(chosenPathList)
+
         this.SetGeographicMapCellHistory(geographicMapCellHistory)
         this.GeographicMapCellPositionBasicArrayList = chosenPathList
         this.Init()
@@ -93,6 +102,8 @@ func (this *BasicAIProcessor) Init() {
 
 // throws Exception
 func (this *BasicAIProcessor) GoTowardNextChosenOnPathPosition(currentGeographicMapCellPosition IGeographicMapCellPosition) int {
+currentGeographicMapCellPosition = JavaDesktopDynamic(currentGeographicMapCellPosition)
+
         var keyDirection int = -1; _ = keyDirection
         var goToGeographicMapCellPosition IGeographicMapCellPosition = this.GeographicMapCellPathHistoryInfo.GetNextChosenOnPathGeographicMapCellPosition(); _ = goToGeographicMapCellPosition
         var geographicMapDirectionData *Direction = this.GeographicMapDirectionUtil.GetDirectionFromCellPositionToAdjacentCellPosition(currentGeographicMapCellPosition, goToGeographicMapCellPosition); _ = geographicMapDirectionData
@@ -112,6 +123,10 @@ func (this *BasicAIProcessor) Update() {
 
 // throws Exception
 func (this *BasicAIProcessor) ProcessAI(myManager IAllBinaryLayerManager, currentGeographicMapCellPosition IGeographicMapCellPosition) int {
+currentGeographicMapCellPosition = JavaDesktopDynamic(currentGeographicMapCellPosition)
+
+myManager = JavaDesktopDynamic(myManager)
+
         var keyDirection int = -1; _ = keyDirection
         if this.GeographicMapCellPositionBasicArrayList.Contains(currentGeographicMapCellPosition) {
             this.Update()
@@ -152,4 +167,3 @@ func (this *BasicAIProcessor) GetGeographicMapCellHistory() *GeographicMapCellHi
 func (this *BasicAIProcessor) SetGeographicMapCellHistory(geographicMapCellHistory *GeographicMapCellHistory) {
         this.GeographicMapCellHistory = geographicMapCellHistory
 }
-

@@ -60,8 +60,15 @@ func (this *ImageArraySpecialAnimation) initFields() {
 
 
 func NewImageArraySpecialAnimation(imageArray []IImage, animationBehavior IAnimationBehavior) *ImageArraySpecialAnimation {
-    this := &ImageArraySpecialAnimation{}
-        this.ImageArrayAnimation = *NewImageArrayAnimation(imageArray, animationBehavior)
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(ImageArraySpecialAnimation)
+ return JavaInit_NewImageArraySpecialAnimation(javaObject, javaObject, imageArray, animationBehavior) }
+func JavaInit_NewImageArraySpecialAnimation(this *ImageArraySpecialAnimation, javaSelf any, imageArray []IImage, animationBehavior IAnimationBehavior) *ImageArraySpecialAnimation {
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewImageArrayAnimation(&this.ImageArrayAnimation, javaSelf, imageArray, animationBehavior)
         this.initFields()
         this.Reset()
     return this
@@ -107,8 +114,9 @@ func (this *ImageArraySpecialAnimation) IsComplete() bool {
 
 
 func (this *ImageArraySpecialAnimation) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         x = DisplayInfoSingleton_GetInstance().GetLastHalfWidth() - (this.GetImage(this.CircularIndexUtil.GetIndex()).GetWidth() >> 1)
         y = 5
         this.ImageArrayAnimation.PaintXY(graphics, x, y)
 }
-

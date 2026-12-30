@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type LayerProcessor struct {
+javaDesktopSelf any
+
     CommonStrings *CommonStrings
     LayerManager ILayerManager
 }
@@ -70,7 +72,16 @@ func (this *LayerProcessor) initFields() {
 
 
 func NewLayerProcessor(layerManager ILayerManager) *LayerProcessor {
-    this := &LayerProcessor{}
+layerManager = JavaDesktopDynamic(layerManager)
+
+javaObject := new(LayerProcessor)
+ return JavaInit_NewLayerProcessor(javaObject, javaObject, layerManager) }
+func JavaInit_NewLayerProcessor(this *LayerProcessor, javaSelf any, layerManager ILayerManager) *LayerProcessor {
+this.javaDesktopSelf = javaSelf
+
+layerManager = JavaDesktopDynamic(layerManager)
+
+    
     this.initFields()
         this.LayerManager = layerManager
     return this
@@ -79,13 +90,19 @@ func NewLayerProcessor(layerManager ILayerManager) *LayerProcessor {
 
 // throws Exception
 func (this *LayerProcessor) ProcessAt(allBinaryLayerManager IAllBinaryLayerManager, layerInterface IAllBinaryLayer, index int) {
-        panic(errors.New(fmt.Sprint(this.CommonStrings.NOT_IMPLEMENTED)))
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
+layerInterface = JavaDesktopDynamic(layerInterface)
+
+        panic(errors.New(JavaDesktopString(this.CommonStrings.NOT_IMPLEMENTED)))
 }
 
 
 // throws Exception
 func (this *LayerProcessor) IsProcessorLayer(layerInterface IAllBinaryLayer) bool {
-        panic(errors.New(fmt.Sprint(this.CommonStrings.NOT_IMPLEMENTED)))
+layerInterface = JavaDesktopDynamic(layerInterface)
+
+        panic(errors.New(JavaDesktopString(this.CommonStrings.NOT_IMPLEMENTED)))
 }
 
 
@@ -96,10 +113,15 @@ func (this *LayerProcessor) GetLayerManager() ILayerManager {
 
 // throws Exception
 func (this *LayerProcessor) Process(allBinaryLayerManager IAllBinaryLayerManager) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
         var layerManager ILayerManager = this.GetLayerManager(); _ = layerManager
         var size int = layerManager.GetSize(); _ = size
         for index := int(0); index < size; index++ {
-            this.ProcessAt(allBinaryLayerManager, func() IAllBinaryLayer { value := any(layerManager.GetLayerAt(index)); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }(), index)
+            JavaDesktopDynamic[ILayerProcessor](this).ProcessAt(allBinaryLayerManager, func() IAllBinaryLayer { value := any(layerManager.GetLayerAt(index)); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }(), index)
         }
 }
 
+
+func (this *LayerProcessor) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *LayerProcessor) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

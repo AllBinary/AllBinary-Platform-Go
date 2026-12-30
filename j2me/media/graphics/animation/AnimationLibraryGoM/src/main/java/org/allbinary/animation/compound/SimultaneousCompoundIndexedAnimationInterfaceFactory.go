@@ -49,8 +49,15 @@ type SimultaneousCompoundIndexedAnimationInterfaceFactory struct {
 
 
 func NewSimultaneousCompoundIndexedAnimationInterfaceFactory(basicAnimationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface, animationBehaviorFactory IAnimationBehaviorFactory) *SimultaneousCompoundIndexedAnimationInterfaceFactory {
-    this := &SimultaneousCompoundIndexedAnimationInterfaceFactory{}
-        this.CompoundAnimationInterfaceFactory = *NewCompoundAnimationInterfaceFactory(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+javaObject := new(SimultaneousCompoundIndexedAnimationInterfaceFactory)
+ return JavaInit_NewSimultaneousCompoundIndexedAnimationInterfaceFactory(javaObject, javaObject, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory) }
+func JavaInit_NewSimultaneousCompoundIndexedAnimationInterfaceFactory(this *SimultaneousCompoundIndexedAnimationInterfaceFactory, javaSelf any, basicAnimationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface, animationBehaviorFactory IAnimationBehaviorFactory) *SimultaneousCompoundIndexedAnimationInterfaceFactory {
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+    
+        JavaInit_NewCompoundAnimationInterfaceFactory(&this.CompoundAnimationInterfaceFactory, javaSelf, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
     return this
 }
 

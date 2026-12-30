@@ -45,28 +45,51 @@ var _ = unicode.IsDigit
 type ImageScaleUtil struct {
 }
 
-var ImageScaleUtil_Instance *ImageScaleUtil = NewImageScaleUtil()
+var ImageScaleUtil_Instance *ImageScaleUtil 
 
 
 func ImageScaleUtil_GetInstance() *ImageScaleUtil {
-        return ImageScaleUtil_Instance
+ImageScaleUtil_EnsureInitialized()
+
+        return (*ImageScaleUtil_Instance_Access())
 }
 
 
 func NewImageScaleUtil() *ImageScaleUtil {
-    this := &ImageScaleUtil{}
+javaObject := new(ImageScaleUtil)
+ return JavaInit_NewImageScaleUtil(javaObject, javaObject) }
+func JavaInit_NewImageScaleUtil(this *ImageScaleUtil, javaSelf any) *ImageScaleUtil {
+ImageScaleUtil_EnsureInitialized()
+
+    
     return this
 }
 
 
 // throws Exception
 func (this *ImageScaleUtil) CreateImage2(imageCache IImageCache, originalImage IImage, scaleNominatorX float32, scaleDenominatorX float32, scaleNominatorY float32, scaleDenominatorY float32, cached bool) IImage {
+imageCache = JavaDesktopDynamic(imageCache)
+
+originalImage = JavaDesktopDynamic(originalImage)
+
         return this.CreateImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, true)
 }
 
 
 // throws Exception
 func (this *ImageScaleUtil) CreateImage3(imageCache IImageCache, originalImage IImage, scaleNominatorX float32, scaleDenominatorX float32, scaleNominatorY float32, scaleDenominatorY float32, cached bool, mutable bool) IImage {
+imageCache = JavaDesktopDynamic(imageCache)
+
+originalImage = JavaDesktopDynamic(originalImage)
+
         return originalImage
 }
 
+
+var ImageScaleUtil_classInit JavaClassInit
+func ImageScaleUtil_EnsureInitialized() {
+ImageScaleUtil_classInit.Ensure(func() {
+ImageScaleUtil_Instance = NewImageScaleUtil()
+})
+}
+func ImageScaleUtil_Instance_Access() **ImageScaleUtil { ImageScaleUtil_EnsureInitialized(); return &ImageScaleUtil_Instance }

@@ -47,17 +47,24 @@ type DemoCanvasProgressUtil struct {
 
 
 func NewDemoCanvasProgressUtil() *DemoCanvasProgressUtil {
-    this := &DemoCanvasProgressUtil{}
+javaObject := new(DemoCanvasProgressUtil)
+ return JavaInit_NewDemoCanvasProgressUtil(javaObject, javaObject) }
+func JavaInit_NewDemoCanvasProgressUtil(this *DemoCanvasProgressUtil, javaSelf any) *DemoCanvasProgressUtil {
+    
     return this
 }
 
 
 func DemoCanvasProgressUtil_ShowProgress(demoCanvas IDemoCanvas) {
+demoCanvas = JavaDesktopDynamic(demoCanvas)
+
         DemoCanvasProgressUtil_ShowProgressOptionallyInTheBackground(demoCanvas, false)
 }
 
 
 func DemoCanvasProgressUtil_ShowProgressOptionallyInTheBackground(demoCanvas IDemoCanvas, background bool) {
+demoCanvas = JavaDesktopDynamic(demoCanvas)
+
         var progressCanvas IProgressCanvas = ProgressCanvasFactory_GetInstance(); _ = progressCanvas
         progressCanvas.StartBackground(background)
         var paintableArray []PaintableInterface = make([]PaintableInterface, 2); _ = paintableArray
@@ -66,4 +73,3 @@ func DemoCanvasProgressUtil_ShowProgressOptionallyInTheBackground(demoCanvas IDe
         demoCanvas.SetDefaultPaintableInterface(NewPaintableComposite(paintableArray))
         demoCanvas.SetPaintableInterface(demoCanvas.GetDefaultPaintableInterface())
 }
-

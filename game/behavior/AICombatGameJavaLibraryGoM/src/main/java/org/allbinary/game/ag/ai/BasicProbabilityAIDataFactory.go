@@ -49,13 +49,16 @@ type BasicProbabilityAIDataFactory struct {
 
 
 func NewBasicProbabilityAIDataFactory() *BasicProbabilityAIDataFactory {
-    this := &BasicProbabilityAIDataFactory{}
+javaObject := new(BasicProbabilityAIDataFactory)
+ return JavaInit_NewBasicProbabilityAIDataFactory(javaObject, javaObject) }
+func JavaInit_NewBasicProbabilityAIDataFactory(this *BasicProbabilityAIDataFactory, javaSelf any) *BasicProbabilityAIDataFactory {
+    
     return this
 }
 
 
 func (this *BasicProbabilityAIDataFactory) GetInstance() *ABHashtable[any, any] {
-        var likelyhoodIntegerArray [][]int = func() [][]int { array := make([][]int, Canvas_KEY_NUM9 + 1); for index := range array { array[index] = make([]int, 2) }; return array }(); _ = likelyhoodIntegerArray
+        var likelyhoodIntegerArray [][]int = Java_IntegerNulls(func() [][]int { array := make([][]int, Canvas_KEY_NUM9 + 1); for index := range array { array[index] = make([]int, 2) }; return array }()); _ = likelyhoodIntegerArray
         var smallIntegerSingletonFactory *SmallIntegerSingletonFactory = SmallIntegerSingletonFactory_GetInstance(); _ = smallIntegerSingletonFactory
         likelyhoodIntegerArray[Canvas_UP][0] = smallIntegerSingletonFactory.GetAt(0)
         likelyhoodIntegerArray[Canvas_UP][1] = smallIntegerSingletonFactory.GetAt(10)
@@ -71,7 +74,7 @@ func (this *BasicProbabilityAIDataFactory) GetInstance() *ABHashtable[any, any] 
         likelyhoodIntegerArray[Canvas_KEY_NUM9][1] = smallIntegerSingletonFactory.GetAt(30)
         likelyhoodIntegerArray[Canvas_KEY_NUM1][0] = smallIntegerSingletonFactory.GetAt(30)
         likelyhoodIntegerArray[Canvas_KEY_NUM1][1] = smallIntegerSingletonFactory.GetAt(40)
-        var repeatLikelyhoodIntegerArray []int = make([]int, Canvas_KEY_NUM9 + 1); _ = repeatLikelyhoodIntegerArray
+        var repeatLikelyhoodIntegerArray []int = Java_IntegerNulls(make([]int, Canvas_KEY_NUM9 + 1)); _ = repeatLikelyhoodIntegerArray
         repeatLikelyhoodIntegerArray[Canvas_UP] = smallIntegerSingletonFactory.GetAt(0)
         repeatLikelyhoodIntegerArray[Canvas_DOWN] = smallIntegerSingletonFactory.GetAt(0)
         repeatLikelyhoodIntegerArray[Canvas_LEFT] = smallIntegerSingletonFactory.GetAt(0)
@@ -79,7 +82,6 @@ func (this *BasicProbabilityAIDataFactory) GetInstance() *ABHashtable[any, any] 
         repeatLikelyhoodIntegerArray[Canvas_KEY_NUM7] = smallIntegerSingletonFactory.GetAt(0)
         repeatLikelyhoodIntegerArray[Canvas_KEY_NUM9] = smallIntegerSingletonFactory.GetAt(0)
         repeatLikelyhoodIntegerArray[Canvas_KEY_NUM1] = smallIntegerSingletonFactory.GetAt(10)
-        var inputProbability *InputProbability = NewInputProbability(likelyhoodIntegerArray, repeatLikelyhoodIntegerArray, 42, NoTimeDelayHelper_SINGLETON); _ = inputProbability
+        var inputProbability *InputProbability = NewInputProbability(likelyhoodIntegerArray, repeatLikelyhoodIntegerArray, 42, (*NoTimeDelayHelper_SINGLETON_Access())); _ = inputProbability
         return inputProbability.ToHashtable()
 }
-

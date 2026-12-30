@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type InputProcessor struct {
+javaDesktopSelf any
+
     GameInputStrings *GameInputStrings
 }
 
@@ -63,7 +65,12 @@ func (this *InputProcessor) initFields() {
 }
 
 func NewInputProcessor() *InputProcessor {
-    this := &InputProcessor{}
+javaObject := new(InputProcessor)
+ return JavaInit_NewInputProcessor(javaObject, javaObject) }
+func JavaInit_NewInputProcessor(this *InputProcessor, javaSelf any) *InputProcessor {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
     return this
 }
@@ -74,5 +81,10 @@ func (this *InputProcessor) KeyPressedByDevice(keyCode int, deviceId int) {
 
 
 func (this *InputProcessor) KeyReleasedByDevice(canvas ICanvas, keyCode int, deviceId int) {
+canvas = JavaDesktopDynamic(canvas)
+
 }
 
+
+func (this *InputProcessor) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *InputProcessor) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

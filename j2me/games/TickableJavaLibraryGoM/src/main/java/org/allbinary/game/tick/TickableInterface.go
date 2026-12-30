@@ -47,4 +47,3 @@ type TickableInterface interface {
     ProcessTick(allBinaryLayerManager IAllBinaryLayerManager)
 }
 
-

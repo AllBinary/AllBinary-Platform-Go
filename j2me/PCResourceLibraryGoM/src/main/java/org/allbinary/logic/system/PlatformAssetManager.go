@@ -45,16 +45,23 @@ var _ = unicode.IsDigit
 type PlatformAssetManager struct {
 }
 
-var PlatformAssetManager_Instance *PlatformAssetManager = NewPlatformAssetManager()
+var PlatformAssetManager_Instance *PlatformAssetManager 
 
 func NewPlatformAssetManager() *PlatformAssetManager {
-    this := &PlatformAssetManager{}
+javaObject := new(PlatformAssetManager)
+ return JavaInit_NewPlatformAssetManager(javaObject, javaObject) }
+func JavaInit_NewPlatformAssetManager(this *PlatformAssetManager, javaSelf any) *PlatformAssetManager {
+PlatformAssetManager_EnsureInitialized()
+
+    
     return this
 }
 
 
 func PlatformAssetManager_GetInstance() *PlatformAssetManager {
-        return PlatformAssetManager_Instance
+PlatformAssetManager_EnsureInitialized()
+
+        return (*PlatformAssetManager_Instance_Access())
 }
 
 
@@ -65,3 +72,11 @@ func (this *PlatformAssetManager) GetResourceAsStream(resource string) IInputStr
         return inputStream
 }
 
+
+var PlatformAssetManager_classInit JavaClassInit
+func PlatformAssetManager_EnsureInitialized() {
+PlatformAssetManager_classInit.Ensure(func() {
+PlatformAssetManager_Instance = NewPlatformAssetManager()
+})
+}
+func PlatformAssetManager_Instance_Access() **PlatformAssetManager { PlatformAssetManager_EnsureInitialized(); return &PlatformAssetManager_Instance }

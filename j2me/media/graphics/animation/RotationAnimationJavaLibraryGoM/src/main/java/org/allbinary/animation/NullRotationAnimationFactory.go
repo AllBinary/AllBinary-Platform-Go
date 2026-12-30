@@ -49,7 +49,7 @@ type NullRotationAnimationFactory struct {
 
 // Implements AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface
 
-var NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORY *NullRotationAnimationFactory = NewNullRotationAnimationFactory()
+var NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORY *NullRotationAnimationFactory 
 
 func (this *NullRotationAnimationFactory) initFields() {
     this.NULL_ROTATION_ANIMATION_ARRAY = make([]IRotationAnimation, 0)
@@ -58,14 +58,21 @@ func (this *NullRotationAnimationFactory) initFields() {
 
 
 func NewNullRotationAnimationFactory() *NullRotationAnimationFactory {
-    this := &NullRotationAnimationFactory{}
+javaObject := new(NullRotationAnimationFactory)
+ return JavaInit_NewNullRotationAnimationFactory(javaObject, javaObject) }
+func JavaInit_NewNullRotationAnimationFactory(this *NullRotationAnimationFactory, javaSelf any) *NullRotationAnimationFactory {
+NullRotationAnimationFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func NullRotationAnimationFactory_GetFactoryInstance() *NullRotationAnimationFactory {
-        return NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORY
+NullRotationAnimationFactory_EnsureInitialized()
+
+        return (*NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORY_Access())
 }
 
 
@@ -76,6 +83,8 @@ func (this *NullRotationAnimationFactory) GetInstance(instanceId int) IAnimation
 
 // throws Exception
 func (this *NullRotationAnimationFactory) GetInstanceAnimation(animationInterface IAnimation) IAnimation {
+animationInterface = JavaDesktopDynamic(animationInterface)
+
         return this.NULL_ANIMATION
 }
 
@@ -83,3 +92,11 @@ func (this *NullRotationAnimationFactory) GetInstanceAnimation(animationInterfac
 func (this *NullRotationAnimationFactory) SetInitialScale(scaleProperties *ScaleProperties) {
 }
 
+
+var NullRotationAnimationFactory_classInit JavaClassInit
+func NullRotationAnimationFactory_EnsureInitialized() {
+NullRotationAnimationFactory_classInit.Ensure(func() {
+NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORY = NewNullRotationAnimationFactory()
+})
+}
+func NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORY_Access() **NullRotationAnimationFactory { NullRotationAnimationFactory_EnsureInitialized(); return &NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORY }

@@ -45,15 +45,30 @@ var _ = unicode.IsDigit
 type StatePaintableFactory struct {
 }
 
-var StatePaintableFactory_Instance IStatePaintable = NewStatePaintable()
+var StatePaintableFactory_Instance IStatePaintable 
 
 func NewStatePaintableFactory() *StatePaintableFactory {
-    this := &StatePaintableFactory{}
+javaObject := new(StatePaintableFactory)
+ return JavaInit_NewStatePaintableFactory(javaObject, javaObject) }
+func JavaInit_NewStatePaintableFactory(this *StatePaintableFactory, javaSelf any) *StatePaintableFactory {
+StatePaintableFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func StatePaintableFactory_GetInstance() IStatePaintable {
-        return StatePaintableFactory_Instance
+StatePaintableFactory_EnsureInitialized()
+
+        return (*StatePaintableFactory_Instance_Access())
 }
 
+
+var StatePaintableFactory_classInit JavaClassInit
+func StatePaintableFactory_EnsureInitialized() {
+StatePaintableFactory_classInit.Ensure(func() {
+StatePaintableFactory_Instance = NewStatePaintable()
+})
+}
+func StatePaintableFactory_Instance_Access() *IStatePaintable { StatePaintableFactory_EnsureInitialized(); return &StatePaintableFactory_Instance }

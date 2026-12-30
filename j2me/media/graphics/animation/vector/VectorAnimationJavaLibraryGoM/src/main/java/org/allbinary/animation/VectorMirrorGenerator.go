@@ -47,7 +47,7 @@ type VectorMirrorGenerator struct {
     VectorAnimationUtil *VectorAnimationUtil
 }
 
-var VectorMirrorGenerator_Instance *VectorMirrorGenerator = NewVectorMirrorGenerator()
+var VectorMirrorGenerator_Instance *VectorMirrorGenerator 
 
 func (this *VectorMirrorGenerator) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -56,12 +56,19 @@ func (this *VectorMirrorGenerator) initFields() {
 
 
 func VectorMirrorGenerator_GetInstance() *VectorMirrorGenerator {
-        return VectorMirrorGenerator_Instance
+VectorMirrorGenerator_EnsureInitialized()
+
+        return (*VectorMirrorGenerator_Instance_Access())
 }
 
 
 func NewVectorMirrorGenerator() *VectorMirrorGenerator {
-    this := &VectorMirrorGenerator{}
+javaObject := new(VectorMirrorGenerator)
+ return JavaInit_NewVectorMirrorGenerator(javaObject, javaObject) }
+func JavaInit_NewVectorMirrorGenerator(this *VectorMirrorGenerator, javaSelf any) *VectorMirrorGenerator {
+VectorMirrorGenerator_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -94,7 +101,7 @@ func (this *VectorMirrorGenerator) GetInstance_1(points [][][]int, width int) []
                 pointsBasicArrayList.Add(pointBasicArrayList)
             }
             for index := int(0); index < len(points); index++ {
-                pointsBasicArrayList.Add(this.GetInstance(func() IBasicArrayList { value := any(pointsBasicArrayList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(), width).([]int))
+                pointsBasicArrayList.Add(this.GetInstance(func() IBasicArrayList { value := any(pointsBasicArrayList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(), width).(IBasicArrayList))
             }
             var newPoints [][][]int = this.VectorAnimationUtil.ToAnimationArrayFromListOfPointList(pointsBasicArrayList); _ = newPoints
             tryControl1, tryResult1 = 1, newPoints; return
@@ -122,9 +129,18 @@ func (this *VectorMirrorGenerator) GetInstance(args ...any) any {
 
 // throws Exception
 func (this *VectorMirrorGenerator) GetInstance_2(pointBasicArrayList IBasicArrayList, width int) IBasicArrayList {
+pointBasicArrayList = JavaDesktopDynamic(pointBasicArrayList)
+
         var graphicsPipe IBasicGraphicsPipeline = NewBasicGraphicsPipeline(pointBasicArrayList); _ = graphicsPipe
         graphicsPipe.CreateMatrix()
         graphicsPipe.Mirror(width)
         return graphicsPipe.GetMatrix()
 }
 
+var VectorMirrorGenerator_classInit JavaClassInit
+func VectorMirrorGenerator_EnsureInitialized() {
+VectorMirrorGenerator_classInit.Ensure(func() {
+VectorMirrorGenerator_Instance = NewVectorMirrorGenerator()
+})
+}
+func VectorMirrorGenerator_Instance_Access() **VectorMirrorGenerator { VectorMirrorGenerator_EnsureInitialized(); return &VectorMirrorGenerator_Instance }

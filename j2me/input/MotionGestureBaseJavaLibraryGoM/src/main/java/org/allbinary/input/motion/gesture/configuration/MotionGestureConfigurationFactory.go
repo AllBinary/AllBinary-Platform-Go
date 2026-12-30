@@ -45,16 +45,31 @@ var _ = unicode.IsDigit
 type MotionGestureConfigurationFactory struct {
 }
 
-var MotionGestureConfigurationFactory_Config *MotionGestureConfiguration = NewMotionGestureConfiguration()
+var MotionGestureConfigurationFactory_Config *MotionGestureConfiguration 
 
 
 func NewMotionGestureConfigurationFactory() *MotionGestureConfigurationFactory {
-    this := &MotionGestureConfigurationFactory{}
+javaObject := new(MotionGestureConfigurationFactory)
+ return JavaInit_NewMotionGestureConfigurationFactory(javaObject, javaObject) }
+func JavaInit_NewMotionGestureConfigurationFactory(this *MotionGestureConfigurationFactory, javaSelf any) *MotionGestureConfigurationFactory {
+MotionGestureConfigurationFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func MotionGestureConfigurationFactory_GetInstance() *MotionGestureConfiguration {
-        return MotionGestureConfigurationFactory_Config
+MotionGestureConfigurationFactory_EnsureInitialized()
+
+        return (*MotionGestureConfigurationFactory_Config_Access())
 }
 
+
+var MotionGestureConfigurationFactory_classInit JavaClassInit
+func MotionGestureConfigurationFactory_EnsureInitialized() {
+MotionGestureConfigurationFactory_classInit.Ensure(func() {
+MotionGestureConfigurationFactory_Config = NewMotionGestureConfiguration()
+})
+}
+func MotionGestureConfigurationFactory_Config_Access() **MotionGestureConfiguration { MotionGestureConfigurationFactory_EnsureInitialized(); return &MotionGestureConfigurationFactory_Config }

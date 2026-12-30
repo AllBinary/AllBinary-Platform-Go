@@ -55,7 +55,10 @@ func (this *LineAnimationFactory) initFields() {
 
 
 func NewLineAnimationFactory(basicColor *BasicColor) *LineAnimationFactory {
-    this := &LineAnimationFactory{}
+javaObject := new(LineAnimationFactory)
+ return JavaInit_NewLineAnimationFactory(javaObject, javaObject, basicColor) }
+func JavaInit_NewLineAnimationFactory(this *LineAnimationFactory, javaSelf any, basicColor *BasicColor) *LineAnimationFactory {
+    
     this.initFields()
         this.BasicColor = basicColor
     return this

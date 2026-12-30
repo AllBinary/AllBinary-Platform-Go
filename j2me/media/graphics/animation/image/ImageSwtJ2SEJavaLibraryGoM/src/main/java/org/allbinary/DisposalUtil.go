@@ -46,25 +46,34 @@ type DisposalUtil struct {
     CommonStrings *CommonStrings
 }
 
-var DisposalUtil_Instance *DisposalUtil = NewDisposalUtil()
+var DisposalUtil_Instance *DisposalUtil 
 
 func (this *DisposalUtil) initFields() {
     this.CommonStrings = CommonStrings_GetInstance()
 }
 
 func NewDisposalUtil() *DisposalUtil {
-    this := &DisposalUtil{}
+javaObject := new(DisposalUtil)
+ return JavaInit_NewDisposalUtil(javaObject, javaObject) }
+func JavaInit_NewDisposalUtil(this *DisposalUtil, javaSelf any) *DisposalUtil {
+DisposalUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func DisposalUtil_GetInstance() *DisposalUtil {
-        return DisposalUtil_Instance
+DisposalUtil_EnsureInitialized()
+
+        return (*DisposalUtil_Instance_Access())
 }
 
 
 func (this *DisposalUtil) DisposeImage(image IImage) {
+image = JavaDesktopDynamic(image)
+
         if image == nil {
             return
         }
@@ -77,9 +86,18 @@ func (this *DisposalUtil) DisposeImage(image IImage) {
 
 
 func (this *DisposalUtil) DisposeResource(resource IEclipseResource) {
+resource = JavaDesktopDynamic(resource)
+
         if !resource.IsDisposed() {
             fmt.Println(this.CommonStrings.CLOSE)
             resource.Dispose()
         }
 }
 
+var DisposalUtil_classInit JavaClassInit
+func DisposalUtil_EnsureInitialized() {
+DisposalUtil_classInit.Ensure(func() {
+DisposalUtil_Instance = NewDisposalUtil()
+})
+}
+func DisposalUtil_Instance_Access() **DisposalUtil { DisposalUtil_EnsureInitialized(); return &DisposalUtil_Instance }

@@ -59,7 +59,10 @@ func (this *ScreenCapture) ScreenCapture_() *ScreenCapture {
 
 
 func NewScreenCapture() *ScreenCapture {
-    this := &ScreenCapture{}
+javaObject := new(ScreenCapture)
+ return JavaInit_NewScreenCapture(javaObject, javaObject) }
+func JavaInit_NewScreenCapture(this *ScreenCapture, javaSelf any) *ScreenCapture {
+    
     return this
 }
 

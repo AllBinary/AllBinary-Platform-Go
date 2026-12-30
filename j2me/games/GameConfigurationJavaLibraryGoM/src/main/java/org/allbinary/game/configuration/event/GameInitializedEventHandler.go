@@ -46,24 +46,43 @@ type GameInitializedEventHandler struct {
     BasicEventHandler
 }
 
-var GameInitializedEventHandler_GameKeyEventHandler *GameInitializedEventHandler = NewGameInitializedEventHandler()
+var GameInitializedEventHandler_GameKeyEventHandler *GameInitializedEventHandler 
 
 
 func NewGameInitializedEventHandler() *GameInitializedEventHandler {
-    this := &GameInitializedEventHandler{}
-    this.BasicEventHandler = *NewBasicEventHandler()
+javaObject := new(GameInitializedEventHandler)
+ return JavaInit_NewGameInitializedEventHandler(javaObject, javaObject) }
+func JavaInit_NewGameInitializedEventHandler(this *GameInitializedEventHandler, javaSelf any) *GameInitializedEventHandler {
+GameInitializedEventHandler_EnsureInitialized()
+
+    
+    JavaInit_NewBasicEventHandler(&this.BasicEventHandler, javaSelf)
     return this
 }
 
 
 func GameInitializedEventHandler_GetInstance() *GameInitializedEventHandler {
-        return GameInitializedEventHandler_GameKeyEventHandler
+GameInitializedEventHandler_EnsureInitialized()
+
+        return (*GameInitializedEventHandler_GameKeyEventHandler_Access())
 }
 
 
 // throws Exception
 func (this *GameInitializedEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
+eventObject = JavaDesktopDynamic(eventObject)
+
         var gameInitializedListenerInterface GameInitializedListenerInterface = (func() GameInitializedListenerInterface { value := any(eventListenerInterface); if value == nil { var zero GameInitializedListenerInterface; return zero }; return value.(GameInitializedListenerInterface) }()); _ = gameInitializedListenerInterface
         gameInitializedListenerInterface.OnGameInitialized(func() *GameInitializedEvent { value := any(eventObject); if value == nil { var zero *GameInitializedEvent; return zero }; return value.(*GameInitializedEvent) }())
 }
 
+
+var GameInitializedEventHandler_classInit JavaClassInit
+func GameInitializedEventHandler_EnsureInitialized() {
+GameInitializedEventHandler_classInit.Ensure(func() {
+GameInitializedEventHandler_GameKeyEventHandler = NewGameInitializedEventHandler()
+})
+}
+func GameInitializedEventHandler_GameKeyEventHandler_Access() **GameInitializedEventHandler { GameInitializedEventHandler_EnsureInitialized(); return &GameInitializedEventHandler_GameKeyEventHandler }

@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BasicMenuInputProcessor struct {
+javaDesktopSelf any
+
     PlayerGameInput
     MotionGestureEventList IBasicArrayList
     Canvas ICanvas
@@ -68,13 +70,26 @@ func (this *BasicMenuInputProcessor) BasicMenuInputProcessor_() *BasicMenuInputP
 
 func (this *BasicMenuInputProcessor) initFields() {
     this.MotionGestureEventList = NewBasicArrayListD()
-    this.Canvas = NullCanvas_NULL_CANVAS
+    this.Canvas = (*NullCanvas_NULL_CANVAS_Access())
 }
 
 
 func NewBasicMenuInputProcessor(gameKeyEventList IBasicArrayList, playerInputId int, gameCanvas ICanvas) *BasicMenuInputProcessor {
-    this := &BasicMenuInputProcessor{}
-        this.PlayerGameInput = *NewPlayerGameInput(gameKeyEventList, NewBasicArrayListD(), playerInputId)
+gameKeyEventList = JavaDesktopDynamic(gameKeyEventList)
+
+gameCanvas = JavaDesktopDynamic(gameCanvas)
+
+javaObject := new(BasicMenuInputProcessor)
+ return JavaInit_NewBasicMenuInputProcessor(javaObject, javaObject, gameKeyEventList, playerInputId, gameCanvas) }
+func JavaInit_NewBasicMenuInputProcessor(this *BasicMenuInputProcessor, javaSelf any, gameKeyEventList IBasicArrayList, playerInputId int, gameCanvas ICanvas) *BasicMenuInputProcessor {
+this.javaDesktopSelf = javaSelf
+
+gameKeyEventList = JavaDesktopDynamic(gameKeyEventList)
+
+gameCanvas = JavaDesktopDynamic(gameCanvas)
+
+    
+        JavaInit_NewPlayerGameInput(&this.PlayerGameInput, javaSelf, gameKeyEventList, NewBasicArrayListD(), playerInputId)
         this.initFields()
         this.Canvas = gameCanvas
     return this
@@ -91,6 +106,8 @@ func (this *BasicMenuInputProcessor) OnScrolledMotionGestureEvent(motionGestureE
 
 
 func (this *BasicMenuInputProcessor) SetCanvas(canvas IMyCanvas) {
+canvas = JavaDesktopDynamic(canvas)
+
         this.Canvas = canvas
 }
 
@@ -105,3 +122,6 @@ func (this *BasicMenuInputProcessor) ProcessInputList() int {
         return -1
 }
 
+
+func (this *BasicMenuInputProcessor) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BasicMenuInputProcessor) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

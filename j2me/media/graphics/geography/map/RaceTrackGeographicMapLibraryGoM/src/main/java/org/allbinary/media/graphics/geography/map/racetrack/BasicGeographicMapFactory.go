@@ -47,13 +47,23 @@ type BasicGeographicMapFactory struct {
 
 
 func NewBasicGeographicMapFactory() *BasicGeographicMapFactory {
-    this := &BasicGeographicMapFactory{}
+javaObject := new(BasicGeographicMapFactory)
+ return JavaInit_NewBasicGeographicMapFactory(javaObject, javaObject) }
+func JavaInit_NewBasicGeographicMapFactory(this *BasicGeographicMapFactory, javaSelf any) *BasicGeographicMapFactory {
+    
     return this
 }
 
 
 // throws Exception
-func (this *BasicGeographicMapFactory) GetInstance(raceTrackInfo *RaceTrackInfo, raceTrackData *RaceTrackData, tiledLayerFactoryInterface AllBinaryTiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface GeographicMapCellPositionFactoryInterface, geographicMapCellTypeFactory IGeographicMapCellTypeFactory) IBasicGeographicMap {
+func (this *BasicGeographicMapFactory) GetInstance(raceTrackInfo *RaceTrackInfo, raceTrackData IRaceTrackData, tiledLayerFactoryInterface AllBinaryTiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface GeographicMapCellPositionFactoryInterface, geographicMapCellTypeFactory IGeographicMapCellTypeFactory) IBasicGeographicMap {
+tiledLayerFactoryInterface = JavaDesktopDynamic(tiledLayerFactoryInterface)
+
+geographicMapCellPositionFactoryInterface = JavaDesktopDynamic(geographicMapCellPositionFactoryInterface)
+
+raceTrackData = JavaDesktopDynamic(raceTrackData)
+
+geographicMapCellTypeFactory = JavaDesktopDynamic(geographicMapCellTypeFactory)
+
         return NewBasicGeographicMap(SmallIntegerSingletonFactory_GetInstance().GetAt(int(raceTrackInfo.GetId()) + 100 + 1), raceTrackInfo.GetName(), raceTrackData.GetCellTypeIdToGeographicMapCellTypeArray(), tiledLayerFactoryInterface.GetMiniInstance(raceTrackData), BasicColorFactory_GetInstance().CLEAR_COLOR, BasicColorFactory_GetInstance().CLEAR_COLOR, geographicMapCellPositionFactoryInterface, NewGeographicMapCellPositionBaseFactory(), geographicMapCellTypeFactory)
 }
-

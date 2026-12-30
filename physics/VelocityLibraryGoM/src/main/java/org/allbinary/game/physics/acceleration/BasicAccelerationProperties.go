@@ -55,7 +55,10 @@ func (this *BasicAccelerationProperties) initFields() {
 
 
 func NewBasicAccelerationProperties(forward int, reverse int) *BasicAccelerationProperties {
-    this := &BasicAccelerationProperties{}
+javaObject := new(BasicAccelerationProperties)
+ return JavaInit_NewBasicAccelerationProperties(javaObject, javaObject, forward, reverse) }
+func JavaInit_NewBasicAccelerationProperties(this *BasicAccelerationProperties, javaSelf any, forward int, reverse int) *BasicAccelerationProperties {
+    
     this.initFields()
         this.SetForward(forward)
         this.SetReverse(reverse)
@@ -81,4 +84,3 @@ func (this *BasicAccelerationProperties) SetForward(forward int) {
 func (this *BasicAccelerationProperties) GetForward() int {
         return this.Forward
 }
-

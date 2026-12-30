@@ -49,7 +49,7 @@ type TouchButtonFactory struct {
     Saved bool
 }
 
-var TouchButtonFactory_SINGLETON *TouchButtonFactory = NewTouchButtonFactory()
+var TouchButtonFactory_SINGLETON *TouchButtonFactory 
 
 func (this *TouchButtonFactory) initFields() {
     this.LIST = BasicArrayListUtil_GetInstance().GetImmutableInstance()
@@ -60,12 +60,19 @@ func (this *TouchButtonFactory) initFields() {
 
 
 func TouchButtonFactory_GetInstance() *TouchButtonFactory {
-        return TouchButtonFactory_SINGLETON
+TouchButtonFactory_EnsureInitialized()
+
+        return (*TouchButtonFactory_SINGLETON_Access())
 }
 
 
 func NewTouchButtonFactory() *TouchButtonFactory {
-    this := &TouchButtonFactory{}
+javaObject := new(TouchButtonFactory)
+ return JavaInit_NewTouchButtonFactory(javaObject, javaObject) }
+func JavaInit_NewTouchButtonFactory(this *TouchButtonFactory, javaSelf any) *TouchButtonFactory {
+TouchButtonFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -79,6 +86,8 @@ func (this *TouchButtonFactory) DefaultList() {
 
 // synchronized
 func (this *TouchButtonFactory) Toggle(save bool, list IBasicArrayList) {
+list = JavaDesktopDynamic(list)
+
         if list != BasicArrayListUtil_GetInstance().GetImmutableInstance() {
             this.SavedList = list
             if !this.Saved {
@@ -102,8 +111,10 @@ func (this *TouchButtonFactory) Toggle(save bool, list IBasicArrayList) {
 
 // throws Exception
 func (this *TouchButtonFactory) SetList(list IBasicArrayList) {
+list = JavaDesktopDynamic(list)
+
         if list == nil {
-            panic(errors.New(fmt.Sprint("Null List")))
+            panic(errors.New(JavaDesktopString("Null List")))
         }
         this.List = list
 }
@@ -113,3 +124,11 @@ func (this *TouchButtonFactory) GetList() IBasicArrayList {
         return this.List
 }
 
+
+var TouchButtonFactory_classInit JavaClassInit
+func TouchButtonFactory_EnsureInitialized() {
+TouchButtonFactory_classInit.Ensure(func() {
+TouchButtonFactory_SINGLETON = NewTouchButtonFactory()
+})
+}
+func TouchButtonFactory_SINGLETON_Access() **TouchButtonFactory { TouchButtonFactory_EnsureInitialized(); return &TouchButtonFactory_SINGLETON }

@@ -46,16 +46,23 @@ var _ = unicode.IsDigit
 type MIDPUtil struct {
 }
 
-var MIDPUtil_Instance *MIDPUtil = NewMIDPUtil()
+var MIDPUtil_Instance *MIDPUtil 
 
 func NewMIDPUtil() *MIDPUtil {
-    this := &MIDPUtil{}
+javaObject := new(MIDPUtil)
+ return JavaInit_NewMIDPUtil(javaObject, javaObject) }
+func JavaInit_NewMIDPUtil(this *MIDPUtil, javaSelf any) *MIDPUtil {
+MIDPUtil_EnsureInitialized()
+
+    
     return this
 }
 
 
 func MIDPUtil_GetInstance() *MIDPUtil {
-        return MIDPUtil_Instance
+MIDPUtil_EnsureInitialized()
+
+        return (*MIDPUtil_Instance_Access())
 }
 
 
@@ -82,6 +89,18 @@ func (this *MIDPUtil) CreatePlayerFromInputStream(inputStream IInputStream, type
 
 
 func (this *MIDPUtil) AppendItem(form IForm, item ILcduiItem) int {
+form = JavaDesktopDynamic(form)
+
+item = JavaDesktopDynamic(item)
+
         return form.AppendItem(item)
 }
 
+
+var MIDPUtil_classInit JavaClassInit
+func MIDPUtil_EnsureInitialized() {
+MIDPUtil_classInit.Ensure(func() {
+MIDPUtil_Instance = NewMIDPUtil()
+})
+}
+func MIDPUtil_Instance_Access() **MIDPUtil { MIDPUtil_EnsureInitialized(); return &MIDPUtil_Instance }

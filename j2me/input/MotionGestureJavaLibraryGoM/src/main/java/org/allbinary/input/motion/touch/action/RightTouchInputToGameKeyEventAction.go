@@ -46,20 +46,34 @@ type RightTouchInputToGameKeyEventAction struct {
     GameKeyCompleteMotionGestureInputEvent
 }
 
-var RightTouchInputToGameKeyEventAction_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var RightTouchInputToGameKeyEventAction_Instance any 
 
 
 func RightTouchInputToGameKeyEventAction_GetInstance() IGameKeyCompleteMotionGestureInputEvent {
-        if RightTouchInputToGameKeyEventAction_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            RightTouchInputToGameKeyEventAction_Instance = NewRightTouchInputToGameKeyEventAction()
+RightTouchInputToGameKeyEventAction_EnsureInitialized()
+
+        if (*RightTouchInputToGameKeyEventAction_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*RightTouchInputToGameKeyEventAction_Instance_Access()) = NewRightTouchInputToGameKeyEventAction()
         }
-        return func() IGameKeyCompleteMotionGestureInputEvent { value := any(RightTouchInputToGameKeyEventAction_Instance); if value == nil { var zero IGameKeyCompleteMotionGestureInputEvent; return zero }; return value.(IGameKeyCompleteMotionGestureInputEvent) }()
+        return func() IGameKeyCompleteMotionGestureInputEvent { value := any((*RightTouchInputToGameKeyEventAction_Instance_Access())); if value == nil { var zero IGameKeyCompleteMotionGestureInputEvent; return zero }; return value.(IGameKeyCompleteMotionGestureInputEvent) }()
 }
 
 
 func NewRightTouchInputToGameKeyEventAction() *RightTouchInputToGameKeyEventAction {
-    this := &RightTouchInputToGameKeyEventAction{}
-        this.GameKeyCompleteMotionGestureInputEvent = *NewGameKeyCompleteMotionGestureInputEvent("Right Action", TouchMotionGestureFactory_GetInstance().RIGHT, PlatformInputMappingFactory_GetInstance().GetPersistentInputMappingInstance().GetInputMapping())
+javaObject := new(RightTouchInputToGameKeyEventAction)
+ return JavaInit_NewRightTouchInputToGameKeyEventAction(javaObject, javaObject) }
+func JavaInit_NewRightTouchInputToGameKeyEventAction(this *RightTouchInputToGameKeyEventAction, javaSelf any) *RightTouchInputToGameKeyEventAction {
+RightTouchInputToGameKeyEventAction_EnsureInitialized()
+
+    
+        JavaInit_NewGameKeyCompleteMotionGestureInputEvent(&this.GameKeyCompleteMotionGestureInputEvent, javaSelf, "Right Action", TouchMotionGestureFactory_GetInstance().RIGHT, PlatformInputMappingFactory_GetInstance().GetPersistentInputMappingInstance().GetInputMapping())
     return this
 }
 
+var RightTouchInputToGameKeyEventAction_classInit JavaClassInit
+func RightTouchInputToGameKeyEventAction_EnsureInitialized() {
+RightTouchInputToGameKeyEventAction_classInit.Ensure(func() {
+RightTouchInputToGameKeyEventAction_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func RightTouchInputToGameKeyEventAction_Instance_Access() *any { RightTouchInputToGameKeyEventAction_EnsureInitialized(); return &RightTouchInputToGameKeyEventAction_Instance }

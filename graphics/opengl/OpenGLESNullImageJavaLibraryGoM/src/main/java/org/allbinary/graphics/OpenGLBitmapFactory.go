@@ -33,22 +33,29 @@ type OpenGLBitmapFactory struct {
     ARGB_8888 *OpenGLBitmapConfig
 }
 
-var OpenGLBitmapFactory_Instance *OpenGLBitmapFactory = NewOpenGLBitmapFactory()
+var OpenGLBitmapFactory_Instance *OpenGLBitmapFactory 
 
 func (this *OpenGLBitmapFactory) initFields() {
     this.ARGB_8888 = NewOpenGLBitmapConfig(NullUtil_GetInstance().NULL_OBJECT)
 }
 
 func NewOpenGLBitmapFactory() *OpenGLBitmapFactory {
-    this := &OpenGLBitmapFactory{}
-    this.PlatformBitmapBaseFactory = *NewPlatformBitmapBaseFactory()
+javaObject := new(OpenGLBitmapFactory)
+ return JavaInit_NewOpenGLBitmapFactory(javaObject, javaObject) }
+func JavaInit_NewOpenGLBitmapFactory(this *OpenGLBitmapFactory, javaSelf any) *OpenGLBitmapFactory {
+OpenGLBitmapFactory_EnsureInitialized()
+
+    
+    JavaInit_NewPlatformBitmapBaseFactory(&this.PlatformBitmapBaseFactory, javaSelf)
     this.initFields()
     return this
 }
 
 
 func OpenGLBitmapFactory_GetInstance() *OpenGLBitmapFactory {
-        return OpenGLBitmapFactory_Instance
+OpenGLBitmapFactory_EnsureInitialized()
+
+        return (*OpenGLBitmapFactory_Instance_Access())
 }
 
 
@@ -64,6 +71,16 @@ func (this *OpenGLBitmapFactory) DecodeStream(inputStream IInputStream) *OpenGLB
 
 
 func (this *OpenGLBitmapFactory) CreateBitmap(image IImage) IPlatformBitmapBase {
+image = JavaDesktopDynamic(image)
+
         return NewOpenGLBitmap(NullUtil_GetInstance().NULL_OBJECT)
 }
 
+
+var OpenGLBitmapFactory_classInit JavaClassInit
+func OpenGLBitmapFactory_EnsureInitialized() {
+OpenGLBitmapFactory_classInit.Ensure(func() {
+OpenGLBitmapFactory_Instance = NewOpenGLBitmapFactory()
+})
+}
+func OpenGLBitmapFactory_Instance_Access() **OpenGLBitmapFactory { OpenGLBitmapFactory_EnsureInitialized(); return &OpenGLBitmapFactory_Instance }

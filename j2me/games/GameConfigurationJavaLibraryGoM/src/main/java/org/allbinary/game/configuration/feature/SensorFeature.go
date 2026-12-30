@@ -49,8 +49,11 @@ type SensorFeature struct {
 
 
 func NewSensorFeature(name string) *SensorFeature {
-    this := &SensorFeature{}
-        this.Feature = *NewFeature(name)
+javaObject := new(SensorFeature)
+ return JavaInit_NewSensorFeature(javaObject, javaObject, name) }
+func JavaInit_NewSensorFeature(this *SensorFeature, javaSelf any, name string) *SensorFeature {
+    
+        JavaInit_NewFeature(&this.Feature, javaSelf, name)
     return this
 }
 

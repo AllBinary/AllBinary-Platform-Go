@@ -47,8 +47,8 @@ type UpKeyEventHandler struct {
     PlayerInputIdFactory *LocalPlayerInputIdFactory
 }
 
-var UpKeyEventHandler_Instance *UpKeyEventHandler = NewUpKeyEventHandler()
-var UpKeyEventHandler_InstanceArray []IUpKeyEventHandlerBase = []IUpKeyEventHandlerBase{NewUpKeyEventHandlerBase(), NewUpKeyEventHandlerBase(), NewUpKeyEventHandlerBase(), NewUpKeyEventHandlerBase(), NewUpKeyEventHandlerBase(), NewUpKeyEventHandlerBase()}
+var UpKeyEventHandler_Instance *UpKeyEventHandler 
+var UpKeyEventHandler_InstanceArray []IUpKeyEventHandlerBase 
 
 func (this *UpKeyEventHandler) initFields() {
     this.PlayerInputIdFactory = LocalPlayerInputIdFactory_GetInstance()
@@ -56,24 +56,31 @@ func (this *UpKeyEventHandler) initFields() {
 
 
 func UpKeyEventHandler_GetInstance() *UpKeyEventHandler {
-        return UpKeyEventHandler_Instance
+UpKeyEventHandler_EnsureInitialized()
+
+        return (*UpKeyEventHandler_Instance_Access())
 }
 
 
 func (this *UpKeyEventHandler) GetInstanceForDevice(deviceId int) IUpKeyEventHandlerBase {
         var playerInputId int = this.PlayerInputIdFactory.GetPlayerForDevice(deviceId); _ = playerInputId
-        return UpKeyEventHandler_InstanceArray[playerInputId]
+        return (*UpKeyEventHandler_InstanceArray_Access())[playerInputId]
 }
 
 
 func (this *UpKeyEventHandler) GetInstanceForPlayer(playerInputId int) IUpKeyEventHandlerBase {
-        return UpKeyEventHandler_InstanceArray[playerInputId]
+        return (*UpKeyEventHandler_InstanceArray_Access())[playerInputId]
 }
 
 
 func NewUpKeyEventHandler() *UpKeyEventHandler {
-    this := &UpKeyEventHandler{}
-    this.UpKeyEventHandlerBase = *NewUpKeyEventHandlerBase()
+javaObject := new(UpKeyEventHandler)
+ return JavaInit_NewUpKeyEventHandler(javaObject, javaObject) }
+func JavaInit_NewUpKeyEventHandler(this *UpKeyEventHandler, javaSelf any) *UpKeyEventHandler {
+UpKeyEventHandler_EnsureInitialized()
+
+    
+    JavaInit_NewUpKeyEventHandlerBase(&this.UpKeyEventHandlerBase, javaSelf)
     this.initFields()
     return this
 }
@@ -81,24 +88,38 @@ func NewUpKeyEventHandler() *UpKeyEventHandler {
 
 func (this *UpKeyEventHandler) RemoveAllListeners() {
         this.UpKeyEventHandlerBase.RemoveAllListeners()
-        for index := int(len(UpKeyEventHandler_InstanceArray) - 1); index >= 0; index-- {
-            UpKeyEventHandler_InstanceArray[index].RemoveAllListeners()
+        for index := int(len((*UpKeyEventHandler_InstanceArray_Access())) - 1); index >= 0; index-- {
+            (*UpKeyEventHandler_InstanceArray_Access())[index].RemoveAllListeners()
         }
 }
 
 
 func (this *UpKeyEventHandler) RemoveListenerSingleThreaded(eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
         this.UpKeyEventHandlerBase.RemoveListenerSingleThreaded(eventListenerInterface)
-        for index := int(len(UpKeyEventHandler_InstanceArray) - 1); index >= 0; index-- {
-            UpKeyEventHandler_InstanceArray[index].RemoveListenerSingleThreaded(eventListenerInterface)
+        for index := int(len((*UpKeyEventHandler_InstanceArray_Access())) - 1); index >= 0; index-- {
+            (*UpKeyEventHandler_InstanceArray_Access())[index].RemoveListenerSingleThreaded(eventListenerInterface)
         }
 }
 
 
 func (this *UpKeyEventHandler) RemoveListener(eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
         this.UpKeyEventHandlerBase.RemoveListener(eventListenerInterface)
-        for index := int(len(UpKeyEventHandler_InstanceArray) - 1); index >= 0; index-- {
-            UpKeyEventHandler_InstanceArray[index].RemoveListener(eventListenerInterface)
+        for index := int(len((*UpKeyEventHandler_InstanceArray_Access())) - 1); index >= 0; index-- {
+            (*UpKeyEventHandler_InstanceArray_Access())[index].RemoveListener(eventListenerInterface)
         }
 }
 
+
+var UpKeyEventHandler_classInit JavaClassInit
+func UpKeyEventHandler_EnsureInitialized() {
+UpKeyEventHandler_classInit.Ensure(func() {
+UpKeyEventHandler_Instance = NewUpKeyEventHandler()
+UpKeyEventHandler_InstanceArray = []IUpKeyEventHandlerBase{NewUpKeyEventHandlerBase(), NewUpKeyEventHandlerBase(), NewUpKeyEventHandlerBase(), NewUpKeyEventHandlerBase(), NewUpKeyEventHandlerBase(), NewUpKeyEventHandlerBase()}
+})
+}
+func UpKeyEventHandler_Instance_Access() **UpKeyEventHandler { UpKeyEventHandler_EnsureInitialized(); return &UpKeyEventHandler_Instance }
+func UpKeyEventHandler_InstanceArray_Access() *[]IUpKeyEventHandlerBase { UpKeyEventHandler_EnsureInitialized(); return &UpKeyEventHandler_InstanceArray }

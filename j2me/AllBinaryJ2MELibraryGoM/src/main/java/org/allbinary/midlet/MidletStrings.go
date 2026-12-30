@@ -46,20 +46,35 @@ type MidletStrings struct {
     COMMAND_ACTION string
 }
 
-var MidletStrings_Instance *MidletStrings = NewMidletStrings()
+var MidletStrings_Instance *MidletStrings 
 
 func (this *MidletStrings) initFields() {
     this.COMMAND_ACTION = "commandAction"
 }
 
 func NewMidletStrings() *MidletStrings {
-    this := &MidletStrings{}
+javaObject := new(MidletStrings)
+ return JavaInit_NewMidletStrings(javaObject, javaObject) }
+func JavaInit_NewMidletStrings(this *MidletStrings, javaSelf any) *MidletStrings {
+MidletStrings_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func MidletStrings_GetInstance() *MidletStrings {
-        return MidletStrings_Instance
+MidletStrings_EnsureInitialized()
+
+        return (*MidletStrings_Instance_Access())
 }
 
+
+var MidletStrings_classInit JavaClassInit
+func MidletStrings_EnsureInitialized() {
+MidletStrings_classInit.Ensure(func() {
+MidletStrings_Instance = NewMidletStrings()
+})
+}
+func MidletStrings_Instance_Access() **MidletStrings { MidletStrings_EnsureInitialized(); return &MidletStrings_Instance }

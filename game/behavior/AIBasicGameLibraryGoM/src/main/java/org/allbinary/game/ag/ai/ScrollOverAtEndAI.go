@@ -51,14 +51,27 @@ type ScrollOverAtEndAI struct {
 
 
 func NewScrollOverAtEndAI(ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *ScrollOverAtEndAI {
-    this := &ScrollOverAtEndAI{}
-        this.BasicAI = *NewBasicAI(ownerLayerInterface, gameInput)
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+javaObject := new(ScrollOverAtEndAI)
+ return JavaInit_NewScrollOverAtEndAI(javaObject, javaObject, ownerLayerInterface, gameInput) }
+func JavaInit_NewScrollOverAtEndAI(this *ScrollOverAtEndAI, javaSelf any, ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *ScrollOverAtEndAI {
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+    
+        JavaInit_NewBasicAI(&this.BasicAI, javaSelf, ownerLayerInterface, gameInput)
     return this
 }
 
 
 // throws Exception
 func (this *ScrollOverAtEndAI) ProcessAI(allBinaryLayerManager IAllBinaryLayerManager) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
         var ownerLayerInterface IAllBinaryLayer = this.GetOwnerLayerInterface(); _ = ownerLayerInterface
         var x int = ownerLayerInterface.GetXP(); _ = x
         var y int = ownerLayerInterface.GetYP(); _ = y
@@ -78,4 +91,3 @@ func (this *ScrollOverAtEndAI) ProcessAI(allBinaryLayerManager IAllBinaryLayerMa
             ownerLayerInterface.SetPosition(x, displayInfo.GetLastHeight() - height, ownerLayerInterface.GetZP())
         }
 }
-

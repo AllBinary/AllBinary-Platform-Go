@@ -46,20 +46,35 @@ type FullScreenPaintableFactory struct {
     Paintable IPaintable
 }
 
-var FullScreenPaintableFactory_Instance *FullScreenPaintableFactory = NewFullScreenPaintableFactory()
+var FullScreenPaintableFactory_Instance *FullScreenPaintableFactory 
 
 func (this *FullScreenPaintableFactory) initFields() {
     this.Paintable = NullPaintable_GetInstance()
 }
 
 func NewFullScreenPaintableFactory() *FullScreenPaintableFactory {
-    this := &FullScreenPaintableFactory{}
+javaObject := new(FullScreenPaintableFactory)
+ return JavaInit_NewFullScreenPaintableFactory(javaObject, javaObject) }
+func JavaInit_NewFullScreenPaintableFactory(this *FullScreenPaintableFactory, javaSelf any) *FullScreenPaintableFactory {
+FullScreenPaintableFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func FullScreenPaintableFactory_GetInstance() *FullScreenPaintableFactory {
-        return FullScreenPaintableFactory_Instance
+FullScreenPaintableFactory_EnsureInitialized()
+
+        return (*FullScreenPaintableFactory_Instance_Access())
 }
 
+
+var FullScreenPaintableFactory_classInit JavaClassInit
+func FullScreenPaintableFactory_EnsureInitialized() {
+FullScreenPaintableFactory_classInit.Ensure(func() {
+FullScreenPaintableFactory_Instance = NewFullScreenPaintableFactory()
+})
+}
+func FullScreenPaintableFactory_Instance_Access() **FullScreenPaintableFactory { FullScreenPaintableFactory_EnsureInitialized(); return &FullScreenPaintableFactory_Instance }

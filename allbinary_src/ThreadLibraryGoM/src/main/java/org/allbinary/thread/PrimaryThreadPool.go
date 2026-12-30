@@ -46,33 +46,48 @@ type PrimaryThreadPool struct {
     ThreadPool
 }
 
-var PrimaryThreadPool_THREAD_POOL IThreadPool = NewThreadPool("Primary", 1, ThreadPool_NORMAL_PRIORITY)
+var PrimaryThreadPool_THREAD_POOL IThreadPool 
 
 
 func PrimaryThreadPool_GetInstance() IThreadPool {
-        return PrimaryThreadPool_THREAD_POOL
+PrimaryThreadPool_EnsureInitialized()
+
+        return (*PrimaryThreadPool_THREAD_POOL_Access())
 }
 
 
 func NewPrimaryThreadPool(poolName string, numThreads int, priority int) *PrimaryThreadPool {
-    this := &PrimaryThreadPool{}
-        this.ThreadPool = *NewThreadPool(poolName, numThreads, priority)
+javaObject := new(PrimaryThreadPool)
+ return JavaInit_NewPrimaryThreadPool(javaObject, javaObject, poolName, numThreads, priority) }
+func JavaInit_NewPrimaryThreadPool(this *PrimaryThreadPool, javaSelf any, poolName string, numThreads int, priority int) *PrimaryThreadPool {
+PrimaryThreadPool_EnsureInitialized()
+
+    
+        JavaInit_NewThreadPool(&this.ThreadPool, javaSelf, poolName, numThreads, priority)
     return this
 }
 
 
 func (this *PrimaryThreadPool) RunTask(task Runnable) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(StringUtil_GetInstance().ToString(task)).Appendlong(time.Now().UnixMilli())), this, this.ThreadPoolStrings.ADD_TASK)
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(StringUtil_GetInstance().ToString(task)).Appendlong(time.Now().UnixMilli())), this, this.ThreadPoolStrings.ADD_TASK)
         this.ThreadPool.RunTask(task)
 }
 
 
 func (this *PrimaryThreadPool) StartTask(task Runnable) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.ThreadPoolStrings.START_TASK).Append(StringUtil_GetInstance().ToString(task))), this, this.CommonStrings.RUN)
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.ThreadPoolStrings.START_TASK).Append(StringUtil_GetInstance().ToString(task))), this, this.CommonStrings.RUN)
 }
 
 
 func (this *PrimaryThreadPool) CompletedTask(task Runnable) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.ThreadPoolStrings.COMPLETE_TASK).Append(StringUtil_GetInstance().ToString(task))), this, this.CommonStrings.RUN)
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.ThreadPoolStrings.COMPLETE_TASK).Append(StringUtil_GetInstance().ToString(task))), this, this.CommonStrings.RUN)
 }
 
+
+var PrimaryThreadPool_classInit JavaClassInit
+func PrimaryThreadPool_EnsureInitialized() {
+PrimaryThreadPool_classInit.Ensure(func() {
+PrimaryThreadPool_THREAD_POOL = NewThreadPool("Primary", 1, (*ThreadPool_NORMAL_PRIORITY_Access()))
+})
+}
+func PrimaryThreadPool_THREAD_POOL_Access() *IThreadPool { PrimaryThreadPool_EnsureInitialized(); return &PrimaryThreadPool_THREAD_POOL }

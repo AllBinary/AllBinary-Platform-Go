@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type CenterStaticViewPositionFactory struct {
+javaDesktopSelf any
+
 }
 
 // The Java class CenterStaticViewPositionFactory has subclasses so its variables are this interface
@@ -58,7 +60,12 @@ func (this *CenterStaticViewPositionFactory) CenterStaticViewPositionFactory_() 
 
 
 func NewCenterStaticViewPositionFactory() *CenterStaticViewPositionFactory {
-    this := &CenterStaticViewPositionFactory{}
+javaObject := new(CenterStaticViewPositionFactory)
+ return JavaInit_NewCenterStaticViewPositionFactory(javaObject, javaObject) }
+func JavaInit_NewCenterStaticViewPositionFactory(this *CenterStaticViewPositionFactory, javaSelf any) *CenterStaticViewPositionFactory {
+this.javaDesktopSelf = javaSelf
+
+    
     return this
 }
 
@@ -68,3 +75,6 @@ func (this *CenterStaticViewPositionFactory) GetInstance(z int) IViewPositionBas
         return NewStaticViewPosition((displayInfoSingleton.GetLastWidth() >> 1), (displayInfoSingleton.GetLastHeight() >> 1), z)
 }
 
+
+func (this *CenterStaticViewPositionFactory) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *CenterStaticViewPositionFactory) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

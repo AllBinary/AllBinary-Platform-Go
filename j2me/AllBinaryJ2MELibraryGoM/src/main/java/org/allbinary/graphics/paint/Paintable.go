@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type Paintable struct {
+javaDesktopSelf any
+
 }
 
 // Implements PaintableInterface
@@ -61,7 +63,12 @@ func (this *Paintable) Paintable_() *Paintable {
 
 
 func NewPaintable() *Paintable {
-    this := &Paintable{}
+javaObject := new(Paintable)
+ return JavaInit_NewPaintable(javaObject, javaObject) }
+func JavaInit_NewPaintable(this *Paintable, javaSelf any) *Paintable {
+this.javaDesktopSelf = javaSelf
+
+    
     return this
 }
 
@@ -71,9 +78,15 @@ func (this *Paintable) SetBasicColorP(basicColor *BasicColor) {
 
 
 func (this *Paintable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
 
 func (this *Paintable) PaintThreed(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
+func (this *Paintable) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *Paintable) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

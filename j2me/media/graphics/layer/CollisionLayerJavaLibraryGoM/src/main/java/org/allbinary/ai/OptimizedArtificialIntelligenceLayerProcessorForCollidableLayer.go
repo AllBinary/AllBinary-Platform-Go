@@ -49,14 +49,21 @@ type OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer struct {
 
 
 func NewOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer() *OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer {
-    this := &OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer{}
-        this.LayerProcessor = *NewLayerProcessor(NewOptimizedArtificialIntelligenceLayerManager())
+javaObject := new(OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer)
+ return JavaInit_NewOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer(javaObject, javaObject) }
+func JavaInit_NewOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer(this *OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer, javaSelf any) *OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer {
+    
+        JavaInit_NewLayerProcessor(&this.LayerProcessor, javaSelf, NewOptimizedArtificialIntelligenceLayerManager())
     return this
 }
 
 
 // throws Exception
 func (this *OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer) ProcessAt(allBinaryLayerManager IAllBinaryLayerManager, layerInterface IAllBinaryLayer, index int) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         var artificialIntelligenceCompositeInterface ICollidableCompositeLayer = func() ICollidableCompositeLayer { value := any(layerInterface); if value == nil { var zero ICollidableCompositeLayer; return zero }; return value.(ICollidableCompositeLayer) }(); _ = artificialIntelligenceCompositeInterface
         artificialIntelligenceCompositeInterface.GetArtificialIntelligenceInterface().ProcessAI(allBinaryLayerManager)
 }
@@ -64,6 +71,8 @@ func (this *OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer) Pro
 
 // throws Exception
 func (this *OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer) IsProcessorLayer(layerInterface IAllBinaryLayer) bool {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         if layerInterface.ImplmentsArtificialIntelligenceCompositeInterface() {
             return true
         } else {
@@ -71,4 +80,3 @@ func (this *OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer) IsP
         }
     panic("unreachable")
 }
-

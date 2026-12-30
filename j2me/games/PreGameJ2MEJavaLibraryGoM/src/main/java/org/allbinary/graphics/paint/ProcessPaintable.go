@@ -59,8 +59,11 @@ func (this *ProcessPaintable) ProcessPaintable_() *ProcessPaintable {
 
 
 func NewProcessPaintable() *ProcessPaintable {
-    this := &ProcessPaintable{}
-    this.Paintable = *NewPaintable()
+javaObject := new(ProcessPaintable)
+ return JavaInit_NewProcessPaintable(javaObject, javaObject) }
+func JavaInit_NewProcessPaintable(this *ProcessPaintable, javaSelf any) *ProcessPaintable {
+    
+    JavaInit_NewPaintable(&this.Paintable, javaSelf)
     return this
 }
 

@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type AllBinaryLayer struct {
+javaDesktopSelf any
+
     Layer
     ViewPositionEvent *ViewPositionEvent
     HalfWidth int
@@ -69,6 +71,7 @@ type IAllBinaryLayer interface {
     Paint(graphics IGraphics)
     OnChangeEvent(layerManagerEvent *ViewPositionEvent)
     PaintThreed(graphics IGraphics)
+    Release()
     GetX2() int
     GetY2() int
     GetZ2() int
@@ -96,7 +99,7 @@ func (this *AllBinaryLayer) AllBinaryLayer_() *AllBinaryLayer {
     return this
 }
 
-var AllBinaryLayer_NULL_ALLBINARY_LAYER IAllBinaryLayer = NewAllBinaryLayer(StringUtil_GetInstance().EMPTY_STRING, RectangleFactory_SINGLETON, ViewPositionBase_NULL_VIEW_POSITION)
+var AllBinaryLayer_NULL_ALLBINARY_LAYER IAllBinaryLayer 
 var AllBinaryLayer_TYPE string = "Type: "
 
 func (this *AllBinaryLayer) initFields() {
@@ -104,19 +107,30 @@ func (this *AllBinaryLayer) initFields() {
     
     
     
-    this.ViewPosition = ViewPositionBase_NULL_VIEW_POSITION
+    this.ViewPosition = (*ViewPositionBase_NULL_VIEW_POSITION_Access())
 }
 
 
 func NewAllBinaryLayer(name string, rectangle *Rectangle, viewPosition IViewPositionBase) *AllBinaryLayer {
-    this := &AllBinaryLayer{}
-        this.Layer = *NewLayer(rectangle.GetWidth(), rectangle.GetHeight())
+viewPosition = JavaDesktopDynamic(viewPosition)
+
+javaObject := new(AllBinaryLayer)
+ return JavaInit_NewAllBinaryLayer(javaObject, javaObject, name, rectangle, viewPosition) }
+func JavaInit_NewAllBinaryLayer(this *AllBinaryLayer, javaSelf any, name string, rectangle *Rectangle, viewPosition IViewPositionBase) *AllBinaryLayer {
+this.javaDesktopSelf = javaSelf
+
+viewPosition = JavaDesktopDynamic(viewPosition)
+
+AllBinaryLayer_EnsureInitialized()
+
+    
+        JavaInit_NewLayer(&this.Layer, javaSelf, rectangle.GetWidth(), rectangle.GetHeight())
         this.initFields()
         var localName string; _ = localName
-        localName = fmt.Sprint(NewStringMaker().Append(name).Append(CommonSeps_GetInstance().COLON).Append(strconv.FormatInt(int64(TsUtil_GetInstance().HashCode(this)), 16)))
+        localName = JavaDesktopString(NewStringMaker().Append(name).Append(CommonSeps_GetInstance().COLON).Append(strconv.FormatInt(int64(TsUtil_GetInstance().HashCode(this)), 16)))
         this.Name = localName
         var point IGPoint = rectangle.GetPoint(); _ = point
-        this.SetPosition(point.GetX(), point.GetY(), point.GetZ())
+        JavaDesktopDynamic[IAllBinaryLayer](this).SetPosition(point.GetX(), point.GetY(), point.GetZ())
         this.SetHalfWidth((this.GetWidth() >> 1))
         this.SetHalfHeight((this.GetHeight() >> 1))
         this.ViewPosition = viewPosition
@@ -171,6 +185,8 @@ func (this *AllBinaryLayer) IsVisible() bool {
 
 
 func (this *AllBinaryLayer) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.Layer.Paint(graphics)
 }
 
@@ -181,6 +197,13 @@ func (this *AllBinaryLayer) OnChangeEvent(layerManagerEvent *ViewPositionEvent) 
 
 
 func (this *AllBinaryLayer) PaintThreed(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
+}
+
+
+// throws Exception
+func (this *AllBinaryLayer) Release() {
 }
 
 
@@ -235,6 +258,8 @@ func (this *AllBinaryLayer) GetViewPosition() IViewPositionBase {
 
 
 func (this *AllBinaryLayer) SetViewPosition(viewPosition IViewPositionBase) {
+viewPosition = JavaDesktopDynamic(viewPosition)
+
         this.ViewPosition = viewPosition
 }
 
@@ -283,10 +308,10 @@ func (this *AllBinaryLayer) ToStringAppend(stringBuffer *StringMaker) {
         var commonSeps *CommonSeps = CommonSeps_GetInstance(); _ = commonSeps
         var positionStrings *PositionStrings = PositionStrings_GetInstance(); _ = positionStrings
         var commonLabels *CommonLabels = CommonLabels_GetInstance(); _ = commonLabels
-        stringBuffer.Append(this.GetName())
+        stringBuffer.Append(JavaDesktopDynamic[IAllBinaryLayer](this).GetName())
         stringBuffer.Append(commonSeps.COLON)
         stringBuffer.Append(AllBinaryLayer_TYPE)
-        stringBuffer.Appendint(this.GetType())
+        stringBuffer.Appendint(JavaDesktopDynamic[IAllBinaryLayer](this).GetType())
         stringBuffer.Append(commonSeps.SPACE)
         stringBuffer.Append(positionStrings.X_LABEL)
         stringBuffer.Appendint(this.GetXP())
@@ -307,11 +332,21 @@ func (this *AllBinaryLayer) ToStringAppend(stringBuffer *StringMaker) {
 
 func (this *AllBinaryLayer) ToString() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-        this.ToStringAppend(stringBuffer)
-        return fmt.Sprint(stringBuffer)
+        JavaDesktopDynamic[IAllBinaryLayer](this).ToStringAppend(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *AllBinaryLayer) String() string {
-    return this.ToString()
+    return JavaDesktopDynamic[IAllBinaryLayer](this).ToString()
 }
 
+var AllBinaryLayer_classInit JavaClassInit
+func AllBinaryLayer_EnsureInitialized() {
+AllBinaryLayer_classInit.Ensure(func() {
+AllBinaryLayer_NULL_ALLBINARY_LAYER = NewAllBinaryLayer(StringUtil_GetInstance().EMPTY_STRING, (*RectangleFactory_SINGLETON_Access()), (*ViewPositionBase_NULL_VIEW_POSITION_Access()))
+})
+}
+func AllBinaryLayer_NULL_ALLBINARY_LAYER_Access() *IAllBinaryLayer { AllBinaryLayer_EnsureInitialized(); return &AllBinaryLayer_NULL_ALLBINARY_LAYER }
+
+func (this *AllBinaryLayer) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *AllBinaryLayer) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

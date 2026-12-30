@@ -46,17 +46,31 @@ type TouchButtonUpgradeResource struct {
     TouchButtonResource
 }
 
-var TouchButtonUpgradeResource_Instance ITouchButtonResource = NewTouchButtonUpgradeResource()
+var TouchButtonUpgradeResource_Instance ITouchButtonResource 
 
 
 func TouchButtonUpgradeResource_GetInstance() ITouchButtonResource {
-        return TouchButtonUpgradeResource_Instance
+TouchButtonUpgradeResource_EnsureInitialized()
+
+        return (*TouchButtonUpgradeResource_Instance_Access())
 }
 
 
 func NewTouchButtonUpgradeResource() *TouchButtonUpgradeResource {
-    this := &TouchButtonUpgradeResource{}
-        this.TouchButtonResource = *NewTouchButtonResource("/touch_button_upgrade_64_by_64.png", "/touch_button_upgrade_hint_64_by_64.png")
+javaObject := new(TouchButtonUpgradeResource)
+ return JavaInit_NewTouchButtonUpgradeResource(javaObject, javaObject) }
+func JavaInit_NewTouchButtonUpgradeResource(this *TouchButtonUpgradeResource, javaSelf any) *TouchButtonUpgradeResource {
+TouchButtonUpgradeResource_EnsureInitialized()
+
+    
+        JavaInit_NewTouchButtonResource(&this.TouchButtonResource, javaSelf, "/touch_button_upgrade_64_by_64.png", "/touch_button_upgrade_hint_64_by_64.png")
     return this
 }
 
+var TouchButtonUpgradeResource_classInit JavaClassInit
+func TouchButtonUpgradeResource_EnsureInitialized() {
+TouchButtonUpgradeResource_classInit.Ensure(func() {
+TouchButtonUpgradeResource_Instance = NewTouchButtonUpgradeResource()
+})
+}
+func TouchButtonUpgradeResource_Instance_Access() *ITouchButtonResource { TouchButtonUpgradeResource_EnsureInitialized(); return &TouchButtonUpgradeResource_Instance }

@@ -71,6 +71,8 @@ func (this *CustomTextAnimationFactory) initFields() {
 
 
 func CustomTextAnimationFactory_CreateDXY(text string, fontSize int, dx int, dy int, animationBehaviorFactory IAnimationBehaviorFactory) *CustomTextAnimationFactory {
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
         var customTextAnimationFactory *CustomTextAnimationFactory = NewCustomTextAnimationFactory(text, fontSize, animationBehaviorFactory); _ = customTextAnimationFactory
         customTextAnimationFactory.Dx = dx
         customTextAnimationFactory.Dy = dy
@@ -79,7 +81,14 @@ func CustomTextAnimationFactory_CreateDXY(text string, fontSize int, dx int, dy 
 
 
 func NewCustomTextAnimationFactory(text string, fontSize int, animationBehaviorFactory IAnimationBehaviorFactory) *CustomTextAnimationFactory {
-    this := &CustomTextAnimationFactory{}
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+javaObject := new(CustomTextAnimationFactory)
+ return JavaInit_NewCustomTextAnimationFactory(javaObject, javaObject, text, fontSize, animationBehaviorFactory) }
+func JavaInit_NewCustomTextAnimationFactory(this *CustomTextAnimationFactory, javaSelf any, text string, fontSize int, animationBehaviorFactory IAnimationBehaviorFactory) *CustomTextAnimationFactory {
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+    
     this.initFields()
         this.ScaleProperties = NewScaleProperties()
         this.Text = text

@@ -47,4 +47,3 @@ type TrackingEventListenerInterface interface {
     OnMovement(trackingEvent *TrackingEvent)
 }
 
-

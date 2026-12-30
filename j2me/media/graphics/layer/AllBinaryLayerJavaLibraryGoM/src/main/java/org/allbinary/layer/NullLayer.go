@@ -46,21 +46,38 @@ type NullLayer struct {
     Layer
 }
 
-var NullLayer_Instance *NullLayer = NewNullLayer()
+var NullLayer_Instance *NullLayer 
 
 
 func NullLayer_GetInstance() *NullLayer {
-        return NullLayer_Instance
+NullLayer_EnsureInitialized()
+
+        return (*NullLayer_Instance_Access())
 }
 
 
 func NewNullLayer() *NullLayer {
-    this := &NullLayer{}
-        this.Layer = *NewLayer(0, 0)
+javaObject := new(NullLayer)
+ return JavaInit_NewNullLayer(javaObject, javaObject) }
+func JavaInit_NewNullLayer(this *NullLayer, javaSelf any) *NullLayer {
+NullLayer_EnsureInitialized()
+
+    
+        JavaInit_NewLayer(&this.Layer, javaSelf, 0, 0)
     return this
 }
 
 
 func (this *NullLayer) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
+
+var NullLayer_classInit JavaClassInit
+func NullLayer_EnsureInitialized() {
+NullLayer_classInit.Ensure(func() {
+NullLayer_Instance = NewNullLayer()
+})
+}
+func NullLayer_Instance_Access() **NullLayer { NullLayer_EnsureInitialized(); return &NullLayer_Instance }

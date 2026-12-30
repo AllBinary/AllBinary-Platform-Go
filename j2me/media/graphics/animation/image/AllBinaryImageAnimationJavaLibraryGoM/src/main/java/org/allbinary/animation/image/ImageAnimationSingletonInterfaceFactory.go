@@ -49,8 +49,14 @@ type ImageAnimationSingletonInterfaceFactory struct {
 
 
 func NewImageAnimationSingletonInterfaceFactory(animationInterface IAnimation, width int, height int) *ImageAnimationSingletonInterfaceFactory {
-    this := &ImageAnimationSingletonInterfaceFactory{}
-        this.SingletonAnimationInterfaceFactory = *NewSingletonAnimationInterfaceFactory(NewImageAnimation(AnimationFrameToImageUtil_GetInstance().GetInstanceWH(width, height, animationInterface), AnimationBehavior_GetInstance()))
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+javaObject := new(ImageAnimationSingletonInterfaceFactory)
+ return JavaInit_NewImageAnimationSingletonInterfaceFactory(javaObject, javaObject, animationInterface, width, height) }
+func JavaInit_NewImageAnimationSingletonInterfaceFactory(this *ImageAnimationSingletonInterfaceFactory, javaSelf any, animationInterface IAnimation, width int, height int) *ImageAnimationSingletonInterfaceFactory {
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+    
+        JavaInit_NewSingletonAnimationInterfaceFactory(&this.SingletonAnimationInterfaceFactory, javaSelf, NewImageAnimation(AnimationFrameToImageUtil_GetInstance().GetInstanceWH(width, height, animationInterface), AnimationBehavior_GetInstance()))
     return this
 }
-

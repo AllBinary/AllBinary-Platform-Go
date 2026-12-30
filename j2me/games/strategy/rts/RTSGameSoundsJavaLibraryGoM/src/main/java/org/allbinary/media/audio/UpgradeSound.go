@@ -45,17 +45,31 @@ type UpgradeSound struct {
     CompositeSound
 }
 
-var UpgradeSound_SoundInterface ISound = NewUpgradeSound()
+var UpgradeSound_SoundInterface ISound 
 
 
 func NewUpgradeSound() *UpgradeSound {
-    this := &UpgradeSound{}
-        this.CompositeSound = *NewCompositeSound("resource:/wav/upgrade.wav")
+javaObject := new(UpgradeSound)
+ return JavaInit_NewUpgradeSound(javaObject, javaObject) }
+func JavaInit_NewUpgradeSound(this *UpgradeSound, javaSelf any) *UpgradeSound {
+UpgradeSound_EnsureInitialized()
+
+    
+        JavaInit_NewCompositeSound(&this.CompositeSound, javaSelf, "resource:/wav/upgrade.wav")
     return this
 }
 
 
 func UpgradeSound_GetInstance() ISound {
-        return UpgradeSound_SoundInterface
+UpgradeSound_EnsureInitialized()
+
+        return (*UpgradeSound_SoundInterface_Access())
 }
 
+var UpgradeSound_classInit JavaClassInit
+func UpgradeSound_EnsureInitialized() {
+UpgradeSound_classInit.Ensure(func() {
+UpgradeSound_SoundInterface = NewUpgradeSound()
+})
+}
+func UpgradeSound_SoundInterface_Access() *ISound { UpgradeSound_EnsureInitialized(); return &UpgradeSound_SoundInterface }

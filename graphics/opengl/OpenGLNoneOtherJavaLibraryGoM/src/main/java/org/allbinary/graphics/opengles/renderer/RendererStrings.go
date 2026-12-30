@@ -50,7 +50,7 @@ type RendererStrings struct {
     ON_DRAW_FRAME_2D string
 }
 
-var RendererStrings_Instance *RendererStrings = NewRendererStrings()
+var RendererStrings_Instance *RendererStrings 
 
 func (this *RendererStrings) initFields() {
     this.ON_SURFACE_CREATED = "onSurfaceCreated"
@@ -61,13 +61,28 @@ func (this *RendererStrings) initFields() {
 }
 
 func NewRendererStrings() *RendererStrings {
-    this := &RendererStrings{}
+javaObject := new(RendererStrings)
+ return JavaInit_NewRendererStrings(javaObject, javaObject) }
+func JavaInit_NewRendererStrings(this *RendererStrings, javaSelf any) *RendererStrings {
+RendererStrings_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func RendererStrings_GetInstance() *RendererStrings {
-        return RendererStrings_Instance
+RendererStrings_EnsureInitialized()
+
+        return (*RendererStrings_Instance_Access())
 }
 
+
+var RendererStrings_classInit JavaClassInit
+func RendererStrings_EnsureInitialized() {
+RendererStrings_classInit.Ensure(func() {
+RendererStrings_Instance = NewRendererStrings()
+})
+}
+func RendererStrings_Instance_Access() **RendererStrings { RendererStrings_EnsureInitialized(); return &RendererStrings_Instance }

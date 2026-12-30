@@ -32,21 +32,28 @@ type ThreadObjectUtil struct {
     NULL_PRIORITY_RUNNABLE PriorityRunnable
 }
 
-var ThreadObjectUtil_Instance *ThreadObjectUtil = NewThreadObjectUtil()
+var ThreadObjectUtil_Instance *ThreadObjectUtil 
 
 func (this *ThreadObjectUtil) initFields() {
     this.NULL_PRIORITY_RUNNABLE = NewNullPriorityRunnable()
 }
 
 func NewThreadObjectUtil() *ThreadObjectUtil {
-    this := &ThreadObjectUtil{}
+javaObject := new(ThreadObjectUtil)
+ return JavaInit_NewThreadObjectUtil(javaObject, javaObject) }
+func JavaInit_NewThreadObjectUtil(this *ThreadObjectUtil, javaSelf any) *ThreadObjectUtil {
+ThreadObjectUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func ThreadObjectUtil_GetInstance() *ThreadObjectUtil {
-        return ThreadObjectUtil_Instance
+ThreadObjectUtil_EnsureInitialized()
+
+        return (*ThreadObjectUtil_Instance_Access())
 }
 
 
@@ -72,3 +79,11 @@ func (this *ThreadObjectUtil) ProcessThread(runnable Runnable) {
         thread.Start()
 }
 
+
+var ThreadObjectUtil_classInit JavaClassInit
+func ThreadObjectUtil_EnsureInitialized() {
+ThreadObjectUtil_classInit.Ensure(func() {
+ThreadObjectUtil_Instance = NewThreadObjectUtil()
+})
+}
+func ThreadObjectUtil_Instance_Access() **ThreadObjectUtil { ThreadObjectUtil_EnsureInitialized(); return &ThreadObjectUtil_Instance }

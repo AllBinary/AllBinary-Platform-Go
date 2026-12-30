@@ -45,28 +45,53 @@ var _ = unicode.IsDigit
 type PreResourceImageUtil struct {
 }
 
-var PreResourceImageUtil_Instance *PreResourceImageUtil = NewPreResourceImageUtil()
+var PreResourceImageUtil_Instance *PreResourceImageUtil 
 
 func NewPreResourceImageUtil() *PreResourceImageUtil {
-    this := &PreResourceImageUtil{}
+javaObject := new(PreResourceImageUtil)
+ return JavaInit_NewPreResourceImageUtil(javaObject, javaObject) }
+func JavaInit_NewPreResourceImageUtil(this *PreResourceImageUtil, javaSelf any) *PreResourceImageUtil {
+PreResourceImageUtil_EnsureInitialized()
+
+    
     return this
 }
 
 
 func PreResourceImageUtil_GetInstance() *PreResourceImageUtil {
-        return PreResourceImageUtil_Instance
+PreResourceImageUtil_EnsureInitialized()
+
+        return (*PreResourceImageUtil_Instance_Access())
 }
 
 
 func (this *PreResourceImageUtil) Encapsulate(image IImage) IImage {
+image = JavaDesktopDynamic(image)
+
         return image
 }
 
 
 func (this *PreResourceImageUtil) UpdateGL(gl GL, image IImage) {
+gl = JavaDesktopDynamic(gl)
+
+image = JavaDesktopDynamic(image)
+
 }
 
 
 func (this *PreResourceImageUtil) Update(graphics IGraphics, image IImage) {
+graphics = JavaDesktopDynamic(graphics)
+
+image = JavaDesktopDynamic(image)
+
 }
 
+
+var PreResourceImageUtil_classInit JavaClassInit
+func PreResourceImageUtil_EnsureInitialized() {
+PreResourceImageUtil_classInit.Ensure(func() {
+PreResourceImageUtil_Instance = NewPreResourceImageUtil()
+})
+}
+func PreResourceImageUtil_Instance_Access() **PreResourceImageUtil { PreResourceImageUtil_EnsureInitialized(); return &PreResourceImageUtil_Instance }

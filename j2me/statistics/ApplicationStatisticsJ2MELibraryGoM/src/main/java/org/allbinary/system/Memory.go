@@ -48,7 +48,10 @@ type Memory struct {
 
 
 func NewMemory() *Memory {
-    this := &Memory{}
+javaObject := new(Memory)
+ return JavaInit_NewMemory(javaObject, javaObject) }
+func JavaInit_NewMemory(this *Memory, javaSelf any) *Memory {
+    
     return this
 }
 
@@ -59,6 +62,6 @@ func Memory_GetInfo() string {
         stringBuffer.Appendlong(Runtime_GetRuntime().FreeMemory())
         stringBuffer.Append(" Total: ")
         stringBuffer.Appendlong(Runtime_GetRuntime().TotalMemory())
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 

@@ -48,8 +48,8 @@ type NullIndexedAnimationFactory struct {
 
 // Implements AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface
 
-var NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_ARRAY []IIndexedAnimation = make([]IIndexedAnimation, 0)
-var NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORY *NullIndexedAnimationFactory = NewNullIndexedAnimationFactory()
+var NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_ARRAY []IIndexedAnimation 
+var NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORY *NullIndexedAnimationFactory 
 
 func (this *NullIndexedAnimationFactory) initFields() {
     this.NULL_ANIMATION = NewNullIndexedAnimationInner()
@@ -57,14 +57,21 @@ func (this *NullIndexedAnimationFactory) initFields() {
 
 
 func NewNullIndexedAnimationFactory() *NullIndexedAnimationFactory {
-    this := &NullIndexedAnimationFactory{}
+javaObject := new(NullIndexedAnimationFactory)
+ return JavaInit_NewNullIndexedAnimationFactory(javaObject, javaObject) }
+func JavaInit_NewNullIndexedAnimationFactory(this *NullIndexedAnimationFactory, javaSelf any) *NullIndexedAnimationFactory {
+NullIndexedAnimationFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func NullIndexedAnimationFactory_GetFactoryInstance() *NullIndexedAnimationFactory {
-        return NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORY
+NullIndexedAnimationFactory_EnsureInitialized()
+
+        return (*NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORY_Access())
 }
 
 
@@ -76,6 +83,8 @@ func (this *NullIndexedAnimationFactory) GetInstance(instanceId int) IAnimation 
 
 // throws Exception
 func (this *NullIndexedAnimationFactory) GetInstanceAnimation(animationInterface IAnimation) IAnimation {
+animationInterface = JavaDesktopDynamic(animationInterface)
+
         return this.NULL_ANIMATION
 }
 
@@ -83,3 +92,13 @@ func (this *NullIndexedAnimationFactory) GetInstanceAnimation(animationInterface
 func (this *NullIndexedAnimationFactory) SetInitialScale(scaleProperties *ScaleProperties) {
 }
 
+
+var NullIndexedAnimationFactory_classInit JavaClassInit
+func NullIndexedAnimationFactory_EnsureInitialized() {
+NullIndexedAnimationFactory_classInit.Ensure(func() {
+NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_ARRAY = make([]IIndexedAnimation, 0)
+NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORY = NewNullIndexedAnimationFactory()
+})
+}
+func NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_ARRAY_Access() *[]IIndexedAnimation { NullIndexedAnimationFactory_EnsureInitialized(); return &NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_ARRAY }
+func NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORY_Access() **NullIndexedAnimationFactory { NullIndexedAnimationFactory_EnsureInitialized(); return &NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORY }

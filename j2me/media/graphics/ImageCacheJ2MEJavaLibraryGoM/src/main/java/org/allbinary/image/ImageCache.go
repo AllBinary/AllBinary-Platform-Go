@@ -66,7 +66,7 @@ func (this *ImageCache) ImageCache_() *ImageCache {
     return this
 }
 
-var ImageCache_NULL_IMAGE_CACHE IImageCache = NewImageCache()
+var ImageCache_NULL_IMAGE_CACHE IImageCache 
 
 func (this *ImageCache) initFields() {
     this.CommonStrings = CommonStrings_GetInstance()
@@ -75,8 +75,13 @@ func (this *ImageCache) initFields() {
 
 
 func NewImageCache() *ImageCache {
-    this := &ImageCache{}
-    this.ImageCacheBase = *NewImageCacheBase()
+javaObject := new(ImageCache)
+ return JavaInit_NewImageCache(javaObject, javaObject) }
+func JavaInit_NewImageCache(this *ImageCache, javaSelf any) *ImageCache {
+ImageCache_EnsureInitialized()
+
+    
+    JavaInit_NewImageCacheBase(&this.ImageCacheBase, javaSelf)
     this.initFields()
     return this
 }
@@ -95,7 +100,7 @@ func (this *ImageCache) GetIndex(key any) int {
                 return index
             }
         }
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("unable to find key: ").Append(StringUtil_GetInstance().ToString(key))), this, this.CommonStrings.RUN)
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("unable to find key: ").Append(StringUtil_GetInstance().ToString(key))), this, this.CommonStrings.RUN)
         panic(errors.New(fmt.Sprint()))
 }
 
@@ -104,7 +109,7 @@ func (this *ImageCache) GetIndex(key any) int {
 func (this *ImageCache) Get(caller string, width int, height int) IImage {
         var foundIndex int = this.GetIndexWH(width, height); _ = foundIndex
         var image IImage = this.GetFromAvailable(foundIndex, width, height); _ = image
-        if image == NullImage_NULL_IMAGE {
+        if image == (*NullImage_NULL_IMAGE_Access()) {
             this.Volume += width * height
             if this.Volume > 32000 {
                 this.TsUtil.Gc()
@@ -129,11 +134,11 @@ func (this *ImageCache) Get(caller string, width int, height int) IImage {
 // throws Exception
 func (this *ImageCache) GetWithKey(key any) IImage {
         var image IImage = this.GetImage(key); _ = image
-        if image == NullImage_NULL_IMAGE {
+        if image == (*NullImage_NULL_IMAGE_Access()) {
             var resourceUtil *ResourceUtil = ResourceUtil_GetInstance(); _ = resourceUtil
             var resourceInputStream IInputStream = resourceUtil.GetResourceAsStream(func() string { value := any(key); if value == nil { var zero string; return zero }; return value.(string) }()); _ = resourceInputStream
             if resourceInputStream == nil {
-                panic(errors.New(fmt.Sprint(fmt.Sprint(NewStringMaker().Append("Image resource is not available for key: ").Append(StringUtil_GetInstance().ToString(key))))))
+                panic(errors.New(JavaDesktopString(JavaDesktopString(NewStringMaker().Append("Image resource is not available for key: ").Append(StringUtil_GetInstance().ToString(key))))))
             }
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 IImage) {
                 defer func() {
@@ -141,7 +146,7 @@ func (this *ImageCache) GetWithKey(key any) IImage {
                         e := Java_ToError(recovered)
                         _ = e
                 this.LogUtil.Put("Exception: Trying Again After GC", this, this.CommonStrings.GET, e)
-                this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("InputStream: ").Append(StringUtil_GetInstance().ToString(resourceInputStream))), this, this.CommonStrings.GET)
+                this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("InputStream: ").Append(StringUtil_GetInstance().ToString(resourceInputStream))), this, this.CommonStrings.GET)
                 this.TsUtil.Gc()
                 this.TsUtil.Gc()
                 this.LogUtil.PutF(Memory_GetInfo(), this, this.CommonStrings.GET)
@@ -181,3 +186,11 @@ func (this *ImageCache) IsLazy() bool {
         return false
 }
 
+
+var ImageCache_classInit JavaClassInit
+func ImageCache_EnsureInitialized() {
+ImageCache_classInit.Ensure(func() {
+ImageCache_NULL_IMAGE_CACHE = NewImageCache()
+})
+}
+func ImageCache_NULL_IMAGE_CACHE_Access() *IImageCache { ImageCache_EnsureInitialized(); return &ImageCache_NULL_IMAGE_CACHE }

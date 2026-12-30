@@ -61,7 +61,7 @@ type GameFeatureFactory struct {
     COLLISIONS_FORCED_TWO_DIMENSIONAL IGameFeature
 }
 
-var GameFeatureFactory_Instance *GameFeatureFactory = NewGameFeatureFactory()
+var GameFeatureFactory_Instance *GameFeatureFactory 
 
 func (this *GameFeatureFactory) initFields() {
     this.SOUND = NewGameFeature("Sound")
@@ -84,13 +84,28 @@ func (this *GameFeatureFactory) initFields() {
 
 
 func GameFeatureFactory_GetInstance() *GameFeatureFactory {
-        return GameFeatureFactory_Instance
+GameFeatureFactory_EnsureInitialized()
+
+        return (*GameFeatureFactory_Instance_Access())
 }
 
 
 func NewGameFeatureFactory() *GameFeatureFactory {
-    this := &GameFeatureFactory{}
+javaObject := new(GameFeatureFactory)
+ return JavaInit_NewGameFeatureFactory(javaObject, javaObject) }
+func JavaInit_NewGameFeatureFactory(this *GameFeatureFactory, javaSelf any) *GameFeatureFactory {
+GameFeatureFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
+
+var GameFeatureFactory_classInit JavaClassInit
+func GameFeatureFactory_EnsureInitialized() {
+GameFeatureFactory_classInit.Ensure(func() {
+GameFeatureFactory_Instance = NewGameFeatureFactory()
+})
+}
+func GameFeatureFactory_Instance_Access() **GameFeatureFactory { GameFeatureFactory_EnsureInitialized(); return &GameFeatureFactory_Instance }

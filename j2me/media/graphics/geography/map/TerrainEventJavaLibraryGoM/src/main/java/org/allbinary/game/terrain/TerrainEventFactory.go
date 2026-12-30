@@ -50,7 +50,10 @@ type TerrainEventFactory struct {
 
 
 func NewTerrainEventFactory() *TerrainEventFactory {
-    this := &TerrainEventFactory{}
+javaObject := new(TerrainEventFactory)
+ return JavaInit_NewTerrainEventFactory(javaObject, javaObject) }
+func JavaInit_NewTerrainEventFactory(this *TerrainEventFactory, javaSelf any) *TerrainEventFactory {
+    
     return this
 }
 
@@ -58,4 +61,3 @@ func NewTerrainEventFactory() *TerrainEventFactory {
 func (this *TerrainEventFactory) GetInstance() IAllBinaryEventObject {
         return NewTerrainEvent(NullUtil_GetInstance().NULL_OBJECT)
 }
-

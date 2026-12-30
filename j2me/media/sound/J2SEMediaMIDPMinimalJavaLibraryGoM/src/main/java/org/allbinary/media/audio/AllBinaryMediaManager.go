@@ -46,32 +46,48 @@ var _ = unicode.IsDigit
 type AllBinaryMediaManager struct {
 }
 
+var AllBinaryMediaManager_CLASS_LOCK_OBJECT *SynchObject 
 var AllBinaryMediaManager_THIS string = "AllBinaryMediaManagerPC"
 var AllBinaryMediaManager_CREATE_PLAYER string = "createPlayer"
 
 
 func NewAllBinaryMediaManager() *AllBinaryMediaManager {
-    this := &AllBinaryMediaManager{}
+javaObject := new(AllBinaryMediaManager)
+ return JavaInit_NewAllBinaryMediaManager(javaObject, javaObject) }
+func JavaInit_NewAllBinaryMediaManager(this *AllBinaryMediaManager, javaSelf any) *AllBinaryMediaManager {
+AllBinaryMediaManager_EnsureInitialized()
+
+    
     return this
 }
 
 
 func AllBinaryMediaManager_IsMuted() bool {
+AllBinaryMediaManager_EnsureInitialized()
+
         return false
 }
 
 
 func AllBinaryMediaManager_SetMuted(aMuted bool) {
+AllBinaryMediaManager_EnsureInitialized()
+
 }
 
 
 func AllBinaryMediaManager_Update() bool {
+AllBinaryMediaManager_EnsureInitialized()
+
         return true
 }
 
 
 // throws Exception
 func AllBinaryMediaManager_Init(soundsFactoryInterface SoundsFactoryInterface) {
+soundsFactoryInterface = JavaDesktopDynamic(soundsFactoryInterface)
+
+AllBinaryMediaManager_EnsureInitialized()
+
         var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
         var commonString *CommonStrings = CommonStrings_GetInstance(); _ = commonString
         logUtil.PutF(commonString.START, AllBinaryMediaManager_THIS, commonString.INIT)
@@ -82,6 +98,10 @@ func AllBinaryMediaManager_Init(soundsFactoryInterface SoundsFactoryInterface) {
 
 // throws Exception
 func AllBinaryMediaManager_Shutdown(soundsFactoryInterface SoundsFactoryInterface) {
+soundsFactoryInterface = JavaDesktopDynamic(soundsFactoryInterface)
+
+AllBinaryMediaManager_EnsureInitialized()
+
         NewSounds(soundsFactoryInterface).StopAll()
         NewSounds(soundsFactoryInterface).CloseAll()
         TsUtil_GetInstance().Gc()
@@ -90,7 +110,9 @@ func AllBinaryMediaManager_Shutdown(soundsFactoryInterface SoundsFactoryInterfac
 
 // throws Exception
 func AllBinaryMediaManager_CreatePlayer(resource string) Player {
-        if strings.HasPrefix(resource, Manager_TONE_DEVICE_LOCATOR) {
+AllBinaryMediaManager_EnsureInitialized()
+
+        if resource != "" && Manager_TONE_DEVICE_LOCATOR != "" && strings.HasPrefix(resource, Manager_TONE_DEVICE_LOCATOR) {
             return AllBinaryMediaManager_CreatePlayerFromInputStream(NewByteArrayInputStream(NullUtil_GetInstance().NULL_BYTE_ARRAY), AudioContentTypeDataFactory_GetInstance().MIME_AUDIO_TONE.GetName())
         } else if Features_GetInstance().IsFeature(GameFeatureFactory_GetInstance().SOUND) {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 Player) {
@@ -101,7 +123,7 @@ func AllBinaryMediaManager_CreatePlayer(resource string) Player {
                 var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
                 var commonString *CommonStrings = CommonStrings_GetInstance(); _ = commonString
                 logUtil.Put(commonString.EXCEPTION, AllBinaryMediaManager_THIS, AllBinaryMediaManager_CREATE_PLAYER, e)
-                tryControl1, tryResult1 = 1, NoPlayer_NO_PLAYER; return
+                tryControl1, tryResult1 = 1, (*NoPlayer_NO_PLAYER_Access()); return
                     }
                 }()
                 var inputStream IInputStream = ResourceUtil_GetInstance().GetResourceAsStream(resource); _ = inputStream
@@ -112,7 +134,7 @@ func AllBinaryMediaManager_CreatePlayer(resource string) Player {
                 return tryResult1
             }
         } else {
-            return NoPlayer_NO_PLAYER
+            return (*NoPlayer_NO_PLAYER_Access())
         }
     panic("unreachable")
 }
@@ -120,18 +142,32 @@ func AllBinaryMediaManager_CreatePlayer(resource string) Player {
 
 // throws IOException, MediaException
 func AllBinaryMediaManager_CreatePlayerFromInputStream(stream IInputStream, type_ string) Player {
-        panic(errors.New(fmt.Sprint("No Impl")))
+AllBinaryMediaManager_EnsureInitialized()
+
+        panic(errors.New(JavaDesktopString("No Impl")))
 }
 
 
 // throws MediaException
-// synchronized
 func AllBinaryMediaManager_PlayTone(frequency int, time int, volume int) {
-        panic(errors.New(fmt.Sprint("No Impl")))
+AllBinaryMediaManager_EnsureInitialized()
+
+        { // synchronized (AllBinaryMediaManager_CLASS_LOCK_OBJECT)
+            panic(errors.New(JavaDesktopString("No Impl")))
+        }
 }
 
 
 func AllBinaryMediaManager_IsInitialized() bool {
+AllBinaryMediaManager_EnsureInitialized()
+
         return true
 }
 
+var AllBinaryMediaManager_classInit JavaClassInit
+func AllBinaryMediaManager_EnsureInitialized() {
+AllBinaryMediaManager_classInit.Ensure(func() {
+AllBinaryMediaManager_CLASS_LOCK_OBJECT = NewSynchObject()
+})
+}
+func AllBinaryMediaManager_CLASS_LOCK_OBJECT_Access() **SynchObject { AllBinaryMediaManager_EnsureInitialized(); return &AllBinaryMediaManager_CLASS_LOCK_OBJECT }

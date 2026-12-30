@@ -57,16 +57,20 @@ func ScoreHudWidget_GetInstance(maxscore int, location int, direction int) *Scor
 
 
 func NewScoreHudWidget(maxscore int, location int, direction int, bufferZone int, basicColor *BasicColor) *ScoreHudWidget {
-    this := &ScoreHudWidget{}
-        this.NumberStringHud = *NewNumberStringHud("Pts ", maxscore, location, direction, bufferZone, basicColor)
+javaObject := new(ScoreHudWidget)
+ return JavaInit_NewScoreHudWidget(javaObject, javaObject, maxscore, location, direction, bufferZone, basicColor) }
+func JavaInit_NewScoreHudWidget(this *ScoreHudWidget, javaSelf any, maxscore int, location int, direction int, bufferZone int, basicColor *BasicColor) *ScoreHudWidget {
+    
+        JavaInit_NewNumberStringHud(&this.NumberStringHud, javaSelf, "Pts ", maxscore, location, direction, bufferZone, basicColor)
         this.UpdateMaxHeight = 14
     return this
 }
 
 
 func (this *ScoreHudWidget) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var font IFont = graphics.GetFont(); _ = font
         this.UpdateMaxWidth = font.GetSize() * 5
         this.NumberStringHud.UpdateMeasurement(graphics)
 }
-

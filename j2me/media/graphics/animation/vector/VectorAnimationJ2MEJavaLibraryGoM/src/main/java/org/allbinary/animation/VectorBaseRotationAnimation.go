@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type VectorBaseRotationAnimation struct {
+javaDesktopSelf any
+
     RotationAnimation
     CurrentPoints [][][]int
 }
@@ -79,8 +81,17 @@ func (this *VectorBaseRotationAnimation) initFields() {
 
 
 func NewVectorBaseRotationAnimation(angleInfo *AngleInfo, currentPoints [][][]int, basicColor *BasicColor, animationBehavior IAnimationBehavior) *VectorBaseRotationAnimation {
-    this := &VectorBaseRotationAnimation{}
-        this.RotationAnimation = *NewRotationAnimation(angleInfo, CircularIndexUtil_CreateInstance(360 / int(angleInfo.GetAngleIncrementInfo().GetAngleIncrement())), animationBehavior)
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(VectorBaseRotationAnimation)
+ return JavaInit_NewVectorBaseRotationAnimation(javaObject, javaObject, angleInfo, currentPoints, basicColor, animationBehavior) }
+func JavaInit_NewVectorBaseRotationAnimation(this *VectorBaseRotationAnimation, javaSelf any, angleInfo *AngleInfo, currentPoints [][][]int, basicColor *BasicColor, animationBehavior IAnimationBehavior) *VectorBaseRotationAnimation {
+this.javaDesktopSelf = javaSelf
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewRotationAnimation(&this.RotationAnimation, javaSelf, angleInfo, CircularIndexUtil_CreateInstance(360 / int(angleInfo.GetAngleIncrementInfo().GetAngleIncrement())), animationBehavior)
         this.initFields()
         this.SetPoints(currentPoints)
         this.SetBasicColorP(basicColor)
@@ -129,6 +140,8 @@ func (this *VectorBaseRotationAnimation) GetSequence() []int {
 
 
 func (this *VectorBaseRotationAnimation) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.BasicSetColorUtil.SetBasicColorP(graphics, this.BasicColor)
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -183,3 +196,5 @@ func (this *VectorBaseRotationAnimation) SetBasicColorP(basicColor *BasicColor) 
         this.RotationAnimation.SetBasicColorP(basicColor)
 }
 
+func (this *VectorBaseRotationAnimation) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *VectorBaseRotationAnimation) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -49,8 +49,11 @@ type InputFeature struct {
 
 
 func NewInputFeature(name string) *InputFeature {
-    this := &InputFeature{}
-        this.Feature = *NewFeature(name)
+javaObject := new(InputFeature)
+ return JavaInit_NewInputFeature(javaObject, javaObject, name) }
+func JavaInit_NewInputFeature(this *InputFeature, javaSelf any, name string) *InputFeature {
+    
+        JavaInit_NewFeature(&this.Feature, javaSelf, name)
     return this
 }
 

@@ -46,26 +46,35 @@ type AnimationFactoryImageScaleUtil struct {
     ImageScaleUtil *ImageJ2MEScaleUtil
 }
 
-var AnimationFactoryImageScaleUtil_Instance *AnimationFactoryImageScaleUtil = NewAnimationFactoryImageScaleUtil()
+var AnimationFactoryImageScaleUtil_Instance *AnimationFactoryImageScaleUtil 
 
 func (this *AnimationFactoryImageScaleUtil) initFields() {
     this.ImageScaleUtil = ImageJ2MEScaleUtil_GetInstance()
 }
 
 func NewAnimationFactoryImageScaleUtil() *AnimationFactoryImageScaleUtil {
-    this := &AnimationFactoryImageScaleUtil{}
+javaObject := new(AnimationFactoryImageScaleUtil)
+ return JavaInit_NewAnimationFactoryImageScaleUtil(javaObject, javaObject) }
+func JavaInit_NewAnimationFactoryImageScaleUtil(this *AnimationFactoryImageScaleUtil, javaSelf any) *AnimationFactoryImageScaleUtil {
+AnimationFactoryImageScaleUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func AnimationFactoryImageScaleUtil_GetInstance() *AnimationFactoryImageScaleUtil {
-        return AnimationFactoryImageScaleUtil_Instance
+AnimationFactoryImageScaleUtil_EnsureInitialized()
+
+        return (*AnimationFactoryImageScaleUtil_Instance_Access())
 }
 
 
 // throws Exception
 func (this *AnimationFactoryImageScaleUtil) CreateImage(image IImage, width int, height int, scaleWidth int, scaleHeight int) IImage {
+image = JavaDesktopDynamic(image)
+
         var scaledImage IImage; _ = scaledImage
         if scaleWidth != 0 && scaleHeight != 0 {
             var scaleX float32 = (float32(scaleWidth)) / (float32(width)); _ = scaleX
@@ -86,6 +95,8 @@ func (this *AnimationFactoryImageScaleUtil) CreateImage(image IImage, width int,
 
 // throws Exception
 func (this *AnimationFactoryImageScaleUtil) ProcessAdjust(baseImageAnimationFactory IBaseImageAnimationFactory) {
+baseImageAnimationFactory = JavaDesktopDynamic(baseImageAnimationFactory)
+
         var scaleProperties *ScaleProperties = baseImageAnimationFactory.GetScalePropertiesP(); _ = scaleProperties
         if scaleProperties.ScaleWidth != 0 && scaleProperties.ScaleHeight != 0 {
             var animationFactoryInitializationVisitor *AnimationFactoryInitializationVisitor = baseImageAnimationFactory.GetAnimationFactoryInitializationVisitorP(); _ = animationFactoryInitializationVisitor
@@ -100,3 +111,10 @@ func (this *AnimationFactoryImageScaleUtil) ProcessAdjust(baseImageAnimationFact
         }
 }
 
+var AnimationFactoryImageScaleUtil_classInit JavaClassInit
+func AnimationFactoryImageScaleUtil_EnsureInitialized() {
+AnimationFactoryImageScaleUtil_classInit.Ensure(func() {
+AnimationFactoryImageScaleUtil_Instance = NewAnimationFactoryImageScaleUtil()
+})
+}
+func AnimationFactoryImageScaleUtil_Instance_Access() **AnimationFactoryImageScaleUtil { AnimationFactoryImageScaleUtil_EnsureInitialized(); return &AnimationFactoryImageScaleUtil_Instance }

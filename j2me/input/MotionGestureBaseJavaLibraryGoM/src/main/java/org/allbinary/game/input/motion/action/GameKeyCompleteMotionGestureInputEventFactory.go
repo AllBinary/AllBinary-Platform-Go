@@ -47,7 +47,7 @@ type GameKeyCompleteMotionGestureInputEventFactory struct {
     EventList IBasicArrayList
 }
 
-var GameKeyCompleteMotionGestureInputEventFactory_SINGLETON *GameKeyCompleteMotionGestureInputEventFactory = NewGameKeyCompleteMotionGestureInputEventFactory()
+var GameKeyCompleteMotionGestureInputEventFactory_SINGLETON *GameKeyCompleteMotionGestureInputEventFactory 
 
 func (this *GameKeyCompleteMotionGestureInputEventFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -55,27 +55,44 @@ func (this *GameKeyCompleteMotionGestureInputEventFactory) initFields() {
 }
 
 func NewGameKeyCompleteMotionGestureInputEventFactory() *GameKeyCompleteMotionGestureInputEventFactory {
-    this := &GameKeyCompleteMotionGestureInputEventFactory{}
+javaObject := new(GameKeyCompleteMotionGestureInputEventFactory)
+ return JavaInit_NewGameKeyCompleteMotionGestureInputEventFactory(javaObject, javaObject) }
+func JavaInit_NewGameKeyCompleteMotionGestureInputEventFactory(this *GameKeyCompleteMotionGestureInputEventFactory, javaSelf any) *GameKeyCompleteMotionGestureInputEventFactory {
+GameKeyCompleteMotionGestureInputEventFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GameKeyCompleteMotionGestureInputEventFactory_GetInstance() *GameKeyCompleteMotionGestureInputEventFactory {
-        return GameKeyCompleteMotionGestureInputEventFactory_SINGLETON
+GameKeyCompleteMotionGestureInputEventFactory_EnsureInitialized()
+
+        return (*GameKeyCompleteMotionGestureInputEventFactory_SINGLETON_Access())
 }
 
 
 func (this *GameKeyCompleteMotionGestureInputEventFactory) Add(gameKeyCompleteMotionGestureInputEvent IGameKeyCompleteMotionGestureInputEvent) {
+gameKeyCompleteMotionGestureInputEvent = JavaDesktopDynamic(gameKeyCompleteMotionGestureInputEvent)
+
         this.EventList.Add(gameKeyCompleteMotionGestureInputEvent)
 }
 
 
 func (this *GameKeyCompleteMotionGestureInputEventFactory) UpdateAll() {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(CommonLabels_GetInstance().START_LABEL).Appendint(this.EventList.Size())), this, "updateAll")
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(CommonLabels_GetInstance().START_LABEL).Appendint(this.EventList.Size())), this, "updateAll")
         for index := int(this.EventList.Size() - 1); index >= 0; index-- {
             var gameKeyCompleteMotionGestureInputEvent IGameKeyCompleteMotionGestureInputEvent = func() IGameKeyCompleteMotionGestureInputEvent { value := any(this.EventList.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IGameKeyCompleteMotionGestureInputEvent; return zero }; return value.(IGameKeyCompleteMotionGestureInputEvent) }(); _ = gameKeyCompleteMotionGestureInputEvent
             gameKeyCompleteMotionGestureInputEvent.Update()
         }
 }
 
+
+var GameKeyCompleteMotionGestureInputEventFactory_classInit JavaClassInit
+func GameKeyCompleteMotionGestureInputEventFactory_EnsureInitialized() {
+GameKeyCompleteMotionGestureInputEventFactory_classInit.Ensure(func() {
+GameKeyCompleteMotionGestureInputEventFactory_SINGLETON = NewGameKeyCompleteMotionGestureInputEventFactory()
+})
+}
+func GameKeyCompleteMotionGestureInputEventFactory_SINGLETON_Access() **GameKeyCompleteMotionGestureInputEventFactory { GameKeyCompleteMotionGestureInputEventFactory_EnsureInitialized(); return &GameKeyCompleteMotionGestureInputEventFactory_SINGLETON }

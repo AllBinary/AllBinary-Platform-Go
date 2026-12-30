@@ -62,18 +62,21 @@ func (this *DirectionalAnalogLocationInputProcessor) initFields() {
     this.LogUtil = LogUtil_GetInstance()
     
     this.GameKeyFactory = GameKeyFactory_GetInstance()
-    this.LeftGameKeyEvent = GameKeyEvent_NONE
-    this.RightGameKeyEvent = GameKeyEvent_NONE
-    this.UpGameKeyEvent = GameKeyEvent_NONE
-    this.DownGameKeyEvent = GameKeyEvent_NONE
-    this.LeftTriggerGameKeyEvent = GameKeyEvent_NONE
-    this.RightTriggerGameKeyEvent = GameKeyEvent_NONE
+    this.LeftGameKeyEvent = (*GameKeyEvent_NONE_Access())
+    this.RightGameKeyEvent = (*GameKeyEvent_NONE_Access())
+    this.UpGameKeyEvent = (*GameKeyEvent_NONE_Access())
+    this.DownGameKeyEvent = (*GameKeyEvent_NONE_Access())
+    this.LeftTriggerGameKeyEvent = (*GameKeyEvent_NONE_Access())
+    this.RightTriggerGameKeyEvent = (*GameKeyEvent_NONE_Access())
 }
 
 
 func NewDirectionalAnalogLocationInputProcessor(inputProcessorArray []IGameInputProcessor) *DirectionalAnalogLocationInputProcessor {
-    this := &DirectionalAnalogLocationInputProcessor{}
-    this.AnalogLocationInputProcessor = *NewAnalogLocationInputProcessor()
+javaObject := new(DirectionalAnalogLocationInputProcessor)
+ return JavaInit_NewDirectionalAnalogLocationInputProcessor(javaObject, javaObject, inputProcessorArray) }
+func JavaInit_NewDirectionalAnalogLocationInputProcessor(this *DirectionalAnalogLocationInputProcessor, javaSelf any, inputProcessorArray []IGameInputProcessor) *DirectionalAnalogLocationInputProcessor {
+    
+    JavaInit_NewAnalogLocationInputProcessor(&this.AnalogLocationInputProcessor, javaSelf)
     this.initFields()
         this.InputProcessorArray = inputProcessorArray
         if tryControl1 := func() (tryControl1 int) {
@@ -100,6 +103,8 @@ func NewDirectionalAnalogLocationInputProcessor(inputProcessorArray []IGameInput
 
 
 func (this *DirectionalAnalogLocationInputProcessor) Process(allbinaryLayerManager IAllBinaryLayerManager, analogLocationInput *AnalogLocationInput) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -141,4 +146,3 @@ func (this *DirectionalAnalogLocationInputProcessor) Process(allbinaryLayerManag
 func (this *DirectionalAnalogLocationInputProcessor) GetSourceId() int {
         return 0
 }
-

@@ -49,20 +49,29 @@ type GameInputLayerProcessor struct {
 
 
 func NewGameInputLayerProcessor() *GameInputLayerProcessor {
-    this := &GameInputLayerProcessor{}
-        this.LayerProcessor = *NewLayerProcessor(NewGameInputLayerManager())
+javaObject := new(GameInputLayerProcessor)
+ return JavaInit_NewGameInputLayerProcessor(javaObject, javaObject) }
+func JavaInit_NewGameInputLayerProcessor(this *GameInputLayerProcessor, javaSelf any) *GameInputLayerProcessor {
+    
+        JavaInit_NewLayerProcessor(&this.LayerProcessor, javaSelf, NewGameInputLayerManager())
     return this
 }
 
 
 // throws Exception
 func (this *GameInputLayerProcessor) ProcessAt(allBinaryLayerManager IAllBinaryLayerManager, layerInterface IAllBinaryLayer, index int) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         var gameInputInterface GameInputInterface = func() GameInputInterface { value := any(layerInterface); if value == nil { var zero GameInputInterface; return zero }; return value.(GameInputInterface) }(); _ = gameInputInterface
         gameInputInterface.ProcessInput(allBinaryLayerManager)
 }
 
 
 func (this *GameInputLayerProcessor) IsProcessorLayer(layerInterface IAllBinaryLayer) bool {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         if layerInterface.ImplmentsGameInputInterface() {
             return true
         } else {

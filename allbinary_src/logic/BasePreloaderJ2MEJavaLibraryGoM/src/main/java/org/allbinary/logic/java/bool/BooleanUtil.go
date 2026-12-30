@@ -46,7 +46,7 @@ type BooleanUtil struct {
     TsUtil *TsUtil
 }
 
-var BooleanUtil_Instance *BooleanUtil = NewBooleanUtil()
+var BooleanUtil_Instance *BooleanUtil 
 
 func (this *BooleanUtil) initFields() {
     this.TsUtil = TsUtil_GetInstance()
@@ -54,12 +54,19 @@ func (this *BooleanUtil) initFields() {
 
 
 func BooleanUtil_GetInstance() *BooleanUtil {
-        return BooleanUtil_Instance
+BooleanUtil_EnsureInitialized()
+
+        return (*BooleanUtil_Instance_Access())
 }
 
 
 func NewBooleanUtil() *BooleanUtil {
-    this := &BooleanUtil{}
+javaObject := new(BooleanUtil)
+ return JavaInit_NewBooleanUtil(javaObject, javaObject) }
+func JavaInit_NewBooleanUtil(this *BooleanUtil, javaSelf any) *BooleanUtil {
+BooleanUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -78,7 +85,7 @@ func (this *BooleanUtil) GetFromString(booleanString string) bool {
         } else if this.TsUtil.CompareTo(booleanStringLowerCase, booleanFactory.FALSE_STRING) == 0 {
             return false
         } else {
-            panic(errors.New(fmt.Sprint("Invalid booleanString - Must be true or false")))
+            panic(errors.New(JavaDesktopString("Invalid booleanString - Must be true or false")))
         }
     panic("unreachable")
 }
@@ -101,6 +108,14 @@ func (this *BooleanUtil) ToStringFromBooleanArray(booleanArray []bool) string {
         for index := int(0); index < size; index++ {
             stringMaker.Appendboolean(booleanArray[index])
         }
-        return fmt.Sprint(stringMaker)
+        return JavaDesktopString(stringMaker)
 }
 
+
+var BooleanUtil_classInit JavaClassInit
+func BooleanUtil_EnsureInitialized() {
+BooleanUtil_classInit.Ensure(func() {
+BooleanUtil_Instance = NewBooleanUtil()
+})
+}
+func BooleanUtil_Instance_Access() **BooleanUtil { BooleanUtil_EnsureInitialized(); return &BooleanUtil_Instance }

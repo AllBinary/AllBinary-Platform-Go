@@ -50,7 +50,7 @@ type GameKeyEventFactory struct {
     ARRAY [][]*GameKeyEvent
 }
 
-var GameKeyEventFactory_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GameKeyEventFactory_Instance any 
 
 func (this *GameKeyEventFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -62,15 +62,22 @@ func (this *GameKeyEventFactory) initFields() {
 
 
 func GameKeyEventFactory_GetInstance() *GameKeyEventFactory {
-        if GameKeyEventFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GameKeyEventFactory_Instance = NewGameKeyEventFactory()
+GameKeyEventFactory_EnsureInitialized()
+
+        if (*GameKeyEventFactory_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GameKeyEventFactory_Instance_Access()) = NewGameKeyEventFactory()
         }
-        return func() *GameKeyEventFactory { value := any(GameKeyEventFactory_Instance); if value == nil { var zero *GameKeyEventFactory; return zero }; return value.(*GameKeyEventFactory) }()
+        return func() *GameKeyEventFactory { value := any((*GameKeyEventFactory_Instance_Access())); if value == nil { var zero *GameKeyEventFactory; return zero }; return value.(*GameKeyEventFactory) }()
 }
 
 
 func NewGameKeyEventFactory() *GameKeyEventFactory {
-    this := &GameKeyEventFactory{}
+javaObject := new(GameKeyEventFactory)
+ return JavaInit_NewGameKeyEventFactory(javaObject, javaObject) }
+func JavaInit_NewGameKeyEventFactory(this *GameKeyEventFactory, javaSelf any) *GameKeyEventFactory {
+GameKeyEventFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -89,6 +96,8 @@ func (this *GameKeyEventFactory) Init() {
 
 // throws Exception
 func (this *GameKeyEventFactory) GetInstanceForKey(anyType GameKeyEventSourceInterface, key int) *GameKeyEvent {
+anyType = JavaDesktopDynamic(anyType)
+
         var gameKeyEvent *GameKeyEvent = this.ARRAY[anyType.GetSourceId()][key]; _ = gameKeyEvent
         return gameKeyEvent
 }
@@ -96,7 +105,19 @@ func (this *GameKeyEventFactory) GetInstanceForKey(anyType GameKeyEventSourceInt
 
 // throws Exception
 func (this *GameKeyEventFactory) GetInstanceForInput(anyType GameKeyEventSourceInterface, input IInput) *GameKeyEvent {
+anyType = JavaDesktopDynamic(anyType)
+
+input = JavaDesktopDynamic(input)
+
         var gameKeyEvent *GameKeyEvent = this.ARRAY[anyType.GetSourceId()][input.GetId()]; _ = gameKeyEvent
         return gameKeyEvent
 }
 
+
+var GameKeyEventFactory_classInit JavaClassInit
+func GameKeyEventFactory_EnsureInitialized() {
+GameKeyEventFactory_classInit.Ensure(func() {
+GameKeyEventFactory_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GameKeyEventFactory_Instance_Access() *any { GameKeyEventFactory_EnsureInitialized(); return &GameKeyEventFactory_Instance }

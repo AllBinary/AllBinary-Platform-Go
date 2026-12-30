@@ -47,10 +47,15 @@ type NullGL10 struct {
 
 // Implements GL10
 
-var NullGL10_NULL_GL10 *NullGL10 = NewNullGL10()
+var NullGL10_NULL_GL10 *NullGL10 
 
 func NewNullGL10() *NullGL10 {
-    this := &NullGL10{}
+javaObject := new(NullGL10)
+ return JavaInit_NewNullGL10(javaObject, javaObject) }
+func JavaInit_NewNullGL10(this *NullGL10, javaSelf any) *NullGL10 {
+NullGL10_EnsureInitialized()
+
+    
     return this
 }
 
@@ -674,3 +679,11 @@ func (this *NullGL10) GlPolygonMode(i int, i1 int) {
         return
 }
 
+
+var NullGL10_classInit JavaClassInit
+func NullGL10_EnsureInitialized() {
+NullGL10_classInit.Ensure(func() {
+NullGL10_NULL_GL10 = NewNullGL10()
+})
+}
+func NullGL10_NULL_GL10_Access() **NullGL10 { NullGL10_EnsureInitialized(); return &NullGL10_NULL_GL10 }

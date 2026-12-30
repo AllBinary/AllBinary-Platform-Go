@@ -46,21 +46,28 @@ type NoMovementFactory struct {
     Movement IMovement
 }
 
-var NoMovementFactory_Instance *NoMovementFactory = NewNoMovementFactory()
+var NoMovementFactory_Instance *NoMovementFactory 
 
 func (this *NoMovementFactory) initFields() {
     this.Movement = NewMovement()
 }
 
 func NewNoMovementFactory() *NoMovementFactory {
-    this := &NoMovementFactory{}
+javaObject := new(NoMovementFactory)
+ return JavaInit_NewNoMovementFactory(javaObject, javaObject) }
+func JavaInit_NewNoMovementFactory(this *NoMovementFactory, javaSelf any) *NoMovementFactory {
+NoMovementFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func NoMovementFactory_GetInstance() *NoMovementFactory {
-        return NoMovementFactory_Instance
+NoMovementFactory_EnsureInitialized()
+
+        return (*NoMovementFactory_Instance_Access())
 }
 
 
@@ -68,3 +75,10 @@ func (this *NoMovementFactory) GetMovmentInstance() IMovement {
         return this.Movement
 }
 
+var NoMovementFactory_classInit JavaClassInit
+func NoMovementFactory_EnsureInitialized() {
+NoMovementFactory_classInit.Ensure(func() {
+NoMovementFactory_Instance = NewNoMovementFactory()
+})
+}
+func NoMovementFactory_Instance_Access() **NoMovementFactory { NoMovementFactory_EnsureInitialized(); return &NoMovementFactory_Instance }

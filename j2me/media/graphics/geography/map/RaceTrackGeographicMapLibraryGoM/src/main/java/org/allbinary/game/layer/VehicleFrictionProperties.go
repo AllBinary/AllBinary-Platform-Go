@@ -60,8 +60,11 @@ func (this *VehicleFrictionProperties) initFields() {
 
 
 func NewVehicleFrictionProperties(tireFriction int, brakeFriction int, airFriction int, crashFriction int) *VehicleFrictionProperties {
-    this := &VehicleFrictionProperties{}
-    this.FrictionProperties = *NewFrictionProperties()
+javaObject := new(VehicleFrictionProperties)
+ return JavaInit_NewVehicleFrictionProperties(javaObject, javaObject, tireFriction, brakeFriction, airFriction, crashFriction) }
+func JavaInit_NewVehicleFrictionProperties(this *VehicleFrictionProperties, javaSelf any, tireFriction int, brakeFriction int, airFriction int, crashFriction int) *VehicleFrictionProperties {
+    
+    JavaInit_NewFrictionProperties(&this.FrictionProperties, javaSelf)
     this.initFields()
         this.TIRE_FRICTION_NOMINATOR = FrictionData_GetFrictionDenominator() - tireFriction
         this.BRAKE_FRICTION_NOMINATOR = FrictionData_GetFrictionDenominator() - brakeFriction
@@ -89,4 +92,3 @@ func (this *VehicleFrictionProperties) GetAirFrictionNominator() int {
 func (this *VehicleFrictionProperties) GetCrashFrictionNominator() int {
         return this.CRASH_FRICTION_NOMINATOR
 }
-

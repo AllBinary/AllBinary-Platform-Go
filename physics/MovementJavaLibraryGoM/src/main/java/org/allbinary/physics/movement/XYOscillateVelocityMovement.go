@@ -60,8 +60,11 @@ func (this *XYOscillateVelocityMovement) initFields() {
 
 
 func NewXYOscillateVelocityMovement(speedBasicDecimal *BasicDecimal, oscillateMin int, oscillateMax int) *XYOscillateVelocityMovement {
-    this := &XYOscillateVelocityMovement{}
-        this.BasicConstantVelocityMovement = *NewBasicConstantVelocityMovement(speedBasicDecimal, NewVelocityProperties(int(speedBasicDecimal.GetUnscaled()), int(speedBasicDecimal.GetUnscaled())))
+javaObject := new(XYOscillateVelocityMovement)
+ return JavaInit_NewXYOscillateVelocityMovement(javaObject, javaObject, speedBasicDecimal, oscillateMin, oscillateMax) }
+func JavaInit_NewXYOscillateVelocityMovement(this *XYOscillateVelocityMovement, javaSelf any, speedBasicDecimal *BasicDecimal, oscillateMin int, oscillateMax int) *XYOscillateVelocityMovement {
+    
+        JavaInit_NewBasicConstantVelocityMovement(&this.BasicConstantVelocityMovement, javaSelf, speedBasicDecimal, NewVelocityProperties(int(speedBasicDecimal.GetUnscaled()), int(speedBasicDecimal.GetUnscaled())))
         this.initFields()
         this.OscillateMin = oscillateMin
         this.OscillateMax = oscillateMax
@@ -71,6 +74,8 @@ func NewXYOscillateVelocityMovement(speedBasicDecimal *BasicDecimal, oscillateMi
 
 // throws Exception
 func (this *XYOscillateVelocityMovement) Process(layer IAllBinaryGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         this.BasicConstantVelocityMovement.Process(layer)
         if this.Oscillate < this.OscillateMin {
             this.OscillatePositive = true
@@ -87,4 +92,3 @@ func (this *XYOscillateVelocityMovement) Process(layer IAllBinaryGameLayer) {
             this.GetVelocityProperties().GetVelocityXBasicDecimalP().Subtractint(5000)
         }
 }
-

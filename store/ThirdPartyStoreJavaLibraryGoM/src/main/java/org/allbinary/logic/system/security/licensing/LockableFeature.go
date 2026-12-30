@@ -53,7 +53,10 @@ func (this *LockableFeature) initFields() {
 
 
 func NewLockableFeature(name string) *LockableFeature {
-    this := &LockableFeature{}
+javaObject := new(LockableFeature)
+ return JavaInit_NewLockableFeature(javaObject, javaObject, name) }
+func JavaInit_NewLockableFeature(this *LockableFeature, javaSelf any, name string) *LockableFeature {
+    
     this.initFields()
         this.Name = name
     return this
@@ -63,4 +66,3 @@ func NewLockableFeature(name string) *LockableFeature {
 func (this *LockableFeature) GetName() string {
         return this.Name
 }
-

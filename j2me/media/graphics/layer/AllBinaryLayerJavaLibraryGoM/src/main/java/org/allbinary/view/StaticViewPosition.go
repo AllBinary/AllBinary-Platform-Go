@@ -49,8 +49,11 @@ type StaticViewPosition struct {
 
 
 func NewStaticViewPosition(x int, y int, z int) *StaticViewPosition {
-    this := &StaticViewPosition{}
-        this.ViewPosition = *NewViewPosition(x, y, z)
+javaObject := new(StaticViewPosition)
+ return JavaInit_NewStaticViewPosition(javaObject, javaObject, x, y, z) }
+func JavaInit_NewStaticViewPosition(this *StaticViewPosition, javaSelf any, x int, y int, z int) *StaticViewPosition {
+    
+        JavaInit_NewViewPosition(&this.ViewPosition, javaSelf, x, y, z)
     return this
 }
 

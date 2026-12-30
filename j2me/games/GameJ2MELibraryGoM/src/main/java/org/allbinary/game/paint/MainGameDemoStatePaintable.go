@@ -56,8 +56,19 @@ func (this *MainGameDemoStatePaintable) initFields() {
 
 
 func NewMainGameDemoStatePaintable(ownershipPaintableInterface IPaintable, menuPaintableInterface IPaintable) *MainGameDemoStatePaintable {
-    this := &MainGameDemoStatePaintable{}
-    this.Paintable = *NewPaintable()
+ownershipPaintableInterface = JavaDesktopDynamic(ownershipPaintableInterface)
+
+menuPaintableInterface = JavaDesktopDynamic(menuPaintableInterface)
+
+javaObject := new(MainGameDemoStatePaintable)
+ return JavaInit_NewMainGameDemoStatePaintable(javaObject, javaObject, ownershipPaintableInterface, menuPaintableInterface) }
+func JavaInit_NewMainGameDemoStatePaintable(this *MainGameDemoStatePaintable, javaSelf any, ownershipPaintableInterface IPaintable, menuPaintableInterface IPaintable) *MainGameDemoStatePaintable {
+ownershipPaintableInterface = JavaDesktopDynamic(ownershipPaintableInterface)
+
+menuPaintableInterface = JavaDesktopDynamic(menuPaintableInterface)
+
+    
+    JavaInit_NewPaintable(&this.Paintable, javaSelf)
     this.initFields()
         this.OwnershipPaintableInterface = ownershipPaintableInterface
         this.MenuPaintableInterface = menuPaintableInterface
@@ -66,6 +77,8 @@ func NewMainGameDemoStatePaintable(ownershipPaintableInterface IPaintable, menuP
 
 
 func (this *MainGameDemoStatePaintable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MenuPaintableInterface.Paint(graphics)
         this.OwnershipPaintableInterface.Paint(graphics)
 }
@@ -79,4 +92,3 @@ func (this *MainGameDemoStatePaintable) GetOwnershipPaintableInterface() IPainta
 func (this *MainGameDemoStatePaintable) GetMenuPaintableInterface() IPaintable {
         return this.MenuPaintableInterface
 }
-

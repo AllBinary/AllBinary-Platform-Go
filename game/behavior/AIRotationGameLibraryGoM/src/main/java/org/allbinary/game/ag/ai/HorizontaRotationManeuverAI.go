@@ -66,8 +66,19 @@ func (this *HorizontaRotationManeuverAI) initFields() {
 
 
 func NewHorizontaRotationManeuverAI(ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *HorizontaRotationManeuverAI {
-    this := &HorizontaRotationManeuverAI{}
-        this.BasicAI = *NewBasicAI(ownerLayerInterface, gameInput)
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+javaObject := new(HorizontaRotationManeuverAI)
+ return JavaInit_NewHorizontaRotationManeuverAI(javaObject, javaObject, ownerLayerInterface, gameInput) }
+func JavaInit_NewHorizontaRotationManeuverAI(this *HorizontaRotationManeuverAI, javaSelf any, ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *HorizontaRotationManeuverAI {
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+    
+        JavaInit_NewBasicAI(&this.BasicAI, javaSelf, ownerLayerInterface, gameInput)
         this.initFields()
         var rotationAnimationInterfaceCompositeInterface RotationAnimationInterfaceCompositeInterface = func() RotationAnimationInterfaceCompositeInterface { value := any(this.GetOwnerLayerInterface()); if value == nil { var zero RotationAnimationInterfaceCompositeInterface; return zero }; return value.(RotationAnimationInterfaceCompositeInterface) }(); _ = rotationAnimationInterfaceCompositeInterface
         this.RotationAnimationInterface = rotationAnimationInterfaceCompositeInterface.GetRotationAnimationInterface()
@@ -93,6 +104,8 @@ func (this *HorizontaRotationManeuverAI) Transition() {
 
 // throws Exception
 func (this *HorizontaRotationManeuverAI) ProcessAI(allBinaryLayerManager IAllBinaryLayerManager) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
         var rotationAnimationInterface RotationAnimationInterface = (func() RotationAnimationInterface { value := any(this.RotationAnimationInterface); if value == nil { var zero RotationAnimationInterface; return zero }; return value.(RotationAnimationInterface) }()); _ = rotationAnimationInterface
         var angleIncrementInfo *AngleIncrementInfo = rotationAnimationInterface.GetAngleInfoP().GetAngleIncrementInfo(); _ = angleIncrementInfo
         var frame int = this.RotationAnimationInterface.GetFrame(); _ = frame
@@ -160,4 +173,3 @@ func (this *HorizontaRotationManeuverAI) Drop() {
 func (this *HorizontaRotationManeuverAI) GetId() int {
         return ArtificialIntelligence_AI_ID
 }
-

@@ -46,21 +46,28 @@ type AxisMathVectorUtil struct {
     NoDecimalTrigTable *NoDecimalTrigTable
 }
 
-var AxisMathVectorUtil_Instance *AxisMathVectorUtil = NewAxisMathVectorUtil()
+var AxisMathVectorUtil_Instance *AxisMathVectorUtil 
 
 func (this *AxisMathVectorUtil) initFields() {
     this.NoDecimalTrigTable = NoDecimalTrigTable_GetInstance()
 }
 
 func NewAxisMathVectorUtil() *AxisMathVectorUtil {
-    this := &AxisMathVectorUtil{}
+javaObject := new(AxisMathVectorUtil)
+ return JavaInit_NewAxisMathVectorUtil(javaObject, javaObject) }
+func JavaInit_NewAxisMathVectorUtil(this *AxisMathVectorUtil, javaSelf any) *AxisMathVectorUtil {
+AxisMathVectorUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func AxisMathVectorUtil_GetInstance() *AxisMathVectorUtil {
-        return AxisMathVectorUtil_Instance
+AxisMathVectorUtil_EnsureInitialized()
+
+        return (*AxisMathVectorUtil_Instance_Access())
 }
 
 
@@ -78,3 +85,10 @@ func (this *AxisMathVectorUtil) CalculateZ(magnitude int64, otherAngle int) int6
         return magnitude * this.NoDecimalTrigTable.Sin(otherAngle) / 10
 }
 
+var AxisMathVectorUtil_classInit JavaClassInit
+func AxisMathVectorUtil_EnsureInitialized() {
+AxisMathVectorUtil_classInit.Ensure(func() {
+AxisMathVectorUtil_Instance = NewAxisMathVectorUtil()
+})
+}
+func AxisMathVectorUtil_Instance_Access() **AxisMathVectorUtil { AxisMathVectorUtil_EnsureInitialized(); return &AxisMathVectorUtil_Instance }

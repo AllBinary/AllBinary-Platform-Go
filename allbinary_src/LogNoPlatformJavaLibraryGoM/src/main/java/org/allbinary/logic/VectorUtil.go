@@ -45,16 +45,23 @@ var _ = unicode.IsDigit
 type VectorUtil struct {
 }
 
-var VectorUtil_Instance *VectorUtil = NewVectorUtil()
+var VectorUtil_Instance *VectorUtil 
 
 func NewVectorUtil() *VectorUtil {
-    this := &VectorUtil{}
+javaObject := new(VectorUtil)
+ return JavaInit_NewVectorUtil(javaObject, javaObject) }
+func JavaInit_NewVectorUtil(this *VectorUtil, javaSelf any) *VectorUtil {
+VectorUtil_EnsureInitialized()
+
+    
     return this
 }
 
 
 func VectorUtil_GetInstance() *VectorUtil {
-        return VectorUtil_Instance
+VectorUtil_EnsureInitialized()
+
+        return (*VectorUtil_Instance_Access())
 }
 
 
@@ -69,3 +76,11 @@ func (this *VectorUtil) ElementAt(anyType any, index int) any {
         return vector.ElementAt(index)
 }
 
+
+var VectorUtil_classInit JavaClassInit
+func VectorUtil_EnsureInitialized() {
+VectorUtil_classInit.Ensure(func() {
+VectorUtil_Instance = NewVectorUtil()
+})
+}
+func VectorUtil_Instance_Access() **VectorUtil { VectorUtil_EnsureInitialized(); return &VectorUtil_Instance }

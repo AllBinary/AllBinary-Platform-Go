@@ -14,7 +14,8 @@
  */
 // Generated Code Do Not Modify
 
-package allbinary
+package ag
+// GoLazyPackageConverter: moved to the ag Go package (uses ag classes)
 
 import (
     "errors"
@@ -28,6 +29,7 @@ import (
     "strings"
     "time"
     "unicode"
+    . "org/allbinary"
 )
 
 var _ = errors.New
@@ -41,19 +43,34 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
+var _ = Java_Equals
 
 type NullRTSFormInputFactory struct {
 }
 
-var NullRTSFormInputFactory_SINGLETON IRTSFormInput = NewRTSFormInput(BasicGroupFactory_GetInstance().NONE_ARRAY)
+var NullRTSFormInputFactory_SINGLETON IRTSFormInput 
 
 func NewNullRTSFormInputFactory() *NullRTSFormInputFactory {
-    this := &NullRTSFormInputFactory{}
+javaObject := new(NullRTSFormInputFactory)
+ return JavaInit_NewNullRTSFormInputFactory(javaObject, javaObject) }
+func JavaInit_NewNullRTSFormInputFactory(this *NullRTSFormInputFactory, javaSelf any) *NullRTSFormInputFactory {
+NullRTSFormInputFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func NullRTSFormInputFactory_GetInstance() IRTSFormInput {
-        return NullRTSFormInputFactory_SINGLETON
+NullRTSFormInputFactory_EnsureInitialized()
+
+        return (*NullRTSFormInputFactory_SINGLETON_Access())
 }
 
+var NullRTSFormInputFactory_classInit JavaClassInit
+func NullRTSFormInputFactory_EnsureInitialized() {
+NullRTSFormInputFactory_classInit.Ensure(func() {
+NullRTSFormInputFactory_SINGLETON = NewRTSFormInput(BasicGroupFactory_GetInstance().NONE_ARRAY)
+})
+}
+func NullRTSFormInputFactory_SINGLETON_Access() *IRTSFormInput { NullRTSFormInputFactory_EnsureInitialized(); return &NullRTSFormInputFactory_SINGLETON }

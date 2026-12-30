@@ -14,7 +14,8 @@
  */
 // Generated Code Do Not Modify
 
-package allbinary
+package ag
+// GoLazyPackageConverter: moved to the ag Go package (uses ag classes)
 
 import (
     "errors"
@@ -28,6 +29,7 @@ import (
     "strings"
     "time"
     "unicode"
+    . "org/allbinary"
 )
 
 var _ = errors.New
@@ -41,6 +43,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
+var _ = Java_Equals
 
 type SelectedRTSLayersPlayerDowngradeGameInputProcessor struct {
     SelectedRTSLayersPlayerGameInputProcessor
@@ -49,14 +52,18 @@ type SelectedRTSLayersPlayerDowngradeGameInputProcessor struct {
 
 
 func NewSelectedRTSLayersPlayerDowngradeGameInputProcessor(selectedRTSLayersPlayerGameInput *SelectedRTSLayersPlayerGameInput) *SelectedRTSLayersPlayerDowngradeGameInputProcessor {
-    this := &SelectedRTSLayersPlayerDowngradeGameInputProcessor{}
-        this.SelectedRTSLayersPlayerGameInputProcessor = *NewSelectedRTSLayersPlayerGameInputProcessor(selectedRTSLayersPlayerGameInput)
+javaObject := new(SelectedRTSLayersPlayerDowngradeGameInputProcessor)
+ return JavaInit_NewSelectedRTSLayersPlayerDowngradeGameInputProcessor(javaObject, javaObject, selectedRTSLayersPlayerGameInput) }
+func JavaInit_NewSelectedRTSLayersPlayerDowngradeGameInputProcessor(this *SelectedRTSLayersPlayerDowngradeGameInputProcessor, javaSelf any, selectedRTSLayersPlayerGameInput *SelectedRTSLayersPlayerGameInput) *SelectedRTSLayersPlayerDowngradeGameInputProcessor {
+    
+        JavaInit_NewSelectedRTSLayersPlayerGameInputProcessor(&this.SelectedRTSLayersPlayerGameInputProcessor, javaSelf, selectedRTSLayersPlayerGameInput)
     return this
 }
 
 
 // throws Exception
 func (this *SelectedRTSLayersPlayerDowngradeGameInputProcessor) ProcessEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
         this.SelectedRTSLayersPlayerGameInput.Downgrade()
 }
-

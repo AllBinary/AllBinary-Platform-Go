@@ -71,7 +71,10 @@ func (this *HudTimer) initFields() {
 
 
 func NewHudTimer(maxTime int) *HudTimer {
-    this := &HudTimer{}
+javaObject := new(HudTimer)
+ return JavaInit_NewHudTimer(javaObject, javaObject, maxTime) }
+func JavaInit_NewHudTimer(this *HudTimer, javaSelf any, maxTime int) *HudTimer {
+    
     this.initFields()
         this.PrimitiveLongUtil = PrimitiveLongUtil_CreatePowerOfTen(maxTime)
         this.MaxTime = int64(maxTime)
@@ -126,4 +129,3 @@ func (this *HudTimer) GetTimeChars() []rune {
 func (this *HudTimer) GetCurrentTotalDigits() int {
         return this.TotalDigits
 }
-

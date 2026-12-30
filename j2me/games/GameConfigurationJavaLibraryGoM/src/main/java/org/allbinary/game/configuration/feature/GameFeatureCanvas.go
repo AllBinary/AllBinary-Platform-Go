@@ -49,12 +49,17 @@ type GameFeatureCanvas struct {
 
 
 func NewGameFeatureCanvas() *GameFeatureCanvas {
-    this := &GameFeatureCanvas{}
-    this.Canvas = *NewCanvas()
+javaObject := new(GameFeatureCanvas)
+ return JavaInit_NewGameFeatureCanvas(javaObject, javaObject) }
+func JavaInit_NewGameFeatureCanvas(this *GameFeatureCanvas, javaSelf any) *GameFeatureCanvas {
+    
+    JavaInit_NewCanvas(&this.Canvas, javaSelf)
     return this
 }
 
 
 func (this *GameFeatureCanvas) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 

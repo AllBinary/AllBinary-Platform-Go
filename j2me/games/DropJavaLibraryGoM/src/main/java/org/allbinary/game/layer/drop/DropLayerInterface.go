@@ -47,4 +47,3 @@ type DropLayerInterface interface {
     GetDroppedLayer() PickedUpLayerInterface
 }
 
-

@@ -63,7 +63,10 @@ func (this *Component) initFields() {
 
 
 func NewComponent(componentName string) *Component {
-    this := &Component{}
+javaObject := new(Component)
+ return JavaInit_NewComponent(javaObject, javaObject, componentName) }
+func JavaInit_NewComponent(this *Component, javaSelf any, componentName string) *Component {
+    
     this.initFields()
         this.Name = componentName
     return this

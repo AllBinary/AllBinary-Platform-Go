@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BasicHud struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
     CommonStrings *CommonStrings
     CanvasStrings *CanvasStrings
@@ -113,7 +115,7 @@ func (this *BasicHud) initFields() {
     
     
     
-    this.HudGraphicsPosition = HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITION
+    this.HudGraphicsPosition = (*HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITION_Access())
     
     
     this.BasicColor = BasicColorFactory_GetInstance().BLACK
@@ -125,12 +127,17 @@ func (this *BasicHud) initFields() {
 
 
 func NewBasicHud(location int, direction int, bufferZone int, basicColor *BasicColor) *BasicHud {
-    this := &BasicHud{}
+javaObject := new(BasicHud)
+ return JavaInit_NewBasicHud(javaObject, javaObject, location, direction, bufferZone, basicColor) }
+func JavaInit_NewBasicHud(this *BasicHud, javaSelf any, location int, direction int, bufferZone int, basicColor *BasicColor) *BasicHud {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         this.SetLocation(location)
         this.SetDirection(direction)
         this.SetBufferZone(bufferZone)
-        this.OnDisplayChangeEvent(DisplayInfoSingleton_GetInstance().DisplayChangeEvent)
+        JavaDesktopDynamic[IBasicHud](this).OnDisplayChangeEvent(DisplayInfoSingleton_GetInstance().DisplayChangeEvent)
         this.SetBasicColorP(basicColor)
         this.Color = basicColor.IntValue()
     return this
@@ -138,6 +145,8 @@ func NewBasicHud(location int, direction int, bufferZone int, basicColor *BasicC
 
 
 func (this *BasicHud) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -185,7 +194,7 @@ func (this *BasicHud) GetHudGraphicsPositionWH(width int, height int, maxWidth i
         } else if basicHudFactory.TOPLEFT == this.GetLocation() {
             x = this.BufferZone + 2
             y = this.BufferZoneY
-            anchor = Anchor_TOP_LEFT
+            anchor = (*Anchor_TOP_LEFT_Access())
         } else if basicHudFactory.TOPRIGHT == this.GetLocation() {
             x = width - maxWidth
             y = this.BufferZoneY
@@ -203,11 +212,13 @@ func (this *BasicHud) GetHudGraphicsPositionWH(width int, height int, maxWidth i
             y = maxWidth
             anchor = 0
         }
-        return NewHudGraphicsPosition(this.GetPoint(x, y), anchor)
+        return NewHudGraphicsPosition(JavaDesktopDynamic[IBasicHud](this).GetPoint(x, y), anchor)
 }
 
 
 func (this *BasicHud) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         ForcedLogUtil_Log(EventStrings_GetInstance().PERFORMANCE_MESSAGE, this)
 }
 
@@ -288,6 +299,8 @@ func (this *BasicHud) GetY() int {
 
 
 func (this *BasicHud) PaintSSO(graphics IGraphics, string_ string, string2 string, offset int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
         this.BasicSetColorUtil.SetBasicColorP(graphics, this.GetBasicColorP())
         graphics.DrawString(string_, this.X, this.GetY(), this.HudGraphicsPosition.GetAnchor())
@@ -296,6 +309,8 @@ func (this *BasicHud) PaintSSO(graphics IGraphics, string_ string, string2 strin
 
 
 func (this *BasicHud) PaintSSOO(graphics IGraphics, string_ string, string2 string, offset int, offset2 int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
         graphics.SetColor(this.GetColor())
         graphics.DrawString(string_, this.X + offset, this.GetY(), this.HudGraphicsPosition.GetAnchor())
@@ -304,6 +319,8 @@ func (this *BasicHud) PaintSSOO(graphics IGraphics, string_ string, string2 stri
 
 
 func (this *BasicHud) PaintDXY(graphics IGraphics, charArray []rune, offset int, len_ int, charArray2 []rune, offset2 int, len2 int, xOffset int, xOffset2 int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
         this.BasicSetColorUtil.SetBasicColorP(graphics, this.GetBasicColorP())
         var y int = this.GetY(); _ = y
@@ -313,6 +330,8 @@ func (this *BasicHud) PaintDXY(graphics IGraphics, charArray []rune, offset int,
 
 
 func (this *BasicHud) PaintDX(graphics IGraphics, charArray []rune, offset int, len_ int, charArray2 []rune, offset2 int, len2 int, xOffset int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
         this.BasicSetColorUtil.SetBasicColorP(graphics, this.GetBasicColorP())
         var y int = this.GetY(); _ = y
@@ -322,6 +341,8 @@ func (this *BasicHud) PaintDX(graphics IGraphics, charArray []rune, offset int, 
 
 
 func (this *BasicHud) PaintOffsetAndLength(graphics IGraphics, charArray []rune, offset int, len_ int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
         this.BasicSetColorUtil.SetBasicColorP(graphics, this.GetBasicColorP())
         var y int = this.GetY(); _ = y
@@ -330,9 +351,13 @@ func (this *BasicHud) PaintOffsetAndLength(graphics IGraphics, charArray []rune,
 
 
 func (this *BasicHud) PaintString(graphics IGraphics, string_ string) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
         this.BasicSetColorUtil.SetBasicColorP(graphics, this.GetBasicColorP())
         var y int = this.GetY() + this.OffsetY; _ = y
         graphics.DrawString(string_, this.X, y, this.HudGraphicsPosition.GetAnchor())
 }
 
+func (this *BasicHud) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BasicHud) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

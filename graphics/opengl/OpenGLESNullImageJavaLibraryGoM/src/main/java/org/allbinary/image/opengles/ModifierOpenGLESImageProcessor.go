@@ -46,16 +46,31 @@ type ModifierOpenGLESImageProcessor struct {
     OpenGLESImageProcessor
 }
 
-var ModifierOpenGLESImageProcessor_InstanceC *ModifierOpenGLESImageProcessor = NewModifierOpenGLESImageProcessor()
+var ModifierOpenGLESImageProcessor_InstanceC *ModifierOpenGLESImageProcessor 
 
 func NewModifierOpenGLESImageProcessor() *ModifierOpenGLESImageProcessor {
-    this := &ModifierOpenGLESImageProcessor{}
-    this.OpenGLESImageProcessor = *NewOpenGLESImageProcessor()
+javaObject := new(ModifierOpenGLESImageProcessor)
+ return JavaInit_NewModifierOpenGLESImageProcessor(javaObject, javaObject) }
+func JavaInit_NewModifierOpenGLESImageProcessor(this *ModifierOpenGLESImageProcessor, javaSelf any) *ModifierOpenGLESImageProcessor {
+ModifierOpenGLESImageProcessor_EnsureInitialized()
+
+    
+    JavaInit_NewOpenGLESImageProcessor(&this.OpenGLESImageProcessor, javaSelf)
     return this
 }
 
 
 func ModifierOpenGLESImageProcessor_GetInstance() *ModifierOpenGLESImageProcessor {
-        return ModifierOpenGLESImageProcessor_InstanceC
+ModifierOpenGLESImageProcessor_EnsureInitialized()
+
+        return (*ModifierOpenGLESImageProcessor_InstanceC_Access())
 }
 
+
+var ModifierOpenGLESImageProcessor_classInit JavaClassInit
+func ModifierOpenGLESImageProcessor_EnsureInitialized() {
+ModifierOpenGLESImageProcessor_classInit.Ensure(func() {
+ModifierOpenGLESImageProcessor_InstanceC = NewModifierOpenGLESImageProcessor()
+})
+}
+func ModifierOpenGLESImageProcessor_InstanceC_Access() **ModifierOpenGLESImageProcessor { ModifierOpenGLESImageProcessor_EnsureInitialized(); return &ModifierOpenGLESImageProcessor_InstanceC }

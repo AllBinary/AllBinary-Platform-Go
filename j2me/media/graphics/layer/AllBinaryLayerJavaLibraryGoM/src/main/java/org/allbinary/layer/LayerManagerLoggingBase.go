@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type LayerManagerLoggingBase struct {
+javaDesktopSelf any
+
 }
 
 // The Java class LayerManagerLoggingBase has subclasses so its variables are this interface
@@ -61,28 +63,46 @@ func (this *LayerManagerLoggingBase) LayerManagerLoggingBase_() *LayerManagerLog
 
 
 func NewLayerManagerLoggingBase() *LayerManagerLoggingBase {
-    this := &LayerManagerLoggingBase{}
+javaObject := new(LayerManagerLoggingBase)
+ return JavaInit_NewLayerManagerLoggingBase(javaObject, javaObject) }
+func JavaInit_NewLayerManagerLoggingBase(this *LayerManagerLoggingBase, javaSelf any) *LayerManagerLoggingBase {
+this.javaDesktopSelf = javaSelf
+
+    
     return this
 }
 
 
 // throws Exception
 func (this *LayerManagerLoggingBase) Append(layerInterface IAllBinaryLayer) {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
 }
 
 
 func (this *LayerManagerLoggingBase) AppendAt(layerInterface IAllBinaryLayer, index int) {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
 }
 
 
 func (this *LayerManagerLoggingBase) Remove(layerInterface IAllBinaryLayer) {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
 }
 
 
 func (this *LayerManagerLoggingBase) RemoveResult(layerManager ILayerManager, layerInterface IAllBinaryLayer, result bool) {
+layerManager = JavaDesktopDynamic(layerManager)
+
+layerInterface = JavaDesktopDynamic(layerInterface)
+
 }
 
 
 func (this *LayerManagerLoggingBase) Clear() {
 }
 
+
+func (this *LayerManagerLoggingBase) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *LayerManagerLoggingBase) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

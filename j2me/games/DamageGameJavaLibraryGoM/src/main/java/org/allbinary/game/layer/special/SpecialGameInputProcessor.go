@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type SpecialGameInputProcessor struct {
+javaDesktopSelf any
+
     GameInputProcessor
     CollidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer
 }
@@ -64,10 +66,21 @@ func (this *SpecialGameInputProcessor) initFields() {
 
 
 func NewSpecialGameInputProcessor(collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer) *SpecialGameInputProcessor {
-    this := &SpecialGameInputProcessor{}
-    this.GameInputProcessor = *NewGameInputProcessor()
+collidableDestroyableDamageableLayer = JavaDesktopDynamic(collidableDestroyableDamageableLayer)
+
+javaObject := new(SpecialGameInputProcessor)
+ return JavaInit_NewSpecialGameInputProcessor(javaObject, javaObject, collidableDestroyableDamageableLayer) }
+func JavaInit_NewSpecialGameInputProcessor(this *SpecialGameInputProcessor, javaSelf any, collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer) *SpecialGameInputProcessor {
+this.javaDesktopSelf = javaSelf
+
+collidableDestroyableDamageableLayer = JavaDesktopDynamic(collidableDestroyableDamageableLayer)
+
+    
+    JavaInit_NewGameInputProcessor(&this.GameInputProcessor, javaSelf)
     this.initFields()
         this.CollidableDestroyableDamageableLayer = collidableDestroyableDamageableLayer
     return this
 }
 
+func (this *SpecialGameInputProcessor) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *SpecialGameInputProcessor) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

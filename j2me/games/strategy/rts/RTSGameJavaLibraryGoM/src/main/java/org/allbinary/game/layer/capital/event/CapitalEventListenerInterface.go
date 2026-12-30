@@ -46,4 +46,3 @@ type CapitalEventListenerInterface interface {
     OnCapitalChangeEvent(event *CapitalEvent)
 }
 
-

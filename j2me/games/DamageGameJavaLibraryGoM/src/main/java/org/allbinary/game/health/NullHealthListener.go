@@ -47,10 +47,15 @@ type NullHealthListener struct {
 
 // Implements HealthListenerInterface
 
-var NullHealthListener_NULL_HEALTH_LISTENER *NullHealthListener = NewNullHealthListener()
+var NullHealthListener_NULL_HEALTH_LISTENER *NullHealthListener 
 
 func NewNullHealthListener() *NullHealthListener {
-    this := &NullHealthListener{}
+javaObject := new(NullHealthListener)
+ return JavaInit_NewNullHealthListener(javaObject, javaObject) }
+func JavaInit_NewNullHealthListener(this *NullHealthListener, javaSelf any) *NullHealthListener {
+NullHealthListener_EnsureInitialized()
+
+    
     return this
 }
 
@@ -58,3 +63,10 @@ func NewNullHealthListener() *NullHealthListener {
 func (this *NullHealthListener) OnHealthChange() {
 }
 
+var NullHealthListener_classInit JavaClassInit
+func NullHealthListener_EnsureInitialized() {
+NullHealthListener_classInit.Ensure(func() {
+NullHealthListener_NULL_HEALTH_LISTENER = NewNullHealthListener()
+})
+}
+func NullHealthListener_NULL_HEALTH_LISTENER_Access() **NullHealthListener { NullHealthListener_EnsureInitialized(); return &NullHealthListener_NULL_HEALTH_LISTENER }

@@ -43,10 +43,24 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type OnDemandResources struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
 }
 
-var OnDemandResources_NULL_ON_DEMAND_RESOURCES *OnDemandResources = NewOnDemandResources()
+// The Java class OnDemandResources has subclasses so its variables are this interface
+type IOnDemandResources interface {
+    OnDemandResources_() *OnDemandResources
+    WaitFor()
+    Init()
+    InitAt(imageCache IImageCache, resourceAnimationInterfaceFactoryInterfaceFactory IBaseResourceAnimationInterfaceFactoryInterfaceFactory, portion int, loadingString string, index int) int
+}
+
+func (this *OnDemandResources) OnDemandResources_() *OnDemandResources {
+    return this
+}
+
+var OnDemandResources_NULL_ON_DEMAND_RESOURCES IOnDemandResources 
 
 func (this *OnDemandResources) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -54,7 +68,14 @@ func (this *OnDemandResources) initFields() {
 
 
 func NewOnDemandResources() *OnDemandResources {
-    this := &OnDemandResources{}
+javaObject := new(OnDemandResources)
+ return JavaInit_NewOnDemandResources(javaObject, javaObject) }
+func JavaInit_NewOnDemandResources(this *OnDemandResources, javaSelf any) *OnDemandResources {
+this.javaDesktopSelf = javaSelf
+
+OnDemandResources_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -72,6 +93,20 @@ func (this *OnDemandResources) Init() {
 
 // throws Exception
 func (this *OnDemandResources) InitAt(imageCache IImageCache, resourceAnimationInterfaceFactoryInterfaceFactory IBaseResourceAnimationInterfaceFactoryInterfaceFactory, portion int, loadingString string, index int) int {
+imageCache = JavaDesktopDynamic(imageCache)
+
+resourceAnimationInterfaceFactoryInterfaceFactory = JavaDesktopDynamic(resourceAnimationInterfaceFactoryInterfaceFactory)
+
         return 0
 }
 
+var OnDemandResources_classInit JavaClassInit
+func OnDemandResources_EnsureInitialized() {
+OnDemandResources_classInit.Ensure(func() {
+OnDemandResources_NULL_ON_DEMAND_RESOURCES = NewOnDemandResources()
+})
+}
+func OnDemandResources_NULL_ON_DEMAND_RESOURCES_Access() *IOnDemandResources { OnDemandResources_EnsureInitialized(); return &OnDemandResources_NULL_ON_DEMAND_RESOURCES }
+
+func (this *OnDemandResources) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *OnDemandResources) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

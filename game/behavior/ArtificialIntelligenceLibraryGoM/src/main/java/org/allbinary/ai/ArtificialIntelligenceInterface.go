@@ -47,4 +47,3 @@ type ArtificialIntelligenceInterface interface {
     ProcessAI(layerManager IAllBinaryLayerManager)
 }
 
-

@@ -57,7 +57,14 @@ func (this *Rectangle) initFields() {
 
 
 func NewRectangle(point IGPoint, width int, height int) *Rectangle {
-    this := &Rectangle{}
+point = JavaDesktopDynamic(point)
+
+javaObject := new(Rectangle)
+ return JavaInit_NewRectangle(javaObject, javaObject, point, width, height) }
+func JavaInit_NewRectangle(this *Rectangle, javaSelf any, point IGPoint, width int, height int) *Rectangle {
+point = JavaDesktopDynamic(point)
+
+    
     this.initFields()
         this.Point = point
         this.Width = width
@@ -72,6 +79,8 @@ func (this *Rectangle) GetPoint() IGPoint {
 
 
 func (this *Rectangle) SetPoint(point IGPoint) {
+point = JavaDesktopDynamic(point)
+
         this.Point = point
 }
 
@@ -108,7 +117,7 @@ func (this *Rectangle) SetHeight(height int) {
 
 func (this *Rectangle) ToString() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-        stringBuffer.Append(fmt.Sprint(this.GetPoint()))
+        stringBuffer.Append(JavaDesktopString(this.GetPoint()))
         stringBuffer.Append(CommonSeps_GetInstance().SPACE)
         stringBuffer.Append(CommonLabels_GetInstance().WIDTH_LABEL)
         stringBuffer.Appendint(this.GetWidth())
@@ -119,7 +128,7 @@ func (this *Rectangle) ToString() string {
         stringBuffer.Appendint(this.GetMaxX())
         stringBuffer.Append(" MaxY: ")
         stringBuffer.Appendint(this.GetMaxY())
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *Rectangle) String() string {

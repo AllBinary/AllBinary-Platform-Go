@@ -41,15 +41,28 @@ func (this *E) E_() *E {
     return this
 }
 
-var E_E IE = NewE()
+var E_E IE 
 
 func NewE() *E {
-    this := &E{}
+javaObject := new(E)
+ return JavaInit_NewE(javaObject, javaObject) }
+func JavaInit_NewE(this *E, javaSelf any) *E {
+E_EnsureInitialized()
+
+    
     return this
 }
 
 
 func (this *E) NewInstance() IE {
-        return E_E
+        return (*E_E_Access())
 }
 
+
+var E_classInit JavaClassInit
+func E_EnsureInitialized() {
+E_classInit.Ensure(func() {
+E_E = NewE()
+})
+}
+func E_E_Access() *IE { E_EnsureInitialized(); return &E_E }

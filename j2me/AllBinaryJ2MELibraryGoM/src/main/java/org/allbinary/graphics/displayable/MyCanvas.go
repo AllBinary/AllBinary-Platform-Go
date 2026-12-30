@@ -43,7 +43,10 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type MyCanvas struct {
+javaDesktopSelf any
+
     Canvas
+    LockObject *SynchObject
     LogUtil *LogUtil
     CommonStrings *CommonStrings
     CanvasStrings *CanvasStrings
@@ -99,6 +102,7 @@ func (this *MyCanvas) MyCanvas_() *MyCanvas {
 
 
 func (this *MyCanvas) initFields() {
+    this.LockObject = NewSynchObject()
     this.LogUtil = LogUtil_GetInstance()
     this.CommonStrings = CommonStrings_GetInstance()
     this.CanvasStrings = CanvasStrings_GetInstance()
@@ -107,15 +111,24 @@ func (this *MyCanvas) initFields() {
     
     
     
-    this.CommandListener = NullCommandListener_NULL_COMMAND_LISTENER
+    this.CommandListener = (*NullCommandListener_NULL_COMMAND_LISTENER_Access())
     
     this.TouchME = NewTouchJ2ME()
 }
 
 
 func NewMyCanvas(name string, childNameList IBasicArrayList) *MyCanvas {
-    this := &MyCanvas{}
-    this.Canvas = *NewCanvas()
+childNameList = JavaDesktopDynamic(childNameList)
+
+javaObject := new(MyCanvas)
+ return JavaInit_NewMyCanvas(javaObject, javaObject, name, childNameList) }
+func JavaInit_NewMyCanvas(this *MyCanvas, javaSelf any, name string, childNameList IBasicArrayList) *MyCanvas {
+this.javaDesktopSelf = javaSelf
+
+childNameList = JavaDesktopDynamic(childNameList)
+
+    
+    JavaInit_NewCanvas(&this.Canvas, javaSelf)
     this.initFields()
         this.LogUtil.PutF(this.CommonStrings.CONSTRUCTOR, this, this.CommonStrings.CONSTRUCTOR)
         this.DisplayInfo.Update(this, this.CanvasStrings.CONSTRUCTOR)
@@ -152,38 +165,51 @@ func (this *MyCanvas) GetCommandStack() *ABStack[any] {
 }
 
 
-// synchronized
 func (this *MyCanvas) IsCommand(command ICommand) bool {
-        return this.CommandStack.Contains(command)
+command = JavaDesktopDynamic(command)
+
+        { // synchronized (this.LockObject)
+            return this.CommandStack.Contains(command)
+        }
+    panic("unreachable")
 }
 
 
-// synchronized
 func (this *MyCanvas) AddCommand(command ICommand) {
-        if !this.CommandStack.Contains(command) {
-            this.CommandStack.Push(command)
-            this.Canvas.AddCommand(command)
+command = JavaDesktopDynamic(command)
+
+        { // synchronized (this.LockObject)
+            if !this.CommandStack.Contains(command) {
+                this.CommandStack.Push(command)
+                this.Canvas.AddCommand(command)
+            }
         }
 }
 
 
-// synchronized
 func (this *MyCanvas) RemoveCommand(command ICommand) {
-        this.CommandStack.RemoveElement(command)
-        this.Canvas.RemoveCommand(command)
+command = JavaDesktopDynamic(command)
+
+        { // synchronized (this.LockObject)
+            this.CommandStack.RemoveElement(command)
+            this.Canvas.RemoveCommand(command)
+        }
 }
 
 
-// synchronized
 func (this *MyCanvas) RemoveAllCommands() {
-        var size int = this.CommandStack.Size(); _ = size
-        for index := int(0); index < size; index++ {
-            this.Canvas.RemoveCommand(func() ICommand { value := any(this.CommandStack.Pop()); if value == nil { var zero ICommand; return zero }; return value.(ICommand) }())
+        { // synchronized (this.LockObject)
+            var size int = this.CommandStack.Size(); _ = size
+            for index := int(0); index < size; index++ {
+                this.Canvas.RemoveCommand(func() ICommand { value := any(this.CommandStack.Pop()); if value == nil { var zero ICommand; return zero }; return value.(ICommand) }())
+            }
         }
 }
 
 
 func (this *MyCanvas) SetCommandListener(l CommandListener) {
+l = JavaDesktopDynamic(l)
+
         this.Canvas.SetCommandListener(l)
         this.CommandListener = l
 }
@@ -194,9 +220,11 @@ func (this *MyCanvas) GetCustomCommandListener() CommandListener {
 }
 
 
-// synchronized
 func (this *MyCanvas) IsPaused() bool {
-        return this.Paused
+        { // synchronized (this.LockObject)
+            return this.Paused
+        }
+    panic("unreachable")
 }
 
 
@@ -205,21 +233,23 @@ func (this *MyCanvas) RemovePauseCommand() {
 }
 
 
-// synchronized
 func (this *MyCanvas) Pause() {
-        this.LogUtil.PutF(this.CommonStrings.START, this, this.CanvasStrings.PAUSE)
-        this.RemovePauseCommand()
-        this.AddCommand(MyCommandsFactory_GetInstance().RESUME_COMMAND)
-        this.SetPaused(true)
+        { // synchronized (this.LockObject)
+            this.LogUtil.PutF(this.CommonStrings.START, this, this.CanvasStrings.PAUSE)
+            this.RemovePauseCommand()
+            JavaDesktopDynamic[IMyCanvas](this).AddCommand(MyCommandsFactory_GetInstance().RESUME_COMMAND)
+            this.SetPaused(true)
+        }
 }
 
 
-// synchronized
 func (this *MyCanvas) UnPause() {
-        this.LogUtil.PutF(this.CommonStrings.START, this, this.CanvasStrings.UN_PAUSE)
-        this.RemoveCommand(MyCommandsFactory_GetInstance().RESUME_COMMAND)
-        this.AddCommand(MyCommandsFactory_GetInstance().PAUSE_COMMAND)
-        this.SetPaused(false)
+        { // synchronized (this.LockObject)
+            this.LogUtil.PutF(this.CommonStrings.START, this, this.CanvasStrings.UN_PAUSE)
+            this.RemoveCommand(MyCommandsFactory_GetInstance().RESUME_COMMAND)
+            JavaDesktopDynamic[IMyCanvas](this).AddCommand(MyCommandsFactory_GetInstance().PAUSE_COMMAND)
+            this.SetPaused(false)
+        }
 }
 
 
@@ -230,14 +260,20 @@ func (this *MyCanvas) Process() {
 
 
 func (this *MyCanvas) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
 
 func (this *MyCanvas) Draw_Java(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
 
 func (this *MyCanvas) HasChild(displayable IMyCanvas) bool {
+displayable = JavaDesktopDynamic(displayable)
+
         return this.ChildNameList.Contains(displayable.MyCanvas_().Name)
 }
 
@@ -280,5 +316,9 @@ func (this *MyCanvas) PointerReleased(x int, y int) {
 
 
 func (this *MyCanvas) NextSong(nextSongSound ISound, leftVolume int, rightVolume int) {
+nextSongSound = JavaDesktopDynamic(nextSongSound)
+
 }
 
+func (this *MyCanvas) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *MyCanvas) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

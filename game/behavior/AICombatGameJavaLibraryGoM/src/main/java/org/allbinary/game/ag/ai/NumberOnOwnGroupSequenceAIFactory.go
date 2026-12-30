@@ -54,7 +54,10 @@ func (this *NumberOnOwnGroupSequenceAIFactory) initFields() {
 }
 
 func NewNumberOnOwnGroupSequenceAIFactory() *NumberOnOwnGroupSequenceAIFactory {
-    this := &NumberOnOwnGroupSequenceAIFactory{}
+javaObject := new(NumberOnOwnGroupSequenceAIFactory)
+ return JavaInit_NewNumberOnOwnGroupSequenceAIFactory(javaObject, javaObject) }
+func JavaInit_NewNumberOnOwnGroupSequenceAIFactory(this *NumberOnOwnGroupSequenceAIFactory, javaSelf any) *NumberOnOwnGroupSequenceAIFactory {
+    
     this.initFields()
     return this
 }
@@ -62,6 +65,10 @@ func NewNumberOnOwnGroupSequenceAIFactory() *NumberOnOwnGroupSequenceAIFactory {
 
 // throws Exception
 func (this *NumberOnOwnGroupSequenceAIFactory) GetInstance(hashtable *ABHashtable[any, any], artificialIntelligenceInterface []ArtificialIntelligenceInterface, ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) ArtificialIntelligenceInterface {
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
         var integerArray []int = NumberInSameGroupSequence_GetInstance().NUMBER_ON_SAME_TEAM_SEQUENCE; _ = integerArray
         var list IBasicArrayList = NewBasicArrayListD(); _ = list
         for index := int(0); index < len(integerArray); index++ {
@@ -78,17 +85,16 @@ func (this *NumberOnOwnGroupSequenceAIFactory) GetInstance(hashtable *ABHashtabl
         stringBuffer.Appendint(len(artificialIntelligenceInterface))
         stringBuffer.Append(" + 1")
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-        this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, commonStrings.GET_INSTANCE)
+        this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, commonStrings.GET_INSTANCE)
         if len(artificialIntelligenceInterface) - 1 > list.Size() {
-            panic(errors.New(fmt.Sprint("Not enough AI properties.")))
+            panic(errors.New(JavaDesktopString("Not enough AI properties.")))
         }
         if len(artificialIntelligenceInterface) - 1 < list.Size() {
-            panic(errors.New(fmt.Sprint("Too Many AI properties.")))
+            panic(errors.New(JavaDesktopString("Too Many AI properties.")))
         }
-        var numberOnSameTeam []int = make([]int, list.Size()); _ = numberOnSameTeam
+        var numberOnSameTeam []int = Java_IntegerNulls(make([]int, list.Size())); _ = numberOnSameTeam
         for index := int(0); index < len(numberOnSameTeam); index++ {
             numberOnSameTeam[index] = func() int { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero int; return zero }; return value.(int) }()
         }
         return NewNumberOnOwnGroupSequenceAI(numberOnSameTeam, artificialIntelligenceInterface, ownerLayerInterface, gameInput)
 }
-

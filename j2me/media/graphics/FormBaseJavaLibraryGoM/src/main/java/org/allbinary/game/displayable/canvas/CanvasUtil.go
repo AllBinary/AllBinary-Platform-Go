@@ -48,7 +48,10 @@ type CanvasUtil struct {
 
 
 func NewCanvasUtil() *CanvasUtil {
-    this := &CanvasUtil{}
+javaObject := new(CanvasUtil)
+ return JavaInit_NewCanvasUtil(javaObject, javaObject) }
+func JavaInit_NewCanvasUtil(this *CanvasUtil, javaSelf any) *CanvasUtil {
+    
     return this
 }
 

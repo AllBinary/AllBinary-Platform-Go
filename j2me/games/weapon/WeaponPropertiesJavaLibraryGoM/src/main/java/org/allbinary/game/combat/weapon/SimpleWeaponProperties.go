@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type SimpleWeaponProperties struct {
+javaDesktopSelf any
+
     Damage int
     Dissipation int16
     Range int
@@ -72,13 +74,20 @@ func (this *SimpleWeaponProperties) initFields() {
 }
 
 func NewSimpleWeaponProperties() *SimpleWeaponProperties {
-    this := &SimpleWeaponProperties{}
+javaObject := new(SimpleWeaponProperties)
+ return JavaInit_NewSimpleWeaponProperties(javaObject, javaObject) }
+func JavaInit_NewSimpleWeaponProperties(this *SimpleWeaponProperties, javaSelf any) *SimpleWeaponProperties {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
     return this
 }
 
 
 func (this *SimpleWeaponProperties) Set(simpleWeaponProperties ISimpleWeaponProperties) {
+simpleWeaponProperties = JavaDesktopDynamic(simpleWeaponProperties)
+
         this.SetDamage(simpleWeaponProperties.GetDamage())
         this.SetDissipation(simpleWeaponProperties.GetDissipation())
         this.SetRange(simpleWeaponProperties.GetRange())
@@ -114,3 +123,5 @@ func (this *SimpleWeaponProperties) SetRange(range_ int) {
         this.Range = range_
 }
 
+func (this *SimpleWeaponProperties) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *SimpleWeaponProperties) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

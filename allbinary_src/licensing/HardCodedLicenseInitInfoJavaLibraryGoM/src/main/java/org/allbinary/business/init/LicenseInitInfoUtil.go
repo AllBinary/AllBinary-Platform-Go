@@ -43,15 +43,17 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type LicenseInitInfoUtil struct {
+    LockObject *SynchObject
     INITFILENAME string
     ABOUT string
     PRIVACY_POLICY string
     OFFICIAL_ALLBINARY_SERVICES_SERVER string
 }
 
-var LicenseInitInfoUtil_Instance *LicenseInitInfoUtil = NewLicenseInitInfoUtil()
+var LicenseInitInfoUtil_Instance *LicenseInitInfoUtil 
 
 func (this *LicenseInitInfoUtil) initFields() {
+    this.LockObject = NewSynchObject()
     this.INITFILENAME = "licenseinitdata.dat"
     this.ABOUT = "about"
     this.PRIVACY_POLICY = "privacy_policy"
@@ -60,41 +62,61 @@ func (this *LicenseInitInfoUtil) initFields() {
 
 
 func LicenseInitInfoUtil_GetInstance() *LicenseInitInfoUtil {
-        return LicenseInitInfoUtil_Instance
+LicenseInitInfoUtil_EnsureInitialized()
+
+        return (*LicenseInitInfoUtil_Instance_Access())
 }
 
 
-// synchronized
 func (this *LicenseInitInfoUtil) SetFilePath(filePath string) {
+        { // synchronized (this.LockObject)
+        }
 }
 
 
 func NewLicenseInitInfoUtil() *LicenseInitInfoUtil {
-    this := &LicenseInitInfoUtil{}
+javaObject := new(LicenseInitInfoUtil)
+ return JavaInit_NewLicenseInitInfoUtil(javaObject, javaObject) }
+func JavaInit_NewLicenseInitInfoUtil(this *LicenseInitInfoUtil, javaSelf any) *LicenseInitInfoUtil {
+LicenseInitInfoUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 // throws Exception
-// synchronized
 func (this *LicenseInitInfoUtil) Write(initData *LicenseInitInfo) {
+        { // synchronized (this.LockObject)
+        }
 }
 
 
 // throws Exception
-// synchronized
 func (this *LicenseInitInfoUtil) Read() *LicenseInitInfo {
-        return this.ReadAgain(0)
+        { // synchronized (this.LockObject)
+            return this.ReadAgain(0)
+        }
+    panic("unreachable")
 }
 
 
 // throws Exception
-// synchronized
 func (this *LicenseInitInfoUtil) ReadAgain(initializeCounter int) *LicenseInitInfo {
-        var licenseInitInfo *LicenseInitInfo = NewLicenseInitInfo(); _ = licenseInitInfo
-        licenseInitInfo.ClearServers()
-        licenseInitInfo.AddServer(this.OFFICIAL_ALLBINARY_SERVICES_SERVER)
-        return licenseInitInfo
+        { // synchronized (this.LockObject)
+            var licenseInitInfo *LicenseInitInfo = NewLicenseInitInfo(); _ = licenseInitInfo
+            licenseInitInfo.ClearServers()
+            licenseInitInfo.AddServer(this.OFFICIAL_ALLBINARY_SERVICES_SERVER)
+            return licenseInitInfo
+        }
+    panic("unreachable")
 }
 
+var LicenseInitInfoUtil_classInit JavaClassInit
+func LicenseInitInfoUtil_EnsureInitialized() {
+LicenseInitInfoUtil_classInit.Ensure(func() {
+LicenseInitInfoUtil_Instance = NewLicenseInitInfoUtil()
+})
+}
+func LicenseInitInfoUtil_Instance_Access() **LicenseInitInfoUtil { LicenseInitInfoUtil_EnsureInitialized(); return &LicenseInitInfoUtil_Instance }

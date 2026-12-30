@@ -64,8 +64,11 @@ func (this *MotionGestureEvent) initFields() {
 
 
 func NewMotionGestureEvent(source any, id int, motionGesture *MotionGestureInput) *MotionGestureEvent {
-    this := &MotionGestureEvent{}
-        this.AllBinaryEventObject = *NewAllBinaryEventObject(source)
+javaObject := new(MotionGestureEvent)
+ return JavaInit_NewMotionGestureEvent(javaObject, javaObject, source, id, motionGesture) }
+func JavaInit_NewMotionGestureEvent(this *MotionGestureEvent, javaSelf any, source any, id int, motionGesture *MotionGestureInput) *MotionGestureEvent {
+    
+        JavaInit_NewAllBinaryEventObject(&this.AllBinaryEventObject, javaSelf, source)
         this.initFields()
         this.Id = id
         this.SetMotionGesture(motionGesture)
@@ -89,6 +92,8 @@ func (this *MotionGestureEvent) GetPreviousPoint() IGPoint {
 
 
 func (this *MotionGestureEvent) SetPreviousPoint(previousPoint IGPoint) {
+previousPoint = JavaDesktopDynamic(previousPoint)
+
         this.PreviousPoint = previousPoint
 }
 
@@ -99,6 +104,8 @@ func (this *MotionGestureEvent) GetCurrentPoint() IGPoint {
 
 
 func (this *MotionGestureEvent) SetCurrentPoint(currentPoint IGPoint) {
+currentPoint = JavaDesktopDynamic(currentPoint)
+
         this.CurrentPoint = currentPoint
 }
 
@@ -113,7 +120,7 @@ func (this *MotionGestureEvent) ToString() string {
         stringBuffer.Append(stringUtil.ToString(this.PreviousPoint))
         stringBuffer.Append(MotionGestureEvent_HASHCODE)
         stringBuffer.Appendint(TsUtil_GetInstance().HashCode(this))
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *MotionGestureEvent) String() string {

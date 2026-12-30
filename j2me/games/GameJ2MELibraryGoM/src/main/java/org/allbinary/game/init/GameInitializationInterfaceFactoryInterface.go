@@ -46,4 +46,3 @@ type GameInitializationInterfaceFactoryInterface interface {
     GetInstance() GameInitializationInterface
 }
 
-

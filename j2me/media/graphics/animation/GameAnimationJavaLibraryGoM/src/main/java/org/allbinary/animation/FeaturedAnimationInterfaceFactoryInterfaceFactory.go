@@ -46,18 +46,25 @@ type FeaturedAnimationInterfaceFactoryInterfaceFactory struct {
     FeaturedResourceFactory
 }
 
-var FeaturedAnimationInterfaceFactoryInterfaceFactory_INSTANCE *FeaturedAnimationInterfaceFactoryInterfaceFactory = NewFeaturedAnimationInterfaceFactoryInterfaceFactory()
+var FeaturedAnimationInterfaceFactoryInterfaceFactory_INSTANCE *FeaturedAnimationInterfaceFactoryInterfaceFactory 
 
 
 func NewFeaturedAnimationInterfaceFactoryInterfaceFactory() *FeaturedAnimationInterfaceFactoryInterfaceFactory {
-    this := &FeaturedAnimationInterfaceFactoryInterfaceFactory{}
-    this.FeaturedResourceFactory = *NewFeaturedResourceFactory()
+javaObject := new(FeaturedAnimationInterfaceFactoryInterfaceFactory)
+ return JavaInit_NewFeaturedAnimationInterfaceFactoryInterfaceFactory(javaObject, javaObject) }
+func JavaInit_NewFeaturedAnimationInterfaceFactoryInterfaceFactory(this *FeaturedAnimationInterfaceFactoryInterfaceFactory, javaSelf any) *FeaturedAnimationInterfaceFactoryInterfaceFactory {
+FeaturedAnimationInterfaceFactoryInterfaceFactory_EnsureInitialized()
+
+    
+    JavaInit_NewFeaturedResourceFactory(&this.FeaturedResourceFactory, javaSelf)
     return this
 }
 
 
 func FeaturedAnimationInterfaceFactoryInterfaceFactory_GetInstance() *FeaturedAnimationInterfaceFactoryInterfaceFactory {
-        return FeaturedAnimationInterfaceFactoryInterfaceFactory_INSTANCE
+FeaturedAnimationInterfaceFactoryInterfaceFactory_EnsureInitialized()
+
+        return (*FeaturedAnimationInterfaceFactoryInterfaceFactory_INSTANCE_Access())
 }
 
 
@@ -77,12 +84,12 @@ func (this *FeaturedAnimationInterfaceFactoryInterfaceFactory) GetRectangleXY(re
             var featureInterface FeatureResourceAnimationInterfaceFactoryInterface = func() FeatureResourceAnimationInterfaceFactoryInterface { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero FeatureResourceAnimationInterfaceFactoryInterface; return zero }; return value.(FeatureResourceAnimationInterfaceFactoryInterface) }(); _ = featureInterface
             if featureInterface.IsFeature() {
                 var rectangle *Rectangle = featureInterface.GetRectangle(resource); _ = rectangle
-                if rectangle != RectangleFactory_SINGLETON {
+                if rectangle != (*RectangleFactory_SINGLETON_Access()) {
                     return NewRectangle(pointFactory.CreateXY(x, y), ((rectangle.GetWidth() * scale) >> 1), ((rectangle.GetHeight() * scale) >> 1))
                 }
             }
         }
-        panic(errors.New(fmt.Sprint(fmt.Sprint(NewStringMaker().Append("No rectangle available for current feature selection or Resource: ").Append(resource)))))
+        panic(errors.New(JavaDesktopString(JavaDesktopString(NewStringMaker().Append("No rectangle available for current feature selection or Resource: ").Append(resource)))))
 }
 
 
@@ -110,7 +117,7 @@ func (this *FeaturedAnimationInterfaceFactoryInterfaceFactory) GetBasicAnimation
             if featureInterface.IsFeature() {
                 resourceTypeAvailableList.Add(featureInterface)
                 animationInterfaceFactoryInterface = featureInterface.GetBasicAnimationInterfaceFactoryInstance(resource)
-                if animationInterfaceFactoryInterface != NullAnimationFactory_NULL_NOT_FOR_USE_ANIMATION_FACTORY {
+                if animationInterfaceFactoryInterface != (*NullAnimationFactory_NULL_NOT_FOR_USE_ANIMATION_FACTORY_Access()) {
                     return animationInterfaceFactoryInterface
                 }
             }
@@ -129,7 +136,7 @@ func (this *FeaturedAnimationInterfaceFactoryInterfaceFactory) GetBasicAnimation
             stringBuffer.Append(FOR_FACTORIES)
             var size2 int = resourceTypeAvailableList.Size(); _ = size2
             for index := int(0); index < size2; index++ {
-                stringBuffer.Append(fmt.Sprint(resourceTypeAvailableList.Get(index)))
+                stringBuffer.Append(JavaDesktopString(resourceTypeAvailableList.Get(index)))
                 stringBuffer.Append(CommonSeps_GetInstance().COMMA_SEP)
             }
             stringBuffer.Append(FOR_RESOURCE)
@@ -144,18 +151,26 @@ func (this *FeaturedAnimationInterfaceFactoryInterfaceFactory) GetBasicAnimation
                     stringBuffer.Append(RESOURCES_LABEL)
                 }
             }
-            panic(errors.New(fmt.Sprint(fmt.Sprint(stringBuffer))))
+            panic(errors.New(JavaDesktopString(JavaDesktopString(stringBuffer))))
         } else {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             for index := int(0); index < size; index++ {
                 featureInterface = func() FeatureResourceAnimationInterfaceFactoryInterface { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero FeatureResourceAnimationInterfaceFactoryInterface; return zero }; return value.(FeatureResourceAnimationInterfaceFactoryInterface) }()
-                stringBuffer.Append(fmt.Sprint(featureInterface))
+                stringBuffer.Append(JavaDesktopString(featureInterface))
                 stringBuffer.Append(CommonSeps_GetInstance().SPACE)
             }
-            var result string = fmt.Sprint(stringBuffer); _ = result
+            var result string = JavaDesktopString(stringBuffer); _ = result
             stringBuffer.Delete(0, stringBuffer.Length())
-            panic(errors.New(fmt.Sprint(fmt.Sprint(stringBuffer.Append("No feature resource type available for Resource: ").Append(resource).Append(" Resource Factories Available: ").Append(result)))))
+            panic(errors.New(JavaDesktopString(JavaDesktopString(stringBuffer.Append("No feature resource type available for Resource: ").Append(resource).Append(" Resource Factories Available: ").Append(result)))))
         }
     panic("unreachable")
 }
 
+
+var FeaturedAnimationInterfaceFactoryInterfaceFactory_classInit JavaClassInit
+func FeaturedAnimationInterfaceFactoryInterfaceFactory_EnsureInitialized() {
+FeaturedAnimationInterfaceFactoryInterfaceFactory_classInit.Ensure(func() {
+FeaturedAnimationInterfaceFactoryInterfaceFactory_INSTANCE = NewFeaturedAnimationInterfaceFactoryInterfaceFactory()
+})
+}
+func FeaturedAnimationInterfaceFactoryInterfaceFactory_INSTANCE_Access() **FeaturedAnimationInterfaceFactoryInterfaceFactory { FeaturedAnimationInterfaceFactoryInterfaceFactory_EnsureInitialized(); return &FeaturedAnimationInterfaceFactoryInterfaceFactory_INSTANCE }

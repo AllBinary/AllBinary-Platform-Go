@@ -45,16 +45,23 @@ var _ = unicode.IsDigit
 type OpenGLFeatureUtil struct {
 }
 
-var OpenGLFeatureUtil_Instance *OpenGLFeatureUtil = NewOpenGLFeatureUtil()
+var OpenGLFeatureUtil_Instance *OpenGLFeatureUtil 
 
 
 func OpenGLFeatureUtil_GetInstance() *OpenGLFeatureUtil {
-        return OpenGLFeatureUtil_Instance
+OpenGLFeatureUtil_EnsureInitialized()
+
+        return (*OpenGLFeatureUtil_Instance_Access())
 }
 
 
 func NewOpenGLFeatureUtil() *OpenGLFeatureUtil {
-    this := &OpenGLFeatureUtil{}
+javaObject := new(OpenGLFeatureUtil)
+ return JavaInit_NewOpenGLFeatureUtil(javaObject, javaObject) }
+func JavaInit_NewOpenGLFeatureUtil(this *OpenGLFeatureUtil, javaSelf any) *OpenGLFeatureUtil {
+OpenGLFeatureUtil_EnsureInitialized()
+
+    
     return this
 }
 
@@ -63,3 +70,11 @@ func (this *OpenGLFeatureUtil) IsAnyThreed() bool {
         return false
 }
 
+
+var OpenGLFeatureUtil_classInit JavaClassInit
+func OpenGLFeatureUtil_EnsureInitialized() {
+OpenGLFeatureUtil_classInit.Ensure(func() {
+OpenGLFeatureUtil_Instance = NewOpenGLFeatureUtil()
+})
+}
+func OpenGLFeatureUtil_Instance_Access() **OpenGLFeatureUtil { OpenGLFeatureUtil_EnsureInitialized(); return &OpenGLFeatureUtil_Instance }

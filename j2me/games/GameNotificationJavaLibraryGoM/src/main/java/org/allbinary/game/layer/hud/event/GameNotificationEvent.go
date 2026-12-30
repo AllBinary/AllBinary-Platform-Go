@@ -60,8 +60,11 @@ func (this *GameNotificationEvent) initFields() {
 
 
 func NewGameNotificationEvent(anyType any, string_ string, seconds int, basicColor *BasicColor, permanent bool) *GameNotificationEvent {
-    this := &GameNotificationEvent{}
-        this.AllBinaryEventObject = *NewAllBinaryEventObject(anyType)
+javaObject := new(GameNotificationEvent)
+ return JavaInit_NewGameNotificationEvent(javaObject, javaObject, anyType, string_, seconds, basicColor, permanent) }
+func JavaInit_NewGameNotificationEvent(this *GameNotificationEvent, javaSelf any, anyType any, string_ string, seconds int, basicColor *BasicColor, permanent bool) *GameNotificationEvent {
+    
+        JavaInit_NewAllBinaryEventObject(&this.AllBinaryEventObject, javaSelf, anyType)
         this.initFields()
         this.SetString(string_)
         this.Seconds = seconds
@@ -99,4 +102,3 @@ func (this *GameNotificationEvent) SetString(string_ string) {
 func (this *GameNotificationEvent) SetBasicColorP(basicColor *BasicColor) {
         this.BasicColor = basicColor
 }
-

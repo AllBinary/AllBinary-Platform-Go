@@ -49,4 +49,3 @@ type HighScoresHelperBaseInterface interface {
     GetSelectedHighScores() IHighScores
 }
 
-

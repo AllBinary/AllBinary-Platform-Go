@@ -54,8 +54,11 @@ func (this *ColorChangeEvent) initFields() {
 
 
 func NewColorChangeEvent(anyType any) *ColorChangeEvent {
-    this := &ColorChangeEvent{}
-        this.AllBinaryEventObject = *NewAllBinaryEventObject(anyType)
+javaObject := new(ColorChangeEvent)
+ return JavaInit_NewColorChangeEvent(javaObject, javaObject, anyType) }
+func JavaInit_NewColorChangeEvent(this *ColorChangeEvent, javaSelf any, anyType any) *ColorChangeEvent {
+    
+        JavaInit_NewAllBinaryEventObject(&this.AllBinaryEventObject, javaSelf, anyType)
         this.initFields()
     return this
 }

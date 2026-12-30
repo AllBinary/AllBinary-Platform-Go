@@ -52,7 +52,7 @@ type LocalPlayerInputIdFactory struct {
     TotalDevicesMapped int
 }
 
-var LocalPlayerInputIdFactory_Instance *LocalPlayerInputIdFactory = NewLocalPlayerInputIdFactory()
+var LocalPlayerInputIdFactory_Instance *LocalPlayerInputIdFactory 
 
 func (this *LocalPlayerInputIdFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -66,7 +66,12 @@ func (this *LocalPlayerInputIdFactory) initFields() {
 
 
 func NewLocalPlayerInputIdFactory() *LocalPlayerInputIdFactory {
-    this := &LocalPlayerInputIdFactory{}
+javaObject := new(LocalPlayerInputIdFactory)
+ return JavaInit_NewLocalPlayerInputIdFactory(javaObject, javaObject) }
+func JavaInit_NewLocalPlayerInputIdFactory(this *LocalPlayerInputIdFactory, javaSelf any) *LocalPlayerInputIdFactory {
+LocalPlayerInputIdFactory_EnsureInitialized()
+
+    
     this.initFields()
         for index := int(len(this.DeviceIdToplayerId) - 1); index >= 0; index-- {
             this.DeviceIdToplayerId[index] = -1
@@ -76,7 +81,9 @@ func NewLocalPlayerInputIdFactory() *LocalPlayerInputIdFactory {
 
 
 func LocalPlayerInputIdFactory_GetInstance() *LocalPlayerInputIdFactory {
-        return LocalPlayerInputIdFactory_Instance
+LocalPlayerInputIdFactory_EnsureInitialized()
+
+        return (*LocalPlayerInputIdFactory_Instance_Access())
 }
 
 
@@ -103,12 +110,12 @@ func (this *LocalPlayerInputIdFactory) GetPlayerForDevice(deviceId int) int {
         if deviceId < this.MAX_FAST_DEVICEID {
             this.DeviceIdToplayerId[deviceId] = index
         } else {
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Added DeviceId: ").Appendint(deviceId).Append(" beyond fast Id list")), this, "getPlayerForDevice")
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("Added DeviceId: ").Appendint(deviceId).Append(" beyond fast Id list")), this, "getPlayerForDevice")
         }
         this.PlayerIdToDeviceId[index] = deviceId
         AnalogLocationInputFactory_GetInstance().AddPlayer(this.TotalDevicesMapped)
         this.TotalDevicesMapped++
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Added DeviceId: ").Appendint(deviceId).Append(" at: ").Appendint(index).Append(" Total: ").Appendint(this.TotalDevicesMapped)), this, "getPlayerForDevice")
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("Added DeviceId: ").Appendint(deviceId).Append(" at: ").Appendint(index).Append(" Total: ").Appendint(this.TotalDevicesMapped)), this, "getPlayerForDevice")
         return index
 }
 
@@ -130,13 +137,13 @@ func (this *LocalPlayerInputIdFactory) IsPlayerInPlay(playerInputId int) bool {
 
 
 func (this *LocalPlayerInputIdFactory) SetPlayerInPlay(playerInputId int) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Setting PlayerInPlay with playerInputId: ").Appendint(playerInputId)), this, "setPlayerInPlay")
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("Setting PlayerInPlay with playerInputId: ").Appendint(playerInputId)), this, "setPlayerInPlay")
         this.PlayersInPlay[playerInputId] = true
 }
 
 
 func (this *LocalPlayerInputIdFactory) SetPlayerOutOfPlay(playerInputId int) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Setting PlayerOutOfPlay with playerInputId: ").Appendint(playerInputId)), this, "setPlayerOutOfPlay")
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("Setting PlayerOutOfPlay with playerInputId: ").Appendint(playerInputId)), this, "setPlayerOutOfPlay")
         this.PlayersInPlay[playerInputId] = false
 }
 
@@ -145,3 +152,11 @@ func (this *LocalPlayerInputIdFactory) GetPlayersInPlay() []bool {
         return this.PlayersInPlay
 }
 
+
+var LocalPlayerInputIdFactory_classInit JavaClassInit
+func LocalPlayerInputIdFactory_EnsureInitialized() {
+LocalPlayerInputIdFactory_classInit.Ensure(func() {
+LocalPlayerInputIdFactory_Instance = NewLocalPlayerInputIdFactory()
+})
+}
+func LocalPlayerInputIdFactory_Instance_Access() **LocalPlayerInputIdFactory { LocalPlayerInputIdFactory_EnsureInitialized(); return &LocalPlayerInputIdFactory_Instance }

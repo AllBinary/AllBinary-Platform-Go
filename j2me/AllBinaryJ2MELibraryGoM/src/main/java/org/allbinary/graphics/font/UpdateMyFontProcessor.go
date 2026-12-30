@@ -54,8 +54,15 @@ func (this *UpdateMyFontProcessor) initFields() {
 
 
 func NewUpdateMyFontProcessor(keyValueDrawCharArray UpdateMyFontInterface) *UpdateMyFontProcessor {
-    this := &UpdateMyFontProcessor{}
-    this.MyFontProcessor = *NewMyFontProcessor()
+keyValueDrawCharArray = JavaDesktopDynamic(keyValueDrawCharArray)
+
+javaObject := new(UpdateMyFontProcessor)
+ return JavaInit_NewUpdateMyFontProcessor(javaObject, javaObject, keyValueDrawCharArray) }
+func JavaInit_NewUpdateMyFontProcessor(this *UpdateMyFontProcessor, javaSelf any, keyValueDrawCharArray UpdateMyFontInterface) *UpdateMyFontProcessor {
+keyValueDrawCharArray = JavaDesktopDynamic(keyValueDrawCharArray)
+
+    
+    JavaInit_NewMyFontProcessor(&this.MyFontProcessor, javaSelf)
     this.initFields()
         this.UpdateMeasurementProcessor = keyValueDrawCharArray
     return this
@@ -63,6 +70,8 @@ func NewUpdateMyFontProcessor(keyValueDrawCharArray UpdateMyFontInterface) *Upda
 
 
 func (this *UpdateMyFontProcessor) Process(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.UpdateMeasurementProcessor.UpdateMeasurement(graphics)
 }
 

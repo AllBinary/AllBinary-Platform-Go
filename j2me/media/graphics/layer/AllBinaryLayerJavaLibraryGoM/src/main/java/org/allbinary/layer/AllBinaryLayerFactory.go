@@ -55,7 +55,10 @@ func (this *AllBinaryLayerFactory) initFields() {
 
 
 func NewAllBinaryLayerFactory(rectangle *Rectangle) *AllBinaryLayerFactory {
-    this := &AllBinaryLayerFactory{}
+javaObject := new(AllBinaryLayerFactory)
+ return JavaInit_NewAllBinaryLayerFactory(javaObject, javaObject, rectangle) }
+func JavaInit_NewAllBinaryLayerFactory(this *AllBinaryLayerFactory, javaSelf any, rectangle *Rectangle) *AllBinaryLayerFactory {
+    
     this.initFields()
         this.Rectangle = rectangle
     return this

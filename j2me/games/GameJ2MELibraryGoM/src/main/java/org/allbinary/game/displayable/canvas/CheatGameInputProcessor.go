@@ -49,7 +49,7 @@ type CheatGameInputProcessor struct {
     GameKeyFactory *GameKeyFactory
 }
 
-var CheatGameInputProcessor_InputProcessor SpecialGameInputInterface = SpecialGameInputFactory_NO_SPECIAL_GAME_INPUT
+var CheatGameInputProcessor_InputProcessor SpecialGameInputInterface 
 
 func (this *CheatGameInputProcessor) initFields() {
     this.PROCESS_GAME = "processGame"
@@ -59,61 +59,78 @@ func (this *CheatGameInputProcessor) initFields() {
 
 
 func NewCheatGameInputProcessor(gameCanvas IAllBinaryGameCanvas) *CheatGameInputProcessor {
-    this := &CheatGameInputProcessor{}
-        this.PlayerGameInput = *NewPlayerGameInput(NewBasicArrayListD(), NewBasicArrayListD(), -1)
+gameCanvas = JavaDesktopDynamic(gameCanvas)
+
+javaObject := new(CheatGameInputProcessor)
+ return JavaInit_NewCheatGameInputProcessor(javaObject, javaObject, gameCanvas) }
+func JavaInit_NewCheatGameInputProcessor(this *CheatGameInputProcessor, javaSelf any, gameCanvas IAllBinaryGameCanvas) *CheatGameInputProcessor {
+gameCanvas = JavaDesktopDynamic(gameCanvas)
+
+CheatGameInputProcessor_EnsureInitialized()
+
+    
+        JavaInit_NewPlayerGameInput(&this.PlayerGameInput, javaSelf, NewBasicArrayListD(), NewBasicArrayListD(), -1)
         this.initFields()
         this.GameCanvas = gameCanvas
     return this
 }
 
 
-// synchronized
 func (this *CheatGameInputProcessor) Update() {
-        if tryControl1 := func() (tryControl1 int) {
-            defer func() {
-                if recovered := recover(); recovered != nil {
-                    e := Java_ToError(recovered)
-                    _ = e
-            this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.UPDATE, e)
+        { // synchronized (this.LockObject)
+            if tryControl1 := func() (tryControl1 int) {
+                defer func() {
+                    if recovered := recover(); recovered != nil {
+                        e := Java_ToError(recovered)
+                        _ = e
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.UPDATE, e)
+                    }
+                }()
+                var gameLayerManager IAllBinaryGameLayerManager = this.GameCanvas.GetLayerManager(); _ = gameLayerManager
+                var list IBasicArrayList = this.GetGameKeyEventList(); _ = list
+                var size int = list.Size(); _ = size
+                for index := int(0); index < size; index++ {
+                    var anyType any = list.BasicArrayList_().ObjectArray[index]; _ = anyType
+                    var key int = GameKeyEventUtil_GetKey(anyType); _ = key
+                    if key == this.GameKeyFactory.LEVEL_DOWN.GetId() {
+                        (*CheatGameInputProcessor_InputProcessor_Access()).StrafeLeft()
+                        break
+                    } else if key == this.GameKeyFactory.LEVEL_UP.GetId() {
+                        (*CheatGameInputProcessor_InputProcessor_Access()).StrafeRight()
+                        break
+                    }
+                    if key == this.GameKeyFactory.LEFT.GetId() {
+                        (*CheatGameInputProcessor_InputProcessor_Access()).Left()
+                        break
+                    } else if key == this.GameKeyFactory.RIGHT.GetId() {
+                        (*CheatGameInputProcessor_InputProcessor_Access()).Right()
+                        break
+                    } else if key == this.GameKeyFactory.UP.GetId() {
+                        (*CheatGameInputProcessor_InputProcessor_Access()).Up()
+                        break
+                    } else if key == this.GameKeyFactory.DOWN.GetId() {
+                        (*CheatGameInputProcessor_InputProcessor_Access()).Down()
+                        break
+                    } else if key == this.GameKeyFactory.KEY_NUM1.GetId() {
+                        (*CheatGameInputProcessor_InputProcessor_Access()).Special1(gameLayerManager, (*GameKeyEvent_NONE_Access()))
+                        break
+                    } else if key == this.GameKeyFactory.KEY_NUM3.GetId() {
+                        (*CheatGameInputProcessor_InputProcessor_Access()).Special2(gameLayerManager, (*GameKeyEvent_NONE_Access()))
+                        break
+                    }
                 }
-            }()
-            var gameLayerManager IAllBinaryGameLayerManager = this.GameCanvas.GetLayerManager(); _ = gameLayerManager
-            var list IBasicArrayList = this.GetGameKeyEventList(); _ = list
-            var size int = list.Size(); _ = size
-            for index := int(0); index < size; index++ {
-                var anyType any = list.BasicArrayList_().ObjectArray[index]; _ = anyType
-                var key int = GameKeyEventUtil_GetKey(anyType); _ = key
-                if key == this.GameKeyFactory.LEVEL_DOWN.GetId() {
-                    CheatGameInputProcessor_InputProcessor.StrafeLeft()
-                    break
-                } else if key == this.GameKeyFactory.LEVEL_UP.GetId() {
-                    CheatGameInputProcessor_InputProcessor.StrafeRight()
-                    break
-                }
-                if key == this.GameKeyFactory.LEFT.GetId() {
-                    CheatGameInputProcessor_InputProcessor.Left()
-                    break
-                } else if key == this.GameKeyFactory.RIGHT.GetId() {
-                    CheatGameInputProcessor_InputProcessor.Right()
-                    break
-                } else if key == this.GameKeyFactory.UP.GetId() {
-                    CheatGameInputProcessor_InputProcessor.Up()
-                    break
-                } else if key == this.GameKeyFactory.DOWN.GetId() {
-                    CheatGameInputProcessor_InputProcessor.Down()
-                    break
-                } else if key == this.GameKeyFactory.KEY_NUM1.GetId() {
-                    CheatGameInputProcessor_InputProcessor.Special1(gameLayerManager, GameKeyEvent_NONE)
-                    break
-                } else if key == this.GameKeyFactory.KEY_NUM3.GetId() {
-                    CheatGameInputProcessor_InputProcessor.Special2(gameLayerManager, GameKeyEvent_NONE)
-                    break
-                }
+                list.Clear()
+                return
+            }(); tryControl1 == 1 {
+                return
             }
-            list.Clear()
-            return
-        }(); tryControl1 == 1 {
-            return
         }
 }
 
+var CheatGameInputProcessor_classInit JavaClassInit
+func CheatGameInputProcessor_EnsureInitialized() {
+CheatGameInputProcessor_classInit.Ensure(func() {
+CheatGameInputProcessor_InputProcessor = (*SpecialGameInputFactory_NO_SPECIAL_GAME_INPUT_Access())
+})
+}
+func CheatGameInputProcessor_InputProcessor_Access() *SpecialGameInputInterface { CheatGameInputProcessor_EnsureInitialized(); return &CheatGameInputProcessor_InputProcessor }

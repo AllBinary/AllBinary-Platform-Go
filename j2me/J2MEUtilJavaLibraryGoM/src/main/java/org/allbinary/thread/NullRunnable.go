@@ -46,17 +46,32 @@ type NullRunnable struct {
     ARunnable
 }
 
-var NullRunnable_Instance *NullRunnable = NewNullRunnable()
+var NullRunnable_Instance *NullRunnable 
 
 
 func NullRunnable_GetInstance() *NullRunnable {
-        return NullRunnable_Instance
+NullRunnable_EnsureInitialized()
+
+        return (*NullRunnable_Instance_Access())
 }
 
 
 func NewNullRunnable() *NullRunnable {
-    this := &NullRunnable{}
-    this.ARunnable = *NewARunnable()
+javaObject := new(NullRunnable)
+ return JavaInit_NewNullRunnable(javaObject, javaObject) }
+func JavaInit_NewNullRunnable(this *NullRunnable, javaSelf any) *NullRunnable {
+NullRunnable_EnsureInitialized()
+
+    
+    JavaInit_NewARunnable(&this.ARunnable, javaSelf)
     return this
 }
 
+
+var NullRunnable_classInit JavaClassInit
+func NullRunnable_EnsureInitialized() {
+NullRunnable_classInit.Ensure(func() {
+NullRunnable_Instance = NewNullRunnable()
+})
+}
+func NullRunnable_Instance_Access() **NullRunnable { NullRunnable_EnsureInitialized(); return &NullRunnable_Instance }

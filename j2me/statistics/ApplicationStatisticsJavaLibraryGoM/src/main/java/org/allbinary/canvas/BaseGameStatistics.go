@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BaseGameStatistics struct {
+javaDesktopSelf any
+
     TimeDelayHelper ITimeDelayHelper
     UpdateDelayHelper ITimeDelayHelper
     TotalRefreshes int64
@@ -99,7 +101,12 @@ func (this *BaseGameStatistics) initFields() {
 
 
 func NewBaseGameStatistics() *BaseGameStatistics {
-    this := &BaseGameStatistics{}
+javaObject := new(BaseGameStatistics)
+ return JavaInit_NewBaseGameStatistics(javaObject, javaObject) }
+func JavaInit_NewBaseGameStatistics(this *BaseGameStatistics, javaSelf any) *BaseGameStatistics {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
     return this
 }
@@ -186,11 +193,11 @@ func (this *BaseGameStatistics) ToStringArray() []string {
         var totalTime int64 = this.TimeDelayHelper.GetElapsed(this.GameTickTimeDelayHelper.StartTime); _ = totalTime
         totalTime = (totalTime / 10000)
         if totalTime > 0 {
-            this.STRING_ARRAY[1] = fmt.Sprint(totalTime)
-            this.STRING_ARRAY[3] = fmt.Sprint(this.TotalFrames)
-            this.STRING_ARRAY[5] = fmt.Sprint(this.TotalFrames / totalTime)
-            this.STRING_ARRAY[7] = fmt.Sprint(this.TotalRefreshes)
-            this.STRING_ARRAY[9] = fmt.Sprint(this.TotalRefreshes / totalTime)
+            this.STRING_ARRAY[1] = JavaDesktopString(totalTime)
+            this.STRING_ARRAY[3] = JavaDesktopString(this.TotalFrames)
+            this.STRING_ARRAY[5] = JavaDesktopString(this.TotalFrames / totalTime)
+            this.STRING_ARRAY[7] = JavaDesktopString(this.TotalRefreshes)
+            this.STRING_ARRAY[9] = JavaDesktopString(this.TotalRefreshes / totalTime)
         } else {
             var string_ string = this.EMPTY_STRING; _ = string_
             this.STRING_ARRAY[1] = string_
@@ -218,7 +225,7 @@ func (this *BaseGameStatistics) ToStringAt(totalTime int64) string {
             stringBuffer.Appendlong(this.TotalRefreshes / totalTime)
             stringBuffer.Append(CommonSeps_GetInstance().NEW_LINE)
         }
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 
@@ -234,6 +241,9 @@ func (this *BaseGameStatistics) ToString() string {
 }
 
 func (this *BaseGameStatistics) String() string {
-    return this.ToString()
+    return JavaDesktopDynamic[IBaseGameStatistics](this).ToString()
 }
 
+
+func (this *BaseGameStatistics) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BaseGameStatistics) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

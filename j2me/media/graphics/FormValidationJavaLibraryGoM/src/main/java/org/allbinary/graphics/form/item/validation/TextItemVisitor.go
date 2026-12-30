@@ -49,8 +49,11 @@ type TextItemVisitor struct {
 
 
 func NewTextItemVisitor() *TextItemVisitor {
-    this := &TextItemVisitor{}
-    this.Visitor = *NewVisitor()
+javaObject := new(TextItemVisitor)
+ return JavaInit_NewTextItemVisitor(javaObject, javaObject) }
+func JavaInit_NewTextItemVisitor(this *TextItemVisitor, javaSelf any) *TextItemVisitor {
+    
+    JavaInit_NewVisitor(&this.Visitor, javaSelf)
     return this
 }
 

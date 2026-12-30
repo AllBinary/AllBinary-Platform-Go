@@ -42,8 +42,11 @@ func (this *ARectangleFilledAnimation) initFields() {
 
 
 func NewARectangleFilledAnimation() *ARectangleFilledAnimation {
-    this := &ARectangleFilledAnimation{}
-        this.RectangleFilledAnimation = *NewRectangleFilledAnimation(0, 0, BasicColorFactory_GetInstance().BLACK)
+javaObject := new(ARectangleFilledAnimation)
+ return JavaInit_NewARectangleFilledAnimation(javaObject, javaObject) }
+func JavaInit_NewARectangleFilledAnimation(this *ARectangleFilledAnimation, javaSelf any) *ARectangleFilledAnimation {
+    
+        JavaInit_NewRectangleFilledAnimation(&this.RectangleFilledAnimation, javaSelf, 0, 0, BasicColorFactory_GetInstance().BLACK)
         this.initFields()
     return this
 }
@@ -54,6 +57,8 @@ func (this *ARectangleFilledAnimation) NextFrame() {
 
 
 func (this *ARectangleFilledAnimation) PaintXY(graphics IGraphics, unusedX int, unusedY int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.RectangleFilledAnimation.PaintXY(graphics, this.X, this.Y)
 }
 

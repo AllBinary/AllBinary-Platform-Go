@@ -51,8 +51,11 @@ type NoGyroSensor struct {
 
 
 func NewNoGyroSensor() *NoGyroSensor {
-    this := &NoGyroSensor{}
-    this.AllBinaryOrientationSensor = *NewAllBinaryOrientationSensor()
+javaObject := new(NoGyroSensor)
+ return JavaInit_NewNoGyroSensor(javaObject, javaObject) }
+func JavaInit_NewNoGyroSensor(this *NoGyroSensor, javaSelf any) *NoGyroSensor {
+    
+    JavaInit_NewAllBinaryOrientationSensor(&this.AllBinaryOrientationSensor, javaSelf)
         this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
     return this
 }
@@ -60,10 +63,9 @@ func NewNoGyroSensor() *NoGyroSensor {
 
 // throws Exception
 func (this *NoGyroSensor) GetOrientation() *Orientation {
-        return Orientation_NONE
+        return (*Orientation_NONE_Access())
 }
 
 
 func (this *NoGyroSensor) OnSensorChange() {
 }
-

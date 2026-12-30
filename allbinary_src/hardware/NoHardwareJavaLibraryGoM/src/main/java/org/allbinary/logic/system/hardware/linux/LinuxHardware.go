@@ -50,7 +50,10 @@ type LinuxHardware struct {
 
 
 func NewLinuxHardware() *LinuxHardware {
-    this := &LinuxHardware{}
+javaObject := new(LinuxHardware)
+ return JavaInit_NewLinuxHardware(javaObject, javaObject) }
+func JavaInit_NewLinuxHardware(this *LinuxHardware, javaSelf any) *LinuxHardware {
+    
     return this
 }
 
@@ -125,11 +128,15 @@ func (this *LinuxHardware) String() string {
 
 
 func (this *LinuxHardware) CompareTo(hardwareInterface HardwareInterface) bool {
+hardwareInterface = JavaDesktopDynamic(hardwareInterface)
+
         return true
 }
 
 
 func (this *LinuxHardware) Difference(hardwareInterface HardwareInterface) *ABHashtable[any, any] {
+hardwareInterface = JavaDesktopDynamic(hardwareInterface)
+
         return StdUtil_GetInstance().NULL_TABLE
 }
 

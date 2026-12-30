@@ -54,8 +54,15 @@ func (this *EndGamePaintable) initFields() {
 
 
 func NewEndGamePaintable(gameCanvas IAllBinaryGameCanvas) *EndGamePaintable {
-    this := &EndGamePaintable{}
-    this.Paintable = *NewPaintable()
+gameCanvas = JavaDesktopDynamic(gameCanvas)
+
+javaObject := new(EndGamePaintable)
+ return JavaInit_NewEndGamePaintable(javaObject, javaObject, gameCanvas) }
+func JavaInit_NewEndGamePaintable(this *EndGamePaintable, javaSelf any, gameCanvas IAllBinaryGameCanvas) *EndGamePaintable {
+gameCanvas = JavaDesktopDynamic(gameCanvas)
+
+    
+    JavaInit_NewPaintable(&this.Paintable, javaSelf)
     this.initFields()
         this.GameCanvas = gameCanvas
     return this
@@ -63,6 +70,7 @@ func NewEndGamePaintable(gameCanvas IAllBinaryGameCanvas) *EndGamePaintable {
 
 
 func (this *EndGamePaintable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.GameCanvas.PaintGameOver(graphics)
 }
-

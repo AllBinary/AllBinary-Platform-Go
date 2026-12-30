@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ScrollMapGameInputProcessor struct {
+javaDesktopSelf any
+
     GameInputProcessor
     ScrollMapPlayerGameInput *ScrollMapPlayerGameInput
 }
@@ -64,10 +66,17 @@ func (this *ScrollMapGameInputProcessor) initFields() {
 
 
 func NewScrollMapGameInputProcessor(scrollMapPlayerGameInput *ScrollMapPlayerGameInput) *ScrollMapGameInputProcessor {
-    this := &ScrollMapGameInputProcessor{}
-    this.GameInputProcessor = *NewGameInputProcessor()
+javaObject := new(ScrollMapGameInputProcessor)
+ return JavaInit_NewScrollMapGameInputProcessor(javaObject, javaObject, scrollMapPlayerGameInput) }
+func JavaInit_NewScrollMapGameInputProcessor(this *ScrollMapGameInputProcessor, javaSelf any, scrollMapPlayerGameInput *ScrollMapPlayerGameInput) *ScrollMapGameInputProcessor {
+this.javaDesktopSelf = javaSelf
+
+    
+    JavaInit_NewGameInputProcessor(&this.GameInputProcessor, javaSelf)
     this.initFields()
         this.ScrollMapPlayerGameInput = scrollMapPlayerGameInput
     return this
 }
 
+func (this *ScrollMapGameInputProcessor) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ScrollMapGameInputProcessor) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

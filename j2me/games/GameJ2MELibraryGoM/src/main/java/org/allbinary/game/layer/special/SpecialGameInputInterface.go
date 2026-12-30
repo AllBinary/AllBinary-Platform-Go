@@ -58,4 +58,3 @@ type SpecialGameInputInterface interface {
     Special5(layerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent)
 }
 
-

@@ -46,17 +46,32 @@ type GamePersistanceSingleton struct {
     KeyValuePersistance
 }
 
-var GamePersistanceSingleton_GAME_PERSISTANCE *GamePersistanceSingleton = NewGamePersistanceSingleton()
+var GamePersistanceSingleton_GAME_PERSISTANCE *GamePersistanceSingleton 
 
 
 func GamePersistanceSingleton_GetInstance() *GamePersistanceSingleton {
-        return GamePersistanceSingleton_GAME_PERSISTANCE
+GamePersistanceSingleton_EnsureInitialized()
+
+        return (*GamePersistanceSingleton_GAME_PERSISTANCE_Access())
 }
 
 
 func NewGamePersistanceSingleton() *GamePersistanceSingleton {
-    this := &GamePersistanceSingleton{}
-        this.KeyValuePersistance = *NewKeyValuePersistance(GamePersistanceStrings_GetInstance().SAVED_GAME_RECORD_ID)
+javaObject := new(GamePersistanceSingleton)
+ return JavaInit_NewGamePersistanceSingleton(javaObject, javaObject) }
+func JavaInit_NewGamePersistanceSingleton(this *GamePersistanceSingleton, javaSelf any) *GamePersistanceSingleton {
+GamePersistanceSingleton_EnsureInitialized()
+
+    
+        JavaInit_NewKeyValuePersistance(&this.KeyValuePersistance, javaSelf, GamePersistanceStrings_GetInstance().SAVED_GAME_RECORD_ID)
     return this
 }
 
+
+var GamePersistanceSingleton_classInit JavaClassInit
+func GamePersistanceSingleton_EnsureInitialized() {
+GamePersistanceSingleton_classInit.Ensure(func() {
+GamePersistanceSingleton_GAME_PERSISTANCE = NewGamePersistanceSingleton()
+})
+}
+func GamePersistanceSingleton_GAME_PERSISTANCE_Access() **GamePersistanceSingleton { GamePersistanceSingleton_EnsureInitialized(); return &GamePersistanceSingleton_GAME_PERSISTANCE }

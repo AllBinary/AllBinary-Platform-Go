@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory struct {
+javaDesktopSelf any
+
     BaseResourceAnimationInterfaceFactoryInterfaceFactory
 }
 
@@ -68,8 +70,13 @@ func TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_CreateFactory(
 
 
 func NewTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory(name string) *TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory {
-    this := &TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory{}
-        this.BaseResourceAnimationInterfaceFactoryInterfaceFactory = *NewBaseResourceAnimationInterfaceFactoryInterfaceFactory(name, StdUtil_GetInstance().CreateHashtable(), StdUtil_GetInstance().CreateHashtable(), StdUtil_GetInstance().CreateHashtable())
+javaObject := new(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory)
+ return JavaInit_NewTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory(javaObject, javaObject, name) }
+func JavaInit_NewTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory(this *TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory, javaSelf any, name string) *TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory {
+this.javaDesktopSelf = javaSelf
+
+    
+        JavaInit_NewBaseResourceAnimationInterfaceFactoryInterfaceFactory(&this.BaseResourceAnimationInterfaceFactoryInterfaceFactory, javaSelf, name, StdUtil_GetInstance().CreateHashtable(), StdUtil_GetInstance().CreateHashtable(), StdUtil_GetInstance().CreateHashtable())
     return this
 }
 
@@ -82,11 +89,13 @@ func (this *TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory) Init(l
 
 // throws Exception
 func (this *TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory) InitImageCache(imageCache IImageCache, level int) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         if this.IsInitialized() {
             return
         }
         var portion int = 140; _ = portion
-        var loadingString string = fmt.Sprint(NewStringMaker().Append(Java_ObjectToString(this)).Append(" Loading: ")); _ = loadingString
+        var loadingString string = JavaDesktopString(NewStringMaker().Append(Java_ObjectToString(this)).Append(" Loading: ")); _ = loadingString
         var index int = 0; _ = index
         var progressCanvas IProgressCanvas = ProgressCanvasFactory_GetInstance(); _ = progressCanvas
         progressCanvas.AddPortion(portion, loadingString, Java_PostIncrement(&index))
@@ -179,3 +188,5 @@ func (this *TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory) IsFeat
     panic("unreachable")
 }
 
+func (this *TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

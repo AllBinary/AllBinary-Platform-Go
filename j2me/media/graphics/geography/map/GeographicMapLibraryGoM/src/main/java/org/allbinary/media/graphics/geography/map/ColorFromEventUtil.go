@@ -47,7 +47,7 @@ type ColorFromEventUtil struct {
     COLOR_INT int
 }
 
-var ColorFromEventUtil_Instance *ColorFromEventUtil = NewColorFromEventUtil()
+var ColorFromEventUtil_Instance *ColorFromEventUtil 
 
 func (this *ColorFromEventUtil) initFields() {
     this.YELLOW = BasicColorFactory_GetInstance().YELLOW
@@ -55,18 +55,27 @@ func (this *ColorFromEventUtil) initFields() {
 }
 
 func NewColorFromEventUtil() *ColorFromEventUtil {
-    this := &ColorFromEventUtil{}
+javaObject := new(ColorFromEventUtil)
+ return JavaInit_NewColorFromEventUtil(javaObject, javaObject) }
+func JavaInit_NewColorFromEventUtil(this *ColorFromEventUtil, javaSelf any) *ColorFromEventUtil {
+ColorFromEventUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func ColorFromEventUtil_GetInstance() *ColorFromEventUtil {
-        return ColorFromEventUtil_Instance
+ColorFromEventUtil_EnsureInitialized()
+
+        return (*ColorFromEventUtil_Instance_Access())
 }
 
 
 func (this *ColorFromEventUtil) GetForegroundColor(gameCanvasInterface IAllBinaryGameCanvas) *BasicColor {
+gameCanvasInterface = JavaDesktopDynamic(gameCanvasInterface)
+
         var color *BasicColor = this.YELLOW; _ = color
         var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(gameCanvasInterface.GetLayerManager()); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
         var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
@@ -77,3 +86,10 @@ func (this *ColorFromEventUtil) GetForegroundColor(gameCanvasInterface IAllBinar
         return color
 }
 
+var ColorFromEventUtil_classInit JavaClassInit
+func ColorFromEventUtil_EnsureInitialized() {
+ColorFromEventUtil_classInit.Ensure(func() {
+ColorFromEventUtil_Instance = NewColorFromEventUtil()
+})
+}
+func ColorFromEventUtil_Instance_Access() **ColorFromEventUtil { ColorFromEventUtil_EnsureInitialized(); return &ColorFromEventUtil_Instance }

@@ -46,7 +46,7 @@ type BasicColorCacheFactory struct {
     Hashtable *ABHashtable[any, any]
 }
 
-var BasicColorCacheFactory_Instance *BasicColorCacheFactory = NewBasicColorCacheFactory()
+var BasicColorCacheFactory_Instance *BasicColorCacheFactory 
 
 func (this *BasicColorCacheFactory) initFields() {
     this.Hashtable = StdUtil_GetInstance().CreateHashtable()
@@ -54,12 +54,19 @@ func (this *BasicColorCacheFactory) initFields() {
 
 
 func BasicColorCacheFactory_GetInstance() *BasicColorCacheFactory {
-        return BasicColorCacheFactory_Instance
+BasicColorCacheFactory_EnsureInitialized()
+
+        return (*BasicColorCacheFactory_Instance_Access())
 }
 
 
 func NewBasicColorCacheFactory() *BasicColorCacheFactory {
-    this := &BasicColorCacheFactory{}
+javaObject := new(BasicColorCacheFactory)
+ return JavaInit_NewBasicColorCacheFactory(javaObject, javaObject) }
+func JavaInit_NewBasicColorCacheFactory(this *BasicColorCacheFactory, javaSelf any) *BasicColorCacheFactory {
+BasicColorCacheFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -80,3 +87,11 @@ func (this *BasicColorCacheFactory) GetAndOrCreate(integer int) *BasicColor {
         return basicColor
 }
 
+
+var BasicColorCacheFactory_classInit JavaClassInit
+func BasicColorCacheFactory_EnsureInitialized() {
+BasicColorCacheFactory_classInit.Ensure(func() {
+BasicColorCacheFactory_Instance = NewBasicColorCacheFactory()
+})
+}
+func BasicColorCacheFactory_Instance_Access() **BasicColorCacheFactory { BasicColorCacheFactory_EnsureInitialized(); return &BasicColorCacheFactory_Instance }

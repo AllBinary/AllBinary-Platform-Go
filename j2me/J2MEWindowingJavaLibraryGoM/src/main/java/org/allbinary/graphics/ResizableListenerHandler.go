@@ -45,20 +45,29 @@ var _ = unicode.IsDigit
 type ResizableListenerHandler struct {
 }
 
-var ResizableListenerHandler_Instance *ResizableListenerHandler = NewResizableListenerHandler()
+var ResizableListenerHandler_Instance *ResizableListenerHandler 
 
 func NewResizableListenerHandler() *ResizableListenerHandler {
-    this := &ResizableListenerHandler{}
+javaObject := new(ResizableListenerHandler)
+ return JavaInit_NewResizableListenerHandler(javaObject, javaObject) }
+func JavaInit_NewResizableListenerHandler(this *ResizableListenerHandler, javaSelf any) *ResizableListenerHandler {
+ResizableListenerHandler_EnsureInitialized()
+
+    
     return this
 }
 
 
 func ResizableListenerHandler_GetInstance() *ResizableListenerHandler {
-        return ResizableListenerHandler_Instance
+ResizableListenerHandler_EnsureInitialized()
+
+        return (*ResizableListenerHandler_Instance_Access())
 }
 
 
 func (this *ResizableListenerHandler) SetListener(resizableListenerInterface ResizableListenerInterface) {
+resizableListenerInterface = JavaDesktopDynamic(resizableListenerInterface)
+
 }
 
 
@@ -71,3 +80,11 @@ func (this *ResizableListenerHandler) Fire(isFullScreen bool) {
 func (this *ResizableListenerHandler) FireEvent(value bool) {
 }
 
+
+var ResizableListenerHandler_classInit JavaClassInit
+func ResizableListenerHandler_EnsureInitialized() {
+ResizableListenerHandler_classInit.Ensure(func() {
+ResizableListenerHandler_Instance = NewResizableListenerHandler()
+})
+}
+func ResizableListenerHandler_Instance_Access() **ResizableListenerHandler { ResizableListenerHandler_EnsureInitialized(); return &ResizableListenerHandler_Instance }

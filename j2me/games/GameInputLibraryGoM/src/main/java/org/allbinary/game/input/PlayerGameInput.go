@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type PlayerGameInput struct {
+javaDesktopSelf any
+
     GameInput
     GameInputStrings *GameInputStrings
     PlayerInputId int
@@ -76,8 +78,21 @@ func (this *PlayerGameInput) initFields() {
 
 
 func NewPlayerGameInput(gameKeyEventList IBasicArrayList, removalGameKeyEventList IBasicArrayList, playerInputId int) *PlayerGameInput {
-    this := &PlayerGameInput{}
-        this.GameInput = *NewGameInput(gameKeyEventList, removalGameKeyEventList)
+gameKeyEventList = JavaDesktopDynamic(gameKeyEventList)
+
+removalGameKeyEventList = JavaDesktopDynamic(removalGameKeyEventList)
+
+javaObject := new(PlayerGameInput)
+ return JavaInit_NewPlayerGameInput(javaObject, javaObject, gameKeyEventList, removalGameKeyEventList, playerInputId) }
+func JavaInit_NewPlayerGameInput(this *PlayerGameInput, javaSelf any, gameKeyEventList IBasicArrayList, removalGameKeyEventList IBasicArrayList, playerInputId int) *PlayerGameInput {
+this.javaDesktopSelf = javaSelf
+
+gameKeyEventList = JavaDesktopDynamic(gameKeyEventList)
+
+removalGameKeyEventList = JavaDesktopDynamic(removalGameKeyEventList)
+
+    
+        JavaInit_NewGameInput(&this.GameInput, javaSelf, gameKeyEventList, removalGameKeyEventList)
         this.initFields()
         this.PlayerInputId = playerInputId
     return this
@@ -106,7 +121,7 @@ func (this *PlayerGameInput) OnDownKeyEvent(gameKeyEvent *GameKeyEvent) {
 
 // synchronized
 func (this *PlayerGameInput) OnDownKey(gameKeyEvent int) {
-        PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append(CommonLabels_GetInstance().START_LABEL).Append(fmt.Sprint(gameKeyEvent))), this, this.GameInputStrings.ON_DOWN_GAME_KEY)
+        PreLogUtil_Put(JavaDesktopString(NewStringMaker().Append(CommonLabels_GetInstance().START_LABEL).Append(JavaDesktopString(gameKeyEvent))), this, this.GameInputStrings.ON_DOWN_GAME_KEY)
 }
 
 
@@ -122,6 +137,8 @@ func (this *PlayerGameInput) OnUpKeyEvent(gameKeyEvent int) {
 
 
 func (this *PlayerGameInput) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         ForcedLogUtil_Log(EventStrings_GetInstance().PERFORMANCE_MESSAGE, this)
 }
 
@@ -130,3 +147,6 @@ func (this *PlayerGameInput) GetPlayerInputId() int {
         return this.PlayerInputId
 }
 
+
+func (this *PlayerGameInput) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *PlayerGameInput) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

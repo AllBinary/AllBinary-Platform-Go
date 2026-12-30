@@ -40,8 +40,23 @@ func (this *ABTextFieldItem) initFields() {
 
 
 func NewABTextFieldItem(canvas ICanvas, visitor IVisitor, label string, value string, maxSize int, layout int, altText string, font IFont, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *ABTextFieldItem {
-    this := &ABTextFieldItem{}
-        this.ABTextItem = *NewABTextItem(label, layout, altText, backgroundBasicColor, foregroundBasicColor)
+font = JavaDesktopDynamic(font)
+
+canvas = JavaDesktopDynamic(canvas)
+
+visitor = JavaDesktopDynamic(visitor)
+
+javaObject := new(ABTextFieldItem)
+ return JavaInit_NewABTextFieldItem(javaObject, javaObject, canvas, visitor, label, value, maxSize, layout, altText, font, backgroundBasicColor, foregroundBasicColor) }
+func JavaInit_NewABTextFieldItem(this *ABTextFieldItem, javaSelf any, canvas ICanvas, visitor IVisitor, label string, value string, maxSize int, layout int, altText string, font IFont, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *ABTextFieldItem {
+font = JavaDesktopDynamic(font)
+
+canvas = JavaDesktopDynamic(canvas)
+
+visitor = JavaDesktopDynamic(visitor)
+
+    
+        JavaInit_NewABTextItem(&this.ABTextItem, javaSelf, label, layout, altText, backgroundBasicColor, foregroundBasicColor)
         this.initFields()
         this.Font = font
     return this

@@ -49,8 +49,15 @@ type SimultaneousCompoundRotationAnimationInterfaceFactory struct {
 
 
 func NewSimultaneousCompoundRotationAnimationInterfaceFactory(basicAnimationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface, animationBehaviorFactory IAnimationBehaviorFactory) *SimultaneousCompoundRotationAnimationInterfaceFactory {
-    this := &SimultaneousCompoundRotationAnimationInterfaceFactory{}
-        this.CompoundAnimationInterfaceFactory = *NewCompoundAnimationInterfaceFactory(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+javaObject := new(SimultaneousCompoundRotationAnimationInterfaceFactory)
+ return JavaInit_NewSimultaneousCompoundRotationAnimationInterfaceFactory(javaObject, javaObject, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory) }
+func JavaInit_NewSimultaneousCompoundRotationAnimationInterfaceFactory(this *SimultaneousCompoundRotationAnimationInterfaceFactory, javaSelf any, basicAnimationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface, animationBehaviorFactory IAnimationBehaviorFactory) *SimultaneousCompoundRotationAnimationInterfaceFactory {
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+    
+        JavaInit_NewCompoundAnimationInterfaceFactory(&this.CompoundAnimationInterfaceFactory, javaSelf, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
         if animationBehaviorFactory == AnimationBehaviorFactory_GetInstance() {
             ForcedLogUtil_Log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", this)
         }

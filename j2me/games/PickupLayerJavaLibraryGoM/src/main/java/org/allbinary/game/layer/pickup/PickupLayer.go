@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type PickupLayer struct {
+javaDesktopSelf any
+
     MultiPlayerGameLayer
     PickedUpLayerInterfaceFactoryInterface PickedUpLayerInterfaceFactoryInterface
     Destroyed bool
@@ -74,17 +76,34 @@ func (this *PickupLayer) PickupLayer_() *PickupLayer {
 
 
 func (this *PickupLayer) initFields() {
-    this.PickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY
+    this.PickedUpLayerInterfaceFactoryInterface = (*CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY_Access())
     
     this.AnimationInterface = NullAnimationFactory_GetFactoryInstance().GetInstance(0)
 }
 
 
 func NewPickupLayer(name string, remoteInfo *RemoteInfo, total int, pickedUpLayerInterfaceFactoryInterface PickedUpLayerInterfaceFactoryInterface, animationInterface IAnimation, rectangle *Rectangle, viewPosition IViewPositionBase) *PickupLayer {
-    this := &PickupLayer{}
-        this.MultiPlayerGameLayer = *NewMultiPlayerGameLayer(remoteInfo, BasicGroupFactory_GetInstance().NONE_ARRAY, name, rectangle, viewPosition)
+pickedUpLayerInterfaceFactoryInterface = JavaDesktopDynamic(pickedUpLayerInterfaceFactoryInterface)
+
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+viewPosition = JavaDesktopDynamic(viewPosition)
+
+javaObject := new(PickupLayer)
+ return JavaInit_NewPickupLayer(javaObject, javaObject, name, remoteInfo, total, pickedUpLayerInterfaceFactoryInterface, animationInterface, rectangle, viewPosition) }
+func JavaInit_NewPickupLayer(this *PickupLayer, javaSelf any, name string, remoteInfo *RemoteInfo, total int, pickedUpLayerInterfaceFactoryInterface PickedUpLayerInterfaceFactoryInterface, animationInterface IAnimation, rectangle *Rectangle, viewPosition IViewPositionBase) *PickupLayer {
+pickedUpLayerInterfaceFactoryInterface = JavaDesktopDynamic(pickedUpLayerInterfaceFactoryInterface)
+
+this.javaDesktopSelf = javaSelf
+
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+viewPosition = JavaDesktopDynamic(viewPosition)
+
+    
+        JavaInit_NewMultiPlayerGameLayer(&this.MultiPlayerGameLayer, javaSelf, remoteInfo, BasicGroupFactory_GetInstance().NONE_ARRAY, name, rectangle, viewPosition)
         this.initFields()
-        this.SetCollidableInferface(CollidableAlwaysPickupNeverCollideBehaviorFactory_GetInstance().CreateBehavior())
+        JavaDesktopDynamic[ICollidableCompositeLayer](this).SetCollidableInferface(CollidableAlwaysPickupNeverCollideBehaviorFactory_GetInstance().CreateBehavior())
         this.SetLayerWidth(10)
         this.SetLayerHeight(10)
         this.Init(pickedUpLayerInterfaceFactoryInterface, animationInterface)
@@ -93,18 +112,24 @@ func NewPickupLayer(name string, remoteInfo *RemoteInfo, total int, pickedUpLaye
 
 
 func (this *PickupLayer) Init(pickedUpLayerInterfaceFactoryInterface PickedUpLayerInterfaceFactoryInterface, animationInterface IAnimation) {
+pickedUpLayerInterfaceFactoryInterface = JavaDesktopDynamic(pickedUpLayerInterfaceFactoryInterface)
+
+animationInterface = JavaDesktopDynamic(animationInterface)
+
         this.PickedUpLayerInterfaceFactoryInterface = pickedUpLayerInterfaceFactoryInterface
         this.AnimationInterface = animationInterface
-        this.SetDestroyed(false)
+        JavaDesktopDynamic[IPickupLayer](this).SetDestroyed(false)
 }
 
 
 func (this *PickupLayer) InitXYZ(x int, y int, z int) {
-        this.SetPosition(x, y, z)
+        JavaDesktopDynamic[IAllBinaryLayer](this).SetPosition(x, y, z)
 }
 
 
 func (this *PickupLayer) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var viewPosition IViewPositionBase = this.GetViewPosition(); _ = viewPosition
         var viewX int = viewPosition.GetX(); _ = viewX
         var viewY int = viewPosition.GetY(); _ = viewY
@@ -113,6 +138,8 @@ func (this *PickupLayer) Paint(graphics IGraphics) {
 
 
 func (this *PickupLayer) PaintThreed(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var viewPosition IViewPositionBase = this.GetViewPosition(); _ = viewPosition
         var viewX int = viewPosition.GetX(); _ = viewX
         var viewY int = viewPosition.GetY(); _ = viewY
@@ -126,7 +153,7 @@ func (this *PickupLayer) GetPickedUpLayerInterfaceFactoryInterface() PickedUpLay
 
 
 func (this *PickupLayer) SetPickedUp() {
-        this.SetDestroyed(true)
+        JavaDesktopDynamic[IPickupLayer](this).SetDestroyed(true)
 }
 
 
@@ -154,7 +181,11 @@ func (this *PickupLayer) GetDamage(damageType int) int {
 
 // throws Exception
 func (this *PickupLayer) Set(gl GL) {
+gl = JavaDesktopDynamic(gl)
+
         var openGLSurfaceChangedInterface OpenGLSurfaceChangedInterface = func() OpenGLSurfaceChangedInterface { value := any(this.AnimationInterface); if value == nil { var zero OpenGLSurfaceChangedInterface; return zero }; return value.(OpenGLSurfaceChangedInterface) }(); _ = openGLSurfaceChangedInterface
         openGLSurfaceChangedInterface.Set(gl)
 }
 
+func (this *PickupLayer) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *PickupLayer) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -47,7 +47,7 @@ type FilePathData struct {
     PATH_START string
 }
 
-var FilePathData_Instance *FilePathData = NewFilePathData()
+var FilePathData_Instance *FilePathData 
 
 func (this *FilePathData) initFields() {
     this.SEPARATORCHAR = File_SeparatorChar
@@ -56,12 +56,19 @@ func (this *FilePathData) initFields() {
 
 
 func FilePathData_GetInstance() *FilePathData {
-        return FilePathData_Instance
+FilePathData_EnsureInitialized()
+
+        return (*FilePathData_Instance_Access())
 }
 
 
 func NewFilePathData() *FilePathData {
-    this := &FilePathData{}
+javaObject := new(FilePathData)
+ return JavaInit_NewFilePathData(javaObject, javaObject) }
+func JavaInit_NewFilePathData(this *FilePathData, javaSelf any) *FilePathData {
+FilePathData_EnsureInitialized()
+
+    
     this.initFields()
         if File_SeparatorChar == '\\' {
             this.PATH_START = File_Separator + File_Separator
@@ -69,3 +76,11 @@ func NewFilePathData() *FilePathData {
     return this
 }
 
+
+var FilePathData_classInit JavaClassInit
+func FilePathData_EnsureInitialized() {
+FilePathData_classInit.Ensure(func() {
+FilePathData_Instance = NewFilePathData()
+})
+}
+func FilePathData_Instance_Access() **FilePathData { FilePathData_EnsureInitialized(); return &FilePathData_Instance }

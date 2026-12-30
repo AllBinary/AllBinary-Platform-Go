@@ -45,17 +45,31 @@ type DowngradeSound struct {
     CompositeSound
 }
 
-var DowngradeSound_SoundInterface ISound = NewDowngradeSound()
+var DowngradeSound_SoundInterface ISound 
 
 
 func NewDowngradeSound() *DowngradeSound {
-    this := &DowngradeSound{}
-        this.CompositeSound = *NewCompositeSound("resource:/wav/downgrade.wav")
+javaObject := new(DowngradeSound)
+ return JavaInit_NewDowngradeSound(javaObject, javaObject) }
+func JavaInit_NewDowngradeSound(this *DowngradeSound, javaSelf any) *DowngradeSound {
+DowngradeSound_EnsureInitialized()
+
+    
+        JavaInit_NewCompositeSound(&this.CompositeSound, javaSelf, "resource:/wav/downgrade.wav")
     return this
 }
 
 
 func DowngradeSound_GetInstance() ISound {
-        return DowngradeSound_SoundInterface
+DowngradeSound_EnsureInitialized()
+
+        return (*DowngradeSound_SoundInterface_Access())
 }
 
+var DowngradeSound_classInit JavaClassInit
+func DowngradeSound_EnsureInitialized() {
+DowngradeSound_classInit.Ensure(func() {
+DowngradeSound_SoundInterface = NewDowngradeSound()
+})
+}
+func DowngradeSound_SoundInterface_Access() *ISound { DowngradeSound_EnsureInitialized(); return &DowngradeSound_SoundInterface }

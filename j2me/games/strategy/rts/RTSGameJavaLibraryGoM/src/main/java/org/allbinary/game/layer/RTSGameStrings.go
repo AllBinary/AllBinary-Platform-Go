@@ -61,7 +61,7 @@ type RTSGameStrings struct {
     DRAGGABLE string
 }
 
-var RTSGameStrings_Instance *RTSGameStrings = NewRTSGameStrings()
+var RTSGameStrings_Instance *RTSGameStrings 
 
 func (this *RTSGameStrings) initFields() {
     this.DRAG_TO_SPOT = "Please Drag"
@@ -83,13 +83,27 @@ func (this *RTSGameStrings) initFields() {
 }
 
 func NewRTSGameStrings() *RTSGameStrings {
-    this := &RTSGameStrings{}
+javaObject := new(RTSGameStrings)
+ return JavaInit_NewRTSGameStrings(javaObject, javaObject) }
+func JavaInit_NewRTSGameStrings(this *RTSGameStrings, javaSelf any) *RTSGameStrings {
+RTSGameStrings_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func RTSGameStrings_GetInstance() *RTSGameStrings {
-        return RTSGameStrings_Instance
+RTSGameStrings_EnsureInitialized()
+
+        return (*RTSGameStrings_Instance_Access())
 }
 
+var RTSGameStrings_classInit JavaClassInit
+func RTSGameStrings_EnsureInitialized() {
+RTSGameStrings_classInit.Ensure(func() {
+RTSGameStrings_Instance = NewRTSGameStrings()
+})
+}
+func RTSGameStrings_Instance_Access() **RTSGameStrings { RTSGameStrings_EnsureInitialized(); return &RTSGameStrings_Instance }

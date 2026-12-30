@@ -46,17 +46,32 @@ type ErrorSound struct {
     CompositeSound
 }
 
-var ErrorSound_SoundInterface ISound = NewErrorSound()
+var ErrorSound_SoundInterface ISound 
 
 
 func NewErrorSound() *ErrorSound {
-    this := &ErrorSound{}
-        this.CompositeSound = *NewCompositeSound("resource:/wav/error.wav")
+javaObject := new(ErrorSound)
+ return JavaInit_NewErrorSound(javaObject, javaObject) }
+func JavaInit_NewErrorSound(this *ErrorSound, javaSelf any) *ErrorSound {
+ErrorSound_EnsureInitialized()
+
+    
+        JavaInit_NewCompositeSound(&this.CompositeSound, javaSelf, "resource:/wav/error.wav")
     return this
 }
 
 
 func ErrorSound_GetInstance() ISound {
-        return ErrorSound_SoundInterface
+ErrorSound_EnsureInitialized()
+
+        return (*ErrorSound_SoundInterface_Access())
 }
 
+
+var ErrorSound_classInit JavaClassInit
+func ErrorSound_EnsureInitialized() {
+ErrorSound_classInit.Ensure(func() {
+ErrorSound_SoundInterface = NewErrorSound()
+})
+}
+func ErrorSound_SoundInterface_Access() *ISound { ErrorSound_EnsureInitialized(); return &ErrorSound_SoundInterface }

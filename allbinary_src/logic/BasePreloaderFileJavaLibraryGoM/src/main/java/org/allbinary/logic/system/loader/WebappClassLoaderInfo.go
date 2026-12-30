@@ -45,23 +45,40 @@ var _ = unicode.IsDigit
 type WebappClassLoaderInfo struct {
 }
 
-var WebappClassLoaderInfo_ClassLoader any = NullUtil_GetInstance().NULL_OBJECT
+var WebappClassLoaderInfo_ClassLoader any 
 
 
 func NewWebappClassLoaderInfo() *WebappClassLoaderInfo {
-    this := &WebappClassLoaderInfo{}
+javaObject := new(WebappClassLoaderInfo)
+ return JavaInit_NewWebappClassLoaderInfo(javaObject, javaObject) }
+func JavaInit_NewWebappClassLoaderInfo(this *WebappClassLoaderInfo, javaSelf any) *WebappClassLoaderInfo {
+WebappClassLoaderInfo_EnsureInitialized()
+
+    
     return this
 }
 
 
 // synchronized
 func WebappClassLoaderInfo_SetLoader(classLoader *ClassLoader) {
-        WebappClassLoaderInfo_ClassLoader = classLoader
+WebappClassLoaderInfo_EnsureInitialized()
+
+        (*WebappClassLoaderInfo_ClassLoader_Access()) = classLoader
 }
 
 
 // synchronized
 func WebappClassLoaderInfo_GetLoader() *ClassLoader {
-        return func() *ClassLoader { value := any(WebappClassLoaderInfo_ClassLoader); if value == nil { var zero *ClassLoader; return zero }; return value.(*ClassLoader) }()
+WebappClassLoaderInfo_EnsureInitialized()
+
+        return func() *ClassLoader { value := any((*WebappClassLoaderInfo_ClassLoader_Access())); if value == nil { var zero *ClassLoader; return zero }; return value.(*ClassLoader) }()
 }
 
+
+var WebappClassLoaderInfo_classInit JavaClassInit
+func WebappClassLoaderInfo_EnsureInitialized() {
+WebappClassLoaderInfo_classInit.Ensure(func() {
+WebappClassLoaderInfo_ClassLoader = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func WebappClassLoaderInfo_ClassLoader_Access() *any { WebappClassLoaderInfo_EnsureInitialized(); return &WebappClassLoaderInfo_ClassLoader }

@@ -49,8 +49,11 @@ type SelectableTextItem struct {
 
 
 func NewSelectableTextItem(label string, layout int, altText string, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *SelectableTextItem {
-    this := &SelectableTextItem{}
-        this.ABTextItem = *NewABTextItem(label, layout, altText, backgroundBasicColor, foregroundBasicColor)
+javaObject := new(SelectableTextItem)
+ return JavaInit_NewSelectableTextItem(javaObject, javaObject, label, layout, altText, backgroundBasicColor, foregroundBasicColor) }
+func JavaInit_NewSelectableTextItem(this *SelectableTextItem, javaSelf any, label string, layout int, altText string, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *SelectableTextItem {
+    
+        JavaInit_NewABTextItem(&this.ABTextItem, javaSelf, label, layout, altText, backgroundBasicColor, foregroundBasicColor)
     return this
 }
 
@@ -61,11 +64,13 @@ func (this *SelectableTextItem) IsFocusable() bool {
 
 
 func (this *SelectableTextItem) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
         var stringComponent *ABStringComponent = this.GetLabelStringComponent(); _ = stringComponent
         if stringComponent != nil {
             graphics.SetColor(stringComponent.GetForegroundBasicColor().IntValue())
         }
-        graphics.DrawString(this.GetLabel(), x + 2, y, 0)
+        graphics.DrawString(JavaDesktopDynamic[IFormCustomItem](this).GetLabel(), x + 2, y, 0)
 }
 

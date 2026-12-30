@@ -49,4 +49,3 @@ type IntermissionInterface interface {
     SetListener(enableListener IntermissionEnableListenerInterface)
 }
 
-

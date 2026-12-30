@@ -43,24 +43,33 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type TerrainEventCircularStaticPool struct {
+    LockObject any
     EVENT_POOL *AllBinaryEventCircularPool
 }
 
-var TerrainEventCircularStaticPool_Instance *TerrainEventCircularStaticPool = NewTerrainEventCircularStaticPool()
+var TerrainEventCircularStaticPool_Instance *TerrainEventCircularStaticPool 
 
 func (this *TerrainEventCircularStaticPool) initFields() {
+    this.LockObject = new(struct{})
     this.EVENT_POOL = NewAllBinaryEventCircularPool(20)
 }
 
 func NewTerrainEventCircularStaticPool() *TerrainEventCircularStaticPool {
-    this := &TerrainEventCircularStaticPool{}
+javaObject := new(TerrainEventCircularStaticPool)
+ return JavaInit_NewTerrainEventCircularStaticPool(javaObject, javaObject) }
+func JavaInit_NewTerrainEventCircularStaticPool(this *TerrainEventCircularStaticPool, javaSelf any) *TerrainEventCircularStaticPool {
+TerrainEventCircularStaticPool_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func TerrainEventCircularStaticPool_GetInstance() *TerrainEventCircularStaticPool {
-        return TerrainEventCircularStaticPool_Instance
+TerrainEventCircularStaticPool_EnsureInitialized()
+
+        return (*TerrainEventCircularStaticPool_Instance_Access())
 }
 
 
@@ -70,10 +79,19 @@ func (this *TerrainEventCircularStaticPool) Init() {
 
 
 // throws Exception
-// synchronized
 func (this *TerrainEventCircularStaticPool) GetNext(basicTerrainInfo *BasicTerrainInfo) *TerrainEvent {
-        var trackingEvent *TerrainEvent = func() *TerrainEvent { value := any(this.EVENT_POOL.GetNextInstance()); if value == nil { var zero *TerrainEvent; return zero }; return value.(*TerrainEvent) }(); _ = trackingEvent
-        trackingEvent.SetBasicTerrainInfoForCircularStaticPool(basicTerrainInfo)
-        return trackingEvent
+        { // synchronized (this.LockObject)
+            var trackingEvent *TerrainEvent = func() *TerrainEvent { value := any(this.EVENT_POOL.GetNextInstance()); if value == nil { var zero *TerrainEvent; return zero }; return value.(*TerrainEvent) }(); _ = trackingEvent
+            trackingEvent.SetBasicTerrainInfoForCircularStaticPool(basicTerrainInfo)
+            return trackingEvent
+        }
+    panic("unreachable")
 }
 
+var TerrainEventCircularStaticPool_classInit JavaClassInit
+func TerrainEventCircularStaticPool_EnsureInitialized() {
+TerrainEventCircularStaticPool_classInit.Ensure(func() {
+TerrainEventCircularStaticPool_Instance = NewTerrainEventCircularStaticPool()
+})
+}
+func TerrainEventCircularStaticPool_Instance_Access() **TerrainEventCircularStaticPool { TerrainEventCircularStaticPool_EnsureInitialized(); return &TerrainEventCircularStaticPool_Instance }

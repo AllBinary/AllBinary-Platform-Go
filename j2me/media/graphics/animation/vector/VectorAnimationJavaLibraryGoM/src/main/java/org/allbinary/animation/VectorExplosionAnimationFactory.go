@@ -59,7 +59,14 @@ func (this *VectorExplosionAnimationFactory) initFields() {
 
 
 func NewVectorExplosionAnimationFactory(basicColor *BasicColor, animationBehaviorFactory IAnimationBehaviorFactory) *VectorExplosionAnimationFactory {
-    this := &VectorExplosionAnimationFactory{}
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+javaObject := new(VectorExplosionAnimationFactory)
+ return JavaInit_NewVectorExplosionAnimationFactory(javaObject, javaObject, basicColor, animationBehaviorFactory) }
+func JavaInit_NewVectorExplosionAnimationFactory(this *VectorExplosionAnimationFactory, javaSelf any, basicColor *BasicColor, animationBehaviorFactory IAnimationBehaviorFactory) *VectorExplosionAnimationFactory {
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+    
     this.initFields()
         this.AnimationBehaviorFactory = animationBehaviorFactory
         this.SetBasicColorP(basicColor)
@@ -69,6 +76,8 @@ func NewVectorExplosionAnimationFactory(basicColor *BasicColor, animationBehavio
 
 // throws Exception
 func (this *VectorExplosionAnimationFactory) GetInstanceAnimation(animationInterface IAnimation) IAnimation {
+animationInterface = JavaDesktopDynamic(animationInterface)
+
         var vectorRotationAnimationInterface VectorAnimationInterface = func() VectorAnimationInterface { value := any(animationInterface); if value == nil { var zero VectorAnimationInterface; return zero }; return value.(VectorAnimationInterface) }(); _ = vectorRotationAnimationInterface
         var frame int = vectorRotationAnimationInterface.GetFrame(); _ = frame
         var framePoints [][]int = vectorRotationAnimationInterface.GetPoints(frame); _ = framePoints
@@ -85,4 +94,3 @@ func (this *VectorExplosionAnimationFactory) SetBasicColorP(basicColor *BasicCol
 func (this *VectorExplosionAnimationFactory) GetBasicColorP() *BasicColor {
         return this.BasicColor
 }
-

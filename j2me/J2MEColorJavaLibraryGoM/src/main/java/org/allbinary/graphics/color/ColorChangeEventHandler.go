@@ -46,18 +46,33 @@ type ColorChangeEventHandler struct {
     BasicEventHandler
 }
 
-var ColorChangeEventHandler_EventHandler *ColorChangeEventHandler = NewColorChangeEventHandler()
+var ColorChangeEventHandler_EventHandler *ColorChangeEventHandler 
 
 
 func NewColorChangeEventHandler() *ColorChangeEventHandler {
-    this := &ColorChangeEventHandler{}
-    this.BasicEventHandler = *NewBasicEventHandler()
+javaObject := new(ColorChangeEventHandler)
+ return JavaInit_NewColorChangeEventHandler(javaObject, javaObject) }
+func JavaInit_NewColorChangeEventHandler(this *ColorChangeEventHandler, javaSelf any) *ColorChangeEventHandler {
+ColorChangeEventHandler_EnsureInitialized()
+
+    
+    JavaInit_NewBasicEventHandler(&this.BasicEventHandler, javaSelf)
     return this
 }
 
 
 // synchronized
 func ColorChangeEventHandler_GetInstance() *ColorChangeEventHandler {
-        return ColorChangeEventHandler_EventHandler
+ColorChangeEventHandler_EnsureInitialized()
+
+        return (*ColorChangeEventHandler_EventHandler_Access())
 }
 
+
+var ColorChangeEventHandler_classInit JavaClassInit
+func ColorChangeEventHandler_EnsureInitialized() {
+ColorChangeEventHandler_classInit.Ensure(func() {
+ColorChangeEventHandler_EventHandler = NewColorChangeEventHandler()
+})
+}
+func ColorChangeEventHandler_EventHandler_Access() **ColorChangeEventHandler { ColorChangeEventHandler_EnsureInitialized(); return &ColorChangeEventHandler_EventHandler }

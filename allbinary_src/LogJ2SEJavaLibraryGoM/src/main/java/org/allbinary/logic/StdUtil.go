@@ -49,7 +49,7 @@ type StdUtil struct {
     NULL_MAP *ABHashMap[any, any]
 }
 
-var StdUtil_Instance *StdUtil = NewStdUtil()
+var StdUtil_Instance *StdUtil 
 
 func (this *StdUtil) initFields() {
     this.EMPTY_VECTOR = this.CreateVector()
@@ -58,14 +58,21 @@ func (this *StdUtil) initFields() {
 }
 
 func NewStdUtil() *StdUtil {
-    this := &StdUtil{}
+javaObject := new(StdUtil)
+ return JavaInit_NewStdUtil(javaObject, javaObject) }
+func JavaInit_NewStdUtil(this *StdUtil, javaSelf any) *StdUtil {
+StdUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func StdUtil_GetInstance() *StdUtil {
-        return StdUtil_Instance
+StdUtil_EnsureInitialized()
+
+        return (*StdUtil_Instance_Access())
 }
 
 
@@ -88,3 +95,10 @@ func (this *StdUtil) CreateHashMap() *ABHashMap[any, any] {
         return NewABHashMap[any, any]()
 }
 
+var StdUtil_classInit JavaClassInit
+func StdUtil_EnsureInitialized() {
+StdUtil_classInit.Ensure(func() {
+StdUtil_Instance = NewStdUtil()
+})
+}
+func StdUtil_Instance_Access() **StdUtil { StdUtil_EnsureInitialized(); return &StdUtil_Instance }

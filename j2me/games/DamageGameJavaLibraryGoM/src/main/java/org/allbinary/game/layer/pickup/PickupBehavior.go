@@ -50,7 +50,7 @@ type PickupBehavior struct {
 
 // Implements PickupBehaviorInterface
 
-var PickupBehavior_NULL_PICKUP_BEHAVIOR any = NullUtil_GetInstance().NULL_OBJECT
+var PickupBehavior_NULL_PICKUP_BEHAVIOR any 
 
 func (this *PickupBehavior) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -60,15 +60,26 @@ func (this *PickupBehavior) initFields() {
 
 
 func PickupBehavior_GetNullInstance() *PickupBehavior {
-        if PickupBehavior_NULL_PICKUP_BEHAVIOR == NullUtil_GetInstance().NULL_OBJECT {
-            PickupBehavior_NULL_PICKUP_BEHAVIOR = NewPickupBehavior(CollidableCompositeLayer_GetNullInstance(), 0)
+PickupBehavior_EnsureInitialized()
+
+        if (*PickupBehavior_NULL_PICKUP_BEHAVIOR_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*PickupBehavior_NULL_PICKUP_BEHAVIOR_Access()) = NewPickupBehavior(CollidableCompositeLayer_GetNullInstance(), 0)
         }
-        return func() *PickupBehavior { value := any(PickupBehavior_NULL_PICKUP_BEHAVIOR); if value == nil { var zero *PickupBehavior; return zero }; return value.(*PickupBehavior) }()
+        return func() *PickupBehavior { value := any((*PickupBehavior_NULL_PICKUP_BEHAVIOR_Access())); if value == nil { var zero *PickupBehavior; return zero }; return value.(*PickupBehavior) }()
 }
 
 
 func NewPickupBehavior(ownerLayerInterface ICollidableCompositeLayer, countedIndex int) *PickupBehavior {
-    this := &PickupBehavior{}
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+javaObject := new(PickupBehavior)
+ return JavaInit_NewPickupBehavior(javaObject, javaObject, ownerLayerInterface, countedIndex) }
+func JavaInit_NewPickupBehavior(this *PickupBehavior, javaSelf any, ownerLayerInterface ICollidableCompositeLayer, countedIndex int) *PickupBehavior {
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+PickupBehavior_EnsureInitialized()
+
+    
     this.initFields()
         this.OwnerLayerInterface = ownerLayerInterface
         this.CountedIndex = countedIndex
@@ -77,6 +88,8 @@ func NewPickupBehavior(ownerLayerInterface ICollidableCompositeLayer, countedInd
 
 
 func (this *PickupBehavior) DoPickup(pickupProcessorInterface PickupProcessorInterface) {
+pickupProcessorInterface = JavaDesktopDynamic(pickupProcessorInterface)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -98,6 +111,8 @@ func (this *PickupBehavior) DoPickup(pickupProcessorInterface PickupProcessorInt
 
 
 func (this *PickupBehavior) DoPickupLayer(pickupLayerInterface PickedUpLayerInterface) {
+pickupLayerInterface = JavaDesktopDynamic(pickupLayerInterface)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -129,12 +144,16 @@ func (this *PickupBehavior) DoPickupLayer(pickupLayerInterface PickedUpLayerInte
 
 
 func (this *PickupBehavior) Add(countedPickedUpLayerInterfaceFactoryInterface CountedPickedUpLayerInterfaceFactoryInterface) {
+countedPickedUpLayerInterfaceFactoryInterface = JavaDesktopDynamic(countedPickedUpLayerInterfaceFactoryInterface)
+
         var partIndex int = countedPickedUpLayerInterfaceFactoryInterface.GetId() + this.CountedIndex; _ = partIndex
         this.AddAt(countedPickedUpLayerInterfaceFactoryInterface, partIndex)
 }
 
 
 func (this *PickupBehavior) AddAt(countedPickedUpLayerInterfaceFactoryInterface CountedPickedUpLayerInterfaceFactoryInterface, partIndex int) {
+countedPickedUpLayerInterfaceFactoryInterface = JavaDesktopDynamic(countedPickedUpLayerInterfaceFactoryInterface)
+
         var collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer = func() ICollidableDestroyableDamageableLayer { value := any(this.OwnerLayerInterface); if value == nil { var zero ICollidableDestroyableDamageableLayer; return zero }; return value.(ICollidableDestroyableDamageableLayer) }(); _ = collidableDestroyableDamageableLayer
         var countedLayerInterfaceFactory *CountedLayerInterfaceFactoryPart = func() *CountedLayerInterfaceFactoryPart { value := any(collidableDestroyableDamageableLayer.GetPartInterfaceArray()[partIndex]); if value == nil { var zero *CountedLayerInterfaceFactoryPart; return zero }; return value.(*CountedLayerInterfaceFactoryPart) }(); _ = countedLayerInterfaceFactory
         countedLayerInterfaceFactory.SetTotal(countedLayerInterfaceFactory.GetTotal() + countedPickedUpLayerInterfaceFactoryInterface.GetTotal())
@@ -158,7 +177,7 @@ func (this *PickupBehavior) GetFirstAvailableCountedLayerInterfaceFactory(picked
                 }
             }
         }
-        return CountedLayerInterfaceFactoryPart_NULL_COUNTED_LAYER_INTERFACE_FACTORY
+        return (*CountedLayerInterfaceFactoryPart_NULL_COUNTED_LAYER_INTERFACE_FACTORY_Access())
 }
 
 
@@ -172,14 +191,14 @@ func (this *PickupBehavior) GetCountedLayerInterfaceFactoryForSlot(slotIndex int
         for index := int(this.CountedIndex); index < size; index++ {
             nextCountedLayerInterfaceFactory = func() *CountedLayerInterfaceFactoryPart { value := any(collidableDestroyableDamageableLayer.GetPartInterfaceArray()[index]); if value == nil { var zero *CountedLayerInterfaceFactoryPart; return zero }; return value.(*CountedLayerInterfaceFactoryPart) }()
             if nextCountedLayerInterfaceFactory.GetTotal() > 0 {
-                if currentSlot == slotIndex {
+                if (int32(currentSlot) == int32(slotIndex)) {
                     return nextCountedLayerInterfaceFactory
                 } else {
                     currentSlot++
                 }
             }
         }
-        return CountedLayerInterfaceFactoryPart_NULL_COUNTED_LAYER_INTERFACE_FACTORY
+        return (*CountedLayerInterfaceFactoryPart_NULL_COUNTED_LAYER_INTERFACE_FACTORY_Access())
 }
 
 
@@ -187,3 +206,10 @@ func (this *PickupBehavior) GetCountedIndex() int {
         return this.CountedIndex
 }
 
+var PickupBehavior_classInit JavaClassInit
+func PickupBehavior_EnsureInitialized() {
+PickupBehavior_classInit.Ensure(func() {
+PickupBehavior_NULL_PICKUP_BEHAVIOR = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func PickupBehavior_NULL_PICKUP_BEHAVIOR_Access() *any { PickupBehavior_EnsureInitialized(); return &PickupBehavior_NULL_PICKUP_BEHAVIOR }

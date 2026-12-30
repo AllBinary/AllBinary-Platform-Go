@@ -46,20 +46,34 @@ type PathData struct {
     OFFSET int
 }
 
-var PathData_Instance *PathData = NewPathData()
+var PathData_Instance *PathData 
 
 func (this *PathData) initFields() {
     this.OFFSET = 400
 }
 
 func NewPathData() *PathData {
-    this := &PathData{}
+javaObject := new(PathData)
+ return JavaInit_NewPathData(javaObject, javaObject) }
+func JavaInit_NewPathData(this *PathData, javaSelf any) *PathData {
+PathData_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func PathData_GetInstance() *PathData {
-        return PathData_Instance
+PathData_EnsureInitialized()
+
+        return (*PathData_Instance_Access())
 }
 
+var PathData_classInit JavaClassInit
+func PathData_EnsureInitialized() {
+PathData_classInit.Ensure(func() {
+PathData_Instance = NewPathData()
+})
+}
+func PathData_Instance_Access() **PathData { PathData_EnsureInitialized(); return &PathData_Instance }

@@ -47,28 +47,37 @@ type OpenGLImageSpecificFactory struct {
     Updating bool
 }
 
-var OpenGLImageSpecificFactory_Instance *OpenGLImageSpecificFactory = NewOpenGLImageSpecificFactory()
+var OpenGLImageSpecificFactory_Instance *OpenGLImageSpecificFactory 
 
 func (this *OpenGLImageSpecificFactory) initFields() {
-    this.ImageFactory = OpenGLImageFactory_NULL_OPENGL_IMAGE_FACTORY
+    this.ImageFactory = (*OpenGLImageFactory_NULL_OPENGL_IMAGE_FACTORY_Access())
     this.Updating = false
 }
 
 func NewOpenGLImageSpecificFactory() *OpenGLImageSpecificFactory {
-    this := &OpenGLImageSpecificFactory{}
+javaObject := new(OpenGLImageSpecificFactory)
+ return JavaInit_NewOpenGLImageSpecificFactory(javaObject, javaObject) }
+func JavaInit_NewOpenGLImageSpecificFactory(this *OpenGLImageSpecificFactory, javaSelf any) *OpenGLImageSpecificFactory {
+OpenGLImageSpecificFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func OpenGLImageSpecificFactory_GetInstance() *OpenGLImageSpecificFactory {
-        return OpenGLImageSpecificFactory_Instance
+OpenGLImageSpecificFactory_EnsureInitialized()
+
+        return (*OpenGLImageSpecificFactory_Instance_Access())
 }
 
 
 func (this *OpenGLImageSpecificFactory) SetImageFactory(imageFactory IOpenGLImageFactory) {
+imageFactory = JavaDesktopDynamic(imageFactory)
+
         this.ImageFactory = imageFactory
-        PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append("Selected Image Factory: ").Append(StringUtil_GetInstance().ToString(this.ImageFactory))), this, "setImageFactory")
+        PreLogUtil_Put(JavaDesktopString(NewStringMaker().Append("Selected Image Factory: ").Append(StringUtil_GetInstance().ToString(this.ImageFactory))), this, "setImageFactory")
 }
 
 
@@ -76,3 +85,11 @@ func (this *OpenGLImageSpecificFactory) GetImageFactory() IOpenGLImageFactory {
         return this.ImageFactory
 }
 
+
+var OpenGLImageSpecificFactory_classInit JavaClassInit
+func OpenGLImageSpecificFactory_EnsureInitialized() {
+OpenGLImageSpecificFactory_classInit.Ensure(func() {
+OpenGLImageSpecificFactory_Instance = NewOpenGLImageSpecificFactory()
+})
+}
+func OpenGLImageSpecificFactory_Instance_Access() **OpenGLImageSpecificFactory { OpenGLImageSpecificFactory_EnsureInitialized(); return &OpenGLImageSpecificFactory_Instance }

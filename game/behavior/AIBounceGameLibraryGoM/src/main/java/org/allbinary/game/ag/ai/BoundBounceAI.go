@@ -60,8 +60,27 @@ func (this *BoundBounceAI) initFields() {
 
 
 func NewBoundBounceAI(ownerLayerInterface IAllBinaryLayer, gameInput IGameInput, layerBounds ILayerBounds, boundsVisitorInterface BoundsVisitorInterface) *BoundBounceAI {
-    this := &BoundBounceAI{}
-        this.BasicAI = *NewBasicAI(ownerLayerInterface, gameInput)
+boundsVisitorInterface = JavaDesktopDynamic(boundsVisitorInterface)
+
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+layerBounds = JavaDesktopDynamic(layerBounds)
+
+javaObject := new(BoundBounceAI)
+ return JavaInit_NewBoundBounceAI(javaObject, javaObject, ownerLayerInterface, gameInput, layerBounds, boundsVisitorInterface) }
+func JavaInit_NewBoundBounceAI(this *BoundBounceAI, javaSelf any, ownerLayerInterface IAllBinaryLayer, gameInput IGameInput, layerBounds ILayerBounds, boundsVisitorInterface BoundsVisitorInterface) *BoundBounceAI {
+boundsVisitorInterface = JavaDesktopDynamic(boundsVisitorInterface)
+
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+layerBounds = JavaDesktopDynamic(layerBounds)
+
+    
+        JavaInit_NewBasicAI(&this.BasicAI, javaSelf, ownerLayerInterface, gameInput)
         this.initFields()
         this.LayerBounds = layerBounds
         this.BoundsVisitorInterface = boundsVisitorInterface
@@ -70,6 +89,8 @@ func NewBoundBounceAI(ownerLayerInterface IAllBinaryLayer, gameInput IGameInput,
 
 
 func (this *BoundBounceAI) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var rectange *Rectangle = this.LayerBounds.GetRectangleP(); _ = rectange
         graphics.DrawRect(rectange.GetPoint().GetX(), rectange.GetPoint().GetY(), rectange.GetWidth(), rectange.GetHeight())
 }
@@ -77,6 +98,7 @@ func (this *BoundBounceAI) Paint(graphics IGraphics) {
 
 // throws Exception
 func (this *BoundBounceAI) ProcessAI(allBinaryLayerManager IAllBinaryLayerManager) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
         this.LayerBounds.Visit(this.BoundsVisitorInterface)
 }
-

@@ -74,8 +74,19 @@ func (this *RTSLayerCostAnimation) initFields() {
 
 
 func NewRTSLayerCostAnimation(image IImage, layerInterfaceFactoryInterface CostLayerInterfaceFactoryInterface) *RTSLayerCostAnimation {
-    this := &RTSLayerCostAnimation{}
-    this.Animation = *NewAnimation()
+layerInterfaceFactoryInterface = JavaDesktopDynamic(layerInterfaceFactoryInterface)
+
+image = JavaDesktopDynamic(image)
+
+javaObject := new(RTSLayerCostAnimation)
+ return JavaInit_NewRTSLayerCostAnimation(javaObject, javaObject, image, layerInterfaceFactoryInterface) }
+func JavaInit_NewRTSLayerCostAnimation(this *RTSLayerCostAnimation, javaSelf any, image IImage, layerInterfaceFactoryInterface CostLayerInterfaceFactoryInterface) *RTSLayerCostAnimation {
+layerInterfaceFactoryInterface = JavaDesktopDynamic(layerInterfaceFactoryInterface)
+
+image = JavaDesktopDynamic(image)
+
+    
+    JavaInit_NewAnimation(&this.Animation, javaSelf)
     this.initFields()
         this.Image = image
         this.LayerInterfaceFactoryInterface = layerInterfaceFactoryInterface
@@ -85,6 +96,8 @@ func NewRTSLayerCostAnimation(image IImage, layerInterfaceFactoryInterface CostL
 
 
 func (this *RTSLayerCostAnimation) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var font IFont = graphics.GetFont(); _ = font
         this.FontHeight = font.GetHeight()
         this.AdjustedCostX = font.StringWidth(this.DOLLAR)
@@ -93,11 +106,15 @@ func (this *RTSLayerCostAnimation) UpdateMeasurement(graphics IGraphics) {
 
 
 func (this *RTSLayerCostAnimation) OnEvent(event IAllBinaryEventObject) {
+event = JavaDesktopDynamic(event)
+
         ForcedLogUtil_Log(EventStrings_GetInstance().PERFORMANCE_MESSAGE, this)
 }
 
 
 func (this *RTSLayerCostAnimation) OnTechEvent(event IAllBinaryEventObject) {
+event = JavaDesktopDynamic(event)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -124,6 +141,8 @@ func (this *RTSLayerCostAnimation) Update() {
 
 
 func (this *RTSLayerCostAnimation) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
         this.Animation.PaintXY(graphics, x, y)
         var adjustedCostY int = this.Image.GetHeight() - this.FontHeight; _ = adjustedCostY
@@ -131,4 +150,3 @@ func (this *RTSLayerCostAnimation) PaintXY(graphics IGraphics, x int, y int) {
         graphics.DrawString(this.DOLLAR, xa, y + adjustedCostY, 0)
         graphics.DrawChars(this.CostString, 0, this.Len, x + this.AdjustedCostX, y + adjustedCostY, 0)
 }
-

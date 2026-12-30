@@ -51,7 +51,7 @@ type WeaponProperties struct {
     ZERO int16
 }
 
-var WeaponProperties_NULL_WEAPON_PROPERTIES *WeaponProperties = NewWeaponProperties(0, 0, 0, 0, int16(Java_Int(0)))
+var WeaponProperties_NULL_WEAPON_PROPERTIES *WeaponProperties 
 var WeaponProperties_MessageSent bool = false
 var WeaponProperties_DAMAGE string = "Damage: "
 var WeaponProperties_RANGE string = "Range: "
@@ -60,20 +60,25 @@ var WeaponProperties_RELOAD string = "Reload: "
 func (this *WeaponProperties) initFields() {
     
     
-    this.Speed = BasicDecimal_ZERO_BIGDECIMAL
+    this.Speed = (*BasicDecimal_ZERO_BIGDECIMAL_Access())
     this.MAX = 10240
     this.ZERO = 0
 }
 
 
 func NewWeaponProperties(reloadTime int64, targetingTime int64, speed int64, damage int, dissipation int16) *WeaponProperties {
-    this := &WeaponProperties{}
-    this.SimpleWeaponProperties = *NewSimpleWeaponProperties()
+javaObject := new(WeaponProperties)
+ return JavaInit_NewWeaponProperties(javaObject, javaObject, reloadTime, targetingTime, speed, damage, dissipation) }
+func JavaInit_NewWeaponProperties(this *WeaponProperties, javaSelf any, reloadTime int64, targetingTime int64, speed int64, damage int, dissipation int16) *WeaponProperties {
+WeaponProperties_EnsureInitialized()
+
+    
+    JavaInit_NewSimpleWeaponProperties(&this.SimpleWeaponProperties, javaSelf)
     this.initFields()
         if speed < this.MAX && speed != 0 && !WeaponProperties_MessageSent {
             var MESSAGE string = "Danger Danger Danger: Speed probably to slow if using 1 degree calculations as velocity for a single axis could be below 1024: "; _ = MESSAGE
             var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-            PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append(MESSAGE).Appendlong(speed)), this, commonStrings.CONSTRUCTOR)
+            PreLogUtil_Put(JavaDesktopString(NewStringMaker().Append(MESSAGE).Appendlong(speed)), this, commonStrings.CONSTRUCTOR)
             WeaponProperties_MessageSent = true
         }
         this.SetReloadTime(reloadTime)
@@ -130,11 +135,11 @@ func (this *WeaponProperties) ToStringArray() []string {
         var index int = 0; _ = index
         var stringArray []string = make([]string, 3); _ = stringArray
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-        stringArray[Java_PostIncrement(&index)] = fmt.Sprint(stringBuffer.Append(WeaponProperties_DAMAGE).Appendint(this.GetDamage()))
+        stringArray[Java_PostIncrement(&index)] = JavaDesktopString(stringBuffer.Append(WeaponProperties_DAMAGE).Appendint(this.GetDamage()))
         stringBuffer.Delete(0, stringBuffer.Length())
-        stringArray[Java_PostIncrement(&index)] = fmt.Sprint(stringBuffer.Append(WeaponProperties_RANGE).Appendint(this.GetRange()))
+        stringArray[Java_PostIncrement(&index)] = JavaDesktopString(stringBuffer.Append(WeaponProperties_RANGE).Appendint(this.GetRange()))
         stringBuffer.Delete(0, stringBuffer.Length())
-        stringArray[Java_PostIncrement(&index)] = fmt.Sprint(stringBuffer.Append(WeaponProperties_RELOAD).Appendlong(this.GetReloadTime()))
+        stringArray[Java_PostIncrement(&index)] = JavaDesktopString(stringBuffer.Append(WeaponProperties_RELOAD).Appendlong(this.GetReloadTime()))
         return stringArray
 }
 
@@ -146,10 +151,17 @@ func (this *WeaponProperties) ToString() string {
         stringBuffer.Append(WeaponProperties_RANGE).Appendint(this.GetRange())
         stringBuffer.Append(CommonSeps_GetInstance().SPACE)
         stringBuffer.Append(WeaponProperties_RELOAD).Appendlong(this.GetReloadTime())
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *WeaponProperties) String() string {
     return this.ToString()
 }
 
+var WeaponProperties_classInit JavaClassInit
+func WeaponProperties_EnsureInitialized() {
+WeaponProperties_classInit.Ensure(func() {
+WeaponProperties_NULL_WEAPON_PROPERTIES = NewWeaponProperties(0, 0, 0, 0, int16(Java_Int(0)))
+})
+}
+func WeaponProperties_NULL_WEAPON_PROPERTIES_Access() **WeaponProperties { WeaponProperties_EnsureInitialized(); return &WeaponProperties_NULL_WEAPON_PROPERTIES }

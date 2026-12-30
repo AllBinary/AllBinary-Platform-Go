@@ -47,7 +47,7 @@ type DamageUtil struct {
     COLLIDE string
 }
 
-var DamageUtil_Instance *DamageUtil = NewDamageUtil()
+var DamageUtil_Instance *DamageUtil 
 
 func (this *DamageUtil) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -56,12 +56,19 @@ func (this *DamageUtil) initFields() {
 
 
 func DamageUtil_GetInstance() *DamageUtil {
-        return DamageUtil_Instance
+DamageUtil_EnsureInitialized()
+
+        return (*DamageUtil_Instance_Access())
 }
 
 
 func NewDamageUtil() *DamageUtil {
-    this := &DamageUtil{}
+javaObject := new(DamageUtil)
+ return JavaInit_NewDamageUtil(javaObject, javaObject) }
+func JavaInit_NewDamageUtil(this *DamageUtil, javaSelf any) *DamageUtil {
+DamageUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -69,23 +76,38 @@ func NewDamageUtil() *DamageUtil {
 
 // throws Exception
 func (this *DamageUtil) Process(damageableInterface DamageableInterface, damageableInterface2 DamageableInterface) {
+damageableInterface = JavaDesktopDynamic(damageableInterface)
+
+damageableInterface2 = JavaDesktopDynamic(damageableInterface2)
+
         damageableInterface.Damage(damageableInterface2.GetDamage(0), 0)
 }
 
 
 // throws Exception
 func (this *DamageUtil) DebugDamage(collidableInterfaceCompositeInterface1 ICollidableCompositeLayer, collidableInterfaceCompositeInterface ICollidableCompositeLayer) {
+collidableInterfaceCompositeInterface1 = JavaDesktopDynamic(collidableInterfaceCompositeInterface1)
+
+collidableInterfaceCompositeInterface = JavaDesktopDynamic(collidableInterfaceCompositeInterface)
+
         var collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer = func() ICollidableDestroyableDamageableLayer { value := any(collidableInterfaceCompositeInterface); if value == nil { var zero ICollidableDestroyableDamageableLayer; return zero }; return value.(ICollidableDestroyableDamageableLayer) }(); _ = collidableDestroyableDamageableLayer
         var damage int = collidableDestroyableDamageableLayer.GetDamage(0); _ = damage
         if damage > 20000 {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             stringBuffer.Append("Collision ")
-            stringBuffer.Append(fmt.Sprint(collidableInterfaceCompositeInterface1))
+            stringBuffer.Append(JavaDesktopString(collidableInterfaceCompositeInterface1))
             stringBuffer.Append(" with: ")
-            stringBuffer.Append(fmt.Sprint(collidableInterfaceCompositeInterface))
+            stringBuffer.Append(JavaDesktopString(collidableInterfaceCompositeInterface))
             stringBuffer.Append(" damage: ")
             stringBuffer.Appendint(damage)
-            this.LogUtil.PutF(fmt.Sprint(stringBuffer), collidableInterfaceCompositeInterface1, this.COLLIDE)
+            this.LogUtil.PutF(JavaDesktopString(stringBuffer), collidableInterfaceCompositeInterface1, this.COLLIDE)
         }
 }
 
+var DamageUtil_classInit JavaClassInit
+func DamageUtil_EnsureInitialized() {
+DamageUtil_classInit.Ensure(func() {
+DamageUtil_Instance = NewDamageUtil()
+})
+}
+func DamageUtil_Instance_Access() **DamageUtil { DamageUtil_EnsureInitialized(); return &DamageUtil_Instance }

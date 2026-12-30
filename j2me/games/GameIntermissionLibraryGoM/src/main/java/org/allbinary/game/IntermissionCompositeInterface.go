@@ -47,4 +47,3 @@ type IntermissionCompositeInterface interface {
     GetEndLevelIntermissionInterface() IntermissionInterface
 }
 
-

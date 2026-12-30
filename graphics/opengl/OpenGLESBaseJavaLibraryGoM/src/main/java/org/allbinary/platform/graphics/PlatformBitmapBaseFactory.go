@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type PlatformBitmapBaseFactory struct {
+javaDesktopSelf any
+
 }
 
 // The Java class PlatformBitmapBaseFactory has subclasses so its variables are this interface
@@ -55,15 +57,35 @@ func (this *PlatformBitmapBaseFactory) PlatformBitmapBaseFactory_() *PlatformBit
     return this
 }
 
-var PlatformBitmapBaseFactory_NULL_PLATFORM_BITMAP_BASE_FACTORY IPlatformBitmapBaseFactory = NewPlatformBitmapBaseFactory()
+var PlatformBitmapBaseFactory_NULL_PLATFORM_BITMAP_BASE_FACTORY IPlatformBitmapBaseFactory 
 
 func NewPlatformBitmapBaseFactory() *PlatformBitmapBaseFactory {
-    this := &PlatformBitmapBaseFactory{}
+javaObject := new(PlatformBitmapBaseFactory)
+ return JavaInit_NewPlatformBitmapBaseFactory(javaObject, javaObject) }
+func JavaInit_NewPlatformBitmapBaseFactory(this *PlatformBitmapBaseFactory, javaSelf any) *PlatformBitmapBaseFactory {
+this.javaDesktopSelf = javaSelf
+
+PlatformBitmapBaseFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func (this *PlatformBitmapBaseFactory) CreateBitmap(image IImage) IPlatformBitmapBase {
-        return PlatformBitmapBase_NULL_PLATFORM_BITMAP_BASE
+image = JavaDesktopDynamic(image)
+
+        return (*PlatformBitmapBase_NULL_PLATFORM_BITMAP_BASE_Access())
 }
 
+
+var PlatformBitmapBaseFactory_classInit JavaClassInit
+func PlatformBitmapBaseFactory_EnsureInitialized() {
+PlatformBitmapBaseFactory_classInit.Ensure(func() {
+PlatformBitmapBaseFactory_NULL_PLATFORM_BITMAP_BASE_FACTORY = NewPlatformBitmapBaseFactory()
+})
+}
+func PlatformBitmapBaseFactory_NULL_PLATFORM_BITMAP_BASE_FACTORY_Access() *IPlatformBitmapBaseFactory { PlatformBitmapBaseFactory_EnsureInitialized(); return &PlatformBitmapBaseFactory_NULL_PLATFORM_BITMAP_BASE_FACTORY }
+
+func (this *PlatformBitmapBaseFactory) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *PlatformBitmapBaseFactory) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -63,4 +63,3 @@ type GameCanvasRunnableInterface interface {
     GetType() int
 }
 
-

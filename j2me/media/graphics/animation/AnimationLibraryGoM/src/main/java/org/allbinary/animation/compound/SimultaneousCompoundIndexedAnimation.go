@@ -54,8 +54,15 @@ func (this *SimultaneousCompoundIndexedAnimation) initFields() {
 
 
 func NewSimultaneousCompoundIndexedAnimation(animationInterfaceArray []IAnimation, animationBehavior IAnimationBehavior) *SimultaneousCompoundIndexedAnimation {
-    this := &SimultaneousCompoundIndexedAnimation{}
-        this.IndexedAnimation = *NewIndexedAnimation(animationBehavior)
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(SimultaneousCompoundIndexedAnimation)
+ return JavaInit_NewSimultaneousCompoundIndexedAnimation(javaObject, javaObject, animationInterfaceArray, animationBehavior) }
+func JavaInit_NewSimultaneousCompoundIndexedAnimation(this *SimultaneousCompoundIndexedAnimation, javaSelf any, animationInterfaceArray []IAnimation, animationBehavior IAnimationBehavior) *SimultaneousCompoundIndexedAnimation {
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewIndexedAnimation(&this.IndexedAnimation, javaSelf, animationBehavior)
         this.initFields()
         this.AnimationInterfaceArray = animationInterfaceArray
     return this
@@ -110,6 +117,8 @@ func (this *SimultaneousCompoundIndexedAnimation) NextFrame() {
 
 
 func (this *SimultaneousCompoundIndexedAnimation) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         var size int = len(this.AnimationInterfaceArray); _ = size
         for index := int(0); index < size; index++ {
             this.AnimationInterfaceArray[index].PaintXY(graphics, x, y)
@@ -118,6 +127,8 @@ func (this *SimultaneousCompoundIndexedAnimation) PaintXY(graphics IGraphics, x 
 
 
 func (this *SimultaneousCompoundIndexedAnimation) PaintThreedXYZ(graphics IGraphics, x int, y int, z int) {
+graphics = JavaDesktopDynamic(graphics)
+
         var size int = len(this.AnimationInterfaceArray); _ = size
         for index := int(0); index < size; index++ {
             this.AnimationInterfaceArray[index].PaintThreedXYZ(graphics, x, y, z)

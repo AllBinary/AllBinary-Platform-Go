@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type Scoreable struct {
+javaDesktopSelf any
+
     Points int
 }
 
@@ -61,7 +63,7 @@ func (this *Scoreable) Scoreable_() *Scoreable {
     return this
 }
 
-var Scoreable_ID int = SmallIntegerSingletonFactory_GetInstance().GetAt(3)
+var Scoreable_ID int 
 
 func (this *Scoreable) initFields() {
     
@@ -69,7 +71,14 @@ func (this *Scoreable) initFields() {
 
 
 func NewScoreable(points int) *Scoreable {
-    this := &Scoreable{}
+javaObject := new(Scoreable)
+ return JavaInit_NewScoreable(javaObject, javaObject, points) }
+func JavaInit_NewScoreable(this *Scoreable, javaSelf any, points int) *Scoreable {
+this.javaDesktopSelf = javaSelf
+
+Scoreable_EnsureInitialized()
+
+    
     this.initFields()
         this.Points = points
     return this
@@ -95,3 +104,13 @@ func (this *Scoreable) GetPoints() int {
         return this.Points
 }
 
+var Scoreable_classInit JavaClassInit
+func Scoreable_EnsureInitialized() {
+Scoreable_classInit.Ensure(func() {
+Scoreable_ID = SmallIntegerSingletonFactory_GetInstance().GetAt(3)
+})
+}
+func Scoreable_ID_Access() *int { Scoreable_EnsureInitialized(); return &Scoreable_ID }
+
+func (this *Scoreable) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *Scoreable) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

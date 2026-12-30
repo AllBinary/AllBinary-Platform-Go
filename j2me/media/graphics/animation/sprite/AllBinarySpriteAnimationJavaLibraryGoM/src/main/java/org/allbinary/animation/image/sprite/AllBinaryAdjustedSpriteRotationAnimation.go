@@ -56,8 +56,23 @@ func (this *AllBinaryAdjustedSpriteRotationAnimation) initFields() {
 
 
 func NewAllBinaryAdjustedSpriteRotationAnimation(sprite ISprite, image IImage, dx int, dy int, animationBehavior IAnimationBehavior) *AllBinaryAdjustedSpriteRotationAnimation {
-    this := &AllBinaryAdjustedSpriteRotationAnimation{}
-        this.AllBinarySpriteRotationAnimation = *NewAllBinarySpriteRotationAnimation(sprite, image, animationBehavior)
+sprite = JavaDesktopDynamic(sprite)
+
+image = JavaDesktopDynamic(image)
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(AllBinaryAdjustedSpriteRotationAnimation)
+ return JavaInit_NewAllBinaryAdjustedSpriteRotationAnimation(javaObject, javaObject, sprite, image, dx, dy, animationBehavior) }
+func JavaInit_NewAllBinaryAdjustedSpriteRotationAnimation(this *AllBinaryAdjustedSpriteRotationAnimation, javaSelf any, sprite ISprite, image IImage, dx int, dy int, animationBehavior IAnimationBehavior) *AllBinaryAdjustedSpriteRotationAnimation {
+sprite = JavaDesktopDynamic(sprite)
+
+image = JavaDesktopDynamic(image)
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewAllBinarySpriteRotationAnimation(&this.AllBinarySpriteRotationAnimation, javaSelf, sprite, image, animationBehavior)
         this.initFields()
         this.Dx = dx
         this.Dy = dy
@@ -66,7 +81,8 @@ func NewAllBinaryAdjustedSpriteRotationAnimation(sprite ISprite, image IImage, d
 
 
 func (this *AllBinaryAdjustedSpriteRotationAnimation) PaintXY(g IGraphics, x int, y int) {
+g = JavaDesktopDynamic(g)
+
         this.Sprite.SetPosition(x + this.Dx, y + this.Dy)
         this.Paint(g)
 }
-

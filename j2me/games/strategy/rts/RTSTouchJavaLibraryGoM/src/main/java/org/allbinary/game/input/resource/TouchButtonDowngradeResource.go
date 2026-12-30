@@ -46,17 +46,31 @@ type TouchButtonDowngradeResource struct {
     TouchButtonResource
 }
 
-var TouchButtonDowngradeResource_Instance ITouchButtonResource = NewTouchButtonDowngradeResource()
+var TouchButtonDowngradeResource_Instance ITouchButtonResource 
 
 
 func TouchButtonDowngradeResource_GetInstance() ITouchButtonResource {
-        return TouchButtonDowngradeResource_Instance
+TouchButtonDowngradeResource_EnsureInitialized()
+
+        return (*TouchButtonDowngradeResource_Instance_Access())
 }
 
 
 func NewTouchButtonDowngradeResource() *TouchButtonDowngradeResource {
-    this := &TouchButtonDowngradeResource{}
-        this.TouchButtonResource = *NewTouchButtonResource("/touch_button_downgrade_64_by_64.png", "/touch_button_downgrade_hint_64_by_64.png")
+javaObject := new(TouchButtonDowngradeResource)
+ return JavaInit_NewTouchButtonDowngradeResource(javaObject, javaObject) }
+func JavaInit_NewTouchButtonDowngradeResource(this *TouchButtonDowngradeResource, javaSelf any) *TouchButtonDowngradeResource {
+TouchButtonDowngradeResource_EnsureInitialized()
+
+    
+        JavaInit_NewTouchButtonResource(&this.TouchButtonResource, javaSelf, "/touch_button_downgrade_64_by_64.png", "/touch_button_downgrade_hint_64_by_64.png")
     return this
 }
 
+var TouchButtonDowngradeResource_classInit JavaClassInit
+func TouchButtonDowngradeResource_EnsureInitialized() {
+TouchButtonDowngradeResource_classInit.Ensure(func() {
+TouchButtonDowngradeResource_Instance = NewTouchButtonDowngradeResource()
+})
+}
+func TouchButtonDowngradeResource_Instance_Access() *ITouchButtonResource { TouchButtonDowngradeResource_EnsureInitialized(); return &TouchButtonDowngradeResource_Instance }

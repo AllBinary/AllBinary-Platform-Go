@@ -64,7 +64,10 @@ func (this *Init) initFields() {
 }
 
 func NewInit() *Init {
-    this := &Init{}
+javaObject := new(Init)
+ return JavaInit_NewInit(javaObject, javaObject) }
+func JavaInit_NewInit(this *Init, javaSelf any) *Init {
+    
     this.initFields()
     return this
 }

@@ -46,21 +46,28 @@ type CharArrayFactory struct {
     ZeroCharArray []rune
 }
 
-var CharArrayFactory_Instance *CharArrayFactory = NewCharArrayFactory()
+var CharArrayFactory_Instance *CharArrayFactory 
 
 func (this *CharArrayFactory) initFields() {
     this.ZeroCharArray = make([]rune, 0)
 }
 
 func NewCharArrayFactory() *CharArrayFactory {
-    this := &CharArrayFactory{}
+javaObject := new(CharArrayFactory)
+ return JavaInit_NewCharArrayFactory(javaObject, javaObject) }
+func JavaInit_NewCharArrayFactory(this *CharArrayFactory, javaSelf any) *CharArrayFactory {
+CharArrayFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func CharArrayFactory_GetInstance() *CharArrayFactory {
-        return CharArrayFactory_Instance
+CharArrayFactory_EnsureInitialized()
+
+        return (*CharArrayFactory_Instance_Access())
 }
 
 
@@ -68,3 +75,11 @@ func (this *CharArrayFactory) GetZeroCharArray() []rune {
         return this.ZeroCharArray
 }
 
+
+var CharArrayFactory_classInit JavaClassInit
+func CharArrayFactory_EnsureInitialized() {
+CharArrayFactory_classInit.Ensure(func() {
+CharArrayFactory_Instance = NewCharArrayFactory()
+})
+}
+func CharArrayFactory_Instance_Access() **CharArrayFactory { CharArrayFactory_EnsureInitialized(); return &CharArrayFactory_Instance }

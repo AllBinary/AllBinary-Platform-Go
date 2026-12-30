@@ -46,17 +46,24 @@ type NoScoreable struct {
     Scoreable
 }
 
-var NoScoreable_SINGLETON *NoScoreable = NewNoScoreable()
+var NoScoreable_SINGLETON *NoScoreable 
 
 
 func NoScoreable_GetInstance() *NoScoreable {
-        return NoScoreable_SINGLETON
+NoScoreable_EnsureInitialized()
+
+        return (*NoScoreable_SINGLETON_Access())
 }
 
 
 func NewNoScoreable() *NoScoreable {
-    this := &NoScoreable{}
-        this.Scoreable = *NewScoreable(0)
+javaObject := new(NoScoreable)
+ return JavaInit_NewNoScoreable(javaObject, javaObject) }
+func JavaInit_NewNoScoreable(this *NoScoreable, javaSelf any) *NoScoreable {
+NoScoreable_EnsureInitialized()
+
+    
+        JavaInit_NewScoreable(&this.Scoreable, javaSelf, 0)
     return this
 }
 
@@ -68,3 +75,10 @@ func (this *NoScoreable) AddPoints(points int) {
 func (this *NoScoreable) RemovePoints(points int) {
 }
 
+var NoScoreable_classInit JavaClassInit
+func NoScoreable_EnsureInitialized() {
+NoScoreable_classInit.Ensure(func() {
+NoScoreable_SINGLETON = NewNoScoreable()
+})
+}
+func NoScoreable_SINGLETON_Access() **NoScoreable { NoScoreable_EnsureInitialized(); return &NoScoreable_SINGLETON }

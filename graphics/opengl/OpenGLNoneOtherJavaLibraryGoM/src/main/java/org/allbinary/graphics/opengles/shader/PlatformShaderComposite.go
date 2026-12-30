@@ -49,8 +49,27 @@ type PlatformShaderComposite struct {
 
 
 func NewPlatformShaderComposite(requiresOpenGLVersion string, shaderArray []*Shader, compositeShaderUpdater ICompositeShaderUpdater, shaderInitializer IShaderInitializer, modelViewProjection *ModelViewProjection, colorOpenGLProcessor IOpenGLProcessor, vertexOpenGLProcessor IOpenGLProcessor) *PlatformShaderComposite {
-    this := &PlatformShaderComposite{}
-        this.ShaderComposite = *NewShaderComposite(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, NullOpenGLProcessorFactory_GetInstance())
+compositeShaderUpdater = JavaDesktopDynamic(compositeShaderUpdater)
+
+shaderInitializer = JavaDesktopDynamic(shaderInitializer)
+
+colorOpenGLProcessor = JavaDesktopDynamic(colorOpenGLProcessor)
+
+vertexOpenGLProcessor = JavaDesktopDynamic(vertexOpenGLProcessor)
+
+javaObject := new(PlatformShaderComposite)
+ return JavaInit_NewPlatformShaderComposite(javaObject, javaObject, requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor) }
+func JavaInit_NewPlatformShaderComposite(this *PlatformShaderComposite, javaSelf any, requiresOpenGLVersion string, shaderArray []*Shader, compositeShaderUpdater ICompositeShaderUpdater, shaderInitializer IShaderInitializer, modelViewProjection *ModelViewProjection, colorOpenGLProcessor IOpenGLProcessor, vertexOpenGLProcessor IOpenGLProcessor) *PlatformShaderComposite {
+compositeShaderUpdater = JavaDesktopDynamic(compositeShaderUpdater)
+
+shaderInitializer = JavaDesktopDynamic(shaderInitializer)
+
+colorOpenGLProcessor = JavaDesktopDynamic(colorOpenGLProcessor)
+
+vertexOpenGLProcessor = JavaDesktopDynamic(vertexOpenGLProcessor)
+
+    
+        JavaInit_NewShaderComposite(&this.ShaderComposite, javaSelf, requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, NullOpenGLProcessorFactory_GetInstance())
     return this
 }
 

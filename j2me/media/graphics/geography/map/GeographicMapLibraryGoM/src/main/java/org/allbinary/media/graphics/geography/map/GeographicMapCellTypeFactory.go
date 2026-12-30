@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GeographicMapCellTypeFactory struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
     GeographicMapCellTypeArray []IGeographicMapCellType
 }
@@ -50,6 +52,7 @@ type GeographicMapCellTypeFactory struct {
 // The Java class GeographicMapCellTypeFactory has subclasses so its variables are this interface
 type IGeographicMapCellTypeFactory interface {
     GeographicMapCellTypeFactory_() *GeographicMapCellTypeFactory
+    ResolveType(type_ int) IGeographicMapCellType
     Get(type_ int) IGeographicMapCellType
     GetGeographicMapCellTypeArray() []IGeographicMapCellType
     GetStartType() int
@@ -62,7 +65,7 @@ func (this *GeographicMapCellTypeFactory) GeographicMapCellTypeFactory_() *Geogr
     return this
 }
 
-var GeographicMapCellTypeFactory_Instance IGeographicMapCellTypeFactory = NewGeographicMapCellTypeFactory()
+var GeographicMapCellTypeFactory_Instance IGeographicMapCellTypeFactory 
 
 func (this *GeographicMapCellTypeFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -70,14 +73,48 @@ func (this *GeographicMapCellTypeFactory) initFields() {
 }
 
 func NewGeographicMapCellTypeFactory() *GeographicMapCellTypeFactory {
-    this := &GeographicMapCellTypeFactory{}
+javaObject := new(GeographicMapCellTypeFactory)
+ return JavaInit_NewGeographicMapCellTypeFactory(javaObject, javaObject) }
+func JavaInit_NewGeographicMapCellTypeFactory(this *GeographicMapCellTypeFactory, javaSelf any) *GeographicMapCellTypeFactory {
+this.javaDesktopSelf = javaSelf
+
+GeographicMapCellTypeFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GeographicMapCellTypeFactory_GetInstance() IGeographicMapCellTypeFactory {
-        return GeographicMapCellTypeFactory_Instance
+GeographicMapCellTypeFactory_EnsureInitialized()
+
+        return (*GeographicMapCellTypeFactory_Instance_Access())
+}
+
+
+func GeographicMapCellTypeFactory_GetOrCreate(type_ int) IGeographicMapCellType {
+GeographicMapCellTypeFactory_EnsureInitialized()
+
+        var registry IGeographicMapCellTypeFactory = GeographicMapCellTypeFactory_GetInstance(); _ = registry
+        return registry.ResolveType(type_)
+}
+
+
+func (this *GeographicMapCellTypeFactory) ResolveType(type_ int) IGeographicMapCellType {
+        if type_ < 0 {
+            panic(errors.New(JavaDesktopString("Negative geographic cell type")))
+        }
+        var previous []IGeographicMapCellType = this.GeographicMapCellTypeArray; _ = previous
+        if type_ >= len(previous) {
+            var expanded []IGeographicMapCellType = make([]IGeographicMapCellType, max(type_ + 1, len(previous) * 2)); _ = expanded
+            copy(expanded[0:0 + len(previous)], previous[0:0 + len(previous)])
+            this.GeographicMapCellTypeArray = expanded
+        }
+        if this.GeographicMapCellTypeArray[type_] == nil {
+            return NewGeographicMapCellType(type_, 0)
+        }
+        return this.GeographicMapCellTypeArray[type_]
 }
 
 
@@ -107,6 +144,18 @@ func (this *GeographicMapCellTypeFactory) GetEmptyType() int {
 
 
 func (this *GeographicMapCellTypeFactory) IsPath(cellType IGeographicMapCellType) bool {
+cellType = JavaDesktopDynamic(cellType)
+
         panic(errors.New(fmt.Sprint()))
 }
 
+var GeographicMapCellTypeFactory_classInit JavaClassInit
+func GeographicMapCellTypeFactory_EnsureInitialized() {
+GeographicMapCellTypeFactory_classInit.Ensure(func() {
+GeographicMapCellTypeFactory_Instance = NewGeographicMapCellTypeFactory()
+})
+}
+func GeographicMapCellTypeFactory_Instance_Access() *IGeographicMapCellTypeFactory { GeographicMapCellTypeFactory_EnsureInitialized(); return &GeographicMapCellTypeFactory_Instance }
+
+func (this *GeographicMapCellTypeFactory) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GeographicMapCellTypeFactory) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

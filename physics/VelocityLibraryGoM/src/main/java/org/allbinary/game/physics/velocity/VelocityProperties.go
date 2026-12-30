@@ -50,7 +50,7 @@ type VelocityProperties struct {
 
 // Implements VelocityInterface
 
-var VelocityProperties_NULL_VELOCITY_PROPERTIES *VelocityProperties = NewVelocityProperties(0, 0)
+var VelocityProperties_NULL_VELOCITY_PROPERTIES *VelocityProperties 
 
 func (this *VelocityProperties) initFields() {
     
@@ -59,8 +59,13 @@ func (this *VelocityProperties) initFields() {
 
 
 func NewVelocityProperties(maxForwardVelocity int, maxReverseVelocity int) *VelocityProperties {
-    this := &VelocityProperties{}
-    this.BasicVelocityProperties = *NewBasicVelocityProperties()
+javaObject := new(VelocityProperties)
+ return JavaInit_NewVelocityProperties(javaObject, javaObject, maxForwardVelocity, maxReverseVelocity) }
+func JavaInit_NewVelocityProperties(this *VelocityProperties, javaSelf any, maxForwardVelocity int, maxReverseVelocity int) *VelocityProperties {
+VelocityProperties_EnsureInitialized()
+
+    
+    JavaInit_NewBasicVelocityProperties(&this.BasicVelocityProperties, javaSelf)
     this.initFields()
         this.SetMaxForwardVelocity(maxForwardVelocity)
         this.SetMaxReverseVelocity(maxReverseVelocity)
@@ -198,3 +203,10 @@ func (this *VelocityProperties) AddVelocityi(magnitude int64, angle int, otherAn
         this.LimitXYToForwardAndReverseMaxVelocity()
 }
 
+var VelocityProperties_classInit JavaClassInit
+func VelocityProperties_EnsureInitialized() {
+VelocityProperties_classInit.Ensure(func() {
+VelocityProperties_NULL_VELOCITY_PROPERTIES = NewVelocityProperties(0, 0)
+})
+}
+func VelocityProperties_NULL_VELOCITY_PROPERTIES_Access() **VelocityProperties { VelocityProperties_EnsureInitialized(); return &VelocityProperties_NULL_VELOCITY_PROPERTIES }

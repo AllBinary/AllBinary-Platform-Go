@@ -62,8 +62,27 @@ func (this *HighScoreTextBox) initFields() {
 
 
 func NewHighScoreTextBox(highScoresFactoryInterface HighScoresFactoryInterface, highScoresHelper HighScoresHelperBaseInterface, abeClientInformation AbeClientInformationInterface, gameInfo *GameInfo, cmdListener CommandListener, name string, highScore *HighScore, backgrounBasicColor *BasicColor, foregroundBasicColor *BasicColor) *HighScoreTextBox {
-    this := &HighScoreTextBox{}
-        this.CustomTextBox = *NewCustomTextBox(cmdListener, "New High Score Enter Name:", name, 12, TextField_ANY, Font_GetDefaultFont(), backgrounBasicColor, foregroundBasicColor)
+highScoresFactoryInterface = JavaDesktopDynamic(highScoresFactoryInterface)
+
+highScoresHelper = JavaDesktopDynamic(highScoresHelper)
+
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+cmdListener = JavaDesktopDynamic(cmdListener)
+
+javaObject := new(HighScoreTextBox)
+ return JavaInit_NewHighScoreTextBox(javaObject, javaObject, highScoresFactoryInterface, highScoresHelper, abeClientInformation, gameInfo, cmdListener, name, highScore, backgrounBasicColor, foregroundBasicColor) }
+func JavaInit_NewHighScoreTextBox(this *HighScoreTextBox, javaSelf any, highScoresFactoryInterface HighScoresFactoryInterface, highScoresHelper HighScoresHelperBaseInterface, abeClientInformation AbeClientInformationInterface, gameInfo *GameInfo, cmdListener CommandListener, name string, highScore *HighScore, backgrounBasicColor *BasicColor, foregroundBasicColor *BasicColor) *HighScoreTextBox {
+highScoresFactoryInterface = JavaDesktopDynamic(highScoresFactoryInterface)
+
+highScoresHelper = JavaDesktopDynamic(highScoresHelper)
+
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+cmdListener = JavaDesktopDynamic(cmdListener)
+
+    
+        JavaInit_NewCustomTextBox(&this.CustomTextBox, javaSelf, cmdListener, "New High Score Enter Name:", name, 12, TextField_ANY, Font_GetDefaultFont(), backgrounBasicColor, foregroundBasicColor)
         this.initFields()
         this.HighScoreUtil = NewHighScoreUtil(highScoresFactoryInterface, highScoresHelper, abeClientInformation, gameInfo, cmdListener, name, highScore)
         var operatingSystemInterface IGenericOperatingSystem = OperatingSystemFactory_GetInstance().GetOperatingSystemInstance(); _ = operatingSystemInterface
@@ -76,9 +95,11 @@ func NewHighScoreTextBox(highScoresFactoryInterface HighScoresFactoryInterface, 
 
 
 func (this *HighScoreTextBox) InitCommands(cmdListener CommandListener) {
+cmdListener = JavaDesktopDynamic(cmdListener)
+
         this.RemoveAllCommands()
         PostGameCommandFactory_GetInstance().AddCommands(this)
-        this.AddCommand(HighScoreUtil_SUBMIT_TEXTBOX_COMMAND)
+        JavaDesktopDynamic[IMyCanvas](this).AddCommand((*HighScoreUtil_SUBMIT_TEXTBOX_COMMAND_Access()))
         this.SetCommandListener(cmdListener)
 }
 
@@ -96,7 +117,7 @@ func (this *HighScoreTextBox) Close() {
         this.Paintable = this.PleaseWait
         this.RepaintBehavior.OnChangeRepaint(this)
         this.CustomTextBox.Close()
-        this.RemoveCommand(HighScoreUtil_SUBMIT_TEXTBOX_COMMAND)
+        this.RemoveCommand((*HighScoreUtil_SUBMIT_TEXTBOX_COMMAND_Access()))
         this.Update()
         if this.Submitted {
             this.HighScoreUtil.SaveHighScore()
@@ -116,6 +137,8 @@ func (this *HighScoreTextBox) Update() {
 
 
 func (this *HighScoreTextBox) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.CustomTextBox.Paint(graphics)
         this.Paintable.Paint(graphics)
 }
@@ -129,4 +152,3 @@ func (this *HighScoreTextBox) SaveHighScore() {
 func (this *HighScoreTextBox) Submit() {
         this.HighScoreUtil.Submit(this)
 }
-

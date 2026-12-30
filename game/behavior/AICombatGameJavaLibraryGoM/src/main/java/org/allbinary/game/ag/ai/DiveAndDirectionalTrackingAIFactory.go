@@ -51,20 +51,26 @@ type DiveAndDirectionalTrackingAIFactory struct {
 
 
 func NewDiveAndDirectionalTrackingAIFactory() *DiveAndDirectionalTrackingAIFactory {
-    this := &DiveAndDirectionalTrackingAIFactory{}
+javaObject := new(DiveAndDirectionalTrackingAIFactory)
+ return JavaInit_NewDiveAndDirectionalTrackingAIFactory(javaObject, javaObject) }
+func JavaInit_NewDiveAndDirectionalTrackingAIFactory(this *DiveAndDirectionalTrackingAIFactory, javaSelf any) *DiveAndDirectionalTrackingAIFactory {
+    
     return this
 }
 
 
 // throws Exception
 func (this *DiveAndDirectionalTrackingAIFactory) GetInstance(hashtable *ABHashtable[any, any], ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) ArtificialIntelligenceInterface {
-        var visitorCanBeNull any = hashtable.Get(func() any { value := any(BasicAI_AI_VISITOR); if value == nil { var zero any; return zero }; return value.(any) }()); _ = visitorCanBeNull
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+        var visitorCanBeNull any = hashtable.Get(func() any { value := any((*BasicAI_AI_VISITOR_Access())); if value == nil { var zero any; return zero }; return value.(any) }()); _ = visitorCanBeNull
         if visitorCanBeNull == nil {
             visitorCanBeNull = ThrustAIVisitorFactory_GetInstance()
         }
         var hashtable2 *ABHashtable[any, any] = NewBasicProbabilityAIDataFactory().GetInstance(); _ = hashtable2
-        hashtable2.Put(BasicAI_AI_VISITOR, LastKeyAIVisitorFactory_GetInstance())
+        hashtable2.Put((*BasicAI_AI_VISITOR_Access()), LastKeyAIVisitorFactory_GetInstance())
         var artificialIntelligenceInterface ArtificialIntelligenceInterface = NewBasicRandomAIFactory().GetInstance(hashtable2, ownerLayerInterface, gameInput); _ = artificialIntelligenceInterface
         return NewDiveAndDirectionalTrackingAI(ownerLayerInterface, artificialIntelligenceInterface, gameInput, func() IVisitor { value := any(visitorCanBeNull); if value == nil { var zero IVisitor; return zero }; return value.(IVisitor) }())
 }
-

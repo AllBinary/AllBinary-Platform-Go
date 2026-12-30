@@ -50,7 +50,7 @@ type GameKeyEventHandler struct {
     DownGameKeyEventHandler *DownGameKeyEventHandler
 }
 
-var GameKeyEventHandler_Instance *GameKeyEventHandler = NewGameKeyEventHandler()
+var GameKeyEventHandler_Instance *GameKeyEventHandler 
 
 func (this *GameKeyEventHandler) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -61,14 +61,21 @@ func (this *GameKeyEventHandler) initFields() {
 }
 
 func NewGameKeyEventHandler() *GameKeyEventHandler {
-    this := &GameKeyEventHandler{}
+javaObject := new(GameKeyEventHandler)
+ return JavaInit_NewGameKeyEventHandler(javaObject, javaObject) }
+func JavaInit_NewGameKeyEventHandler(this *GameKeyEventHandler, javaSelf any) *GameKeyEventHandler {
+GameKeyEventHandler_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GameKeyEventHandler_GetInstance() *GameKeyEventHandler {
-        return GameKeyEventHandler_Instance
+GameKeyEventHandler_EnsureInitialized()
+
+        return (*GameKeyEventHandler_Instance_Access())
 }
 
 
@@ -81,7 +88,9 @@ func (this *GameKeyEventHandler) RemoveAllListeners() {
 
 
 func (this *GameKeyEventHandler) AddListenerForPlayer(eventListenerInterface EventListenerInterface, playerInputId int) {
-        this.LogUtil.PutF(fmt.Sprint(eventListenerInterface), this, this.CommonStrings.ADD_LISTENER)
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
+        this.LogUtil.PutF(JavaDesktopString(eventListenerInterface), this, this.CommonStrings.ADD_LISTENER)
         this.PressGameKeyEventHandler.AddListenerSingleThreaded(eventListenerInterface)
         this.UpGameKeyEventHandler.GetInstanceForPlayer(playerInputId).AddListenerSingleThreaded(eventListenerInterface)
         this.DownGameKeyEventHandler.GetInstanceForPlayer(playerInputId).AddListenerSingleThreaded(eventListenerInterface)
@@ -89,7 +98,9 @@ func (this *GameKeyEventHandler) AddListenerForPlayer(eventListenerInterface Eve
 
 
 func (this *GameKeyEventHandler) AddListener(eventListenerInterface EventListenerInterface) {
-        this.LogUtil.PutF(fmt.Sprint(eventListenerInterface), this, this.CommonStrings.ADD_LISTENER)
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
+        this.LogUtil.PutF(JavaDesktopString(eventListenerInterface), this, this.CommonStrings.ADD_LISTENER)
         this.PressGameKeyEventHandler.AddListenerSingleThreaded(eventListenerInterface)
         this.UpGameKeyEventHandler.AddListenerSingleThreaded(eventListenerInterface)
         this.DownGameKeyEventHandler.AddListenerSingleThreaded(eventListenerInterface)
@@ -97,9 +108,19 @@ func (this *GameKeyEventHandler) AddListener(eventListenerInterface EventListene
 
 
 func (this *GameKeyEventHandler) RemoveListener(eventListenerInterface EventListenerInterface) {
-        this.LogUtil.PutF(fmt.Sprint(eventListenerInterface), this, this.CommonStrings.REMOVE_LISTENER)
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
+        this.LogUtil.PutF(JavaDesktopString(eventListenerInterface), this, this.CommonStrings.REMOVE_LISTENER)
         this.PressGameKeyEventHandler.RemoveListenerSingleThreaded(eventListenerInterface)
         this.UpGameKeyEventHandler.RemoveListenerSingleThreaded(eventListenerInterface)
         this.DownGameKeyEventHandler.RemoveListenerSingleThreaded(eventListenerInterface)
 }
 
+
+var GameKeyEventHandler_classInit JavaClassInit
+func GameKeyEventHandler_EnsureInitialized() {
+GameKeyEventHandler_classInit.Ensure(func() {
+GameKeyEventHandler_Instance = NewGameKeyEventHandler()
+})
+}
+func GameKeyEventHandler_Instance_Access() **GameKeyEventHandler { GameKeyEventHandler_EnsureInitialized(); return &GameKeyEventHandler_Instance }

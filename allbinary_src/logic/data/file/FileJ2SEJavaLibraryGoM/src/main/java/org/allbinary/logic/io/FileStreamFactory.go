@@ -45,19 +45,26 @@ var _ = unicode.IsDigit
 type FileStreamFactory struct {
 }
 
-var FileStreamFactory_SINGLETON any = NullUtil_GetInstance().NULL_OBJECT
+var FileStreamFactory_SINGLETON any 
 
 
 func FileStreamFactory_GetInstance() *FileStreamFactory {
-        if FileStreamFactory_SINGLETON == NullUtil_GetInstance().NULL_OBJECT {
-            FileStreamFactory_SINGLETON = NewFileStreamFactory()
+FileStreamFactory_EnsureInitialized()
+
+        if (*FileStreamFactory_SINGLETON_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*FileStreamFactory_SINGLETON_Access()) = NewFileStreamFactory()
         }
-        return func() *FileStreamFactory { value := any(FileStreamFactory_SINGLETON); if value == nil { var zero *FileStreamFactory; return zero }; return value.(*FileStreamFactory) }()
+        return func() *FileStreamFactory { value := any((*FileStreamFactory_SINGLETON_Access())); if value == nil { var zero *FileStreamFactory; return zero }; return value.(*FileStreamFactory) }()
 }
 
 
 func NewFileStreamFactory() *FileStreamFactory {
-    this := &FileStreamFactory{}
+javaObject := new(FileStreamFactory)
+ return JavaInit_NewFileStreamFactory(javaObject, javaObject) }
+func JavaInit_NewFileStreamFactory(this *FileStreamFactory, javaSelf any) *FileStreamFactory {
+FileStreamFactory_EnsureInitialized()
+
+    
     return this
 }
 
@@ -89,3 +96,11 @@ func (this *FileStreamFactory) Delete(path string, fileName string) {
         file.Delete()
 }
 
+
+var FileStreamFactory_classInit JavaClassInit
+func FileStreamFactory_EnsureInitialized() {
+FileStreamFactory_classInit.Ensure(func() {
+FileStreamFactory_SINGLETON = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func FileStreamFactory_SINGLETON_Access() *any { FileStreamFactory_EnsureInitialized(); return &FileStreamFactory_SINGLETON }

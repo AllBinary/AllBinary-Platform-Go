@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BasicVelocityProperties struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
     VelocityXBasicDecimal *BasicDecimal
     VelocityYBasicDecimal *BasicDecimal
@@ -89,7 +91,12 @@ func (this *BasicVelocityProperties) initFields() {
 
 
 func NewBasicVelocityProperties() *BasicVelocityProperties {
-    this := &BasicVelocityProperties{}
+javaObject := new(BasicVelocityProperties)
+ return JavaInit_NewBasicVelocityProperties(javaObject, javaObject) }
+func JavaInit_NewBasicVelocityProperties(this *BasicVelocityProperties, javaSelf any) *BasicVelocityProperties {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         this.VelocityXBasicDecimal = NewBasicDecimal(0)
         this.VelocityYBasicDecimal = NewBasicDecimal(0)
@@ -149,24 +156,40 @@ func (this *BasicVelocityProperties) AddVelocityWithDirection(magnitude int64, d
 
 
 func (this *BasicVelocityProperties) SetVelocityWithBigDecimal(magnitudeBasicDecimal *BasicDecimal, angle IAngle, otherAngle IAngle) {
+angle = JavaDesktopDynamic(angle)
+
+otherAngle = JavaDesktopDynamic(otherAngle)
+
         var magnitude int64 = magnitudeBasicDecimal.GetUnscaled(); _ = magnitude
         this.SetVelocity(magnitude, angle, otherAngle)
 }
 
 
 func (this *BasicVelocityProperties) AddVelocityWithBigDecimal(magnitudeBasicDecimal *BasicDecimal, angle IAngle, otherAngle IAngle) {
+angle = JavaDesktopDynamic(angle)
+
+otherAngle = JavaDesktopDynamic(otherAngle)
+
         var magnitude int64 = magnitudeBasicDecimal.GetUnscaled(); _ = magnitude
         this.AddVelocity(magnitude, angle, otherAngle)
 }
 
 
 func (this *BasicVelocityProperties) SetVelocity(magnitude int64, angle IAngle, otherAngle IAngle) {
-        this.SetVelocityi(magnitude, int(angle.GetValue()), int(otherAngle.GetValue()))
+angle = JavaDesktopDynamic(angle)
+
+otherAngle = JavaDesktopDynamic(otherAngle)
+
+        JavaDesktopDynamic[IBasicVelocityProperties](this).SetVelocityi(magnitude, int(angle.GetValue()), int(otherAngle.GetValue()))
 }
 
 
 func (this *BasicVelocityProperties) AddVelocity(magnitude int64, angle IAngle, otherAngle IAngle) {
-        this.AddVelocityi(magnitude, int(angle.GetValue()), int(otherAngle.GetValue()))
+angle = JavaDesktopDynamic(angle)
+
+otherAngle = JavaDesktopDynamic(otherAngle)
+
+        JavaDesktopDynamic[IBasicVelocityProperties](this).AddVelocityi(magnitude, int(angle.GetValue()), int(otherAngle.GetValue()))
 }
 
 
@@ -204,10 +227,12 @@ func (this *BasicVelocityProperties) ToString() string {
         stringBuffer.Append(commonSeps.SPACE)
         stringBuffer.Append(positionStrings.Z_LABEL)
         stringBuffer.Append(stringUtil.ToString(this.VelocityZBasicDecimal))
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *BasicVelocityProperties) String() string {
     return this.ToString()
 }
 
+func (this *BasicVelocityProperties) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BasicVelocityProperties) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

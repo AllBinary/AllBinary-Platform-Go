@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type AnalogControllerVisitor struct {
+javaDesktopSelf any
+
 }
 
 // The Java class AnalogControllerVisitor has subclasses so its variables are this interface
@@ -57,11 +59,23 @@ func (this *AnalogControllerVisitor) AnalogControllerVisitor_() *AnalogControlle
 
 
 func NewAnalogControllerVisitor() *AnalogControllerVisitor {
-    this := &AnalogControllerVisitor{}
+javaObject := new(AnalogControllerVisitor)
+ return JavaInit_NewAnalogControllerVisitor(javaObject, javaObject) }
+func JavaInit_NewAnalogControllerVisitor(this *AnalogControllerVisitor, javaSelf any) *AnalogControllerVisitor {
+this.javaDesktopSelf = javaSelf
+
+    
     return this
 }
 
 
 func (this *AnalogControllerVisitor) Process(allbinaryLayerManager IAllBinaryLayerManager, analogLocationInputProcessor IAnalogLocationInputProcessor) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
+analogLocationInputProcessor = JavaDesktopDynamic(analogLocationInputProcessor)
+
 }
 
+
+func (this *AnalogControllerVisitor) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *AnalogControllerVisitor) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

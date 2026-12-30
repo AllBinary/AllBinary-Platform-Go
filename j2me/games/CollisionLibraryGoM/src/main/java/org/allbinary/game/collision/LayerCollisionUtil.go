@@ -46,7 +46,7 @@ type LayerCollisionUtil struct {
     CollisionProcessor ICollisionProcessor
 }
 
-var LayerCollisionUtil_Instance *LayerCollisionUtil = NewLayerCollisionUtil()
+var LayerCollisionUtil_Instance *LayerCollisionUtil 
 
 func (this *LayerCollisionUtil) initFields() {
     
@@ -54,12 +54,19 @@ func (this *LayerCollisionUtil) initFields() {
 
 
 func LayerCollisionUtil_GetInstance() *LayerCollisionUtil {
-        return LayerCollisionUtil_Instance
+LayerCollisionUtil_EnsureInitialized()
+
+        return (*LayerCollisionUtil_Instance_Access())
 }
 
 
 func NewLayerCollisionUtil() *LayerCollisionUtil {
-    this := &LayerCollisionUtil{}
+javaObject := new(LayerCollisionUtil)
+ return JavaInit_NewLayerCollisionUtil(javaObject, javaObject) }
+func JavaInit_NewLayerCollisionUtil(this *LayerCollisionUtil, javaSelf any) *LayerCollisionUtil {
+LayerCollisionUtil_EnsureInitialized()
+
+    
     this.initFields()
         var features *Features = Features_GetInstance(); _ = features
         var gameFeatureFactory *GameFeatureFactory = GameFeatureFactory_GetInstance(); _ = gameFeatureFactory
@@ -73,6 +80,17 @@ func NewLayerCollisionUtil() *LayerCollisionUtil {
 
 
 func (this *LayerCollisionUtil) IsCollision(myLayer IAllBinaryLayer, myLayer2 IAllBinaryLayer) bool {
+myLayer = JavaDesktopDynamic(myLayer)
+
+myLayer2 = JavaDesktopDynamic(myLayer2)
+
         return this.CollisionProcessor.IsCollision(myLayer, myLayer2)
 }
 
+var LayerCollisionUtil_classInit JavaClassInit
+func LayerCollisionUtil_EnsureInitialized() {
+LayerCollisionUtil_classInit.Ensure(func() {
+LayerCollisionUtil_Instance = NewLayerCollisionUtil()
+})
+}
+func LayerCollisionUtil_Instance_Access() **LayerCollisionUtil { LayerCollisionUtil_EnsureInitialized(); return &LayerCollisionUtil_Instance }

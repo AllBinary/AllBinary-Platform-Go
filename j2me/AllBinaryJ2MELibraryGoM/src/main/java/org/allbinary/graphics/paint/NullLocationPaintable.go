@@ -46,16 +46,31 @@ type NullLocationPaintable struct {
     LocationPaintable
 }
 
-var NullLocationPaintable_InstanceC *NullLocationPaintable = NewNullLocationPaintable()
+var NullLocationPaintable_InstanceC *NullLocationPaintable 
 
 func NewNullLocationPaintable() *NullLocationPaintable {
-    this := &NullLocationPaintable{}
-    this.LocationPaintable = *NewLocationPaintable()
+javaObject := new(NullLocationPaintable)
+ return JavaInit_NewNullLocationPaintable(javaObject, javaObject) }
+func JavaInit_NewNullLocationPaintable(this *NullLocationPaintable, javaSelf any) *NullLocationPaintable {
+NullLocationPaintable_EnsureInitialized()
+
+    
+    JavaInit_NewLocationPaintable(&this.LocationPaintable, javaSelf)
     return this
 }
 
 
 func NullLocationPaintable_GetInstance() *NullLocationPaintable {
-        return NullLocationPaintable_InstanceC
+NullLocationPaintable_EnsureInitialized()
+
+        return (*NullLocationPaintable_InstanceC_Access())
 }
 
+
+var NullLocationPaintable_classInit JavaClassInit
+func NullLocationPaintable_EnsureInitialized() {
+NullLocationPaintable_classInit.Ensure(func() {
+NullLocationPaintable_InstanceC = NewNullLocationPaintable()
+})
+}
+func NullLocationPaintable_InstanceC_Access() **NullLocationPaintable { NullLocationPaintable_EnsureInitialized(); return &NullLocationPaintable_InstanceC }

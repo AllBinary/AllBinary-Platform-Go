@@ -52,7 +52,7 @@ type SmallIntegerSingletonFactory struct {
     LastNegativeMin int
 }
 
-var SmallIntegerSingletonFactory_Instance *SmallIntegerSingletonFactory = NewSmallIntegerSingletonFactory()
+var SmallIntegerSingletonFactory_Instance *SmallIntegerSingletonFactory 
 
 func (this *SmallIntegerSingletonFactory) initFields() {
     this.NEGATIVE_MAX = 500
@@ -66,7 +66,9 @@ func (this *SmallIntegerSingletonFactory) initFields() {
 
 
 func SmallIntegerSingletonFactory_GetInstance() *SmallIntegerSingletonFactory {
-        return SmallIntegerSingletonFactory_Instance
+SmallIntegerSingletonFactory_EnsureInitialized()
+
+        return (*SmallIntegerSingletonFactory_Instance_Access())
 }
 
 
@@ -76,11 +78,11 @@ func (this *SmallIntegerSingletonFactory) GetMin() int {
             if J2MEUtil_IsJ2ME() {
             } else if AndroidUtil_IsAndroid() {
                 var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
-                logUtil.PutF(fmt.Sprint(NewStringMaker().Append("Android InputFactory was initialized before GameMidlet: ").Appendint(this.MIN)), this, "getMin")
+                logUtil.PutF(JavaDesktopString(NewStringMaker().Append("Android InputFactory was initialized before GameMidlet: ").Appendint(this.MIN)), this, "getMin")
                 this.InitWithRange(0x291, 6)
             } else {
                 var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
-                logUtil.PutF(fmt.Sprint(NewStringMaker().Append("InputFactory was initialized before GameMidlet or KeyFactoryInitializer - Currently this is occurs on JS build by TouchMotionGestureFactory constructor: ").Appendint(this.MIN)), this, "getMin")
+                logUtil.PutF(JavaDesktopString(NewStringMaker().Append("InputFactory was initialized before GameMidlet or KeyFactoryInitializer - Currently this is occurs on JS build by TouchMotionGestureFactory constructor: ").Appendint(this.MIN)), this, "getMin")
                 this.InitWithRange(0x2D0, 6)
             }
         }
@@ -139,7 +141,12 @@ func (this *SmallIntegerSingletonFactory) Init() {
 
 
 func NewSmallIntegerSingletonFactory() *SmallIntegerSingletonFactory {
-    this := &SmallIntegerSingletonFactory{}
+javaObject := new(SmallIntegerSingletonFactory)
+ return JavaInit_NewSmallIntegerSingletonFactory(javaObject, javaObject) }
+func JavaInit_NewSmallIntegerSingletonFactory(this *SmallIntegerSingletonFactory, javaSelf any) *SmallIntegerSingletonFactory {
+SmallIntegerSingletonFactory_EnsureInitialized()
+
+    
     this.initFields()
         this.InitWithRange(23, 0)
     return this
@@ -171,8 +178,16 @@ func (this *SmallIntegerSingletonFactory) CreateInstance(index int) int {
 func (this *SmallIntegerSingletonFactory) GetString(index int) string {
         var i int = index + this.NEGATIVE_MAX; _ = i
         if this.STRING_ARRAY[i] == "" {
-            this.STRING_ARRAY[i] = fmt.Sprint(this.INTEGER_ARRAY[i])
+            this.STRING_ARRAY[i] = JavaDesktopString(this.INTEGER_ARRAY[i])
         }
         return this.STRING_ARRAY[i]
 }
 
+
+var SmallIntegerSingletonFactory_classInit JavaClassInit
+func SmallIntegerSingletonFactory_EnsureInitialized() {
+SmallIntegerSingletonFactory_classInit.Ensure(func() {
+SmallIntegerSingletonFactory_Instance = NewSmallIntegerSingletonFactory()
+})
+}
+func SmallIntegerSingletonFactory_Instance_Access() **SmallIntegerSingletonFactory { SmallIntegerSingletonFactory_EnsureInitialized(); return &SmallIntegerSingletonFactory_Instance }

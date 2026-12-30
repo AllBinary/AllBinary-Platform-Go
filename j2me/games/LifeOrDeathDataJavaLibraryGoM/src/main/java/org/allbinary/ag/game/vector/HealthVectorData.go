@@ -47,10 +47,22 @@ var _ = Java_Equals
 type HealthVectorData struct {
 }
 
-var HealthVectorData_Points [][][]int = [][][]int{[][]int{[]int{2, 1}, []int{3, 2}, []int{3, 2}, []int{4, 1}, []int{4, 1}, []int{5, 1}, []int{5, 1}, []int{6, 2}, []int{6, 2}, []int{6, 3}, []int{6, 3}, []int{3, 6}, []int{3, 6}, []int{0, 3}, []int{0, 3}, []int{0, 2}, []int{0, 2}, []int{1, 1}, []int{1, 1}, []int{2, 1}, []int{1000, 1000}}}
+var HealthVectorData_Points [][][]int 
 
 func NewHealthVectorData() *HealthVectorData {
-    this := &HealthVectorData{}
+javaObject := new(HealthVectorData)
+ return JavaInit_NewHealthVectorData(javaObject, javaObject) }
+func JavaInit_NewHealthVectorData(this *HealthVectorData, javaSelf any) *HealthVectorData {
+HealthVectorData_EnsureInitialized()
+
+    
     return this
 }
 
+var HealthVectorData_classInit JavaClassInit
+func HealthVectorData_EnsureInitialized() {
+HealthVectorData_classInit.Ensure(func() {
+HealthVectorData_Points = [][][]int{[][]int{[]int{2, 1}, []int{3, 2}, []int{3, 2}, []int{4, 1}, []int{4, 1}, []int{5, 1}, []int{5, 1}, []int{6, 2}, []int{6, 2}, []int{6, 3}, []int{6, 3}, []int{3, 6}, []int{3, 6}, []int{0, 3}, []int{0, 3}, []int{0, 2}, []int{0, 2}, []int{1, 1}, []int{1, 1}, []int{2, 1}, []int{1000, 1000}}}
+})
+}
+func HealthVectorData_Points_Access() *[][][]int { HealthVectorData_EnsureInitialized(); return &HealthVectorData_Points }

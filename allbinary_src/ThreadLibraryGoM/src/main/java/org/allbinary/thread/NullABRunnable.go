@@ -46,17 +46,24 @@ type NullABRunnable struct {
     ABRunnable
 }
 
-var NullABRunnable_Instance *NullABRunnable = NewNullABRunnable()
+var NullABRunnable_Instance *NullABRunnable 
 
 func NewNullABRunnable() *NullABRunnable {
-    this := &NullABRunnable{}
-    this.ABRunnable = *NewABRunnable()
+javaObject := new(NullABRunnable)
+ return JavaInit_NewNullABRunnable(javaObject, javaObject) }
+func JavaInit_NewNullABRunnable(this *NullABRunnable, javaSelf any) *NullABRunnable {
+NullABRunnable_EnsureInitialized()
+
+    
+    JavaInit_NewABRunnable(&this.ABRunnable, javaSelf)
     return this
 }
 
 
 func NullABRunnable_GetInstance() *NullABRunnable {
-        return NullABRunnable_Instance
+NullABRunnable_EnsureInitialized()
+
+        return (*NullABRunnable_Instance_Access())
 }
 
 
@@ -65,3 +72,11 @@ func (this *NullABRunnable) IsRunning() bool {
         return false
 }
 
+
+var NullABRunnable_classInit JavaClassInit
+func NullABRunnable_EnsureInitialized() {
+NullABRunnable_classInit.Ensure(func() {
+NullABRunnable_Instance = NewNullABRunnable()
+})
+}
+func NullABRunnable_Instance_Access() **NullABRunnable { NullABRunnable_EnsureInitialized(); return &NullABRunnable_Instance }

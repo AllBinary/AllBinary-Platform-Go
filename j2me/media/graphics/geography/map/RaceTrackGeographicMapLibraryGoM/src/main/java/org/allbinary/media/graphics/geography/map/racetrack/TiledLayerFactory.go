@@ -47,19 +47,25 @@ type TiledLayerFactory struct {
 
 
 func NewTiledLayerFactory() *TiledLayerFactory {
-    this := &TiledLayerFactory{}
+javaObject := new(TiledLayerFactory)
+ return JavaInit_NewTiledLayerFactory(javaObject, javaObject) }
+func JavaInit_NewTiledLayerFactory(this *TiledLayerFactory, javaSelf any) *TiledLayerFactory {
+    
     return this
 }
 
 
-func (this *TiledLayerFactory) GetInstance(raceTrackData *RaceTrackData) *TiledLayer {
+func (this *TiledLayerFactory) GetInstance(raceTrackData IRaceTrackData) *TiledLayer {
+raceTrackData = JavaDesktopDynamic(raceTrackData)
+
         var mapArray [][]int = raceTrackData.GetMapArray(); _ = mapArray
         return NewTiledLayer(len(mapArray[0]), len(mapArray), raceTrackData.GetTileSetImage(), raceTrackData.GetCellWidth(), raceTrackData.GetCellHeight())
 }
 
 
-func (this *TiledLayerFactory) GetMiniInstance(raceTrackData *RaceTrackData) *TiledLayer {
+func (this *TiledLayerFactory) GetMiniInstance(raceTrackData IRaceTrackData) *TiledLayer {
+raceTrackData = JavaDesktopDynamic(raceTrackData)
+
         var mapArray [][]int = raceTrackData.GetMapArray(); _ = mapArray
         return NewTiledLayer(len(mapArray[0]), len(mapArray), raceTrackData.GetMiniTileSetImage(), raceTrackData.GetMiniCellWidth(), raceTrackData.GetMiniCellHeight())
 }
-

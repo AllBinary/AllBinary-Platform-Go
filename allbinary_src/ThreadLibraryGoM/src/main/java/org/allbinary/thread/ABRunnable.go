@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ABRunnable struct {
+javaDesktopSelf any
+
     Running bool
 }
 
@@ -68,7 +70,12 @@ func (this *ABRunnable) initFields() {
 }
 
 func NewABRunnable() *ABRunnable {
-    this := &ABRunnable{}
+javaObject := new(ABRunnable)
+ return JavaInit_NewABRunnable(javaObject, javaObject) }
+func JavaInit_NewABRunnable(this *ABRunnable, javaSelf any) *ABRunnable {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
     return this
 }
@@ -98,3 +105,6 @@ func (this *ABRunnable) GetType() int {
         return -1
 }
 
+
+func (this *ABRunnable) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ABRunnable) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

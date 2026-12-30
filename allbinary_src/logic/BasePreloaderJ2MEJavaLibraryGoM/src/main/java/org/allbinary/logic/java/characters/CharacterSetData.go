@@ -51,7 +51,7 @@ type CharacterSetData struct {
     UTF_16LE string
 }
 
-var CharacterSetData_Instance *CharacterSetData = NewCharacterSetData()
+var CharacterSetData_Instance *CharacterSetData 
 
 func (this *CharacterSetData) initFields() {
     this.US_ASCII = "US-ASCII"
@@ -64,13 +64,28 @@ func (this *CharacterSetData) initFields() {
 
 
 func CharacterSetData_GetInstance() *CharacterSetData {
-        return CharacterSetData_Instance
+CharacterSetData_EnsureInitialized()
+
+        return (*CharacterSetData_Instance_Access())
 }
 
 
 func NewCharacterSetData() *CharacterSetData {
-    this := &CharacterSetData{}
+javaObject := new(CharacterSetData)
+ return JavaInit_NewCharacterSetData(javaObject, javaObject) }
+func JavaInit_NewCharacterSetData(this *CharacterSetData, javaSelf any) *CharacterSetData {
+CharacterSetData_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
+
+var CharacterSetData_classInit JavaClassInit
+func CharacterSetData_EnsureInitialized() {
+CharacterSetData_classInit.Ensure(func() {
+CharacterSetData_Instance = NewCharacterSetData()
+})
+}
+func CharacterSetData_Instance_Access() **CharacterSetData { CharacterSetData_EnsureInitialized(); return &CharacterSetData_Instance }

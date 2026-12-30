@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BasicGeographicMap struct {
+javaDesktopSelf any
+
     SimpleGeographicMap
     MathUtil *MathUtil
     GeographicMapCellPositionFactory IBasicGeographicMapCellPositionFactory
@@ -82,7 +84,7 @@ func (this *BasicGeographicMap) BasicGeographicMap_() *BasicGeographicMap {
     return this
 }
 
-var BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY []IBasicGeographicMap = make([]IBasicGeographicMap, 0)
+var BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY []IBasicGeographicMap 
 
 func (this *BasicGeographicMap) initFields() {
     this.MathUtil = MathUtil_GetInstance()
@@ -93,8 +95,31 @@ func (this *BasicGeographicMap) initFields() {
 
 
 func NewBasicGeographicMap(id int, name string, cellTypeIdToGeographicMapCellType []int, tiledLayer IAllBinaryTiledLayer, foregroundBasicColor *BasicColor, backgroundBasicColor *BasicColor, geographicMapCellPositionFactoryInterface GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory IGeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory IGeographicMapCellTypeFactory) *BasicGeographicMap {
-    this := &BasicGeographicMap{}
-        this.SimpleGeographicMap = *NewSimpleGeographicMap(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor)
+geographicMapCellPositionFactoryInterface = JavaDesktopDynamic(geographicMapCellPositionFactoryInterface)
+
+tiledLayer = JavaDesktopDynamic(tiledLayer)
+
+geographicMapCellPositionBaseFactory = JavaDesktopDynamic(geographicMapCellPositionBaseFactory)
+
+geographicMapCellTypeFactory = JavaDesktopDynamic(geographicMapCellTypeFactory)
+
+javaObject := new(BasicGeographicMap)
+ return JavaInit_NewBasicGeographicMap(javaObject, javaObject, id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory) }
+func JavaInit_NewBasicGeographicMap(this *BasicGeographicMap, javaSelf any, id int, name string, cellTypeIdToGeographicMapCellType []int, tiledLayer IAllBinaryTiledLayer, foregroundBasicColor *BasicColor, backgroundBasicColor *BasicColor, geographicMapCellPositionFactoryInterface GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory IGeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory IGeographicMapCellTypeFactory) *BasicGeographicMap {
+geographicMapCellPositionFactoryInterface = JavaDesktopDynamic(geographicMapCellPositionFactoryInterface)
+
+this.javaDesktopSelf = javaSelf
+
+tiledLayer = JavaDesktopDynamic(tiledLayer)
+
+geographicMapCellPositionBaseFactory = JavaDesktopDynamic(geographicMapCellPositionBaseFactory)
+
+geographicMapCellTypeFactory = JavaDesktopDynamic(geographicMapCellTypeFactory)
+
+BasicGeographicMap_EnsureInitialized()
+
+    
+        JavaInit_NewSimpleGeographicMap(&this.SimpleGeographicMap, javaSelf, id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor)
         this.initFields()
         this.GeographicMapCellPositionFactoryInterface = geographicMapCellPositionFactoryInterface
         this.GeographicMapCellPositionFactory = geographicMapCellPositionBaseFactory.GetInstance(this)
@@ -105,6 +130,8 @@ func NewBasicGeographicMap(id int, name string, cellTypeIdToGeographicMapCellTyp
 
 // throws Exception
 func (this *BasicGeographicMap) GetCellPosition(direction int, oldGeographicMapCellPosition IGeographicMapCellPosition) IGeographicMapCellPosition {
+oldGeographicMapCellPosition = JavaDesktopDynamic(oldGeographicMapCellPosition)
+
         switch direction {
             case 0:
                 return this.GeographicMapCellPositionFactory.GetAt(oldGeographicMapCellPosition.GetColumn() - 1, oldGeographicMapCellPosition.GetRow())
@@ -115,7 +142,7 @@ func (this *BasicGeographicMap) GetCellPosition(direction int, oldGeographicMapC
             case 3:
                 return this.GeographicMapCellPositionFactory.GetAt(oldGeographicMapCellPosition.GetColumn(), oldGeographicMapCellPosition.GetRow() + 1)
             default:
-                panic(errors.New(fmt.Sprint("Only Four Directions")))
+                panic(errors.New(JavaDesktopString("Only Four Directions")))
         }
     panic("unreachable")
 }
@@ -123,37 +150,39 @@ func (this *BasicGeographicMap) GetCellPosition(direction int, oldGeographicMapC
 
 // throws Exception
 func (this *BasicGeographicMap) GetCellPositionNoThrow(direction int, oldGeographicMapCellPosition IGeographicMapCellPosition) IGeographicMapCellPosition {
+oldGeographicMapCellPosition = JavaDesktopDynamic(oldGeographicMapCellPosition)
+
         switch direction {
             case 0:
                 if oldGeographicMapCellPosition.GetColumn() - 1 >= 0 {
                     return this.GeographicMapCellPositionFactory.GetAt(oldGeographicMapCellPosition.GetColumn() - 1, oldGeographicMapCellPosition.GetRow())
                 } else {
-                    return SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION
+                    return (*SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION_Access())
                 }
             fallthrough
             case 1:
-                if oldGeographicMapCellPosition.GetColumn() + 1 < this.GetAllBinaryTiledLayer().GetColumns() {
+                if oldGeographicMapCellPosition.GetColumn() + 1 < JavaDesktopDynamic[IBasicGeographicMap](this).GetAllBinaryTiledLayer().GetColumns() {
                     return this.GeographicMapCellPositionFactory.GetAt(oldGeographicMapCellPosition.GetColumn() + 1, oldGeographicMapCellPosition.GetRow())
                 } else {
-                    return SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION
+                    return (*SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION_Access())
                 }
             fallthrough
             case 2:
                 if oldGeographicMapCellPosition.GetRow() - 1 >= 0 {
                     return this.GeographicMapCellPositionFactory.GetAt(oldGeographicMapCellPosition.GetColumn(), oldGeographicMapCellPosition.GetRow() - 1)
                 } else {
-                    return SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION
+                    return (*SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION_Access())
                 }
             fallthrough
             case 3:
-                if oldGeographicMapCellPosition.GetRow() + 1 < this.GetAllBinaryTiledLayer().GetRows() {
+                if oldGeographicMapCellPosition.GetRow() + 1 < JavaDesktopDynamic[IBasicGeographicMap](this).GetAllBinaryTiledLayer().GetRows() {
                     return this.GeographicMapCellPositionFactory.GetAt(oldGeographicMapCellPosition.GetColumn(), oldGeographicMapCellPosition.GetRow() + 1)
                 } else {
-                    return SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION
+                    return (*SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION_Access())
                 }
             fallthrough
             default:
-                return SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION
+                return (*SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION_Access())
         }
     panic("unreachable")
 }
@@ -161,6 +190,10 @@ func (this *BasicGeographicMap) GetCellPositionNoThrow(direction int, oldGeograp
 
 // throws Exception
 func (this *BasicGeographicMap) IsOfFourDirections(oldGeographicMapCellPosition IGeographicMapCellPosition, newGeographicMapCellPosition IGeographicMapCellPosition) bool {
+oldGeographicMapCellPosition = JavaDesktopDynamic(oldGeographicMapCellPosition)
+
+newGeographicMapCellPosition = JavaDesktopDynamic(newGeographicMapCellPosition)
+
         for index := int(0); index < 4; index++ {
             if newGeographicMapCellPosition == this.GetCellPositionNoThrow(index, oldGeographicMapCellPosition) {
                 return true
@@ -172,7 +205,7 @@ func (this *BasicGeographicMap) IsOfFourDirections(oldGeographicMapCellPosition 
 
 // throws Exception
 func (this *BasicGeographicMap) GetCellPositionAtXY(x int, y int) IGeographicMapCellPosition {
-        var allBinaryTiledLayer IAllBinaryTiledLayer = this.GetAllBinaryTiledLayer(); _ = allBinaryTiledLayer
+        var allBinaryTiledLayer IAllBinaryTiledLayer = JavaDesktopDynamic[IBasicGeographicMap](this).GetAllBinaryTiledLayer(); _ = allBinaryTiledLayer
         var i_column int = this.MathUtil.Abs(x / allBinaryTiledLayer.GetCellHeight()); _ = i_column
         var i_row int = this.MathUtil.Abs(y / allBinaryTiledLayer.GetCellWidth()); _ = i_row
         return this.GeographicMapCellPositionFactory.GetAt(i_column, i_row)
@@ -180,7 +213,7 @@ func (this *BasicGeographicMap) GetCellPositionAtXY(x int, y int) IGeographicMap
 
 
 func (this *BasicGeographicMap) GetCellPositionAtXYNoThrow(x int, y int) IGeographicMapCellPosition {
-        var allBinaryTiledLayer IAllBinaryTiledLayer = this.GetAllBinaryTiledLayer(); _ = allBinaryTiledLayer
+        var allBinaryTiledLayer IAllBinaryTiledLayer = JavaDesktopDynamic[IBasicGeographicMap](this).GetAllBinaryTiledLayer(); _ = allBinaryTiledLayer
         var i_column int = this.MathUtil.Abs(x / allBinaryTiledLayer.GetCellHeight()); _ = i_column
         var i_row int = this.MathUtil.Abs(y / allBinaryTiledLayer.GetCellWidth()); _ = i_row
         if allBinaryTiledLayer.GetColumns() > i_column && allBinaryTiledLayer.GetRows() > i_row {
@@ -189,7 +222,7 @@ func (this *BasicGeographicMap) GetCellPositionAtXYNoThrow(x int, y int) IGeogra
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                tryControl1, tryResult1 = 1, SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION; return
+                tryControl1, tryResult1 = 1, (*SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION_Access()); return
                     }
                 }()
                 tryControl1, tryResult1 = 1, this.GeographicMapCellPositionFactory.GetAt(i_column, i_row); return
@@ -198,7 +231,7 @@ func (this *BasicGeographicMap) GetCellPositionAtXYNoThrow(x int, y int) IGeogra
                 return tryResult1
             }
         } else {
-            return SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION
+            return (*SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION_Access())
         }
     panic("unreachable")
 }
@@ -206,7 +239,9 @@ func (this *BasicGeographicMap) GetCellPositionAtXYNoThrow(x int, y int) IGeogra
 
 // throws Exception
 func (this *BasicGeographicMap) IsOnMap(geographicMapCellPosition IGeographicMapCellPosition) bool {
-        var allBinaryTiledLayer IAllBinaryTiledLayer = this.GetAllBinaryTiledLayer(); _ = allBinaryTiledLayer
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
+        var allBinaryTiledLayer IAllBinaryTiledLayer = JavaDesktopDynamic[IBasicGeographicMap](this).GetAllBinaryTiledLayer(); _ = allBinaryTiledLayer
         var i_column int = geographicMapCellPosition.GetColumn(); _ = i_column
         var i_row int = geographicMapCellPosition.GetRow(); _ = i_row
         if allBinaryTiledLayer.GetColumns() > i_column && allBinaryTiledLayer.GetRows() > i_row {
@@ -220,8 +255,10 @@ func (this *BasicGeographicMap) IsOnMap(geographicMapCellPosition IGeographicMap
 
 // throws Exception
 func (this *BasicGeographicMap) GetCellPositionAtNoThrow(x int, y int, x2 int, y2 int, geographicMapCellPositionList IBasicArrayList) IBasicArrayList {
+geographicMapCellPositionList = JavaDesktopDynamic(geographicMapCellPositionList)
+
         geographicMapCellPositionList.Clear()
-        var allBinaryTiledLayer IAllBinaryTiledLayer = this.GetAllBinaryTiledLayer(); _ = allBinaryTiledLayer
+        var allBinaryTiledLayer IAllBinaryTiledLayer = JavaDesktopDynamic[IBasicGeographicMap](this).GetAllBinaryTiledLayer(); _ = allBinaryTiledLayer
         var i_columnMin int = this.MathUtil.Abs(x / allBinaryTiledLayer.GetCellHeight()); _ = i_columnMin
         var i_rowMin int = this.MathUtil.Abs(y / allBinaryTiledLayer.GetCellWidth()); _ = i_rowMin
         var i_columnMax int = this.MathUtil.Abs(x2 / allBinaryTiledLayer.GetCellHeight()) + 1; _ = i_columnMax
@@ -239,6 +276,8 @@ func (this *BasicGeographicMap) GetCellPositionAtNoThrow(x int, y int, x2 int, y
 
 // throws Exception
 func (this *BasicGeographicMap) GetCellPositionsAt(layer ILayer, currentCellPositionArray [][]IGeographicMapCellPosition, cellPositionArray [][]IGeographicMapCellPosition) bool {
+layer = JavaDesktopDynamic(layer)
+
         var hasChanged bool = false; _ = hasChanged
         var size int = len(cellPositionArray); _ = size
         var size2 int = len(cellPositionArray[0]); _ = size2
@@ -261,7 +300,7 @@ func (this *BasicGeographicMap) GetCellPositionsAt(layer ILayer, currentCellPosi
 // throws Exception
 func (this *BasicGeographicMap) GetCellTypeAtXY(x int, y int) IGeographicMapCellType {
         var cellPosition IGeographicMapCellPosition = this.GetCellPositionAtXY(x, y); _ = cellPosition
-        return this.GetCellTypeAt(cellPosition)
+        return JavaDesktopDynamic[IBasicGeographicMap](this).GetCellTypeAt(cellPosition)
 }
 
 
@@ -307,6 +346,8 @@ func (this *BasicGeographicMap) GetCellTypeFromMapCellTypeInt(cellTypeId int) in
 
 // throws Exception
 func (this *BasicGeographicMap) GetCellTypeAt(cellPosition IGeographicMapCellPosition) IGeographicMapCellType {
+cellPosition = JavaDesktopDynamic(cellPosition)
+
         return this.SimpleGeographicMap.GetCellTypeAt(cellPosition)
 }
 
@@ -320,3 +361,13 @@ func (this *BasicGeographicMap) GetBackgroundBasicColor() *BasicColor {
         return this.SimpleGeographicMap.GetBackgroundBasicColor()
 }
 
+var BasicGeographicMap_classInit JavaClassInit
+func BasicGeographicMap_EnsureInitialized() {
+BasicGeographicMap_classInit.Ensure(func() {
+BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY = make([]IBasicGeographicMap, 0)
+})
+}
+func BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY_Access() *[]IBasicGeographicMap { BasicGeographicMap_EnsureInitialized(); return &BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY }
+
+func (this *BasicGeographicMap) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BasicGeographicMap) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

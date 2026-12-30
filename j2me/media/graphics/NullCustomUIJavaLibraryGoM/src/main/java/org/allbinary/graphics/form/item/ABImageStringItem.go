@@ -42,7 +42,10 @@ func (this *ABImageStringItem) ABImageStringItem_() *ABImageStringItem {
 
 
 func NewABImageStringItem() *ABImageStringItem {
-    this := &ABImageStringItem{}
+javaObject := new(ABImageStringItem)
+ return JavaInit_NewABImageStringItem(javaObject, javaObject) }
+func JavaInit_NewABImageStringItem(this *ABImageStringItem, javaSelf any) *ABImageStringItem {
+    
     return this
 }
 

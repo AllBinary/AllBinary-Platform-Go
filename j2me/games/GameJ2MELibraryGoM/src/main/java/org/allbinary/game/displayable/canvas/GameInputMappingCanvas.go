@@ -58,8 +58,8 @@ type GameInputMappingCanvas struct {
 // Implements InputMappingInterface
 
 var GameInputMappingCanvas_NAME string = "GameInputMappingCanvas"
-var GameInputMappingCanvas_DISPLAY ICommand = NewCommand("Controls", StringUtil_GetInstance().EMPTY_STRING, Command_SCREEN, 2)
-var GameInputMappingCanvas_DEFAULT ICommand = NewCommand("Default", StringUtil_GetInstance().EMPTY_STRING, Command_SCREEN, 2)
+var GameInputMappingCanvas_DISPLAY ICommand 
+var GameInputMappingCanvas_DEFAULT ICommand 
 
 func (this *GameInputMappingCanvas) initFields() {
     
@@ -75,12 +75,33 @@ func (this *GameInputMappingCanvas) initFields() {
 
 
 func NewGameInputMappingCanvas(abeClientInformation AbeClientInformationInterface, commandListener CommandListener, allBinaryGameLayerManager IAllBinaryGameLayerManager, helpPaintable IHelpPaintable) *GameInputMappingCanvas {
-    this := &GameInputMappingCanvas{}
-        this.GameCommandCanvas = *NewGameCommandCanvas(commandListener, GameInputMappingCanvas_NAME, allBinaryGameLayerManager.GetBackgroundBasicColor(), allBinaryGameLayerManager.GetForegroundBasicColor())
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+commandListener = JavaDesktopDynamic(commandListener)
+
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
+helpPaintable = JavaDesktopDynamic(helpPaintable)
+
+javaObject := new(GameInputMappingCanvas)
+ return JavaInit_NewGameInputMappingCanvas(javaObject, javaObject, abeClientInformation, commandListener, allBinaryGameLayerManager, helpPaintable) }
+func JavaInit_NewGameInputMappingCanvas(this *GameInputMappingCanvas, javaSelf any, abeClientInformation AbeClientInformationInterface, commandListener CommandListener, allBinaryGameLayerManager IAllBinaryGameLayerManager, helpPaintable IHelpPaintable) *GameInputMappingCanvas {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+commandListener = JavaDesktopDynamic(commandListener)
+
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
+helpPaintable = JavaDesktopDynamic(helpPaintable)
+
+GameInputMappingCanvas_EnsureInitialized()
+
+    
+        JavaInit_NewGameCommandCanvas(&this.GameCommandCanvas, javaSelf, commandListener, GameInputMappingCanvas_NAME, allBinaryGameLayerManager.GetBackgroundBasicColor(), allBinaryGameLayerManager.GetForegroundBasicColor())
         this.initFields()
         this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
         if helpPaintable == nil {
-            panic(errors.New(fmt.Sprint("Help Paintable Exception")))
+            panic(errors.New(JavaDesktopString("Help Paintable Exception")))
         }
         this.AbeClientInformation = abeClientInformation
         this.HelpPaintable = func() IInputMappingHelpPaintable { value := any(helpPaintable); if value == nil { var zero IInputMappingHelpPaintable; return zero }; return value.(IInputMappingHelpPaintable) }()
@@ -102,10 +123,12 @@ func (this *GameInputMappingCanvas) Close() {
 
 
 func (this *GameInputMappingCanvas) InitCommands(cmdListener CommandListener) {
+cmdListener = JavaDesktopDynamic(cmdListener)
+
         this.RemoveAllCommands()
-        this.AddCommand(GameCommandsFactory_GetInstance().CLOSE_AND_SHOW_GAME_CANVAS)
-        this.AddCommand(GameInputMappingCanvas_DEFAULT)
-        this.AddCommand(GameInputMappingInstructionsCanvas_DISPLAY)
+        JavaDesktopDynamic[IMyCanvas](this).AddCommand(GameCommandsFactory_GetInstance().CLOSE_AND_SHOW_GAME_CANVAS)
+        JavaDesktopDynamic[IMyCanvas](this).AddCommand((*GameInputMappingCanvas_DEFAULT_Access()))
+        JavaDesktopDynamic[IMyCanvas](this).AddCommand((*GameInputMappingInstructionsCanvas_DISPLAY_Access()))
         this.SetCommandListener(cmdListener)
 }
 
@@ -116,7 +139,7 @@ func (this *GameInputMappingCanvas) KeyPressed(keyCode int) {
 
 
 func (this *GameInputMappingCanvas) KeyReleased(keyCode int) {
-        this.KeyReleasedByDevice(keyCode, 0)
+        JavaDesktopDynamic[IGameCommandCanvas](this).KeyReleasedByDevice(keyCode, 0)
 }
 
 
@@ -140,7 +163,7 @@ func (this *GameInputMappingCanvas) AddGameKey(keyCode int, repeated bool) {
             this.LogUtil.Put("Key Event Error", this, this.GameInputStrings.ADD_KEY_EVENT, e)
                 }
             }()
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Raw Device Key Code: ").Append(strconv.FormatInt(int64(keyCode), 16))), this, this.GameInputStrings.ADD_KEY_EVENT)
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("Raw Device Key Code: ").Append(strconv.FormatInt(int64(keyCode), 16))), this, this.GameInputStrings.ADD_KEY_EVENT)
             var gameKey *GameKey = this.InputToGameKeyMapping.GetInstanceForCanvas(this, keyCode); _ = gameKey
             var input IInput = this.InputFactory.GetInstanceById(keyCode); _ = input
             this.ProcessInputMapping(gameKey, input)
@@ -153,12 +176,14 @@ func (this *GameInputMappingCanvas) AddGameKey(keyCode int, repeated bool) {
 
 // throws Exception
 func (this *GameInputMappingCanvas) ProcessInputMapping(gameKey *GameKey, input IInput) {
+input = JavaDesktopDynamic(input)
+
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         stringBuffer.Append("Start Passed GameKey: ")
         stringBuffer.Append(this.StringUtil.ToString(gameKey))
         stringBuffer.Append(" Input: ")
         stringBuffer.Append(this.StringUtil.ToString(input))
-        this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, this.CommonStrings.PROCESS)
+        this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, this.CommonStrings.PROCESS)
         if this.SelectedGameKey != this.NONE {
             this.GameActionCrud(gameKey, input)
         } else {
@@ -168,7 +193,7 @@ func (this *GameInputMappingCanvas) ProcessInputMapping(gameKey *GameKey, input 
 
 
 func (this *GameInputMappingCanvas) SetSelectedAction(gameKey *GameKey) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Selected GameKey: ").Append(this.StringUtil.ToString(gameKey))), this, "setSelectedAction")
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("Selected GameKey: ").Append(this.StringUtil.ToString(gameKey))), this, "setSelectedAction")
         this.SelectedGameKey = gameKey
         this.SelectedInput = this.NONE
         this.HelpPaintable.Update(this.SelectedGameKey, this.SelectedInput)
@@ -178,17 +203,19 @@ func (this *GameInputMappingCanvas) SetSelectedAction(gameKey *GameKey) {
 
 // throws Exception
 func (this *GameInputMappingCanvas) GameActionCrud(gameKey *GameKey, input IInput) {
+input = JavaDesktopDynamic(input)
+
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         stringBuffer.Append("Start GameKey: ")
         stringBuffer.Append(this.StringUtil.ToString(this.SelectedGameKey))
         stringBuffer.Append(" Input: ")
         stringBuffer.Append(this.StringUtil.ToString(this.SelectedInput))
-        this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "gameActionCrud")
+        this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, "gameActionCrud")
         if this.SelectedInput == this.NONE {
             var list IBasicArrayList = this.InputMapping.GetInputMapping().GetMappedInput(this.SelectedGameKey); _ = list
             var isInputAlreadyMappedToSelectedAction bool = list.Contains(input); _ = isInputAlreadyMappedToSelectedAction
             if isInputAlreadyMappedToSelectedAction {
-                this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Already Mapped Input: ").Append(this.StringUtil.ToString(input))), this, "gameActionCrud")
+                this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("Already Mapped Input: ").Append(this.StringUtil.ToString(input))), this, "gameActionCrud")
                 this.SelectedInput = input
                 this.HelpPaintable.Update(this.SelectedGameKey, this.SelectedInput)
                 this.RepaintBehavior.OnChangeRepaint(this)
@@ -205,6 +232,8 @@ func (this *GameInputMappingCanvas) GameActionCrud(gameKey *GameKey, input IInpu
 
 // throws Exception
 func (this *GameInputMappingCanvas) AddNewMapping(gameKey *GameKey, input IInput) {
+input = JavaDesktopDynamic(input)
+
         var METHOD_NAME string = "addNewMapping"; _ = METHOD_NAME
         this.LogUtil.PutF(this.CommonStrings.START, this, METHOD_NAME)
         var isInputAlreadyMapped bool = this.InputMapping.GetInputMapping().IsMapped(input); _ = isInputAlreadyMapped
@@ -214,7 +243,7 @@ func (this *GameInputMappingCanvas) AddNewMapping(gameKey *GameKey, input IInput
             stringBuffer.Append(this.StringUtil.ToString(this.SelectedGameKey))
             stringBuffer.Append(" Input: ")
             stringBuffer.Append(this.StringUtil.ToString(this.SelectedInput))
-            this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, METHOD_NAME)
+            this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, METHOD_NAME)
             this.InputMapping.GetInputMapping().Add(this.SelectedGameKey, input)
             this.SelectedInput = input
             this.Update()
@@ -236,7 +265,7 @@ func (this *GameInputMappingCanvas) DeleteCurrentMapping() {
             stringBuffer.Append(this.StringUtil.ToString(this.SelectedGameKey))
             stringBuffer.Append(" Input: ")
             stringBuffer.Append(this.StringUtil.ToString(this.SelectedInput))
-            this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, METHOD_NAME)
+            this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, METHOD_NAME)
             this.InputMapping.GetInputMapping().Remove(this.SelectedGameKey, this.SelectedInput)
             this.SelectedInput = this.NONE
             this.Update()
@@ -263,9 +292,20 @@ func (this *GameInputMappingCanvas) Update() {
 
 
 func (this *GameInputMappingCanvas) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.ColorFillPaintable.Paint(graphics)
         this.HelpPaintable.Paint(graphics)
         this.Paintable.Paint(graphics)
         this.GameCommandCanvas.Paint(graphics)
 }
 
+var GameInputMappingCanvas_classInit JavaClassInit
+func GameInputMappingCanvas_EnsureInitialized() {
+GameInputMappingCanvas_classInit.Ensure(func() {
+GameInputMappingCanvas_DISPLAY = NewCommand("Controls", StringUtil_GetInstance().EMPTY_STRING, Command_SCREEN, 2)
+GameInputMappingCanvas_DEFAULT = NewCommand("Default", StringUtil_GetInstance().EMPTY_STRING, Command_SCREEN, 2)
+})
+}
+func GameInputMappingCanvas_DISPLAY_Access() *ICommand { GameInputMappingCanvas_EnsureInitialized(); return &GameInputMappingCanvas_DISPLAY }
+func GameInputMappingCanvas_DEFAULT_Access() *ICommand { GameInputMappingCanvas_EnsureInitialized(); return &GameInputMappingCanvas_DEFAULT }

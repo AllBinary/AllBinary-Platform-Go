@@ -51,7 +51,10 @@ type LifeLayerFactory struct {
 
 
 func NewLifeLayerFactory() *LifeLayerFactory {
-    this := &LifeLayerFactory{}
+javaObject := new(LifeLayerFactory)
+ return JavaInit_NewLifeLayerFactory(javaObject, javaObject) }
+func JavaInit_NewLifeLayerFactory(this *LifeLayerFactory, javaSelf any) *LifeLayerFactory {
+    
     return this
 }
 
@@ -60,4 +63,3 @@ func NewLifeLayerFactory() *LifeLayerFactory {
 func (this *LifeLayerFactory) GetInstance() IAllBinaryLayer {
         return NewLifeLayer()
 }
-

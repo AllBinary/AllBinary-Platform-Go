@@ -49,8 +49,11 @@ type TouchFeature struct {
 
 
 func NewTouchFeature(name string) *TouchFeature {
-    this := &TouchFeature{}
-        this.Feature = *NewFeature(name)
+javaObject := new(TouchFeature)
+ return JavaInit_NewTouchFeature(javaObject, javaObject, name) }
+func JavaInit_NewTouchFeature(this *TouchFeature, javaSelf any, name string) *TouchFeature {
+    
+        JavaInit_NewFeature(&this.Feature, javaSelf, name)
     return this
 }
 

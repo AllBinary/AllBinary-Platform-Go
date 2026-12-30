@@ -53,8 +53,11 @@ func (this *CapitalEvent) initFields() {
 
 
 func NewCapitalEvent(anyType any) *CapitalEvent {
-    this := &CapitalEvent{}
-        this.AllBinaryEventObject = *NewAllBinaryEventObject(anyType)
+javaObject := new(CapitalEvent)
+ return JavaInit_NewCapitalEvent(javaObject, javaObject, anyType) }
+func JavaInit_NewCapitalEvent(this *CapitalEvent, javaSelf any, anyType any) *CapitalEvent {
+    
+        JavaInit_NewAllBinaryEventObject(&this.AllBinaryEventObject, javaSelf, anyType)
         this.initFields()
     return this
 }
@@ -64,7 +67,7 @@ func (this *CapitalEvent) ToString() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         stringBuffer.Append("CapitalEvent: Value: \n")
         stringBuffer.Appendint(this.GetValue())
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *CapitalEvent) String() string {
@@ -80,4 +83,3 @@ func (this *CapitalEvent) GetValue() int {
 func (this *CapitalEvent) SetValue(value int) {
         this.Value = value
 }
-

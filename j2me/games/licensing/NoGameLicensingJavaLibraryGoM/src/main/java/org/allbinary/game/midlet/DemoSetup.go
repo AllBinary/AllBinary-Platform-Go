@@ -57,11 +57,15 @@ func (this *DemoSetup) DemoSetup_() *DemoSetup {
 
 
 func NewDemoSetup() *DemoSetup {
-    this := &DemoSetup{}
+javaObject := new(DemoSetup)
+ return JavaInit_NewDemoSetup(javaObject, javaObject) }
+func JavaInit_NewDemoSetup(this *DemoSetup, javaSelf any) *DemoSetup {
+    
     return this
 }
 
 
 func (this *DemoSetup) Init(gameMidlet IGameMidlet) {
-}
+gameMidlet = JavaDesktopDynamic(gameMidlet)
 
+}

@@ -58,8 +58,11 @@ func (this *PreGameSelectorPaintable) initFields() {
 
 
 func NewPreGameSelectorPaintable(title string, preGameScrollSelectionForm *PreGameScrollSelectionForm) *PreGameSelectorPaintable {
-    this := &PreGameSelectorPaintable{}
-    this.InitUpdatePaintable = *NewInitUpdatePaintable()
+javaObject := new(PreGameSelectorPaintable)
+ return JavaInit_NewPreGameSelectorPaintable(javaObject, javaObject, title, preGameScrollSelectionForm) }
+func JavaInit_NewPreGameSelectorPaintable(this *PreGameSelectorPaintable, javaSelf any, title string, preGameScrollSelectionForm *PreGameScrollSelectionForm) *PreGameSelectorPaintable {
+    
+    JavaInit_NewInitUpdatePaintable(&this.InitUpdatePaintable, javaSelf)
     this.initFields()
         this.Title = title
         var displayInfo *DisplayInfoSingleton = DisplayInfoSingleton_GetInstance(); _ = displayInfo
@@ -76,6 +79,8 @@ func (this *PreGameSelectorPaintable) Update() {
 
 
 func (this *PreGameSelectorPaintable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         graphics.SetColor(BasicColorFactory_GetInstance().WHITE.IntValue())
         this.CanvasDrawLineString.Paint(graphics, this.Title, 0)
         this.GetPreGameSelectionForm().Paint(graphics)
@@ -85,4 +90,3 @@ func (this *PreGameSelectorPaintable) Paint(graphics IGraphics) {
 func (this *PreGameSelectorPaintable) GetPreGameSelectionForm() *PreGameScrollSelectionForm {
         return this.PreGameScrollSelectionForm
 }
-

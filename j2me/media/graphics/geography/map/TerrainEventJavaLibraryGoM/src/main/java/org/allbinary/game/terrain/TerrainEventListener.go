@@ -40,13 +40,18 @@ func (this *TerrainEventListener) initFields() {
 }
 
 func NewTerrainEventListener() *TerrainEventListener {
-    this := &TerrainEventListener{}
+javaObject := new(TerrainEventListener)
+ return JavaInit_NewTerrainEventListener(javaObject, javaObject) }
+func JavaInit_NewTerrainEventListener(this *TerrainEventListener, javaSelf any) *TerrainEventListener {
+    
     this.initFields()
     return this
 }
 
 
 func (this *TerrainEventListener) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         ForcedLogUtil_Log(EventStrings_GetInstance().PERFORMANCE_MESSAGE, this)
 }
 
@@ -60,4 +65,3 @@ func (this *TerrainEventListener) OnTerrainEvent(terrainEvent *TerrainEvent) {
 func (this *TerrainEventListener) GetList() IBasicArrayList {
         return this.List
 }
-

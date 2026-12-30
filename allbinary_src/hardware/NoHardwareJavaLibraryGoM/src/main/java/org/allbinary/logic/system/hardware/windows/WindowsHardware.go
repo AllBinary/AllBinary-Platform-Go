@@ -50,7 +50,10 @@ type WindowsHardware struct {
 
 
 func NewWindowsHardware() *WindowsHardware {
-    this := &WindowsHardware{}
+javaObject := new(WindowsHardware)
+ return JavaInit_NewWindowsHardware(javaObject, javaObject) }
+func JavaInit_NewWindowsHardware(this *WindowsHardware, javaSelf any) *WindowsHardware {
+    
     return this
 }
 
@@ -125,11 +128,15 @@ func (this *WindowsHardware) String() string {
 
 
 func (this *WindowsHardware) CompareTo(hardwareInterface HardwareInterface) bool {
+hardwareInterface = JavaDesktopDynamic(hardwareInterface)
+
         return true
 }
 
 
 func (this *WindowsHardware) Difference(hardwareInterface HardwareInterface) *ABHashtable[any, any] {
+hardwareInterface = JavaDesktopDynamic(hardwareInterface)
+
         return StdUtil_GetInstance().NULL_TABLE
 }
 

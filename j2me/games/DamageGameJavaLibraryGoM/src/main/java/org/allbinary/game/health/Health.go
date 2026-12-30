@@ -43,14 +43,14 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type Health struct {
-    Health int
+    HealthField int
     MaxHealth int
     HealthListenerInterface HealthListenerInterface
 }
 
 // Implements HealthInterface
 
-var Health_NULL_HEALTH *Health = NewHealth(0)
+var Health_NULL_HEALTH *Health 
 var Health_NAME string = "Health Resource"
 var Health_HEALTH_LABEL string = "Health: "
 var Health_MAX_HEALTH_LABEL string = " Max: "
@@ -58,12 +58,17 @@ var Health_MAX_HEALTH_LABEL string = " Max: "
 func (this *Health) initFields() {
     
     
-    this.HealthListenerInterface = NullHealthListener_NULL_HEALTH_LISTENER
+    this.HealthListenerInterface = (*NullHealthListener_NULL_HEALTH_LISTENER_Access())
 }
 
 
 func NewHealth(maxHealth int) *Health {
-    this := &Health{}
+javaObject := new(Health)
+ return JavaInit_NewHealth(javaObject, javaObject, maxHealth) }
+func JavaInit_NewHealth(this *Health, javaSelf any, maxHealth int) *Health {
+Health_EnsureInitialized()
+
+    
     this.initFields()
         this.SetMaxHealth(maxHealth)
         this.SetHealth(maxHealth)
@@ -103,7 +108,7 @@ func (this *Health) Damage(ahealth int) {
             stringBuffer.Appendint(ahealth)
             stringBuffer.Append(CommonSeps_GetInstance().SPACE)
             stringBuffer.Append(this.ToString())
-            ForcedLogUtil_Log(fmt.Sprint(stringBuffer), this)
+            ForcedLogUtil_Log(JavaDesktopString(stringBuffer), this)
             return
         }
         var health int = this.GetHealth() - ahealth; _ = health
@@ -133,11 +138,11 @@ func (this *Health) SetMaxHealth(maxHealth int) {
 
 func (this *Health) SetHealth(health int) {
         if health > this.GetMaxHealth() {
-            this.Health = this.GetMaxHealth()
+            this.HealthField = this.GetMaxHealth()
         } else if health < 0 {
-            this.Health = 0
+            this.HealthField = 0
         } else {
-            this.Health = health
+            this.HealthField = health
         }
         if this.HealthListenerInterface != nil {
             this.HealthListenerInterface.OnHealthChange()
@@ -146,11 +151,13 @@ func (this *Health) SetHealth(health int) {
 
 
 func (this *Health) GetHealth() int {
-        return this.Health
+        return this.HealthField
 }
 
 
 func (this *Health) AddListener(healthGraphic HealthListenerInterface) {
+healthGraphic = JavaDesktopDynamic(healthGraphic)
+
         this.HealthListenerInterface = healthGraphic
 }
 
@@ -158,13 +165,20 @@ func (this *Health) AddListener(healthGraphic HealthListenerInterface) {
 func (this *Health) ToString() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         stringBuffer.Append(Health_HEALTH_LABEL)
-        stringBuffer.Appendint(this.Health)
+        stringBuffer.Appendint(this.HealthField)
         stringBuffer.Append(Health_MAX_HEALTH_LABEL)
         stringBuffer.Appendint(this.MaxHealth)
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *Health) String() string {
     return this.ToString()
 }
 
+var Health_classInit JavaClassInit
+func Health_EnsureInitialized() {
+Health_classInit.Ensure(func() {
+Health_NULL_HEALTH = NewHealth(0)
+})
+}
+func Health_NULL_HEALTH_Access() **Health { Health_EnsureInitialized(); return &Health_NULL_HEALTH }

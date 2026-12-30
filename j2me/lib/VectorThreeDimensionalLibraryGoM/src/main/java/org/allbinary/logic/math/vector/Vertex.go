@@ -57,7 +57,10 @@ func (this *Vertex) initFields() {
 
 
 func NewVertex() *Vertex {
-    this := &Vertex{}
+javaObject := new(Vertex)
+ return JavaInit_NewVertex(javaObject, javaObject) }
+func JavaInit_NewVertex(this *Vertex, javaSelf any) *Vertex {
+    
     this.initFields()
     return this
 }
@@ -67,14 +70,14 @@ func (this *Vertex) ToString() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         var positionStrings *PositionStrings = PositionStrings_GetInstance(); _ = positionStrings
         stringBuffer.Append(positionStrings.X_LABEL)
-        stringBuffer.Append(fmt.Sprint(this.X))
+        stringBuffer.Append(JavaDesktopString(this.X))
         stringBuffer.Append(CommonSeps_GetInstance().SPACE)
         stringBuffer.Append(positionStrings.Y_LABEL)
-        stringBuffer.Append(fmt.Sprint(this.Y))
+        stringBuffer.Append(JavaDesktopString(this.Y))
         stringBuffer.Append(CommonSeps_GetInstance().SPACE)
         stringBuffer.Append(positionStrings.Z_LABEL)
-        stringBuffer.Append(fmt.Sprint(this.Z))
-        return fmt.Sprint(stringBuffer)
+        stringBuffer.Append(JavaDesktopString(this.Z))
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *Vertex) String() string {

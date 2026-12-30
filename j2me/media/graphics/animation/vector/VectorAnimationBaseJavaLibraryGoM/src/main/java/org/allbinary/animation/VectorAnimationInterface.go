@@ -48,4 +48,3 @@ type VectorAnimationInterface interface {
     GetPoints(frame int) [][]int
 }
 
-

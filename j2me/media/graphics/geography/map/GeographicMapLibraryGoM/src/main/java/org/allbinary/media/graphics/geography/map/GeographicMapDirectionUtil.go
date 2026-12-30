@@ -48,7 +48,7 @@ type GeographicMapDirectionUtil struct {
     EQUAL string
 }
 
-var GeographicMapDirectionUtil_Instance *GeographicMapDirectionUtil = NewGeographicMapDirectionUtil()
+var GeographicMapDirectionUtil_Instance *GeographicMapDirectionUtil 
 
 func (this *GeographicMapDirectionUtil) initFields() {
     this.MESSAGE = "Cell Position should have been cached!!!"
@@ -58,12 +58,19 @@ func (this *GeographicMapDirectionUtil) initFields() {
 
 
 func GeographicMapDirectionUtil_GetInstance() *GeographicMapDirectionUtil {
-        return GeographicMapDirectionUtil_Instance
+GeographicMapDirectionUtil_EnsureInitialized()
+
+        return (*GeographicMapDirectionUtil_Instance_Access())
 }
 
 
 func NewGeographicMapDirectionUtil() *GeographicMapDirectionUtil {
-    this := &GeographicMapDirectionUtil{}
+javaObject := new(GeographicMapDirectionUtil)
+ return JavaInit_NewGeographicMapDirectionUtil(javaObject, javaObject) }
+func JavaInit_NewGeographicMapDirectionUtil(this *GeographicMapDirectionUtil, javaSelf any) *GeographicMapDirectionUtil {
+GeographicMapDirectionUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -71,6 +78,10 @@ func NewGeographicMapDirectionUtil() *GeographicMapDirectionUtil {
 
 // throws Exception
 func (this *GeographicMapDirectionUtil) GetDirectionFromCellPositionToAdjacentCellPosition(fromGeographicMapCellPosition IGeographicMapCellPosition, toGeographicMapCellPosition IGeographicMapCellPosition) *Direction {
+fromGeographicMapCellPosition = JavaDesktopDynamic(fromGeographicMapCellPosition)
+
+toGeographicMapCellPosition = JavaDesktopDynamic(toGeographicMapCellPosition)
+
         var fromColumn int = fromGeographicMapCellPosition.GetColumn(); _ = fromColumn
         var fromRow int = fromGeographicMapCellPosition.GetRow(); _ = fromRow
         var goColumn int = toGeographicMapCellPosition.GetColumn(); _ = goColumn
@@ -86,8 +97,8 @@ func (this *GeographicMapDirectionUtil) GetDirectionFromCellPositionToAdjacentCe
             return directionFactory.DOWN
         } else if fromGeographicMapCellPosition == toGeographicMapCellPosition {
             return directionFactory.NO_DIRECTION
-        } else if fromRow == goRow && fromColumn == goColumn {
-            panic(errors.New(fmt.Sprint(this.MESSAGE)))
+        } else if (int32(fromRow) == int32(goRow)) && (int32(fromColumn) == int32(goColumn)) {
+            panic(errors.New(JavaDesktopString(this.MESSAGE)))
         }
         return directionFactory.NOT_BORDERED_WITH
 }
@@ -95,19 +106,23 @@ func (this *GeographicMapDirectionUtil) GetDirectionFromCellPositionToAdjacentCe
 
 // throws Exception
 func (this *GeographicMapDirectionUtil) GetEightDirectionFromCellPositionToAdjacentCellPosition(fromGeographicMapCellPosition IGeographicMapCellPosition, toGeographicMapCellPosition IGeographicMapCellPosition) *Direction {
+fromGeographicMapCellPosition = JavaDesktopDynamic(fromGeographicMapCellPosition)
+
+toGeographicMapCellPosition = JavaDesktopDynamic(toGeographicMapCellPosition)
+
         var fromColumn int = fromGeographicMapCellPosition.GetColumn(); _ = fromColumn
         var fromRow int = fromGeographicMapCellPosition.GetRow(); _ = fromRow
         var goColumn int = toGeographicMapCellPosition.GetColumn(); _ = goColumn
         var goRow int = toGeographicMapCellPosition.GetRow(); _ = goRow
         var directionFactory *DirectionFactory = DirectionFactory_GetInstance(); _ = directionFactory
-        if fromRow == goRow {
+        if (int32(fromRow) == int32(goRow)) {
             if fromColumn - 1 == goColumn {
                 return directionFactory.LEFT
             } else if fromColumn + 1 == goColumn {
                 return directionFactory.RIGHT
             }
         } else if fromRow - 1 == goRow {
-            if fromColumn == goColumn {
+            if (int32(fromColumn) == int32(goColumn)) {
                 return directionFactory.UP
             }
             if fromColumn - 1 == goColumn {
@@ -116,7 +131,7 @@ func (this *GeographicMapDirectionUtil) GetEightDirectionFromCellPositionToAdjac
                 return directionFactory.UP_RIGHT
             }
         } else if fromRow + 1 == goRow {
-            if fromColumn == goColumn {
+            if (int32(fromColumn) == int32(goColumn)) {
                 return directionFactory.DOWN
             }
             if fromColumn - 1 == goColumn {
@@ -126,8 +141,8 @@ func (this *GeographicMapDirectionUtil) GetEightDirectionFromCellPositionToAdjac
             }
         } else if fromGeographicMapCellPosition == toGeographicMapCellPosition {
             return directionFactory.NO_DIRECTION
-        } else if fromRow == goRow && fromColumn == goColumn {
-            panic(errors.New(fmt.Sprint(this.MESSAGE)))
+        } else if (int32(fromRow) == int32(goRow)) && (int32(fromColumn) == int32(goColumn)) {
+            panic(errors.New(JavaDesktopString(this.MESSAGE)))
         }
         return directionFactory.NOT_BORDERED_WITH
 }
@@ -135,6 +150,10 @@ func (this *GeographicMapDirectionUtil) GetEightDirectionFromCellPositionToAdjac
 
 // throws Exception
 func (this *GeographicMapDirectionUtil) GetDirectionFromCellPositionToCellPosition(fromGeographicMapCellPosition IGeographicMapCellPosition, toGeographicMapCellPosition IGeographicMapCellPosition) *Direction {
+fromGeographicMapCellPosition = JavaDesktopDynamic(fromGeographicMapCellPosition)
+
+toGeographicMapCellPosition = JavaDesktopDynamic(toGeographicMapCellPosition)
+
         var fromColumn int = fromGeographicMapCellPosition.GetColumn(); _ = fromColumn
         var fromRow int = fromGeographicMapCellPosition.GetRow(); _ = fromRow
         var goColumn int = toGeographicMapCellPosition.GetColumn(); _ = goColumn
@@ -150,14 +169,18 @@ func (this *GeographicMapDirectionUtil) GetDirectionFromCellPositionToCellPositi
             return directionFactory.DOWN
         }
         var stringMaker *StringMaker = NewStringMaker(); _ = stringMaker
-        var string_ string = fmt.Sprint(stringMaker.Append(CellPosition_ToStringCellPosition(fromGeographicMapCellPosition)).Append(" == ").Append(CellPosition_ToStringCellPosition(toGeographicMapCellPosition))); _ = string_
+        var string_ string = JavaDesktopString(stringMaker.Append(CellPosition_ToStringCellPosition(fromGeographicMapCellPosition)).Append(" == ").Append(CellPosition_ToStringCellPosition(toGeographicMapCellPosition))); _ = string_
         stringMaker.Delete(0, stringMaker.Length())
-        panic(errors.New(fmt.Sprint(fmt.Sprint(stringMaker.Append("Error: ").Append(string_)))))
+        panic(errors.New(JavaDesktopString(JavaDesktopString(stringMaker.Append("Error: ").Append(string_)))))
 }
 
 
 // throws Exception
 func (this *GeographicMapDirectionUtil) GetEightDirectionFromCellPositionToCellPosition(fromGeographicMapCellPosition IGeographicMapCellPosition, toGeographicMapCellPosition IGeographicMapCellPosition) *Direction {
+fromGeographicMapCellPosition = JavaDesktopDynamic(fromGeographicMapCellPosition)
+
+toGeographicMapCellPosition = JavaDesktopDynamic(toGeographicMapCellPosition)
+
         var fromColumn int = fromGeographicMapCellPosition.GetColumn(); _ = fromColumn
         var fromRow int = fromGeographicMapCellPosition.GetRow(); _ = fromRow
         var goColumn int = toGeographicMapCellPosition.GetColumn(); _ = goColumn
@@ -165,7 +188,7 @@ func (this *GeographicMapDirectionUtil) GetEightDirectionFromCellPositionToCellP
         var directionFactory *DirectionFactory = DirectionFactory_GetInstance(); _ = directionFactory
         if fromGeographicMapCellPosition == toGeographicMapCellPosition {
             return directionFactory.NO_DIRECTION
-        } else if fromRow == goRow {
+        } else if (int32(fromRow) == int32(goRow)) {
             if fromColumn > goColumn {
                 return directionFactory.LEFT
             } else if fromColumn < goColumn {
@@ -176,7 +199,7 @@ func (this *GeographicMapDirectionUtil) GetEightDirectionFromCellPositionToCellP
                 return directionFactory.UP_LEFT
             } else if fromColumn < goColumn {
                 return directionFactory.UP_RIGHT
-            } else if fromColumn == goColumn {
+            } else if (int32(fromColumn) == int32(goColumn)) {
                 return directionFactory.UP
             }
         } else if fromRow < goRow {
@@ -184,7 +207,7 @@ func (this *GeographicMapDirectionUtil) GetEightDirectionFromCellPositionToCellP
                 return directionFactory.DOWN_LEFT
             } else if fromColumn < goColumn {
                 return directionFactory.DOWN_RIGHT
-            } else if fromColumn == goColumn {
+            } else if (int32(fromColumn) == int32(goColumn)) {
                 return directionFactory.DOWN
             }
         }
@@ -193,6 +216,13 @@ func (this *GeographicMapDirectionUtil) GetEightDirectionFromCellPositionToCellP
         stringBuffer.Append(CellPosition_ToStringCellPosition(fromGeographicMapCellPosition))
         stringBuffer.Append(this.EQUAL)
         stringBuffer.Append(CellPosition_ToStringCellPosition(toGeographicMapCellPosition))
-        panic(errors.New(fmt.Sprint(fmt.Sprint(stringBuffer))))
+        panic(errors.New(JavaDesktopString(JavaDesktopString(stringBuffer))))
 }
 
+var GeographicMapDirectionUtil_classInit JavaClassInit
+func GeographicMapDirectionUtil_EnsureInitialized() {
+GeographicMapDirectionUtil_classInit.Ensure(func() {
+GeographicMapDirectionUtil_Instance = NewGeographicMapDirectionUtil()
+})
+}
+func GeographicMapDirectionUtil_Instance_Access() **GeographicMapDirectionUtil { GeographicMapDirectionUtil_EnsureInitialized(); return &GeographicMapDirectionUtil_Instance }

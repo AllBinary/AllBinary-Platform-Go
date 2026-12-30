@@ -46,17 +46,24 @@ type NoPlayerGameInput struct {
     PlayerGameInput
 }
 
-var NoPlayerGameInput_SINGLETON *NoPlayerGameInput = NewNoPlayerGameInput()
+var NoPlayerGameInput_SINGLETON *NoPlayerGameInput 
 
 
 func NoPlayerGameInput_GetInstance() *NoPlayerGameInput {
-        return NoPlayerGameInput_SINGLETON
+NoPlayerGameInput_EnsureInitialized()
+
+        return (*NoPlayerGameInput_SINGLETON_Access())
 }
 
 
 func NewNoPlayerGameInput() *NoPlayerGameInput {
-    this := &NoPlayerGameInput{}
-        this.PlayerGameInput = *NewPlayerGameInput(NewBasicArrayListD(), NewBasicArrayListD(), -1)
+javaObject := new(NoPlayerGameInput)
+ return JavaInit_NewNoPlayerGameInput(javaObject, javaObject) }
+func JavaInit_NewNoPlayerGameInput(this *NoPlayerGameInput, javaSelf any) *NoPlayerGameInput {
+NoPlayerGameInput_EnsureInitialized()
+
+    
+        JavaInit_NewPlayerGameInput(&this.PlayerGameInput, javaSelf, NewBasicArrayListD(), NewBasicArrayListD(), -1)
     return this
 }
 
@@ -70,3 +77,11 @@ func (this *NoPlayerGameInput) OnDownGameKeyEvent(gameKeyEvent *GameKeyEvent) {
 func (this *NoPlayerGameInput) OnUpGameKeyEvent(gameKeyEvent *GameKeyEvent) {
 }
 
+
+var NoPlayerGameInput_classInit JavaClassInit
+func NoPlayerGameInput_EnsureInitialized() {
+NoPlayerGameInput_classInit.Ensure(func() {
+NoPlayerGameInput_SINGLETON = NewNoPlayerGameInput()
+})
+}
+func NoPlayerGameInput_SINGLETON_Access() **NoPlayerGameInput { NoPlayerGameInput_EnsureInitialized(); return &NoPlayerGameInput_SINGLETON }

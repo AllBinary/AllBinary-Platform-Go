@@ -56,7 +56,7 @@ type ImageCopyUtil struct {
     LEADERBOARD string
 }
 
-var ImageCopyUtil_Instance *ImageCopyUtil = NewImageCopyUtil()
+var ImageCopyUtil_Instance *ImageCopyUtil 
 
 func (this *ImageCopyUtil) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -74,12 +74,19 @@ func (this *ImageCopyUtil) initFields() {
 
 
 func ImageCopyUtil_GetInstance() *ImageCopyUtil {
-        return ImageCopyUtil_Instance
+ImageCopyUtil_EnsureInitialized()
+
+        return (*ImageCopyUtil_Instance_Access())
 }
 
 
 func NewImageCopyUtil() *ImageCopyUtil {
-    this := &ImageCopyUtil{}
+javaObject := new(ImageCopyUtil)
+ return JavaInit_NewImageCopyUtil(javaObject, javaObject) }
+func JavaInit_NewImageCopyUtil(this *ImageCopyUtil, javaSelf any) *ImageCopyUtil {
+ImageCopyUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -87,6 +94,8 @@ func NewImageCopyUtil() *ImageCopyUtil {
 
 // throws Exception
 func (this *ImageCopyUtil) CreateImageForRotation(originalImage IImage) IImage {
+originalImage = JavaDesktopDynamic(originalImage)
+
         if this.Features.IsFeature(this.OpenGLFeatureFactory.OPENGL) {
             var image IImage = originalImage; _ = image
             image = SwtOpenGLESImageBridge_AddImage(this.OpenGLUtil, image)
@@ -100,6 +109,8 @@ func (this *ImageCopyUtil) CreateImageForRotation(originalImage IImage) IImage {
 
 // throws Exception
 func (this *ImageCopyUtil) CreateImage(originalImage IImage) IImage {
+originalImage = JavaDesktopDynamic(originalImage)
+
         if !this.Features.IsFeature(this.GameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION) {
             this.LogUtil.PutF(this.NO_COPY, this, this.CommonStrings.CONSTRUCTOR)
             return originalImage
@@ -117,7 +128,7 @@ func (this *ImageCopyUtil) CreateImage(originalImage IImage) IImage {
             image = NewSwtMutableImage(SwtDeviceComponent_CreateImage(originalMutableImage.Image.GetImageData()))
         } else {
             var originalImmutableImage *SwtImmutableImage = func() *SwtImmutableImage { value := any(originalImage2); if value == nil { var zero *SwtImmutableImage; return zero }; return value.(*SwtImmutableImage) }(); _ = originalImmutableImage
-            image = NewSwtMutableImage(SwtDeviceComponent_CreateImage(originalImmutableImage.Image.GetImageData()))
+            image = NewSwtMutableImage(SwtDeviceComponent_CreateImage(originalImmutableImage.ImageField.GetImageData()))
         }
         image = SwtOpenGLESImageBridge_AddImage(this.OpenGLUtil, image)
         return image
@@ -126,6 +137,8 @@ func (this *ImageCopyUtil) CreateImage(originalImage IImage) IImage {
 
 // throws Exception
 func (this *ImageCopyUtil) CreateImageWH(originalImage IImage, width int, height int, mutable bool) IImage {
+originalImage = JavaDesktopDynamic(originalImage)
+
         var originalImage2 IImage = originalImage; _ = originalImage2
         if !this.Features.IsFeature(this.GameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION) {
             this.LogUtil.PutF(this.NO_COPY, this, this.CommonStrings.CONSTRUCTOR)
@@ -153,7 +166,7 @@ func (this *ImageCopyUtil) CreateImageWH(originalImage IImage, width int, height
         } else {
             var originalImmutableImage *SwtImmutableImage = func() *SwtImmutableImage { value := any(originalImage2); if value == nil { var zero *SwtImmutableImage; return zero }; return value.(*SwtImmutableImage) }(); _ = originalImmutableImage
             if originalImmutableImage.GetImage() != nil {
-                var imageData2 *EclipseImageData = originalImmutableImage.Image.GetImageData(); _ = imageData2
+                var imageData2 *EclipseImageData = originalImmutableImage.ImageField.GetImageData(); _ = imageData2
                 if width > 0 && height > 0 {
                     var imageData *EclipseImageData = imageData2.ScaledTo(width, height); _ = imageData
                     image = NewSwtImmutableImage(originalImage.GetName(), SwtDeviceComponent_CreateImage(imageData))
@@ -172,6 +185,8 @@ func (this *ImageCopyUtil) CreateImageWH(originalImage IImage, width int, height
 
 // throws Exception
 func (this *ImageCopyUtil) CreateImage2(originalImage IImage, width int, height int, mutable bool) IImage {
+originalImage = JavaDesktopDynamic(originalImage)
+
         var originalImage2 IImage = originalImage; _ = originalImage2
         if !this.Features.IsFeature(this.GameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION) {
             this.LogUtil.PutF(this.NO_COPY, this, this.CommonStrings.CONSTRUCTOR)
@@ -200,9 +215,9 @@ func (this *ImageCopyUtil) CreateImage2(originalImage IImage, width int, height 
                 image = originalImage
                 var openGLESImage IOpenGLESImage = SwtOpenGLESImageBridge_GetOpenGLESImage(SwtOpenGLESImageBridge_AddImage(this.OpenGLUtil, image)); _ = openGLESImage
                 var openGLESImageProperties *OpenGLESImageProperties = openGLESImage.OpenGLESImage_().OpenGLESImageProperties; _ = openGLESImageProperties
-                openGLESImageProperties.ScaleX2 = float32(((float32(width)) / openGLESImage.GetWidth()))
+                openGLESImageProperties.ScaleX2 = ((float32(width)) / float32(openGLESImage.GetWidth()))
                 openGLESImageProperties.ScaleX = openGLESImageProperties.ScaleX2
-                openGLESImageProperties.ScaleY2 = float32(((float32(height)) / openGLESImage.GetHeight()))
+                openGLESImageProperties.ScaleY2 = ((float32(height)) / float32(openGLESImage.GetHeight()))
                 openGLESImageProperties.ScaleY = openGLESImageProperties.ScaleY2
                 if strings.HasPrefix(image.GetName(), this.INFORMATION) {
                     openGLESImage.OpenGLESImage_().OpenGLESImageTranslate = NewOpenGLESDeviceImageTranslate()
@@ -240,7 +255,7 @@ func (this *ImageCopyUtil) CreateImage2(originalImage IImage, width int, height 
             } else {
                 var originalImmutableImage *SwtImmutableImage = func() *SwtImmutableImage { value := any(originalImage2); if value == nil { var zero *SwtImmutableImage; return zero }; return value.(*SwtImmutableImage) }(); _ = originalImmutableImage
                 if originalImmutableImage.GetImage() != nil {
-                    var imageData2 *EclipseImageData = originalImmutableImage.Image.GetImageData(); _ = imageData2
+                    var imageData2 *EclipseImageData = originalImmutableImage.ImageField.GetImageData(); _ = imageData2
                     var imageData *EclipseImageData = imageData2.ScaledTo(width, height); _ = imageData
                     image = NewSwtImmutableImage(originalImage.GetName(), SwtDeviceComponent_CreateImage(imageData))
                 } else {
@@ -255,6 +270,8 @@ func (this *ImageCopyUtil) CreateImage2(originalImage IImage, width int, height 
 
 // throws Exception
 func (this *ImageCopyUtil) CreateImageScale(originalImage IImage, canvasScale float32, resize bool) IImage {
+originalImage = JavaDesktopDynamic(originalImage)
+
         if !this.Features.IsFeature(this.GameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION) {
             this.LogUtil.PutF(this.NO_COPY, this, this.CommonStrings.CONSTRUCTOR)
             return originalImage
@@ -312,3 +329,10 @@ func (this *ImageCopyUtil) CreateImageScale(originalImage IImage, canvasScale fl
     panic("unreachable")
 }
 
+var ImageCopyUtil_classInit JavaClassInit
+func ImageCopyUtil_EnsureInitialized() {
+ImageCopyUtil_classInit.Ensure(func() {
+ImageCopyUtil_Instance = NewImageCopyUtil()
+})
+}
+func ImageCopyUtil_Instance_Access() **ImageCopyUtil { ImageCopyUtil_EnsureInitialized(); return &ImageCopyUtil_Instance }

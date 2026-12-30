@@ -57,14 +57,19 @@ func (this *GeographicPathFinderBase) GeographicPathFinderBase_() *GeographicPat
     return this
 }
 
-var GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASE IGeographicPathFinderBase = NewGeographicPathFinderBase()
+var GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASE IGeographicPathFinderBase 
 
 func (this *GeographicPathFinderBase) initFields() {
     this.CommonStrings = CommonStrings_GetInstance()
 }
 
 func NewGeographicPathFinderBase() *GeographicPathFinderBase {
-    this := &GeographicPathFinderBase{}
+javaObject := new(GeographicPathFinderBase)
+ return JavaInit_NewGeographicPathFinderBase(javaObject, javaObject) }
+func JavaInit_NewGeographicPathFinderBase(this *GeographicPathFinderBase, javaSelf any) *GeographicPathFinderBase {
+GeographicPathFinderBase_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -72,12 +77,27 @@ func NewGeographicPathFinderBase() *GeographicPathFinderBase {
 
 // throws Exception
 func (this *GeographicPathFinderBase) SearchTotalPath(startPathFindingNodeList IBasicArrayList, endPathFindingNodeList IBasicArrayList, totalPaths int) IBasicArrayList {
+startPathFindingNodeList = JavaDesktopDynamic(startPathFindingNodeList)
+
+endPathFindingNodeList = JavaDesktopDynamic(endPathFindingNodeList)
+
         panic(errors.New(fmt.Sprint()))
 }
 
 
 // throws Exception
 func (this *GeographicPathFinderBase) SearchTotalPathN(startPathFindingNodeList IBasicArrayList, endPathFindingNodeList IBasicArrayList, totalPaths int, multipassState *MultipassState) IBasicArrayList {
+startPathFindingNodeList = JavaDesktopDynamic(startPathFindingNodeList)
+
+endPathFindingNodeList = JavaDesktopDynamic(endPathFindingNodeList)
+
         panic(errors.New(fmt.Sprint()))
 }
 
+var GeographicPathFinderBase_classInit JavaClassInit
+func GeographicPathFinderBase_EnsureInitialized() {
+GeographicPathFinderBase_classInit.Ensure(func() {
+GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASE = NewGeographicPathFinderBase()
+})
+}
+func GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASE_Access() *IGeographicPathFinderBase { GeographicPathFinderBase_EnsureInitialized(); return &GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASE }

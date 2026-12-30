@@ -49,8 +49,11 @@ type GraphicsFeature struct {
 
 
 func NewGraphicsFeature(name string) *GraphicsFeature {
-    this := &GraphicsFeature{}
-        this.Feature = *NewFeature(name)
+javaObject := new(GraphicsFeature)
+ return JavaInit_NewGraphicsFeature(javaObject, javaObject, name) }
+func JavaInit_NewGraphicsFeature(this *GraphicsFeature, javaSelf any, name string) *GraphicsFeature {
+    
+        JavaInit_NewFeature(&this.Feature, javaSelf, name)
     return this
 }
 

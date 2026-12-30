@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ThreadPool struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
     CommonStrings *CommonStrings
     NULL_RUNNABLE *NullRunnable
@@ -81,7 +83,7 @@ func (this *ThreadPool) ThreadPool_() *ThreadPool {
 }
 
 var ThreadPool_ROOT_NAME string = "-PooledThread-"
-var ThreadPool_NORMAL_PRIORITY int = int(Thread_NORM_PRIORITY)
+var ThreadPool_NORMAL_PRIORITY int 
 
 func (this *ThreadPool) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -100,7 +102,14 @@ func (this *ThreadPool) initFields() {
 
 
 func NewThreadPool(poolName string, numThreads int, priority int) *ThreadPool {
-    this := &ThreadPool{}
+javaObject := new(ThreadPool)
+ return JavaInit_NewThreadPool(javaObject, javaObject, poolName, numThreads, priority) }
+func JavaInit_NewThreadPool(this *ThreadPool, javaSelf any, poolName string, numThreads int, priority int) *ThreadPool {
+this.javaDesktopSelf = javaSelf
+
+ThreadPool_EnsureInitialized()
+
+    
     this.initFields()
         this.PoolName = poolName
         this.Priority = priority
@@ -130,6 +139,8 @@ func (this *ThreadPool) RunAPriorityTask() {
 
 
 func (this *ThreadPool) RunTaskWithPriority(task PriorityRunnable) {
+task = JavaDesktopDynamic(task)
+
         { // synchronized (this)
             if !this.IsAlive {
                 this.Init()
@@ -249,6 +260,17 @@ func (this *ThreadPool) CompletedTask(task Runnable) {
 
 
 func (this *ThreadPool) CreateName() string {
-        return fmt.Sprint(NewStringMaker().Append(this.PoolName).Append(ThreadPool_ROOT_NAME).Appendint(Java_PostIncrement(&this.ThreadID)))
+        return JavaDesktopString(NewStringMaker().Append(this.PoolName).Append(ThreadPool_ROOT_NAME).Appendint(Java_PostIncrement(&this.ThreadID)))
 }
 
+
+var ThreadPool_classInit JavaClassInit
+func ThreadPool_EnsureInitialized() {
+ThreadPool_classInit.Ensure(func() {
+ThreadPool_NORMAL_PRIORITY = int(Thread_NORM_PRIORITY)
+})
+}
+func ThreadPool_NORMAL_PRIORITY_Access() *int { ThreadPool_EnsureInitialized(); return &ThreadPool_NORMAL_PRIORITY }
+
+func (this *ThreadPool) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ThreadPool) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

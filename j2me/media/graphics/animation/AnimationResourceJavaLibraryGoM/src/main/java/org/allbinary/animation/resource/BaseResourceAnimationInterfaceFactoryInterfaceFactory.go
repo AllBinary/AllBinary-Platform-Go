@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BaseResourceAnimationInterfaceFactoryInterfaceFactory struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
     CommonStrings *CommonStrings
     Hashtable *ABHashtable[any, any]
@@ -93,7 +95,12 @@ func (this *BaseResourceAnimationInterfaceFactoryInterfaceFactory) initFields() 
 
 
 func NewBaseResourceAnimationInterfaceFactoryInterfaceFactory(name string, hashtable *ABHashtable[any, any], rectangleHashtable *ABHashtable[any, any], rectangleArrayHashtable *ABHashtable[any, any]) *BaseResourceAnimationInterfaceFactoryInterfaceFactory {
-    this := &BaseResourceAnimationInterfaceFactoryInterfaceFactory{}
+javaObject := new(BaseResourceAnimationInterfaceFactoryInterfaceFactory)
+ return JavaInit_NewBaseResourceAnimationInterfaceFactoryInterfaceFactory(javaObject, javaObject, name, hashtable, rectangleHashtable, rectangleArrayHashtable) }
+func JavaInit_NewBaseResourceAnimationInterfaceFactoryInterfaceFactory(this *BaseResourceAnimationInterfaceFactoryInterfaceFactory, javaSelf any, name string, hashtable *ABHashtable[any, any], rectangleHashtable *ABHashtable[any, any], rectangleArrayHashtable *ABHashtable[any, any]) *BaseResourceAnimationInterfaceFactoryInterfaceFactory {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         this.Hashtable = hashtable
         this.RectangleHashtable = rectangleHashtable
@@ -111,20 +118,24 @@ func (this *BaseResourceAnimationInterfaceFactoryInterfaceFactory) GetName() str
 // throws Exception
 func (this *BaseResourceAnimationInterfaceFactoryInterfaceFactory) Init(level int) {
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Available List of Animations: ").Append(fmt.Sprint(this.Hashtable))), this, commonStrings.INIT)
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("Available List of Animations: ").Append(JavaDesktopString(this.Hashtable))), this, commonStrings.INIT)
         this.SetInitialized(true)
 }
 
 
 // throws Exception
 func (this *BaseResourceAnimationInterfaceFactoryInterfaceFactory) InitImageCache(imageCache IImageCache, level int) {
+imageCache = JavaDesktopDynamic(imageCache)
+
 }
 
 
 // throws Exception
 func (this *BaseResourceAnimationInterfaceFactoryInterfaceFactory) Add(resource string, animationInterfaceFactoryInterface BasicAnimationInterfaceFactoryInterface) {
+animationInterfaceFactoryInterface = JavaDesktopDynamic(animationInterfaceFactoryInterface)
+
         if this.Hashtable.ContainsKey(func() any { value := any(resource); if value == nil { var zero any; return zero }; return value.(any) }()) {
-            panic(errors.New(fmt.Sprint(fmt.Sprint(NewStringMaker().Append("Resource Already Created: ").Append(resource)))))
+            panic(errors.New(JavaDesktopString(JavaDesktopString(NewStringMaker().Append("Resource Already Created: ").Append(resource)))))
         }
         this.Hashtable.Put(resource, animationInterfaceFactoryInterface)
 }
@@ -134,7 +145,7 @@ func (this *BaseResourceAnimationInterfaceFactoryInterfaceFactory) Add(resource 
 func (this *BaseResourceAnimationInterfaceFactoryInterfaceFactory) GetBasicAnimationInterfaceFactoryInstance(resource string) BasicAnimationInterfaceFactoryInterface {
         var basicAnimationInterfaceFactoryInterfaceCanBeNull any = this.Hashtable.Get(resource); _ = basicAnimationInterfaceFactoryInterfaceCanBeNull
         if basicAnimationInterfaceFactoryInterfaceCanBeNull == nil {
-            return NullAnimationFactory_NULL_NOT_FOR_USE_ANIMATION_FACTORY
+            return (*NullAnimationFactory_NULL_NOT_FOR_USE_ANIMATION_FACTORY_Access())
         }
         return func() BasicAnimationInterfaceFactoryInterface { value := any(basicAnimationInterfaceFactoryInterfaceCanBeNull); if value == nil { var zero BasicAnimationInterfaceFactoryInterface; return zero }; return value.(BasicAnimationInterfaceFactoryInterface) }()
 }
@@ -144,7 +155,7 @@ func (this *BaseResourceAnimationInterfaceFactoryInterfaceFactory) GetBasicAnima
 func (this *BaseResourceAnimationInterfaceFactoryInterfaceFactory) GetRectangle(resource string) *Rectangle {
         var rectangleCanBeNull any = this.RectangleHashtable.Get(resource); _ = rectangleCanBeNull
         if rectangleCanBeNull == nil {
-            return RectangleFactory_SINGLETON
+            return (*RectangleFactory_SINGLETON_Access())
         }
         return func() *Rectangle { value := any(rectangleCanBeNull); if value == nil { var zero *Rectangle; return zero }; return value.(*Rectangle) }()
 }
@@ -163,7 +174,7 @@ func (this *BaseResourceAnimationInterfaceFactoryInterfaceFactory) GetRectangleA
             var rectangleArrayOfArrays [][]*Rectangle = func() [][]*Rectangle { value := any(valueCanBeNull); if value == nil { var zero [][]*Rectangle; return zero }; return value.([][]*Rectangle) }(); _ = rectangleArrayOfArrays
             return rectangleArrayOfArrays
         } else {
-            return RectangleFactory_ARRAY_OF_ARRAYS
+            return (*RectangleFactory_ARRAY_OF_ARRAYS_Access())
         }
     panic("unreachable")
 }
@@ -192,7 +203,7 @@ func (this *BaseResourceAnimationInterfaceFactoryInterfaceFactory) IsLoadingLeve
 
 
 func (this *BaseResourceAnimationInterfaceFactoryInterfaceFactory) ToString() string {
-        return fmt.Sprint(NewStringMaker().Append(Java_ClassName(reflect.TypeOf(this))).Append(CommonSeps_GetInstance().SEMICOLON).Append(CommonSeps_GetInstance().SPACE).Append(this.Name))
+        return JavaDesktopString(NewStringMaker().Append(Java_ClassName(reflect.TypeOf(this))).Append(CommonSeps_GetInstance().SEMICOLON).Append(CommonSeps_GetInstance().SPACE).Append(this.Name))
 }
 
 func (this *BaseResourceAnimationInterfaceFactoryInterfaceFactory) String() string {
@@ -224,3 +235,5 @@ func (this *BaseResourceAnimationInterfaceFactoryInterfaceFactory) IsInitialized
         return this.Initialized
 }
 
+func (this *BaseResourceAnimationInterfaceFactoryInterfaceFactory) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BaseResourceAnimationInterfaceFactoryInterfaceFactory) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

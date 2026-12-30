@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type HighScores struct {
+javaDesktopSelf any
+
     OrderedHighScoresList IBasicArrayList
     Name string
     Heading string
@@ -82,7 +84,12 @@ func (this *HighScores) initFields() {
 
 
 func NewHighScores(name string, heading string, columnTwoHeading string) *HighScores {
-    this := &HighScores{}
+javaObject := new(HighScores)
+ return JavaInit_NewHighScores(javaObject, javaObject, name, heading, columnTwoHeading) }
+func JavaInit_NewHighScores(this *HighScores, javaSelf any, name string, heading string, columnTwoHeading string) *HighScores {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         this.Name = name
         this.Heading = heading
@@ -92,6 +99,8 @@ func NewHighScores(name string, heading string, columnTwoHeading string) *HighSc
 
 
 func (this *HighScores) SetList(orderedHighScoresList IBasicArrayList) {
+orderedHighScoresList = JavaDesktopDynamic(orderedHighScoresList)
+
         this.OrderedHighScoresList = orderedHighScoresList
 }
 
@@ -144,10 +153,12 @@ func (this *HighScores) ToString() string {
         stringBuffer.Append(CommonSeps_GetInstance().SPACE)
         stringBuffer.Append(CommonLabels_GetInstance().TOTAL_LABEL)
         stringBuffer.Appendint(this.OrderedHighScoresList.Size())
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *HighScores) String() string {
-    return this.ToString()
+    return JavaDesktopDynamic[IHighScores](this).ToString()
 }
 
+func (this *HighScores) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *HighScores) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

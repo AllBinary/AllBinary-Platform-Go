@@ -49,8 +49,11 @@ type SimpleCompositeShaderUpdater struct {
 
 
 func NewSimpleCompositeShaderUpdater(uniformBlockArray []string, uniformArray []string, attributeArray []string, attributeHandleArray []int) *SimpleCompositeShaderUpdater {
-    this := &SimpleCompositeShaderUpdater{}
-        this.CompositeShaderUpdater = *NewCompositeShaderUpdater(uniformBlockArray, uniformArray, attributeArray, attributeHandleArray)
+javaObject := new(SimpleCompositeShaderUpdater)
+ return JavaInit_NewSimpleCompositeShaderUpdater(javaObject, javaObject, uniformBlockArray, uniformArray, attributeArray, attributeHandleArray) }
+func JavaInit_NewSimpleCompositeShaderUpdater(this *SimpleCompositeShaderUpdater, javaSelf any, uniformBlockArray []string, uniformArray []string, attributeArray []string, attributeHandleArray []int) *SimpleCompositeShaderUpdater {
+    
+        JavaInit_NewCompositeShaderUpdater(&this.CompositeShaderUpdater, javaSelf, uniformBlockArray, uniformArray, attributeArray, attributeHandleArray)
     return this
 }
 

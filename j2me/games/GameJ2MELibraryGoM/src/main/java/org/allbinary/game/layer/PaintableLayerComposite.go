@@ -54,8 +54,11 @@ func (this *PaintableLayerComposite) initFields() {
 
 
 func NewPaintableLayerComposite(paintableArray []ILayer) *PaintableLayerComposite {
-    this := &PaintableLayerComposite{}
-    this.Paintable = *NewPaintable()
+javaObject := new(PaintableLayerComposite)
+ return JavaInit_NewPaintableLayerComposite(javaObject, javaObject, paintableArray) }
+func JavaInit_NewPaintableLayerComposite(this *PaintableLayerComposite, javaSelf any, paintableArray []ILayer) *PaintableLayerComposite {
+    
+    JavaInit_NewPaintable(&this.Paintable, javaSelf)
     this.initFields()
         this.PaintableArray = paintableArray
     return this
@@ -63,6 +66,8 @@ func NewPaintableLayerComposite(paintableArray []ILayer) *PaintableLayerComposit
 
 
 func (this *PaintableLayerComposite) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         for index := int(len(this.PaintableArray)); Java_PreDecrement(&index) >= 0;  {
             this.PaintableArray[index].Paint(graphics)
         }
@@ -70,10 +75,11 @@ func (this *PaintableLayerComposite) Paint(graphics IGraphics) {
 
 
 func (this *PaintableLayerComposite) PaintThreed(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var paintableInterface PaintableInterface; _ = paintableInterface
         for index := int(len(this.PaintableArray)); Java_PreDecrement(&index) >= 0;  {
             paintableInterface = func() PaintableInterface { value := any(this.PaintableArray[index]); if value == nil { var zero PaintableInterface; return zero }; return value.(PaintableInterface) }()
             paintableInterface.PaintThreed(graphics)
         }
 }
-

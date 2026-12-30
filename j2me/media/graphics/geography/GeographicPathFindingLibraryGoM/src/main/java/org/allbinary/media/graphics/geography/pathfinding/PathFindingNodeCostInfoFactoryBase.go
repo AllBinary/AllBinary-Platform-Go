@@ -58,22 +58,46 @@ func (this *PathFindingNodeCostInfoFactoryBase) PathFindingNodeCostInfoFactoryBa
     return this
 }
 
-var PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE IPathFindingNodeCostInfoFactoryBase = NewPathFindingNodeCostInfoFactoryBase()
+var PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE IPathFindingNodeCostInfoFactoryBase 
 
 func NewPathFindingNodeCostInfoFactoryBase() *PathFindingNodeCostInfoFactoryBase {
-    this := &PathFindingNodeCostInfoFactoryBase{}
+javaObject := new(PathFindingNodeCostInfoFactoryBase)
+ return JavaInit_NewPathFindingNodeCostInfoFactoryBase(javaObject, javaObject) }
+func JavaInit_NewPathFindingNodeCostInfoFactoryBase(this *PathFindingNodeCostInfoFactoryBase, javaSelf any) *PathFindingNodeCostInfoFactoryBase {
+PathFindingNodeCostInfoFactoryBase_EnsureInitialized()
+
+    
     return this
 }
 
 
 // throws Exception
 func (this *PathFindingNodeCostInfoFactoryBase) Create(geographicMapInterface IBasicGeographicMap, comingFromGeographicMapCellPosition IGeographicMapCellPosition, geographicMapCellPosition IGeographicMapCellPosition, costFromStart int64, costToEnd int64) {
+comingFromGeographicMapCellPosition = JavaDesktopDynamic(comingFromGeographicMapCellPosition)
+
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
         panic(errors.New(fmt.Sprint()))
 }
 
 
 // throws Exception
 func (this *PathFindingNodeCostInfoFactoryBase) GetTotalCost(geographicMapInterface IBasicGeographicMap, comingFromGeographicMapCellPosition IGeographicMapCellPosition, geographicMapCellPosition IGeographicMapCellPosition) int64 {
+comingFromGeographicMapCellPosition = JavaDesktopDynamic(comingFromGeographicMapCellPosition)
+
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
         panic(errors.New(fmt.Sprint()))
 }
 
+var PathFindingNodeCostInfoFactoryBase_classInit JavaClassInit
+func PathFindingNodeCostInfoFactoryBase_EnsureInitialized() {
+PathFindingNodeCostInfoFactoryBase_classInit.Ensure(func() {
+PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE = NewPathFindingNodeCostInfoFactoryBase()
+})
+}
+func PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE_Access() *IPathFindingNodeCostInfoFactoryBase { PathFindingNodeCostInfoFactoryBase_EnsureInitialized(); return &PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE }

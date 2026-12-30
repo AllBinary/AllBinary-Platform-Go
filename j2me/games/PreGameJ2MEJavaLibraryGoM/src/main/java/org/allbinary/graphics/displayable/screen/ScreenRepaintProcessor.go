@@ -54,8 +54,15 @@ func (this *ScreenRepaintProcessor) initFields() {
 
 
 func NewScreenRepaintProcessor(displayable IDisplayable) *ScreenRepaintProcessor {
-    this := &ScreenRepaintProcessor{}
-    this.Processor = *NewProcessor()
+displayable = JavaDesktopDynamic(displayable)
+
+javaObject := new(ScreenRepaintProcessor)
+ return JavaInit_NewScreenRepaintProcessor(javaObject, javaObject, displayable) }
+func JavaInit_NewScreenRepaintProcessor(this *ScreenRepaintProcessor, javaSelf any, displayable IDisplayable) *ScreenRepaintProcessor {
+displayable = JavaDesktopDynamic(displayable)
+
+    
+    JavaInit_NewProcessor(&this.Processor, javaSelf)
     this.initFields()
         this.Displayable = displayable
     return this

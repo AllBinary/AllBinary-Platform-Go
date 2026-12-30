@@ -50,7 +50,7 @@ type PrimitiveLongSingleton struct {
     ZERO []rune
 }
 
-var PrimitiveLongSingleton_Instance *PrimitiveLongSingleton = NewPrimitiveLongSingleton()
+var PrimitiveLongSingleton_Instance *PrimitiveLongSingleton 
 
 func (this *PrimitiveLongSingleton) initFields() {
     this.UNK = []rune{'U', 'n', 'k'}
@@ -61,14 +61,21 @@ func (this *PrimitiveLongSingleton) initFields() {
 }
 
 func NewPrimitiveLongSingleton() *PrimitiveLongSingleton {
-    this := &PrimitiveLongSingleton{}
+javaObject := new(PrimitiveLongSingleton)
+ return JavaInit_NewPrimitiveLongSingleton(javaObject, javaObject) }
+func JavaInit_NewPrimitiveLongSingleton(this *PrimitiveLongSingleton, javaSelf any) *PrimitiveLongSingleton {
+PrimitiveLongSingleton_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func PrimitiveLongSingleton_GetInstance() *PrimitiveLongSingleton {
-        return PrimitiveLongSingleton_Instance
+PrimitiveLongSingleton_EnsureInitialized()
+
+        return (*PrimitiveLongSingleton_Instance_Access())
 }
 
 
@@ -80,6 +87,14 @@ func (this *PrimitiveLongSingleton) GetNumberFromChar(numberAsChar rune) int8 {
                 return this.NUMBER_ARRAY[index]
             }
         }
-        panic(errors.New(fmt.Sprint(fmt.Sprint(NewStringMaker().Append("numberAsChar was not in array: ").Appendchar(numberAsChar)))))
+        panic(errors.New(JavaDesktopString(JavaDesktopString(NewStringMaker().Append("numberAsChar was not in array: ").Appendchar(numberAsChar)))))
 }
 
+
+var PrimitiveLongSingleton_classInit JavaClassInit
+func PrimitiveLongSingleton_EnsureInitialized() {
+PrimitiveLongSingleton_classInit.Ensure(func() {
+PrimitiveLongSingleton_Instance = NewPrimitiveLongSingleton()
+})
+}
+func PrimitiveLongSingleton_Instance_Access() **PrimitiveLongSingleton { PrimitiveLongSingleton_EnsureInitialized(); return &PrimitiveLongSingleton_Instance }

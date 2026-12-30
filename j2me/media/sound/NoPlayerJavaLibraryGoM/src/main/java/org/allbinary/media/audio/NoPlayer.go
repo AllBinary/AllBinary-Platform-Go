@@ -46,12 +46,17 @@ type NoPlayer struct {
     BasicPlayer
 }
 
-var NoPlayer_NO_PLAYER *NoPlayer = NewNoPlayer()
+var NoPlayer_NO_PLAYER *NoPlayer 
 
 
 func NewNoPlayer() *NoPlayer {
-    this := &NoPlayer{}
-    this.BasicPlayer = *NewBasicPlayer()
+javaObject := new(NoPlayer)
+ return JavaInit_NewNoPlayer(javaObject, javaObject) }
+func JavaInit_NewNoPlayer(this *NoPlayer, javaSelf any) *NoPlayer {
+NoPlayer_EnsureInitialized()
+
+    
+    JavaInit_NewBasicPlayer(&this.BasicPlayer, javaSelf)
     return this
 }
 
@@ -74,3 +79,11 @@ func (this *NoPlayer) GetControls() []Control {
         return make([]Control, 0)
 }
 
+
+var NoPlayer_classInit JavaClassInit
+func NoPlayer_EnsureInitialized() {
+NoPlayer_classInit.Ensure(func() {
+NoPlayer_NO_PLAYER = NewNoPlayer()
+})
+}
+func NoPlayer_NO_PLAYER_Access() **NoPlayer { NoPlayer_EnsureInitialized(); return &NoPlayer_NO_PLAYER }

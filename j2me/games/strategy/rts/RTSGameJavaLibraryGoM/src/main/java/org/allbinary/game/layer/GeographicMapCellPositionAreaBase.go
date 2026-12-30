@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GeographicMapCellPositionAreaBase struct {
+javaDesktopSelf any
+
 }
 
 // Implements GeographicMapCellPositionAreaInterface
@@ -60,10 +62,17 @@ func (this *GeographicMapCellPositionAreaBase) GeographicMapCellPositionAreaBase
     return this
 }
 
-var GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE IGeographicMapCellPositionAreaBase = NewGeographicMapCellPositionAreaBase()
+var GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE IGeographicMapCellPositionAreaBase 
 
 func NewGeographicMapCellPositionAreaBase() *GeographicMapCellPositionAreaBase {
-    this := &GeographicMapCellPositionAreaBase{}
+javaObject := new(GeographicMapCellPositionAreaBase)
+ return JavaInit_NewGeographicMapCellPositionAreaBase(javaObject, javaObject) }
+func JavaInit_NewGeographicMapCellPositionAreaBase(this *GeographicMapCellPositionAreaBase, javaSelf any) *GeographicMapCellPositionAreaBase {
+this.javaDesktopSelf = javaSelf
+
+GeographicMapCellPositionAreaBase_EnsureInitialized()
+
+    
     return this
 }
 
@@ -85,6 +94,18 @@ func (this *GeographicMapCellPositionAreaBase) GetSurroundingGeographicMapCellPo
 
 // throws Exception
 func (this *GeographicMapCellPositionAreaBase) Update(geographicMapInterface IBasicGeographicMap) {
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
         panic(errors.New(fmt.Sprint()))
 }
 
+var GeographicMapCellPositionAreaBase_classInit JavaClassInit
+func GeographicMapCellPositionAreaBase_EnsureInitialized() {
+GeographicMapCellPositionAreaBase_classInit.Ensure(func() {
+GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE = NewGeographicMapCellPositionAreaBase()
+})
+}
+func GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE_Access() *IGeographicMapCellPositionAreaBase { GeographicMapCellPositionAreaBase_EnsureInitialized(); return &GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE }
+
+func (this *GeographicMapCellPositionAreaBase) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GeographicMapCellPositionAreaBase) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

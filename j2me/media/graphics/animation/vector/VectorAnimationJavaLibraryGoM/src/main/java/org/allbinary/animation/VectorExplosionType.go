@@ -47,7 +47,9 @@ type VectorExplosionType struct {
 
 
 func NewVectorExplosionType() *VectorExplosionType {
-    this := &VectorExplosionType{}
+javaObject := new(VectorExplosionType)
+ return JavaInit_NewVectorExplosionType(javaObject, javaObject) }
+func JavaInit_NewVectorExplosionType(this *VectorExplosionType, javaSelf any) *VectorExplosionType {
+    
     return this
 }
-

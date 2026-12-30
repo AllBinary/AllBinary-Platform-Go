@@ -55,10 +55,13 @@ func (this *Tokenizer) initFields() {
 
 
 func NewTokenizer(sep string) *Tokenizer {
-    this := &Tokenizer{}
+javaObject := new(Tokenizer)
+ return JavaInit_NewTokenizer(javaObject, javaObject, sep) }
+func JavaInit_NewTokenizer(this *Tokenizer, javaSelf any, sep string) *Tokenizer {
+    
     this.initFields()
         if TsUtil_GetInstance().CompareTo(sep, StringUtil_GetInstance().EMPTY_STRING) == 0 {
-            panic(errors.New(fmt.Sprint("Sep provided is not valid")))
+            panic(errors.New(JavaDesktopString("Sep provided is not valid")))
         }
         this.Sep = sep
     return this
@@ -97,6 +100,8 @@ func (this *Tokenizer) GetInsideSep(string_ string) IBasicArrayList {
 
 
 func (this *Tokenizer) GetTokensFromString(string_ string, tokenVector IBasicArrayList) IBasicArrayList {
+tokenVector = JavaDesktopDynamic(tokenVector)
+
         var index int = 0; _ = index
         var end int = 0; _ = end
         for index < len(string_) {
@@ -114,6 +119,8 @@ func (this *Tokenizer) GetTokensFromString(string_ string, tokenVector IBasicArr
 
 
 func (this *Tokenizer) GetTokens(stringVector IBasicArrayList) *ABHashtable[any, any] {
+stringVector = JavaDesktopDynamic(stringVector)
+
         var tokenHashtable *ABHashtable[any, any] = StdUtil_GetInstance().CreateHashtable(); _ = tokenHashtable
         var string_ string = StringUtil_GetInstance().EMPTY_STRING; _ = string_
         var end int = 0; _ = end

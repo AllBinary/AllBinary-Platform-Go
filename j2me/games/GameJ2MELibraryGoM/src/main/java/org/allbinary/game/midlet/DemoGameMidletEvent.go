@@ -54,8 +54,11 @@ func (this *DemoGameMidletEvent) initFields() {
 
 
 func NewDemoGameMidletEvent(anyType any, demoGameMidletState *DemoGameMidletState) *DemoGameMidletEvent {
-    this := &DemoGameMidletEvent{}
-        this.AllBinaryEventObject = *NewAllBinaryEventObject(anyType)
+javaObject := new(DemoGameMidletEvent)
+ return JavaInit_NewDemoGameMidletEvent(javaObject, javaObject, anyType, demoGameMidletState) }
+func JavaInit_NewDemoGameMidletEvent(this *DemoGameMidletEvent, javaSelf any, anyType any, demoGameMidletState *DemoGameMidletState) *DemoGameMidletEvent {
+    
+        JavaInit_NewAllBinaryEventObject(&this.AllBinaryEventObject, javaSelf, anyType)
         this.initFields()
         this.DemoGameMidletState = demoGameMidletState
     return this
@@ -75,4 +78,3 @@ func (this *DemoGameMidletEvent) SetDemoGameMidletState(demoGameMidletState *Dem
 func (this *DemoGameMidletEvent) GetDemoGameMidletState() *DemoGameMidletState {
         return this.DemoGameMidletState
 }
-

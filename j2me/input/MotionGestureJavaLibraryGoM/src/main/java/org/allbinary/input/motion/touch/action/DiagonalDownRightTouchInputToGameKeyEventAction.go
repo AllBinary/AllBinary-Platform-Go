@@ -46,20 +46,34 @@ type DiagonalDownRightTouchInputToGameKeyEventAction struct {
     GameKeyCompleteMotionGestureInputEvent
 }
 
-var DiagonalDownRightTouchInputToGameKeyEventAction_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var DiagonalDownRightTouchInputToGameKeyEventAction_Instance any 
 
 
 func DiagonalDownRightTouchInputToGameKeyEventAction_GetInstance() IGameKeyCompleteMotionGestureInputEvent {
-        if DiagonalDownRightTouchInputToGameKeyEventAction_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            DiagonalDownRightTouchInputToGameKeyEventAction_Instance = NewDiagonalDownRightTouchInputToGameKeyEventAction()
+DiagonalDownRightTouchInputToGameKeyEventAction_EnsureInitialized()
+
+        if (*DiagonalDownRightTouchInputToGameKeyEventAction_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*DiagonalDownRightTouchInputToGameKeyEventAction_Instance_Access()) = NewDiagonalDownRightTouchInputToGameKeyEventAction()
         }
-        return func() IGameKeyCompleteMotionGestureInputEvent { value := any(DiagonalDownRightTouchInputToGameKeyEventAction_Instance); if value == nil { var zero IGameKeyCompleteMotionGestureInputEvent; return zero }; return value.(IGameKeyCompleteMotionGestureInputEvent) }()
+        return func() IGameKeyCompleteMotionGestureInputEvent { value := any((*DiagonalDownRightTouchInputToGameKeyEventAction_Instance_Access())); if value == nil { var zero IGameKeyCompleteMotionGestureInputEvent; return zero }; return value.(IGameKeyCompleteMotionGestureInputEvent) }()
 }
 
 
 func NewDiagonalDownRightTouchInputToGameKeyEventAction() *DiagonalDownRightTouchInputToGameKeyEventAction {
-    this := &DiagonalDownRightTouchInputToGameKeyEventAction{}
-        this.GameKeyCompleteMotionGestureInputEvent = *NewGameKeyCompleteMotionGestureInputEvent("Diagonal Down Right Action", TouchMotionGestureFactory_GetInstance().DIAGONAL_DOWN_RIGHT, PlatformInputMappingFactory_GetInstance().GetPersistentInputMappingInstance().GetInputMapping())
+javaObject := new(DiagonalDownRightTouchInputToGameKeyEventAction)
+ return JavaInit_NewDiagonalDownRightTouchInputToGameKeyEventAction(javaObject, javaObject) }
+func JavaInit_NewDiagonalDownRightTouchInputToGameKeyEventAction(this *DiagonalDownRightTouchInputToGameKeyEventAction, javaSelf any) *DiagonalDownRightTouchInputToGameKeyEventAction {
+DiagonalDownRightTouchInputToGameKeyEventAction_EnsureInitialized()
+
+    
+        JavaInit_NewGameKeyCompleteMotionGestureInputEvent(&this.GameKeyCompleteMotionGestureInputEvent, javaSelf, "Diagonal Down Right Action", TouchMotionGestureFactory_GetInstance().DIAGONAL_DOWN_RIGHT, PlatformInputMappingFactory_GetInstance().GetPersistentInputMappingInstance().GetInputMapping())
     return this
 }
 
+var DiagonalDownRightTouchInputToGameKeyEventAction_classInit JavaClassInit
+func DiagonalDownRightTouchInputToGameKeyEventAction_EnsureInitialized() {
+DiagonalDownRightTouchInputToGameKeyEventAction_classInit.Ensure(func() {
+DiagonalDownRightTouchInputToGameKeyEventAction_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func DiagonalDownRightTouchInputToGameKeyEventAction_Instance_Access() *any { DiagonalDownRightTouchInputToGameKeyEventAction_EnsureInitialized(); return &DiagonalDownRightTouchInputToGameKeyEventAction_Instance }

@@ -62,7 +62,10 @@ func (this *AnimationFactoryInitializationVisitor) initFields() {
 }
 
 func NewAnimationFactoryInitializationVisitor() *AnimationFactoryInitializationVisitor {
-    this := &AnimationFactoryInitializationVisitor{}
+javaObject := new(AnimationFactoryInitializationVisitor)
+ return JavaInit_NewAnimationFactoryInitializationVisitor(javaObject, javaObject) }
+func JavaInit_NewAnimationFactoryInitializationVisitor(this *AnimationFactoryInitializationVisitor, javaSelf any) *AnimationFactoryInitializationVisitor {
+    
     this.initFields()
     return this
 }
@@ -83,10 +86,9 @@ func (this *AnimationFactoryInitializationVisitor) ToString() string {
         stringBuffer.Append(commonSeps.SPACE)
         stringBuffer.Append(commonLabels.HEIGHT_LABEL)
         stringBuffer.Appendint(this.Height)
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *AnimationFactoryInitializationVisitor) String() string {
     return this.ToString()
 }
-

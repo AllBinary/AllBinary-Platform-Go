@@ -48,7 +48,7 @@ type GroupLayerManagerListener struct {
     List IBasicArrayList
 }
 
-var GroupLayerManagerListener_SINGLETON *GroupLayerManagerListener = NewGroupLayerManagerListener()
+var GroupLayerManagerListener_SINGLETON *GroupLayerManagerListener 
 
 func (this *GroupLayerManagerListener) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -57,13 +57,20 @@ func (this *GroupLayerManagerListener) initFields() {
 
 
 func GroupLayerManagerListener_GetInstance() *GroupLayerManagerListener {
-        return GroupLayerManagerListener_SINGLETON
+GroupLayerManagerListener_EnsureInitialized()
+
+        return (*GroupLayerManagerListener_SINGLETON_Access())
 }
 
 
 func NewGroupLayerManagerListener() *GroupLayerManagerListener {
-    this := &GroupLayerManagerListener{}
-    this.LayerManagerEventListener = *NewLayerManagerEventListener()
+javaObject := new(GroupLayerManagerListener)
+ return JavaInit_NewGroupLayerManagerListener(javaObject, javaObject) }
+func JavaInit_NewGroupLayerManagerListener(this *GroupLayerManagerListener, javaSelf any) *GroupLayerManagerListener {
+GroupLayerManagerListener_EnsureInitialized()
+
+    
+    JavaInit_NewLayerManagerEventListener(&this.LayerManagerEventListener, javaSelf)
     this.initFields()
         LayerManagerEventHandler_GetInstance().AddListener(this)
     return this
@@ -81,6 +88,8 @@ func (this *GroupLayerManagerListener) Clear() {
 
 
 func (this *GroupLayerManagerListener) GetGroupSizeFromInterface(groupInterfaceCompositeInterface GroupInterfaceCompositeInterface) int {
+groupInterfaceCompositeInterface = JavaDesktopDynamic(groupInterfaceCompositeInterface)
+
         var groupInterfaceArray []*Group = groupInterfaceCompositeInterface.GetGroupInterface(); _ = groupInterfaceArray
         return this.GetGroupSize(groupInterfaceArray[0])
 }
@@ -115,10 +124,10 @@ func (this *GroupLayerManagerListener) AreAllOtherGroupsEmpty(groupInterface *Gr
         var id int = int(groupInterface.GetGroupId()); _ = id
         var size int = this.List.Size(); _ = size
         for index := int(size - 1); index >= 0; index-- {
-            if id != index {
+            if (int32(id) != int32(index)) {
                 var groupSize int = this.GetGroupSizeById(index); _ = groupSize
                 if groupSize != 0 {
-                    this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Group Size: ").Appendint(groupSize)), this, "areAllOtherGroupsEmpty")
+                    this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("Group Size: ").Appendint(groupSize)), this, "areAllOtherGroupsEmpty")
                     return false
                 }
             }
@@ -128,6 +137,8 @@ func (this *GroupLayerManagerListener) AreAllOtherGroupsEmpty(groupInterface *Gr
 
 
 func (this *GroupLayerManagerListener) IsIdInList(id int, excludeGroupList IBasicArrayList) bool {
+excludeGroupList = JavaDesktopDynamic(excludeGroupList)
+
         var size int = excludeGroupList.Size(); _ = size
         var groupInterfaceArray []*Group; _ = groupInterfaceArray
         var groupInterface *Group; _ = groupInterface
@@ -138,7 +149,7 @@ func (this *GroupLayerManagerListener) IsIdInList(id int, excludeGroupList IBasi
             for index2 := int(0); index2 < size2; index2++ {
                 groupInterface = groupInterfaceArray[index2]
                 groupId = int(groupInterface.GetGroupId())
-                if groupId == id {
+                if (int32(groupId) == int32(id)) {
                     return true
                 }
             }
@@ -148,6 +159,8 @@ func (this *GroupLayerManagerListener) IsIdInList(id int, excludeGroupList IBasi
 
 
 func (this *GroupLayerManagerListener) AreAllOtherGroupsLessThan(excludeGroupList IBasicArrayList, maxSize int) bool {
+excludeGroupList = JavaDesktopDynamic(excludeGroupList)
+
         var size int = this.List.Size(); _ = size
         for index := int(size - 1); index >= 0; index-- {
             if !this.IsIdInList(index, excludeGroupList) {
@@ -169,6 +182,8 @@ func (this *GroupLayerManagerListener) Init(total int) {
 
 
 func (this *GroupLayerManagerListener) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         ForcedLogUtil_Log(EventStrings_GetInstance().PERFORMANCE_MESSAGE, this)
 }
 
@@ -184,7 +199,7 @@ func (this *GroupLayerManagerListener) OnCreateLayerManagerEvent(layerManagerEve
             id = int(groupInterfaceArray[index].GetGroupId())
             groupList = func() IBasicArrayList { value := any(this.List.BasicArrayList_().ObjectArray[id]); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }()
             if groupList == nil {
-                this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("id: ").Appendint(id)), this, "onCreateLayerManagerEvent")
+                this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("id: ").Appendint(id)), this, "onCreateLayerManagerEvent")
             }
             if !groupList.Contains(layerInterface) {
                 groupList.Add(layerInterface)
@@ -224,6 +239,13 @@ func (this *GroupLayerManagerListener) Log() {
             stringBuffer.Appendint(groupList.Size())
             stringBuffer.Append(SPACE)
         }
-        this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "log")
+        this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, "log")
 }
 
+var GroupLayerManagerListener_classInit JavaClassInit
+func GroupLayerManagerListener_EnsureInitialized() {
+GroupLayerManagerListener_classInit.Ensure(func() {
+GroupLayerManagerListener_SINGLETON = NewGroupLayerManagerListener()
+})
+}
+func GroupLayerManagerListener_SINGLETON_Access() **GroupLayerManagerListener { GroupLayerManagerListener_EnsureInitialized(); return &GroupLayerManagerListener_SINGLETON }

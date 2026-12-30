@@ -48,4 +48,3 @@ type PickedUpLayerInterfaceFactoryInterface interface {
     GetAnimationInterface() IAnimation
 }
 
-

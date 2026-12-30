@@ -32,21 +32,28 @@ type MathUtil struct {
     ACCURACY int
 }
 
-var MathUtil_Instance *MathUtil = NewMathUtil()
+var MathUtil_Instance *MathUtil 
 
 func (this *MathUtil) initFields() {
     this.ACCURACY = 100
 }
 
 func NewMathUtil() *MathUtil {
-    this := &MathUtil{}
+javaObject := new(MathUtil)
+ return JavaInit_NewMathUtil(javaObject, javaObject) }
+func JavaInit_NewMathUtil(this *MathUtil, javaSelf any) *MathUtil {
+MathUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func MathUtil_GetInstance() *MathUtil {
-        return MathUtil_Instance
+MathUtil_EnsureInitialized()
+
+        return (*MathUtil_Instance_Access())
 }
 
 
@@ -111,3 +118,11 @@ func (this *MathUtil) Max(value int, value2 int) int {
         return func() int { if (value >= value2) { return value }; return value2 }()
 }
 
+
+var MathUtil_classInit JavaClassInit
+func MathUtil_EnsureInitialized() {
+MathUtil_classInit.Ensure(func() {
+MathUtil_Instance = NewMathUtil()
+})
+}
+func MathUtil_Instance_Access() **MathUtil { MathUtil_EnsureInitialized(); return &MathUtil_Instance }

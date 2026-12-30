@@ -47,20 +47,29 @@ type NoHardwareComponent struct {
 
 // Implements HardwareComponentInterface
 
-var NoHardwareComponent_Instance *NoHardwareComponent = NewNoHardwareComponent()
+var NoHardwareComponent_Instance *NoHardwareComponent 
 
 func NewNoHardwareComponent() *NoHardwareComponent {
-    this := &NoHardwareComponent{}
+javaObject := new(NoHardwareComponent)
+ return JavaInit_NewNoHardwareComponent(javaObject, javaObject) }
+func JavaInit_NewNoHardwareComponent(this *NoHardwareComponent, javaSelf any) *NoHardwareComponent {
+NoHardwareComponent_EnsureInitialized()
+
+    
     return this
 }
 
 
 func NoHardwareComponent_GetInstance() *NoHardwareComponent {
-        return NoHardwareComponent_Instance
+NoHardwareComponent_EnsureInitialized()
+
+        return (*NoHardwareComponent_Instance_Access())
 }
 
 
 func (this *NoHardwareComponent) CompareTo(componentInterface HardwareComponentInterface) bool {
+componentInterface = JavaDesktopDynamic(componentInterface)
+
         if Java_SameObject(this, componentInterface) {
             return true
         }
@@ -76,3 +85,11 @@ func (this *NoHardwareComponent) String() string {
     return this.ToString()
 }
 
+
+var NoHardwareComponent_classInit JavaClassInit
+func NoHardwareComponent_EnsureInitialized() {
+NoHardwareComponent_classInit.Ensure(func() {
+NoHardwareComponent_Instance = NewNoHardwareComponent()
+})
+}
+func NoHardwareComponent_Instance_Access() **NoHardwareComponent { NoHardwareComponent_EnsureInitialized(); return &NoHardwareComponent_Instance }

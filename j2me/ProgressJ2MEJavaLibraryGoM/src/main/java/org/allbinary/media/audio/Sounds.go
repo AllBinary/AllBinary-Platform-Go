@@ -59,7 +59,14 @@ func (this *Sounds) initFields() {
 
 
 func NewSounds(soundsFactoryInterface SoundsFactoryInterface) *Sounds {
-    this := &Sounds{}
+soundsFactoryInterface = JavaDesktopDynamic(soundsFactoryInterface)
+
+javaObject := new(Sounds)
+ return JavaInit_NewSounds(javaObject, javaObject, soundsFactoryInterface) }
+func JavaInit_NewSounds(this *Sounds, javaSelf any, soundsFactoryInterface SoundsFactoryInterface) *Sounds {
+soundsFactoryInterface = JavaDesktopDynamic(soundsFactoryInterface)
+
+    
     this.initFields()
         this.SoundsFactoryInterface = soundsFactoryInterface
     return this
@@ -81,15 +88,15 @@ func (this *Sounds) Init() {
             var soundInterface ISound = soundInterfaceArray[i]; _ = soundInterface
             if soundInterface != nil {
                 indexInteger = smallIntegerSingletonFactory.GetAt(i)
-                indexString = fmt.Sprint(indexInteger)
+                indexString = JavaDesktopString(indexInteger)
                 stringBuffer.Delete(0, stringBuffer.Length())
                 stringBuffer.Append(commonLabels.INDEX_LABEL)
                 stringBuffer.Append(indexString)
                 stringBuffer.Append(this.SoundStrings.SOUND)
                 stringBuffer.Append(Java_ClassName(reflect.TypeOf(soundInterface)))
-                this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, this.CommonStrings.INIT)
+                this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, this.CommonStrings.INIT)
                 soundInterface.Init()
-                progressCanvas.AddNormalPortion(100, fmt.Sprint(NewStringMaker().Append(this.SoundStrings.INIT_SOUND).Append(indexString)))
+                progressCanvas.AddNormalPortion(100, JavaDesktopString(NewStringMaker().Append(this.SoundStrings.INIT_SOUND).Append(indexString)))
             }
         }
         this.SoundsFactoryInterface.SetInitialized(true)

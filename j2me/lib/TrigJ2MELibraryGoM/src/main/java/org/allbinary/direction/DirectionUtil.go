@@ -47,7 +47,7 @@ type DirectionUtil struct {
     DirectionArray2 []IAngle
 }
 
-var DirectionUtil_Instance *DirectionUtil = NewDirectionUtil()
+var DirectionUtil_Instance *DirectionUtil 
 
 func (this *DirectionUtil) initFields() {
     this.DirectionArray = make([]IAngle, 10)
@@ -56,12 +56,19 @@ func (this *DirectionUtil) initFields() {
 
 
 func DirectionUtil_GetInstance() *DirectionUtil {
-        return DirectionUtil_Instance
+DirectionUtil_EnsureInitialized()
+
+        return (*DirectionUtil_Instance_Access())
 }
 
 
 func NewDirectionUtil() *DirectionUtil {
-    this := &DirectionUtil{}
+javaObject := new(DirectionUtil)
+ return JavaInit_NewDirectionUtil(javaObject, javaObject) }
+func JavaInit_NewDirectionUtil(this *DirectionUtil, javaSelf any) *DirectionUtil {
+DirectionUtil_EnsureInitialized()
+
+    
     this.initFields()
         var angleFactory *AngleFactory = AngleFactory_GetInstance(); _ = angleFactory
         var directionFactory *DirectionFactory = DirectionFactory_GetInstance(); _ = directionFactory
@@ -86,3 +93,11 @@ func (this *DirectionUtil) GetFrameAngle(direction *Direction) IAngle {
         return this.DirectionArray[direction.GetValue()]
 }
 
+
+var DirectionUtil_classInit JavaClassInit
+func DirectionUtil_EnsureInitialized() {
+DirectionUtil_classInit.Ensure(func() {
+DirectionUtil_Instance = NewDirectionUtil()
+})
+}
+func DirectionUtil_Instance_Access() **DirectionUtil { DirectionUtil_EnsureInitialized(); return &DirectionUtil_Instance }

@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BasicConstantVelocityMovement struct {
+javaDesktopSelf any
+
     Movement
     VelocityProperties IBasicVelocityProperties
     SpeedBasicDecimal *BasicDecimal
@@ -73,14 +75,23 @@ func (this *BasicConstantVelocityMovement) BasicConstantVelocityMovement_() *Bas
 
 func (this *BasicConstantVelocityMovement) initFields() {
     
-    this.SpeedBasicDecimal = BasicDecimal_ZERO_BIGDECIMAL
+    this.SpeedBasicDecimal = (*BasicDecimal_ZERO_BIGDECIMAL_Access())
     this.AxisMathVectorUtil = AxisMathVectorUtil_GetInstance()
 }
 
 
 func NewBasicConstantVelocityMovement(basicDecimal *BasicDecimal, velocityProperties IBasicVelocityProperties) *BasicConstantVelocityMovement {
-    this := &BasicConstantVelocityMovement{}
-    this.Movement = *NewMovement()
+velocityProperties = JavaDesktopDynamic(velocityProperties)
+
+javaObject := new(BasicConstantVelocityMovement)
+ return JavaInit_NewBasicConstantVelocityMovement(javaObject, javaObject, basicDecimal, velocityProperties) }
+func JavaInit_NewBasicConstantVelocityMovement(this *BasicConstantVelocityMovement, javaSelf any, basicDecimal *BasicDecimal, velocityProperties IBasicVelocityProperties) *BasicConstantVelocityMovement {
+this.javaDesktopSelf = javaSelf
+
+velocityProperties = JavaDesktopDynamic(velocityProperties)
+
+    
+    JavaInit_NewMovement(&this.Movement, javaSelf)
     this.initFields()
         this.SetSpeedBasicDecimal(basicDecimal)
         this.VelocityProperties = velocityProperties
@@ -96,6 +107,8 @@ func (this *BasicConstantVelocityMovement) Init(speedBasicDecimal *BasicDecimal,
 
 
 func (this *BasicConstantVelocityMovement) MoveOutsideRadius(layer IAllBinaryLayer, radius int64, angle int, otherAngle int) {
+layer = JavaDesktopDynamic(layer)
+
         var scaleFactorValue int = this.SpeedBasicDecimal.GetScaledFactorValue(); _ = scaleFactorValue
         var xVector int = int((this.AxisMathVectorUtil.CalculateX(radius, angle) / int64(scaleFactorValue))); _ = xVector
         var yVector int = int((this.AxisMathVectorUtil.CalculateY(radius, angle) / int64(scaleFactorValue))); _ = yVector
@@ -106,12 +119,14 @@ func (this *BasicConstantVelocityMovement) MoveOutsideRadius(layer IAllBinaryLay
 
 // throws Exception
 func (this *BasicConstantVelocityMovement) Process(layer IAllBinaryGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         layer.MoveDXYZ(this.VelocityProperties.GetVelocityXBasicDecimalP().GetScaled(), this.VelocityProperties.GetVelocityYBasicDecimalP().GetScaled(), this.VelocityProperties.GetVelocityZBasicDecimalP().GetScaled())
 }
 
 
 func (this *BasicConstantVelocityMovement) ToString() string {
-        return fmt.Sprint(this.VelocityProperties)
+        return JavaDesktopString(this.VelocityProperties)
 }
 
 func (this *BasicConstantVelocityMovement) String() string {
@@ -130,6 +145,8 @@ func (this *BasicConstantVelocityMovement) GetVelocityProperties() IBasicVelocit
 
 
 func (this *BasicConstantVelocityMovement) SetVelocityProperties(velocityProperties IBasicVelocityProperties) {
+velocityProperties = JavaDesktopDynamic(velocityProperties)
+
         this.VelocityProperties = velocityProperties
 }
 
@@ -143,3 +160,5 @@ func (this *BasicConstantVelocityMovement) GetSpeedBasicDecimal() *BasicDecimal 
         return this.SpeedBasicDecimal
 }
 
+func (this *BasicConstantVelocityMovement) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BasicConstantVelocityMovement) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

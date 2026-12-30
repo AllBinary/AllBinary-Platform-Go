@@ -49,14 +49,20 @@ type PreGameScrollSelectionForm struct {
 
 
 func NewPreGameScrollSelectionForm(title string, items []IABCustomItem, formPaintableFactory IItemPaintableFactory, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *PreGameScrollSelectionForm {
-    this := &PreGameScrollSelectionForm{}
-        this.ScrollCurrentSelectionForm = *NewScrollCurrentSelectionForm(title, items, formPaintableFactory, 0, 3, false, backgroundBasicColor, foregroundBasicColor)
+formPaintableFactory = JavaDesktopDynamic(formPaintableFactory)
+
+javaObject := new(PreGameScrollSelectionForm)
+ return JavaInit_NewPreGameScrollSelectionForm(javaObject, javaObject, title, items, formPaintableFactory, backgroundBasicColor, foregroundBasicColor) }
+func JavaInit_NewPreGameScrollSelectionForm(this *PreGameScrollSelectionForm, javaSelf any, title string, items []IABCustomItem, formPaintableFactory IItemPaintableFactory, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *PreGameScrollSelectionForm {
+formPaintableFactory = JavaDesktopDynamic(formPaintableFactory)
+
+    
+        JavaInit_NewScrollCurrentSelectionForm(&this.ScrollCurrentSelectionForm, javaSelf, title, items, formPaintableFactory, 0, 3, false, backgroundBasicColor, foregroundBasicColor)
     return this
 }
 
 
 // throws Exception
-func (this *PreGameScrollSelectionForm) Init(rectangle *Rectangle) {
+func (this *PreGameScrollSelectionForm) Init_Java(rectangle *Rectangle) {
         this.ScrollCurrentSelectionForm.Init(rectangle, FormTypeFactory_GetInstance().TEMP_HORIZONTAL_FORM)
 }
-

@@ -48,7 +48,10 @@ type J2MEUtil struct {
 
 
 func NewJ2MEUtil() *J2MEUtil {
-    this := &J2MEUtil{}
+javaObject := new(J2MEUtil)
+ return JavaInit_NewJ2MEUtil(javaObject, javaObject) }
+func JavaInit_NewJ2MEUtil(this *J2MEUtil, javaSelf any) *J2MEUtil {
+    
     return this
 }
 

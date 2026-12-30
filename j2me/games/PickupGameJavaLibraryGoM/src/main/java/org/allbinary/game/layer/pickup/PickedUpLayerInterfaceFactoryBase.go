@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type PickedUpLayerInterfaceFactoryBase struct {
+javaDesktopSelf any
+
 }
 
 // Implements PickedUpLayerInterfaceFactoryInterface
@@ -59,10 +61,17 @@ func (this *PickedUpLayerInterfaceFactoryBase) PickedUpLayerInterfaceFactoryBase
     return this
 }
 
-var PickedUpLayerInterfaceFactoryBase_NULL_PICKED_UP_LAYER_FACTORY_BASE IPickedUpLayerInterfaceFactoryBase = NewPickedUpLayerInterfaceFactoryBase()
+var PickedUpLayerInterfaceFactoryBase_NULL_PICKED_UP_LAYER_FACTORY_BASE IPickedUpLayerInterfaceFactoryBase 
 
 func NewPickedUpLayerInterfaceFactoryBase() *PickedUpLayerInterfaceFactoryBase {
-    this := &PickedUpLayerInterfaceFactoryBase{}
+javaObject := new(PickedUpLayerInterfaceFactoryBase)
+ return JavaInit_NewPickedUpLayerInterfaceFactoryBase(javaObject, javaObject) }
+func JavaInit_NewPickedUpLayerInterfaceFactoryBase(this *PickedUpLayerInterfaceFactoryBase, javaSelf any) *PickedUpLayerInterfaceFactoryBase {
+this.javaDesktopSelf = javaSelf
+
+PickedUpLayerInterfaceFactoryBase_EnsureInitialized()
+
+    
     return this
 }
 
@@ -81,3 +90,13 @@ func (this *PickedUpLayerInterfaceFactoryBase) GetPickedUpLayerType() *PickedUpL
         panic(errors.New(fmt.Sprint()))
 }
 
+var PickedUpLayerInterfaceFactoryBase_classInit JavaClassInit
+func PickedUpLayerInterfaceFactoryBase_EnsureInitialized() {
+PickedUpLayerInterfaceFactoryBase_classInit.Ensure(func() {
+PickedUpLayerInterfaceFactoryBase_NULL_PICKED_UP_LAYER_FACTORY_BASE = NewPickedUpLayerInterfaceFactoryBase()
+})
+}
+func PickedUpLayerInterfaceFactoryBase_NULL_PICKED_UP_LAYER_FACTORY_BASE_Access() *IPickedUpLayerInterfaceFactoryBase { PickedUpLayerInterfaceFactoryBase_EnsureInitialized(); return &PickedUpLayerInterfaceFactoryBase_NULL_PICKED_UP_LAYER_FACTORY_BASE }
+
+func (this *PickedUpLayerInterfaceFactoryBase) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *PickedUpLayerInterfaceFactoryBase) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

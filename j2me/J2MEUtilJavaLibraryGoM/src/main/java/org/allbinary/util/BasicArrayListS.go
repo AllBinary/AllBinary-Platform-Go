@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BasicArrayListS struct {
+javaDesktopSelf any
+
     BasicArrayList
 }
 
@@ -59,12 +61,20 @@ func (this *BasicArrayListS) BasicArrayListS_() *BasicArrayListS {
 
 
 func NewBasicArrayListS(size int) *BasicArrayListS {
-    this := &BasicArrayListS{}
-        this.BasicArrayList = *NewBasicArrayList(NullUtil_GetInstance().NULL_OBJECT_ARRAY)
+javaObject := new(BasicArrayListS)
+ return JavaInit_NewBasicArrayListS(javaObject, javaObject, size) }
+func JavaInit_NewBasicArrayListS(this *BasicArrayListS, javaSelf any, size int) *BasicArrayListS {
+this.javaDesktopSelf = javaSelf
+
+    
+        JavaInit_NewBasicArrayList(&this.BasicArrayList, javaSelf, NullUtil_GetInstance().NULL_OBJECT_ARRAY)
         if size < 0 {
-            panic(errors.New(fmt.Sprint(fmt.Sprint(NewStringMaker().Append("Init Size Exception: ").Appendint(size)))))
+            panic(errors.New(JavaDesktopString(JavaDesktopString(NewStringMaker().Append("Init Size Exception: ").Appendint(size)))))
         }
         this.ObjectArray = make([]any, size)
     return this
 }
 
+
+func (this *BasicArrayListS) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BasicArrayListS) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

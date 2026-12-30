@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BaseImageAnimationFactory struct {
+javaDesktopSelf any
+
     AnimationFactoryImageScaleUtil *AnimationFactoryImageScaleUtil
     Image IImage
     AnimationBehaviorFactory IAnimationBehaviorFactory
@@ -76,18 +78,35 @@ func (this *BaseImageAnimationFactory) initFields() {
     
     
     
-    this.ScaleProperties = ScaleProperties_Instance
+    this.ScaleProperties = (*ScaleProperties_Instance_Access())
 }
 
 
 // throws Exception
 func BaseImageAnimationFactory_CreateFactoryBase(image IImage, sequenceArray []int, width int, height int, animationBehaviorFactory IAnimationBehaviorFactory) IBaseImageAnimationFactory {
+image = JavaDesktopDynamic(image)
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
         return NewBaseImageAnimationFactory(image, sequenceArray, width, height, 0, 0, animationBehaviorFactory)
 }
 
 
 func NewBaseImageAnimationFactory(image IImage, sequenceArray []int, width int, height int, dx int, dy int, animationBehaviorFactory IAnimationBehaviorFactory) *BaseImageAnimationFactory {
-    this := &BaseImageAnimationFactory{}
+image = JavaDesktopDynamic(image)
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+javaObject := new(BaseImageAnimationFactory)
+ return JavaInit_NewBaseImageAnimationFactory(javaObject, javaObject, image, sequenceArray, width, height, dx, dy, animationBehaviorFactory) }
+func JavaInit_NewBaseImageAnimationFactory(this *BaseImageAnimationFactory, javaSelf any, image IImage, sequenceArray []int, width int, height int, dx int, dy int, animationBehaviorFactory IAnimationBehaviorFactory) *BaseImageAnimationFactory {
+this.javaDesktopSelf = javaSelf
+
+image = JavaDesktopDynamic(image)
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+    
     this.initFields()
         this.AnimationFactoryInitializationVisitor = NewAnimationFactoryInitializationVisitor()
         this.Image = image
@@ -145,11 +164,13 @@ func (this *BaseImageAnimationFactory) ToString() string {
         stringBuffer.Append(commonLabels.HEIGHT_LABEL)
         stringBuffer.Appendint(this.Image.GetHeight())
         stringBuffer.Append(commonSeps.SPACE)
-        stringBuffer.Append(fmt.Sprint(this.AnimationFactoryInitializationVisitor))
-        return fmt.Sprint(stringBuffer)
+        stringBuffer.Append(JavaDesktopString(this.AnimationFactoryInitializationVisitor))
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *BaseImageAnimationFactory) String() string {
     return this.ToString()
 }
 
+func (this *BaseImageAnimationFactory) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BaseImageAnimationFactory) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -74,13 +74,18 @@ func (this *EndGameInfo) initFields() {
 }
 
 func NewEndGameInfo() *EndGameInfo {
-    this := &EndGameInfo{}
+javaObject := new(EndGameInfo)
+ return JavaInit_NewEndGameInfo(javaObject, javaObject) }
+func JavaInit_NewEndGameInfo(this *EndGameInfo, javaSelf any) *EndGameInfo {
+    
     this.initFields()
     return this
 }
 
 
 func (this *EndGameInfo) Update(gameInfo *GameInfo, myCanvas IMyCanvas) {
+myCanvas = JavaDesktopDynamic(myCanvas)
+
         if gameInfo.IsLastLevel() {
             this.SetWinStr(this.TEASER_DEMO_GAME_END_LAST_LEVEL)
             this.SetGameOverStr(this.TEASER_DEMO_GAME_END_LAST_LEVEL)
@@ -109,4 +114,3 @@ func (this *EndGameInfo) GetWinStr() string {
 func (this *EndGameInfo) SetWinStr(winStr string) {
         this.WinStr = winStr
 }
-

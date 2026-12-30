@@ -61,7 +61,10 @@ func (this *Log) initFields() {
 
 
 func NewLog(specialMessage string, anyType any, functionName string, exception any) *Log {
-    this := &Log{}
+javaObject := new(Log)
+ return JavaInit_NewLog(javaObject, javaObject, specialMessage, anyType, functionName, exception) }
+func JavaInit_NewLog(this *Log, javaSelf any, specialMessage string, anyType any, functionName string, exception any) *Log {
+    
     this.initFields()
         this.SpecialMessage = specialMessage
         this.AnyType = anyType

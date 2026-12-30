@@ -61,7 +61,14 @@ func (this *DemoRunnable) initFields() {
 
 
 func NewDemoRunnable(demoGameMidlet IDemoGameMidlet) *DemoRunnable {
-    this := &DemoRunnable{}
+demoGameMidlet = JavaDesktopDynamic(demoGameMidlet)
+
+javaObject := new(DemoRunnable)
+ return JavaInit_NewDemoRunnable(javaObject, javaObject, demoGameMidlet) }
+func JavaInit_NewDemoRunnable(this *DemoRunnable, javaSelf any, demoGameMidlet IDemoGameMidlet) *DemoRunnable {
+demoGameMidlet = JavaDesktopDynamic(demoGameMidlet)
+
+    
     this.initFields()
         this.DemoGameMidlet = demoGameMidlet
         this.StartDemoGameMidletEvent = NewDemoGameMidletEvent(this.DemoGameMidlet, DemoGameMidletStateFactory_GetInstance().START_DEMO)
@@ -78,7 +85,7 @@ func (this *DemoRunnable) Run() {
             this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.RUN, e)
                 }
             }()
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(CommonLabels_GetInstance().START_LABEL).Append("GameCanvasRunnableInterface")), this, this.CommonStrings.RUN)
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(CommonLabels_GetInstance().START_LABEL).Append("GameCanvasRunnableInterface")), this, this.CommonStrings.RUN)
             this.DemoGameMidlet.CommandAction(MyCommandsFactory_GetInstance().SET_DISPLAYABLE, ProgressCanvasFactory_GetInstance())
             this.DemoGameMidlet.SetGameCanvasRunnableInterface(this.DemoGameMidlet.CreateDemoGameCanvasRunnableInterface())
             this.DemoGameMidlet.DemoSetup()
@@ -91,4 +98,3 @@ func (this *DemoRunnable) Run() {
             return
         }
 }
-

@@ -46,7 +46,7 @@ type CancelTouchButtonInputFactory struct {
     CancelInputArray []*TouchButtonInput
 }
 
-var CancelTouchButtonInputFactory_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var CancelTouchButtonInputFactory_Instance any 
 
 func (this *CancelTouchButtonInputFactory) initFields() {
     this.CancelInputArray = make([]*TouchButtonInput, InputFactory_GetInstance().MAX)
@@ -54,15 +54,22 @@ func (this *CancelTouchButtonInputFactory) initFields() {
 
 
 func CancelTouchButtonInputFactory_GetInstance() *CancelTouchButtonInputFactory {
-        if CancelTouchButtonInputFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            CancelTouchButtonInputFactory_Instance = NewCancelTouchButtonInputFactory()
+CancelTouchButtonInputFactory_EnsureInitialized()
+
+        if (*CancelTouchButtonInputFactory_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*CancelTouchButtonInputFactory_Instance_Access()) = NewCancelTouchButtonInputFactory()
         }
-        return func() *CancelTouchButtonInputFactory { value := any(CancelTouchButtonInputFactory_Instance); if value == nil { var zero *CancelTouchButtonInputFactory; return zero }; return value.(*CancelTouchButtonInputFactory) }()
+        return func() *CancelTouchButtonInputFactory { value := any((*CancelTouchButtonInputFactory_Instance_Access())); if value == nil { var zero *CancelTouchButtonInputFactory; return zero }; return value.(*CancelTouchButtonInputFactory) }()
 }
 
 
 func NewCancelTouchButtonInputFactory() *CancelTouchButtonInputFactory {
-    this := &CancelTouchButtonInputFactory{}
+javaObject := new(CancelTouchButtonInputFactory)
+ return JavaInit_NewCancelTouchButtonInputFactory(javaObject, javaObject) }
+func JavaInit_NewCancelTouchButtonInputFactory(this *CancelTouchButtonInputFactory, javaSelf any) *CancelTouchButtonInputFactory {
+CancelTouchButtonInputFactory_EnsureInitialized()
+
+    
     this.initFields()
         var basicTouchInputFactory *BasicTouchInputFactory = BasicTouchInputFactory_GetInstance(); _ = basicTouchInputFactory
         for index := int(len(this.CancelInputArray) - 1); index >= 0; index-- {
@@ -80,3 +87,11 @@ func (this *CancelTouchButtonInputFactory) GetCancel(touchButtonInput *TouchButt
         return this.CancelInputArray[touchButtonInput.GetSourceId()]
 }
 
+
+var CancelTouchButtonInputFactory_classInit JavaClassInit
+func CancelTouchButtonInputFactory_EnsureInitialized() {
+CancelTouchButtonInputFactory_classInit.Ensure(func() {
+CancelTouchButtonInputFactory_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func CancelTouchButtonInputFactory_Instance_Access() *any { CancelTouchButtonInputFactory_EnsureInitialized(); return &CancelTouchButtonInputFactory_Instance }

@@ -55,7 +55,7 @@ type BasicGroupFactory struct {
     NONE_ARRAY []*Group
 }
 
-var BasicGroupFactory_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var BasicGroupFactory_Instance any 
 
 func (this *BasicGroupFactory) initFields() {
     this.NAME = "GROUP_NAME"
@@ -71,16 +71,31 @@ func (this *BasicGroupFactory) initFields() {
 }
 
 func NewBasicGroupFactory() *BasicGroupFactory {
-    this := &BasicGroupFactory{}
+javaObject := new(BasicGroupFactory)
+ return JavaInit_NewBasicGroupFactory(javaObject, javaObject) }
+func JavaInit_NewBasicGroupFactory(this *BasicGroupFactory, javaSelf any) *BasicGroupFactory {
+BasicGroupFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func BasicGroupFactory_GetInstance() *BasicGroupFactory {
-        if BasicGroupFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            BasicGroupFactory_Instance = NewBasicGroupFactory()
+BasicGroupFactory_EnsureInitialized()
+
+        if (*BasicGroupFactory_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*BasicGroupFactory_Instance_Access()) = NewBasicGroupFactory()
         }
-        return func() *BasicGroupFactory { value := any(BasicGroupFactory_Instance); if value == nil { var zero *BasicGroupFactory; return zero }; return value.(*BasicGroupFactory) }()
+        return func() *BasicGroupFactory { value := any((*BasicGroupFactory_Instance_Access())); if value == nil { var zero *BasicGroupFactory; return zero }; return value.(*BasicGroupFactory) }()
 }
 
+
+var BasicGroupFactory_classInit JavaClassInit
+func BasicGroupFactory_EnsureInitialized() {
+BasicGroupFactory_classInit.Ensure(func() {
+BasicGroupFactory_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func BasicGroupFactory_Instance_Access() *any { BasicGroupFactory_EnsureInitialized(); return &BasicGroupFactory_Instance }

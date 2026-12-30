@@ -54,8 +54,11 @@ func (this *NamedAngle) initFields() {
 
 
 func NewNamedAngle(angle int16, name string) *NamedAngle {
-    this := &NamedAngle{}
-        this.Angle = *NewAngle(angle)
+javaObject := new(NamedAngle)
+ return JavaInit_NewNamedAngle(javaObject, javaObject, angle, name) }
+func JavaInit_NewNamedAngle(this *NamedAngle, javaSelf any, angle int16, name string) *NamedAngle {
+    
+        JavaInit_NewAngle(&this.Angle, javaSelf, angle)
         this.initFields()
         this.Name = name
     return this

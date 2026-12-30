@@ -48,7 +48,10 @@ type LogFactory struct {
 
 
 func NewLogFactory() *LogFactory {
-    this := &LogFactory{}
+javaObject := new(LogFactory)
+ return JavaInit_NewLogFactory(javaObject, javaObject) }
+func JavaInit_NewLogFactory(this *LogFactory, javaSelf any) *LogFactory {
+    
     return this
 }
 

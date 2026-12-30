@@ -51,15 +51,18 @@ type GeographicMapCellPositionTracking struct {
 
 
 func (this *GeographicMapCellPositionTracking) initFields() {
-    this.CurrentGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION
-    this.PreviousGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION
-    this.NewGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION
-    this.CurrentCellType = GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE
+    this.CurrentGeographicMapCellPosition = (*SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION_Access())
+    this.PreviousGeographicMapCellPosition = (*SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION_Access())
+    this.NewGeographicMapCellPosition = (*SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION_Access())
+    this.CurrentCellType = (*GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_Access())
 }
 
 
 func NewGeographicMapCellPositionTracking() *GeographicMapCellPositionTracking {
-    this := &GeographicMapCellPositionTracking{}
+javaObject := new(GeographicMapCellPositionTracking)
+ return JavaInit_NewGeographicMapCellPositionTracking(javaObject, javaObject) }
+func JavaInit_NewGeographicMapCellPositionTracking(this *GeographicMapCellPositionTracking, javaSelf any) *GeographicMapCellPositionTracking {
+    
     this.initFields()
     return this
 }
@@ -67,6 +70,8 @@ func NewGeographicMapCellPositionTracking() *GeographicMapCellPositionTracking {
 
 // throws Exception
 func (this *GeographicMapCellPositionTracking) GetCurrentOverCellType(geographicMap IBasicGeographicMap) IGeographicMapCellType {
+geographicMap = JavaDesktopDynamic(geographicMap)
+
         var geographicMapCellPosition IGeographicMapCellPosition = this.CurrentGeographicMapCellPosition; _ = geographicMapCellPosition
         if geographicMapCellPosition != this.PreviousGeographicMapCellPosition {
             this.CurrentCellType = geographicMap.GetCellTypeAt(geographicMapCellPosition)
@@ -77,7 +82,11 @@ func (this *GeographicMapCellPositionTracking) GetCurrentOverCellType(geographic
 
 // throws Exception
 func (this *GeographicMapCellPositionTracking) UpdateStart(gameCanvasInterface AllBinaryGameCanvasInterface, layer IAllBinaryLayer) bool {
-        if any(gameCanvasInterface) != any(SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
+gameCanvasInterface = JavaDesktopDynamic(gameCanvasInterface)
+
+layer = JavaDesktopDynamic(layer)
+
+        if any(gameCanvasInterface) != any((*SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION_Access())) {
             var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(gameCanvasInterface.GetLayerManager()); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
             var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
             this.NewGeographicMapCellPosition = geographicMapInterface.GetCellPositionAtXY(layer.GetXP() + layer.GetHalfWidth(), layer.GetYP() + layer.GetHalfHeight())
@@ -107,4 +116,3 @@ func (this *GeographicMapCellPositionTracking) GetPreviousGeographicMapCellPosit
 func (this *GeographicMapCellPositionTracking) GetCurrentGeographicMapCellPosition() IGeographicMapCellPosition {
         return this.CurrentGeographicMapCellPosition
 }
-

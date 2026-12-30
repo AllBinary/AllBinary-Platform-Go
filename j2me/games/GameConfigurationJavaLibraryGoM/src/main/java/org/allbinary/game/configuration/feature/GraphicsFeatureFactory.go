@@ -54,7 +54,7 @@ type GraphicsFeatureFactory struct {
     VECTOR_TO_IMAGE_GRAPHICS *GraphicsFeature
 }
 
-var GraphicsFeatureFactory_Instance *GraphicsFeatureFactory = NewGraphicsFeatureFactory()
+var GraphicsFeatureFactory_Instance *GraphicsFeatureFactory 
 
 func (this *GraphicsFeatureFactory) initFields() {
     this.NONE = NewGraphicsFeature(StringUtil_GetInstance().NULL_STRING)
@@ -70,13 +70,28 @@ func (this *GraphicsFeatureFactory) initFields() {
 
 
 func GraphicsFeatureFactory_GetInstance() *GraphicsFeatureFactory {
-        return GraphicsFeatureFactory_Instance
+GraphicsFeatureFactory_EnsureInitialized()
+
+        return (*GraphicsFeatureFactory_Instance_Access())
 }
 
 
 func NewGraphicsFeatureFactory() *GraphicsFeatureFactory {
-    this := &GraphicsFeatureFactory{}
+javaObject := new(GraphicsFeatureFactory)
+ return JavaInit_NewGraphicsFeatureFactory(javaObject, javaObject) }
+func JavaInit_NewGraphicsFeatureFactory(this *GraphicsFeatureFactory, javaSelf any) *GraphicsFeatureFactory {
+GraphicsFeatureFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
+
+var GraphicsFeatureFactory_classInit JavaClassInit
+func GraphicsFeatureFactory_EnsureInitialized() {
+GraphicsFeatureFactory_classInit.Ensure(func() {
+GraphicsFeatureFactory_Instance = NewGraphicsFeatureFactory()
+})
+}
+func GraphicsFeatureFactory_Instance_Access() **GraphicsFeatureFactory { GraphicsFeatureFactory_EnsureInitialized(); return &GraphicsFeatureFactory_Instance }

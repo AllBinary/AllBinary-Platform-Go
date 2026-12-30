@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type AbFileInputStream struct {
+javaDesktopSelf any
+
     FileInputStream
 }
 
@@ -59,7 +61,12 @@ func (this *AbFileInputStream) AbFileInputStream_() *AbFileInputStream {
 
 
 func NewAbFileInputStream(name string) *AbFileInputStream {
-    this := &AbFileInputStream{}
+javaObject := new(AbFileInputStream)
+ return JavaInit_NewAbFileInputStream(javaObject, javaObject, name) }
+func JavaInit_NewAbFileInputStream(this *AbFileInputStream, javaSelf any, name string) *AbFileInputStream {
+this.javaDesktopSelf = javaSelf
+
+    
         this.FileInputStream = *NewFileInputStream(name)
     return this
 }
@@ -76,3 +83,6 @@ func AbFileInputStream_CreateFromFile(file *File) IAbFileInputStream {
         return NewAbFileInputStream(file.GetPath())
 }
 
+
+func (this *AbFileInputStream) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *AbFileInputStream) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

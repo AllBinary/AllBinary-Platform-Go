@@ -51,7 +51,7 @@ type MineCountedPickedUpLayerInterfaceFactory struct {
     SmallIntegerSingletonFactory *SmallIntegerSingletonFactory
 }
 
-var MineCountedPickedUpLayerInterfaceFactory_PickedUpLayerInterfaceFactoryInterface PickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY
+var MineCountedPickedUpLayerInterfaceFactory_PickedUpLayerInterfaceFactoryInterface PickedUpLayerInterfaceFactoryInterface 
 
 func (this *MineCountedPickedUpLayerInterfaceFactory) initFields() {
     this.WeaponLayerCircularStaticPool = MineLayerCircularStaticPool_GetInstance()
@@ -62,20 +62,29 @@ func (this *MineCountedPickedUpLayerInterfaceFactory) initFields() {
 
 // throws Exception
 func MineCountedPickedUpLayerInterfaceFactory_Init() {
-        MineCountedPickedUpLayerInterfaceFactory_PickedUpLayerInterfaceFactoryInterface = NewMineCountedPickedUpLayerInterfaceFactory()
+MineCountedPickedUpLayerInterfaceFactory_EnsureInitialized()
+
+        (*MineCountedPickedUpLayerInterfaceFactory_PickedUpLayerInterfaceFactoryInterface_Access()) = NewMineCountedPickedUpLayerInterfaceFactory()
 }
 
 
 func NewMineCountedPickedUpLayerInterfaceFactory() *MineCountedPickedUpLayerInterfaceFactory {
-    this := &MineCountedPickedUpLayerInterfaceFactory{}
-        this.CountedPickedUpLayerInterfaceFactory = *NewCountedPickedUpLayerInterfaceFactory(PickedUpLayerTypeFactory_GetInstance().MINE, IconLayerFactory_GetInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory_GetInstance().Get(MineWeaponResources_GetInstance().DROP_ICON_RESOURCE).GetInstance(0), 10, 10), FeaturedAnimationInterfaceFactoryInterfaceFactory_GetInstance().Get(MineWeaponResources_GetInstance().DROP_RESOURCE).GetInstance(0))
+javaObject := new(MineCountedPickedUpLayerInterfaceFactory)
+ return JavaInit_NewMineCountedPickedUpLayerInterfaceFactory(javaObject, javaObject) }
+func JavaInit_NewMineCountedPickedUpLayerInterfaceFactory(this *MineCountedPickedUpLayerInterfaceFactory, javaSelf any) *MineCountedPickedUpLayerInterfaceFactory {
+MineCountedPickedUpLayerInterfaceFactory_EnsureInitialized()
+
+    
+        JavaInit_NewCountedPickedUpLayerInterfaceFactory(&this.CountedPickedUpLayerInterfaceFactory, javaSelf, PickedUpLayerTypeFactory_GetInstance().MINE, IconLayerFactory_GetInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory_GetInstance().Get(MineWeaponResources_GetInstance().DROP_ICON_RESOURCE).GetInstance(0), 10, 10), FeaturedAnimationInterfaceFactoryInterfaceFactory_GetInstance().Get(MineWeaponResources_GetInstance().DROP_RESOURCE).GetInstance(0))
         this.initFields()
     return this
 }
 
 
 func MineCountedPickedUpLayerInterfaceFactory_GetInstance() PickedUpLayerInterfaceFactoryInterface {
-        return MineCountedPickedUpLayerInterfaceFactory_PickedUpLayerInterfaceFactoryInterface
+MineCountedPickedUpLayerInterfaceFactory_EnsureInitialized()
+
+        return (*MineCountedPickedUpLayerInterfaceFactory_PickedUpLayerInterfaceFactoryInterface_Access())
 }
 
 
@@ -92,3 +101,10 @@ func (this *MineCountedPickedUpLayerInterfaceFactory) GetNextInstance(hashtable 
         return this.WeaponLayerCircularStaticPool.GetInstanceWeaponLayer(sourceLayerInterface, x, y, z, int(angle), 0, this.WeaponProperties, scoreableInterface)
 }
 
+var MineCountedPickedUpLayerInterfaceFactory_classInit JavaClassInit
+func MineCountedPickedUpLayerInterfaceFactory_EnsureInitialized() {
+MineCountedPickedUpLayerInterfaceFactory_classInit.Ensure(func() {
+MineCountedPickedUpLayerInterfaceFactory_PickedUpLayerInterfaceFactoryInterface = (*CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY_Access())
+})
+}
+func MineCountedPickedUpLayerInterfaceFactory_PickedUpLayerInterfaceFactoryInterface_Access() *PickedUpLayerInterfaceFactoryInterface { MineCountedPickedUpLayerInterfaceFactory_EnsureInitialized(); return &MineCountedPickedUpLayerInterfaceFactory_PickedUpLayerInterfaceFactoryInterface }

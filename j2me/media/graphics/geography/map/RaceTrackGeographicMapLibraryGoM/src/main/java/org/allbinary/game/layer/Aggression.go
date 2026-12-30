@@ -57,7 +57,10 @@ func (this *Aggression) initFields() {
 
 
 func NewAggression(ram int, projectile int, drops int) *Aggression {
-    this := &Aggression{}
+javaObject := new(Aggression)
+ return JavaInit_NewAggression(javaObject, javaObject, ram, projectile, drops) }
+func JavaInit_NewAggression(this *Aggression, javaSelf any, ram int, projectile int, drops int) *Aggression {
+    
     this.initFields()
         this.SetRam(ram)
         this.SetProjectile(projectile)
@@ -94,4 +97,3 @@ func (this *Aggression) GetDrops() int {
 func (this *Aggression) SetDrops(drops int) {
         this.Drops = drops
 }
-

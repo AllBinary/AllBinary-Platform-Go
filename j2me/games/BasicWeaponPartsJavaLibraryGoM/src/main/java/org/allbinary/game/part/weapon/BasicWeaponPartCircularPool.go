@@ -43,17 +43,24 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BasicWeaponPartCircularPool struct {
+    LockObject *SynchObject
     BasicWeaponPart IBasicWeaponPart
 }
 
-var BasicWeaponPartCircularPool_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL *BasicWeaponPartCircularPool = NewBasicWeaponPartCircularPool()
+var BasicWeaponPartCircularPool_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL *BasicWeaponPartCircularPool 
 
 func (this *BasicWeaponPartCircularPool) initFields() {
-    this.BasicWeaponPart = BasicWeaponPart_NULL_BASIC_WEAPON_PART
+    this.LockObject = NewSynchObject()
+    this.BasicWeaponPart = (*BasicWeaponPart_NULL_BASIC_WEAPON_PART_Access())
 }
 
 func NewBasicWeaponPartCircularPool() *BasicWeaponPartCircularPool {
-    this := &BasicWeaponPartCircularPool{}
+javaObject := new(BasicWeaponPartCircularPool)
+ return JavaInit_NewBasicWeaponPartCircularPool(javaObject, javaObject) }
+func JavaInit_NewBasicWeaponPartCircularPool(this *BasicWeaponPartCircularPool, javaSelf any) *BasicWeaponPartCircularPool {
+BasicWeaponPartCircularPool_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -61,14 +68,31 @@ func NewBasicWeaponPartCircularPool() *BasicWeaponPartCircularPool {
 
 // throws Exception
 func (this *BasicWeaponPartCircularPool) Init(basicWeaponPartFactoryInterface BasicWeaponPartFactoryInterface) {
+basicWeaponPartFactoryInterface = JavaDesktopDynamic(basicWeaponPartFactoryInterface)
+
         this.BasicWeaponPart = basicWeaponPartFactoryInterface.GetInstance()
 }
 
 
 // throws Exception
-// synchronized
 func (this *BasicWeaponPartCircularPool) GetInstance(sourceLayerInterface IAllBinaryLayer, weaponProperties *WeaponProperties, scoreableInterface ScoreableInterface, relativeRelationship IRelativeRelationship) IBasicWeaponPart {
-        this.BasicWeaponPart.Init(sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship)
-        return this.BasicWeaponPart
+scoreableInterface = JavaDesktopDynamic(scoreableInterface)
+
+sourceLayerInterface = JavaDesktopDynamic(sourceLayerInterface)
+
+relativeRelationship = JavaDesktopDynamic(relativeRelationship)
+
+        { // synchronized (this.LockObject)
+            this.BasicWeaponPart.Init(sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship)
+            return this.BasicWeaponPart
+        }
+    panic("unreachable")
 }
 
+var BasicWeaponPartCircularPool_classInit JavaClassInit
+func BasicWeaponPartCircularPool_EnsureInitialized() {
+BasicWeaponPartCircularPool_classInit.Ensure(func() {
+BasicWeaponPartCircularPool_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL = NewBasicWeaponPartCircularPool()
+})
+}
+func BasicWeaponPartCircularPool_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL_Access() **BasicWeaponPartCircularPool { BasicWeaponPartCircularPool_EnsureInitialized(); return &BasicWeaponPartCircularPool_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL }

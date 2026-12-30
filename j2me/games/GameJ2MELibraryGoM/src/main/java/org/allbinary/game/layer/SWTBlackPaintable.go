@@ -55,14 +55,18 @@ func (this *SWTBlackPaintable) initFields() {
 }
 
 func NewSWTBlackPaintable() *SWTBlackPaintable {
-    this := &SWTBlackPaintable{}
-    this.Paintable = *NewPaintable()
+javaObject := new(SWTBlackPaintable)
+ return JavaInit_NewSWTBlackPaintable(javaObject, javaObject) }
+func JavaInit_NewSWTBlackPaintable(this *SWTBlackPaintable, javaSelf any) *SWTBlackPaintable {
+    
+    JavaInit_NewPaintable(&this.Paintable, javaSelf)
     this.initFields()
     return this
 }
 
 
 func (this *SWTBlackPaintable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.BasicSetColorUtil.SetBasicColorP(graphics, this.BLACK)
 }
-

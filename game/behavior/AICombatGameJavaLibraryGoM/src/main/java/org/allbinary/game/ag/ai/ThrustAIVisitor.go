@@ -58,8 +58,11 @@ func (this *ThrustAIVisitor) initFields() {
 
 
 func NewThrustAIVisitor() *ThrustAIVisitor {
-    this := &ThrustAIVisitor{}
-    this.Visitor = *NewVisitor()
+javaObject := new(ThrustAIVisitor)
+ return JavaInit_NewThrustAIVisitor(javaObject, javaObject) }
+func JavaInit_NewThrustAIVisitor(this *ThrustAIVisitor, javaSelf any) *ThrustAIVisitor {
+    
+    JavaInit_NewVisitor(&this.Visitor, javaSelf)
     this.initFields()
     return this
 }
@@ -83,4 +86,3 @@ func (this *ThrustAIVisitor) Visit(anyType any) any {
         }
         return this.TRUE
 }
-

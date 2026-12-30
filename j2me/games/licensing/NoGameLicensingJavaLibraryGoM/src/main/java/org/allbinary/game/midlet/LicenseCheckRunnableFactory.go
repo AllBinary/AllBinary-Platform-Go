@@ -47,12 +47,16 @@ type LicenseCheckRunnableFactory struct {
 
 
 func NewLicenseCheckRunnableFactory() *LicenseCheckRunnableFactory {
-    this := &LicenseCheckRunnableFactory{}
+javaObject := new(LicenseCheckRunnableFactory)
+ return JavaInit_NewLicenseCheckRunnableFactory(javaObject, javaObject) }
+func JavaInit_NewLicenseCheckRunnableFactory(this *LicenseCheckRunnableFactory, javaSelf any) *LicenseCheckRunnableFactory {
+    
     return this
 }
 
 
 func (this *LicenseCheckRunnableFactory) GetInstance(specialDemoGameMidlet ISpecialDemoGameMidlet) IABRunnable {
+specialDemoGameMidlet = JavaDesktopDynamic(specialDemoGameMidlet)
+
         return NullABRunnable_GetInstance()
 }
-

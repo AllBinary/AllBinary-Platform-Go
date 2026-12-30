@@ -47,15 +47,29 @@ var _ = Java_Equals
 type LastKeyAIVisitorFactory struct {
 }
 
-var LastKeyAIVisitorFactory_Instance *LastKeyAIVisitor = NewLastKeyAIVisitor()
+var LastKeyAIVisitorFactory_Instance *LastKeyAIVisitor 
 
 func NewLastKeyAIVisitorFactory() *LastKeyAIVisitorFactory {
-    this := &LastKeyAIVisitorFactory{}
+javaObject := new(LastKeyAIVisitorFactory)
+ return JavaInit_NewLastKeyAIVisitorFactory(javaObject, javaObject) }
+func JavaInit_NewLastKeyAIVisitorFactory(this *LastKeyAIVisitorFactory, javaSelf any) *LastKeyAIVisitorFactory {
+LastKeyAIVisitorFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func LastKeyAIVisitorFactory_GetInstance() *LastKeyAIVisitor {
-        return LastKeyAIVisitorFactory_Instance
+LastKeyAIVisitorFactory_EnsureInitialized()
+
+        return (*LastKeyAIVisitorFactory_Instance_Access())
 }
 
+var LastKeyAIVisitorFactory_classInit JavaClassInit
+func LastKeyAIVisitorFactory_EnsureInitialized() {
+LastKeyAIVisitorFactory_classInit.Ensure(func() {
+LastKeyAIVisitorFactory_Instance = NewLastKeyAIVisitor()
+})
+}
+func LastKeyAIVisitorFactory_Instance_Access() **LastKeyAIVisitor { LastKeyAIVisitorFactory_EnsureInitialized(); return &LastKeyAIVisitorFactory_Instance }

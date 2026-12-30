@@ -47,7 +47,10 @@ type ScrollSelectionFormNoneFactory struct {
 
 
 func NewScrollSelectionFormNoneFactory() *ScrollSelectionFormNoneFactory {
-    this := &ScrollSelectionFormNoneFactory{}
+javaObject := new(ScrollSelectionFormNoneFactory)
+ return JavaInit_NewScrollSelectionFormNoneFactory(javaObject, javaObject) }
+func JavaInit_NewScrollSelectionFormNoneFactory(this *ScrollSelectionFormNoneFactory, javaSelf any) *ScrollSelectionFormNoneFactory {
+    
     return this
 }
 

@@ -56,8 +56,19 @@ func (this *RandomPatrolAI) initFields() {
 
 
 func NewRandomPatrolAI(hashtable *ABHashtable[any, any], ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *RandomPatrolAI {
-    this := &RandomPatrolAI{}
-        this.BasePatrolAI = *NewBasePatrolAI(hashtable, ownerLayerInterface, gameInput)
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+javaObject := new(RandomPatrolAI)
+ return JavaInit_NewRandomPatrolAI(javaObject, javaObject, hashtable, ownerLayerInterface, gameInput) }
+func JavaInit_NewRandomPatrolAI(this *RandomPatrolAI, javaSelf any, hashtable *ABHashtable[any, any], ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *RandomPatrolAI {
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+    
+        JavaInit_NewBasePatrolAI(&this.BasePatrolAI, javaSelf, hashtable, ownerLayerInterface, gameInput)
         this.initFields()
         this.UpdateRandomDistance()
     return this
@@ -71,6 +82,8 @@ func (this *RandomPatrolAI) UpdateRandomDistance() {
 
 // throws Exception
 func (this *RandomPatrolAI) ProcessAI(allBinaryLayerManager IAllBinaryLayerManager) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
         this.BasePatrolAI.Update()
         this.BasePatrolAI.ProcessKeyAI(this.KeyDirection)
         if this.ChangedDirection {
@@ -85,4 +98,3 @@ func (this *RandomPatrolAI) NextDirection() {
         this.BasePatrolAI.NextDirection()
         this.ChangedDirection = true
 }
-

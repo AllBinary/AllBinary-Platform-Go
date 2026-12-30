@@ -29,6 +29,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type LayerManager struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
     CommonStrings *CommonStrings
     SystemWrapper *ABSystemWrapper
@@ -70,7 +72,16 @@ func (this *LayerManager) initFields() {
 
 
 func NewLayerManager(layerManagerLogging ILayerManagerLoggingBase) *LayerManager {
-    this := &LayerManager{}
+layerManagerLogging = JavaDesktopDynamic(layerManagerLogging)
+
+javaObject := new(LayerManager)
+ return JavaInit_NewLayerManager(javaObject, javaObject, layerManagerLogging) }
+func JavaInit_NewLayerManager(this *LayerManager, javaSelf any, layerManagerLogging ILayerManagerLoggingBase) *LayerManager {
+this.javaDesktopSelf = javaSelf
+
+layerManagerLogging = JavaDesktopDynamic(layerManagerLogging)
+
+    
     this.initFields()
         this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
         this.LayerManagerLogging = layerManagerLogging
@@ -79,12 +90,16 @@ func NewLayerManager(layerManagerLogging ILayerManagerLoggingBase) *LayerManager
 
 
 func (this *LayerManager) Contains(layerInterface IAllBinaryLayer) bool {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         return this.List.Contains(layerInterface)
 }
 
 
 // throws Exception
 func (this *LayerManager) Update(layerInterface IAllBinaryLayer) {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         var had bool = this.List.Remove(layerInterface); _ = had
         if had {
             var nextLayerInterface IAllBinaryLayer; _ = nextLayerInterface
@@ -103,21 +118,25 @@ func (this *LayerManager) Update(layerInterface IAllBinaryLayer) {
 
 // throws Exception
 func (this *LayerManager) Insert(layerInterface IAllBinaryLayer) {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         var nextLayerInterface IAllBinaryLayer; _ = nextLayerInterface
         var size int = this.List.Size(); _ = size
         for index := int(0); index < size; index++ {
             nextLayerInterface = func() IAllBinaryLayer { value := any(this.List.Get(index)); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }()
             if layerInterface.GetZP() > nextLayerInterface.GetZP() {
-                this.AppendAt(layerInterface, index)
+                JavaDesktopDynamic[ILayerManager](this).AppendAt(layerInterface, index)
                 return
             }
         }
-        this.Append(layerInterface)
+        JavaDesktopDynamic[ILayerManager](this).Append(layerInterface)
 }
 
 
 // throws Exception
 func (this *LayerManager) Append(layerInterface IAllBinaryLayer) {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         this.LayerManagerLogging.Append(layerInterface)
         this.List.Add(layerInterface)
 }
@@ -125,6 +144,8 @@ func (this *LayerManager) Append(layerInterface IAllBinaryLayer) {
 
 // throws Exception
 func (this *LayerManager) AppendAt(layerInterface IAllBinaryLayer, index int) {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         this.LayerManagerLogging.AppendAt(layerInterface, index)
         this.List.AddAt(index, layerInterface)
 }
@@ -132,6 +153,8 @@ func (this *LayerManager) AppendAt(layerInterface IAllBinaryLayer, index int) {
 
 // throws Exception
 func (this *LayerManager) Remove(layerInterface IAllBinaryLayer) {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         { // synchronized (this.AnyType)
             this.LayerManagerLogging.Remove(layerInterface)
             var result bool = this.List.Remove(layerInterface); _ = result
@@ -162,6 +185,8 @@ func (this *LayerManager) Cleanup() {
 
 
 func (this *LayerManager) Paint(g IGraphics, x int, y int) {
+g = JavaDesktopDynamic(g)
+
         { // synchronized (this.AnyType)
             var comp ILayer; _ = comp
             for index := int(this.List.Size()); Java_PreDecrement(&index) >= 0;  {
@@ -173,3 +198,5 @@ func (this *LayerManager) Paint(g IGraphics, x int, y int) {
         }
 }
 
+func (this *LayerManager) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *LayerManager) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

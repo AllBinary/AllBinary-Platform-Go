@@ -63,7 +63,10 @@ func (this *AllBinaryRendererBase3) initFields() {
 }
 
 func NewAllBinaryRendererBase3() *AllBinaryRendererBase3 {
-    this := &AllBinaryRendererBase3{}
+javaObject := new(AllBinaryRendererBase3)
+ return JavaInit_NewAllBinaryRendererBase3(javaObject, javaObject) }
+func JavaInit_NewAllBinaryRendererBase3(this *AllBinaryRendererBase3, javaSelf any) *AllBinaryRendererBase3 {
+    
     this.initFields()
     return this
 }
@@ -71,6 +74,8 @@ func NewAllBinaryRendererBase3() *AllBinaryRendererBase3 {
 
 // throws Exception
 func (this *AllBinaryRendererBase3) Update(gl GL10) {
+gl = JavaDesktopDynamic(gl)
+
         for this.List.Size() > 0 {
             var openGLESImage IOpenGLESImage = func() IOpenGLESImage { value := any(this.List.RemoveAt(0)); if value == nil { var zero IOpenGLESImage; return zero }; return value.(IOpenGLESImage) }(); _ = openGLESImage
             if openGLESImage != nil {
@@ -81,6 +86,8 @@ func (this *AllBinaryRendererBase3) Update(gl GL10) {
 
 
 func (this *AllBinaryRendererBase3) Add(image IImage) {
+image = JavaDesktopDynamic(image)
+
         this.List.Add(image)
 }
 

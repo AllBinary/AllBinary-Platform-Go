@@ -46,17 +46,32 @@ type TouchButtonReverseResource struct {
     TouchButtonResource
 }
 
-var TouchButtonReverseResource_Instance ITouchButtonResource = NewTouchButtonReverseResource()
+var TouchButtonReverseResource_Instance ITouchButtonResource 
 
 
 func TouchButtonReverseResource_GetInstance() ITouchButtonResource {
-        return TouchButtonReverseResource_Instance
+TouchButtonReverseResource_EnsureInitialized()
+
+        return (*TouchButtonReverseResource_Instance_Access())
 }
 
 
 func NewTouchButtonReverseResource() *TouchButtonReverseResource {
-    this := &TouchButtonReverseResource{}
-        this.TouchButtonResource = *NewTouchButtonResource("/touch_button_reverse_64_by_64.png", "/touch_button_reverse_hint_64_by_64.png")
+javaObject := new(TouchButtonReverseResource)
+ return JavaInit_NewTouchButtonReverseResource(javaObject, javaObject) }
+func JavaInit_NewTouchButtonReverseResource(this *TouchButtonReverseResource, javaSelf any) *TouchButtonReverseResource {
+TouchButtonReverseResource_EnsureInitialized()
+
+    
+        JavaInit_NewTouchButtonResource(&this.TouchButtonResource, javaSelf, "/touch_button_reverse_64_by_64.png", "/touch_button_reverse_hint_64_by_64.png")
     return this
 }
 
+
+var TouchButtonReverseResource_classInit JavaClassInit
+func TouchButtonReverseResource_EnsureInitialized() {
+TouchButtonReverseResource_classInit.Ensure(func() {
+TouchButtonReverseResource_Instance = NewTouchButtonReverseResource()
+})
+}
+func TouchButtonReverseResource_Instance_Access() *ITouchButtonResource { TouchButtonReverseResource_EnsureInitialized(); return &TouchButtonReverseResource_Instance }

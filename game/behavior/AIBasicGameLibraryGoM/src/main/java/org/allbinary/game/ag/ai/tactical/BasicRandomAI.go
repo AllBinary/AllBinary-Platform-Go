@@ -64,8 +64,23 @@ func (this *BasicRandomAI) initFields() {
 
 
 func NewBasicRandomAI(ownerLayerInterface IAllBinaryLayer, gameInput IGameInput, inputProbability *InputProbability, visitor IVisitor) *BasicRandomAI {
-    this := &BasicRandomAI{}
-        this.BasicAI = *NewBasicAI(ownerLayerInterface, gameInput)
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+visitor = JavaDesktopDynamic(visitor)
+
+javaObject := new(BasicRandomAI)
+ return JavaInit_NewBasicRandomAI(javaObject, javaObject, ownerLayerInterface, gameInput, inputProbability, visitor) }
+func JavaInit_NewBasicRandomAI(this *BasicRandomAI, javaSelf any, ownerLayerInterface IAllBinaryLayer, gameInput IGameInput, inputProbability *InputProbability, visitor IVisitor) *BasicRandomAI {
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+visitor = JavaDesktopDynamic(visitor)
+
+    
+        JavaInit_NewBasicAI(&this.BasicAI, javaSelf, ownerLayerInterface, gameInput)
         this.initFields()
         this.InputProbability = inputProbability
         this.Visitor = visitor
@@ -75,6 +90,8 @@ func NewBasicRandomAI(ownerLayerInterface IAllBinaryLayer, gameInput IGameInput,
 
 // throws Exception
 func (this *BasicRandomAI) ProcessAI(allBinaryLayerManager IAllBinaryLayerManager) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
         if this.InputProbability.GetTimeDelayHelper().IsTime(GameTickTimeDelayHelperFactory_GetInstance().StartTime) {
             this.I_random = this.MyRandomFactory.GetAbsoluteNextInt(this.InputProbability.GetMax())
             var repeat bool = false; _ = repeat
@@ -90,9 +107,9 @@ func (this *BasicRandomAI) ProcessAI(allBinaryLayerManager IAllBinaryLayerManage
                 for index := int(0); index < size; index++ {
                     var key int = this.KeyArray[index]; _ = key
                     likelyhoodIntegerKeyArray = likelyhoodIntegerArray[key]
-                    if len(likelyhoodIntegerArray) >= key && likelyhoodIntegerKeyArray[0] != 0 {
+                    if len(likelyhoodIntegerArray) >= key && likelyhoodIntegerKeyArray[0] != Java_IntegerNull {
                         if this.I_random >= int(likelyhoodIntegerKeyArray[0]) && this.I_random < int(likelyhoodIntegerKeyArray[1]) {
-                            this.SetLastKey(key)
+                            JavaDesktopDynamic[IBasicAI](this).SetLastKey(key)
                             break
                         }
                     }
@@ -101,4 +118,3 @@ func (this *BasicRandomAI) ProcessAI(allBinaryLayerManager IAllBinaryLayerManage
             this.Visitor.Visit(this)
         }
 }
-

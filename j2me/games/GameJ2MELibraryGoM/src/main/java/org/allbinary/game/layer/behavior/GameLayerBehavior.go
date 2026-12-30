@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GameLayerBehavior struct {
+javaDesktopSelf any
+
 }
 
 // The Java class GameLayerBehavior has subclasses so its variables are this interface
@@ -56,7 +58,14 @@ func (this *GameLayerBehavior) GameLayerBehavior_() *GameLayerBehavior {
 
 
 func NewGameLayerBehavior() *GameLayerBehavior {
-    this := &GameLayerBehavior{}
+javaObject := new(GameLayerBehavior)
+ return JavaInit_NewGameLayerBehavior(javaObject, javaObject) }
+func JavaInit_NewGameLayerBehavior(this *GameLayerBehavior, javaSelf any) *GameLayerBehavior {
+this.javaDesktopSelf = javaSelf
+
+    
     return this
 }
 
+func (this *GameLayerBehavior) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GameLayerBehavior) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

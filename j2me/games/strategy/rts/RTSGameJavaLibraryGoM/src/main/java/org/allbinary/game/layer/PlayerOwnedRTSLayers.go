@@ -62,7 +62,10 @@ func (this *PlayerOwnedRTSLayers) initFields() {
 }
 
 func NewPlayerOwnedRTSLayers() *PlayerOwnedRTSLayers {
-    this := &PlayerOwnedRTSLayers{}
+javaObject := new(PlayerOwnedRTSLayers)
+ return JavaInit_NewPlayerOwnedRTSLayers(javaObject, javaObject) }
+func JavaInit_NewPlayerOwnedRTSLayers(this *PlayerOwnedRTSLayers, javaSelf any) *PlayerOwnedRTSLayers {
+    
     this.initFields()
     return this
 }
@@ -72,10 +75,9 @@ func (this *PlayerOwnedRTSLayers) ToString() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         stringBuffer.Append("All: ")
         stringBuffer.Appendint(this.RtsLayerList.Size())
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *PlayerOwnedRTSLayers) String() string {
     return this.ToString()
 }
-

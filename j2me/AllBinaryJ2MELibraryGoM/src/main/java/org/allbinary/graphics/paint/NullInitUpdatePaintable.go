@@ -46,17 +46,32 @@ type NullInitUpdatePaintable struct {
     InitUpdatePaintable
 }
 
-var NullInitUpdatePaintable_SINGLETON *NullInitUpdatePaintable = NewNullInitUpdatePaintable()
+var NullInitUpdatePaintable_SINGLETON *NullInitUpdatePaintable 
 
 
 func NewNullInitUpdatePaintable() *NullInitUpdatePaintable {
-    this := &NullInitUpdatePaintable{}
-    this.InitUpdatePaintable = *NewInitUpdatePaintable()
+javaObject := new(NullInitUpdatePaintable)
+ return JavaInit_NewNullInitUpdatePaintable(javaObject, javaObject) }
+func JavaInit_NewNullInitUpdatePaintable(this *NullInitUpdatePaintable, javaSelf any) *NullInitUpdatePaintable {
+NullInitUpdatePaintable_EnsureInitialized()
+
+    
+    JavaInit_NewInitUpdatePaintable(&this.InitUpdatePaintable, javaSelf)
     return this
 }
 
 
 func NullInitUpdatePaintable_GetInstance() IInitUpdatePaintable {
-        return NullInitUpdatePaintable_SINGLETON
+NullInitUpdatePaintable_EnsureInitialized()
+
+        return (*NullInitUpdatePaintable_SINGLETON_Access())
 }
 
+
+var NullInitUpdatePaintable_classInit JavaClassInit
+func NullInitUpdatePaintable_EnsureInitialized() {
+NullInitUpdatePaintable_classInit.Ensure(func() {
+NullInitUpdatePaintable_SINGLETON = NewNullInitUpdatePaintable()
+})
+}
+func NullInitUpdatePaintable_SINGLETON_Access() **NullInitUpdatePaintable { NullInitUpdatePaintable_EnsureInitialized(); return &NullInitUpdatePaintable_SINGLETON }

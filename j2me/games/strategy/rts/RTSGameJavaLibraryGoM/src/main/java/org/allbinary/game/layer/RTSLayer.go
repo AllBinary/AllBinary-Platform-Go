@@ -14,7 +14,8 @@
  */
 // Generated Code Do Not Modify
 
-package allbinary
+package ag
+// GoLazyPackageConverter: moved to the ag Go package (uses ag classes)
 
 import (
     "errors"
@@ -28,6 +29,7 @@ import (
     "strings"
     "time"
     "unicode"
+    . "org/allbinary"
 )
 
 var _ = errors.New
@@ -41,8 +43,11 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
+var _ = Java_Equals
 
 type RTSLayer struct {
+javaDesktopSelf any
+
     MultiPlayerGameLayer
     Debug bool
     ShowMoreCaptionStates bool
@@ -145,7 +150,7 @@ type IRTSLayer interface {
     ShouldAddWaypointFromBuilding() bool
     GetCaptionAnimationHelper() ICaptionAnimationHelperBase
     IsShowMoreCaptionStates() bool
-    Init(geographicMapCellHistory *GeographicMapCellHistory, geographicMapCellPositionBasicArrayList IBasicArrayList)
+    Init_Java(geographicMapCellHistory *GeographicMapCellHistory, geographicMapCellPositionBasicArrayList IBasicArrayList)
     GetCurrentGeographicMapCellPosition() IGeographicMapCellPosition
     GetTopLeftGeographicMapCellPosition() IGeographicMapCellPosition
     GetMoveOutOfBuildAreaPath(geographicMapCellPosition IGeographicMapCellPosition) IBasicArrayList
@@ -202,7 +207,7 @@ func (this *RTSLayer) initFields() {
     this.Hashtable = StdUtil_GetInstance().CreateHashtable()
     this.BUILD_VALUE = 63
     
-    this.HealthInterface = Health_NULL_HEALTH
+    this.HealthInterface = (*Health_NULL_HEALTH_Access())
     this.Level = 1
     this.MaxLevel = 1
     this.HackVerticleBuild = this.BUILD_VALUE
@@ -219,19 +224,56 @@ func (this *RTSLayer) initFields() {
 func RTSLayer_CreateSimulatedInstance(remoteInfo *RemoteInfo) IRTSLayer {
         var nullAnimationInterfaceFactoryInterface AnimationInterfaceFactoryInterface = NullAnimationFactory_GetFactoryInstance(); _ = nullAnimationInterfaceFactoryInterface
         var nullIndexedAnimationInterfaceFactoryInterface AnimationInterfaceFactoryInterface = NullIndexedAnimationFactory_GetFactoryInstance(); _ = nullIndexedAnimationInterfaceFactoryInterface
-        return NewRTSLayer(RemoteInfo_REMOTE_INFO, GroupFactory_GetInstance().NULL_GROUP_ARRAY, StringUtil_GetInstance().EMPTY_STRING, StringUtil_GetInstance().EMPTY_STRING, Health_NULL_HEALTH, NullRTSFormInputFactory_GetInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory_GetFactoryInstance(), RectangleFactory_SINGLETON, 0, 0, NewTileLayerPositionIntoViewPosition())
+        return NewRTSLayer((*RemoteInfo_REMOTE_INFO_Access()), GroupFactory_GetInstance().NULL_GROUP_ARRAY, StringUtil_GetInstance().EMPTY_STRING, StringUtil_GetInstance().EMPTY_STRING, (*Health_NULL_HEALTH_Access()), NullRTSFormInputFactory_GetInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory_GetFactoryInstance(), (*RectangleFactory_SINGLETON_Access()), 0, 0, NewTileLayerPositionIntoViewPosition())
 }
 
 
 func NewRTSLayer(remoteInfo *RemoteInfo, groupInterface []*Group, rootName string, name string, healthInterface *Health, rtsFormInput IRTSFormInput, animationInterfaceFactoryInterface AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface ProceduralAnimationInterfaceFactoryInterface, rectangle *Rectangle, x int, y int, viewPosition IViewPositionBase) *RTSLayer {
-    this := &RTSLayer{}
-        this.MultiPlayerGameLayer = *NewMultiPlayerGameLayer(remoteInfo, groupInterface, name, rectangle, viewPosition)
+animationInterfaceFactoryInterface = JavaDesktopDynamic(animationInterfaceFactoryInterface)
+
+emptyAnimationInterfaceFactoryInterface = JavaDesktopDynamic(emptyAnimationInterfaceFactoryInterface)
+
+baseAnimationInterfaceFactoryInterface = JavaDesktopDynamic(baseAnimationInterfaceFactoryInterface)
+
+buildAnimationInterfaceFactoryInterface = JavaDesktopDynamic(buildAnimationInterfaceFactoryInterface)
+
+verticleBuildAnimationInterfaceFactoryInterface = JavaDesktopDynamic(verticleBuildAnimationInterfaceFactoryInterface)
+
+proceduralAnimationInterfaceFactoryInterface = JavaDesktopDynamic(proceduralAnimationInterfaceFactoryInterface)
+
+rtsFormInput = JavaDesktopDynamic(rtsFormInput)
+
+viewPosition = JavaDesktopDynamic(viewPosition)
+
+javaObject := new(RTSLayer)
+ return JavaInit_NewRTSLayer(javaObject, javaObject, remoteInfo, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition) }
+func JavaInit_NewRTSLayer(this *RTSLayer, javaSelf any, remoteInfo *RemoteInfo, groupInterface []*Group, rootName string, name string, healthInterface *Health, rtsFormInput IRTSFormInput, animationInterfaceFactoryInterface AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface ProceduralAnimationInterfaceFactoryInterface, rectangle *Rectangle, x int, y int, viewPosition IViewPositionBase) *RTSLayer {
+animationInterfaceFactoryInterface = JavaDesktopDynamic(animationInterfaceFactoryInterface)
+
+emptyAnimationInterfaceFactoryInterface = JavaDesktopDynamic(emptyAnimationInterfaceFactoryInterface)
+
+baseAnimationInterfaceFactoryInterface = JavaDesktopDynamic(baseAnimationInterfaceFactoryInterface)
+
+buildAnimationInterfaceFactoryInterface = JavaDesktopDynamic(buildAnimationInterfaceFactoryInterface)
+
+verticleBuildAnimationInterfaceFactoryInterface = JavaDesktopDynamic(verticleBuildAnimationInterfaceFactoryInterface)
+
+proceduralAnimationInterfaceFactoryInterface = JavaDesktopDynamic(proceduralAnimationInterfaceFactoryInterface)
+
+this.javaDesktopSelf = javaSelf
+
+rtsFormInput = JavaDesktopDynamic(rtsFormInput)
+
+viewPosition = JavaDesktopDynamic(viewPosition)
+
+    
+        JavaInit_NewMultiPlayerGameLayer(&this.MultiPlayerGameLayer, javaSelf, remoteInfo, groupInterface, name, rectangle, viewPosition)
         this.initFields()
-        this.InitInputProcessors()
+        JavaDesktopDynamic[IRTSLayer](this).InitInputProcessors()
         this.RootName = rootName
         this.HealthInterface = healthInterface
         this.RtsFormInput = rtsFormInput
-        this.SetPosition(x, y, this.Z)
+        JavaDesktopDynamic[IAllBinaryLayer](this).SetPosition(x, y, this.Z)
         this.VerticleBuildAnimationInterface = func() IIndexedAnimation { value := any(verticleBuildAnimationInterfaceFactoryInterface.GetInstance(0)); if value == nil { var zero IIndexedAnimation; return zero }; return value.(IIndexedAnimation) }()
         this.BuildAnimationInterface = buildAnimationInterfaceFactoryInterface.GetInstance(0)
         this.BaseAnimationInterface = baseAnimationInterfaceFactoryInterface.GetInstance(0)
@@ -252,6 +294,8 @@ func NewRTSLayer(remoteInfo *RemoteInfo, groupInterface []*Group, rootName strin
 
 // throws Exception
 func (this *RTSLayer) SetAllBinaryGameLayerManager(allBinaryGameLayerManager IAllBinaryGameLayerManager) {
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
         this.MultiPlayerGameLayer.SetAllBinaryGameLayerManager(allBinaryGameLayerManager)
         var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(this.AllBinaryGameLayerManagerP); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
         var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
@@ -264,12 +308,16 @@ func (this *RTSLayer) SetAllBinaryGameLayerManager(allBinaryGameLayerManager IAl
 
 // throws Exception
 func (this *RTSLayer) UpdateWaypointBehavior(geographicMapInterface IBasicGeographicMap) {
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
         this.GeographicMapCellPositionAreaBase.Update(geographicMapInterface)
 }
 
 
 // throws Exception
 func (this *RTSLayer) Construct(rtsPlayerLayerInterface RTSPlayerLayerInterface) {
+rtsPlayerLayerInterface = JavaDesktopDynamic(rtsPlayerLayerInterface)
+
         ViewPositionEventHandler_GetInstance().AddListener(func() IAllBinaryLayer { value := any(this); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }())
         this.AnimationInterface = this.BuildAnimationInterface
         this.HackVerticleBuild = 0
@@ -318,11 +366,15 @@ func (this *RTSLayer) InitInputProcessors() {
 
 // throws Exception
 func (this *RTSLayer) ProcessBuiltTick(allBinaryLayerManager IAllBinaryLayerManager) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
         this.AnimationInterface = this.IndexedButShouldBeRotationAnimationInterface
 }
 
 
 func (this *RTSLayer) ProcessTick(allBinaryLayerManager IAllBinaryLayerManager) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -332,7 +384,7 @@ func (this *RTSLayer) ProcessTick(allBinaryLayerManager IAllBinaryLayerManager) 
                 }
             }()
             if this.IsCompleted() {
-                this.ProcessBuiltTick(allBinaryLayerManager)
+                JavaDesktopDynamic[IRTSLayer](this).ProcessBuiltTick(allBinaryLayerManager)
             } else {
                 this.Build()
             }
@@ -345,6 +397,8 @@ func (this *RTSLayer) ProcessTick(allBinaryLayerManager IAllBinaryLayerManager) 
 
 // throws Exception
 func (this *RTSLayer) ProcessInput(layerManager IAllBinaryLayerManager) {
+layerManager = JavaDesktopDynamic(layerManager)
+
 }
 
 
@@ -362,6 +416,8 @@ func (this *RTSLayer) OnMovementFound(trackingEvent *TrackingEvent) {
 
 
 func (this *RTSLayer) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MultiPlayerGameLayer.PaintFirst(graphics)
         var viewPosition IViewPositionBase = this.GetViewPosition(); _ = viewPosition
         var viewX int = viewPosition.GetX(); _ = viewX
@@ -408,7 +464,7 @@ func (this *RTSLayer) Build() {
             this.HackVerticleBuild++
         }
         this.PercentCompleteP = 100 * this.HackVerticleBuild / this.BUILD_VALUE
-        this.GetHudPaintable().UpdateInfo()
+        JavaDesktopDynamic[IRTSLayer](this).GetHudPaintable().UpdateInfo()
 }
 
 
@@ -473,12 +529,16 @@ func (this *RTSLayer) GetAnimationInterface() IAnimation {
 
 
 func (this *RTSLayer) SetAnimationInterface(animationInterface IAnimation) {
+animationInterface = JavaDesktopDynamic(animationInterface)
+
         this.AnimationInterface = animationInterface
 }
 
 
 // throws Exception
 func (this *RTSLayer) SetTarget(targetGameLayer PathFindingLayerInterface) {
+targetGameLayer = JavaDesktopDynamic(targetGameLayer)
+
         var anotherTargetDistance int = this.LayerDistanceUtil.GetDistance(func() IAllBinaryLayer { value := any(this); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }(), func() IAllBinaryLayer { value := any(targetGameLayer); if value == nil { var zero IAllBinaryLayer; return zero }; return value.(IAllBinaryLayer) }()); _ = anotherTargetDistance
         var waypointBehaviorBase IWaypointBehaviorBase = this.GetWaypointBehavior(); _ = waypointBehaviorBase
         waypointBehaviorBase.SetTargetWithDistance(func() PathFindingLayerInterface { value := any(targetGameLayer); if value == nil { var zero PathFindingLayerInterface; return zero }; return value.(PathFindingLayerInterface) }(), anotherTargetDistance)
@@ -553,6 +613,8 @@ func (this *RTSLayer) ShouldHandleStartSameAsEnd() bool {
 
 // throws Exception
 func (this *RTSLayer) HandleCost(ownerLayer PathFindingLayerInterface) {
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
 }
 
 
@@ -602,7 +664,9 @@ func (this *RTSLayer) IsShowMoreCaptionStates() bool {
 
 
 // throws Exception
-func (this *RTSLayer) Init(geographicMapCellHistory *GeographicMapCellHistory, geographicMapCellPositionBasicArrayList IBasicArrayList) {
+func (this *RTSLayer) Init_Java(geographicMapCellHistory *GeographicMapCellHistory, geographicMapCellPositionBasicArrayList IBasicArrayList) {
+geographicMapCellPositionBasicArrayList = JavaDesktopDynamic(geographicMapCellPositionBasicArrayList)
+
 }
 
 
@@ -619,16 +683,22 @@ func (this *RTSLayer) GetTopLeftGeographicMapCellPosition() IGeographicMapCellPo
 
 
 func (this *RTSLayer) GetMoveOutOfBuildAreaPath(geographicMapCellPosition IGeographicMapCellPosition) IBasicArrayList {
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
         panic(errors.New(fmt.Sprint()))
 }
 
 
 // throws Exception
 func (this *RTSLayer) SetClosestGeographicMapCellHistory(pathsList IBasicArrayList) {
+pathsList = JavaDesktopDynamic(pathsList)
+
 }
 
 
 func (this *RTSLayer) TeleportTo(geographicMapCellPosition IGeographicMapCellPosition) {
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
 }
 
 
@@ -665,6 +735,10 @@ func (this *RTSLayer) GetTrackingEvent() *TrackingEvent {
 
 // throws Exception
 func (this *RTSLayer) BuildingChase(allbinaryLayer IAllBinaryLayer, cellPosition IGeographicMapCellPosition) bool {
+cellPosition = JavaDesktopDynamic(cellPosition)
+
+allbinaryLayer = JavaDesktopDynamic(allbinaryLayer)
+
         return false
 }
 
@@ -684,6 +758,8 @@ func RTSLayer_GetMaxStaticType() int {
 
 
 func RTSLayer_IsRTSLayer(layerInterface IAllBinaryLayer) bool {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         if layerInterface.GetType() >= RTSLayer_GetMinStaticType() && layerInterface.GetType() <= RTSLayer_GetMaxStaticType() {
             return true
         }
@@ -712,11 +788,15 @@ func (this *RTSLayer) GetRotationAnimationInterface() IRotationAnimation {
 
 
 func (this *RTSLayer) SetFrame(index int) {
-        this.GetRotationAnimationInterface().SetFrame(index)
+        JavaDesktopDynamic[IRTSLayer](this).GetRotationAnimationInterface().SetFrame(index)
 }
 
 
 func (this *RTSLayer) SetRotationAnimationInterface(rotationAnimationInterface IRotationAnimation) {
+rotationAnimationInterface = JavaDesktopDynamic(rotationAnimationInterface)
+
         this.IndexedButShouldBeRotationAnimationInterface = rotationAnimationInterface
 }
 
+func (this *RTSLayer) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *RTSLayer) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

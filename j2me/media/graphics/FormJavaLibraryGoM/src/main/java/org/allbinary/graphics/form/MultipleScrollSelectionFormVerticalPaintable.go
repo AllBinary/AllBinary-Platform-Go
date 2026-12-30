@@ -54,8 +54,11 @@ func (this *MultipleScrollSelectionFormVerticalPaintable) initFields() {
 
 
 func NewMultipleScrollSelectionFormVerticalPaintable(multipleScrollSelectionForm *MultipleScrollSelectionHorizontalForm) *MultipleScrollSelectionFormVerticalPaintable {
-    this := &MultipleScrollSelectionFormVerticalPaintable{}
-    this.ItemIndexPaintable = *NewItemIndexPaintable()
+javaObject := new(MultipleScrollSelectionFormVerticalPaintable)
+ return JavaInit_NewMultipleScrollSelectionFormVerticalPaintable(javaObject, javaObject, multipleScrollSelectionForm) }
+func JavaInit_NewMultipleScrollSelectionFormVerticalPaintable(this *MultipleScrollSelectionFormVerticalPaintable, javaSelf any, multipleScrollSelectionForm *MultipleScrollSelectionHorizontalForm) *MultipleScrollSelectionFormVerticalPaintable {
+    
+    JavaInit_NewItemIndexPaintable(&this.ItemIndexPaintable, javaSelf)
     this.initFields()
         this.MultipleScrollSelectionForm = multipleScrollSelectionForm
     return this
@@ -64,6 +67,10 @@ func NewMultipleScrollSelectionFormVerticalPaintable(multipleScrollSelectionForm
 
 // throws Exception
 func (this *MultipleScrollSelectionFormVerticalPaintable) Paint(graphics IGraphics, index int, item IABCustomItem, dx int, dy int) int {
+graphics = JavaDesktopDynamic(graphics)
+
+item = JavaDesktopDynamic(item)
+
         return this.MultipleScrollSelectionForm.PaintVertical(graphics, index, item, dx, dy)
 }
 

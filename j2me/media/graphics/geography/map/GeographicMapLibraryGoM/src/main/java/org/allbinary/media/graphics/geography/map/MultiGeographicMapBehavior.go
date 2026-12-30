@@ -47,19 +47,23 @@ type MultiGeographicMapBehavior struct {
 
 
 func NewMultiGeographicMapBehavior() *MultiGeographicMapBehavior {
-    this := &MultiGeographicMapBehavior{}
+javaObject := new(MultiGeographicMapBehavior)
+ return JavaInit_NewMultiGeographicMapBehavior(javaObject, javaObject) }
+func JavaInit_NewMultiGeographicMapBehavior(this *MultiGeographicMapBehavior, javaSelf any) *MultiGeographicMapBehavior {
+    
     return this
 }
 
 
 // throws Exception
 func (this *MultiGeographicMapBehavior) GetCellTypeAt(geographicMapInterfaceArray []IBasicGeographicMap, geographicMapCellTypeArray []IGeographicMapCellType, geographicMapCellPosition IGeographicMapCellPosition) []IGeographicMapCellType {
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
         var size int = len(geographicMapInterfaceArray); _ = size
-        var cellType IGeographicMapCellType = GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE; _ = cellType
+        var cellType IGeographicMapCellType = (*GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_Access()); _ = cellType
         for index := int(size); Java_PreDecrement(&index) >= 0;  {
             cellType = geographicMapInterfaceArray[index].GetCellTypeAt(geographicMapCellPosition)
             geographicMapCellTypeArray[index] = cellType
         }
         return geographicMapCellTypeArray
 }
-

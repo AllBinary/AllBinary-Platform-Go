@@ -70,8 +70,15 @@ func (this *GeographicMapCellPositionArea) initFields() {
 
 
 func NewGeographicMapCellPositionArea(layerInterface IAllBinaryLayer) *GeographicMapCellPositionArea {
-    this := &GeographicMapCellPositionArea{}
-    this.GeographicMapCellPositionAreaBase = *NewGeographicMapCellPositionAreaBase()
+layerInterface = JavaDesktopDynamic(layerInterface)
+
+javaObject := new(GeographicMapCellPositionArea)
+ return JavaInit_NewGeographicMapCellPositionArea(javaObject, javaObject, layerInterface) }
+func JavaInit_NewGeographicMapCellPositionArea(this *GeographicMapCellPositionArea, javaSelf any, layerInterface IAllBinaryLayer) *GeographicMapCellPositionArea {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
+    
+    JavaInit_NewGeographicMapCellPositionAreaBase(&this.GeographicMapCellPositionAreaBase, javaSelf)
     this.initFields()
         this.LayerInterface = layerInterface
     return this
@@ -80,6 +87,8 @@ func NewGeographicMapCellPositionArea(layerInterface IAllBinaryLayer) *Geographi
 
 // throws Exception
 func (this *GeographicMapCellPositionArea) Update(geographicMapInterface IBasicGeographicMap) {
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
         this.OccupyingGeographicMapCellPositionList = this.LayerCoveringCellPositionsUtil.GetAllXY(geographicMapInterface, this.LayerInterface, this.LayerInterface.GetXP(), this.LayerInterface.GetYP(), this.ReusableOccupyingGeographicMapCellPositionList)
         this.SurroundingGeographicMapCellPositionList = this.CellPositionsUtil.GetAllSurrounding(geographicMapInterface, this.OccupyingGeographicMapCellPositionList, this.ReusableSurroundingGeographicMapCellPositionList)
         this.SurroundingCircularIndexUtil.SetSize(this.SurroundingGeographicMapCellPositionList.Size())
@@ -101,4 +110,3 @@ func (this *GeographicMapCellPositionArea) GetNextSurroundingGeographicMapCellPo
         this.SurroundingCircularIndexUtil.Next()
         return geographicMapCellPosition
 }
-

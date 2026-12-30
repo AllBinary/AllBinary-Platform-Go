@@ -45,18 +45,33 @@ var _ = unicode.IsDigit
 type PropertyInitUtil struct {
 }
 
-var PropertyInitUtil_Instance *PropertyInitUtil = NewPropertyInitUtil()
+var PropertyInitUtil_Instance *PropertyInitUtil 
 
 func NewPropertyInitUtil() *PropertyInitUtil {
-    this := &PropertyInitUtil{}
+javaObject := new(PropertyInitUtil)
+ return JavaInit_NewPropertyInitUtil(javaObject, javaObject) }
+func JavaInit_NewPropertyInitUtil(this *PropertyInitUtil, javaSelf any) *PropertyInitUtil {
+PropertyInitUtil_EnsureInitialized()
+
+    
     return this
 }
 
 
 func PropertyInitUtil_GetInstance(value int) *PropertyInitUtil {
+PropertyInitUtil_EnsureInitialized()
+
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
         var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
-        logUtil.PutF(fmt.Sprint(NewStringMaker().Append("PropertyInitUtil: ").Appendint(value)), logUtil, commonStrings.CONSTRUCTOR)
-        return PropertyInitUtil_Instance
+        logUtil.PutF(JavaDesktopString(NewStringMaker().Append("PropertyInitUtil: ").Appendint(value)), logUtil, commonStrings.CONSTRUCTOR)
+        return (*PropertyInitUtil_Instance_Access())
 }
 
+
+var PropertyInitUtil_classInit JavaClassInit
+func PropertyInitUtil_EnsureInitialized() {
+PropertyInitUtil_classInit.Ensure(func() {
+PropertyInitUtil_Instance = NewPropertyInitUtil()
+})
+}
+func PropertyInitUtil_Instance_Access() **PropertyInitUtil { PropertyInitUtil_EnsureInitialized(); return &PropertyInitUtil_Instance }

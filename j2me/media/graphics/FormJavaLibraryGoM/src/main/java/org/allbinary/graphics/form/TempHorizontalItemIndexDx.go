@@ -54,8 +54,15 @@ func (this *TempHorizontalItemIndexDx) initFields() {
 
 
 func NewTempHorizontalItemIndexDx(scrollCurrentSelectionForm IScrollCurrentSelectionForm) *TempHorizontalItemIndexDx {
-    this := &TempHorizontalItemIndexDx{}
-    this.ItemIndexDx = *NewItemIndexDx()
+scrollCurrentSelectionForm = JavaDesktopDynamic(scrollCurrentSelectionForm)
+
+javaObject := new(TempHorizontalItemIndexDx)
+ return JavaInit_NewTempHorizontalItemIndexDx(javaObject, javaObject, scrollCurrentSelectionForm) }
+func JavaInit_NewTempHorizontalItemIndexDx(this *TempHorizontalItemIndexDx, javaSelf any, scrollCurrentSelectionForm IScrollCurrentSelectionForm) *TempHorizontalItemIndexDx {
+scrollCurrentSelectionForm = JavaDesktopDynamic(scrollCurrentSelectionForm)
+
+    
+    JavaInit_NewItemIndexDx(&this.ItemIndexDx, javaSelf)
     this.initFields()
         this.ScrollCurrentSelectionForm = scrollCurrentSelectionForm
     return this
@@ -64,6 +71,8 @@ func NewTempHorizontalItemIndexDx(scrollCurrentSelectionForm IScrollCurrentSelec
 
 // throws Exception
 func (this *TempHorizontalItemIndexDx) GetDx(index int, item IABCustomItem, dx int, dy int) int {
+item = JavaDesktopDynamic(item)
+
         return this.ScrollCurrentSelectionForm.GetXTempHorizontalForm(index, item, dx, dy)
 }
 

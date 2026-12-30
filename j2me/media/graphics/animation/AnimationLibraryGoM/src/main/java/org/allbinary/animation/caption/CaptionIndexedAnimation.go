@@ -72,8 +72,27 @@ func (this *CaptionIndexedAnimation) initFields() {
 
 
 func NewCaptionIndexedAnimation(animationInterface IAnimation, movieIndexedAnimationInterface IIndexedAnimation, player Player, captionDx int, captionDy int, dx int, dy int, time int, animationBehavior IAnimationBehavior) *CaptionIndexedAnimation {
-    this := &CaptionIndexedAnimation{}
-        this.IndexedAnimation = *NewIndexedAnimation(animationBehavior)
+player = JavaDesktopDynamic(player)
+
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+movieIndexedAnimationInterface = JavaDesktopDynamic(movieIndexedAnimationInterface)
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(CaptionIndexedAnimation)
+ return JavaInit_NewCaptionIndexedAnimation(javaObject, javaObject, animationInterface, movieIndexedAnimationInterface, player, captionDx, captionDy, dx, dy, time, animationBehavior) }
+func JavaInit_NewCaptionIndexedAnimation(this *CaptionIndexedAnimation, javaSelf any, animationInterface IAnimation, movieIndexedAnimationInterface IIndexedAnimation, player Player, captionDx int, captionDy int, dx int, dy int, time int, animationBehavior IAnimationBehavior) *CaptionIndexedAnimation {
+player = JavaDesktopDynamic(player)
+
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+movieIndexedAnimationInterface = JavaDesktopDynamic(movieIndexedAnimationInterface)
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewIndexedAnimation(&this.IndexedAnimation, javaSelf, animationBehavior)
         this.initFields()
         this.AnimationInterface = animationInterface
         this.MovieIndexedAnimationInterface = movieIndexedAnimationInterface
@@ -142,12 +161,16 @@ func (this *CaptionIndexedAnimation) GetSequence() []int {
 
 
 func (this *CaptionIndexedAnimation) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.AnimationInterface.PaintXY(graphics, x + this.CaptionDx, y + this.CaptionDy)
         this.MovieIndexedAnimationInterface.PaintXY(graphics, x + this.CaptionDx + this.Dx, y + this.CaptionDy + this.Dy)
 }
 
 
 func (this *CaptionIndexedAnimation) PaintThreedXYZ(graphics IGraphics, x int, y int, z int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.AnimationInterface.PaintThreedXYZ(graphics, x + this.CaptionDx, y + this.CaptionDy, z)
         this.MovieIndexedAnimationInterface.PaintThreedXYZ(graphics, x + this.CaptionDx + this.Dx, y + this.CaptionDy + this.Dy, z)
 }

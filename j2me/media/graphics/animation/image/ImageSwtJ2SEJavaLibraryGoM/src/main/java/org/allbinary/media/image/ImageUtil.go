@@ -50,7 +50,7 @@ type ImageUtil struct {
     CREATE_BUFFERED_IMAGE string
 }
 
-var ImageUtil_Instance *ImageUtil = NewImageUtil()
+var ImageUtil_Instance *ImageUtil 
 
 func (this *ImageUtil) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -62,12 +62,19 @@ func (this *ImageUtil) initFields() {
 
 
 func ImageUtil_GetInstance() *ImageUtil {
-        return ImageUtil_Instance
+ImageUtil_EnsureInitialized()
+
+        return (*ImageUtil_Instance_Access())
 }
 
 
 func NewImageUtil() *ImageUtil {
-    this := &ImageUtil{}
+javaObject := new(ImageUtil)
+ return JavaInit_NewImageUtil(javaObject, javaObject) }
+func JavaInit_NewImageUtil(this *ImageUtil, javaSelf any) *ImageUtil {
+ImageUtil_EnsureInitialized()
+
+    
     this.initFields()
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -164,13 +171,13 @@ func (this *ImageUtil) CreateBufferedImage6(bufferedImage *EclipseImage, newWidt
             ratioX = widthRatio
             ratioY = heightRatio
         }
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Appendfloat(width).Append(this.CommonSeps.FORWARD_SLASH).Appendfloat(height).Append(this.CommonSeps.COLON).Appendint(newWidth).Append(this.CommonSeps.FORWARD_SLASH).Appendint(newHeight).Append(this.CommonSeps.COLON).Appendfloat(widthRatio).Append(this.CommonSeps.FORWARD_SLASH).Appendfloat(heightRatio)), this, this.CREATE_BUFFERED_IMAGE)
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Appendfloat(width).Append(this.CommonSeps.FORWARD_SLASH).Appendfloat(height).Append(this.CommonSeps.COLON).Appendint(newWidth).Append(this.CommonSeps.FORWARD_SLASH).Appendint(newHeight).Append(this.CommonSeps.COLON).Appendfloat(widthRatio).Append(this.CommonSeps.FORWARD_SLASH).Appendfloat(heightRatio)), this, this.CREATE_BUFFERED_IMAGE)
         var dx float32 = 0.0; _ = dx
         var dy float32 = 0.0; _ = dy
         if !scale && allowTranslate {
             dx = (float32(newWidth) - width) / 2.0
             dy = (float32(newHeight) - height) / 2.0
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Translate dx: ").Appendfloat(dx).Append(" dy: ").Appendfloat(dy)), this, this.CREATE_BUFFERED_IMAGE)
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("Translate dx: ").Appendfloat(dx).Append(" dy: ").Appendfloat(dy)), this, this.CREATE_BUFFERED_IMAGE)
         }
         var newBufferedImage *EclipseImage = NewEclipseImage(BareMain_Shell.GetDisplay(), newWidth, newHeight); _ = newBufferedImage
         var gc *EclipseGC = NewEclipseGC(newBufferedImage); _ = gc
@@ -187,6 +194,8 @@ func (this *ImageUtil) CreateBufferedImage6(bufferedImage *EclipseImage, newWidt
 
 
 func (this *ImageUtil) DrawTransformedImage(image *EclipseImage, parent IEclipseComposite, dx int, dy int, width int, height int) IEclipseCanvas {
+parent = JavaDesktopDynamic(parent)
+
         var imageCanvas IEclipseCanvas = NewEclipseCanvas(parent, EclipseSWT_NONE); _ = imageCanvas
         imageCanvas.AddPaintListener(NewImageUtil_Anonymous1(this, image, dx, dy, width, height))
         return imageCanvas
@@ -204,7 +213,7 @@ func (this *ImageUtil) ToString(bufferedImage *EclipseImage) string {
         stringBuffer.Appendint(imageData.Height)
         stringBuffer.Append(" Type: ")
         stringBuffer.Appendint(imageData.Type)
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 // Java anonymous class body: new EclipsePaintListener() { ... }
@@ -218,7 +227,12 @@ type ImageUtil_Anonymous1 struct {
 }
 
 func NewImageUtil_Anonymous1(outer *ImageUtil, jcapture_image *EclipseImage, jcapture_dx int, jcapture_dy int, jcapture_width int, jcapture_height int) *ImageUtil_Anonymous1 {
-    this := &ImageUtil_Anonymous1{}
+javaObject := new(ImageUtil_Anonymous1)
+ return JavaInit_NewImageUtil_Anonymous1(javaObject, javaObject, outer, jcapture_image, jcapture_dx, jcapture_dy, jcapture_width, jcapture_height) }
+func JavaInit_NewImageUtil_Anonymous1(this *ImageUtil_Anonymous1, javaSelf any, outer *ImageUtil, jcapture_image *EclipseImage, jcapture_dx int, jcapture_dy int, jcapture_width int, jcapture_height int) *ImageUtil_Anonymous1 {
+ImageUtil_EnsureInitialized()
+
+    
     this.Outer = outer
     this.jcapture_image = jcapture_image
     this.jcapture_dx = jcapture_dx
@@ -249,3 +263,10 @@ func NewImageUtil_Anonymous1(outer *ImageUtil, jcapture_image *EclipseImage, jca
                 gc.DrawImage(image, 0, 0, image.GetBounds().Width, image.GetBounds().Height, 0, 0, width, height)
         }
 
+var ImageUtil_classInit JavaClassInit
+func ImageUtil_EnsureInitialized() {
+ImageUtil_classInit.Ensure(func() {
+ImageUtil_Instance = NewImageUtil()
+})
+}
+func ImageUtil_Instance_Access() **ImageUtil { ImageUtil_EnsureInitialized(); return &ImageUtil_Instance }

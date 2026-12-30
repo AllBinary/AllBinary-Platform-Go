@@ -60,8 +60,15 @@ func (this *StartIntermissionProcessor) initFields() {
 
 
 func NewStartIntermissionProcessor(gameCanvas IAllBinaryGameCanvas) *StartIntermissionProcessor {
-    this := &StartIntermissionProcessor{}
-    this.Processor = *NewProcessor()
+gameCanvas = JavaDesktopDynamic(gameCanvas)
+
+javaObject := new(StartIntermissionProcessor)
+ return JavaInit_NewStartIntermissionProcessor(javaObject, javaObject, gameCanvas) }
+func JavaInit_NewStartIntermissionProcessor(this *StartIntermissionProcessor, javaSelf any, gameCanvas IAllBinaryGameCanvas) *StartIntermissionProcessor {
+gameCanvas = JavaDesktopDynamic(gameCanvas)
+
+    
+    JavaInit_NewProcessor(&this.Processor, javaSelf)
     this.initFields()
         this.GameCanvas = gameCanvas
     return this
@@ -75,4 +82,3 @@ func (this *StartIntermissionProcessor) Process() {
             this.GameCanvas.GetStartIntermissionInterface().SetEnabled(false)
         }
 }
-

@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type AllBinaryOrientationSensor struct {
+javaDesktopSelf any
+
     AllBinarySensor
     SensorDataFloatArray []float32
     Listener CompleteMotionGestureInputEventListenerInterface
@@ -60,7 +62,7 @@ func (this *AllBinaryOrientationSensor) AllBinaryOrientationSensor_() *AllBinary
     return this
 }
 
-var AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSOR IAllBinaryOrientationSensor = NewAllBinaryOrientationSensor()
+var AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSOR IAllBinaryOrientationSensor 
 
 func (this *AllBinaryOrientationSensor) initFields() {
     this.SensorDataFloatArray = PrimitiveFloatUtil_GetArrayInstance()
@@ -69,13 +71,22 @@ func (this *AllBinaryOrientationSensor) initFields() {
 
 
 func (this *AllBinaryOrientationSensor) SetCompleteMotionGestureInputEventListener(completeMotionGestureInputEventListenerInterface CompleteMotionGestureInputEventListenerInterface) {
+completeMotionGestureInputEventListenerInterface = JavaDesktopDynamic(completeMotionGestureInputEventListenerInterface)
+
         this.Listener = completeMotionGestureInputEventListenerInterface
 }
 
 
 func NewAllBinaryOrientationSensor() *AllBinaryOrientationSensor {
-    this := &AllBinaryOrientationSensor{}
-    this.AllBinarySensor = *NewAllBinarySensor()
+javaObject := new(AllBinaryOrientationSensor)
+ return JavaInit_NewAllBinaryOrientationSensor(javaObject, javaObject) }
+func JavaInit_NewAllBinaryOrientationSensor(this *AllBinaryOrientationSensor, javaSelf any) *AllBinaryOrientationSensor {
+this.javaDesktopSelf = javaSelf
+
+AllBinaryOrientationSensor_EnsureInitialized()
+
+    
+    JavaInit_NewAllBinarySensor(&this.AllBinarySensor, javaSelf)
     this.initFields()
     return this
 }
@@ -83,6 +94,16 @@ func NewAllBinaryOrientationSensor() *AllBinaryOrientationSensor {
 
 // throws Exception
 func (this *AllBinaryOrientationSensor) GetOrientation() *Orientation {
-        panic(errors.New(fmt.Sprint(this.CommonStrings.NOT_IMPLEMENTED)))
+        panic(errors.New(JavaDesktopString(this.CommonStrings.NOT_IMPLEMENTED)))
 }
 
+var AllBinaryOrientationSensor_classInit JavaClassInit
+func AllBinaryOrientationSensor_EnsureInitialized() {
+AllBinaryOrientationSensor_classInit.Ensure(func() {
+AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSOR = NewAllBinaryOrientationSensor()
+})
+}
+func AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSOR_Access() *IAllBinaryOrientationSensor { AllBinaryOrientationSensor_EnsureInitialized(); return &AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSOR }
+
+func (this *AllBinaryOrientationSensor) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *AllBinaryOrientationSensor) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -67,7 +67,7 @@ type OpenGLFeatureFactory struct {
     OPENGL_COMPLEX_TEXTURE_PROCESSOR *OpenGLFeature
 }
 
-var OpenGLFeatureFactory_Instance *OpenGLFeatureFactory = NewOpenGLFeatureFactory()
+var OpenGLFeatureFactory_Instance *OpenGLFeatureFactory 
 
 func (this *OpenGLFeatureFactory) initFields() {
     this.OPENGL_OPTIONS = NewOpenGLFeature("OpenGL Options")
@@ -96,13 +96,28 @@ func (this *OpenGLFeatureFactory) initFields() {
 
 
 func OpenGLFeatureFactory_GetInstance() *OpenGLFeatureFactory {
-        return OpenGLFeatureFactory_Instance
+OpenGLFeatureFactory_EnsureInitialized()
+
+        return (*OpenGLFeatureFactory_Instance_Access())
 }
 
 
 func NewOpenGLFeatureFactory() *OpenGLFeatureFactory {
-    this := &OpenGLFeatureFactory{}
+javaObject := new(OpenGLFeatureFactory)
+ return JavaInit_NewOpenGLFeatureFactory(javaObject, javaObject) }
+func JavaInit_NewOpenGLFeatureFactory(this *OpenGLFeatureFactory, javaSelf any) *OpenGLFeatureFactory {
+OpenGLFeatureFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
+
+var OpenGLFeatureFactory_classInit JavaClassInit
+func OpenGLFeatureFactory_EnsureInitialized() {
+OpenGLFeatureFactory_classInit.Ensure(func() {
+OpenGLFeatureFactory_Instance = NewOpenGLFeatureFactory()
+})
+}
+func OpenGLFeatureFactory_Instance_Access() **OpenGLFeatureFactory { OpenGLFeatureFactory_EnsureInitialized(); return &OpenGLFeatureFactory_Instance }

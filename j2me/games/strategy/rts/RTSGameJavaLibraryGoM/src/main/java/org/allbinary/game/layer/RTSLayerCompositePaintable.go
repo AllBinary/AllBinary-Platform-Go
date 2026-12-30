@@ -14,7 +14,8 @@
  */
 // Generated Code Do Not Modify
 
-package allbinary
+package ag
+// GoLazyPackageConverter: moved to the ag Go package (uses ag classes)
 
 import (
     "errors"
@@ -28,6 +29,7 @@ import (
     "strings"
     "time"
     "unicode"
+    . "org/allbinary"
 )
 
 var _ = errors.New
@@ -41,8 +43,11 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
+var _ = Java_Equals
 
 type RTSLayerCompositePaintable struct {
+javaDesktopSelf any
+
     Paintable
     UpgradeCost string
     DownGradeCost string
@@ -78,8 +83,13 @@ func (this *RTSLayerCompositePaintable) initFields() {
 
 
 func NewRTSLayerCompositePaintable(upgradableRTSLayerHudPaintable *UpgradableRTSLayerHudPaintable) *RTSLayerCompositePaintable {
-    this := &RTSLayerCompositePaintable{}
-    this.Paintable = *NewPaintable()
+javaObject := new(RTSLayerCompositePaintable)
+ return JavaInit_NewRTSLayerCompositePaintable(javaObject, javaObject, upgradableRTSLayerHudPaintable) }
+func JavaInit_NewRTSLayerCompositePaintable(this *RTSLayerCompositePaintable, javaSelf any, upgradableRTSLayerHudPaintable *UpgradableRTSLayerHudPaintable) *RTSLayerCompositePaintable {
+this.javaDesktopSelf = javaSelf
+
+    
+    JavaInit_NewPaintable(&this.Paintable, javaSelf)
     this.initFields()
         this.UpgradableRTSLayerHudPaintable = upgradableRTSLayerHudPaintable
     return this
@@ -87,13 +97,15 @@ func NewRTSLayerCompositePaintable(upgradableRTSLayerHudPaintable *UpgradableRTS
 
 
 func (this *RTSLayerCompositePaintable) Update(rtsLayer IRTSLayer) {
+rtsLayer = JavaDesktopDynamic(rtsLayer)
+
         if rtsLayer.IsUpgradeable() {
-            this.SetUpgradeCost(fmt.Sprint(NewStringMaker().Append(this.UPGRADE).Appendint(rtsLayer.GetUpgradeCost())))
+            this.SetUpgradeCost(JavaDesktopString(NewStringMaker().Append(this.UPGRADE).Appendint(rtsLayer.GetUpgradeCost())))
         } else {
             this.SetUpgradeCost(StringUtil_GetInstance().EMPTY_STRING)
         }
         if rtsLayer.IsDowngradeable() {
-            this.SetDownGradeCost(fmt.Sprint(NewStringMaker().Append(this.DOWNGRADE).Appendint(rtsLayer.GetDowngradeCost())))
+            this.SetDownGradeCost(JavaDesktopString(NewStringMaker().Append(this.DOWNGRADE).Appendint(rtsLayer.GetDowngradeCost())))
         } else {
             this.SetDownGradeCost(StringUtil_GetInstance().EMPTY_STRING)
         }
@@ -101,6 +113,8 @@ func (this *RTSLayerCompositePaintable) Update(rtsLayer IRTSLayer) {
 
 
 func (this *RTSLayerCompositePaintable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         graphics.DrawString(this.GetDownGradeCost(), this.UpgradableRTSLayerHudPaintable.TextX, this.UpgradableRTSLayerHudPaintable.CostY1, 0)
         graphics.DrawString(this.GetUpgradeCost(), this.UpgradableRTSLayerHudPaintable.TextX, this.UpgradableRTSLayerHudPaintable.CostY, 0)
 }
@@ -125,3 +139,5 @@ func (this *RTSLayerCompositePaintable) GetDownGradeCost() string {
         return this.DownGradeCost
 }
 
+func (this *RTSLayerCompositePaintable) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *RTSLayerCompositePaintable) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GenericOperatingSystem struct {
+javaDesktopSelf any
+
     OsName string
     OsArch string
     OsVersion string
@@ -82,7 +84,12 @@ func (this *GenericOperatingSystem) initFields() {
 
 
 func NewGenericOperatingSystem() *GenericOperatingSystem {
-    this := &GenericOperatingSystem{}
+javaObject := new(GenericOperatingSystem)
+ return JavaInit_NewGenericOperatingSystem(javaObject, javaObject) }
+func JavaInit_NewGenericOperatingSystem(this *GenericOperatingSystem, javaSelf any) *GenericOperatingSystem {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         var systemProperties *SystemProperties = SystemProperties_GetInstance(); _ = systemProperties
         var stringValidationUtil *StringValidationUtil = StringValidationUtil_GetInstance(); _ = stringValidationUtil
@@ -163,10 +170,13 @@ func (this *GenericOperatingSystem) ToString() string {
         osBuffer.Append(NEW_LINE)
         osBuffer.Append(StringUtil_GetInstance().ToString(this.GetCharacterSet()))
         osBuffer.Append(NEW_LINE)
-        return fmt.Sprint(osBuffer)
+        return JavaDesktopString(osBuffer)
 }
 
 func (this *GenericOperatingSystem) String() string {
     return this.ToString()
 }
 
+
+func (this *GenericOperatingSystem) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GenericOperatingSystem) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

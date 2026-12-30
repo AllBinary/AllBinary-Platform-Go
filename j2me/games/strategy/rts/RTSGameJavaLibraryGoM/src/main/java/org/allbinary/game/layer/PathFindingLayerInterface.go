@@ -57,4 +57,3 @@ type PathFindingLayerInterface interface {
     SetTarget(targetGameLayer PathFindingLayerInterface)
 }
 
-

@@ -68,8 +68,15 @@ func (this *FormInputProcessor) initFields() {
 
 
 func NewFormInputProcessor(allBinaryGameCanvas IAllBinaryGameCanvas) *FormInputProcessor {
-    this := &FormInputProcessor{}
-    this.InputProcessor = *NewInputProcessor()
+allBinaryGameCanvas = JavaDesktopDynamic(allBinaryGameCanvas)
+
+javaObject := new(FormInputProcessor)
+ return JavaInit_NewFormInputProcessor(javaObject, javaObject, allBinaryGameCanvas) }
+func JavaInit_NewFormInputProcessor(this *FormInputProcessor, javaSelf any, allBinaryGameCanvas IAllBinaryGameCanvas) *FormInputProcessor {
+allBinaryGameCanvas = JavaDesktopDynamic(allBinaryGameCanvas)
+
+    
+    JavaInit_NewInputProcessor(&this.InputProcessor, javaSelf)
     this.initFields()
         this.AllBinaryGameCanvas = allBinaryGameCanvas
     return this
@@ -85,7 +92,7 @@ func (this *FormInputProcessor) KeyPressedByDevice(keyCode int, deviceId int) {
             this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.GameInputStrings.ADD_KEY_EVENT, e)
                 }
             }()
-            PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append(this.InputFactory.KEY_CODE_LABEL).Appendint(keyCode).Append(CommonSeps_GetInstance().SPACE).Append(this.InputFactory.DEVICE_ID_LABEL).Appendint(deviceId)), this, this.GameInputStrings.KEY_PRESSED)
+            PreLogUtil_Put(JavaDesktopString(NewStringMaker().Append(this.InputFactory.KEY_CODE_LABEL).Appendint(keyCode).Append(CommonSeps_GetInstance().SPACE).Append(this.InputFactory.DEVICE_ID_LABEL).Appendint(deviceId)), this, this.GameInputStrings.KEY_PRESSED)
             var input IInput = this.InputFactory.GetInstanceById(keyCode); _ = input
             var gameKeyEvent *GameKeyEvent = this.GameKeyEventFactory.GetInstanceForInput(this.AllBinaryGameCanvas, input); _ = gameKeyEvent
             this.DownKeyEventHandler.FireEventForGameKeyEvent(gameKeyEvent)
@@ -97,6 +104,8 @@ func (this *FormInputProcessor) KeyPressedByDevice(keyCode int, deviceId int) {
 
 
 func (this *FormInputProcessor) KeyReleasedByDevice(canvas ICanvas, keyCode int, deviceId int) {
+canvas = JavaDesktopDynamic(canvas)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -107,7 +116,7 @@ func (this *FormInputProcessor) KeyReleasedByDevice(canvas ICanvas, keyCode int,
             }()
             var input IInput = this.InputFactory.GetInstanceById(keyCode); _ = input
             if this.PlatformKeyFactory.IsEnter(input) {
-                PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append(this.InputFactory.KEY_CODE_LABEL).Appendint(keyCode).Append(CommonSeps_GetInstance().SPACE).Append(this.InputFactory.DEVICE_ID_LABEL).Appendint(deviceId)), this, this.GameInputStrings.KEY_RELEASED)
+                PreLogUtil_Put(JavaDesktopString(NewStringMaker().Append(this.InputFactory.KEY_CODE_LABEL).Appendint(keyCode).Append(CommonSeps_GetInstance().SPACE).Append(this.InputFactory.DEVICE_ID_LABEL).Appendint(deviceId)), this, this.GameInputStrings.KEY_RELEASED)
                 var gameKey *GameKey = GameKeyFactory_GetInstance().KEY_NUM0; _ = gameKey
                 var gameKeyEventSourceInterface GameKeyEventSourceInterface = func() GameKeyEventSourceInterface { value := any(canvas); if value == nil { var zero GameKeyEventSourceInterface; return zero }; return value.(GameKeyEventSourceInterface) }(); _ = gameKeyEventSourceInterface
                 var gameKeyEvent *GameKeyEvent = this.GameKeyEventFactory.GetInstanceForInput(gameKeyEventSourceInterface, gameKey); _ = gameKeyEvent
@@ -119,4 +128,3 @@ func (this *FormInputProcessor) KeyReleasedByDevice(canvas ICanvas, keyCode int,
             return
         }
 }
-

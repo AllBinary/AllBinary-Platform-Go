@@ -48,17 +48,31 @@ type ExplosionBasicSound struct {
     CompositeSound
 }
 
-var ExplosionBasicSound_SoundInterface ISound = NewExplosionBasicSound()
+var ExplosionBasicSound_SoundInterface ISound 
 
 
 func NewExplosionBasicSound() *ExplosionBasicSound {
-    this := &ExplosionBasicSound{}
-        this.CompositeSound = *NewCompositeSound("resource:/wav/explosion.wav")
+javaObject := new(ExplosionBasicSound)
+ return JavaInit_NewExplosionBasicSound(javaObject, javaObject) }
+func JavaInit_NewExplosionBasicSound(this *ExplosionBasicSound, javaSelf any) *ExplosionBasicSound {
+ExplosionBasicSound_EnsureInitialized()
+
+    
+        JavaInit_NewCompositeSound(&this.CompositeSound, javaSelf, "resource:/wav/explosion.wav")
     return this
 }
 
 
 func ExplosionBasicSound_GetInstance() ISound {
-        return ExplosionBasicSound_SoundInterface
+ExplosionBasicSound_EnsureInitialized()
+
+        return (*ExplosionBasicSound_SoundInterface_Access())
 }
 
+var ExplosionBasicSound_classInit JavaClassInit
+func ExplosionBasicSound_EnsureInitialized() {
+ExplosionBasicSound_classInit.Ensure(func() {
+ExplosionBasicSound_SoundInterface = NewExplosionBasicSound()
+})
+}
+func ExplosionBasicSound_SoundInterface_Access() *ISound { ExplosionBasicSound_EnsureInitialized(); return &ExplosionBasicSound_SoundInterface }

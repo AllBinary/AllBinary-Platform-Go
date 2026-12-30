@@ -48,7 +48,10 @@ type CaptionResources struct {
 var CaptionResources_RESOURCE string = "/character_message_bubbled_box.png"
 
 func NewCaptionResources() *CaptionResources {
-    this := &CaptionResources{}
+javaObject := new(CaptionResources)
+ return JavaInit_NewCaptionResources(javaObject, javaObject) }
+func JavaInit_NewCaptionResources(this *CaptionResources, javaSelf any) *CaptionResources {
+    
     return this
 }
 

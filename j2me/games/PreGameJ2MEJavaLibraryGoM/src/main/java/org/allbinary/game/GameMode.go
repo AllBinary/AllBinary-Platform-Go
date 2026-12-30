@@ -46,9 +46,9 @@ type GameMode struct {
     Name string
 }
 
-var GameMode_NONE *GameMode = NewGameMode(StringUtil_GetInstance().NULL_STRING)
-var GameMode_SERVER *GameMode = NewGameMode("Server")
-var GameMode_CLIENT *GameMode = NewGameMode("Client")
+var GameMode_NONE *GameMode 
+var GameMode_SERVER *GameMode 
+var GameMode_CLIENT *GameMode 
 
 func (this *GameMode) initFields() {
     this.Name = StringUtil_GetInstance().EMPTY_STRING
@@ -56,7 +56,12 @@ func (this *GameMode) initFields() {
 
 
 func NewGameMode(name string) *GameMode {
-    this := &GameMode{}
+javaObject := new(GameMode)
+ return JavaInit_NewGameMode(javaObject, javaObject, name) }
+func JavaInit_NewGameMode(this *GameMode, javaSelf any, name string) *GameMode {
+GameMode_EnsureInitialized()
+
+    
     this.initFields()
         this.SetName(name)
     return this
@@ -81,3 +86,15 @@ func (this *GameMode) String() string {
     return this.ToString()
 }
 
+
+var GameMode_classInit JavaClassInit
+func GameMode_EnsureInitialized() {
+GameMode_classInit.Ensure(func() {
+GameMode_NONE = NewGameMode(StringUtil_GetInstance().NULL_STRING)
+GameMode_SERVER = NewGameMode("Server")
+GameMode_CLIENT = NewGameMode("Client")
+})
+}
+func GameMode_NONE_Access() **GameMode { GameMode_EnsureInitialized(); return &GameMode_NONE }
+func GameMode_SERVER_Access() **GameMode { GameMode_EnsureInitialized(); return &GameMode_SERVER }
+func GameMode_CLIENT_Access() **GameMode { GameMode_EnsureInitialized(); return &GameMode_CLIENT }

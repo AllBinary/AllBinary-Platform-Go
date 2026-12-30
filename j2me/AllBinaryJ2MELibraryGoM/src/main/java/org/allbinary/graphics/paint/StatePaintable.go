@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type StatePaintable struct {
+javaDesktopSelf any
+
     Paintable
 }
 
@@ -62,8 +64,13 @@ func (this *StatePaintable) StatePaintable_() *StatePaintable {
 
 
 func NewStatePaintable() *StatePaintable {
-    this := &StatePaintable{}
-    this.Paintable = *NewPaintable()
+javaObject := new(StatePaintable)
+ return JavaInit_NewStatePaintable(javaObject, javaObject) }
+func JavaInit_NewStatePaintable(this *StatePaintable, javaSelf any) *StatePaintable {
+this.javaDesktopSelf = javaSelf
+
+    
+    JavaInit_NewPaintable(&this.Paintable, javaSelf)
     return this
 }
 
@@ -71,3 +78,5 @@ func NewStatePaintable() *StatePaintable {
 func (this *StatePaintable) SetState(state int) {
 }
 
+func (this *StatePaintable) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *StatePaintable) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

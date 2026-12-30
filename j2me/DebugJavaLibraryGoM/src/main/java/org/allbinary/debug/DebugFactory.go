@@ -47,7 +47,10 @@ type DebugFactory struct {
 
 
 func NewDebugFactory() *DebugFactory {
-    this := &DebugFactory{}
+javaObject := new(DebugFactory)
+ return JavaInit_NewDebugFactory(javaObject, javaObject) }
+func JavaInit_NewDebugFactory(this *DebugFactory, javaSelf any) *DebugFactory {
+    
     return this
 }
 

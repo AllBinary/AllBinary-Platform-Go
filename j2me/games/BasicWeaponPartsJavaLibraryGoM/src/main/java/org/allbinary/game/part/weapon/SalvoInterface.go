@@ -47,4 +47,3 @@ type SalvoInterface interface {
     ProcessScore(allbinaryLayerManager IAllBinaryLayerManager, angle int16, otherAngle int16, weaponProperties *WeaponProperties, scoreableInterface ScoreableInterface)
 }
 
-

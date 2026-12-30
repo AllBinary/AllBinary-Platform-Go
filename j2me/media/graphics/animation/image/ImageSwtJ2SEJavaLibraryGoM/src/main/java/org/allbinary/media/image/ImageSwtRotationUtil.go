@@ -51,7 +51,7 @@ type ImageSwtRotationUtil struct {
     NO_COPY string
 }
 
-var ImageSwtRotationUtil_Instance *ImageSwtRotationUtil = NewImageSwtRotationUtil()
+var ImageSwtRotationUtil_Instance *ImageSwtRotationUtil 
 
 func (this *ImageSwtRotationUtil) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -64,12 +64,19 @@ func (this *ImageSwtRotationUtil) initFields() {
 
 
 func ImageSwtRotationUtil_GetInstance() *ImageSwtRotationUtil {
-        return ImageSwtRotationUtil_Instance
+ImageSwtRotationUtil_EnsureInitialized()
+
+        return (*ImageSwtRotationUtil_Instance_Access())
 }
 
 
 func NewImageSwtRotationUtil() *ImageSwtRotationUtil {
-    this := &ImageSwtRotationUtil{}
+javaObject := new(ImageSwtRotationUtil)
+ return JavaInit_NewImageSwtRotationUtil(javaObject, javaObject) }
+func JavaInit_NewImageSwtRotationUtil(this *ImageSwtRotationUtil, javaSelf any) *ImageSwtRotationUtil {
+ImageSwtRotationUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -149,3 +156,10 @@ func (this *ImageSwtRotationUtil) CreateSpriteImage(bufferedImageArray []*Eclips
         return bufferedImage
 }
 
+var ImageSwtRotationUtil_classInit JavaClassInit
+func ImageSwtRotationUtil_EnsureInitialized() {
+ImageSwtRotationUtil_classInit.Ensure(func() {
+ImageSwtRotationUtil_Instance = NewImageSwtRotationUtil()
+})
+}
+func ImageSwtRotationUtil_Instance_Access() **ImageSwtRotationUtil { ImageSwtRotationUtil_EnsureInitialized(); return &ImageSwtRotationUtil_Instance }

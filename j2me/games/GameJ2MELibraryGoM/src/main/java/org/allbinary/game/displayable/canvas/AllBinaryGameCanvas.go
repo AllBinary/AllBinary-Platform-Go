@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type AllBinaryGameCanvas struct {
+javaDesktopSelf any
+
     RunnableCanvas
     BasicColorFactory *BasicColorFactory
     BasicSetColorUtil IBasicColorSetUtil
@@ -337,7 +339,7 @@ func (this *AllBinaryGameCanvas) initFields() {
     
     this.Hashtable = this.StdUtil.NULL_TABLE
     
-    this.GameInitializationInterfaceFactoryInterface = BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY
+    this.GameInitializationInterfaceFactoryInterface = (*BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY_Access())
     this.TouchButtonsPaintable = NullPaintable_GetInstance()
     this.TouchPaintable = NullPaintable_GetInstance()
     this.CheatProcessor = NoPlayerGameInput_GetInstance()
@@ -376,7 +378,7 @@ func (this *AllBinaryGameCanvas) initFields() {
     
     this.ProgressPaintable = ProgressCanvasFactory_GetLazyInstance()
     
-    this.GameCanvasStartListener = NullDemoPaintable_NULL_DEMO_PAINTABLE
+    this.GameCanvasStartListener = (*NullDemoPaintable_NULL_DEMO_PAINTABLE_Access())
     this.RawGameInputProcessor = NewGameCanvasInputProcessor(this)
     this.RawInputProcessor = NewFormInputProcessor(this)
     this.InputProcessor = this.GetRawGameInputProcessor()
@@ -385,8 +387,29 @@ func (this *AllBinaryGameCanvas) initFields() {
 
 
 func NewAllBinaryGameCanvas(commandListener CommandListener, gameLayerManager IAllBinaryGameLayerManager, highScoresFactoryInterface HighScoresFactoryInterface, gameInitializationInterfaceFactoryInterface IBasicBuildGameInitializerFactory, buffered bool) *AllBinaryGameCanvas {
-    this := &AllBinaryGameCanvas{}
-        this.RunnableCanvas = *NewRunnableCanvas(commandListener, CanvasStrings_GetInstance().EMPTY_CHILD_NAME_LIST, true)
+commandListener = JavaDesktopDynamic(commandListener)
+
+highScoresFactoryInterface = JavaDesktopDynamic(highScoresFactoryInterface)
+
+gameLayerManager = JavaDesktopDynamic(gameLayerManager)
+
+gameInitializationInterfaceFactoryInterface = JavaDesktopDynamic(gameInitializationInterfaceFactoryInterface)
+
+javaObject := new(AllBinaryGameCanvas)
+ return JavaInit_NewAllBinaryGameCanvas(javaObject, javaObject, commandListener, gameLayerManager, highScoresFactoryInterface, gameInitializationInterfaceFactoryInterface, buffered) }
+func JavaInit_NewAllBinaryGameCanvas(this *AllBinaryGameCanvas, javaSelf any, commandListener CommandListener, gameLayerManager IAllBinaryGameLayerManager, highScoresFactoryInterface HighScoresFactoryInterface, gameInitializationInterfaceFactoryInterface IBasicBuildGameInitializerFactory, buffered bool) *AllBinaryGameCanvas {
+commandListener = JavaDesktopDynamic(commandListener)
+
+highScoresFactoryInterface = JavaDesktopDynamic(highScoresFactoryInterface)
+
+this.javaDesktopSelf = javaSelf
+
+gameLayerManager = JavaDesktopDynamic(gameLayerManager)
+
+gameInitializationInterfaceFactoryInterface = JavaDesktopDynamic(gameInitializationInterfaceFactoryInterface)
+
+    
+        JavaInit_NewRunnableCanvas(&this.RunnableCanvas, javaSelf, commandListener, CanvasStrings_GetInstance().EMPTY_CHILD_NAME_LIST, true)
         this.initFields()
         this.HighScoresHelper = highScoresFactoryInterface.CreateHighScoresHelper()
         this.GameInitializationInterfaceFactoryInterface = gameInitializationInterfaceFactoryInterface
@@ -401,13 +424,15 @@ func NewAllBinaryGameCanvas(commandListener CommandListener, gameLayerManager IA
         }
         this.InitPopupMenu()
         this.InitMenu()
-        this.InitSpecialPaint()
+        JavaDesktopDynamic[IAllBinaryGameCanvas](this).InitSpecialPaint()
         DisplayChangeEventHandler_GetInstance().AddListenerInterface(this)
     return this
 }
 
 
 func (this *AllBinaryGameCanvas) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -417,7 +442,7 @@ func (this *AllBinaryGameCanvas) UpdateMeasurement(graphics IGraphics) {
                 }
             }()
             var font IFont = graphics.GetFont(); _ = font
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.CommonStrings.START).Append(this.CanvasStrings.FD_WIDTH).Appendint(MyFontProcessor_DefaultCharWidth(font)).Append(this.CanvasStrings.FD_HEIGHT).Appendint(font.GetHeight())), this, this.CanvasStrings.UPDATE_MEASUREMENT)
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.CommonStrings.START).Append(this.CanvasStrings.FD_WIDTH).Appendint(MyFontProcessor_DefaultCharWidth(font)).Append(this.CanvasStrings.FD_HEIGHT).Appendint(font.GetHeight())), this, this.CanvasStrings.UPDATE_MEASUREMENT)
             this.FontHeightP = font.GetHeight()
             this.MyFormUtil.UpdateMeasurement(graphics)
             var popupMenuRectangle *Rectangle = this.MyFormUtil.GetPopupMenuRectangle(); _ = popupMenuRectangle
@@ -450,6 +475,8 @@ func (this *AllBinaryGameCanvas) SetCurrentThread() {
 
 
 func (this *AllBinaryGameCanvas) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         ForcedLogUtil_Log(EventStrings_GetInstance().PERFORMANCE_MESSAGE, this)
 }
 
@@ -463,7 +490,7 @@ func (this *AllBinaryGameCanvas) OnDisplayChangeEvent(displayChangeEvent *Displa
             this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CanvasStrings.ON_DISPLAY_CHANGE_EVENT, e)
                 }
             }()
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.CommonStrings.START).Append(fmt.Sprint(DisplayInfoSingleton_GetInstance()))), this, this.CanvasStrings.UPDATE_MEASUREMENT)
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.CommonStrings.START).Append(JavaDesktopString(DisplayInfoSingleton_GetInstance()))), this, this.CanvasStrings.UPDATE_MEASUREMENT)
             this.MyFontProcessor = this.UpdateMyFontProcessor
             this.MenuBehavior.OnDisplayChangeEvent(this, displayChangeEvent)
             return
@@ -588,24 +615,26 @@ func (this *AllBinaryGameCanvas) UpdateMenu2() {
 }
 
 
-// synchronized
 func (this *AllBinaryGameCanvas) Pause() {
-        this.GameBehavior.Pause(this)
-        this.CloseMenu()
-        this.RunnableCanvas.Pause()
-        this.TouchButtonFactory.Toggle(this.IsPaused(), BasicArrayListUtil_GetInstance().GetImmutableInstance())
-        this.TsUtil.Gc()
+        { // synchronized (this.LockObject)
+            this.GameBehavior.Pause(this)
+            this.CloseMenu()
+            this.RunnableCanvas.Pause()
+            this.TouchButtonFactory.Toggle(this.IsPaused(), BasicArrayListUtil_GetInstance().GetImmutableInstance())
+            this.TsUtil.Gc()
+        }
 }
 
 
-// synchronized
 func (this *AllBinaryGameCanvas) UnPause() {
-        this.LogUtil.PutF(this.CommonStrings.START, this, this.GameStrings.UNPAUSE)
-        this.CloseMenu()
-        this.TsUtil.Gc()
-        this.RunnableCanvas.UnPause()
-        this.TouchButtonFactory.Toggle(this.IsPaused(), BasicArrayListUtil_GetInstance().GetImmutableInstance())
-        this.GameBehavior.UnPause(this)
+        { // synchronized (this.LockObject)
+            this.LogUtil.PutF(this.CommonStrings.START, this, this.GameStrings.UNPAUSE)
+            this.CloseMenu()
+            this.TsUtil.Gc()
+            this.RunnableCanvas.UnPause()
+            this.TouchButtonFactory.Toggle(this.IsPaused(), BasicArrayListUtil_GetInstance().GetImmutableInstance())
+            this.GameBehavior.UnPause(this)
+        }
 }
 
 
@@ -639,12 +668,12 @@ func (this *AllBinaryGameCanvas) PopupMenu2() {
 func (this *AllBinaryGameCanvas) ToggleMenu() {
         this.LogUtil.PutF(this.CommonStrings.START, this, this.GameStrings.TOGGLE_MENU)
         if this.GetMenuPaintable() == this.GetOpenMenuPaintable() {
-            this.Pause()
+            JavaDesktopDynamic[IAllBinaryGameCanvas](this).Pause()
             this.UpdateMenu()
             this.PopupMenu()
         } else if this.GetMenuPaintable() == this.GetFormPaintable() {
             this.PrimaryPlayerQueue.Add(SelectSound_GetInstance())
-            this.UnPause()
+            JavaDesktopDynamic[IAllBinaryGameCanvas](this).UnPause()
         }
 }
 
@@ -671,6 +700,11 @@ func (this *AllBinaryGameCanvas) Open() {
 func (this *AllBinaryGameCanvas) Close() {
         this.BasicMotionGesturesHandler.RemoveListener(this.MenuInputProcessor)
         this.GameKeyEventHandler.RemoveListener(this.MenuInputProcessor)
+        var popupMenuInputProcessor IBasicMenuInputProcessor = this.GetPopupMenuInputProcessor(); _ = popupMenuInputProcessor
+        if popupMenuInputProcessor != this.MenuInputProcessor {
+            this.BasicMotionGesturesHandler.RemoveListener(popupMenuInputProcessor)
+            this.GameKeyEventHandler.RemoveListener(popupMenuInputProcessor)
+        }
         this.PrimaryPlayerQueue.Clear()
         this.SecondaryPlayerQueue.Clear()
 }
@@ -695,6 +729,8 @@ func (this *AllBinaryGameCanvas) InitSpecialPaint() {
 
 // throws Exception
 func (this *AllBinaryGameCanvas) Init(gameLayerManager IAllBinaryGameLayerManager, buffered bool) {
+gameLayerManager = JavaDesktopDynamic(gameLayerManager)
+
         this.GameStateTimeHelper.SetStartTimeTNT()
         this.SetHighScoreSubmitted(false)
         this.SetLayerManager(gameLayerManager)
@@ -702,7 +738,7 @@ func (this *AllBinaryGameCanvas) Init(gameLayerManager IAllBinaryGameLayerManage
             var BUFF_MESSAGE string = "XXX Not Buffering Causes Concurrency Issues XXX"; _ = BUFF_MESSAGE
             this.LogUtil.PutF(BUFF_MESSAGE, this, this.CommonStrings.CONSTRUCTOR)
         } else {
-            panic(errors.New(fmt.Sprint("Buffering is disabled")))
+            panic(errors.New(JavaDesktopString("Buffering is disabled")))
         }
         this.SetGameInputProcessor(Processor_GetInstance())
         var features *Features = Features_GetInstance(); _ = features
@@ -746,37 +782,42 @@ func (this *AllBinaryGameCanvas) MediaInit() {
 
 
 // throws Exception
-// synchronized
 func (this *AllBinaryGameCanvas) InitConfigurable(abeClientInformation AbeClientInformationInterface) {
-        var progressCanvas IProgressCanvas = ProgressCanvasFactory_GetInstance(); _ = progressCanvas
-        progressCanvas.AddNormalPortion(50, "Setting Configurables")
-        GameInitializationUtil_GetInstance().InitGame(abeClientInformation, this, this.GameInitializationInterfaceFactoryInterface)
-        var gameFeatureFactory *GameFeatureFactory = GameFeatureFactory_GetInstance(); _ = gameFeatureFactory
-        var changedGameFeatureListener *ChangedGameFeatureListener = ChangedGameFeatureListener_GetInstance(); _ = changedGameFeatureListener
-        if changedGameFeatureListener.IsChangedFeature(gameFeatureFactory.SOUND) {
-            var features *Features = Features_GetInstance(); _ = features
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Sound Changing To: ").Appendboolean(features.IsFeature(gameFeatureFactory.SOUND))), this, "initConfigurable")
-            this.MediaInit()
-            changedGameFeatureListener.Remove(gameFeatureFactory.SOUND)
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+        { // synchronized (this.LockObject)
+            var progressCanvas IProgressCanvas = ProgressCanvasFactory_GetInstance(); _ = progressCanvas
+            progressCanvas.AddNormalPortion(50, "Setting Configurables")
+            GameInitializationUtil_GetInstance().InitGame(abeClientInformation, this, this.GameInitializationInterfaceFactoryInterface)
+            var gameFeatureFactory *GameFeatureFactory = GameFeatureFactory_GetInstance(); _ = gameFeatureFactory
+            var changedGameFeatureListener *ChangedGameFeatureListener = ChangedGameFeatureListener_GetInstance(); _ = changedGameFeatureListener
+            if changedGameFeatureListener.IsChangedFeature(gameFeatureFactory.SOUND) {
+                var features *Features = Features_GetInstance(); _ = features
+                this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("Sound Changing To: ").Appendboolean(features.IsFeature(gameFeatureFactory.SOUND))), this, "initConfigurable")
+                JavaDesktopDynamic[IAllBinaryGameCanvas](this).MediaInit()
+                changedGameFeatureListener.Remove(gameFeatureFactory.SOUND)
+            }
+            var sensorFeatureFactory *SensorFeatureFactory = SensorFeatureFactory_GetInstance(); _ = sensorFeatureFactory
+            if changedGameFeatureListener.IsChangedFeature(sensorFeatureFactory.ORIENTATION_SENSORS) || changedGameFeatureListener.IsChangedFeature(sensorFeatureFactory.NO_ORIENTATION) || changedGameFeatureListener.IsChangedFeature(sensorFeatureFactory.SIMULATED_ORIENTATION_SENSORS) {
+                changedGameFeatureListener.Remove(sensorFeatureFactory.NO_ORIENTATION)
+                changedGameFeatureListener.Remove(sensorFeatureFactory.ORIENTATION_SENSORS)
+                changedGameFeatureListener.Remove(sensorFeatureFactory.SIMULATED_ORIENTATION_SENSORS)
+            }
+            var resourceLoadingLevelFactory *ResourceLoadingLevelFactory = ResourceLoadingLevelFactory_GetInstance(); _ = resourceLoadingLevelFactory
+            this.LoadResourceLoadingLevel(resourceLoadingLevelFactory.LOAD_GAME)
         }
-        var sensorFeatureFactory *SensorFeatureFactory = SensorFeatureFactory_GetInstance(); _ = sensorFeatureFactory
-        if changedGameFeatureListener.IsChangedFeature(sensorFeatureFactory.ORIENTATION_SENSORS) || changedGameFeatureListener.IsChangedFeature(sensorFeatureFactory.NO_ORIENTATION) || changedGameFeatureListener.IsChangedFeature(sensorFeatureFactory.SIMULATED_ORIENTATION_SENSORS) {
-            changedGameFeatureListener.Remove(sensorFeatureFactory.NO_ORIENTATION)
-            changedGameFeatureListener.Remove(sensorFeatureFactory.ORIENTATION_SENSORS)
-            changedGameFeatureListener.Remove(sensorFeatureFactory.SIMULATED_ORIENTATION_SENSORS)
-        }
-        var resourceLoadingLevelFactory *ResourceLoadingLevelFactory = ResourceLoadingLevelFactory_GetInstance(); _ = resourceLoadingLevelFactory
-        this.LoadResourceLoadingLevel(resourceLoadingLevelFactory.LOAD_GAME)
 }
 
 
 // throws Exception
 func (this *AllBinaryGameCanvas) InitApp(abeClientInformation AbeClientInformationInterface) {
-        this.InitConfigurable(abeClientInformation)
-        this.ProcessorInit()
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+        JavaDesktopDynamic[IAllBinaryGameCanvas](this).InitConfigurable(abeClientInformation)
+        JavaDesktopDynamic[IAllBinaryGameCanvas](this).ProcessorInit()
         this.SensorGameUpdateProcessor.Process(this.GameLayerManager)
         this.SensorGameUpdateProcessor.SendNotifications(this.GameLayerManager)
-        this.InitTouch()
+        JavaDesktopDynamic[IAllBinaryGameCanvas](this).InitTouch()
 }
 
 
@@ -787,16 +828,18 @@ func (this *AllBinaryGameCanvas) InitTouch() {
         gameInitializedEvent.SetResourceLoadingLevel(resourceLoadingLevelFactory.LOAD_TOUCH)
         GameInitializedEventHandler_GetInstance().FireEvent(gameInitializedEvent)
         this.TouchButtonFactory.DefaultList()
-        this.UpdateTouch()
+        JavaDesktopDynamic[IAllBinaryGameCanvas](this).UpdateTouch()
         this.PostInitTouch()
 }
 
 
 // throws Exception
 func (this *AllBinaryGameCanvas) UpdateCurrentTouchInputFactory(nextTouchInput IBaseTouchInput) {
+nextTouchInput = JavaDesktopDynamic(nextTouchInput)
+
         if nextTouchInput != this.CurrentTouchInputFactory {
             this.CurrentTouchInputFactory = nextTouchInput
-            PreLogUtil_Put(fmt.Sprint(this.CurrentTouchInputFactory), this, this.GameInputStrings.UDPATE_CURRENT_TOUCH_INPUT_FACTORY)
+            PreLogUtil_Put(JavaDesktopString(this.CurrentTouchInputFactory), this, this.GameInputStrings.UDPATE_CURRENT_TOUCH_INPUT_FACTORY)
             this.TouchButtonFactory.Toggle(this.IsPaused(), this.CurrentTouchInputFactory.GetList())
         }
 }
@@ -822,11 +865,13 @@ func (this *AllBinaryGameCanvas) UpdateTouch2() {
 // throws Exception
 func (this *AllBinaryGameCanvas) PostInitTouch() {
         this.SetTouchButtonsPaintable(TouchButtonsPaintableFactory_GetInstance(this.GameLayerManager.GetForegroundBasicColor()))
-        this.UpdateScreenButtonPaintable()
+        JavaDesktopDynamic[IAllBinaryGameCanvas](this).UpdateScreenButtonPaintable()
 }
 
 
 func (this *AllBinaryGameCanvas) InitCommands(cmdListener CommandListener) {
+cmdListener = JavaDesktopDynamic(cmdListener)
+
         this.RemoveAllCommands()
         this.AddCommands()
         this.SetCommandListener(cmdListener)
@@ -837,25 +882,27 @@ func (this *AllBinaryGameCanvas) AddCommands() {
         var gameCommandsFactory *GameCommandsFactory = GameCommandsFactory_GetInstance(); _ = gameCommandsFactory
         var myCommandsFactory *MyCommandsFactory = MyCommandsFactory_GetInstance(); _ = myCommandsFactory
         if DebugFactory_GetInstance() != NoDebug_GetInstance() {
-            this.AddCommand(gameCommandsFactory.START_TRACE)
+            JavaDesktopDynamic[IMyCanvas](this).AddCommand(gameCommandsFactory.START_TRACE)
         }
-        this.AddCommand(gameCommandsFactory.RESTART_COMMAND)
-        this.AddCommand(myCommandsFactory.PAUSE_COMMAND)
-        this.AddCommand(gameCommandsFactory.QUIT_COMMAND)
+        JavaDesktopDynamic[IMyCanvas](this).AddCommand(gameCommandsFactory.RESTART_COMMAND)
+        JavaDesktopDynamic[IMyCanvas](this).AddCommand(myCommandsFactory.PAUSE_COMMAND)
+        JavaDesktopDynamic[IMyCanvas](this).AddCommand(gameCommandsFactory.QUIT_COMMAND)
         var isOverScan bool = OperatingSystemFactory_GetInstance().GetOperatingSystemInstance().IsOverScan(); _ = isOverScan
         if J2MEUtil_IsHTML() {
         } else if SWTUtil_IsSWT {
         } else if !isOverScan {
             if TouchScreenFactory_GetInstance().IsTouch() && NewInGameFeatures().IsAny() {
-                this.AddCommand(InGameOptionsForm_DISPLAY)
+                JavaDesktopDynamic[IMyCanvas](this).AddCommand((*InGameOptionsForm_DISPLAY_Access()))
             }
-            this.AddCommand(gameCommandsFactory.SAVE)
-            this.AddCommand(gameCommandsFactory.DISPLAY_LOAD_FORM)
+            JavaDesktopDynamic[IMyCanvas](this).AddCommand(gameCommandsFactory.SAVE)
+            JavaDesktopDynamic[IMyCanvas](this).AddCommand(gameCommandsFactory.DISPLAY_LOAD_FORM)
         }
 }
 
 
 func (this *AllBinaryGameCanvas) ItemStateChanged(item ILcduiItem) {
+item = JavaDesktopDynamic(item)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -865,7 +912,7 @@ func (this *AllBinaryGameCanvas) ItemStateChanged(item ILcduiItem) {
                 }
             }()
             var itemLabel string = item.GetLabel(); _ = itemLabel
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.CommonLabels.ITEM_LABEL).Append(itemLabel)), this, "itemStateChanged")
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.CommonLabels.ITEM_LABEL).Append(itemLabel)), this, "itemStateChanged")
             if func() bool { _, ok := any(item).(IChoiceGroup); return ok }() {
                 var gameFeatureUtil *GameFeatureUtil = GameFeatureUtil_GetInstance(); _ = gameFeatureUtil
                 if gameFeatureUtil.IsExclusive(itemLabel) {
@@ -875,8 +922,8 @@ func (this *AllBinaryGameCanvas) ItemStateChanged(item ILcduiItem) {
                 }
             }
             this.SensorGameUpdateProcessor.Process(this.GameLayerManager)
-            this.UpdateTouch()
-            this.UpdateScreenButtonPaintable()
+            JavaDesktopDynamic[IAllBinaryGameCanvas](this).UpdateTouch()
+            JavaDesktopDynamic[IAllBinaryGameCanvas](this).UpdateScreenButtonPaintable()
             this.SensorGameUpdateProcessor.SendNotifications(this.GameLayerManager)
             return
         }(); tryControl1 == 1 {
@@ -912,19 +959,24 @@ func (this *AllBinaryGameCanvas) GetLayerManager() IAllBinaryGameLayerManager {
 
 
 func (this *AllBinaryGameCanvas) SetLayerManager(layerManager IAllBinaryGameLayerManager) {
+layerManager = JavaDesktopDynamic(layerManager)
+
         this.GameLayerManager = layerManager
 }
 
 
-// synchronized
 func (this *AllBinaryGameCanvas) IsGameOver() bool {
-        return this.GameOver
+        { // synchronized (this.LockObject)
+            return this.GameOver
+        }
+    panic("unreachable")
 }
 
 
-// synchronized
 func (this *AllBinaryGameCanvas) SetGameOver(gameOver bool) {
-        this.GameOver = gameOver
+        { // synchronized (this.LockObject)
+            this.GameOver = gameOver
+        }
 }
 
 
@@ -933,7 +985,7 @@ func (this *AllBinaryGameCanvas) ProcessGameOver() {
         PreLogUtil_Put(this.CommonStrings.START, this, this.GameStrings.SET_GAME_OVER)
         this.SetGameOver(true)
         this.RemovePauseCommand()
-        this.SetGameState(this.GameStateFactory.SHOW_END_RESULT_GAME_STATE)
+        JavaDesktopDynamic[IAllBinaryGameCanvas](this).SetGameState(this.GameStateFactory.SHOW_END_RESULT_GAME_STATE)
         this.SetEndGamePaintable(this.GetEndGameStatePaintable())
 }
 
@@ -949,7 +1001,7 @@ func (this *AllBinaryGameCanvas) SetHighScoreSubmitted(highScoreSubmitted bool) 
         if highScoreSubmitted {
             this.HighScoresHelper.SetSelectedHighScores(NullHighScoresSingletonFactory_GetInstance())
         }
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("isHighScoreSubmitted: ").Appendboolean(highScoreSubmitted)), this, "setHighScoreSubmitted")
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("isHighScoreSubmitted: ").Appendboolean(highScoreSubmitted)), this, "setHighScoreSubmitted")
 }
 
 
@@ -960,7 +1012,7 @@ func (this *AllBinaryGameCanvas) GetGameState() *GameState {
 
 // throws Exception
 func (this *AllBinaryGameCanvas) SetGameState(gameState *GameState) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.GameStrings.GAME_STATE).Append(this.StringUtil.ToString(gameState))), this, this.GameStrings.SET_GAME_STATE)
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.GameStrings.GAME_STATE).Append(this.StringUtil.ToString(gameState))), this, this.GameStrings.SET_GAME_STATE)
         this.GameState = gameState
         this.GameStateTimeHelper.SetStartTimeTNT()
         this.UpdateEndGameProcessor()
@@ -1007,6 +1059,8 @@ func (this *AllBinaryGameCanvas) RemoveAllGameKeyInputListeners2() {
 
 
 func (this *AllBinaryGameCanvas) RemoveKeyInputListener(playerGameInput IPlayerGameInput) {
+playerGameInput = JavaDesktopDynamic(playerGameInput)
+
         this.GameKeyEventHandler.RemoveListener(playerGameInput)
 }
 
@@ -1072,7 +1126,7 @@ func (this *AllBinaryGameCanvas) BuildGame(portion int) {
         var features *Features = Features_GetInstance(); _ = features
         progressCanvas.AddNormalPortion(portion, "Generic Build")
         this.RemoveAllGameKeyInputListenersOnBuild()
-        this.UpdateTouch()
+        JavaDesktopDynamic[IAllBinaryGameCanvas](this).UpdateTouch()
         progressCanvas.AddNormalPortion(portion, "High Scores")
         this.HighScoresFactoryInterface.FetchHighScores(this.GameLayerManager.GetGameInfo(), this.HighScoresHelper)
         this.SetHighScoresPaintable(NullPaintable_GetInstance())
@@ -1081,7 +1135,7 @@ func (this *AllBinaryGameCanvas) BuildGame(portion int) {
         this.IsSingleKeyRepeatableProcessing = features.IsFeature(InputFeatureFactory_GetInstance().SINGLE_KEY_REPEAT_PRESS)
         this.SetGameOver(false)
         progressCanvas.AddNormalPortion(portion, "Finishing..")
-        this.UpdateColor()
+        JavaDesktopDynamic[IAllBinaryGameCanvas](this).UpdateColor()
         this.GetStartIntermissionPaintable().Update()
         if !this.IsRunningInAnotherThread() {
             return
@@ -1097,7 +1151,7 @@ func (this *AllBinaryGameCanvas) BuildGame(portion int) {
             }
             this.SetInitialized(true)
         }
-        if this.GetCustomCommandListener() == NullCommandListener_NULL_COMMAND_LISTENER {
+        if this.GetCustomCommandListener() == (*NullCommandListener_NULL_COMMAND_LISTENER_Access()) {
             this.LogUtil.PutF("Show Game Paintable in DemoCanvas Thread", this, this.BUILD_GAME)
             this.GameCanvasStartListener.ShowGamePaintable()
         } else {
@@ -1109,11 +1163,11 @@ func (this *AllBinaryGameCanvas) BuildGame(portion int) {
 
 
 func (this *AllBinaryGameCanvas) BuildGame2() {
-        PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append(this.GameInputStrings.ENABLE_PLAYER_GAME_INPUTS).Appendint(this.LocalPlayerGameInputList.Size())), this, this.BUILD_GAME)
+        PreLogUtil_Put(JavaDesktopString(NewStringMaker().Append(this.GameInputStrings.ENABLE_PLAYER_GAME_INPUTS).Appendint(this.LocalPlayerGameInputList.Size())), this, this.BUILD_GAME)
         var playerGameInput IPlayerGameInput; _ = playerGameInput
         for index := int(this.LocalPlayerGameInputList.Size() - 1); index >= 0; index-- {
             playerGameInput = func() IPlayerGameInput { value := any(this.LocalPlayerGameInputList.Get(index)); if value == nil { var zero IPlayerGameInput; return zero }; return value.(IPlayerGameInput) }()
-            PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append(this.GameInputStrings.ENABLE_PLAYER_GAME_INPUT).Append(fmt.Sprint(playerGameInput))), this, this.BUILD_GAME)
+            PreLogUtil_Put(JavaDesktopString(NewStringMaker().Append(this.GameInputStrings.ENABLE_PLAYER_GAME_INPUT).Append(JavaDesktopString(playerGameInput))), this, this.BUILD_GAME)
             playerGameInput.RemoveNonAIInputGameKeyEvents()
             this.AddKeyInputListener(playerGameInput)
         }
@@ -1121,11 +1175,15 @@ func (this *AllBinaryGameCanvas) BuildGame2() {
 
 
 func (this *AllBinaryGameCanvas) AddKeyInputListener(playerGameInput IPlayerGameInput) {
+playerGameInput = JavaDesktopDynamic(playerGameInput)
+
         GameKeyEventHandler_GetInstance().AddListenerForPlayer(playerGameInput, playerGameInput.GetPlayerInputId())
 }
 
 
 func (this *AllBinaryGameCanvas) SetGameCanvasStartListener(gameCanvasStartListener DemoPaintableInterface) {
+gameCanvasStartListener = JavaDesktopDynamic(gameCanvasStartListener)
+
         this.GameCanvasStartListener = gameCanvasStartListener
 }
 
@@ -1145,13 +1203,13 @@ func (this *AllBinaryGameCanvas) LoadState() {
 
 // throws Exception
 func (this *AllBinaryGameCanvas) GetLoadStateHashtable() *ABHashtable[any, any] {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.CommonLabels.START_LABEL).Append(this.StringUtil.ToString(this.Hashtable))), this, "getLoadStateHashtable")
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.CommonLabels.START_LABEL).Append(this.StringUtil.ToString(this.Hashtable))), this, "getLoadStateHashtable")
         return this.Hashtable
 }
 
 
 func (this *AllBinaryGameCanvas) SetLoadStateHashtable(hashtable *ABHashtable[any, any]) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.CommonLabels.START_LABEL).Append(this.StringUtil.ToString(hashtable))), this, "setLoadStateHashtable")
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.CommonLabels.START_LABEL).Append(this.StringUtil.ToString(hashtable))), this, "setLoadStateHashtable")
         this.Hashtable = hashtable
 }
 
@@ -1159,18 +1217,22 @@ func (this *AllBinaryGameCanvas) SetLoadStateHashtable(hashtable *ABHashtable[an
 func (this *AllBinaryGameCanvas) GetCurrentStateHashtable() *ABHashtable[any, any] {
         var hashtable *ABHashtable[any, any] = this.StdUtil.CreateHashtable(); _ = hashtable
         var level int = this.GameLayerManager.GetGameInfo().GetCurrentLevel(); _ = level
-        hashtable.Put(GameInfo_LEVEL_NAME, fmt.Sprint(level))
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("End: ").Append(this.StringUtil.ToString(hashtable))), this, "getCurrentStateHashtable")
+        hashtable.Put(GameInfo_LEVEL_NAME, JavaDesktopString(level))
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("End: ").Append(this.StringUtil.ToString(hashtable))), this, "getCurrentStateHashtable")
         return hashtable
 }
 
 
 func (this *AllBinaryGameCanvas) PaintGameOver(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         ForcedLogUtil_Log(this.CommonStrings.NOT_IMPLEMENTED, this)
 }
 
 
 func (this *AllBinaryGameCanvas) Draw_Java(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.ColorFillPaintable.Paint(graphics)
         this.BasicSetColorUtil.SetBasicColorP(graphics, this.GameLayerManager.GetForegroundBasicColor())
         this.GameSpecificPaintable.Paint(graphics)
@@ -1178,20 +1240,26 @@ func (this *AllBinaryGameCanvas) Draw_Java(graphics IGraphics) {
 
 
 func (this *AllBinaryGameCanvas) Clear(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.ColorFillPaintable.Paint(graphics)
 }
 
 
 func (this *AllBinaryGameCanvas) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
         this.BaseGameStatistics.NextRefresh()
-        this.Draw_Java(graphics)
+        JavaDesktopDynamic[IAllBinaryGameCanvas](this).Draw_Java(graphics)
         this.MenuPaintable.Paint(graphics)
         this.ProgressPaintable.Paint(graphics)
 }
 
 
 func (this *AllBinaryGameCanvas) PaintThreed(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
 
@@ -1201,14 +1269,18 @@ func (this *AllBinaryGameCanvas) ProcessEndLevelIntermissionGameState() {
 
 
 func (this *AllBinaryGameCanvas) NonBotPaint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.EndGamePaintable.Paint(graphics)
         this.IntermissionPaintable.Paint(graphics)
-        this.PaintIntermission(graphics)
+        JavaDesktopDynamic[IAllBinaryGameCanvas](this).PaintIntermission(graphics)
         this.TouchPaintable.Paint(graphics)
 }
 
 
 func (this *AllBinaryGameCanvas) PaintIntermission(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
 
@@ -1293,8 +1365,8 @@ func (this *AllBinaryGameCanvas) ProcessGame() {
 
 
 func (this *AllBinaryGameCanvas) NotifyDonePainting() {
-        { // synchronized (this)
-            this.ThreadObjectUtil.NotifyObject(this)
+        { // synchronized (this.LockObject)
+            this.ThreadObjectUtil.NotifyObject(this.LockObject)
         }
 }
 
@@ -1328,13 +1400,13 @@ func (this *AllBinaryGameCanvas) Run() {
             var progressCanvas IProgressCanvas = ProgressCanvasFactory_GetInstance(); _ = progressCanvas
             progressCanvas.AddNormalPortion(50, "Game Thread")
             this.SetCurrentThread()
-            this.SetRunning(true)
-            if this.GetCustomCommandListener() == NullCommandListener_NULL_COMMAND_LISTENER {
+            JavaDesktopDynamic[IAllBinaryGameCanvas](this).SetRunning(true)
+            if this.GetCustomCommandListener() == (*NullCommandListener_NULL_COMMAND_LISTENER_Access()) {
                 time.Sleep(time.Duration(this.YIELD_SLEEP) * time.Millisecond)
             }
             this.ShouldWait()
-            this.ThreadInit()
-            if this.GetCustomCommandListener() == NullCommandListener_NULL_COMMAND_LISTENER {
+            JavaDesktopDynamic[IAllBinaryGameCanvas](this).ThreadInit()
+            if this.GetCustomCommandListener() == (*NullCommandListener_NULL_COMMAND_LISTENER_Access()) {
                 time.Sleep(time.Duration(this.YIELD_SLEEP) * time.Millisecond)
             }
             this.Open()
@@ -1367,13 +1439,13 @@ func (this *AllBinaryGameCanvas) Run2() {
         } else if features.IsDefault(this.OpenGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS) {
             this.LogUtil.PutF(this.OpenGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS.GetName(), this, this.CommonStrings.RUN)
             OpenGLThreadUtil_GetInstance().OnResume()
-            for this.IsRunning() {
+            for JavaDesktopDynamic[IRunnableCanvas](this).IsRunning() {
                 this.Run3()
             }
             this.End()
         } else {
             this.LogUtil.PutF("this thread", this, this.CommonStrings.RUN)
-            for this.IsRunning() {
+            for JavaDesktopDynamic[IRunnableCanvas](this).IsRunning() {
                 this.Run3()
             }
             this.End()
@@ -1385,7 +1457,7 @@ func (this *AllBinaryGameCanvas) Run2() {
 func (this *AllBinaryGameCanvas) Run3() {
         this.LoopTimeHelper.SetStartTime(this.GameTickTimeDelayHelper.SetStartTime())
         this.GameTickDisplayInfoSingleton.Update()
-        this.ProcessGame()
+        JavaDesktopDynamic[IAllBinaryGameCanvas](this).ProcessGame()
         this.ProcessLoopSleep()
 }
 
@@ -1421,12 +1493,12 @@ func (this *AllBinaryGameCanvas) SetRunning(running bool) {
 // throws Exception
 func (this *AllBinaryGameCanvas) End() {
         this.ScreenCapture.EndRecording()
-        this.BaseGameStatistics.Add(fmt.Sprint(NewStringMaker().Append(fmt.Sprint(this.BaseGameStatistics)).Append(CommonSeps_GetInstance().NEW_LINE)))
+        this.BaseGameStatistics.Add(JavaDesktopString(NewStringMaker().Append(JavaDesktopString(this.BaseGameStatistics)).Append(CommonSeps_GetInstance().NEW_LINE)))
         this.BaseGameStatistics.Init()
         this.GameKeyEventHandler.RemoveListener(this.CheatProcessor)
         this.Close()
         this.RemoveAllGameKeyInputListeners()
-        this.EndGameThread()
+        JavaDesktopDynamic[IAllBinaryGameCanvas](this).EndGameThread()
 }
 
 
@@ -1447,13 +1519,17 @@ func (this *AllBinaryGameCanvas) CreateHighScore(score int64) *HighScore {
 
 // throws Exception
 func (this *AllBinaryGameCanvas) SetHighScore(abeClientInformation AbeClientInformationInterface, name string, score int64, autoSubmit bool, isLast bool) {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
         this.GameBehavior.SetHighScore(abeClientInformation, this, name, score, autoSubmit, isLast)
 }
 
 
 // throws Exception
 func (this *AllBinaryGameCanvas) SetHighScore2(abeClientInformation AbeClientInformationInterface, name string, score int64, autoSubmit bool, isLast bool) {
-        var highScore *HighScore = this.CreateHighScore(score); _ = highScore
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+        var highScore *HighScore = JavaDesktopDynamic[IAllBinaryGameCanvas](this).CreateHighScore(score); _ = highScore
         var textBox *HighScoreTextBox = NewHighScoreTextBox(this.HighScoresFactoryInterface, this.HighScoresHelper, abeClientInformation, this.GameLayerManager.GetGameInfo(), this.GetCustomCommandListener(), name, highScore, this.GameLayerManager.GetBackgroundBasicColor(), this.GameLayerManager.GetForegroundBasicColor()); _ = textBox
         if isLast {
             this.GetCustomCommandListener().CommandAction(GameCommandsFactory_GetInstance().SET_MENU_DISPLAYABLE, textBox)
@@ -1485,6 +1561,8 @@ func (this *AllBinaryGameCanvas) GetSourceId() int {
 
 
 func (this *AllBinaryGameCanvas) SetProgressPaintable(paintable PaintableInterface) {
+paintable = JavaDesktopDynamic(paintable)
+
         this.ProgressPaintable = paintable
 }
 
@@ -1500,6 +1578,8 @@ func (this *AllBinaryGameCanvas) GetEndLevelIntermissionInterface() Intermission
 
 
 func (this *AllBinaryGameCanvas) SetTouchPaintableP(paintable IPaintable) {
+paintable = JavaDesktopDynamic(paintable)
+
         this.TouchPaintable = paintable
 }
 
@@ -1510,6 +1590,8 @@ func (this *AllBinaryGameCanvas) GetTouchPaintableP() IPaintable {
 
 
 func (this *AllBinaryGameCanvas) SetEndGamePaintable(endGamePaintable IPaintable) {
+endGamePaintable = JavaDesktopDynamic(endGamePaintable)
+
         this.EndGamePaintable = endGamePaintable
 }
 
@@ -1520,6 +1602,8 @@ func (this *AllBinaryGameCanvas) GetEndGamePaintable() IPaintable {
 
 
 func (this *AllBinaryGameCanvas) SetIntermissionPaintable(intermissionPaintable IPaintable) {
+intermissionPaintable = JavaDesktopDynamic(intermissionPaintable)
+
         this.IntermissionPaintable = intermissionPaintable
 }
 
@@ -1535,6 +1619,8 @@ func (this *AllBinaryGameCanvas) GetEndGameInfoP() IEndGameInfo {
 
 
 func (this *AllBinaryGameCanvas) SetHighScoresPaintable(highScoresPaintable IPaintable) {
+highScoresPaintable = JavaDesktopDynamic(highScoresPaintable)
+
         this.HighScoresPaintable = highScoresPaintable
 }
 
@@ -1560,11 +1646,15 @@ func (this *AllBinaryGameCanvas) ClearPlayerGameInputList() {
 
 
 func (this *AllBinaryGameCanvas) AddPlayerGameInput(playerGameInput IPlayerGameInput) {
+playerGameInput = JavaDesktopDynamic(playerGameInput)
+
         this.LocalPlayerGameInputList.Add(playerGameInput)
 }
 
 
 func (this *AllBinaryGameCanvas) SetMenuInputProcessor(menuInputProcessor IBasicMenuInputProcessor) {
+menuInputProcessor = JavaDesktopDynamic(menuInputProcessor)
+
         this.MenuInputProcessor = menuInputProcessor
 }
 
@@ -1580,6 +1670,8 @@ func (this *AllBinaryGameCanvas) GetMenuForm() IScrollSelectionForm {
 
 
 func (this *AllBinaryGameCanvas) SetMenuForm(menuForm IScrollSelectionForm) {
+menuForm = JavaDesktopDynamic(menuForm)
+
         this.MenuForm = menuForm
 }
 
@@ -1595,6 +1687,8 @@ func (this *AllBinaryGameCanvas) SetStartLevel(startLevel int) {
 
 
 func (this *AllBinaryGameCanvas) SetTouchButtonsPaintable(touchButtonsPaintable IPaintable) {
+touchButtonsPaintable = JavaDesktopDynamic(touchButtonsPaintable)
+
         this.TouchButtonsPaintable = touchButtonsPaintable
 }
 
@@ -1605,6 +1699,8 @@ func (this *AllBinaryGameCanvas) GetTouchButtonsPaintable() IPaintable {
 
 
 func (this *AllBinaryGameCanvas) SetGameInputProcessor(gameInputProcessor IProcessor) {
+gameInputProcessor = JavaDesktopDynamic(gameInputProcessor)
+
         this.GameInputProcessor = gameInputProcessor
 }
 
@@ -1615,6 +1711,8 @@ func (this *AllBinaryGameCanvas) GetGameInputProcessor() IProcessor {
 
 
 func (this *AllBinaryGameCanvas) SetEndGameProcessor(endGameProcessor IProcessor) {
+endGameProcessor = JavaDesktopDynamic(endGameProcessor)
+
         this.EndGameProcessor = endGameProcessor
 }
 
@@ -1625,6 +1723,8 @@ func (this *AllBinaryGameCanvas) GetEndGameProcessor() IProcessor {
 
 
 func (this *AllBinaryGameCanvas) SetEndGameStatePaintable(endGameStatePaintable IPaintable) {
+endGameStatePaintable = JavaDesktopDynamic(endGameStatePaintable)
+
         this.EndGameStatePaintable = endGameStatePaintable
 }
 
@@ -1635,6 +1735,8 @@ func (this *AllBinaryGameCanvas) GetEndGameStatePaintable() IPaintable {
 
 
 func (this *AllBinaryGameCanvas) SetNonBotPaintableP(nonBotPaintable IPaintable) {
+nonBotPaintable = JavaDesktopDynamic(nonBotPaintable)
+
         this.NonBotPaintable = nonBotPaintable
 }
 
@@ -1645,6 +1747,8 @@ func (this *AllBinaryGameCanvas) GetNonBotPaintableP() IPaintable {
 
 
 func (this *AllBinaryGameCanvas) SetStartIntermissionPaintable(startIntermissionPaintable IInitUpdatePaintable) {
+startIntermissionPaintable = JavaDesktopDynamic(startIntermissionPaintable)
+
         this.StartIntermissionPaintable = startIntermissionPaintable
 }
 
@@ -1655,6 +1759,8 @@ func (this *AllBinaryGameCanvas) GetStartIntermissionPaintable() IInitUpdatePain
 
 
 func (this *AllBinaryGameCanvas) SetMainStateProcessor(mainStateProcessor IProcessor) {
+mainStateProcessor = JavaDesktopDynamic(mainStateProcessor)
+
         this.MainStateProcessor = mainStateProcessor
 }
 
@@ -1665,6 +1771,8 @@ func (this *AllBinaryGameCanvas) GetMainStateProcessor() IProcessor {
 
 
 func (this *AllBinaryGameCanvas) SetProcessGameProcessor(processGameProcessor IProcessor) {
+processGameProcessor = JavaDesktopDynamic(processGameProcessor)
+
         this.ProcessGameProcessor = processGameProcessor
 }
 
@@ -1675,6 +1783,8 @@ func (this *AllBinaryGameCanvas) GetProcessGameProcessor() IProcessor {
 
 
 func (this *AllBinaryGameCanvas) SetOpenMenuPaintable(openMenuPaintable IPaintable) {
+openMenuPaintable = JavaDesktopDynamic(openMenuPaintable)
+
         this.OpenMenuPaintable = openMenuPaintable
 }
 
@@ -1685,6 +1795,8 @@ func (this *AllBinaryGameCanvas) GetOpenMenuPaintable() IPaintable {
 
 
 func (this *AllBinaryGameCanvas) SetPopupMenuInputProcessor(popupMenuInputProcessor IBasicMenuInputProcessor) {
+popupMenuInputProcessor = JavaDesktopDynamic(popupMenuInputProcessor)
+
         this.PopupMenuInputProcessor = popupMenuInputProcessor
 }
 
@@ -1710,6 +1822,8 @@ func (this *AllBinaryGameCanvas) GetRawInputProcessor() IInputProcessor {
 
 
 func (this *AllBinaryGameCanvas) SetInputProcessor(inputProcessor IInputProcessor) {
+inputProcessor = JavaDesktopDynamic(inputProcessor)
+
         this.InputProcessor = inputProcessor
 }
 
@@ -1720,6 +1834,8 @@ func (this *AllBinaryGameCanvas) GetInputProcessor() IInputProcessor {
 
 
 func (this *AllBinaryGameCanvas) SetMenuPaintable(menuPaintable IPaintable) {
+menuPaintable = JavaDesktopDynamic(menuPaintable)
+
         this.MenuPaintable = menuPaintable
 }
 
@@ -1730,6 +1846,8 @@ func (this *AllBinaryGameCanvas) GetMenuPaintable() IPaintable {
 
 
 func (this *AllBinaryGameCanvas) SetFormPaintable(formPaintable IPaintable) {
+formPaintable = JavaDesktopDynamic(formPaintable)
+
         this.FormPaintable = formPaintable
 }
 
@@ -1740,6 +1858,8 @@ func (this *AllBinaryGameCanvas) GetFormPaintable() IPaintable {
 
 
 func (this *AllBinaryGameCanvas) SetGameSpecificPaintableP(gameSpecificPaintable IPaintable) {
+gameSpecificPaintable = JavaDesktopDynamic(gameSpecificPaintable)
+
         this.GameSpecificPaintable = gameSpecificPaintable
 }
 
@@ -1760,7 +1880,7 @@ func (this *AllBinaryGameCanvas) IsRunningInAnotherThread() bool {
         if features.IsDefault(openGLFeatureFactory.OPENGL_AS_GAME_THREAD) {
             return true
         } else {
-            return this.IsRunning()
+            return JavaDesktopDynamic[IRunnableCanvas](this).IsRunning()
         }
     panic("unreachable")
 }
@@ -1780,3 +1900,5 @@ func (this *AllBinaryGameCanvas) IsPaused() bool {
         return this.RunnableCanvas.IsPaused()
 }
 
+func (this *AllBinaryGameCanvas) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *AllBinaryGameCanvas) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

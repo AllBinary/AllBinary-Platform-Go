@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type UpGameKeyEventHandlerBase struct {
+javaDesktopSelf any
+
     BasicEventHandler
     List IBasicArrayList
 }
@@ -73,14 +75,21 @@ func (this *UpGameKeyEventHandlerBase) initFields() {
 
 
 func NewUpGameKeyEventHandlerBase() *UpGameKeyEventHandlerBase {
-    this := &UpGameKeyEventHandlerBase{}
-    this.BasicEventHandler = *NewBasicEventHandler()
+javaObject := new(UpGameKeyEventHandlerBase)
+ return JavaInit_NewUpGameKeyEventHandlerBase(javaObject, javaObject) }
+func JavaInit_NewUpGameKeyEventHandlerBase(this *UpGameKeyEventHandlerBase, javaSelf any) *UpGameKeyEventHandlerBase {
+this.javaDesktopSelf = javaSelf
+
+    
+    JavaInit_NewBasicEventHandler(&this.BasicEventHandler, javaSelf)
     this.initFields()
     return this
 }
 
 
 func (this *UpGameKeyEventHandlerBase) AddListener(playerGameInput IPlayerGameInput) {
+playerGameInput = JavaDesktopDynamic(playerGameInput)
+
         if !this.List.Contains(playerGameInput) {
             this.List.Add(playerGameInput)
         }
@@ -94,6 +103,8 @@ func (this *UpGameKeyEventHandlerBase) RemoveAllListeners() {
 
 
 func (this *UpGameKeyEventHandlerBase) RemoveListenerSingleThreaded(eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
         this.List.Remove(eventListenerInterface)
         this.BasicEventHandler.RemoveListenerSingleThreaded(eventListenerInterface)
 }
@@ -101,6 +112,8 @@ func (this *UpGameKeyEventHandlerBase) RemoveListenerSingleThreaded(eventListene
 
 // synchronized
 func (this *UpGameKeyEventHandlerBase) RemoveListener(eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
         this.List.Remove(eventListenerInterface)
         this.BasicEventHandler.RemoveListener(eventListenerInterface)
 }
@@ -108,6 +121,8 @@ func (this *UpGameKeyEventHandlerBase) RemoveListener(eventListenerInterface Eve
 
 // throws Exception
 func (this *UpGameKeyEventHandlerBase) FireEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         for index := int(this.List.Size()); Java_PreDecrement(&index) >= 0;  {
             if tryControl1 := func() (tryControl1 int) {
                 defer func() {
@@ -130,6 +145,10 @@ func (this *UpGameKeyEventHandlerBase) FireEvent(eventObject IAllBinaryEventObje
 
 // throws Exception
 func (this *UpGameKeyEventHandlerBase) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
+eventObject = JavaDesktopDynamic(eventObject)
+
         var upGameKeyEventListenerInterface UpGameKeyEventListenerInterface = func() UpGameKeyEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero UpGameKeyEventListenerInterface; return zero }; return value.(UpGameKeyEventListenerInterface) }(); _ = upGameKeyEventListenerInterface
         upGameKeyEventListenerInterface.OnUpGameKeyEvent(func() *GameKeyEvent { value := any(eventObject); if value == nil { var zero *GameKeyEvent; return zero }; return value.(*GameKeyEvent) }())
 }
@@ -152,16 +171,19 @@ func (this *UpGameKeyEventHandlerBase) ToString() string {
                 }()
                 var eventListenerInterface EventListenerInterface = func() EventListenerInterface { value := any(this.List.Get(index)); if value == nil { var zero EventListenerInterface; return zero }; return value.(EventListenerInterface) }(); _ = eventListenerInterface
                 stringBuffer.Append(UpGameKeyEventHandlerBase_LISTENER_LABEL)
-                stringBuffer.Append(fmt.Sprint(eventListenerInterface))
+                stringBuffer.Append(JavaDesktopString(eventListenerInterface))
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
             }
         }
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *UpGameKeyEventHandlerBase) String() string {
     return this.ToString()
 }
 
+
+func (this *UpGameKeyEventHandlerBase) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *UpGameKeyEventHandlerBase) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

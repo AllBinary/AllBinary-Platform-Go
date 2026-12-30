@@ -46,4 +46,3 @@ type ArtificialIntelligenceInterfaceFactoryInterface interface {
     GetInstance(hashtable *ABHashtable[any, any], ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) ArtificialIntelligenceInterface
 }
 
-

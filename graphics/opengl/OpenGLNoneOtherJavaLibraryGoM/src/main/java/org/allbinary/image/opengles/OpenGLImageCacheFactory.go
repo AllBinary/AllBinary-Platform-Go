@@ -46,21 +46,38 @@ var _ = unicode.IsDigit
 type OpenGLImageCacheFactory struct {
 }
 
-var OpenGLImageCacheFactory_IMAGE_CACHE IImageCache = ImageCache_NULL_IMAGE_CACHE
+var OpenGLImageCacheFactory_IMAGE_CACHE IImageCache 
 
 func NewOpenGLImageCacheFactory() *OpenGLImageCacheFactory {
-    this := &OpenGLImageCacheFactory{}
+javaObject := new(OpenGLImageCacheFactory)
+ return JavaInit_NewOpenGLImageCacheFactory(javaObject, javaObject) }
+func JavaInit_NewOpenGLImageCacheFactory(this *OpenGLImageCacheFactory, javaSelf any) *OpenGLImageCacheFactory {
+OpenGLImageCacheFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func OpenGLImageCacheFactory_GetInstance() IImageCache {
-        return OpenGLImageCacheFactory_IMAGE_CACHE
+OpenGLImageCacheFactory_EnsureInitialized()
+
+        return (*OpenGLImageCacheFactory_IMAGE_CACHE_Access())
 }
 
 
 func OpenGLImageCacheFactory_Init() {
-        if OpenGLImageCacheFactory_IMAGE_CACHE == nil {
+OpenGLImageCacheFactory_EnsureInitialized()
+
+        if (*OpenGLImageCacheFactory_IMAGE_CACHE_Access()) == nil {
         }
 }
 
+
+var OpenGLImageCacheFactory_classInit JavaClassInit
+func OpenGLImageCacheFactory_EnsureInitialized() {
+OpenGLImageCacheFactory_classInit.Ensure(func() {
+OpenGLImageCacheFactory_IMAGE_CACHE = (*ImageCache_NULL_IMAGE_CACHE_Access())
+})
+}
+func OpenGLImageCacheFactory_IMAGE_CACHE_Access() *IImageCache { OpenGLImageCacheFactory_EnsureInitialized(); return &OpenGLImageCacheFactory_IMAGE_CACHE }

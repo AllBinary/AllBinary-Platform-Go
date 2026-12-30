@@ -45,10 +45,15 @@ var _ = unicode.IsDigit
 type ProgressEndListener struct {
 }
 
-var ProgressEndListener_Instance *ProgressEndListener = NewProgressEndListener()
+var ProgressEndListener_Instance *ProgressEndListener 
 
 func NewProgressEndListener() *ProgressEndListener {
-    this := &ProgressEndListener{}
+javaObject := new(ProgressEndListener)
+ return JavaInit_NewProgressEndListener(javaObject, javaObject) }
+func JavaInit_NewProgressEndListener(this *ProgressEndListener, javaSelf any) *ProgressEndListener {
+ProgressEndListener_EnsureInitialized()
+
+    
     return this
 }
 
@@ -56,3 +61,11 @@ func NewProgressEndListener() *ProgressEndListener {
 func (this *ProgressEndListener) OnEndEvent() {
 }
 
+
+var ProgressEndListener_classInit JavaClassInit
+func ProgressEndListener_EnsureInitialized() {
+ProgressEndListener_classInit.Ensure(func() {
+ProgressEndListener_Instance = NewProgressEndListener()
+})
+}
+func ProgressEndListener_Instance_Access() **ProgressEndListener { ProgressEndListener_EnsureInitialized(); return &ProgressEndListener_Instance }

@@ -45,20 +45,29 @@ var _ = unicode.IsDigit
 type AnalogInputBuilder struct {
 }
 
-var AnalogInputBuilder_Instance *AnalogInputBuilder = NewAnalogInputBuilder()
+var AnalogInputBuilder_Instance *AnalogInputBuilder 
 
 func NewAnalogInputBuilder() *AnalogInputBuilder {
-    this := &AnalogInputBuilder{}
+javaObject := new(AnalogInputBuilder)
+ return JavaInit_NewAnalogInputBuilder(javaObject, javaObject) }
+func JavaInit_NewAnalogInputBuilder(this *AnalogInputBuilder, javaSelf any) *AnalogInputBuilder {
+AnalogInputBuilder_EnsureInitialized()
+
+    
     return this
 }
 
 
 func AnalogInputBuilder_GetInstance() *AnalogInputBuilder {
-        return AnalogInputBuilder_Instance
+AnalogInputBuilder_EnsureInitialized()
+
+        return (*AnalogInputBuilder_Instance_Access())
 }
 
 
 func (this *AnalogInputBuilder) Disable(inputProcessorArray []IGameInputProcessor, collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer) {
+collidableDestroyableDamageableLayer = JavaDesktopDynamic(collidableDestroyableDamageableLayer)
+
         inputProcessorArray[Canvas_UP] = NewSpecialUpGameInputProcessor(collidableDestroyableDamageableLayer)
         inputProcessorArray[Canvas_DOWN] = NewSpecialDownGameInputProcessor(collidableDestroyableDamageableLayer)
         inputProcessorArray[Canvas_RIGHT] = NewSpecialRightGameInputProcessor(collidableDestroyableDamageableLayer)
@@ -69,6 +78,8 @@ func (this *AnalogInputBuilder) Disable(inputProcessorArray []IGameInputProcesso
 
 
 func (this *AnalogInputBuilder) Enable(inputProcessorArray []IGameInputProcessor, collidableDestroyableDamageableLayer ICollidableDestroyableDamageableLayer) {
+collidableDestroyableDamageableLayer = JavaDesktopDynamic(collidableDestroyableDamageableLayer)
+
         inputProcessorArray[Canvas_UP] = NewSpecialAnalogUpGameInputProcessor(collidableDestroyableDamageableLayer)
         inputProcessorArray[Canvas_DOWN] = NewSpecialAnalogDownGameInputProcessor(collidableDestroyableDamageableLayer)
         inputProcessorArray[Canvas_RIGHT] = NewSpecialAnalogRightGameInputProcessor(collidableDestroyableDamageableLayer)
@@ -77,3 +88,10 @@ func (this *AnalogInputBuilder) Enable(inputProcessorArray []IGameInputProcessor
         inputProcessorArray[Canvas_KEY_NUM5] = NewSpecialAnalogRightTriggerGameInputProcessor(collidableDestroyableDamageableLayer)
 }
 
+var AnalogInputBuilder_classInit JavaClassInit
+func AnalogInputBuilder_EnsureInitialized() {
+AnalogInputBuilder_classInit.Ensure(func() {
+AnalogInputBuilder_Instance = NewAnalogInputBuilder()
+})
+}
+func AnalogInputBuilder_Instance_Access() **AnalogInputBuilder { AnalogInputBuilder_EnsureInitialized(); return &AnalogInputBuilder_Instance }

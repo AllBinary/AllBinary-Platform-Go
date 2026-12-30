@@ -46,11 +46,24 @@ type NullRecordStore struct {
     RecordStore
 }
 
-var NullRecordStore_NULL_RECORD_STORE *NullRecordStore = NewNullRecordStore()
+var NullRecordStore_NULL_RECORD_STORE *NullRecordStore 
 
 func NewNullRecordStore() *NullRecordStore {
-    this := &NullRecordStore{}
-    this.RecordStore = *NewRecordStore()
+javaObject := new(NullRecordStore)
+ return JavaInit_NewNullRecordStore(javaObject, javaObject) }
+func JavaInit_NewNullRecordStore(this *NullRecordStore, javaSelf any) *NullRecordStore {
+NullRecordStore_EnsureInitialized()
+
+    
+    JavaInit_NewRecordStore(&this.RecordStore, javaSelf)
     return this
 }
 
+
+var NullRecordStore_classInit JavaClassInit
+func NullRecordStore_EnsureInitialized() {
+NullRecordStore_classInit.Ensure(func() {
+NullRecordStore_NULL_RECORD_STORE = NewNullRecordStore()
+})
+}
+func NullRecordStore_NULL_RECORD_STORE_Access() **NullRecordStore { NullRecordStore_EnsureInitialized(); return &NullRecordStore_NULL_RECORD_STORE }

@@ -46,21 +46,28 @@ type AngleIncrementInfoFactory struct {
     AngleIncrementInfo []*AngleIncrementInfo
 }
 
-var AngleIncrementInfoFactory_Instance *AngleIncrementInfoFactory = NewAngleIncrementInfoFactory()
+var AngleIncrementInfoFactory_Instance *AngleIncrementInfoFactory 
 
 func (this *AngleIncrementInfoFactory) initFields() {
     this.AngleIncrementInfo = make([]*AngleIncrementInfo, int(AngleFactory_GetInstance().TOTAL_ANGLE))
 }
 
 func NewAngleIncrementInfoFactory() *AngleIncrementInfoFactory {
-    this := &AngleIncrementInfoFactory{}
+javaObject := new(AngleIncrementInfoFactory)
+ return JavaInit_NewAngleIncrementInfoFactory(javaObject, javaObject) }
+func JavaInit_NewAngleIncrementInfoFactory(this *AngleIncrementInfoFactory, javaSelf any) *AngleIncrementInfoFactory {
+AngleIncrementInfoFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func AngleIncrementInfoFactory_GetInstance() *AngleIncrementInfoFactory {
-        return AngleIncrementInfoFactory_Instance
+AngleIncrementInfoFactory_EnsureInitialized()
+
+        return (*AngleIncrementInfoFactory_Instance_Access())
 }
 
 
@@ -78,3 +85,11 @@ func (this *AngleIncrementInfoFactory) GetAt(angleIncrement int16) *AngleIncreme
         return angleIncrementInfo
 }
 
+
+var AngleIncrementInfoFactory_classInit JavaClassInit
+func AngleIncrementInfoFactory_EnsureInitialized() {
+AngleIncrementInfoFactory_classInit.Ensure(func() {
+AngleIncrementInfoFactory_Instance = NewAngleIncrementInfoFactory()
+})
+}
+func AngleIncrementInfoFactory_Instance_Access() **AngleIncrementInfoFactory { AngleIncrementInfoFactory_EnsureInitialized(); return &AngleIncrementInfoFactory_Instance }

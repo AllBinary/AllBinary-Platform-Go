@@ -49,18 +49,20 @@ type NoAccelerometerSensor struct {
 
 
 func NewNoAccelerometerSensor() *NoAccelerometerSensor {
-    this := &NoAccelerometerSensor{}
-    this.AllBinaryOrientationSensor = *NewAllBinaryOrientationSensor()
+javaObject := new(NoAccelerometerSensor)
+ return JavaInit_NewNoAccelerometerSensor(javaObject, javaObject) }
+func JavaInit_NewNoAccelerometerSensor(this *NoAccelerometerSensor, javaSelf any) *NoAccelerometerSensor {
+    
+    JavaInit_NewAllBinaryOrientationSensor(&this.AllBinaryOrientationSensor, javaSelf)
     return this
 }
 
 
 // throws Exception
 func (this *NoAccelerometerSensor) GetOrientation() *Orientation {
-        return Orientation_NONE
+        return (*Orientation_NONE_Access())
 }
 
 
 func (this *NoAccelerometerSensor) OnSensorChange() {
 }
-

@@ -46,24 +46,42 @@ type GameMidletEventHandler struct {
     BasicEventHandler
 }
 
-var GameMidletEventHandler_GameKeyEventHandler *GameMidletEventHandler = NewGameMidletEventHandler()
+var GameMidletEventHandler_GameKeyEventHandler *GameMidletEventHandler 
 
 
 func NewGameMidletEventHandler() *GameMidletEventHandler {
-    this := &GameMidletEventHandler{}
-    this.BasicEventHandler = *NewBasicEventHandler()
+javaObject := new(GameMidletEventHandler)
+ return JavaInit_NewGameMidletEventHandler(javaObject, javaObject) }
+func JavaInit_NewGameMidletEventHandler(this *GameMidletEventHandler, javaSelf any) *GameMidletEventHandler {
+GameMidletEventHandler_EnsureInitialized()
+
+    
+    JavaInit_NewBasicEventHandler(&this.BasicEventHandler, javaSelf)
     return this
 }
 
 
 func GameMidletEventHandler_GetInstance() *GameMidletEventHandler {
-        return GameMidletEventHandler_GameKeyEventHandler
+GameMidletEventHandler_EnsureInitialized()
+
+        return (*GameMidletEventHandler_GameKeyEventHandler_Access())
 }
 
 
 // throws Exception
 func (this *GameMidletEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
+eventObject = JavaDesktopDynamic(eventObject)
+
         var gameMidletEventListener GameMidletEventListener = func() GameMidletEventListener { value := any(eventListenerInterface); if value == nil { var zero GameMidletEventListener; return zero }; return value.(GameMidletEventListener) }(); _ = gameMidletEventListener
         gameMidletEventListener.OnGameEnd(eventObject)
 }
 
+var GameMidletEventHandler_classInit JavaClassInit
+func GameMidletEventHandler_EnsureInitialized() {
+GameMidletEventHandler_classInit.Ensure(func() {
+GameMidletEventHandler_GameKeyEventHandler = NewGameMidletEventHandler()
+})
+}
+func GameMidletEventHandler_GameKeyEventHandler_Access() **GameMidletEventHandler { GameMidletEventHandler_EnsureInitialized(); return &GameMidletEventHandler_GameKeyEventHandler }

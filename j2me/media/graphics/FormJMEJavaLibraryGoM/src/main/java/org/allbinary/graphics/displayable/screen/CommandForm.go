@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type CommandForm struct {
+javaDesktopSelf any
+
     Form
     LogUtil *LogUtil
     CommonStrings *CommonStrings
@@ -69,7 +71,7 @@ func (this *CommandForm) CommandForm_() *CommandForm {
     return this
 }
 
-var CommandForm_NULL_COMMAND_FORM any = NullUtil_GetInstance().NULL_OBJECT
+var CommandForm_NULL_COMMAND_FORM any 
 
 func (this *CommandForm) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -80,16 +82,29 @@ func (this *CommandForm) initFields() {
 
 
 func CommandForm_GetNullCommandForm() ICommandForm {
-        if CommandForm_NULL_COMMAND_FORM == NullUtil_GetInstance().NULL_OBJECT {
-            CommandForm_NULL_COMMAND_FORM = NewCommandForm(NullCommandListener_NULL_COMMAND_LISTENER, StringUtil_GetInstance().EMPTY_STRING, BasicColorFactory_GetInstance().BLACK, BasicColorFactory_GetInstance().WHITE)
+CommandForm_EnsureInitialized()
+
+        if (*CommandForm_NULL_COMMAND_FORM_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*CommandForm_NULL_COMMAND_FORM_Access()) = NewCommandForm((*NullCommandListener_NULL_COMMAND_LISTENER_Access()), StringUtil_GetInstance().EMPTY_STRING, BasicColorFactory_GetInstance().BLACK, BasicColorFactory_GetInstance().WHITE)
         }
-        return func() ICommandForm { value := any(CommandForm_NULL_COMMAND_FORM); if value == nil { var zero ICommandForm; return zero }; return value.(ICommandForm) }()
+        return func() ICommandForm { value := any((*CommandForm_NULL_COMMAND_FORM_Access())); if value == nil { var zero ICommandForm; return zero }; return value.(ICommandForm) }()
 }
 
 
 func NewCommandForm(commandListener CommandListener, formTitle string, backgrounBasicColor *BasicColor, foregroundBasicColor *BasicColor) *CommandForm {
-    this := &CommandForm{}
-        this.Form = *NewForm(formTitle)
+commandListener = JavaDesktopDynamic(commandListener)
+
+javaObject := new(CommandForm)
+ return JavaInit_NewCommandForm(javaObject, javaObject, commandListener, formTitle, backgrounBasicColor, foregroundBasicColor) }
+func JavaInit_NewCommandForm(this *CommandForm, javaSelf any, commandListener CommandListener, formTitle string, backgrounBasicColor *BasicColor, foregroundBasicColor *BasicColor) *CommandForm {
+commandListener = JavaDesktopDynamic(commandListener)
+
+this.javaDesktopSelf = javaSelf
+
+CommandForm_EnsureInitialized()
+
+    
+        JavaInit_NewForm(&this.Form, javaSelf, formTitle)
         this.initFields()
         this.CommandStack = StdUtil_GetInstance().CreateStack()
         if tryControl1 := func() (tryControl1 int) {
@@ -110,6 +125,8 @@ func NewCommandForm(commandListener CommandListener, formTitle string, backgroun
 
 
 func (this *CommandForm) InitCommands(cmdListener CommandListener) {
+cmdListener = JavaDesktopDynamic(cmdListener)
+
 }
 
 
@@ -136,6 +153,8 @@ func (this *CommandForm) GetSourceId() int {
 
 
 func (this *CommandForm) AddCommand(command ICommand) {
+command = JavaDesktopDynamic(command)
+
         this.CommandStack.Push(command)
         this.Form.AddCommand(command)
 }
@@ -148,3 +167,14 @@ func (this *CommandForm) RemoveAllCommands() {
         }
 }
 
+
+var CommandForm_classInit JavaClassInit
+func CommandForm_EnsureInitialized() {
+CommandForm_classInit.Ensure(func() {
+CommandForm_NULL_COMMAND_FORM = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func CommandForm_NULL_COMMAND_FORM_Access() *any { CommandForm_EnsureInitialized(); return &CommandForm_NULL_COMMAND_FORM }
+
+func (this *CommandForm) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *CommandForm) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

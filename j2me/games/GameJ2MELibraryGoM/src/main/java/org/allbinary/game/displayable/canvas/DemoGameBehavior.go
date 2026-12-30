@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type DemoGameBehavior struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
 }
 
@@ -66,21 +68,30 @@ func (this *DemoGameBehavior) DemoGameBehavior_() *DemoGameBehavior {
     return this
 }
 
-var DemoGameBehavior_Instance IDemoGameBehavior = NewDemoGameBehavior()
+var DemoGameBehavior_Instance IDemoGameBehavior 
 
 func (this *DemoGameBehavior) initFields() {
     this.LogUtil = LogUtil_GetInstance()
 }
 
 func NewDemoGameBehavior() *DemoGameBehavior {
-    this := &DemoGameBehavior{}
+javaObject := new(DemoGameBehavior)
+ return JavaInit_NewDemoGameBehavior(javaObject, javaObject) }
+func JavaInit_NewDemoGameBehavior(this *DemoGameBehavior, javaSelf any) *DemoGameBehavior {
+this.javaDesktopSelf = javaSelf
+
+DemoGameBehavior_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func DemoGameBehavior_GetInstance() IDemoGameBehavior {
-        return DemoGameBehavior_Instance
+DemoGameBehavior_EnsureInitialized()
+
+        return (*DemoGameBehavior_Instance_Access())
 }
 
 
@@ -90,51 +101,83 @@ func (this *DemoGameBehavior) Init() {
 
 
 func (this *DemoGameBehavior) Pause(allBinaryGameCanvas IAllBinaryGameCanvas) {
+allBinaryGameCanvas = JavaDesktopDynamic(allBinaryGameCanvas)
+
 }
 
 
 func (this *DemoGameBehavior) UnPause(allBinaryGameCanvas IAllBinaryGameCanvas) {
+allBinaryGameCanvas = JavaDesktopDynamic(allBinaryGameCanvas)
+
 }
 
 
 // throws Exception
 func (this *DemoGameBehavior) UpdateTouch(allBinaryGameCanvas IAllBinaryGameCanvas) {
+allBinaryGameCanvas = JavaDesktopDynamic(allBinaryGameCanvas)
+
 }
 
 
 // throws Exception
 func (this *DemoGameBehavior) UpdateScreenButtonPaintable(allBinaryGameCanvas IAllBinaryGameCanvas) {
+allBinaryGameCanvas = JavaDesktopDynamic(allBinaryGameCanvas)
+
         allBinaryGameCanvas.SetTouchPaintableP(NullPaintable_GetInstance())
 }
 
 
 // throws Exception
 func (this *DemoGameBehavior) SetGameState(allBinaryGameCanvas IAllBinaryGameCanvas) {
+allBinaryGameCanvas = JavaDesktopDynamic(allBinaryGameCanvas)
+
 }
 
 
 func (this *DemoGameBehavior) RemoveAllGameKeyInputListeners(allBinaryGameCanvas IAllBinaryGameCanvas) {
+allBinaryGameCanvas = JavaDesktopDynamic(allBinaryGameCanvas)
+
 }
 
 
 // throws Exception
 func (this *DemoGameBehavior) UpdateEndGameProcessor(allBinaryGameCanvas IAllBinaryGameCanvas) {
+allBinaryGameCanvas = JavaDesktopDynamic(allBinaryGameCanvas)
+
 }
 
 
 // throws Exception
 func (this *DemoGameBehavior) BuildGame(allBinaryGameCanvas IAllBinaryGameCanvas) {
+allBinaryGameCanvas = JavaDesktopDynamic(allBinaryGameCanvas)
+
 }
 
 
 // throws Exception
 func (this *DemoGameBehavior) Run(allBinaryGameCanvas IAllBinaryGameCanvas) {
+allBinaryGameCanvas = JavaDesktopDynamic(allBinaryGameCanvas)
+
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-        this.LogUtil.PutF(fmt.Sprint(GameTypeFactory_GetInstance().BOT), this, commonStrings.RUN)
+        this.LogUtil.PutF(JavaDesktopString(GameTypeFactory_GetInstance().BOT), this, commonStrings.RUN)
 }
 
 
 // throws Exception
 func (this *DemoGameBehavior) SetHighScore(abeClientInformation AbeClientInformationInterface, allBinaryGameCanvas IAllBinaryGameCanvas, name string, score int64, autoSubmit bool, isLast bool) {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+allBinaryGameCanvas = JavaDesktopDynamic(allBinaryGameCanvas)
+
 }
 
+var DemoGameBehavior_classInit JavaClassInit
+func DemoGameBehavior_EnsureInitialized() {
+DemoGameBehavior_classInit.Ensure(func() {
+DemoGameBehavior_Instance = NewDemoGameBehavior()
+})
+}
+func DemoGameBehavior_Instance_Access() *IDemoGameBehavior { DemoGameBehavior_EnsureInitialized(); return &DemoGameBehavior_Instance }
+
+func (this *DemoGameBehavior) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *DemoGameBehavior) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -51,8 +51,15 @@ type HealLayerCircularStaticPool struct {
 
 
 func NewHealLayerCircularStaticPool(allbinaryLayerFactoryInterface AllBinaryLayerFactoryInterface, total int) *HealLayerCircularStaticPool {
-    this := &HealLayerCircularStaticPool{}
-    this.AllBinaryLayerCircularPool = *NewAllBinaryLayerCircularPool()
+allbinaryLayerFactoryInterface = JavaDesktopDynamic(allbinaryLayerFactoryInterface)
+
+javaObject := new(HealLayerCircularStaticPool)
+ return JavaInit_NewHealLayerCircularStaticPool(javaObject, javaObject, allbinaryLayerFactoryInterface, total) }
+func JavaInit_NewHealLayerCircularStaticPool(this *HealLayerCircularStaticPool, javaSelf any, allbinaryLayerFactoryInterface AllBinaryLayerFactoryInterface, total int) *HealLayerCircularStaticPool {
+allbinaryLayerFactoryInterface = JavaDesktopDynamic(allbinaryLayerFactoryInterface)
+
+    
+    JavaInit_NewAllBinaryLayerCircularPool(&this.AllBinaryLayerCircularPool, javaSelf)
         this.AllBinaryLayerCircularPool.InitAllBinaryLayerCircularPool(allbinaryLayerFactoryInterface, total)
     return this
 }
@@ -60,9 +67,10 @@ func NewHealLayerCircularStaticPool(allbinaryLayerFactoryInterface AllBinaryLaye
 
 // throws Exception
 func (this *HealLayerCircularStaticPool) Visit(sourceLayerInterface IAllBinaryLayer) {
+sourceLayerInterface = JavaDesktopDynamic(sourceLayerInterface)
+
         var healLayer *HealLayer = func() *HealLayer { value := any(this.GetNextInstance()); if value == nil { var zero *HealLayer; return zero }; return value.(*HealLayer) }(); _ = healLayer
         var healthInterfaceCompositeInterface HealthInterfaceCompositeInterface = func() HealthInterfaceCompositeInterface { value := any(sourceLayerInterface); if value == nil { var zero HealthInterfaceCompositeInterface; return zero }; return value.(HealthInterfaceCompositeInterface) }(); _ = healthInterfaceCompositeInterface
         var healthInterface HealthInterface = healthInterfaceCompositeInterface.GetHealthInterface(); _ = healthInterface
         healLayer.Visit(healthInterface)
 }
-

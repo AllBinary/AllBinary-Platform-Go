@@ -33,7 +33,10 @@ type KotlinUtil struct {
 
 
 func NewKotlinUtil() *KotlinUtil {
-    this := &KotlinUtil{}
+javaObject := new(KotlinUtil)
+ return JavaInit_NewKotlinUtil(javaObject, javaObject) }
+func JavaInit_NewKotlinUtil(this *KotlinUtil, javaSelf any) *KotlinUtil {
+    
     return this
 }
 

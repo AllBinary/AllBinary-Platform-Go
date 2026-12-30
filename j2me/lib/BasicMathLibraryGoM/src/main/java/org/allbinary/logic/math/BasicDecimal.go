@@ -49,7 +49,7 @@ type BasicDecimal struct {
     FactorValue int
 }
 
-var BasicDecimal_ZERO_BIGDECIMAL *BasicDecimal = NewBasicDecimal(0)
+var BasicDecimal_ZERO_BIGDECIMAL *BasicDecimal 
 
 func (this *BasicDecimal) initFields() {
     
@@ -60,12 +60,19 @@ func (this *BasicDecimal) initFields() {
 
 
 func BasicDecimal_CreateBigDecimal(bigDecimal *BasicDecimal) *BasicDecimal {
+BasicDecimal_EnsureInitialized()
+
         return NewBasicDecimal(bigDecimal.GetUnscaled())
 }
 
 
 func NewBasicDecimal(units int64) *BasicDecimal {
-    this := &BasicDecimal{}
+javaObject := new(BasicDecimal)
+ return JavaInit_NewBasicDecimal(javaObject, javaObject, units) }
+func JavaInit_NewBasicDecimal(this *BasicDecimal, javaSelf any, units int64) *BasicDecimal {
+BasicDecimal_EnsureInitialized()
+
+    
     this.initFields()
         this.Units = units
         this.UpdateScaled()
@@ -179,7 +186,7 @@ func (this *BasicDecimal) GetScaled() int {
 
 
 func (this *BasicDecimal) ToString() string {
-        return fmt.Sprint(this.Units)
+        return JavaDesktopString(this.Units)
 }
 
 func (this *BasicDecimal) String() string {
@@ -196,3 +203,11 @@ func (this *BasicDecimal) GetScaledFactorValue() int {
         return this.FactorValue
 }
 
+
+var BasicDecimal_classInit JavaClassInit
+func BasicDecimal_EnsureInitialized() {
+BasicDecimal_classInit.Ensure(func() {
+BasicDecimal_ZERO_BIGDECIMAL = NewBasicDecimal(0)
+})
+}
+func BasicDecimal_ZERO_BIGDECIMAL_Access() **BasicDecimal { BasicDecimal_EnsureInitialized(); return &BasicDecimal_ZERO_BIGDECIMAL }

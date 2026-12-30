@@ -45,36 +45,61 @@ var _ = unicode.IsDigit
 type URLGLOBALS struct {
 }
 
-var URLGLOBALS_UrlGlobalsInterface IUrlGlobalsInterface = AppUrlGlobals_NULL_APP_URL_GLOBALS
+var URLGLOBALS_UrlGlobalsInterface IUrlGlobalsInterface 
 
 func NewURLGLOBALS() *URLGLOBALS {
-    this := &URLGLOBALS{}
+javaObject := new(URLGLOBALS)
+ return JavaInit_NewURLGLOBALS(javaObject, javaObject) }
+func JavaInit_NewURLGLOBALS(this *URLGLOBALS, javaSelf any) *URLGLOBALS {
+URLGLOBALS_EnsureInitialized()
+
+    
     return this
 }
 
 
 func URLGLOBALS_Init(urlGlobalsInterface IUrlGlobalsInterface) {
-        URLGLOBALS_UrlGlobalsInterface = urlGlobalsInterface
+urlGlobalsInterface = JavaDesktopDynamic(urlGlobalsInterface)
+
+URLGLOBALS_EnsureInitialized()
+
+        (*URLGLOBALS_UrlGlobalsInterface_Access()) = urlGlobalsInterface
 }
 
 
 func URLGLOBALS_IsTestingMode() bool {
-        return URLGLOBALS_UrlGlobalsInterface.IsTestingMode()
+URLGLOBALS_EnsureInitialized()
+
+        return (*URLGLOBALS_UrlGlobalsInterface_Access()).IsTestingMode()
 }
 
 
 func URLGLOBALS_GetWebappPath() string {
-        return URLGLOBALS_UrlGlobalsInterface.GetWebappPath()
+URLGLOBALS_EnsureInitialized()
+
+        return (*URLGLOBALS_UrlGlobalsInterface_Access()).GetWebappPath()
 }
 
 
 func URLGLOBALS_GetTestHtmlPath() string {
-        return URLGLOBALS_UrlGlobalsInterface.GetTestHtmlPath()
+URLGLOBALS_EnsureInitialized()
+
+        return (*URLGLOBALS_UrlGlobalsInterface_Access()).GetTestHtmlPath()
 }
 
 
 // throws Exception
 func URLGLOBALS_GetMainPath() string {
-        return URLGLOBALS_UrlGlobalsInterface.GetMainPath()
+URLGLOBALS_EnsureInitialized()
+
+        return (*URLGLOBALS_UrlGlobalsInterface_Access()).GetMainPath()
 }
 
+
+var URLGLOBALS_classInit JavaClassInit
+func URLGLOBALS_EnsureInitialized() {
+URLGLOBALS_classInit.Ensure(func() {
+URLGLOBALS_UrlGlobalsInterface = (*AppUrlGlobals_NULL_APP_URL_GLOBALS_Access())
+})
+}
+func URLGLOBALS_UrlGlobalsInterface_Access() *IUrlGlobalsInterface { URLGLOBALS_EnsureInitialized(); return &URLGLOBALS_UrlGlobalsInterface }

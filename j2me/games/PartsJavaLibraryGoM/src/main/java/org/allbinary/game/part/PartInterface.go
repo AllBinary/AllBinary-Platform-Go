@@ -47,4 +47,3 @@ type PartInterface interface {
     AnimationInterfaceCompositeInterface
 }
 
-

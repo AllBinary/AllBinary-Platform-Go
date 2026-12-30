@@ -67,13 +67,20 @@ func (this *MotionGestureConfiguration) initFields() {
 
 
 func NewMotionGestureConfiguration() *MotionGestureConfiguration {
-    this := &MotionGestureConfiguration{}
+javaObject := new(MotionGestureConfiguration)
+ return JavaInit_NewMotionGestureConfiguration(javaObject, javaObject) }
+func JavaInit_NewMotionGestureConfiguration(this *MotionGestureConfiguration, javaSelf any) *MotionGestureConfiguration {
+    
     this.initFields()
     return this
 }
 
 
 func (this *MotionGestureConfiguration) AddMotionGestureAction(list IBasicArrayList, commandAction ICompleteMotionGestureInputEvent) {
+list = JavaDesktopDynamic(list)
+
+commandAction = JavaDesktopDynamic(commandAction)
+
         this.ActiveCommands.Add(NewMotionGestureToMotionGestureActionAssociation(list, commandAction))
 }
 

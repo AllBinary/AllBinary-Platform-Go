@@ -58,7 +58,7 @@ type GeographicMapCellHistory struct {
 
 // Implements UpdateMyFontInterface
 
-var GeographicMapCellHistory_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY []*GeographicMapCellHistory = make([]*GeographicMapCellHistory, 0)
+var GeographicMapCellHistory_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY []*GeographicMapCellHistory 
 
 func (this *GeographicMapCellHistory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -76,7 +76,12 @@ func (this *GeographicMapCellHistory) initFields() {
 
 
 func NewGeographicMapCellHistory() *GeographicMapCellHistory {
-    this := &GeographicMapCellHistory{}
+javaObject := new(GeographicMapCellHistory)
+ return JavaInit_NewGeographicMapCellHistory(javaObject, javaObject) }
+func JavaInit_NewGeographicMapCellHistory(this *GeographicMapCellHistory, javaSelf any) *GeographicMapCellHistory {
+GeographicMapCellHistory_EnsureInitialized()
+
+    
     this.initFields()
         this.List = NewBasicArrayListD()
         this.VisitedList = NewBasicArrayListD()
@@ -86,6 +91,8 @@ func NewGeographicMapCellHistory() *GeographicMapCellHistory {
 
 
 func (this *GeographicMapCellHistory) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var font IFont = graphics.GetFont(); _ = font
         this.FontHeight = font.GetHeight()
         this.MyFontProcessor = MyFontProcessor_GetInstance()
@@ -108,6 +115,8 @@ func (this *GeographicMapCellHistory) GetSize() int {
 
 
 func (this *GeographicMapCellHistory) TrackAll(list IBasicArrayList) {
+list = JavaDesktopDynamic(list)
+
         var size int = list.Size(); _ = size
         this.List.EnsureCapacity(size)
         this.VisitedList.EnsureCapacity(size)
@@ -120,6 +129,8 @@ func (this *GeographicMapCellHistory) TrackAll(list IBasicArrayList) {
 
 
 func (this *GeographicMapCellHistory) Track(geographicMapCellPosition IGeographicMapCellPosition) {
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
         if !this.List.Contains(geographicMapCellPosition) {
             this.List.Add(geographicMapCellPosition)
             this.VisitedList.Add(this.BooleanFactory.FALSE)
@@ -138,6 +149,8 @@ func (this *GeographicMapCellHistory) GetVisited() IBasicArrayList {
 
 
 func (this *GeographicMapCellHistory) GetAfterIfNotLast(geographicMapCellPosition IGeographicMapCellPosition) IGeographicMapCellPosition {
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
         var localList IBasicArrayList = this.List; _ = localList
         var index int = localList.IndexOf(geographicMapCellPosition); _ = index
         if localList.Size() > index + 1 {
@@ -177,6 +190,8 @@ func (this *GeographicMapCellHistory) GetFirstUnvisitedIndex() int {
 
 
 func (this *GeographicMapCellHistory) GetInPathButNotTracked(pathList IBasicArrayList) IBasicArrayList {
+pathList = JavaDesktopDynamic(pathList)
+
         var inPathButNotTrackedList IBasicArrayList = NewBasicArrayListD(); _ = inPathButNotTrackedList
         var localList IBasicArrayList = this.List; _ = localList
         var size int = pathList.Size(); _ = size
@@ -192,6 +207,8 @@ func (this *GeographicMapCellHistory) GetInPathButNotTracked(pathList IBasicArra
 
 
 func (this *GeographicMapCellHistory) IsVisited(geographicMapCellPosition IGeographicMapCellPosition) bool {
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
         var index int = this.List.IndexOf(geographicMapCellPosition); _ = index
         if index != -1 {
             var value bool = func() bool { value := any(this.VisitedList.Get(index)); if value == nil { var zero bool; return zero }; return value.(bool) }(); _ = value
@@ -205,6 +222,8 @@ func (this *GeographicMapCellHistory) IsVisited(geographicMapCellPosition IGeogr
 
 
 func (this *GeographicMapCellHistory) Visit(geographicMapCellPosition IGeographicMapCellPosition) bool {
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
         var index int = this.List.IndexOf(geographicMapCellPosition); _ = index
         var value bool; _ = value
         if index != -1 {
@@ -270,6 +289,12 @@ func (this *GeographicMapCellHistory) Reset() {
 
 
 func (this *GeographicMapCellHistory) PaintNotVisitedRelativeToPoint(graphics IGraphics, tiledLayer IAllBinaryTiledLayer, point IGPoint) {
+graphics = JavaDesktopDynamic(graphics)
+
+tiledLayer = JavaDesktopDynamic(tiledLayer)
+
+point = JavaDesktopDynamic(point)
+
         var x int = point.GetX() - tiledLayer.GetXP(); _ = x
         var y int = point.GetY() - tiledLayer.GetYP(); _ = y
         if this.HalfWidth == 0 {
@@ -281,6 +306,10 @@ func (this *GeographicMapCellHistory) PaintNotVisitedRelativeToPoint(graphics IG
 
 
 func (this *GeographicMapCellHistory) PaintNotVisited(graphics IGraphics, geographicMapInterface IBasicGeographicMap) {
+graphics = JavaDesktopDynamic(graphics)
+
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -316,3 +345,10 @@ func (this *GeographicMapCellHistory) Init() {
         this.TotalVisited = 0
 }
 
+var GeographicMapCellHistory_classInit JavaClassInit
+func GeographicMapCellHistory_EnsureInitialized() {
+GeographicMapCellHistory_classInit.Ensure(func() {
+GeographicMapCellHistory_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY = make([]*GeographicMapCellHistory, 0)
+})
+}
+func GeographicMapCellHistory_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY_Access() *[]*GeographicMapCellHistory { GeographicMapCellHistory_EnsureInitialized(); return &GeographicMapCellHistory_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY }

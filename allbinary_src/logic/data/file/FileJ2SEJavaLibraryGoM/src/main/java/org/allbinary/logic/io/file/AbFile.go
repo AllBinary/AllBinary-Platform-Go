@@ -48,7 +48,7 @@ type AbFile struct {
 
 // Implements AbFileInterface
 
-var AbFile_NULL_FILE *AbFile = AbFile_CreateAbFileFromRawPath(StringUtil_GetInstance().EMPTY_STRING)
+var AbFile_NULL_FILE *AbFile 
 
 func (this *AbFile) initFields() {
     
@@ -57,34 +57,51 @@ func (this *AbFile) initFields() {
 
 // throws Exception
 func AbFile_CreateAbFileWithChild(file *AbFile, childPathName string) *AbFile {
+AbFile_EnsureInitialized()
+
         return NewAbFile(NewFile(file.GetFile(), childPathName))
 }
 
 
 // throws Exception
 func AbFile_CreateAbFile(filePath string) *AbFile {
+AbFile_EnsureInitialized()
+
         return NewAbFile(NewFile(NewAbPath(filePath, StringUtil_GetInstance().EMPTY_STRING).ToFileSystemString()))
 }
 
 
 // throws Exception
 func AbFile_CreateAbFilePathAndName(filePath string, fileName string) *AbFile {
+AbFile_EnsureInitialized()
+
         return NewAbFile(NewFile(NewAbPath(filePath, StringUtil_GetInstance().EMPTY_STRING).ToFileSystemString(), fileName))
 }
 
 
 func AbFile_CreateAbFileFromAbPath(abPath IAbPath) *AbFile {
+abPath = JavaDesktopDynamic(abPath)
+
+AbFile_EnsureInitialized()
+
         return NewAbFile(NewFile(abPath.ToFileSystemString()))
 }
 
 
 func AbFile_CreateAbFileFromRawPath(filePath string) *AbFile {
+AbFile_EnsureInitialized()
+
         return NewAbFile(NewFile(filePath))
 }
 
 
 func NewAbFile(file *File) *AbFile {
-    this := &AbFile{}
+javaObject := new(AbFile)
+ return JavaInit_NewAbFile(javaObject, javaObject, file) }
+func JavaInit_NewAbFile(this *AbFile, javaSelf any, file *File) *AbFile {
+AbFile_EnsureInitialized()
+
+    
     this.initFields()
         this.File = file
     return this
@@ -360,10 +377,18 @@ func (this *AbFile) HashCode() int {
 
 
 func (this *AbFile) ToString() string {
-        return fmt.Sprint(this.File)
+        return JavaDesktopString(this.File)
 }
 
 func (this *AbFile) String() string {
     return this.ToString()
 }
 
+
+var AbFile_classInit JavaClassInit
+func AbFile_EnsureInitialized() {
+AbFile_classInit.Ensure(func() {
+AbFile_NULL_FILE = AbFile_CreateAbFileFromRawPath(StringUtil_GetInstance().EMPTY_STRING)
+})
+}
+func AbFile_NULL_FILE_Access() **AbFile { AbFile_EnsureInitialized(); return &AbFile_NULL_FILE }

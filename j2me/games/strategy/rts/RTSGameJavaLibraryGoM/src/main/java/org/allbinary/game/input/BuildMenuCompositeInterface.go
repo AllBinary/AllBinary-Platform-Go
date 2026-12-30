@@ -48,4 +48,3 @@ type BuildMenuCompositeInterface interface {
     GetBuildingScrollSelectionForm() IScrollSelectionForm
 }
 
-

@@ -54,8 +54,15 @@ func (this *RunnableCanvasRefreshHelper) initFields() {
 
 
 func NewRunnableCanvasRefreshHelper(runnableCanvas IMyCanvas) *RunnableCanvasRefreshHelper {
-    this := &RunnableCanvasRefreshHelper{}
-    this.Processor = *NewProcessor()
+runnableCanvas = JavaDesktopDynamic(runnableCanvas)
+
+javaObject := new(RunnableCanvasRefreshHelper)
+ return JavaInit_NewRunnableCanvasRefreshHelper(javaObject, javaObject, runnableCanvas) }
+func JavaInit_NewRunnableCanvasRefreshHelper(this *RunnableCanvasRefreshHelper, javaSelf any, runnableCanvas IMyCanvas) *RunnableCanvasRefreshHelper {
+runnableCanvas = JavaDesktopDynamic(runnableCanvas)
+
+    
+    JavaInit_NewProcessor(&this.Processor, javaSelf)
     this.initFields()
         this.RunnableCanvas = runnableCanvas
     return this

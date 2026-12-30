@@ -63,7 +63,14 @@ func (this *IndependentVectorExplosionRotationAnimationFactory) initFields() {
 
 
 func NewIndependentVectorExplosionRotationAnimationFactory(vectorInfo *VectorInfo, basicColor *BasicColor, vectorAnimationFactoryInterface VectorAnimationFactoryInterface) *IndependentVectorExplosionRotationAnimationFactory {
-    this := &IndependentVectorExplosionRotationAnimationFactory{}
+vectorAnimationFactoryInterface = JavaDesktopDynamic(vectorAnimationFactoryInterface)
+
+javaObject := new(IndependentVectorExplosionRotationAnimationFactory)
+ return JavaInit_NewIndependentVectorExplosionRotationAnimationFactory(javaObject, javaObject, vectorInfo, basicColor, vectorAnimationFactoryInterface) }
+func JavaInit_NewIndependentVectorExplosionRotationAnimationFactory(this *IndependentVectorExplosionRotationAnimationFactory, javaSelf any, vectorInfo *VectorInfo, basicColor *BasicColor, vectorAnimationFactoryInterface VectorAnimationFactoryInterface) *IndependentVectorExplosionRotationAnimationFactory {
+vectorAnimationFactoryInterface = JavaDesktopDynamic(vectorAnimationFactoryInterface)
+
+    
     this.initFields()
         this.VectorInfo = vectorInfo
         this.BasicColor = basicColor
@@ -81,6 +88,8 @@ func (this *IndependentVectorExplosionRotationAnimationFactory) Init() {
 
 // throws Exception
 func (this *IndependentVectorExplosionRotationAnimationFactory) GetInstanceAnimation(animationInterface IAnimation) IAnimation {
+animationInterface = JavaDesktopDynamic(animationInterface)
+
         var frame int = 0; _ = frame
         if animationInterface != nil {
             var rotationAnimationInterface IIndexedAnimation = func() IIndexedAnimation { value := any(animationInterface); if value == nil { var zero IIndexedAnimation; return zero }; return value.(IIndexedAnimation) }(); _ = rotationAnimationInterface
@@ -89,4 +98,3 @@ func (this *IndependentVectorExplosionRotationAnimationFactory) GetInstanceAnima
         var points [][][]int = this.VectorExplosionGenerator.GetInstance(this.FramePoints[frame], 6, this.VectorExplosionGenerator.ROTATION); _ = points
         return this.VectorAnimationFactoryInterface.GetInstance(points, this.BasicColor)
 }
-

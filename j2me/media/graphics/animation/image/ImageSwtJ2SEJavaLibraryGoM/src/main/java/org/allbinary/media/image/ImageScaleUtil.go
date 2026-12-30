@@ -51,7 +51,7 @@ type ImageScaleUtil struct {
     NO_COPY string
 }
 
-var ImageScaleUtil_Instance *ImageScaleUtil = NewImageScaleUtil()
+var ImageScaleUtil_Instance *ImageScaleUtil 
 
 func (this *ImageScaleUtil) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -64,12 +64,19 @@ func (this *ImageScaleUtil) initFields() {
 
 
 func ImageScaleUtil_GetInstance() *ImageScaleUtil {
-        return ImageScaleUtil_Instance
+ImageScaleUtil_EnsureInitialized()
+
+        return (*ImageScaleUtil_Instance_Access())
 }
 
 
 func NewImageScaleUtil() *ImageScaleUtil {
-    this := &ImageScaleUtil{}
+javaObject := new(ImageScaleUtil)
+ return JavaInit_NewImageScaleUtil(javaObject, javaObject) }
+func JavaInit_NewImageScaleUtil(this *ImageScaleUtil, javaSelf any) *ImageScaleUtil {
+ImageScaleUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -77,12 +84,20 @@ func NewImageScaleUtil() *ImageScaleUtil {
 
 // throws Exception
 func (this *ImageScaleUtil) CreateImage2(imageCache IImageCache, originalImage IImage, scaleNominatorX float32, scaleDenominatorX float32, scaleNominatorY float32, scaleDenominatorY float32, cached bool) IImage {
+imageCache = JavaDesktopDynamic(imageCache)
+
+originalImage = JavaDesktopDynamic(originalImage)
+
         return this.CreateImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, true)
 }
 
 
 // throws Exception
 func (this *ImageScaleUtil) CreateImage3(imageCache IImageCache, originalImage IImage, scaleNominatorX float32, scaleDenominatorX float32, scaleNominatorY float32, scaleDenominatorY float32, cached bool, mutable bool) IImage {
+imageCache = JavaDesktopDynamic(imageCache)
+
+originalImage = JavaDesktopDynamic(originalImage)
+
         if !this.Features.IsFeature(this.GameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION) {
             this.LogUtil.PutF(this.NO_COPY, this, this.CommonStrings.CONSTRUCTOR)
             return originalImage
@@ -98,15 +113,26 @@ func (this *ImageScaleUtil) CreateImage3(imageCache IImageCache, originalImage I
 
 // throws Exception
 func (this *ImageScaleUtil) Scale2(originalImage IImage, originalImageArray []IImage, ximageToShowArray []IImage, unused int, scaleX float32, scaleY float32, maxScaleX float32, maxScaleY float32) {
+originalImage = JavaDesktopDynamic(originalImage)
+
         this.Scale(originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY, true)
 }
 
 
 // throws Exception
 func (this *ImageScaleUtil) Scale(originalImage IImage, originalImageArray []IImage, ximageToShowArray []IImage, unused int, scaleX float32, scaleY float32, maxScaleX float32, maxScaleY float32, mutable bool) {
+originalImage = JavaDesktopDynamic(originalImage)
+
         var width int = originalImage.GetWidth(); _ = width
         var height int = originalImage.GetHeight(); _ = height
         var scaledImage IImage = this.ImageCopyUtil.CreateImageWH(originalImage, int((scaleX * float32(width))), int((scaleY * float32(height))), mutable); _ = scaledImage
         originalImageArray[0] = scaledImage
 }
 
+var ImageScaleUtil_classInit JavaClassInit
+func ImageScaleUtil_EnsureInitialized() {
+ImageScaleUtil_classInit.Ensure(func() {
+ImageScaleUtil_Instance = NewImageScaleUtil()
+})
+}
+func ImageScaleUtil_Instance_Access() **ImageScaleUtil { ImageScaleUtil_EnsureInitialized(); return &ImageScaleUtil_Instance }

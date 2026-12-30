@@ -50,7 +50,7 @@ type AllBinarySensorManager struct {
     List IBasicArrayList
 }
 
-var AllBinarySensorManager_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var AllBinarySensorManager_Instance any 
 
 func (this *AllBinarySensorManager) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -62,15 +62,22 @@ func (this *AllBinarySensorManager) initFields() {
 
 
 func AllBinarySensorManager_GetInstance() *AllBinarySensorManager {
-        if AllBinarySensorManager_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            AllBinarySensorManager_Instance = NewAllBinarySensorManager()
+AllBinarySensorManager_EnsureInitialized()
+
+        if (*AllBinarySensorManager_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*AllBinarySensorManager_Instance_Access()) = NewAllBinarySensorManager()
         }
-        return func() *AllBinarySensorManager { value := any(AllBinarySensorManager_Instance); if value == nil { var zero *AllBinarySensorManager; return zero }; return value.(*AllBinarySensorManager) }()
+        return func() *AllBinarySensorManager { value := any((*AllBinarySensorManager_Instance_Access())); if value == nil { var zero *AllBinarySensorManager; return zero }; return value.(*AllBinarySensorManager) }()
 }
 
 
 func NewAllBinarySensorManager() *AllBinarySensorManager {
-    this := &AllBinarySensorManager{}
+javaObject := new(AllBinarySensorManager)
+ return JavaInit_NewAllBinarySensorManager(javaObject, javaObject) }
+func JavaInit_NewAllBinarySensorManager(this *AllBinarySensorManager, javaSelf any) *AllBinarySensorManager {
+AllBinarySensorManager_EnsureInitialized()
+
+    
     this.initFields()
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -102,3 +109,10 @@ func (this *AllBinarySensorManager) GetSensorNamesList() IBasicArrayList {
 func (this *AllBinarySensorManager) Shutdown() {
 }
 
+var AllBinarySensorManager_classInit JavaClassInit
+func AllBinarySensorManager_EnsureInitialized() {
+AllBinarySensorManager_classInit.Ensure(func() {
+AllBinarySensorManager_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func AllBinarySensorManager_Instance_Access() *any { AllBinarySensorManager_EnsureInitialized(); return &AllBinarySensorManager_Instance }

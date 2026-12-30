@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type RectangleFilledAnimation struct {
+javaDesktopSelf any
+
     Animation
     WidthP int
     HeightP int
@@ -74,12 +76,17 @@ func (this *RectangleFilledAnimation) initFields() {
 
 
 func NewRectangleFilledAnimation(width int, height int, basicColor *BasicColor) *RectangleFilledAnimation {
-    this := &RectangleFilledAnimation{}
-    this.Animation = *NewAnimation()
+javaObject := new(RectangleFilledAnimation)
+ return JavaInit_NewRectangleFilledAnimation(javaObject, javaObject, width, height, basicColor) }
+func JavaInit_NewRectangleFilledAnimation(this *RectangleFilledAnimation, javaSelf any, width int, height int, basicColor *BasicColor) *RectangleFilledAnimation {
+this.javaDesktopSelf = javaSelf
+
+    
+    JavaInit_NewAnimation(&this.Animation, javaSelf)
     this.initFields()
         this.WidthP = width
         this.HeightP = height
-        this.SetBasicColorP(basicColor)
+        JavaDesktopDynamic[IRectangleFilledAnimation](this).SetBasicColorP(basicColor)
     return this
 }
 
@@ -89,7 +96,9 @@ func (this *RectangleFilledAnimation) NextFrame() {
 
 
 func (this *RectangleFilledAnimation) PaintXY(graphics IGraphics, x int, y int) {
-        this.BasicSetColorUtil.SetBasicColorP3(graphics, this.GetBasicColorP(), this.GetColor())
+graphics = JavaDesktopDynamic(graphics)
+
+        this.BasicSetColorUtil.SetBasicColorP3(graphics, JavaDesktopDynamic[IRectangleFilledAnimation](this).GetBasicColorP(), this.GetColor())
         graphics.FillRect(x, y, this.WidthP, this.HeightP)
 }
 
@@ -113,3 +122,6 @@ func (this *RectangleFilledAnimation) SetBasicColorP(basicColor *BasicColor) {
         this.Animation.SetBasicColorP(basicColor)
 }
 
+
+func (this *RectangleFilledAnimation) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *RectangleFilledAnimation) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

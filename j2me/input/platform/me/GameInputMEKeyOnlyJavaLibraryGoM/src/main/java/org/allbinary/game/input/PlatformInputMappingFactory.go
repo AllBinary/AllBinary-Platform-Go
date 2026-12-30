@@ -47,7 +47,7 @@ type PlatformInputMappingFactory struct {
     InputToGameKeyMapping IPersistentInputMapping
 }
 
-var PlatformInputMappingFactory_Instance *PlatformInputMappingFactory = NewPlatformInputMappingFactory()
+var PlatformInputMappingFactory_Instance *PlatformInputMappingFactory 
 
 func (this *PlatformInputMappingFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -55,14 +55,21 @@ func (this *PlatformInputMappingFactory) initFields() {
 }
 
 func NewPlatformInputMappingFactory() *PlatformInputMappingFactory {
-    this := &PlatformInputMappingFactory{}
+javaObject := new(PlatformInputMappingFactory)
+ return JavaInit_NewPlatformInputMappingFactory(javaObject, javaObject) }
+func JavaInit_NewPlatformInputMappingFactory(this *PlatformInputMappingFactory, javaSelf any) *PlatformInputMappingFactory {
+PlatformInputMappingFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func PlatformInputMappingFactory_GetInstance() *PlatformInputMappingFactory {
-        return PlatformInputMappingFactory_Instance
+PlatformInputMappingFactory_EnsureInitialized()
+
+        return (*PlatformInputMappingFactory_Instance_Access())
 }
 
 
@@ -86,3 +93,11 @@ func (this *PlatformInputMappingFactory) GetPersistentInputMappingInstance() IPe
         return this.InputToGameKeyMapping
 }
 
+
+var PlatformInputMappingFactory_classInit JavaClassInit
+func PlatformInputMappingFactory_EnsureInitialized() {
+PlatformInputMappingFactory_classInit.Ensure(func() {
+PlatformInputMappingFactory_Instance = NewPlatformInputMappingFactory()
+})
+}
+func PlatformInputMappingFactory_Instance_Access() **PlatformInputMappingFactory { PlatformInputMappingFactory_EnsureInitialized(); return &PlatformInputMappingFactory_Instance }

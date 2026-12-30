@@ -58,7 +58,10 @@ func (this *PlayerQueue) initFields() {
 
 
 func NewPlayerQueue(max_ int) *PlayerQueue {
-    this := &PlayerQueue{}
+javaObject := new(PlayerQueue)
+ return JavaInit_NewPlayerQueue(javaObject, javaObject, max_) }
+func JavaInit_NewPlayerQueue(this *PlayerQueue, javaSelf any, max_ int) *PlayerQueue {
+    
     this.initFields()
         this.Max = max_
     return this
@@ -66,6 +69,8 @@ func NewPlayerQueue(max_ int) *PlayerQueue {
 
 
 func (this *PlayerQueue) Add(sound ISound) {
+sound = JavaDesktopDynamic(sound)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -95,7 +100,7 @@ func (this *PlayerQueue) Process() bool {
             if sound != nil {
                 resource = sound.GetResource()
             }
-            PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append(this.CommonStrings.EXCEPTION_LABEL).Append(resource)), this, this.CommonStrings.PROCESS)
+            PreLogUtil_Put(JavaDesktopString(NewStringMaker().Append(this.CommonStrings.EXCEPTION_LABEL).Append(resource)), this, this.CommonStrings.PROCESS)
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
@@ -126,7 +131,7 @@ func (this *PlayerQueue) Clear() {
 
 
 func (this *PlayerQueue) ToString() string {
-        return fmt.Sprint(NewStringMaker().Append(PlayerQueue_TOTAL).Appendint(this.List.Size()))
+        return JavaDesktopString(NewStringMaker().Append(PlayerQueue_TOTAL).Appendint(this.List.Size()))
 }
 
 func (this *PlayerQueue) String() string {

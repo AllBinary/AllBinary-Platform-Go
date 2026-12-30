@@ -48,12 +48,17 @@ type RectangleCollisionPointUtil struct {
 
 
 func NewRectangleCollisionPointUtil() *RectangleCollisionPointUtil {
-    this := &RectangleCollisionPointUtil{}
+javaObject := new(RectangleCollisionPointUtil)
+ return JavaInit_NewRectangleCollisionPointUtil(javaObject, javaObject) }
+func JavaInit_NewRectangleCollisionPointUtil(this *RectangleCollisionPointUtil, javaSelf any) *RectangleCollisionPointUtil {
+    
     return this
 }
 
 
 func RectangleCollisionPointUtil_AllPointsInside(rectX1 int, rectY1 int, rectX2 int, rectY2 int, list IBasicArrayList) bool {
+list = JavaDesktopDynamic(list)
+
         var rectangleCollisionUtil *RectangleCollisionUtil = RectangleCollisionUtil_GetInstance(); _ = rectangleCollisionUtil
         var point IGPoint; _ = point
         for index := int(list.Size()); Java_PreDecrement(&index) >= 0;  {
@@ -67,6 +72,8 @@ func RectangleCollisionPointUtil_AllPointsInside(rectX1 int, rectY1 int, rectX2 
 
 
 func RectangleCollisionPointUtil_AllPointsInsideCell(rectX1 int, rectY1 int, rectX2 int, rectY2 int, list IBasicArrayList, xCellSize int, yCellSize int) bool {
+list = JavaDesktopDynamic(list)
+
         var rectangleCollisionUtil *RectangleCollisionUtil = RectangleCollisionUtil_GetInstance(); _ = rectangleCollisionUtil
         var point IGPoint; _ = point
         for index := int(list.Size()); Java_PreDecrement(&index) >= 0;  {

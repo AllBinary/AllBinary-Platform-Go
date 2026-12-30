@@ -48,4 +48,3 @@ type ScoreableInterface interface {
     RemovePoints(points int)
 }
 
-

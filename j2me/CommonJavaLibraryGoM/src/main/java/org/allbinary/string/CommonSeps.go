@@ -71,7 +71,7 @@ type CommonSeps struct {
     INDENT string
 }
 
-var CommonSeps_Instance *CommonSeps = NewCommonSeps()
+var CommonSeps_Instance *CommonSeps 
 
 func (this *CommonSeps) initFields() {
     this.NEW_LINE = "\n"
@@ -82,8 +82,8 @@ func (this *CommonSeps) initFields() {
     this.COLON = ":"
     this.PERIOD = "."
     this.UNDERSCORE = "_"
-    this.COLON_SEP = fmt.Sprint(NewStringMaker().Append(this.COLON).Append(this.SPACE))
-    this.COMMA_SEP = fmt.Sprint(NewStringMaker().Append(this.COMMA).Append(this.SPACE))
+    this.COLON_SEP = JavaDesktopString(NewStringMaker().Append(this.COLON).Append(this.SPACE))
+    this.COMMA_SEP = JavaDesktopString(NewStringMaker().Append(this.COMMA).Append(this.SPACE))
     this.PARENTHESIS_OPEN = "("
     this.PARENTHESIS_CLOSE = ")"
     this.BRACE_OPEN = "{"
@@ -103,13 +103,28 @@ func (this *CommonSeps) initFields() {
 }
 
 func NewCommonSeps() *CommonSeps {
-    this := &CommonSeps{}
+javaObject := new(CommonSeps)
+ return JavaInit_NewCommonSeps(javaObject, javaObject) }
+func JavaInit_NewCommonSeps(this *CommonSeps, javaSelf any) *CommonSeps {
+CommonSeps_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func CommonSeps_GetInstance() *CommonSeps {
-        return CommonSeps_Instance
+CommonSeps_EnsureInitialized()
+
+        return (*CommonSeps_Instance_Access())
 }
 
+
+var CommonSeps_classInit JavaClassInit
+func CommonSeps_EnsureInitialized() {
+CommonSeps_classInit.Ensure(func() {
+CommonSeps_Instance = NewCommonSeps()
+})
+}
+func CommonSeps_Instance_Access() **CommonSeps { CommonSeps_EnsureInitialized(); return &CommonSeps_Instance }

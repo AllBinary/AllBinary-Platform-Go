@@ -48,7 +48,7 @@ type ThreadPoolStrings struct {
     COMPLETE_TASK string
 }
 
-var ThreadPoolStrings_Instance *ThreadPoolStrings = NewThreadPoolStrings()
+var ThreadPoolStrings_Instance *ThreadPoolStrings 
 
 func (this *ThreadPoolStrings) initFields() {
     this.ADD_TASK = "addTask"
@@ -57,13 +57,28 @@ func (this *ThreadPoolStrings) initFields() {
 }
 
 func NewThreadPoolStrings() *ThreadPoolStrings {
-    this := &ThreadPoolStrings{}
+javaObject := new(ThreadPoolStrings)
+ return JavaInit_NewThreadPoolStrings(javaObject, javaObject) }
+func JavaInit_NewThreadPoolStrings(this *ThreadPoolStrings, javaSelf any) *ThreadPoolStrings {
+ThreadPoolStrings_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func ThreadPoolStrings_GetInstance() *ThreadPoolStrings {
-        return ThreadPoolStrings_Instance
+ThreadPoolStrings_EnsureInitialized()
+
+        return (*ThreadPoolStrings_Instance_Access())
 }
 
+
+var ThreadPoolStrings_classInit JavaClassInit
+func ThreadPoolStrings_EnsureInitialized() {
+ThreadPoolStrings_classInit.Ensure(func() {
+ThreadPoolStrings_Instance = NewThreadPoolStrings()
+})
+}
+func ThreadPoolStrings_Instance_Access() **ThreadPoolStrings { ThreadPoolStrings_EnsureInitialized(); return &ThreadPoolStrings_Instance }

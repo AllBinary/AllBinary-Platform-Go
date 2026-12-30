@@ -56,7 +56,7 @@ type HighScoreUtil struct {
 
 // Implements HighScoresResultsListener
 
-var HighScoreUtil_SUBMIT_TEXTBOX_COMMAND ICommand = NewCommand("Submit", StringUtil_GetInstance().EMPTY_STRING, Command_SCREEN, 1)
+var HighScoreUtil_SUBMIT_TEXTBOX_COMMAND ICommand 
 
 func (this *HighScoreUtil) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -72,7 +72,28 @@ func (this *HighScoreUtil) initFields() {
 
 
 func NewHighScoreUtil(highScoresFactoryInterface HighScoresFactoryInterface, highScoresHelper HighScoresHelperBaseInterface, abeClientInformation AbeClientInformationInterface, gameInfo *GameInfo, cmdListener CommandListener, name string, highScore *HighScore) *HighScoreUtil {
-    this := &HighScoreUtil{}
+highScoresFactoryInterface = JavaDesktopDynamic(highScoresFactoryInterface)
+
+highScoresHelper = JavaDesktopDynamic(highScoresHelper)
+
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+cmdListener = JavaDesktopDynamic(cmdListener)
+
+javaObject := new(HighScoreUtil)
+ return JavaInit_NewHighScoreUtil(javaObject, javaObject, highScoresFactoryInterface, highScoresHelper, abeClientInformation, gameInfo, cmdListener, name, highScore) }
+func JavaInit_NewHighScoreUtil(this *HighScoreUtil, javaSelf any, highScoresFactoryInterface HighScoresFactoryInterface, highScoresHelper HighScoresHelperBaseInterface, abeClientInformation AbeClientInformationInterface, gameInfo *GameInfo, cmdListener CommandListener, name string, highScore *HighScore) *HighScoreUtil {
+highScoresFactoryInterface = JavaDesktopDynamic(highScoresFactoryInterface)
+
+highScoresHelper = JavaDesktopDynamic(highScoresHelper)
+
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+cmdListener = JavaDesktopDynamic(cmdListener)
+
+HighScoreUtil_EnsureInitialized()
+
+    
     this.initFields()
         this.HighScoresFactoryInterface = highScoresFactoryInterface
         this.HighScoresHelper = highScoresHelper
@@ -98,7 +119,7 @@ func (this *HighScoreUtil) Update(name string) {
 
 
 func (this *HighScoreUtil) SaveHighScore() {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.CommonStrings.START).Append(StringUtil_GetInstance().ToString(this.HighScore))), this, "saveHighScore")
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.CommonStrings.START).Append(StringUtil_GetInstance().ToString(this.HighScore))), this, "saveHighScore")
         var size int = len(this.HighScoresArray); _ = size
         if this.FirstTime && size == 0 {
             this.LogUtil.PutF("Games canvas did not give us any HighScores", this, "saveHighScore")
@@ -110,15 +131,24 @@ func (this *HighScoreUtil) SaveHighScore() {
         for index := int(0); index < size; index++ {
             highScores = this.HighScoresArray[index]
             highScores.AddHighScore(this.HighScore)
-            highScoresAsString = fmt.Sprint(highScores)
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Added/Adding Score: ").Append(highScoresAsString)), this, "saveHighScore")
+            highScoresAsString = JavaDesktopString(highScores)
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("Added/Adding Score: ").Append(highScoresAsString)), this, "saveHighScore")
         }
         this.HighScoresHelper.SetHighScoresArray(this.HighScoresArray)
 }
 
 
 func (this *HighScoreUtil) Submit(myCanvas IMyCanvas) {
+myCanvas = JavaDesktopDynamic(myCanvas)
+
         var commandListener CommandListener = myCanvas.GetCustomCommandListener(); _ = commandListener
-        commandListener.CommandAction(HighScoreUtil_SUBMIT_TEXTBOX_COMMAND, myCanvas)
+        commandListener.CommandAction((*HighScoreUtil_SUBMIT_TEXTBOX_COMMAND_Access()), myCanvas)
 }
 
+var HighScoreUtil_classInit JavaClassInit
+func HighScoreUtil_EnsureInitialized() {
+HighScoreUtil_classInit.Ensure(func() {
+HighScoreUtil_SUBMIT_TEXTBOX_COMMAND = NewCommand("Submit", StringUtil_GetInstance().EMPTY_STRING, Command_SCREEN, 1)
+})
+}
+func HighScoreUtil_SUBMIT_TEXTBOX_COMMAND_Access() *ICommand { HighScoreUtil_EnsureInitialized(); return &HighScoreUtil_SUBMIT_TEXTBOX_COMMAND }

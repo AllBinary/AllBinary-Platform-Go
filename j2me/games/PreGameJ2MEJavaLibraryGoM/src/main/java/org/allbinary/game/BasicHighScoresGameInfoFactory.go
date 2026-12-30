@@ -47,21 +47,36 @@ type BasicHighScoresGameInfoFactory struct {
     SINGLE_PLAYER_SERVER *GameInfo
 }
 
-var BasicHighScoresGameInfoFactory_SINGLETON *BasicHighScoresGameInfoFactory = NewBasicHighScoresGameInfoFactory()
+var BasicHighScoresGameInfoFactory_SINGLETON *BasicHighScoresGameInfoFactory 
 
 func (this *BasicHighScoresGameInfoFactory) initFields() {
-    this.MULTI_PLAYER_SERVER = NewGameInfo(GameTypeFactory_GetInstance().MULTI_PLAYER, GameMode_SERVER, PlayerTypesFactory_GetInstance().PLAYER_TYPE_ONE, 0, 0)
-    this.SINGLE_PLAYER_SERVER = NewGameInfo(GameTypeFactory_GetInstance().SINGLE_PLAYER, GameMode_SERVER, PlayerTypesFactory_GetInstance().PLAYER_TYPE_ONE, 0, 0)
+    this.MULTI_PLAYER_SERVER = NewGameInfo(GameTypeFactory_GetInstance().MULTI_PLAYER, (*GameMode_SERVER_Access()), PlayerTypesFactory_GetInstance().PLAYER_TYPE_ONE, 0, 0)
+    this.SINGLE_PLAYER_SERVER = NewGameInfo(GameTypeFactory_GetInstance().SINGLE_PLAYER, (*GameMode_SERVER_Access()), PlayerTypesFactory_GetInstance().PLAYER_TYPE_ONE, 0, 0)
 }
 
 func NewBasicHighScoresGameInfoFactory() *BasicHighScoresGameInfoFactory {
-    this := &BasicHighScoresGameInfoFactory{}
+javaObject := new(BasicHighScoresGameInfoFactory)
+ return JavaInit_NewBasicHighScoresGameInfoFactory(javaObject, javaObject) }
+func JavaInit_NewBasicHighScoresGameInfoFactory(this *BasicHighScoresGameInfoFactory, javaSelf any) *BasicHighScoresGameInfoFactory {
+BasicHighScoresGameInfoFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func BasicHighScoresGameInfoFactory_GetInstance() *BasicHighScoresGameInfoFactory {
-        return BasicHighScoresGameInfoFactory_SINGLETON
+BasicHighScoresGameInfoFactory_EnsureInitialized()
+
+        return (*BasicHighScoresGameInfoFactory_SINGLETON_Access())
 }
 
+
+var BasicHighScoresGameInfoFactory_classInit JavaClassInit
+func BasicHighScoresGameInfoFactory_EnsureInitialized() {
+BasicHighScoresGameInfoFactory_classInit.Ensure(func() {
+BasicHighScoresGameInfoFactory_SINGLETON = NewBasicHighScoresGameInfoFactory()
+})
+}
+func BasicHighScoresGameInfoFactory_SINGLETON_Access() **BasicHighScoresGameInfoFactory { BasicHighScoresGameInfoFactory_EnsureInitialized(); return &BasicHighScoresGameInfoFactory_SINGLETON }

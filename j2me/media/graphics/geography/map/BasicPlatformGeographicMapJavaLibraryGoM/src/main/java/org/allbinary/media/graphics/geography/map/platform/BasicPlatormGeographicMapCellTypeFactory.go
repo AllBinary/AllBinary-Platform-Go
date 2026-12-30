@@ -62,13 +62,16 @@ func (this *BasicPlatormGeographicMapCellTypeFactory) initFields() {
 
 
 func NewBasicPlatormGeographicMapCellTypeFactory(tileTypeToTileIdsMap *ABHashtable[any, any], maxTileId int) *BasicPlatormGeographicMapCellTypeFactory {
-    this := &BasicPlatormGeographicMapCellTypeFactory{}
-    this.GeographicMapCellTypeFactory = *NewGeographicMapCellTypeFactory()
+javaObject := new(BasicPlatormGeographicMapCellTypeFactory)
+ return JavaInit_NewBasicPlatormGeographicMapCellTypeFactory(javaObject, javaObject, tileTypeToTileIdsMap, maxTileId) }
+func JavaInit_NewBasicPlatormGeographicMapCellTypeFactory(this *BasicPlatormGeographicMapCellTypeFactory, javaSelf any, tileTypeToTileIdsMap *ABHashtable[any, any], maxTileId int) *BasicPlatormGeographicMapCellTypeFactory {
+    
+    JavaInit_NewGeographicMapCellTypeFactory(&this.GeographicMapCellTypeFactory, javaSelf)
     this.initFields()
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
         this.LogUtil.PutF(commonStrings.START, this, commonStrings.INIT)
         this.MaxTileId = maxTileId
-        NewGeographicMapCellType(0, 0)
+        GeographicMapCellTypeFactory_GetOrCreate(0)
         var BLOCK_CELL_TYPE *BasicPlatormGeographicMapCellType = BasicPlatormGeographicMapCellType_CreateType(1); _ = BLOCK_CELL_TYPE
         var JUMP_THRU_CELL_TYPE *BasicPlatormGeographicMapCellType = BLOCK_CELL_TYPE; _ = JUMP_THRU_CELL_TYPE
         var LADDER_CELL_TYPE *BasicPlatormGeographicMapCellType = BLOCK_CELL_TYPE; _ = LADDER_CELL_TYPE
@@ -97,8 +100,12 @@ func NewBasicPlatormGeographicMapCellTypeFactory(tileTypeToTileIdsMap *ABHashtab
         this.BLOCK_CELL_TYPE = BLOCK_CELL_TYPE
         this.JUMP_THRU_CELL_TYPE = JUMP_THRU_CELL_TYPE
         this.LADDER_CELL_TYPE = LADDER_CELL_TYPE
-        NewGeographicMapCellType(this.MaxTileId - 1, 0)
-        NewGeographicMapCellType(this.MaxTileId - 2, 0)
+        if this.MaxTileId >= 1 {
+            GeographicMapCellTypeFactory_GetOrCreate(this.MaxTileId - 1)
+        }
+        if this.MaxTileId >= 2 {
+            GeographicMapCellTypeFactory_GetOrCreate(this.MaxTileId - 2)
+        }
     return this
 }
 
@@ -119,9 +126,10 @@ func (this *BasicPlatormGeographicMapCellTypeFactory) GetEmptyType() int {
 
 
 func (this *BasicPlatormGeographicMapCellTypeFactory) IsPath(cellType IGeographicMapCellType) bool {
+cellType = JavaDesktopDynamic(cellType)
+
         if cellType.GetType() == 0 {
             return true
         }
         return false
 }
-

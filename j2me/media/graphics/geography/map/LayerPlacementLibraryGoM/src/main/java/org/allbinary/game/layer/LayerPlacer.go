@@ -43,9 +43,23 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type LayerPlacer struct {
+javaDesktopSelf any
+
     EnumerationUtil *EnumerationUtil
     LayerInterfaceVisitor LayerInterfaceVisitor
     Dimension IGPoint
+}
+
+// The Java class LayerPlacer has subclasses so its variables are this interface
+type ILayerPlacer interface {
+    LayerPlacer_() *LayerPlacer
+    ProcessList(list IBasicArrayList)
+    Process(layerPlacementInterface LayerPlacementInterface)
+    GetPoint(layerPlacementInterface LayerPlacementInterface) IGPoint
+}
+
+func (this *LayerPlacer) LayerPlacer_() *LayerPlacer {
+    return this
 }
 
 
@@ -57,7 +71,20 @@ func (this *LayerPlacer) initFields() {
 
 
 func NewLayerPlacer(layerInterfaceVisitor LayerInterfaceVisitor, dimension IGPoint) *LayerPlacer {
-    this := &LayerPlacer{}
+layerInterfaceVisitor = JavaDesktopDynamic(layerInterfaceVisitor)
+
+dimension = JavaDesktopDynamic(dimension)
+
+javaObject := new(LayerPlacer)
+ return JavaInit_NewLayerPlacer(javaObject, javaObject, layerInterfaceVisitor, dimension) }
+func JavaInit_NewLayerPlacer(this *LayerPlacer, javaSelf any, layerInterfaceVisitor LayerInterfaceVisitor, dimension IGPoint) *LayerPlacer {
+layerInterfaceVisitor = JavaDesktopDynamic(layerInterfaceVisitor)
+
+this.javaDesktopSelf = javaSelf
+
+dimension = JavaDesktopDynamic(dimension)
+
+    
     this.initFields()
         this.LayerInterfaceVisitor = layerInterfaceVisitor
         this.Dimension = dimension
@@ -67,17 +94,21 @@ func NewLayerPlacer(layerInterfaceVisitor LayerInterfaceVisitor, dimension IGPoi
 
 // throws Exception
 func (this *LayerPlacer) ProcessList(list IBasicArrayList) {
+list = JavaDesktopDynamic(list)
+
         var size int = list.Size(); _ = size
         var layerPlacementInterface LayerPlacementInterface; _ = layerPlacementInterface
         for index := int(0); index < size; index++ {
             layerPlacementInterface = func() LayerPlacementInterface { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero LayerPlacementInterface; return zero }; return value.(LayerPlacementInterface) }()
-            this.Process(layerPlacementInterface)
+            JavaDesktopDynamic[ILayerPlacer](this).Process(layerPlacementInterface)
         }
 }
 
 
 // throws Exception
 func (this *LayerPlacer) Process(layerPlacementInterface LayerPlacementInterface) {
+layerPlacementInterface = JavaDesktopDynamic(layerPlacementInterface)
+
         var relativePoint IGPoint = this.GetPoint(layerPlacementInterface); _ = relativePoint
         var layerInterfaceFactory *LayerInterfaceFactory = LayerInterfaceFactory_GetInstance(); _ = layerInterfaceFactory
         var hashtable *ABHashtable[any, any] = layerPlacementInterface.GetInstance(); _ = hashtable
@@ -102,6 +133,8 @@ func (this *LayerPlacer) Process(layerPlacementInterface LayerPlacementInterface
 
 // throws Exception
 func (this *LayerPlacer) GetPoint(layerPlacementInterface LayerPlacementInterface) IGPoint {
+layerPlacementInterface = JavaDesktopDynamic(layerPlacementInterface)
+
         var pointFactory *PointFactory = PointFactory_GetInstance(); _ = pointFactory
         var layerPlacementType *LayerPlacementType = layerPlacementInterface.GetLayerType(); _ = layerPlacementType
         if layerPlacementType == LayerPlacementTypeFactory_GetInstance().MAP {
@@ -117,8 +150,10 @@ func (this *LayerPlacer) GetPoint(layerPlacementInterface LayerPlacementInterfac
             var y int = -height; _ = y
             return pointFactory.CreateXY(x, y)
         } else {
-            panic(errors.New(fmt.Sprint("PlacementType Not Recognized")))
+            panic(errors.New(JavaDesktopString("PlacementType Not Recognized")))
         }
     panic("unreachable")
 }
 
+func (this *LayerPlacer) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *LayerPlacer) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

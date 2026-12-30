@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type CollidableCompositeLayer struct {
+javaDesktopSelf any
+
     AllBinaryGameLayer
     CollidableInferface ICollidableBaseBehavior
 }
@@ -65,7 +67,7 @@ func (this *CollidableCompositeLayer) CollidableCompositeLayer_() *CollidableCom
     return this
 }
 
-var CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYER any = NullUtil_GetInstance().NULL_OBJECT
+var CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYER any 
 
 func (this *CollidableCompositeLayer) initFields() {
     this.CollidableInferface = CollidableNeverCollideBehaviorFactory_GetInstance().CreateBehavior()
@@ -73,19 +75,36 @@ func (this *CollidableCompositeLayer) initFields() {
 
 
 func CollidableCompositeLayer_GetNullInstance() ICollidableCompositeLayer {
-        if CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYER == NullUtil_GetInstance().NULL_OBJECT {
-            CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYER = NewCollidableCompositeLayer(StringUtil_GetInstance().EMPTY_STRING, RectangleFactory_SINGLETON, ViewPositionBase_NULL_VIEW_POSITION, CollidableNeverCollideBehaviorFactory_GetInstance())
+CollidableCompositeLayer_EnsureInitialized()
+
+        if (*CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYER_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYER_Access()) = NewCollidableCompositeLayer(StringUtil_GetInstance().EMPTY_STRING, (*RectangleFactory_SINGLETON_Access()), (*ViewPositionBase_NULL_VIEW_POSITION_Access()), CollidableNeverCollideBehaviorFactory_GetInstance())
         }
-        return func() ICollidableCompositeLayer { value := any(CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYER); if value == nil { var zero ICollidableCompositeLayer; return zero }; return value.(ICollidableCompositeLayer) }()
+        return func() ICollidableCompositeLayer { value := any((*CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYER_Access())); if value == nil { var zero ICollidableCompositeLayer; return zero }; return value.(ICollidableCompositeLayer) }()
 }
 
 
 func NewCollidableCompositeLayer(name string, layerInfo *Rectangle, viewPosition IViewPositionBase, collidableBaseBehaviorFactory ICollidableBaseBehaviorFactory) *CollidableCompositeLayer {
-    this := &CollidableCompositeLayer{}
-        this.AllBinaryGameLayer = *NewAllBinaryGameLayer(name, layerInfo, viewPosition)
+viewPosition = JavaDesktopDynamic(viewPosition)
+
+collidableBaseBehaviorFactory = JavaDesktopDynamic(collidableBaseBehaviorFactory)
+
+javaObject := new(CollidableCompositeLayer)
+ return JavaInit_NewCollidableCompositeLayer(javaObject, javaObject, name, layerInfo, viewPosition, collidableBaseBehaviorFactory) }
+func JavaInit_NewCollidableCompositeLayer(this *CollidableCompositeLayer, javaSelf any, name string, layerInfo *Rectangle, viewPosition IViewPositionBase, collidableBaseBehaviorFactory ICollidableBaseBehaviorFactory) *CollidableCompositeLayer {
+this.javaDesktopSelf = javaSelf
+
+viewPosition = JavaDesktopDynamic(viewPosition)
+
+collidableBaseBehaviorFactory = JavaDesktopDynamic(collidableBaseBehaviorFactory)
+
+CollidableCompositeLayer_EnsureInitialized()
+
+    
+        JavaInit_NewAllBinaryGameLayer(&this.AllBinaryGameLayer, javaSelf, name, layerInfo, viewPosition)
         this.initFields()
         if collidableBaseBehaviorFactory != CollidableNeverCollideBehaviorFactory_GetInstance() {
-            this.SetCollidableInferface(collidableBaseBehaviorFactory.CreateBehavior())
+            JavaDesktopDynamic[ICollidableCompositeLayer](this).SetCollidableInferface(collidableBaseBehaviorFactory.CreateBehavior())
         }
     return this
 }
@@ -103,6 +122,8 @@ func (this *CollidableCompositeLayer) GetCollidableInferface() ICollidableBaseBe
 
 
 func (this *CollidableCompositeLayer) SetCollidableInferface(collidableInferface ICollidableBaseBehavior) {
+collidableInferface = JavaDesktopDynamic(collidableInferface)
+
         this.CollidableInferface = collidableInferface
 }
 
@@ -116,17 +137,27 @@ func (this *CollidableCompositeLayer) ToStringAppend(stringBuffer *StringMaker) 
         var commonSeps *CommonSeps = CommonSeps_GetInstance(); _ = commonSeps
         this.AllBinaryGameLayer.ToStringAppend(stringBuffer)
         stringBuffer.Append(commonSeps.NEW_LINE)
-        stringBuffer.Append(fmt.Sprint(this.GetCollidableInferface()))
+        stringBuffer.Append(JavaDesktopString(this.GetCollidableInferface()))
 }
 
 
 func (this *CollidableCompositeLayer) ToString() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-        this.ToStringAppend(stringBuffer)
-        return fmt.Sprint(stringBuffer)
+        JavaDesktopDynamic[ICollidableCompositeLayer](this).ToStringAppend(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *CollidableCompositeLayer) String() string {
-    return this.ToString()
+    return JavaDesktopDynamic[ICollidableCompositeLayer](this).ToString()
 }
 
+var CollidableCompositeLayer_classInit JavaClassInit
+func CollidableCompositeLayer_EnsureInitialized() {
+CollidableCompositeLayer_classInit.Ensure(func() {
+CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYER = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYER_Access() *any { CollidableCompositeLayer_EnsureInitialized(); return &CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYER }
+
+func (this *CollidableCompositeLayer) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *CollidableCompositeLayer) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

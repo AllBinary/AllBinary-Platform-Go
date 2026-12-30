@@ -62,8 +62,15 @@ func (this *LivesHudWidget) initFields() {
 
 
 func NewLivesHudWidget(animationInterface IAnimation, lifeInterface *Life, location int, direction int) *LivesHudWidget {
-    this := &LivesHudWidget{}
-        this.BasicHud = *NewBasicHud(location, direction, 2, BasicColorFactory_GetInstance().WHITE)
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+javaObject := new(LivesHudWidget)
+ return JavaInit_NewLivesHudWidget(javaObject, javaObject, animationInterface, lifeInterface, location, direction) }
+func JavaInit_NewLivesHudWidget(this *LivesHudWidget, javaSelf any, animationInterface IAnimation, lifeInterface *Life, location int, direction int) *LivesHudWidget {
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+    
+        JavaInit_NewBasicHud(&this.BasicHud, javaSelf, location, direction, 2, BasicColorFactory_GetInstance().WHITE)
         this.initFields()
         this.LifeInterface = lifeInterface
         var size int = int(this.GetLifeInterface().GetMaxlives()); _ = size
@@ -76,6 +83,8 @@ func NewLivesHudWidget(animationInterface IAnimation, lifeInterface *Life, locat
 
 
 func (this *LivesHudWidget) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.BasicHud.UpdateMeasurement(graphics)
         var maxLives int = int(this.GetLifeInterface().GetMaxlives()); _ = maxLives
         for index := int(0); index < maxLives; index++ {
@@ -97,6 +106,8 @@ func (this *LivesHudWidget) SetX(x int) {
 
 
 func (this *LivesHudWidget) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
         for index := int(int(this.GetLifeInterface().Get())); Java_PreDecrement(&index) >= 0;  {
             this.AnimationInterface.PaintXY(graphics, this.XArray[index], this.GetY())
@@ -105,10 +116,11 @@ func (this *LivesHudWidget) Paint(graphics IGraphics) {
 
 
 func (this *LivesHudWidget) PaintThreed(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
 
 func (this *LivesHudWidget) GetLifeInterface() *Life {
         return this.LifeInterface
 }
-

@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type SpriteIndexedAnimation struct {
+javaDesktopSelf any
+
     IndexedAnimation
     Sprite ISprite
     Image IImage
@@ -87,14 +89,31 @@ func (this *SpriteIndexedAnimation) initFields() {
 
 
 func NewSpriteIndexedAnimation(sprite ISprite, image IImage, basicColorArray []*BasicColor, animationBehavior IAnimationBehavior) *SpriteIndexedAnimation {
-    this := &SpriteIndexedAnimation{}
-        this.IndexedAnimation = *NewIndexedAnimation(animationBehavior)
+sprite = JavaDesktopDynamic(sprite)
+
+image = JavaDesktopDynamic(image)
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(SpriteIndexedAnimation)
+ return JavaInit_NewSpriteIndexedAnimation(javaObject, javaObject, sprite, image, basicColorArray, animationBehavior) }
+func JavaInit_NewSpriteIndexedAnimation(this *SpriteIndexedAnimation, javaSelf any, sprite ISprite, image IImage, basicColorArray []*BasicColor, animationBehavior IAnimationBehavior) *SpriteIndexedAnimation {
+this.javaDesktopSelf = javaSelf
+
+sprite = JavaDesktopDynamic(sprite)
+
+image = JavaDesktopDynamic(image)
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewIndexedAnimation(&this.IndexedAnimation, javaSelf, animationBehavior)
         this.initFields()
         this.Sprite = sprite
         this.Image = image
         this.BasicColorArray = basicColorArray
-        if len(this.BasicColorArray) != 0 && this.GetSize() != len(this.BasicColorArray) {
-            panic(errors.New(fmt.Sprint(fmt.Sprint(NewStringMaker().Append(CommonLabels_GetInstance().TOTAL_LABEL).Appendint(this.GetSize()).Append("!=").Appendint(len(this.BasicColorArray))))))
+        if len(this.BasicColorArray) != 0 && JavaDesktopDynamic[ISpriteIndexedAnimation](this).GetSize() != len(this.BasicColorArray) {
+            panic(errors.New(JavaDesktopString(JavaDesktopString(NewStringMaker().Append(CommonLabels_GetInstance().TOTAL_LABEL).Appendint(JavaDesktopDynamic[ISpriteIndexedAnimation](this).GetSize()).Append("!=").Appendint(len(this.BasicColorArray))))))
         }
     return this
 }
@@ -102,14 +121,14 @@ func NewSpriteIndexedAnimation(sprite ISprite, image IImage, basicColorArray []*
 
 // throws Exception
 func (this *SpriteIndexedAnimation) GetAnimationSize() int {
-        return this.GetSize()
+        return JavaDesktopDynamic[ISpriteIndexedAnimation](this).GetSize()
 }
 
 
 func (this *SpriteIndexedAnimation) SetBasicColorP(basicColor *BasicColor) {
         for index := int(0); index < len(this.BasicColorArray); index++ {
             if basicColor == this.BasicColorArray[index] {
-                this.SetFrame(index)
+                JavaDesktopDynamic[ISpriteIndexedAnimation](this).SetFrame(index)
                 break
             }
         }
@@ -117,8 +136,8 @@ func (this *SpriteIndexedAnimation) SetBasicColorP(basicColor *BasicColor) {
 
 
 func (this *SpriteIndexedAnimation) GetBasicColorP() *BasicColor {
-        if len(this.BasicColorArray) < this.GetFrame() {
-            return this.BasicColorArray[this.GetFrame()]
+        if len(this.BasicColorArray) < JavaDesktopDynamic[ISpriteIndexedAnimation](this).GetFrame() {
+            return this.BasicColorArray[JavaDesktopDynamic[ISpriteIndexedAnimation](this).GetFrame()]
         } else {
             return BasicColorFactory_GetInstance().WHITE
         }
@@ -127,19 +146,25 @@ func (this *SpriteIndexedAnimation) GetBasicColorP() *BasicColor {
 
 
 func (this *SpriteIndexedAnimation) PaintFrame(graphics IGraphics, frame int, x int, y int) {
-        this.SetFrame(frame)
+graphics = JavaDesktopDynamic(graphics)
+
+        JavaDesktopDynamic[ISpriteIndexedAnimation](this).SetFrame(frame)
         this.Sprite.SetPosition(x, y)
         this.Sprite.Paint(graphics)
 }
 
 
 func (this *SpriteIndexedAnimation) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.Sprite.SetPosition(x, y)
         this.Sprite.Paint(graphics)
 }
 
 
 func (this *SpriteIndexedAnimation) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.Sprite.Paint(graphics)
 }
 
@@ -170,7 +195,7 @@ func (this *SpriteIndexedAnimation) GetFrame() int {
 
 
 func (this *SpriteIndexedAnimation) IsLastFrame() bool {
-        if this.Sprite.GetFrame() == this.GetSize() - 1 {
+        if this.Sprite.GetFrame() == JavaDesktopDynamic[ISpriteIndexedAnimation](this).GetSize() - 1 {
             return true
         } else {
             return false
@@ -180,7 +205,7 @@ func (this *SpriteIndexedAnimation) IsLastFrame() bool {
 
 
 func (this *SpriteIndexedAnimation) GetLastFrame() int {
-        return this.GetSize()
+        return JavaDesktopDynamic[ISpriteIndexedAnimation](this).GetSize()
 }
 
 
@@ -202,3 +227,5 @@ func (this *SpriteIndexedAnimation) Close() {
 func (this *SpriteIndexedAnimation) Finalize() {
 }
 
+func (this *SpriteIndexedAnimation) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *SpriteIndexedAnimation) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

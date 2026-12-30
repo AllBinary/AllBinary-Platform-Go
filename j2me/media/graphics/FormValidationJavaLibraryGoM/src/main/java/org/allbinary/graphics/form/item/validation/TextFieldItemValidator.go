@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type TextFieldItemValidator struct {
+javaDesktopSelf any
+
     ValidatorBase
     TextFieldItem *ABTextFieldItem
     Min int
@@ -72,8 +74,13 @@ func (this *TextFieldItemValidator) initFields() {
 
 
 func NewTextFieldItemValidator(textFieldItem *ABTextFieldItem, min_ int, max_ int, allowOnEmpty bool) *TextFieldItemValidator {
-    this := &TextFieldItemValidator{}
-    this.ValidatorBase = *NewValidatorBase()
+javaObject := new(TextFieldItemValidator)
+ return JavaInit_NewTextFieldItemValidator(javaObject, javaObject, textFieldItem, min_, max_, allowOnEmpty) }
+func JavaInit_NewTextFieldItemValidator(this *TextFieldItemValidator, javaSelf any, textFieldItem *ABTextFieldItem, min_ int, max_ int, allowOnEmpty bool) *TextFieldItemValidator {
+this.javaDesktopSelf = javaSelf
+
+    
+    JavaInit_NewValidatorBase(&this.ValidatorBase, javaSelf)
     this.initFields()
         this.TextFieldItem = textFieldItem
         this.Min = min_
@@ -109,11 +116,14 @@ func (this *TextFieldItemValidator) ToList() IBasicArrayList {
             var label string = this.TextFieldItem.GetLabel(); _ = label
             var name string = label[0:len(label) - 2]; _ = name
             if textLength < this.Min {
-                list.Add(fmt.Sprint(NewStringMaker().Append(name).Append(" is to short")))
+                list.Add(JavaDesktopString(NewStringMaker().Append(name).Append(" is to short")))
             } else if textLength > this.Max {
-                list.Add(fmt.Sprint(NewStringMaker().Append(name).Append(" is to long")))
+                list.Add(JavaDesktopString(NewStringMaker().Append(name).Append(" is to long")))
             }
         }
         return list
 }
 
+
+func (this *TextFieldItemValidator) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *TextFieldItemValidator) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

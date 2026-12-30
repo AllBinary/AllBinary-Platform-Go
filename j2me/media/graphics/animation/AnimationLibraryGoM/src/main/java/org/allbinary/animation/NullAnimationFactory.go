@@ -49,8 +49,8 @@ type NullAnimationFactory struct {
 
 // Implements AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface
 
-var NullAnimationFactory_NULL_NOT_FOR_USE_ANIMATION_FACTORY *NullAnimationFactory = NewNullAnimationFactory()
-var NullAnimationFactory_NULL_ANIMATION_FACTORY *NullAnimationFactory = NewNullAnimationFactory()
+var NullAnimationFactory_NULL_NOT_FOR_USE_ANIMATION_FACTORY *NullAnimationFactory 
+var NullAnimationFactory_NULL_ANIMATION_FACTORY *NullAnimationFactory 
 
 func (this *NullAnimationFactory) initFields() {
     this.NULL_ANIMATION = NewNullAnimationFactory_Anonymous1(this, NewAnimation())
@@ -59,14 +59,21 @@ func (this *NullAnimationFactory) initFields() {
 
 
 func NewNullAnimationFactory() *NullAnimationFactory {
-    this := &NullAnimationFactory{}
+javaObject := new(NullAnimationFactory)
+ return JavaInit_NewNullAnimationFactory(javaObject, javaObject) }
+func JavaInit_NewNullAnimationFactory(this *NullAnimationFactory, javaSelf any) *NullAnimationFactory {
+NullAnimationFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func NullAnimationFactory_GetFactoryInstance() *NullAnimationFactory {
-        return NullAnimationFactory_NULL_ANIMATION_FACTORY
+NullAnimationFactory_EnsureInitialized()
+
+        return (*NullAnimationFactory_NULL_ANIMATION_FACTORY_Access())
 }
 
 
@@ -77,6 +84,8 @@ func (this *NullAnimationFactory) GetInstance(instanceId int) IAnimation {
 
 // throws Exception
 func (this *NullAnimationFactory) GetInstanceAnimation(animationInterface IAnimation) IAnimation {
+animationInterface = JavaDesktopDynamic(animationInterface)
+
         return this.NULL_ANIMATION
 }
 
@@ -91,14 +100,32 @@ type NullAnimationFactory_Anonymous1 struct {
 }
 
 func NewNullAnimationFactory_Anonymous1(outer *NullAnimationFactory, base *Animation) *NullAnimationFactory_Anonymous1 {
-    this := &NullAnimationFactory_Anonymous1{}
+javaObject := new(NullAnimationFactory_Anonymous1)
+ return JavaInit_NewNullAnimationFactory_Anonymous1(javaObject, javaObject, outer, base) }
+func JavaInit_NewNullAnimationFactory_Anonymous1(this *NullAnimationFactory_Anonymous1, javaSelf any, outer *NullAnimationFactory, base *Animation) *NullAnimationFactory_Anonymous1 {
+NullAnimationFactory_EnsureInitialized()
+
+    
     this.Animation = *base
+this.Animation.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     return this
 }
 
     func (jself *NullAnimationFactory_Anonymous1) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this := jself.Outer
         _ = this
     }
 
+
+var NullAnimationFactory_classInit JavaClassInit
+func NullAnimationFactory_EnsureInitialized() {
+NullAnimationFactory_classInit.Ensure(func() {
+NullAnimationFactory_NULL_NOT_FOR_USE_ANIMATION_FACTORY = NewNullAnimationFactory()
+NullAnimationFactory_NULL_ANIMATION_FACTORY = NewNullAnimationFactory()
+})
+}
+func NullAnimationFactory_NULL_NOT_FOR_USE_ANIMATION_FACTORY_Access() **NullAnimationFactory { NullAnimationFactory_EnsureInitialized(); return &NullAnimationFactory_NULL_NOT_FOR_USE_ANIMATION_FACTORY }
+func NullAnimationFactory_NULL_ANIMATION_FACTORY_Access() **NullAnimationFactory { NullAnimationFactory_EnsureInitialized(); return &NullAnimationFactory_NULL_ANIMATION_FACTORY }

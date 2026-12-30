@@ -59,4 +59,3 @@ type GeographicMapInterface interface {
     GetBackgroundBasicColor() *BasicColor
 }
 
-

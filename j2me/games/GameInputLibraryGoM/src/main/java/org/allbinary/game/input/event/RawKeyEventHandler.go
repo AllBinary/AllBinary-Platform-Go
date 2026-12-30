@@ -47,7 +47,7 @@ type RawKeyEventHandler struct {
     EventListenerInterfaceList IBasicArrayList
 }
 
-var RawKeyEventHandler_Instance *RawKeyEventHandler = NewRawKeyEventHandler()
+var RawKeyEventHandler_Instance *RawKeyEventHandler 
 var RawKeyEventHandler_TOTAL_LISTENERS string = "Total Listeners: "
 var RawKeyEventHandler_LISTENER_LABEL string = " Listener: "
 
@@ -58,12 +58,19 @@ func (this *RawKeyEventHandler) initFields() {
 
 
 func RawKeyEventHandler_GetInstance() *RawKeyEventHandler {
-        return RawKeyEventHandler_Instance
+RawKeyEventHandler_EnsureInitialized()
+
+        return (*RawKeyEventHandler_Instance_Access())
 }
 
 
 func NewRawKeyEventHandler() *RawKeyEventHandler {
-    this := &RawKeyEventHandler{}
+javaObject := new(RawKeyEventHandler)
+ return JavaInit_NewRawKeyEventHandler(javaObject, javaObject) }
+func JavaInit_NewRawKeyEventHandler(this *RawKeyEventHandler, javaSelf any) *RawKeyEventHandler {
+RawKeyEventHandler_EnsureInitialized()
+
+    
     this.initFields()
         this.EventListenerInterfaceList = NewBasicArrayListD()
     return this
@@ -76,6 +83,8 @@ func (this *RawKeyEventHandler) RemoveAllListeners() {
 
 
 func (this *RawKeyEventHandler) AddListeners(vector IBasicArrayList) {
+vector = JavaDesktopDynamic(vector)
+
         var eventListenerInterface RawKeyEventListener; _ = eventListenerInterface
         var size int = vector.Size(); _ = size
         for index := int(0); index < size; index++ {
@@ -86,6 +95,8 @@ func (this *RawKeyEventHandler) AddListeners(vector IBasicArrayList) {
 
 
 func (this *RawKeyEventHandler) AddListenerSingleThreaded(eventListenerInterface RawKeyEventListener) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
         if !this.EventListenerInterfaceList.Contains(eventListenerInterface) {
             this.EventListenerInterfaceList.Add(eventListenerInterface)
         }
@@ -93,6 +104,8 @@ func (this *RawKeyEventHandler) AddListenerSingleThreaded(eventListenerInterface
 
 
 func (this *RawKeyEventHandler) AddListener(eventListenerInterface RawKeyEventListener) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
         if !this.EventListenerInterfaceList.Contains(eventListenerInterface) {
             this.EventListenerInterfaceList.Add(eventListenerInterface)
         }
@@ -100,11 +113,15 @@ func (this *RawKeyEventHandler) AddListener(eventListenerInterface RawKeyEventLi
 
 
 func (this *RawKeyEventHandler) RemoveListenerSingleThreaded(eventListenerInterface RawKeyEventListener) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
         this.EventListenerInterfaceList.Remove(eventListenerInterface)
 }
 
 
 func (this *RawKeyEventHandler) RemoveListener(eventListenerInterface RawKeyEventListener) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
         this.EventListenerInterfaceList.Remove(eventListenerInterface)
 }
 
@@ -136,6 +153,8 @@ func (this *RawKeyEventHandler) FireEvent(keyCode int, deviceId int, repeated bo
 
 // throws Exception
 func (this *RawKeyEventHandler) Process(keyCode int, deviceId int, repeated bool, eventListenerInterface RawKeyEventListener) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
         eventListenerInterface.OnEventRaw(keyCode, deviceId, repeated)
 }
 
@@ -163,17 +182,25 @@ func (this *RawKeyEventHandler) ToString() string {
                 }()
                 eventListenerInterface = func() RawKeyEventListener { value := any(this.EventListenerInterfaceList.Get(index)); if value == nil { var zero RawKeyEventListener; return zero }; return value.(RawKeyEventListener) }()
                 stringBuffer.Append(RawKeyEventHandler_LISTENER_LABEL)
-                stringBuffer.Append(fmt.Sprint(eventListenerInterface))
+                stringBuffer.Append(JavaDesktopString(eventListenerInterface))
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
             }
             index++
         }
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *RawKeyEventHandler) String() string {
     return this.ToString()
 }
 
+
+var RawKeyEventHandler_classInit JavaClassInit
+func RawKeyEventHandler_EnsureInitialized() {
+RawKeyEventHandler_classInit.Ensure(func() {
+RawKeyEventHandler_Instance = NewRawKeyEventHandler()
+})
+}
+func RawKeyEventHandler_Instance_Access() **RawKeyEventHandler { RawKeyEventHandler_EnsureInitialized(); return &RawKeyEventHandler_Instance }

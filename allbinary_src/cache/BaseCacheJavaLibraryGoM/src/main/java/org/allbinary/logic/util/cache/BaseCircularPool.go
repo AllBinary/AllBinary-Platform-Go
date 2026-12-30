@@ -43,6 +43,9 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BaseCircularPool struct {
+javaDesktopSelf any
+
+    LockObject any
     CircularIndexUtil *CircularIndexUtil
     OBJECT_ARRAY []any
 }
@@ -61,27 +64,37 @@ func (this *BaseCircularPool) BaseCircularPool_() *BaseCircularPool {
 
 
 func (this *BaseCircularPool) initFields() {
-    this.CircularIndexUtil = CircularIndexUtil_NULL_CIRCULAR_INDEX_UTIL
+    this.LockObject = new(struct{})
+    this.CircularIndexUtil = (*CircularIndexUtil_NULL_CIRCULAR_INDEX_UTIL_Access())
     this.OBJECT_ARRAY = NullUtil_GetInstance().NULL_OBJECT_ARRAY
 }
 
 func NewBaseCircularPool() *BaseCircularPool {
-    this := &BaseCircularPool{}
+javaObject := new(BaseCircularPool)
+ return JavaInit_NewBaseCircularPool(javaObject, javaObject) }
+func JavaInit_NewBaseCircularPool(this *BaseCircularPool, javaSelf any) *BaseCircularPool {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
     return this
 }
 
 
 // throws Exception
-// synchronized
 func (this *BaseCircularPool) GetNextInstance() any {
-        var anyType any = this.OBJECT_ARRAY[this.CircularIndexUtil.GetIndex()]; _ = anyType
-        this.CircularIndexUtil.Next()
-        return anyType
+        { // synchronized (this.LockObject)
+            var anyType any = this.OBJECT_ARRAY[this.CircularIndexUtil.GetIndex()]; _ = anyType
+            this.CircularIndexUtil.Next()
+            return anyType
+        }
+    panic("unreachable")
 }
 
 
 func (this *BaseCircularPool) Init(allBinaryObjectFactoryInterface AllBinaryObjectFactoryInterface) {
+allBinaryObjectFactoryInterface = JavaDesktopDynamic(allBinaryObjectFactoryInterface)
+
         this.CircularIndexUtil.SetIndex(0)
         var size int = this.CircularIndexUtil.GetSize(); _ = size
         for index := int(0); index < size; index++ {
@@ -95,3 +108,5 @@ func (this *BaseCircularPool) GetInstance(index int) any {
         return this.OBJECT_ARRAY[index]
 }
 
+func (this *BaseCircularPool) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BaseCircularPool) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -48,8 +48,11 @@ type NormalJ2MEGameInputMapping struct {
 
 
 func NewNormalJ2MEGameInputMapping() *NormalJ2MEGameInputMapping {
-    this := &NormalJ2MEGameInputMapping{}
-    this.J2MEGameInputMapping = *NewJ2MEGameInputMapping()
+javaObject := new(NormalJ2MEGameInputMapping)
+ return JavaInit_NewNormalJ2MEGameInputMapping(javaObject, javaObject) }
+func JavaInit_NewNormalJ2MEGameInputMapping(this *NormalJ2MEGameInputMapping, javaSelf any) *NormalJ2MEGameInputMapping {
+    
+    JavaInit_NewJ2MEGameInputMapping(&this.J2MEGameInputMapping, javaSelf)
     return this
 }
 

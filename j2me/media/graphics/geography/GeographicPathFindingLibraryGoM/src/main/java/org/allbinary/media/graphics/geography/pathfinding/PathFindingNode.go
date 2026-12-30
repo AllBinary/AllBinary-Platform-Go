@@ -62,17 +62,24 @@ func (this *PathFindingNode) PathFindingNode_() *PathFindingNode {
 
 func (this *PathFindingNode) initFields() {
     this.Parent = NullUtil_GetInstance().NULL_OBJECT
-    this.GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION
+    this.GeographicMapCellPosition = (*SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION_Access())
 }
 
 
 func NewPathFindingNode(parent any, geographicMapCellPosition IGeographicMapCellPosition) *PathFindingNode {
-    this := &PathFindingNode{}
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
+javaObject := new(PathFindingNode)
+ return JavaInit_NewPathFindingNode(javaObject, javaObject, parent, geographicMapCellPosition) }
+func JavaInit_NewPathFindingNode(this *PathFindingNode, javaSelf any, parent any, geographicMapCellPosition IGeographicMapCellPosition) *PathFindingNode {
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
+    
     this.initFields()
         this.Parent = parent
         this.SetGeographicMapCellPositionP(geographicMapCellPosition)
-        if this.GeographicMapCellPosition == SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION {
-            panic(errors.New(fmt.Sprint("No GeographicMapCellPosition")))
+        if this.GeographicMapCellPosition == (*SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION_Access()) {
+            panic(errors.New(JavaDesktopString("No GeographicMapCellPosition")))
         }
     return this
 }
@@ -84,6 +91,8 @@ func (this *PathFindingNode) GetParentP() IPathFindingNode {
 
 
 func (this *PathFindingNode) SetGeographicMapCellPositionP(geographicMapCellPosition IGeographicMapCellPosition) {
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
         this.GeographicMapCellPosition = geographicMapCellPosition
 }
 
@@ -93,17 +102,16 @@ func (this *PathFindingNode) ToString() string {
         stringBuffer.Append(Java_ClassName(reflect.TypeOf(this)))
         stringBuffer.Append(CommonLabels_GetInstance().COLON_SEP)
         stringBuffer.Append(" Path: ")
-        stringBuffer.Append(fmt.Sprint(this.GeographicMapCellPosition))
+        stringBuffer.Append(JavaDesktopString(this.GeographicMapCellPosition))
         var pathFindingNode IPathFindingNode = this.GetParentP(); _ = pathFindingNode
         for pathFindingNode != nil {
-            stringBuffer.Append(fmt.Sprint(pathFindingNode.PathFindingNode_().GeographicMapCellPosition))
+            stringBuffer.Append(JavaDesktopString(pathFindingNode.PathFindingNode_().GeographicMapCellPosition))
             stringBuffer.Append(CommonSeps_GetInstance().SPACE)
             pathFindingNode = pathFindingNode.GetParentP()
         }
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *PathFindingNode) String() string {
     return this.ToString()
 }
-

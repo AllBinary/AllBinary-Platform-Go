@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type TouchButtonsListBuilder struct {
+javaDesktopSelf any
+
     BaseTouchInput
     BaseTouchInputList IBasicArrayList
 }
@@ -65,14 +67,21 @@ func (this *TouchButtonsListBuilder) initFields() {
 }
 
 func NewTouchButtonsListBuilder() *TouchButtonsListBuilder {
-    this := &TouchButtonsListBuilder{}
-    this.BaseTouchInput = *NewBaseTouchInput()
+javaObject := new(TouchButtonsListBuilder)
+ return JavaInit_NewTouchButtonsListBuilder(javaObject, javaObject) }
+func JavaInit_NewTouchButtonsListBuilder(this *TouchButtonsListBuilder, javaSelf any) *TouchButtonsListBuilder {
+this.javaDesktopSelf = javaSelf
+
+    
+    JavaInit_NewBaseTouchInput(&this.BaseTouchInput, javaSelf)
     this.initFields()
     return this
 }
 
 
 func (this *TouchButtonsListBuilder) AddList(list IBasicArrayList) {
+list = JavaDesktopDynamic(list)
+
         var size int = this.BaseTouchInputList.Size(); _ = size
         var baseTouchInput IBaseTouchInput; _ = baseTouchInput
         for index := int(0); index < size; index++ {
@@ -83,6 +92,10 @@ func (this *TouchButtonsListBuilder) AddList(list IBasicArrayList) {
 
 
 func (this *TouchButtonsListBuilder) Add(baseTouchInput IBaseTouchInput) {
+baseTouchInput = JavaDesktopDynamic(baseTouchInput)
+
         this.BaseTouchInputList.Add(baseTouchInput)
 }
 
+func (this *TouchButtonsListBuilder) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *TouchButtonsListBuilder) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

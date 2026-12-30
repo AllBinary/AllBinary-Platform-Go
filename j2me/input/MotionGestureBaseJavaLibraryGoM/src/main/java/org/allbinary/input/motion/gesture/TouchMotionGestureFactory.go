@@ -59,7 +59,7 @@ type TouchMotionGestureFactory struct {
     LAST_MOTION *MotionGestureInput
 }
 
-var TouchMotionGestureFactory_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var TouchMotionGestureFactory_Instance any 
 
 func (this *TouchMotionGestureFactory) initFields() {
     
@@ -80,15 +80,22 @@ func (this *TouchMotionGestureFactory) initFields() {
 
 
 func TouchMotionGestureFactory_GetInstance() *TouchMotionGestureFactory {
-        if TouchMotionGestureFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            TouchMotionGestureFactory_Instance = NewTouchMotionGestureFactory()
+TouchMotionGestureFactory_EnsureInitialized()
+
+        if (*TouchMotionGestureFactory_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*TouchMotionGestureFactory_Instance_Access()) = NewTouchMotionGestureFactory()
         }
-        return func() *TouchMotionGestureFactory { value := any(TouchMotionGestureFactory_Instance); if value == nil { var zero *TouchMotionGestureFactory; return zero }; return value.(*TouchMotionGestureFactory) }()
+        return func() *TouchMotionGestureFactory { value := any((*TouchMotionGestureFactory_Instance_Access())); if value == nil { var zero *TouchMotionGestureFactory; return zero }; return value.(*TouchMotionGestureFactory) }()
 }
 
 
 func NewTouchMotionGestureFactory() *TouchMotionGestureFactory {
-    this := &TouchMotionGestureFactory{}
+javaObject := new(TouchMotionGestureFactory)
+ return JavaInit_NewTouchMotionGestureFactory(javaObject, javaObject) }
+func JavaInit_NewTouchMotionGestureFactory(this *TouchMotionGestureFactory, javaSelf any) *TouchMotionGestureFactory {
+TouchMotionGestureFactory_EnsureInitialized()
+
+    
     this.initFields()
         var MAX int = InputFactory_GetInstance().MAX; _ = MAX
         this.LEFT = NewMotionGestureInput(MAX - 3, "Left Touch")
@@ -108,3 +115,11 @@ func NewTouchMotionGestureFactory() *TouchMotionGestureFactory {
     return this
 }
 
+
+var TouchMotionGestureFactory_classInit JavaClassInit
+func TouchMotionGestureFactory_EnsureInitialized() {
+TouchMotionGestureFactory_classInit.Ensure(func() {
+TouchMotionGestureFactory_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func TouchMotionGestureFactory_Instance_Access() *any { TouchMotionGestureFactory_EnsureInitialized(); return &TouchMotionGestureFactory_Instance }

@@ -47,4 +47,3 @@ type AllBinaryGameCanvasInterface interface {
     GetLayerManager() IAllBinaryGameLayerManager
 }
 
-

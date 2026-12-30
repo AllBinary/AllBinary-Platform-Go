@@ -43,12 +43,31 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type TouchButtonsBuilderFactory struct {
+javaDesktopSelf any
+
 }
 
-var TouchButtonsBuilderFactory_NO_TOUCH_BUTTON_BUILDER_FACTORY *TouchButtonsBuilderFactory = NewTouchButtonsBuilderFactory()
+// The Java class TouchButtonsBuilderFactory has subclasses so its variables are this interface
+type ITouchButtonsBuilderFactory interface {
+    TouchButtonsBuilderFactory_() *TouchButtonsBuilderFactory
+    GetInstance() IBaseTouchInput
+}
+
+func (this *TouchButtonsBuilderFactory) TouchButtonsBuilderFactory_() *TouchButtonsBuilderFactory {
+    return this
+}
+
+var TouchButtonsBuilderFactory_NO_TOUCH_BUTTON_BUILDER_FACTORY ITouchButtonsBuilderFactory 
 
 func NewTouchButtonsBuilderFactory() *TouchButtonsBuilderFactory {
-    this := &TouchButtonsBuilderFactory{}
+javaObject := new(TouchButtonsBuilderFactory)
+ return JavaInit_NewTouchButtonsBuilderFactory(javaObject, javaObject) }
+func JavaInit_NewTouchButtonsBuilderFactory(this *TouchButtonsBuilderFactory, javaSelf any) *TouchButtonsBuilderFactory {
+this.javaDesktopSelf = javaSelf
+
+TouchButtonsBuilderFactory_EnsureInitialized()
+
+    
     return this
 }
 
@@ -57,3 +76,13 @@ func (this *TouchButtonsBuilderFactory) GetInstance() IBaseTouchInput {
         return NoButtonsTouchInputFactory_GetInstance()
 }
 
+var TouchButtonsBuilderFactory_classInit JavaClassInit
+func TouchButtonsBuilderFactory_EnsureInitialized() {
+TouchButtonsBuilderFactory_classInit.Ensure(func() {
+TouchButtonsBuilderFactory_NO_TOUCH_BUTTON_BUILDER_FACTORY = NewTouchButtonsBuilderFactory()
+})
+}
+func TouchButtonsBuilderFactory_NO_TOUCH_BUTTON_BUILDER_FACTORY_Access() *ITouchButtonsBuilderFactory { TouchButtonsBuilderFactory_EnsureInitialized(); return &TouchButtonsBuilderFactory_NO_TOUCH_BUTTON_BUILDER_FACTORY }
+
+func (this *TouchButtonsBuilderFactory) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *TouchButtonsBuilderFactory) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -57,7 +57,7 @@ type OpenGLCapabilities struct {
     MaxTextureSize int
 }
 
-var OpenGLCapabilities_Instance *OpenGLCapabilities = NewOpenGLCapabilities()
+var OpenGLCapabilities_Instance *OpenGLCapabilities 
 
 func (this *OpenGLCapabilities) initFields() {
     this.CUSTOM_GL_SURFACE_VIEW = true
@@ -76,12 +76,19 @@ func (this *OpenGLCapabilities) initFields() {
 
 
 func OpenGLCapabilities_GetInstance() *OpenGLCapabilities {
-        return OpenGLCapabilities_Instance
+OpenGLCapabilities_EnsureInitialized()
+
+        return (*OpenGLCapabilities_Instance_Access())
 }
 
 
 func NewOpenGLCapabilities() *OpenGLCapabilities {
-    this := &OpenGLCapabilities{}
+javaObject := new(OpenGLCapabilities)
+ return JavaInit_NewOpenGLCapabilities(javaObject, javaObject) }
+func JavaInit_NewOpenGLCapabilities(this *OpenGLCapabilities, javaSelf any) *OpenGLCapabilities {
+OpenGLCapabilities_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -115,3 +122,11 @@ func (this *OpenGLCapabilities) IsTextureSizeValid(widthAndHeight int) bool {
         return true
 }
 
+
+var OpenGLCapabilities_classInit JavaClassInit
+func OpenGLCapabilities_EnsureInitialized() {
+OpenGLCapabilities_classInit.Ensure(func() {
+OpenGLCapabilities_Instance = NewOpenGLCapabilities()
+})
+}
+func OpenGLCapabilities_Instance_Access() **OpenGLCapabilities { OpenGLCapabilities_EnsureInitialized(); return &OpenGLCapabilities_Instance }

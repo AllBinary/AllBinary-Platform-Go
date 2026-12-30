@@ -46,17 +46,32 @@ type NullPaintable struct {
     Paintable
 }
 
-var NullPaintable_SINGLETON *NullPaintable = NewNullPaintable()
+var NullPaintable_SINGLETON *NullPaintable 
 
 
 func NewNullPaintable() *NullPaintable {
-    this := &NullPaintable{}
-    this.Paintable = *NewPaintable()
+javaObject := new(NullPaintable)
+ return JavaInit_NewNullPaintable(javaObject, javaObject) }
+func JavaInit_NewNullPaintable(this *NullPaintable, javaSelf any) *NullPaintable {
+NullPaintable_EnsureInitialized()
+
+    
+    JavaInit_NewPaintable(&this.Paintable, javaSelf)
     return this
 }
 
 
 func NullPaintable_GetInstance() IPaintable {
-        return NullPaintable_SINGLETON
+NullPaintable_EnsureInitialized()
+
+        return (*NullPaintable_SINGLETON_Access())
 }
 
+
+var NullPaintable_classInit JavaClassInit
+func NullPaintable_EnsureInitialized() {
+NullPaintable_classInit.Ensure(func() {
+NullPaintable_SINGLETON = NewNullPaintable()
+})
+}
+func NullPaintable_SINGLETON_Access() **NullPaintable { NullPaintable_EnsureInitialized(); return &NullPaintable_SINGLETON }

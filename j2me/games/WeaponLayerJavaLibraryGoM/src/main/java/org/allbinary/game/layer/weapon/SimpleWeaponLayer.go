@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type SimpleWeaponLayer struct {
+javaDesktopSelf any
+
     WeaponLayer
 }
 
@@ -65,9 +67,32 @@ func SimpleWeaponLayer_CreateDestroyed() IAnimation {
 
 
 func NewSimpleWeaponLayer(name string, remoteInfo *RemoteInfo, multiPlayerType int, movement IMovement, animationInterface IAnimation, destroyedAnimationInterface IAnimation, rectangle *Rectangle, viewPosition IViewPositionBase) *SimpleWeaponLayer {
-    this := &SimpleWeaponLayer{}
-        this.WeaponLayer = *NewWeaponLayer(name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition)
+movement = JavaDesktopDynamic(movement)
+
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+destroyedAnimationInterface = JavaDesktopDynamic(destroyedAnimationInterface)
+
+viewPosition = JavaDesktopDynamic(viewPosition)
+
+javaObject := new(SimpleWeaponLayer)
+ return JavaInit_NewSimpleWeaponLayer(javaObject, javaObject, name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition) }
+func JavaInit_NewSimpleWeaponLayer(this *SimpleWeaponLayer, javaSelf any, name string, remoteInfo *RemoteInfo, multiPlayerType int, movement IMovement, animationInterface IAnimation, destroyedAnimationInterface IAnimation, rectangle *Rectangle, viewPosition IViewPositionBase) *SimpleWeaponLayer {
+this.javaDesktopSelf = javaSelf
+
+movement = JavaDesktopDynamic(movement)
+
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+destroyedAnimationInterface = JavaDesktopDynamic(destroyedAnimationInterface)
+
+viewPosition = JavaDesktopDynamic(viewPosition)
+
+    
+        JavaInit_NewWeaponLayer(&this.WeaponLayer, javaSelf, name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition)
         this.SetCollidableInferface(NewCollidableWeaponBehavior(true))
     return this
 }
 
+func (this *SimpleWeaponLayer) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *SimpleWeaponLayer) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

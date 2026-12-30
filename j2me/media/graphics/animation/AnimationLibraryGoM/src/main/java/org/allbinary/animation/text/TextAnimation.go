@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type TextAnimation struct {
+javaDesktopSelf any
+
     IndexedAnimation
     UpdateMyFontProcessor IMyFontProcessor
     MyFontProcessor IMyFontProcessor
@@ -51,6 +53,7 @@ type TextAnimation struct {
     FontHeight int
     OffsetY int
     TextChangeListener *TextChangeListener
+    HasTextAlpha bool
 }
 
 // Implements UpdateMyFontInterface
@@ -62,7 +65,9 @@ type ITextAnimation interface {
     UpdateMeasurement(graphics IGraphics)
     NextFrame()
     PaintXY(graphics IGraphics, x int, y int)
+    SetAlpha(alpha int)
     PaintXYNoUpdate(graphics IGraphics, x int, y int)
+    DrawLines(graphics IGraphics, x int, y int)
     SetTextWithOnMeasure(text string, textChangeListener *TextChangeListener)
     SetText(text string)
     GetTextArray() []string
@@ -73,32 +78,55 @@ func (this *TextAnimation) TextAnimation_() *TextAnimation {
     return this
 }
 
+var TextAnimation_FontTextureOffset bool = true
 
 func (this *TextAnimation) initFields() {
     this.UpdateMyFontProcessor = NewUpdateMyFontProcessor(this)
     this.MyFontProcessor = this.UpdateMyFontProcessor
     this.TextArrayP = StringUtil_GetInstance().ONE_EMPTY_STRING_ARRAY
-    this.Anchor = Anchor_TOP_LEFT
+    this.Anchor = (*Anchor_TOP_LEFT_Access())
     this.FontHeight = 0
     this.OffsetY = 0
     this.TextChangeListener = TextChangeListener_GetInstance()
+    
+}
+
+
+func TextAnimation_IsFontTextureOffset() bool {
+        return TextAnimation_FontTextureOffset
+}
+
+
+func TextAnimation_SetFontTextureOffset(fontTextureOffset bool) {
+        TextAnimation_FontTextureOffset = fontTextureOffset
 }
 
 
 func NewTextAnimation(text string, animationBehavior IAnimationBehavior) *TextAnimation {
-    this := &TextAnimation{}
-        this.IndexedAnimation = *NewIndexedAnimation(animationBehavior)
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(TextAnimation)
+ return JavaInit_NewTextAnimation(javaObject, javaObject, text, animationBehavior) }
+func JavaInit_NewTextAnimation(this *TextAnimation, javaSelf any, text string, animationBehavior IAnimationBehavior) *TextAnimation {
+this.javaDesktopSelf = javaSelf
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewIndexedAnimation(&this.IndexedAnimation, javaSelf, animationBehavior)
         this.initFields()
-        this.SetText(text)
+        JavaDesktopDynamic[ITextAnimation](this).SetText(text)
     return this
 }
 
 
 func (this *TextAnimation) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var font IFont = graphics.GetFont(); _ = font
         this.FontHeight = font.GetHeight()
         var adjustedFontHeight int = int(-(float64(this.FontHeight) * 2.00)); _ = adjustedFontHeight
-        this.OffsetY = func() int { if SWTJOGLProcessor_GetInstance().IsJOGL() { return adjustedFontHeight }; return 0 }()
+        this.OffsetY = func() int { if TextAnimation_FontTextureOffset && SWTJOGLProcessor_GetInstance().IsJOGL() { return adjustedFontHeight }; return 0 }()
         this.TextChangeListener.OnMeasure()
         this.TextChangeListener = TextChangeListener_GetInstance()
         this.MyFontProcessor = MyFontProcessor_GetInstance()
@@ -111,13 +139,45 @@ func (this *TextAnimation) NextFrame() {
 
 
 func (this *TextAnimation) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
         this.PaintXYNoUpdate(graphics, x, y)
 }
 
 
+func (this *TextAnimation) SetAlpha(alpha int) {
+        this.IndexedAnimation.SetAlpha(alpha)
+        this.HasTextAlpha = true
+}
+
+
 func (this *TextAnimation) PaintXYNoUpdate(graphics IGraphics, x int, y int) {
-        this.BasicSetColorUtil.SetBasicColorP3(graphics, this.GetBasicColorP(), this.GetColor())
+graphics = JavaDesktopDynamic(graphics)
+
+        if !this.HasTextAlpha || this.AlphaP >= 255 {
+            this.BasicSetColorUtil.SetBasicColorP3(graphics, JavaDesktopDynamic[IAnimation](this).GetBasicColorP(), this.GetColor())
+            this.DrawLines(graphics, x, y)
+        } else if this.AlphaP > 0 {
+            var previousColor int = graphics.GetColor(); _ = previousColor
+            if tryControl1 := func() (tryControl1 int) {
+                defer func() {
+                graphics.SetColor(previousColor)
+                }()
+                var color int = (this.AlphaP << 24) | (this.GetColor() & 0x00ffffff); _ = color
+                this.BasicSetColorUtil.SetBasicColorP3(graphics, JavaDesktopDynamic[IAnimation](this).GetBasicColorP(), color)
+                this.DrawLines(graphics, x, y)
+                return
+            }(); tryControl1 == 1 {
+                return
+            }
+        }
+}
+
+
+func (this *TextAnimation) DrawLines(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         var size int = len(this.TextArrayP); _ = size
         for index := int(0); index < size; index++ {
             graphics.DrawString(this.TextArrayP[index], x, y + this.OffsetY + (index * this.FontHeight), this.Anchor)
@@ -126,7 +186,7 @@ func (this *TextAnimation) PaintXYNoUpdate(graphics IGraphics, x int, y int) {
 
 
 func (this *TextAnimation) SetTextWithOnMeasure(text string, textChangeListener *TextChangeListener) {
-        this.SetText(text)
+        JavaDesktopDynamic[ITextAnimation](this).SetText(text)
         this.TextChangeListener = textChangeListener
 }
 
@@ -174,3 +234,5 @@ func (this *TextAnimation) GetFontHeight() int {
         return this.FontHeight
 }
 
+func (this *TextAnimation) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *TextAnimation) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

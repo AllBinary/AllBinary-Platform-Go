@@ -49,13 +49,22 @@ type UniformCameraPositionOpenGLProcessor struct {
 
 
 func NewUniformCameraPositionOpenGLProcessor(shaderComposite IShaderComposite, handleIndex int) *UniformCameraPositionOpenGLProcessor {
-    this := &UniformCameraPositionOpenGLProcessor{}
-    this.OpenGLObject3dProcessor = *NewOpenGLObject3dProcessor()
+shaderComposite = JavaDesktopDynamic(shaderComposite)
+
+javaObject := new(UniformCameraPositionOpenGLProcessor)
+ return JavaInit_NewUniformCameraPositionOpenGLProcessor(javaObject, javaObject, shaderComposite, handleIndex) }
+func JavaInit_NewUniformCameraPositionOpenGLProcessor(this *UniformCameraPositionOpenGLProcessor, javaSelf any, shaderComposite IShaderComposite, handleIndex int) *UniformCameraPositionOpenGLProcessor {
+shaderComposite = JavaDesktopDynamic(shaderComposite)
+
+    
+    JavaInit_NewOpenGLObject3dProcessor(&this.OpenGLObject3dProcessor, javaSelf)
     return this
 }
 
 
 func (this *UniformCameraPositionOpenGLProcessor) Process_1(gl GL10, anyType any) {
+gl = JavaDesktopDynamic(gl)
+
 }
 
 // Java overloads of UniformCameraPositionOpenGLProcessor.process

@@ -48,29 +48,45 @@ type CustomMapGeneratorBaseFactory struct {
 // The Java class CustomMapGeneratorBaseFactory has subclasses so its variables are this interface
 type ICustomMapGeneratorBaseFactory interface {
     CustomMapGeneratorBaseFactory_() *CustomMapGeneratorBaseFactory
-    Create(raceTrackGeographicMap *RaceTrackGeographicMap) ICustomMapGeneratorBase
+    Create(raceTrackGeographicMap IRaceTrackGeographicMap) ICustomMapGeneratorBase
 }
 
 func (this *CustomMapGeneratorBaseFactory) CustomMapGeneratorBaseFactory_() *CustomMapGeneratorBaseFactory {
     return this
 }
 
-var CustomMapGeneratorBaseFactory_Instance ICustomMapGeneratorBaseFactory = NewCustomMapGeneratorBaseFactory()
+var CustomMapGeneratorBaseFactory_Instance ICustomMapGeneratorBaseFactory 
 
 
 func CustomMapGeneratorBaseFactory_GetInstance() ICustomMapGeneratorBaseFactory {
-        return CustomMapGeneratorBaseFactory_Instance
+CustomMapGeneratorBaseFactory_EnsureInitialized()
+
+        return (*CustomMapGeneratorBaseFactory_Instance_Access())
 }
 
 
 func NewCustomMapGeneratorBaseFactory() *CustomMapGeneratorBaseFactory {
-    this := &CustomMapGeneratorBaseFactory{}
+javaObject := new(CustomMapGeneratorBaseFactory)
+ return JavaInit_NewCustomMapGeneratorBaseFactory(javaObject, javaObject) }
+func JavaInit_NewCustomMapGeneratorBaseFactory(this *CustomMapGeneratorBaseFactory, javaSelf any) *CustomMapGeneratorBaseFactory {
+CustomMapGeneratorBaseFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 // throws Exception
-func (this *CustomMapGeneratorBaseFactory) Create(raceTrackGeographicMap *RaceTrackGeographicMap) ICustomMapGeneratorBase {
+func (this *CustomMapGeneratorBaseFactory) Create(raceTrackGeographicMap IRaceTrackGeographicMap) ICustomMapGeneratorBase {
+raceTrackGeographicMap = JavaDesktopDynamic(raceTrackGeographicMap)
+
         return NewCustomMapGeneratorBase()
 }
 
+var CustomMapGeneratorBaseFactory_classInit JavaClassInit
+func CustomMapGeneratorBaseFactory_EnsureInitialized() {
+CustomMapGeneratorBaseFactory_classInit.Ensure(func() {
+CustomMapGeneratorBaseFactory_Instance = NewCustomMapGeneratorBaseFactory()
+})
+}
+func CustomMapGeneratorBaseFactory_Instance_Access() *ICustomMapGeneratorBaseFactory { CustomMapGeneratorBaseFactory_EnsureInitialized(); return &CustomMapGeneratorBaseFactory_Instance }

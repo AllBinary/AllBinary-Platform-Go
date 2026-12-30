@@ -47,7 +47,7 @@ type ReleaseTouchInputToGameKeyEventAction struct {
     NONE *GameKey
 }
 
-var ReleaseTouchInputToGameKeyEventAction_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var ReleaseTouchInputToGameKeyEventAction_Instance any 
 
 func (this *ReleaseTouchInputToGameKeyEventAction) initFields() {
     this.NONE = GameKeyFactory_GetInstance().NONE
@@ -55,16 +55,23 @@ func (this *ReleaseTouchInputToGameKeyEventAction) initFields() {
 
 
 func ReleaseTouchInputToGameKeyEventAction_GetInstance() IGameKeyCompleteMotionGestureInputEvent {
-        if ReleaseTouchInputToGameKeyEventAction_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            ReleaseTouchInputToGameKeyEventAction_Instance = NewReleaseTouchInputToGameKeyEventAction()
+ReleaseTouchInputToGameKeyEventAction_EnsureInitialized()
+
+        if (*ReleaseTouchInputToGameKeyEventAction_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*ReleaseTouchInputToGameKeyEventAction_Instance_Access()) = NewReleaseTouchInputToGameKeyEventAction()
         }
-        return func() IGameKeyCompleteMotionGestureInputEvent { value := any(ReleaseTouchInputToGameKeyEventAction_Instance); if value == nil { var zero IGameKeyCompleteMotionGestureInputEvent; return zero }; return value.(IGameKeyCompleteMotionGestureInputEvent) }()
+        return func() IGameKeyCompleteMotionGestureInputEvent { value := any((*ReleaseTouchInputToGameKeyEventAction_Instance_Access())); if value == nil { var zero IGameKeyCompleteMotionGestureInputEvent; return zero }; return value.(IGameKeyCompleteMotionGestureInputEvent) }()
 }
 
 
 func NewReleaseTouchInputToGameKeyEventAction() *ReleaseTouchInputToGameKeyEventAction {
-    this := &ReleaseTouchInputToGameKeyEventAction{}
-        this.GameKeyCompleteMotionGestureInputEvent = *NewGameKeyCompleteMotionGestureInputEvent("Release Action", TouchMotionGestureFactory_GetInstance().RELEASED, PlatformInputMappingFactory_GetInstance().GetPersistentInputMappingInstance().GetInputMapping())
+javaObject := new(ReleaseTouchInputToGameKeyEventAction)
+ return JavaInit_NewReleaseTouchInputToGameKeyEventAction(javaObject, javaObject) }
+func JavaInit_NewReleaseTouchInputToGameKeyEventAction(this *ReleaseTouchInputToGameKeyEventAction, javaSelf any) *ReleaseTouchInputToGameKeyEventAction {
+ReleaseTouchInputToGameKeyEventAction_EnsureInitialized()
+
+    
+        JavaInit_NewGameKeyCompleteMotionGestureInputEvent(&this.GameKeyCompleteMotionGestureInputEvent, javaSelf, "Release Action", TouchMotionGestureFactory_GetInstance().RELEASED, PlatformInputMappingFactory_GetInstance().GetPersistentInputMappingInstance().GetInputMapping())
         this.initFields()
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -88,3 +95,10 @@ func NewReleaseTouchInputToGameKeyEventAction() *ReleaseTouchInputToGameKeyEvent
 func (this *ReleaseTouchInputToGameKeyEventAction) Update() {
 }
 
+var ReleaseTouchInputToGameKeyEventAction_classInit JavaClassInit
+func ReleaseTouchInputToGameKeyEventAction_EnsureInitialized() {
+ReleaseTouchInputToGameKeyEventAction_classInit.Ensure(func() {
+ReleaseTouchInputToGameKeyEventAction_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func ReleaseTouchInputToGameKeyEventAction_Instance_Access() *any { ReleaseTouchInputToGameKeyEventAction_EnsureInitialized(); return &ReleaseTouchInputToGameKeyEventAction_Instance }

@@ -47,22 +47,31 @@ type PathFindingThreadPool struct {
     ThreadPool
 }
 
-var PathFindingThreadPool_Instance IThreadPool = NewPathFindingThreadPool("PathFinding", 1, 1)
+var PathFindingThreadPool_Instance IThreadPool 
 
 
 func PathFindingThreadPool_GetInstance() IThreadPool {
-        return PathFindingThreadPool_Instance
+PathFindingThreadPool_EnsureInitialized()
+
+        return (*PathFindingThreadPool_Instance_Access())
 }
 
 
 func NewPathFindingThreadPool(poolName string, numThreads int, priority int) *PathFindingThreadPool {
-    this := &PathFindingThreadPool{}
-        this.ThreadPool = *NewThreadPool(poolName, numThreads, ThreadPool_NORMAL_PRIORITY)
+javaObject := new(PathFindingThreadPool)
+ return JavaInit_NewPathFindingThreadPool(javaObject, javaObject, poolName, numThreads, priority) }
+func JavaInit_NewPathFindingThreadPool(this *PathFindingThreadPool, javaSelf any, poolName string, numThreads int, priority int) *PathFindingThreadPool {
+PathFindingThreadPool_EnsureInitialized()
+
+    
+        JavaInit_NewThreadPool(&this.ThreadPool, javaSelf, poolName, numThreads, (*ThreadPool_NORMAL_PRIORITY_Access()))
     return this
 }
 
 
 func (this *PathFindingThreadPool) RunTaskWithPriority(task PriorityRunnable) {
+task = JavaDesktopDynamic(task)
+
         this.ThreadPool.RunTaskWithPriority(task)
 }
 
@@ -79,3 +88,11 @@ func (this *PathFindingThreadPool) StartTask(task Runnable) {
 func (this *PathFindingThreadPool) CompletedTask(task Runnable) {
 }
 
+
+var PathFindingThreadPool_classInit JavaClassInit
+func PathFindingThreadPool_EnsureInitialized() {
+PathFindingThreadPool_classInit.Ensure(func() {
+PathFindingThreadPool_Instance = NewPathFindingThreadPool("PathFinding", 1, 1)
+})
+}
+func PathFindingThreadPool_Instance_Access() *IThreadPool { PathFindingThreadPool_EnsureInitialized(); return &PathFindingThreadPool_Instance }

@@ -46,16 +46,31 @@ type LayerManagerNoDebug struct {
     LayerManagerLoggingBase
 }
 
-var LayerManagerNoDebug_Instance *LayerManagerNoDebug = NewLayerManagerNoDebug()
+var LayerManagerNoDebug_Instance *LayerManagerNoDebug 
 
 func NewLayerManagerNoDebug() *LayerManagerNoDebug {
-    this := &LayerManagerNoDebug{}
-    this.LayerManagerLoggingBase = *NewLayerManagerLoggingBase()
+javaObject := new(LayerManagerNoDebug)
+ return JavaInit_NewLayerManagerNoDebug(javaObject, javaObject) }
+func JavaInit_NewLayerManagerNoDebug(this *LayerManagerNoDebug, javaSelf any) *LayerManagerNoDebug {
+LayerManagerNoDebug_EnsureInitialized()
+
+    
+    JavaInit_NewLayerManagerLoggingBase(&this.LayerManagerLoggingBase, javaSelf)
     return this
 }
 
 
 func LayerManagerNoDebug_GetInstance() *LayerManagerNoDebug {
-        return LayerManagerNoDebug_Instance
+LayerManagerNoDebug_EnsureInitialized()
+
+        return (*LayerManagerNoDebug_Instance_Access())
 }
 
+
+var LayerManagerNoDebug_classInit JavaClassInit
+func LayerManagerNoDebug_EnsureInitialized() {
+LayerManagerNoDebug_classInit.Ensure(func() {
+LayerManagerNoDebug_Instance = NewLayerManagerNoDebug()
+})
+}
+func LayerManagerNoDebug_Instance_Access() **LayerManagerNoDebug { LayerManagerNoDebug_EnsureInitialized(); return &LayerManagerNoDebug_Instance }

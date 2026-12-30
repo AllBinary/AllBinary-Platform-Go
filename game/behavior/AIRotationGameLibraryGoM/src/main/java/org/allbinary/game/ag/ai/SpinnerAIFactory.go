@@ -51,13 +51,19 @@ type SpinnerAIFactory struct {
 
 
 func NewSpinnerAIFactory() *SpinnerAIFactory {
-    this := &SpinnerAIFactory{}
+javaObject := new(SpinnerAIFactory)
+ return JavaInit_NewSpinnerAIFactory(javaObject, javaObject) }
+func JavaInit_NewSpinnerAIFactory(this *SpinnerAIFactory, javaSelf any) *SpinnerAIFactory {
+    
     return this
 }
 
 
 func (this *SpinnerAIFactory) GetInstance(hashtable *ABHashtable[any, any], ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) ArtificialIntelligenceInterface {
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
         var direction []int = []int{Canvas_LEFT}; _ = direction
         return NewSpinnerAI(direction, ownerLayerInterface, gameInput)
 }
-

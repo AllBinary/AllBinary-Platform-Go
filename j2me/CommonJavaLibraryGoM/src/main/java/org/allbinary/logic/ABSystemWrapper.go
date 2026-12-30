@@ -45,16 +45,23 @@ var _ = unicode.IsDigit
 type ABSystemWrapper struct {
 }
 
-var ABSystemWrapper_Instance *ABSystemWrapper = NewABSystemWrapper()
+var ABSystemWrapper_Instance *ABSystemWrapper 
 
 func NewABSystemWrapper() *ABSystemWrapper {
-    this := &ABSystemWrapper{}
+javaObject := new(ABSystemWrapper)
+ return JavaInit_NewABSystemWrapper(javaObject, javaObject) }
+func JavaInit_NewABSystemWrapper(this *ABSystemWrapper, javaSelf any) *ABSystemWrapper {
+ABSystemWrapper_EnsureInitialized()
+
+    
     return this
 }
 
 
 func ABSystemWrapper_GetInstance() *ABSystemWrapper {
-        return ABSystemWrapper_Instance
+ABSystemWrapper_EnsureInitialized()
+
+        return (*ABSystemWrapper_Instance_Access())
 }
 
 
@@ -67,3 +74,11 @@ func (this *ABSystemWrapper) CurrentTimeMillis() int64 {
         return time.Now().UnixMilli()
 }
 
+
+var ABSystemWrapper_classInit JavaClassInit
+func ABSystemWrapper_EnsureInitialized() {
+ABSystemWrapper_classInit.Ensure(func() {
+ABSystemWrapper_Instance = NewABSystemWrapper()
+})
+}
+func ABSystemWrapper_Instance_Access() **ABSystemWrapper { ABSystemWrapper_EnsureInitialized(); return &ABSystemWrapper_Instance }

@@ -48,7 +48,7 @@ type WebCommandProcessor struct {
     List IBasicArrayList
 }
 
-var WebCommandProcessor_Instance *WebCommandProcessor = NewWebCommandProcessor()
+var WebCommandProcessor_Instance *WebCommandProcessor 
 
 func (this *WebCommandProcessor) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -57,18 +57,31 @@ func (this *WebCommandProcessor) initFields() {
 }
 
 func NewWebCommandProcessor() *WebCommandProcessor {
-    this := &WebCommandProcessor{}
+javaObject := new(WebCommandProcessor)
+ return JavaInit_NewWebCommandProcessor(javaObject, javaObject) }
+func JavaInit_NewWebCommandProcessor(this *WebCommandProcessor, javaSelf any) *WebCommandProcessor {
+WebCommandProcessor_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func WebCommandProcessor_GetInstance() *WebCommandProcessor {
-        return WebCommandProcessor_Instance
+WebCommandProcessor_EnsureInitialized()
+
+        return (*WebCommandProcessor_Instance_Access())
 }
 
 
 func (this *WebCommandProcessor) Process(midletCommandListener CommandListener, command ICommand, canvas ICanvas) {
+midletCommandListener = JavaDesktopDynamic(midletCommandListener)
+
+command = JavaDesktopDynamic(command)
+
+canvas = JavaDesktopDynamic(canvas)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -85,3 +98,11 @@ func (this *WebCommandProcessor) Process(midletCommandListener CommandListener, 
         }
 }
 
+
+var WebCommandProcessor_classInit JavaClassInit
+func WebCommandProcessor_EnsureInitialized() {
+WebCommandProcessor_classInit.Ensure(func() {
+WebCommandProcessor_Instance = NewWebCommandProcessor()
+})
+}
+func WebCommandProcessor_Instance_Access() **WebCommandProcessor { WebCommandProcessor_EnsureInitialized(); return &WebCommandProcessor_Instance }

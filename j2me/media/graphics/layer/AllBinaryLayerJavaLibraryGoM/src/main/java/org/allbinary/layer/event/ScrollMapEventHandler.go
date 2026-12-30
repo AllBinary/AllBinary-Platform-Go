@@ -46,24 +46,43 @@ type ScrollMapEventHandler struct {
     BasicEventHandler
 }
 
-var ScrollMapEventHandler_SINGLETON *ScrollMapEventHandler = NewScrollMapEventHandler()
+var ScrollMapEventHandler_SINGLETON *ScrollMapEventHandler 
 
 
 func NewScrollMapEventHandler() *ScrollMapEventHandler {
-    this := &ScrollMapEventHandler{}
-    this.BasicEventHandler = *NewBasicEventHandler()
+javaObject := new(ScrollMapEventHandler)
+ return JavaInit_NewScrollMapEventHandler(javaObject, javaObject) }
+func JavaInit_NewScrollMapEventHandler(this *ScrollMapEventHandler, javaSelf any) *ScrollMapEventHandler {
+ScrollMapEventHandler_EnsureInitialized()
+
+    
+    JavaInit_NewBasicEventHandler(&this.BasicEventHandler, javaSelf)
     return this
 }
 
 
 func ScrollMapEventHandler_GetInstance() *ScrollMapEventHandler {
-        return ScrollMapEventHandler_SINGLETON
+ScrollMapEventHandler_EnsureInitialized()
+
+        return (*ScrollMapEventHandler_SINGLETON_Access())
 }
 
 
 // throws Exception
 func (this *ScrollMapEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
+eventObject = JavaDesktopDynamic(eventObject)
+
         var scrollMapEventListenerInterface ScrollMapEventListenerInterface = (func() ScrollMapEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero ScrollMapEventListenerInterface; return zero }; return value.(ScrollMapEventListenerInterface) }()); _ = scrollMapEventListenerInterface
         scrollMapEventListenerInterface.OnMoveEvent(func() *ScrollMapEvent { value := any(eventObject); if value == nil { var zero *ScrollMapEvent; return zero }; return value.(*ScrollMapEvent) }())
 }
 
+
+var ScrollMapEventHandler_classInit JavaClassInit
+func ScrollMapEventHandler_EnsureInitialized() {
+ScrollMapEventHandler_classInit.Ensure(func() {
+ScrollMapEventHandler_SINGLETON = NewScrollMapEventHandler()
+})
+}
+func ScrollMapEventHandler_SINGLETON_Access() **ScrollMapEventHandler { ScrollMapEventHandler_EnsureInitialized(); return &ScrollMapEventHandler_SINGLETON }

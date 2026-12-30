@@ -47,9 +47,9 @@ type GameConfigurationTextInput struct {
     Text string
 }
 
-var GameConfigurationTextInput_Hashtable *ABHashtable[any, any] = StdUtil_GetInstance().CreateHashtable()
-var GameConfigurationTextInput_SIMULATOR_IP *GameConfigurationTextInput = NewGameConfigurationTextInput("IP: ", "192.168.1.3")
-var GameConfigurationTextInput_SIMULATOR_PORT *GameConfigurationTextInput = NewGameConfigurationTextInput("Port: ", "8010")
+var GameConfigurationTextInput_Hashtable *ABHashtable[any, any] 
+var GameConfigurationTextInput_SIMULATOR_IP *GameConfigurationTextInput 
+var GameConfigurationTextInput_SIMULATOR_PORT *GameConfigurationTextInput 
 
 func (this *GameConfigurationTextInput) initFields() {
     this.Label = StringUtil_GetInstance().EMPTY_STRING
@@ -58,18 +58,27 @@ func (this *GameConfigurationTextInput) initFields() {
 
 
 func NewGameConfigurationTextInput(label string, text string) *GameConfigurationTextInput {
-    this := &GameConfigurationTextInput{}
+javaObject := new(GameConfigurationTextInput)
+ return JavaInit_NewGameConfigurationTextInput(javaObject, javaObject, label, text) }
+func JavaInit_NewGameConfigurationTextInput(this *GameConfigurationTextInput, javaSelf any, label string, text string) *GameConfigurationTextInput {
+GameConfigurationTextInput_EnsureInitialized()
+
+    
     this.initFields()
         this.SetText(text)
         this.SetLabel(label)
-        GameConfigurationTextInput_Hashtable.Put(this.GetLabel(), this)
+        (*GameConfigurationTextInput_Hashtable_Access()).Put(this.GetLabel(), this)
     return this
 }
 
 
 func GameConfigurationTextInput_Update(textField ITextField) {
+textField = JavaDesktopDynamic(textField)
+
+GameConfigurationTextInput_EnsureInitialized()
+
         var anyType any = func() any { value := any(textField.GetLabel()); if value == nil { var zero any; return zero }; return value.(any) }(); _ = anyType
-        var gameConfigurationTextInput *GameConfigurationTextInput = func() *GameConfigurationTextInput { value := any(GameConfigurationTextInput_Hashtable.Get(anyType)); if value == nil { var zero *GameConfigurationTextInput; return zero }; return value.(*GameConfigurationTextInput) }(); _ = gameConfigurationTextInput
+        var gameConfigurationTextInput *GameConfigurationTextInput = func() *GameConfigurationTextInput { value := any((*GameConfigurationTextInput_Hashtable_Access()).Get(anyType)); if value == nil { var zero *GameConfigurationTextInput; return zero }; return value.(*GameConfigurationTextInput) }(); _ = gameConfigurationTextInput
         gameConfigurationTextInput.SetText(textField.GetString())
 }
 
@@ -95,6 +104,20 @@ func (this *GameConfigurationTextInput) GetLabel() string {
 
 
 func GameConfigurationTextInput_GetHashtable() *ABHashtable[any, any] {
-        return GameConfigurationTextInput_Hashtable
+GameConfigurationTextInput_EnsureInitialized()
+
+        return (*GameConfigurationTextInput_Hashtable_Access())
 }
 
+
+var GameConfigurationTextInput_classInit JavaClassInit
+func GameConfigurationTextInput_EnsureInitialized() {
+GameConfigurationTextInput_classInit.Ensure(func() {
+GameConfigurationTextInput_Hashtable = StdUtil_GetInstance().CreateHashtable()
+GameConfigurationTextInput_SIMULATOR_IP = NewGameConfigurationTextInput("IP: ", "192.168.1.3")
+GameConfigurationTextInput_SIMULATOR_PORT = NewGameConfigurationTextInput("Port: ", "8010")
+})
+}
+func GameConfigurationTextInput_Hashtable_Access() **ABHashtable[any, any] { GameConfigurationTextInput_EnsureInitialized(); return &GameConfigurationTextInput_Hashtable }
+func GameConfigurationTextInput_SIMULATOR_IP_Access() **GameConfigurationTextInput { GameConfigurationTextInput_EnsureInitialized(); return &GameConfigurationTextInput_SIMULATOR_IP }
+func GameConfigurationTextInput_SIMULATOR_PORT_Access() **GameConfigurationTextInput { GameConfigurationTextInput_EnsureInitialized(); return &GameConfigurationTextInput_SIMULATOR_PORT }

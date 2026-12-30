@@ -47,7 +47,7 @@ type FeaturedResourceRelativeRelationshipFactory struct {
     BasicArrayListUtil *BasicArrayListUtil
 }
 
-var FeaturedResourceRelativeRelationshipFactory_INSTANCE *FeaturedResourceRelativeRelationshipFactory = NewFeaturedResourceRelativeRelationshipFactory()
+var FeaturedResourceRelativeRelationshipFactory_INSTANCE *FeaturedResourceRelativeRelationshipFactory 
 
 func (this *FeaturedResourceRelativeRelationshipFactory) initFields() {
     this.BasicArrayListUtil = BasicArrayListUtil_GetInstance()
@@ -55,20 +55,29 @@ func (this *FeaturedResourceRelativeRelationshipFactory) initFields() {
 
 
 func NewFeaturedResourceRelativeRelationshipFactory() *FeaturedResourceRelativeRelationshipFactory {
-    this := &FeaturedResourceRelativeRelationshipFactory{}
-    this.FeaturedResourceFactory = *NewFeaturedResourceFactory()
+javaObject := new(FeaturedResourceRelativeRelationshipFactory)
+ return JavaInit_NewFeaturedResourceRelativeRelationshipFactory(javaObject, javaObject) }
+func JavaInit_NewFeaturedResourceRelativeRelationshipFactory(this *FeaturedResourceRelativeRelationshipFactory, javaSelf any) *FeaturedResourceRelativeRelationshipFactory {
+FeaturedResourceRelativeRelationshipFactory_EnsureInitialized()
+
+    
+    JavaInit_NewFeaturedResourceFactory(&this.FeaturedResourceFactory, javaSelf)
     this.initFields()
     return this
 }
 
 
 func FeaturedResourceRelativeRelationshipFactory_GetInstance() *FeaturedResourceRelativeRelationshipFactory {
-        return FeaturedResourceRelativeRelationshipFactory_INSTANCE
+FeaturedResourceRelativeRelationshipFactory_EnsureInitialized()
+
+        return (*FeaturedResourceRelativeRelationshipFactory_INSTANCE_Access())
 }
 
 
 // throws Exception
 func (this *FeaturedResourceRelativeRelationshipFactory) GetRelativeRelationshipList(resource string, layer IAllBinaryLayer) IBasicArrayList {
+layer = JavaDesktopDynamic(layer)
+
         var featureReleaseList IBasicArrayList = this.GetList(); _ = featureReleaseList
         var size int = this.GetList().Size(); _ = size
         for index := int(0); index < size; index++ {
@@ -80,12 +89,16 @@ func (this *FeaturedResourceRelativeRelationshipFactory) GetRelativeRelationship
                 }
             }
         }
-        panic(errors.New(fmt.Sprint(fmt.Sprint(NewStringMaker().Append("Not available for current feature selection or Resource: ").Append(resource)))))
+        panic(errors.New(JavaDesktopString(JavaDesktopString(NewStringMaker().Append("Not available for current feature selection or Resource: ").Append(resource)))))
 }
 
 
 // throws Exception
 func (this *FeaturedResourceRelativeRelationshipFactory) Duplicate(list IBasicArrayList, layer IAllBinaryLayer) IBasicArrayList {
+list = JavaDesktopDynamic(list)
+
+layer = JavaDesktopDynamic(layer)
+
         var pointFactory *PointFactory = PointFactory_GetInstance(); _ = pointFactory
         var newList IBasicArrayList = NewBasicArrayListD(); _ = newList
         var size int = list.Size(); _ = size
@@ -96,3 +109,11 @@ func (this *FeaturedResourceRelativeRelationshipFactory) Duplicate(list IBasicAr
         return newList
 }
 
+
+var FeaturedResourceRelativeRelationshipFactory_classInit JavaClassInit
+func FeaturedResourceRelativeRelationshipFactory_EnsureInitialized() {
+FeaturedResourceRelativeRelationshipFactory_classInit.Ensure(func() {
+FeaturedResourceRelativeRelationshipFactory_INSTANCE = NewFeaturedResourceRelativeRelationshipFactory()
+})
+}
+func FeaturedResourceRelativeRelationshipFactory_INSTANCE_Access() **FeaturedResourceRelativeRelationshipFactory { FeaturedResourceRelativeRelationshipFactory_EnsureInitialized(); return &FeaturedResourceRelativeRelationshipFactory_INSTANCE }

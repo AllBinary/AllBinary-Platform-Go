@@ -57,7 +57,10 @@ func (this *GameFeatureItemCommandListener) initFields() {
 
 
 func NewGameFeatureItemCommandListener(gameOptionsForm *GameOptionsForm) *GameFeatureItemCommandListener {
-    this := &GameFeatureItemCommandListener{}
+javaObject := new(GameFeatureItemCommandListener)
+ return JavaInit_NewGameFeatureItemCommandListener(javaObject, javaObject, gameOptionsForm) }
+func JavaInit_NewGameFeatureItemCommandListener(this *GameFeatureItemCommandListener, javaSelf any, gameOptionsForm *GameOptionsForm) *GameFeatureItemCommandListener {
+    
     this.initFields()
         this.GameOptionsForm = gameOptionsForm
     return this
@@ -65,6 +68,10 @@ func NewGameFeatureItemCommandListener(gameOptionsForm *GameOptionsForm) *GameFe
 
 
 func (this *GameFeatureItemCommandListener) CommandAction(command ICommand, item ILcduiItem) {
+command = JavaDesktopDynamic(command)
+
+item = JavaDesktopDynamic(item)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -75,7 +82,7 @@ func (this *GameFeatureItemCommandListener) CommandAction(command ICommand, item
                 }
             }()
             var itemLabel string = item.GetLabel(); _ = itemLabel
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(CommonLabels_GetInstance().ITEM_LABEL).Append(itemLabel)), this, MidletStrings_GetInstance().COMMAND_ACTION)
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(CommonLabels_GetInstance().ITEM_LABEL).Append(itemLabel)), this, MidletStrings_GetInstance().COMMAND_ACTION)
             if func() bool { _, ok := any(item).(*GameConfigurationGauge); return ok }() {
                 GameConfigurationUtil_GetInstance().Change(this.GameOptionsForm, func() *GameConfigurationGauge { value := any(item); if value == nil { var zero *GameConfigurationGauge; return zero }; return value.(*GameConfigurationGauge) }())
             }
@@ -84,4 +91,3 @@ func (this *GameFeatureItemCommandListener) CommandAction(command ICommand, item
             return
         }
 }
-

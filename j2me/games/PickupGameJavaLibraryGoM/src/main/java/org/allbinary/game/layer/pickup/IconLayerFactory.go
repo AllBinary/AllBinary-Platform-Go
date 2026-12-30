@@ -47,13 +47,17 @@ type IconLayerFactory struct {
 
 
 func NewIconLayerFactory() *IconLayerFactory {
-    this := &IconLayerFactory{}
+javaObject := new(IconLayerFactory)
+ return JavaInit_NewIconLayerFactory(javaObject, javaObject) }
+func JavaInit_NewIconLayerFactory(this *IconLayerFactory, javaSelf any) *IconLayerFactory {
+    
     return this
 }
 
 
 // throws Exception
 func IconLayerFactory_GetInstance(animationInterface IAnimation, width int, height int) *IconLayer {
+animationInterface = JavaDesktopDynamic(animationInterface)
+
         return NewIconLayer(animationInterface, width, height)
 }
-

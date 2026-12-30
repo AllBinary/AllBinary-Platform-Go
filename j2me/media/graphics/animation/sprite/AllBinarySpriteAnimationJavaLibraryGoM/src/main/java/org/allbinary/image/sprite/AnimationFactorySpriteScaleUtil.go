@@ -50,7 +50,7 @@ type AnimationFactorySpriteScaleUtil struct {
     OpenGLESImageExclusionUtil *OpenGLESImageExclusionUtil
 }
 
-var AnimationFactorySpriteScaleUtil_Instance *AnimationFactorySpriteScaleUtil = NewAnimationFactorySpriteScaleUtil()
+var AnimationFactorySpriteScaleUtil_Instance *AnimationFactorySpriteScaleUtil 
 
 func (this *AnimationFactorySpriteScaleUtil) initFields() {
     this.ImageCache = ImageCacheFactory_GetInstance()
@@ -61,19 +61,28 @@ func (this *AnimationFactorySpriteScaleUtil) initFields() {
 }
 
 func NewAnimationFactorySpriteScaleUtil() *AnimationFactorySpriteScaleUtil {
-    this := &AnimationFactorySpriteScaleUtil{}
+javaObject := new(AnimationFactorySpriteScaleUtil)
+ return JavaInit_NewAnimationFactorySpriteScaleUtil(javaObject, javaObject) }
+func JavaInit_NewAnimationFactorySpriteScaleUtil(this *AnimationFactorySpriteScaleUtil, javaSelf any) *AnimationFactorySpriteScaleUtil {
+AnimationFactorySpriteScaleUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func AnimationFactorySpriteScaleUtil_GetInstance() *AnimationFactorySpriteScaleUtil {
-        return AnimationFactorySpriteScaleUtil_Instance
+AnimationFactorySpriteScaleUtil_EnsureInitialized()
+
+        return (*AnimationFactorySpriteScaleUtil_Instance_Access())
 }
 
 
 // throws Exception
 func (this *AnimationFactorySpriteScaleUtil) CreateImage(image IImage, width int, height int, scaleWidth int, scaleHeight int) ISprite {
+image = JavaDesktopDynamic(image)
+
         var spriteFactory *SpriteFactory = SpriteFactory_GetInstance(); _ = spriteFactory
         var sprite ISprite; _ = sprite
         var scaledImage IImage; _ = scaledImage
@@ -110,3 +119,10 @@ func (this *AnimationFactorySpriteScaleUtil) CreateImage(image IImage, width int
         return sprite
 }
 
+var AnimationFactorySpriteScaleUtil_classInit JavaClassInit
+func AnimationFactorySpriteScaleUtil_EnsureInitialized() {
+AnimationFactorySpriteScaleUtil_classInit.Ensure(func() {
+AnimationFactorySpriteScaleUtil_Instance = NewAnimationFactorySpriteScaleUtil()
+})
+}
+func AnimationFactorySpriteScaleUtil_Instance_Access() **AnimationFactorySpriteScaleUtil { AnimationFactorySpriteScaleUtil_EnsureInitialized(); return &AnimationFactorySpriteScaleUtil_Instance }

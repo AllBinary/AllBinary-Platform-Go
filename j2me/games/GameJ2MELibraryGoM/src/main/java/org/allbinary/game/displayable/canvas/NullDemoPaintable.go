@@ -47,10 +47,15 @@ type NullDemoPaintable struct {
 
 // Implements DemoPaintableInterface
 
-var NullDemoPaintable_NULL_DEMO_PAINTABLE *NullDemoPaintable = NewNullDemoPaintable()
+var NullDemoPaintable_NULL_DEMO_PAINTABLE *NullDemoPaintable 
 
 func NewNullDemoPaintable() *NullDemoPaintable {
-    this := &NullDemoPaintable{}
+javaObject := new(NullDemoPaintable)
+ return JavaInit_NewNullDemoPaintable(javaObject, javaObject) }
+func JavaInit_NewNullDemoPaintable(this *NullDemoPaintable, javaSelf any) *NullDemoPaintable {
+NullDemoPaintable_EnsureInitialized()
+
+    
     return this
 }
 
@@ -58,3 +63,10 @@ func NewNullDemoPaintable() *NullDemoPaintable {
 func (this *NullDemoPaintable) ShowGamePaintable() {
 }
 
+var NullDemoPaintable_classInit JavaClassInit
+func NullDemoPaintable_EnsureInitialized() {
+NullDemoPaintable_classInit.Ensure(func() {
+NullDemoPaintable_NULL_DEMO_PAINTABLE = NewNullDemoPaintable()
+})
+}
+func NullDemoPaintable_NULL_DEMO_PAINTABLE_Access() **NullDemoPaintable { NullDemoPaintable_EnsureInitialized(); return &NullDemoPaintable_NULL_DEMO_PAINTABLE }

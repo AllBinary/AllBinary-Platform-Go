@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type Capital struct {
+javaDesktopSelf any
+
     Value int
 }
 
@@ -65,7 +67,12 @@ func (this *Capital) initFields() {
 
 
 func NewCapital() *Capital {
-    this := &Capital{}
+javaObject := new(Capital)
+ return JavaInit_NewCapital(javaObject, javaObject) }
+func JavaInit_NewCapital(this *Capital, javaSelf any) *Capital {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
     return this
 }
@@ -85,3 +92,5 @@ func (this *Capital) AddMoney(points int) {
         this.Value += points
 }
 
+func (this *Capital) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *Capital) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

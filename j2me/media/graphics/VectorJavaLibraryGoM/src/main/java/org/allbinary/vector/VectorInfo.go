@@ -59,7 +59,10 @@ func (this *VectorInfo) initFields() {
 
 
 func NewVectorInfo(width int, height int, points [][]int, totalFrames int) *VectorInfo {
-    this := &VectorInfo{}
+javaObject := new(VectorInfo)
+ return JavaInit_NewVectorInfo(javaObject, javaObject, width, height, points, totalFrames) }
+func JavaInit_NewVectorInfo(this *VectorInfo, javaSelf any, width int, height int, points [][]int, totalFrames int) *VectorInfo {
+    
     this.initFields()
         this.Width = width
         this.Height = height
@@ -107,4 +110,3 @@ func (this *VectorInfo) GetTotalFrames() int {
 func (this *VectorInfo) SetTotalFrames(totalFrames int) {
         this.TotalFrames = totalFrames
 }
-

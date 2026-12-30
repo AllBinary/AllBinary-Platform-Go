@@ -47,33 +47,48 @@ type SecondaryThreadPool struct {
     ThreadPool
 }
 
-var SecondaryThreadPool_Instance IThreadPool = NewSecondaryThreadPool("Secondary", 1, ThreadPool_NORMAL_PRIORITY)
+var SecondaryThreadPool_Instance IThreadPool 
 
 
 func SecondaryThreadPool_GetInstance() IThreadPool {
-        return SecondaryThreadPool_Instance
+SecondaryThreadPool_EnsureInitialized()
+
+        return (*SecondaryThreadPool_Instance_Access())
 }
 
 
 func NewSecondaryThreadPool(poolName string, numThreads int, priority int) *SecondaryThreadPool {
-    this := &SecondaryThreadPool{}
-        this.ThreadPool = *NewThreadPool(poolName, numThreads, priority)
+javaObject := new(SecondaryThreadPool)
+ return JavaInit_NewSecondaryThreadPool(javaObject, javaObject, poolName, numThreads, priority) }
+func JavaInit_NewSecondaryThreadPool(this *SecondaryThreadPool, javaSelf any, poolName string, numThreads int, priority int) *SecondaryThreadPool {
+SecondaryThreadPool_EnsureInitialized()
+
+    
+        JavaInit_NewThreadPool(&this.ThreadPool, javaSelf, poolName, numThreads, priority)
     return this
 }
 
 
 func (this *SecondaryThreadPool) RunTask(task Runnable) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(StringUtil_GetInstance().ToString(task)).Appendlong(time.Now().UnixMilli())), this, this.ThreadPoolStrings.ADD_TASK)
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(StringUtil_GetInstance().ToString(task)).Appendlong(time.Now().UnixMilli())), this, this.ThreadPoolStrings.ADD_TASK)
         this.ThreadPool.RunTask(task)
 }
 
 
 func (this *SecondaryThreadPool) StartTask(task Runnable) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.ThreadPoolStrings.START_TASK).Append(StringUtil_GetInstance().ToString(task)).Appendlong(time.Now().UnixMilli())), this, this.CommonStrings.RUN)
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.ThreadPoolStrings.START_TASK).Append(StringUtil_GetInstance().ToString(task)).Appendlong(time.Now().UnixMilli())), this, this.CommonStrings.RUN)
 }
 
 
 func (this *SecondaryThreadPool) CompletedTask(task Runnable) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.ThreadPoolStrings.COMPLETE_TASK).Append(StringUtil_GetInstance().ToString(task)).Appendlong(time.Now().UnixMilli())), this, this.CommonStrings.RUN)
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.ThreadPoolStrings.COMPLETE_TASK).Append(StringUtil_GetInstance().ToString(task)).Appendlong(time.Now().UnixMilli())), this, this.CommonStrings.RUN)
 }
 
+
+var SecondaryThreadPool_classInit JavaClassInit
+func SecondaryThreadPool_EnsureInitialized() {
+SecondaryThreadPool_classInit.Ensure(func() {
+SecondaryThreadPool_Instance = NewSecondaryThreadPool("Secondary", 1, (*ThreadPool_NORMAL_PRIORITY_Access()))
+})
+}
+func SecondaryThreadPool_Instance_Access() *IThreadPool { SecondaryThreadPool_EnsureInitialized(); return &SecondaryThreadPool_Instance }

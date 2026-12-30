@@ -51,13 +51,20 @@ type KeyPressesAIFactory struct {
 
 
 func NewKeyPressesAIFactory() *KeyPressesAIFactory {
-    this := &KeyPressesAIFactory{}
+javaObject := new(KeyPressesAIFactory)
+ return JavaInit_NewKeyPressesAIFactory(javaObject, javaObject) }
+func JavaInit_NewKeyPressesAIFactory(this *KeyPressesAIFactory, javaSelf any) *KeyPressesAIFactory {
+    
     return this
 }
 
 
 // throws Exception
 func (this *KeyPressesAIFactory) GetInstance(hashtable *ABHashtable[any, any], ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) ArtificialIntelligenceInterface {
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
         var isSingleKeyProcessing bool = InputFeatureFactory_GetInstance().IsSingleKeyProcessing(); _ = isSingleKeyProcessing
         if isSingleKeyProcessing {
             return NewKeyPressesAI(hashtable, ownerLayerInterface, gameInput)
@@ -66,4 +73,3 @@ func (this *KeyPressesAIFactory) GetInstance(hashtable *ABHashtable[any, any], o
         }
     panic("unreachable")
 }
-

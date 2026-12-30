@@ -47,4 +47,3 @@ type DestroyableInterface interface {
     IsDestroyed() bool
 }
 
-

@@ -47,16 +47,23 @@ type NullIntermissionEnableListener struct {
 
 // Implements IntermissionEnableListenerInterface
 
-var NullIntermissionEnableListener_SINGLETON IntermissionEnableListenerInterface = NewNullIntermissionEnableListener()
+var NullIntermissionEnableListener_SINGLETON IntermissionEnableListenerInterface 
 
 
 func NullIntermissionEnableListener_GetInstance() IntermissionEnableListenerInterface {
-        return NullIntermissionEnableListener_SINGLETON
+NullIntermissionEnableListener_EnsureInitialized()
+
+        return (*NullIntermissionEnableListener_SINGLETON_Access())
 }
 
 
 func NewNullIntermissionEnableListener() *NullIntermissionEnableListener {
-    this := &NullIntermissionEnableListener{}
+javaObject := new(NullIntermissionEnableListener)
+ return JavaInit_NewNullIntermissionEnableListener(javaObject, javaObject) }
+func JavaInit_NewNullIntermissionEnableListener(this *NullIntermissionEnableListener, javaSelf any) *NullIntermissionEnableListener {
+NullIntermissionEnableListener_EnsureInitialized()
+
+    
     return this
 }
 
@@ -64,3 +71,10 @@ func NewNullIntermissionEnableListener() *NullIntermissionEnableListener {
 func (this *NullIntermissionEnableListener) NotifyIntermission(enable bool) {
 }
 
+var NullIntermissionEnableListener_classInit JavaClassInit
+func NullIntermissionEnableListener_EnsureInitialized() {
+NullIntermissionEnableListener_classInit.Ensure(func() {
+NullIntermissionEnableListener_SINGLETON = NewNullIntermissionEnableListener()
+})
+}
+func NullIntermissionEnableListener_SINGLETON_Access() *IntermissionEnableListenerInterface { NullIntermissionEnableListener_EnsureInitialized(); return &NullIntermissionEnableListener_SINGLETON }

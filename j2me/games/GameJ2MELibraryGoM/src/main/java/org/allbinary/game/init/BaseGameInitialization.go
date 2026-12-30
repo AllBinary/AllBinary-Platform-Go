@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BaseGameInitialization struct {
+javaDesktopSelf any
+
     ResourceInitializationArray []IResourceInitialization
     Portion int
     Initialized bool
@@ -76,7 +78,7 @@ func (this *BaseGameInitialization) BaseGameInitialization_() *BaseGameInitializ
     return this
 }
 
-var BaseGameInitialization_NULL_BASE_GAME_INITIALIZATION IBaseGameInitialization = NewBaseGameInitialization(make([]IResourceInitialization, 0), 0)
+var BaseGameInitialization_NULL_BASE_GAME_INITIALIZATION IBaseGameInitialization 
 
 func (this *BaseGameInitialization) initFields() {
     
@@ -92,7 +94,14 @@ func (this *BaseGameInitialization) initFields() {
 
 
 func NewBaseGameInitialization(resourceInitializationArray []IResourceInitialization, portion int) *BaseGameInitialization {
-    this := &BaseGameInitialization{}
+javaObject := new(BaseGameInitialization)
+ return JavaInit_NewBaseGameInitialization(javaObject, javaObject, resourceInitializationArray, portion) }
+func JavaInit_NewBaseGameInitialization(this *BaseGameInitialization, javaSelf any, resourceInitializationArray []IResourceInitialization, portion int) *BaseGameInitialization {
+this.javaDesktopSelf = javaSelf
+
+BaseGameInitialization_EnsureInitialized()
+
+    
     this.initFields()
         this.ResourceInitializationArray = resourceInitializationArray
         this.Portion = portion
@@ -107,6 +116,8 @@ func (this *BaseGameInitialization) InitKey(portion int) {
 
 // throws Exception
 func (this *BaseGameInitialization) InitKeyMapping(abeClientInformation AbeClientInformationInterface, portion int) {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
         if ChangedGameFeatureListener_GetInstance().IsChangedFeature(InputFeatureFactory_GetInstance().INPUT_MAPPING) {
             PlatformInputMappingFactory_GetInstance().GetPersistentInputMappingInstance().Init(abeClientInformation)
             ProgressCanvasFactory_GetInstance().AddNormalPortion(50, "Game Keys")
@@ -117,6 +128,10 @@ func (this *BaseGameInitialization) InitKeyMapping(abeClientInformation AbeClien
 
 // throws Exception
 func (this *BaseGameInitialization) Init(abeClientInformation AbeClientInformationInterface, commandListener CommandListener, level int) {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+commandListener = JavaDesktopDynamic(commandListener)
+
         var resourceLoadingLevelFactory *ResourceLoadingLevelFactory = ResourceLoadingLevelFactory_GetInstance(); _ = resourceLoadingLevelFactory
         if !this.IsInitialized() && (level == resourceLoadingLevelFactory.LOAD_ALL.GetLevel() || level == resourceLoadingLevelFactory.LOAD_EARLY.GetLevel()) {
             var localPortion int = 40; _ = localPortion
@@ -124,7 +139,7 @@ func (this *BaseGameInitialization) Init(abeClientInformation AbeClientInformati
                 localPortion = 8
             }
             this.SetInitialized(true)
-            this.InitKey(this.GetPortion())
+            JavaDesktopDynamic[IBaseGameInitialization](this).InitKey(this.GetPortion())
             this.InitKeyMapping(abeClientInformation, this.GetPortion())
             GameKeyEventFactory_GetInstance().Init()
             var progressCanvas IProgressCanvas = ProgressCanvasFactory_GetInstance(); _ = progressCanvas
@@ -207,3 +222,13 @@ func (this *BaseGameInitialization) IsInitialized() bool {
         return this.Initialized
 }
 
+var BaseGameInitialization_classInit JavaClassInit
+func BaseGameInitialization_EnsureInitialized() {
+BaseGameInitialization_classInit.Ensure(func() {
+BaseGameInitialization_NULL_BASE_GAME_INITIALIZATION = NewBaseGameInitialization(make([]IResourceInitialization, 0), 0)
+})
+}
+func BaseGameInitialization_NULL_BASE_GAME_INITIALIZATION_Access() *IBaseGameInitialization { BaseGameInitialization_EnsureInitialized(); return &BaseGameInitialization_NULL_BASE_GAME_INITIALIZATION }
+
+func (this *BaseGameInitialization) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BaseGameInitialization) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

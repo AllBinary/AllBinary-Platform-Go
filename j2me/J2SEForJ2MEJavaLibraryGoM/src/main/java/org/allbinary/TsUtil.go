@@ -46,16 +46,23 @@ var _ = unicode.IsDigit
 type TsUtil struct {
 }
 
-var TsUtil_Instance *TsUtil = NewTsUtil()
+var TsUtil_Instance *TsUtil 
 
 func NewTsUtil() *TsUtil {
-    this := &TsUtil{}
+javaObject := new(TsUtil)
+ return JavaInit_NewTsUtil(javaObject, javaObject) }
+func JavaInit_NewTsUtil(this *TsUtil, javaSelf any) *TsUtil {
+TsUtil_EnsureInitialized()
+
+    
     return this
 }
 
 
 func TsUtil_GetInstance() *TsUtil {
-        return TsUtil_Instance
+TsUtil_EnsureInitialized()
+
+        return (*TsUtil_Instance_Access())
 }
 
 
@@ -129,6 +136,8 @@ func (this *TsUtil) GetByteArray(string_ string) []int8 {
 
 
 func (this *TsUtil) IsItemListener(owner IDisplayable) bool {
+owner = JavaDesktopDynamic(owner)
+
         if func() bool { _, ok := any(owner).(IForm); return ok }() {
             return true
         } else {
@@ -142,3 +151,11 @@ func (this *TsUtil) Gc() {
         runtime.GC()
 }
 
+
+var TsUtil_classInit JavaClassInit
+func TsUtil_EnsureInitialized() {
+TsUtil_classInit.Ensure(func() {
+TsUtil_Instance = NewTsUtil()
+})
+}
+func TsUtil_Instance_Access() **TsUtil { TsUtil_EnsureInitialized(); return &TsUtil_Instance }

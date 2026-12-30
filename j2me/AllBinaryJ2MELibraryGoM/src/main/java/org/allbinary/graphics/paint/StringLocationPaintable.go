@@ -54,8 +54,11 @@ func (this *StringLocationPaintable) initFields() {
 
 
 func NewStringLocationPaintable(value string) *StringLocationPaintable {
-    this := &StringLocationPaintable{}
-    this.LocationPaintable = *NewLocationPaintable()
+javaObject := new(StringLocationPaintable)
+ return JavaInit_NewStringLocationPaintable(javaObject, javaObject, value) }
+func JavaInit_NewStringLocationPaintable(this *StringLocationPaintable, javaSelf any, value string) *StringLocationPaintable {
+    
+    JavaInit_NewLocationPaintable(&this.LocationPaintable, javaSelf)
     this.initFields()
         this.Value = value
     return this
@@ -63,6 +66,8 @@ func NewStringLocationPaintable(value string) *StringLocationPaintable {
 
 
 func (this *StringLocationPaintable) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         graphics.DrawString(this.Value, x, y, 0)
 }
 

@@ -56,7 +56,7 @@ type AngleFactory struct {
     FrameUtil *FrameUtil
 }
 
-var AngleFactory_Instance *AngleFactory = NewAngleFactory()
+var AngleFactory_Instance *AngleFactory 
 
 func (this *AngleFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -74,12 +74,19 @@ func (this *AngleFactory) initFields() {
 
 
 func AngleFactory_GetInstance() *AngleFactory {
-        return AngleFactory_Instance
+AngleFactory_EnsureInitialized()
+
+        return (*AngleFactory_Instance_Access())
 }
 
 
 func NewAngleFactory() *AngleFactory {
-    this := &AngleFactory{}
+javaObject := new(AngleFactory)
+ return JavaInit_NewAngleFactory(javaObject, javaObject) }
+func JavaInit_NewAngleFactory(this *AngleFactory, javaSelf any) *AngleFactory {
+AngleFactory_EnsureInitialized()
+
+    
     this.initFields()
         var commonPhoneStrings *CommonPhoneStrings = CommonPhoneStrings_GetInstance(); _ = commonPhoneStrings
         var total int16 = int16(len(this.AngleArray)); _ = total
@@ -133,11 +140,21 @@ func (this *AngleFactory) GetGeneralDirection() IAngle {
 
 
 func AngleFactory_Main(args []string) {
+AngleFactory_EnsureInitialized()
+
         var stringMaker *StringMaker = NewStringMaker(); _ = stringMaker
         var angleFactory *AngleFactory = AngleFactory_GetInstance(); _ = angleFactory
         for index := int(0); index < 360; index++ {
             stringMaker.Appendint(index).Append(CommonSeps_GetInstance().FORWARD_SLASH).Appendshort(angleFactory.GetClosestDirection(index).GetValue()).Append(CommonSeps_GetInstance().NEW_LINE)
         }
-        LogUtil_GetInstance().PutF(fmt.Sprint(stringMaker), "main", "main")
+        LogUtil_GetInstance().PutF(JavaDesktopString(stringMaker), "main", "main")
 }
 
+
+var AngleFactory_classInit JavaClassInit
+func AngleFactory_EnsureInitialized() {
+AngleFactory_classInit.Ensure(func() {
+AngleFactory_Instance = NewAngleFactory()
+})
+}
+func AngleFactory_Instance_Access() **AngleFactory { AngleFactory_EnsureInitialized(); return &AngleFactory_Instance }

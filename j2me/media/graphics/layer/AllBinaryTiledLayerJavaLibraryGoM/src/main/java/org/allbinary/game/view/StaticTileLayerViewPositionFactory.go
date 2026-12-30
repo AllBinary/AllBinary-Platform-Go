@@ -49,7 +49,10 @@ type StaticTileLayerViewPositionFactory struct {
 
 
 func NewStaticTileLayerViewPositionFactory() *StaticTileLayerViewPositionFactory {
-    this := &StaticTileLayerViewPositionFactory{}
+javaObject := new(StaticTileLayerViewPositionFactory)
+ return JavaInit_NewStaticTileLayerViewPositionFactory(javaObject, javaObject) }
+func JavaInit_NewStaticTileLayerViewPositionFactory(this *StaticTileLayerViewPositionFactory, javaSelf any) *StaticTileLayerViewPositionFactory {
+    
     return this
 }
 
@@ -58,4 +61,3 @@ func NewStaticTileLayerViewPositionFactory() *StaticTileLayerViewPositionFactory
 func (this *StaticTileLayerViewPositionFactory) GetInstance() IViewPositionBase {
         return NewStaticTileLayerIntoPositionViewPosition()
 }
-

@@ -51,7 +51,7 @@ type RaceTrackAdjacentDropCellPositionGenerator struct {
     GeographicMapDirectionUtil *GeographicMapDirectionUtil
 }
 
-var RaceTrackAdjacentDropCellPositionGenerator_SINGLETON *RaceTrackAdjacentDropCellPositionGenerator = NewRaceTrackAdjacentDropCellPositionGenerator()
+var RaceTrackAdjacentDropCellPositionGenerator_SINGLETON *RaceTrackAdjacentDropCellPositionGenerator 
 
 func (this *RaceTrackAdjacentDropCellPositionGenerator) initFields() {
     this.LayerCoveringCellPositionsUtil = LayerCoveringCellPositionsUtil_GetInstance()
@@ -63,13 +63,20 @@ func (this *RaceTrackAdjacentDropCellPositionGenerator) initFields() {
 
 
 func RaceTrackAdjacentDropCellPositionGenerator_GetInstance() DropCellPositionGeneratorInterface {
-        return RaceTrackAdjacentDropCellPositionGenerator_SINGLETON
+RaceTrackAdjacentDropCellPositionGenerator_EnsureInitialized()
+
+        return (*RaceTrackAdjacentDropCellPositionGenerator_SINGLETON_Access())
 }
 
 
 func NewRaceTrackAdjacentDropCellPositionGenerator() *RaceTrackAdjacentDropCellPositionGenerator {
-    this := &RaceTrackAdjacentDropCellPositionGenerator{}
-    this.RaceTrackDropCellPositionGenerator = *NewRaceTrackDropCellPositionGenerator()
+javaObject := new(RaceTrackAdjacentDropCellPositionGenerator)
+ return JavaInit_NewRaceTrackAdjacentDropCellPositionGenerator(javaObject, javaObject) }
+func JavaInit_NewRaceTrackAdjacentDropCellPositionGenerator(this *RaceTrackAdjacentDropCellPositionGenerator, javaSelf any) *RaceTrackAdjacentDropCellPositionGenerator {
+RaceTrackAdjacentDropCellPositionGenerator_EnsureInitialized()
+
+    
+    JavaInit_NewRaceTrackDropCellPositionGenerator(&this.RaceTrackDropCellPositionGenerator, javaSelf)
     this.initFields()
     return this
 }
@@ -77,7 +84,7 @@ func NewRaceTrackAdjacentDropCellPositionGenerator() *RaceTrackAdjacentDropCellP
 
 // throws Exception
 func (this *RaceTrackAdjacentDropCellPositionGenerator) GetFirstNonRoadAdjacentCellPosition(column int, row int) IGeographicMapCellPosition {
-        var nonRoadGeographicMapCellPosition IGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION; _ = nonRoadGeographicMapCellPosition
+        var nonRoadGeographicMapCellPosition IGeographicMapCellPosition = (*SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION_Access()); _ = nonRoadGeographicMapCellPosition
         var geographicMapCellPositionFactory IBasicGeographicMapCellPositionFactory = this.RaceTrackGeographicMap.GetGeographicMapCellPositionFactory(); _ = geographicMapCellPositionFactory
         this.SurroundingCellPositions[0] = geographicMapCellPositionFactory.GetAt(column, row - 1)
         this.SurroundingCellPositions[1] = geographicMapCellPositionFactory.GetAt(column, row + 1)
@@ -101,13 +108,19 @@ func (this *RaceTrackAdjacentDropCellPositionGenerator) GetFirstNonRoadAdjacentC
 
 // throws Exception
 func (this *RaceTrackAdjacentDropCellPositionGenerator) Update(allBinaryGameLayerManager IAllBinaryGameLayerManager, geographicMapInterface IBasicGeographicMap) {
-        this.Hashtable.Put(AllBinaryGameLayerManager_ID, allBinaryGameLayerManager)
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
+        this.Hashtable.Put((*AllBinaryGameLayerManager_ID_Access()), allBinaryGameLayerManager)
         this.RaceTrackDropCellPositionGenerator.Update(allBinaryGameLayerManager, geographicMapInterface)
 }
 
 
 // throws Exception
 func (this *RaceTrackAdjacentDropCellPositionGenerator) Drop(allBinaryLayerManager IAllBinaryLayerManager, index int) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
         var geographicMapCellPosition IGeographicMapCellPosition = func() IGeographicMapCellPosition { value := any(this.List.Get(index)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }(); _ = geographicMapCellPosition
         var randomGeographicMapCellPosition IGeographicMapCellPosition = this.GetFirstNonRoadAdjacentCellPosition(geographicMapCellPosition.GetColumn(), geographicMapCellPosition.GetRow()); _ = randomGeographicMapCellPosition
         if randomGeographicMapCellPosition == nil {
@@ -144,3 +157,10 @@ func (this *RaceTrackAdjacentDropCellPositionGenerator) Drop(allBinaryLayerManag
         }
 }
 
+var RaceTrackAdjacentDropCellPositionGenerator_classInit JavaClassInit
+func RaceTrackAdjacentDropCellPositionGenerator_EnsureInitialized() {
+RaceTrackAdjacentDropCellPositionGenerator_classInit.Ensure(func() {
+RaceTrackAdjacentDropCellPositionGenerator_SINGLETON = NewRaceTrackAdjacentDropCellPositionGenerator()
+})
+}
+func RaceTrackAdjacentDropCellPositionGenerator_SINGLETON_Access() **RaceTrackAdjacentDropCellPositionGenerator { RaceTrackAdjacentDropCellPositionGenerator_EnsureInitialized(); return &RaceTrackAdjacentDropCellPositionGenerator_SINGLETON }

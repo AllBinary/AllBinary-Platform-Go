@@ -45,10 +45,22 @@ var _ = unicode.IsDigit
 type NullAudioFormat struct {
 }
 
-var NullAudioFormat_NULL_AUDIO_FORMAT *AudioFormat = NewAudioFormat(AudioFormat_Encoding.PCM_UNSIGNED, 0.0, 0, 0, 0, 0.0, false)
+var NullAudioFormat_NULL_AUDIO_FORMAT *AudioFormat 
 
 func NewNullAudioFormat() *NullAudioFormat {
-    this := &NullAudioFormat{}
+javaObject := new(NullAudioFormat)
+ return JavaInit_NewNullAudioFormat(javaObject, javaObject) }
+func JavaInit_NewNullAudioFormat(this *NullAudioFormat, javaSelf any) *NullAudioFormat {
+NullAudioFormat_EnsureInitialized()
+
+    
     return this
 }
 
+var NullAudioFormat_classInit JavaClassInit
+func NullAudioFormat_EnsureInitialized() {
+NullAudioFormat_classInit.Ensure(func() {
+NullAudioFormat_NULL_AUDIO_FORMAT = NewAudioFormat(AudioFormat_Encoding.PCM_UNSIGNED, 0.0, 0, 0, 0, 0.0, false)
+})
+}
+func NullAudioFormat_NULL_AUDIO_FORMAT_Access() **AudioFormat { NullAudioFormat_EnsureInitialized(); return &NullAudioFormat_NULL_AUDIO_FORMAT }

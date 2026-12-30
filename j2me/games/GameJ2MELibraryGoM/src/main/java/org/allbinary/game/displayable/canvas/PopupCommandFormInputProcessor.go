@@ -49,8 +49,23 @@ type PopupCommandFormInputProcessor struct {
 
 
 func NewPopupCommandFormInputProcessor(gameKeyEventList IBasicArrayList, playerInputId int, gameCanvas IMyCanvas, form IScrollSelectionForm, popupMenuInputProcessor *PopupMenuInputProcessor) *PopupCommandFormInputProcessor {
-    this := &PopupCommandFormInputProcessor{}
-        this.CommandFormInputProcessor = *NewCommandFormInputProcessor(gameKeyEventList, playerInputId, gameCanvas, form)
+gameKeyEventList = JavaDesktopDynamic(gameKeyEventList)
+
+gameCanvas = JavaDesktopDynamic(gameCanvas)
+
+form = JavaDesktopDynamic(form)
+
+javaObject := new(PopupCommandFormInputProcessor)
+ return JavaInit_NewPopupCommandFormInputProcessor(javaObject, javaObject, gameKeyEventList, playerInputId, gameCanvas, form, popupMenuInputProcessor) }
+func JavaInit_NewPopupCommandFormInputProcessor(this *PopupCommandFormInputProcessor, javaSelf any, gameKeyEventList IBasicArrayList, playerInputId int, gameCanvas IMyCanvas, form IScrollSelectionForm, popupMenuInputProcessor *PopupMenuInputProcessor) *PopupCommandFormInputProcessor {
+gameKeyEventList = JavaDesktopDynamic(gameKeyEventList)
+
+gameCanvas = JavaDesktopDynamic(gameCanvas)
+
+form = JavaDesktopDynamic(form)
+
+    
+        JavaInit_NewCommandFormInputProcessor(&this.CommandFormInputProcessor, javaSelf, gameKeyEventList, playerInputId, gameCanvas, form)
     return this
 }
 
@@ -65,4 +80,3 @@ func (this *PopupCommandFormInputProcessor) ProcessInput(key int) int {
 func (this *PopupCommandFormInputProcessor) ProcessMotionInput(motionGestureEvent *MotionGestureEvent) {
         this.CommandFormInputProcessor.ProcessMotionInput(motionGestureEvent)
 }
-

@@ -55,7 +55,10 @@ func (this *BaseAnimationInterfaceFactoryInterfaceComposite) initFields() {
 
 
 func NewBaseAnimationInterfaceFactoryInterfaceComposite(basicAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface) *BaseAnimationInterfaceFactoryInterfaceComposite {
-    this := &BaseAnimationInterfaceFactoryInterfaceComposite{}
+javaObject := new(BaseAnimationInterfaceFactoryInterfaceComposite)
+ return JavaInit_NewBaseAnimationInterfaceFactoryInterfaceComposite(javaObject, javaObject, basicAnimationInterfaceFactoryInterfaceArray) }
+func JavaInit_NewBaseAnimationInterfaceFactoryInterfaceComposite(this *BaseAnimationInterfaceFactoryInterfaceComposite, javaSelf any, basicAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface) *BaseAnimationInterfaceFactoryInterfaceComposite {
+    
     this.initFields()
         this.BasicAnimationInterfaceFactoryInterfaceArray = basicAnimationInterfaceFactoryInterfaceArray
     return this

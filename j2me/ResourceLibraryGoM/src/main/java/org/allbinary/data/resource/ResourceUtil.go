@@ -47,8 +47,8 @@ type ResourceUtil struct {
     LogUtil *LogUtil
 }
 
-var ResourceUtil_ClassLoader any = NullUtil_GetInstance().NULL_OBJECT
-var ResourceUtil_Instance *ResourceUtil = NewResourceUtil()
+var ResourceUtil_ClassLoader any 
+var ResourceUtil_Instance *ResourceUtil 
 
 func (this *ResourceUtil) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -56,12 +56,19 @@ func (this *ResourceUtil) initFields() {
 
 
 func ResourceUtil_GetInstance() *ResourceUtil {
-        return ResourceUtil_Instance
+ResourceUtil_EnsureInitialized()
+
+        return (*ResourceUtil_Instance_Access())
 }
 
 
 func NewResourceUtil() *ResourceUtil {
-    this := &ResourceUtil{}
+javaObject := new(ResourceUtil)
+ return JavaInit_NewResourceUtil(javaObject, javaObject) }
+func JavaInit_NewResourceUtil(this *ResourceUtil, javaSelf any) *ResourceUtil {
+ResourceUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -73,8 +80,8 @@ func (this *ResourceUtil) SetLoadingPaths(path string, ext string) {
 
 
 func (this *ResourceUtil) SetClassLoader(classLoader *ClassLoader) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Resource Loader: ").Append(Java_ClassName(reflect.TypeOf(classLoader)))), this, "setClassLoader")
-        ResourceUtil_ClassLoader = classLoader
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("Resource Loader: ").Append(Java_ClassName(reflect.TypeOf(classLoader)))), this, "setClassLoader")
+        (*ResourceUtil_ClassLoader_Access()) = classLoader
 }
 
 
@@ -84,7 +91,7 @@ func (this *ResourceUtil) GetResourceAsStream(resource string) IInputStream {
         if inputStream == nil {
             inputStream = this.GetResourceAsStreamAtStart(resource, 1)
             if inputStream == nil {
-                panic(errors.New(fmt.Sprint(fmt.Sprint(NewStringMaker().Append("Unable to obtain: ").Append(resource)))))
+                panic(errors.New(JavaDesktopString(JavaDesktopString(NewStringMaker().Append("Unable to obtain: ").Append(resource)))))
             }
         }
         return inputStream
@@ -100,7 +107,7 @@ func (this *ResourceUtil) GetResourceAsStreamAtStart(resource string, startIndex
         if inputStream != nil {
             return inputStream
         }
-        var classLoader *ClassLoader = func() *ClassLoader { value := any(ResourceUtil_ClassLoader); if value == nil { var zero *ClassLoader; return zero }; return value.(*ClassLoader) }(); _ = classLoader
+        var classLoader *ClassLoader = func() *ClassLoader { value := any((*ResourceUtil_ClassLoader_Access())); if value == nil { var zero *ClassLoader; return zero }; return value.(*ClassLoader) }(); _ = classLoader
         inputStream = classLoader.GetResourceAsStream(resourcePath)
         if inputStream != nil {
             return inputStream
@@ -116,3 +123,12 @@ func (this *ResourceUtil) GetResourceAsStreamAtStart(resource string, startIndex
 func (this *ResourceUtil) AddResource(resource string, value int) {
 }
 
+var ResourceUtil_classInit JavaClassInit
+func ResourceUtil_EnsureInitialized() {
+ResourceUtil_classInit.Ensure(func() {
+ResourceUtil_ClassLoader = NullUtil_GetInstance().NULL_OBJECT
+ResourceUtil_Instance = NewResourceUtil()
+})
+}
+func ResourceUtil_ClassLoader_Access() *any { ResourceUtil_EnsureInitialized(); return &ResourceUtil_ClassLoader }
+func ResourceUtil_Instance_Access() **ResourceUtil { ResourceUtil_EnsureInitialized(); return &ResourceUtil_Instance }

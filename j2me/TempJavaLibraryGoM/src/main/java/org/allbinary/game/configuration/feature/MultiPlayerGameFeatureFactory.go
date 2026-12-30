@@ -31,16 +31,23 @@ var _ = unicode.IsDigit
 type MultiPlayerGameFeatureFactory struct {
 }
 
-var MultiPlayerGameFeatureFactory_Instance *MultiPlayerGameFeatureFactory = NewMultiPlayerGameFeatureFactory()
+var MultiPlayerGameFeatureFactory_Instance *MultiPlayerGameFeatureFactory 
 
 
 func MultiPlayerGameFeatureFactory_GetInstance() *MultiPlayerGameFeatureFactory {
-        return MultiPlayerGameFeatureFactory_Instance
+MultiPlayerGameFeatureFactory_EnsureInitialized()
+
+        return (*MultiPlayerGameFeatureFactory_Instance_Access())
 }
 
 
 func NewMultiPlayerGameFeatureFactory() *MultiPlayerGameFeatureFactory {
-    this := &MultiPlayerGameFeatureFactory{}
+javaObject := new(MultiPlayerGameFeatureFactory)
+ return JavaInit_NewMultiPlayerGameFeatureFactory(javaObject, javaObject) }
+func JavaInit_NewMultiPlayerGameFeatureFactory(this *MultiPlayerGameFeatureFactory, javaSelf any) *MultiPlayerGameFeatureFactory {
+MultiPlayerGameFeatureFactory_EnsureInitialized()
+
+    
     return this
 }
 
@@ -48,3 +55,11 @@ func NewMultiPlayerGameFeatureFactory() *MultiPlayerGameFeatureFactory {
 func (this *MultiPlayerGameFeatureFactory) AddCommands(anyType any) {
 }
 
+
+var MultiPlayerGameFeatureFactory_classInit JavaClassInit
+func MultiPlayerGameFeatureFactory_EnsureInitialized() {
+MultiPlayerGameFeatureFactory_classInit.Ensure(func() {
+MultiPlayerGameFeatureFactory_Instance = NewMultiPlayerGameFeatureFactory()
+})
+}
+func MultiPlayerGameFeatureFactory_Instance_Access() **MultiPlayerGameFeatureFactory { MultiPlayerGameFeatureFactory_EnsureInitialized(); return &MultiPlayerGameFeatureFactory_Instance }

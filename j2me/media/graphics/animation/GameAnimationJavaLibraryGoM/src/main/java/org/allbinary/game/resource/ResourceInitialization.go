@@ -45,6 +45,8 @@ var _ = unicode.IsDigit
 type ResourceInitialization_Init = Init
 
 type ResourceInitialization struct {
+javaDesktopSelf any
+
     ResourceInitialization_Init
 }
 
@@ -60,8 +62,15 @@ func (this *ResourceInitialization) ResourceInitialization_() *ResourceInitializ
 
 
 func NewResourceInitialization() *ResourceInitialization {
-    this := &ResourceInitialization{}
+javaObject := new(ResourceInitialization)
+ return JavaInit_NewResourceInitialization(javaObject, javaObject) }
+func JavaInit_NewResourceInitialization(this *ResourceInitialization, javaSelf any) *ResourceInitialization {
+this.javaDesktopSelf = javaSelf
+
+    
     this.ResourceInitialization_Init = *NewInit()
     return this
 }
 
+func (this *ResourceInitialization) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ResourceInitialization) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -29,6 +29,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type V struct {
+javaDesktopSelf any
+
 }
 
 // The Java class V has subclasses so its variables are this interface
@@ -43,7 +45,12 @@ func (this *V) V_() *V {
 
 
 func NewV() *V {
-    this := &V{}
+javaObject := new(V)
+ return JavaInit_NewV(javaObject, javaObject) }
+func JavaInit_NewV(this *V, javaSelf any) *V {
+this.javaDesktopSelf = javaSelf
+
+    
     return this
 }
 
@@ -52,3 +59,6 @@ func (this *V) GetId() int {
         return 0
 }
 
+
+func (this *V) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *V) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

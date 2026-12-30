@@ -53,7 +53,7 @@ type RaceTrackRandomDropCellPositionGenerator struct {
     CellHeight int
 }
 
-var RaceTrackRandomDropCellPositionGenerator_SINGLETON *RaceTrackRandomDropCellPositionGenerator = NewRaceTrackRandomDropCellPositionGenerator()
+var RaceTrackRandomDropCellPositionGenerator_SINGLETON *RaceTrackRandomDropCellPositionGenerator 
 
 func (this *RaceTrackRandomDropCellPositionGenerator) initFields() {
     this.MyRandomFactory = MyRandomFactory_GetInstance()
@@ -67,13 +67,20 @@ func (this *RaceTrackRandomDropCellPositionGenerator) initFields() {
 
 
 func RaceTrackRandomDropCellPositionGenerator_GetInstance() *RaceTrackRandomDropCellPositionGenerator {
-        return RaceTrackRandomDropCellPositionGenerator_SINGLETON
+RaceTrackRandomDropCellPositionGenerator_EnsureInitialized()
+
+        return (*RaceTrackRandomDropCellPositionGenerator_SINGLETON_Access())
 }
 
 
 func NewRaceTrackRandomDropCellPositionGenerator() *RaceTrackRandomDropCellPositionGenerator {
-    this := &RaceTrackRandomDropCellPositionGenerator{}
-    this.RaceTrackDropCellPositionGenerator = *NewRaceTrackDropCellPositionGenerator()
+javaObject := new(RaceTrackRandomDropCellPositionGenerator)
+ return JavaInit_NewRaceTrackRandomDropCellPositionGenerator(javaObject, javaObject) }
+func JavaInit_NewRaceTrackRandomDropCellPositionGenerator(this *RaceTrackRandomDropCellPositionGenerator, javaSelf any) *RaceTrackRandomDropCellPositionGenerator {
+RaceTrackRandomDropCellPositionGenerator_EnsureInitialized()
+
+    
+    JavaInit_NewRaceTrackDropCellPositionGenerator(&this.RaceTrackDropCellPositionGenerator, javaSelf)
     this.initFields()
     return this
 }
@@ -81,6 +88,10 @@ func NewRaceTrackRandomDropCellPositionGenerator() *RaceTrackRandomDropCellPosit
 
 // throws Exception
 func (this *RaceTrackRandomDropCellPositionGenerator) Update(allBinaryGameLayerManager IAllBinaryGameLayerManager, geographicMapInterface IBasicGeographicMap) {
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
         this.RaceTrackDropCellPositionGenerator.Update(allBinaryGameLayerManager, geographicMapInterface)
         var tiledLayer IAllBinaryTiledLayer = geographicMapInterface.GetAllBinaryTiledLayer(); _ = tiledLayer
         this.CellWidth = tiledLayer.GetCellWidth() / this.CellsPerRowOrColumn
@@ -90,6 +101,8 @@ func (this *RaceTrackRandomDropCellPositionGenerator) Update(allBinaryGameLayerM
 
 // throws Exception
 func (this *RaceTrackRandomDropCellPositionGenerator) Drop(allBinaryLayerManager IAllBinaryLayerManager, index int) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
         var geographicMapCellPosition IGeographicMapCellPosition = func() IGeographicMapCellPosition { value := any(this.List.Get(index)); if value == nil { var zero IGeographicMapCellPosition; return zero }; return value.(IGeographicMapCellPosition) }(); _ = geographicMapCellPosition
         var point IGPoint = geographicMapCellPosition.GetPoint(); _ = point
         var randomCell int = this.MyRandomFactory.GetAbsoluteNextInt(this.TotalCells); _ = randomCell
@@ -104,3 +117,10 @@ func (this *RaceTrackRandomDropCellPositionGenerator) Drop(allBinaryLayerManager
         allBinaryLayerManager.Append(pickupLayer)
 }
 
+var RaceTrackRandomDropCellPositionGenerator_classInit JavaClassInit
+func RaceTrackRandomDropCellPositionGenerator_EnsureInitialized() {
+RaceTrackRandomDropCellPositionGenerator_classInit.Ensure(func() {
+RaceTrackRandomDropCellPositionGenerator_SINGLETON = NewRaceTrackRandomDropCellPositionGenerator()
+})
+}
+func RaceTrackRandomDropCellPositionGenerator_SINGLETON_Access() **RaceTrackRandomDropCellPositionGenerator { RaceTrackRandomDropCellPositionGenerator_EnsureInitialized(); return &RaceTrackRandomDropCellPositionGenerator_SINGLETON }

@@ -47,7 +47,7 @@ type GameConfigurationSingleton struct {
     Hashtable *ABHashtable[any, any]
 }
 
-var GameConfigurationSingleton_SINGLETON *GameConfigurationSingleton = NewGameConfigurationSingleton()
+var GameConfigurationSingleton_SINGLETON *GameConfigurationSingleton 
 
 func (this *GameConfigurationSingleton) initFields() {
     
@@ -56,12 +56,19 @@ func (this *GameConfigurationSingleton) initFields() {
 
 
 func GameConfigurationSingleton_GetInstance() *GameConfigurationSingleton {
-        return GameConfigurationSingleton_SINGLETON
+GameConfigurationSingleton_EnsureInitialized()
+
+        return (*GameConfigurationSingleton_SINGLETON_Access())
 }
 
 
 func NewGameConfigurationSingleton() *GameConfigurationSingleton {
-    this := &GameConfigurationSingleton{}
+javaObject := new(GameConfigurationSingleton)
+ return JavaInit_NewGameConfigurationSingleton(javaObject, javaObject) }
+func JavaInit_NewGameConfigurationSingleton(this *GameConfigurationSingleton, javaSelf any) *GameConfigurationSingleton {
+GameConfigurationSingleton_EnsureInitialized()
+
+    
     this.initFields()
         this.List = NewBasicArrayListD()
         this.Hashtable = StdUtil_GetInstance().CreateHashtable()
@@ -80,6 +87,8 @@ func (this *GameConfigurationSingleton) GetOptionsBasicArrayList() IBasicArrayLi
 
 
 func (this *GameConfigurationSingleton) Add(gameConfiguration IGameConfiguration) {
+gameConfiguration = JavaDesktopDynamic(gameConfiguration)
+
         this.List.Add(gameConfiguration)
 }
 
@@ -88,3 +97,11 @@ func (this *GameConfigurationSingleton) GetHashtable() *ABHashtable[any, any] {
         return this.Hashtable
 }
 
+
+var GameConfigurationSingleton_classInit JavaClassInit
+func GameConfigurationSingleton_EnsureInitialized() {
+GameConfigurationSingleton_classInit.Ensure(func() {
+GameConfigurationSingleton_SINGLETON = NewGameConfigurationSingleton()
+})
+}
+func GameConfigurationSingleton_SINGLETON_Access() **GameConfigurationSingleton { GameConfigurationSingleton_EnsureInitialized(); return &GameConfigurationSingleton_SINGLETON }

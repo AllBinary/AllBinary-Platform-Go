@@ -55,14 +55,19 @@ func (this *HighScoresHelper2) initFields() {
 }
 
 func NewHighScoresHelper2() *HighScoresHelper2 {
-    this := &HighScoresHelper2{}
-    this.HighScoresHelperBase = *NewHighScoresHelperBase()
+javaObject := new(HighScoresHelper2)
+ return JavaInit_NewHighScoresHelper2(javaObject, javaObject) }
+func JavaInit_NewHighScoresHelper2(this *HighScoresHelper2, javaSelf any) *HighScoresHelper2 {
+    
+    JavaInit_NewHighScoresHelperBase(&this.HighScoresHelperBase, javaSelf)
     this.initFields()
     return this
 }
 
 
 func (this *HighScoresHelper2) SetSelectedHighScores(selectedHighScores IHighScores) {
+selectedHighScores = JavaDesktopDynamic(selectedHighScores)
+
         this.SelectedHighScores = selectedHighScores
 }
 
@@ -93,4 +98,3 @@ func (this *HighScoresHelper2) SelectHighScores() {
         }
         this.SetSelectedHighScores(highScores)
 }
-

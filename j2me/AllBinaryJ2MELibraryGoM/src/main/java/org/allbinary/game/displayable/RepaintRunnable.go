@@ -54,8 +54,15 @@ func (this *RepaintRunnable) initFields() {
 
 
 func NewRepaintRunnable(canvas ICanvas) *RepaintRunnable {
-    this := &RepaintRunnable{}
-    this.ARunnable = *NewARunnable()
+canvas = JavaDesktopDynamic(canvas)
+
+javaObject := new(RepaintRunnable)
+ return JavaInit_NewRepaintRunnable(javaObject, javaObject, canvas) }
+func JavaInit_NewRepaintRunnable(this *RepaintRunnable, javaSelf any, canvas ICanvas) *RepaintRunnable {
+canvas = JavaDesktopDynamic(canvas)
+
+    
+    JavaInit_NewARunnable(&this.ARunnable, javaSelf)
     this.initFields()
         this.Canvas = canvas
     return this

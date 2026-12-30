@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type CurrentlyPressedTouchButtonSingleton struct {
+javaDesktopSelf any
+
     List IBasicArrayList
 }
 
@@ -61,7 +63,7 @@ func (this *CurrentlyPressedTouchButtonSingleton) CurrentlyPressedTouchButtonSin
     return this
 }
 
-var CurrentlyPressedTouchButtonSingleton_Instance ICurrentlyPressedTouchButtonSingleton = NewCurrentlyPressedTouchButtonSingleton()
+var CurrentlyPressedTouchButtonSingleton_Instance ICurrentlyPressedTouchButtonSingleton 
 
 func (this *CurrentlyPressedTouchButtonSingleton) initFields() {
     this.List = NewBasicArrayListD()
@@ -69,12 +71,21 @@ func (this *CurrentlyPressedTouchButtonSingleton) initFields() {
 
 
 func CurrentlyPressedTouchButtonSingleton_GetInstance() ICurrentlyPressedTouchButtonSingleton {
-        return CurrentlyPressedTouchButtonSingleton_Instance
+CurrentlyPressedTouchButtonSingleton_EnsureInitialized()
+
+        return (*CurrentlyPressedTouchButtonSingleton_Instance_Access())
 }
 
 
 func NewCurrentlyPressedTouchButtonSingleton() *CurrentlyPressedTouchButtonSingleton {
-    this := &CurrentlyPressedTouchButtonSingleton{}
+javaObject := new(CurrentlyPressedTouchButtonSingleton)
+ return JavaInit_NewCurrentlyPressedTouchButtonSingleton(javaObject, javaObject) }
+func JavaInit_NewCurrentlyPressedTouchButtonSingleton(this *CurrentlyPressedTouchButtonSingleton, javaSelf any) *CurrentlyPressedTouchButtonSingleton {
+this.javaDesktopSelf = javaSelf
+
+CurrentlyPressedTouchButtonSingleton_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -109,3 +120,14 @@ func (this *CurrentlyPressedTouchButtonSingleton) Add(touchButtonInput *TouchBut
         this.List.Add(touchButtonInput)
 }
 
+
+var CurrentlyPressedTouchButtonSingleton_classInit JavaClassInit
+func CurrentlyPressedTouchButtonSingleton_EnsureInitialized() {
+CurrentlyPressedTouchButtonSingleton_classInit.Ensure(func() {
+CurrentlyPressedTouchButtonSingleton_Instance = NewCurrentlyPressedTouchButtonSingleton()
+})
+}
+func CurrentlyPressedTouchButtonSingleton_Instance_Access() *ICurrentlyPressedTouchButtonSingleton { CurrentlyPressedTouchButtonSingleton_EnsureInitialized(); return &CurrentlyPressedTouchButtonSingleton_Instance }
+
+func (this *CurrentlyPressedTouchButtonSingleton) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *CurrentlyPressedTouchButtonSingleton) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

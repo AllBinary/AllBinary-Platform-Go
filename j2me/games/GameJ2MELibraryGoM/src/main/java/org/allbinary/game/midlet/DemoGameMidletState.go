@@ -48,7 +48,9 @@ type DemoGameMidletState struct {
 
 
 func NewDemoGameMidletState() *DemoGameMidletState {
-    this := &DemoGameMidletState{}
+javaObject := new(DemoGameMidletState)
+ return JavaInit_NewDemoGameMidletState(javaObject, javaObject) }
+func JavaInit_NewDemoGameMidletState(this *DemoGameMidletState, javaSelf any) *DemoGameMidletState {
+    
     return this
 }
-

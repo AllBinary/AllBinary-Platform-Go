@@ -48,4 +48,3 @@ type GameNotificationHudCompositeInterface interface {
     GetGameNotificationHud() IGameNotificationHud
 }
 
-

@@ -50,13 +50,32 @@ type FullTouchButton struct {
 
 // throws Exception
 func FullTouchButton_CreateButton(touchButtonInput *TouchButtonInput, touchButtonResource ITouchButtonResource, rawRectangle *Rectangle, cellPosition ICellPosition, xBorder int, yBorder int) *FullTouchButton {
+touchButtonResource = JavaDesktopDynamic(touchButtonResource)
+
+cellPosition = JavaDesktopDynamic(cellPosition)
+
         return NewFullTouchButton(touchButtonInput, FeaturedAnimationInterfaceFactoryInterfaceFactory_GetInstance().Get(touchButtonResource.TouchButtonResource_().RESOURCE).GetInstance(0), FeaturedAnimationInterfaceFactoryInterfaceFactory_GetInstance().Get(touchButtonResource.TouchButtonResource_().HINT).GetInstance(0), rawRectangle, cellPosition, xBorder, yBorder)
 }
 
 
 func NewFullTouchButton(touchButtonInput *TouchButtonInput, animationInterface IAnimation, hintAnimationInterface IAnimation, rawRectangle *Rectangle, cellPosition ICellPosition, xBorder int, yBorder int) *FullTouchButton {
-    this := &FullTouchButton{}
-        this.TouchButton = *NewTouchButton(touchButtonInput, animationInterface, hintAnimationInterface, rawRectangle, cellPosition, xBorder, yBorder)
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+hintAnimationInterface = JavaDesktopDynamic(hintAnimationInterface)
+
+cellPosition = JavaDesktopDynamic(cellPosition)
+
+javaObject := new(FullTouchButton)
+ return JavaInit_NewFullTouchButton(javaObject, javaObject, touchButtonInput, animationInterface, hintAnimationInterface, rawRectangle, cellPosition, xBorder, yBorder) }
+func JavaInit_NewFullTouchButton(this *FullTouchButton, javaSelf any, touchButtonInput *TouchButtonInput, animationInterface IAnimation, hintAnimationInterface IAnimation, rawRectangle *Rectangle, cellPosition ICellPosition, xBorder int, yBorder int) *FullTouchButton {
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+hintAnimationInterface = JavaDesktopDynamic(hintAnimationInterface)
+
+cellPosition = JavaDesktopDynamic(cellPosition)
+
+    
+        JavaInit_NewTouchButton(&this.TouchButton, javaSelf, touchButtonInput, animationInterface, hintAnimationInterface, rawRectangle, cellPosition, xBorder, yBorder)
     return this
 }
 

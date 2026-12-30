@@ -52,8 +52,15 @@ func (this *BasicHighScoresFactory) initFields() {
 
 
 func NewBasicHighScoresFactory(abeClientInformation AbeClientInformationInterface, softwareInformation *SoftwareInformation) *BasicHighScoresFactory {
-    this := &BasicHighScoresFactory{}
-    this.HighScoresBase = *NewHighScoresBase()
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+javaObject := new(BasicHighScoresFactory)
+ return JavaInit_NewBasicHighScoresFactory(javaObject, javaObject, abeClientInformation, softwareInformation) }
+func JavaInit_NewBasicHighScoresFactory(this *BasicHighScoresFactory, javaSelf any, abeClientInformation AbeClientInformationInterface, softwareInformation *SoftwareInformation) *BasicHighScoresFactory {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+    
+    JavaInit_NewHighScoresBase(&this.HighScoresBase, javaSelf)
     this.initFields()
         this.AbeClientInformation = abeClientInformation
     return this
@@ -61,12 +68,16 @@ func NewBasicHighScoresFactory(abeClientInformation AbeClientInformationInterfac
 
 
 func (this *BasicHighScoresFactory) FetchHighScores(gameInfo *GameInfo, highScoresResultsListener HighScoresResultsListener) {
+highScoresResultsListener = JavaDesktopDynamic(highScoresResultsListener)
+
         this.LogUtil.PutF("Getting Local HighScores", this, this.FETCH)
         this.FetchHighScoresPreload(gameInfo, highScoresResultsListener, true)
 }
 
 
 func (this *BasicHighScoresFactory) FetchHighScoresPreload(gameInfo *GameInfo, highScoresResultsListener HighScoresResultsListener, preload bool) {
+highScoresResultsListener = JavaDesktopDynamic(highScoresResultsListener)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -95,4 +106,3 @@ func BasicHighScoresFactory_Loaded(index2 int) bool {
         }
         return false
 }
-

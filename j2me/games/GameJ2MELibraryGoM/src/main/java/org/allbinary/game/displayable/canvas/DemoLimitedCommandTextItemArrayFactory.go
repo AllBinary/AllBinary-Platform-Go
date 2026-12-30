@@ -46,21 +46,28 @@ type DemoLimitedCommandTextItemArrayFactory struct {
     CommandTextItemArrayFactory *CommandTextItemArrayFactory
 }
 
-var DemoLimitedCommandTextItemArrayFactory_Instance *DemoLimitedCommandTextItemArrayFactory = NewDemoLimitedCommandTextItemArrayFactory()
+var DemoLimitedCommandTextItemArrayFactory_Instance *DemoLimitedCommandTextItemArrayFactory 
 
 func (this *DemoLimitedCommandTextItemArrayFactory) initFields() {
     this.CommandTextItemArrayFactory = NewCommandTextItemArrayFactory(NewLimitCommandsVisitor())
 }
 
 func NewDemoLimitedCommandTextItemArrayFactory() *DemoLimitedCommandTextItemArrayFactory {
-    this := &DemoLimitedCommandTextItemArrayFactory{}
+javaObject := new(DemoLimitedCommandTextItemArrayFactory)
+ return JavaInit_NewDemoLimitedCommandTextItemArrayFactory(javaObject, javaObject) }
+func JavaInit_NewDemoLimitedCommandTextItemArrayFactory(this *DemoLimitedCommandTextItemArrayFactory, javaSelf any) *DemoLimitedCommandTextItemArrayFactory {
+DemoLimitedCommandTextItemArrayFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func DemoLimitedCommandTextItemArrayFactory_GetInstance() *DemoLimitedCommandTextItemArrayFactory {
-        return DemoLimitedCommandTextItemArrayFactory_Instance
+DemoLimitedCommandTextItemArrayFactory_EnsureInitialized()
+
+        return (*DemoLimitedCommandTextItemArrayFactory_Instance_Access())
 }
 
 
@@ -68,3 +75,10 @@ func (this *DemoLimitedCommandTextItemArrayFactory) GetCommandTextItemArrayFacto
         return this.CommandTextItemArrayFactory
 }
 
+var DemoLimitedCommandTextItemArrayFactory_classInit JavaClassInit
+func DemoLimitedCommandTextItemArrayFactory_EnsureInitialized() {
+DemoLimitedCommandTextItemArrayFactory_classInit.Ensure(func() {
+DemoLimitedCommandTextItemArrayFactory_Instance = NewDemoLimitedCommandTextItemArrayFactory()
+})
+}
+func DemoLimitedCommandTextItemArrayFactory_Instance_Access() **DemoLimitedCommandTextItemArrayFactory { DemoLimitedCommandTextItemArrayFactory_EnsureInitialized(); return &DemoLimitedCommandTextItemArrayFactory_Instance }

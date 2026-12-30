@@ -49,7 +49,7 @@ type CollisionTypeFactory struct {
     COLLISION *CollisionType
 }
 
-var CollisionTypeFactory_SINGLETON *CollisionTypeFactory = NewCollisionTypeFactory()
+var CollisionTypeFactory_SINGLETON *CollisionTypeFactory 
 
 func (this *CollisionTypeFactory) initFields() {
     this.NONE = NewCollisionType("None")
@@ -59,13 +59,27 @@ func (this *CollisionTypeFactory) initFields() {
 }
 
 func NewCollisionTypeFactory() *CollisionTypeFactory {
-    this := &CollisionTypeFactory{}
+javaObject := new(CollisionTypeFactory)
+ return JavaInit_NewCollisionTypeFactory(javaObject, javaObject) }
+func JavaInit_NewCollisionTypeFactory(this *CollisionTypeFactory, javaSelf any) *CollisionTypeFactory {
+CollisionTypeFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func CollisionTypeFactory_GetInstance() *CollisionTypeFactory {
-        return CollisionTypeFactory_SINGLETON
+CollisionTypeFactory_EnsureInitialized()
+
+        return (*CollisionTypeFactory_SINGLETON_Access())
 }
 
+var CollisionTypeFactory_classInit JavaClassInit
+func CollisionTypeFactory_EnsureInitialized() {
+CollisionTypeFactory_classInit.Ensure(func() {
+CollisionTypeFactory_SINGLETON = NewCollisionTypeFactory()
+})
+}
+func CollisionTypeFactory_SINGLETON_Access() **CollisionTypeFactory { CollisionTypeFactory_EnsureInitialized(); return &CollisionTypeFactory_SINGLETON }

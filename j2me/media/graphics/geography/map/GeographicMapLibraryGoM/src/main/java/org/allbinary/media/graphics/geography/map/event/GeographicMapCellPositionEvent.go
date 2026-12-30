@@ -54,8 +54,15 @@ func (this *GeographicMapCellPositionEvent) initFields() {
 
 
 func NewGeographicMapCellPositionEvent(anyType any, geographicMapCellPosition ICellPosition) *GeographicMapCellPositionEvent {
-    this := &GeographicMapCellPositionEvent{}
-        this.AllBinaryEventObject = *NewAllBinaryEventObject(anyType)
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
+javaObject := new(GeographicMapCellPositionEvent)
+ return JavaInit_NewGeographicMapCellPositionEvent(javaObject, javaObject, anyType, geographicMapCellPosition) }
+func JavaInit_NewGeographicMapCellPositionEvent(this *GeographicMapCellPositionEvent, javaSelf any, anyType any, geographicMapCellPosition ICellPosition) *GeographicMapCellPositionEvent {
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
+    
+        JavaInit_NewAllBinaryEventObject(&this.AllBinaryEventObject, javaSelf, anyType)
         this.initFields()
         this.GeographicMapCellPosition = geographicMapCellPosition
     return this
@@ -68,6 +75,8 @@ func (this *GeographicMapCellPositionEvent) Init(anyType any) {
 
 
 func (this *GeographicMapCellPositionEvent) SetGeographicMapCellPosition(geographicMapCellPosition IGeographicMapCellPosition) {
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
         this.GeographicMapCellPosition = geographicMapCellPosition
 }
 
@@ -82,10 +91,9 @@ func (this *GeographicMapCellPositionEvent) ToString() string {
         stringBuffer.Append("CellPositionEvent: ")
         stringBuffer.Append("\nGeographicMapCellPosition: ")
         stringBuffer.Append(StringUtil_GetInstance().ToString(this.GetGeographicMapCellPosition()))
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *GeographicMapCellPositionEvent) String() string {
     return this.ToString()
 }
-

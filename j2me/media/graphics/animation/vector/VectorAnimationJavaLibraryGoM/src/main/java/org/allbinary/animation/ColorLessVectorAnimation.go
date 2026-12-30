@@ -49,13 +49,21 @@ type ColorLessVectorAnimation struct {
 
 
 func NewColorLessVectorAnimation(currentPoints [][][]int, animationBehavior IAnimationBehavior) *ColorLessVectorAnimation {
-    this := &ColorLessVectorAnimation{}
-        this.VectorAnimation = *NewVectorAnimation(currentPoints, BasicColorFactory_GetInstance().WHITE, animationBehavior)
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(ColorLessVectorAnimation)
+ return JavaInit_NewColorLessVectorAnimation(javaObject, javaObject, currentPoints, animationBehavior) }
+func JavaInit_NewColorLessVectorAnimation(this *ColorLessVectorAnimation, javaSelf any, currentPoints [][][]int, animationBehavior IAnimationBehavior) *ColorLessVectorAnimation {
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewVectorAnimation(&this.VectorAnimation, javaSelf, currentPoints, BasicColorFactory_GetInstance().WHITE, animationBehavior)
     return this
 }
 
 
 func (this *ColorLessVectorAnimation) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.PaintVectors(graphics, x, y)
 }
-

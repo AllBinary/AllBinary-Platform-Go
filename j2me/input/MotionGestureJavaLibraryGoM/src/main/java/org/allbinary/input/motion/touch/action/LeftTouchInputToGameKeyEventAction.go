@@ -46,20 +46,34 @@ type LeftTouchInputToGameKeyEventAction struct {
     GameKeyCompleteMotionGestureInputEvent
 }
 
-var LeftTouchInputToGameKeyEventAction_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var LeftTouchInputToGameKeyEventAction_Instance any 
 
 
 func LeftTouchInputToGameKeyEventAction_GetInstance() IGameKeyCompleteMotionGestureInputEvent {
-        if LeftTouchInputToGameKeyEventAction_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            LeftTouchInputToGameKeyEventAction_Instance = NewLeftTouchInputToGameKeyEventAction()
+LeftTouchInputToGameKeyEventAction_EnsureInitialized()
+
+        if (*LeftTouchInputToGameKeyEventAction_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*LeftTouchInputToGameKeyEventAction_Instance_Access()) = NewLeftTouchInputToGameKeyEventAction()
         }
-        return func() IGameKeyCompleteMotionGestureInputEvent { value := any(LeftTouchInputToGameKeyEventAction_Instance); if value == nil { var zero IGameKeyCompleteMotionGestureInputEvent; return zero }; return value.(IGameKeyCompleteMotionGestureInputEvent) }()
+        return func() IGameKeyCompleteMotionGestureInputEvent { value := any((*LeftTouchInputToGameKeyEventAction_Instance_Access())); if value == nil { var zero IGameKeyCompleteMotionGestureInputEvent; return zero }; return value.(IGameKeyCompleteMotionGestureInputEvent) }()
 }
 
 
 func NewLeftTouchInputToGameKeyEventAction() *LeftTouchInputToGameKeyEventAction {
-    this := &LeftTouchInputToGameKeyEventAction{}
-        this.GameKeyCompleteMotionGestureInputEvent = *NewGameKeyCompleteMotionGestureInputEvent("Left Action", TouchMotionGestureFactory_GetInstance().LEFT, PlatformInputMappingFactory_GetInstance().GetPersistentInputMappingInstance().GetInputMapping())
+javaObject := new(LeftTouchInputToGameKeyEventAction)
+ return JavaInit_NewLeftTouchInputToGameKeyEventAction(javaObject, javaObject) }
+func JavaInit_NewLeftTouchInputToGameKeyEventAction(this *LeftTouchInputToGameKeyEventAction, javaSelf any) *LeftTouchInputToGameKeyEventAction {
+LeftTouchInputToGameKeyEventAction_EnsureInitialized()
+
+    
+        JavaInit_NewGameKeyCompleteMotionGestureInputEvent(&this.GameKeyCompleteMotionGestureInputEvent, javaSelf, "Left Action", TouchMotionGestureFactory_GetInstance().LEFT, PlatformInputMappingFactory_GetInstance().GetPersistentInputMappingInstance().GetInputMapping())
     return this
 }
 
+var LeftTouchInputToGameKeyEventAction_classInit JavaClassInit
+func LeftTouchInputToGameKeyEventAction_EnsureInitialized() {
+LeftTouchInputToGameKeyEventAction_classInit.Ensure(func() {
+LeftTouchInputToGameKeyEventAction_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func LeftTouchInputToGameKeyEventAction_Instance_Access() *any { LeftTouchInputToGameKeyEventAction_EnsureInitialized(); return &LeftTouchInputToGameKeyEventAction_Instance }

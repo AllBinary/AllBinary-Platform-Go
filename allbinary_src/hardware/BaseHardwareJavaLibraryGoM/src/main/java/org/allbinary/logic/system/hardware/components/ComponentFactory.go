@@ -58,7 +58,7 @@ type ComponentFactory struct {
     UNKNOWN IComponent
 }
 
-var ComponentFactory_Instance *ComponentFactory = NewComponentFactory()
+var ComponentFactory_Instance *ComponentFactory 
 
 func (this *ComponentFactory) initFields() {
     this.VGA = NewComponent("VGA")
@@ -77,13 +77,28 @@ func (this *ComponentFactory) initFields() {
 }
 
 func NewComponentFactory() *ComponentFactory {
-    this := &ComponentFactory{}
+javaObject := new(ComponentFactory)
+ return JavaInit_NewComponentFactory(javaObject, javaObject) }
+func JavaInit_NewComponentFactory(this *ComponentFactory, javaSelf any) *ComponentFactory {
+ComponentFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func ComponentFactory_GetInstance() *ComponentFactory {
-        return ComponentFactory_Instance
+ComponentFactory_EnsureInitialized()
+
+        return (*ComponentFactory_Instance_Access())
 }
 
+
+var ComponentFactory_classInit JavaClassInit
+func ComponentFactory_EnsureInitialized() {
+ComponentFactory_classInit.Ensure(func() {
+ComponentFactory_Instance = NewComponentFactory()
+})
+}
+func ComponentFactory_Instance_Access() **ComponentFactory { ComponentFactory_EnsureInitialized(); return &ComponentFactory_Instance }

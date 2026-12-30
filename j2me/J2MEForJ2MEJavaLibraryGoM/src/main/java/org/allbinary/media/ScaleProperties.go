@@ -50,7 +50,7 @@ type ScaleProperties struct {
     ShouldScale bool
 }
 
-var ScaleProperties_Instance *ScaleProperties = NewScaleProperties()
+var ScaleProperties_Instance *ScaleProperties 
 
 func (this *ScaleProperties) initFields() {
     this.ScaleX = 1.0
@@ -61,17 +61,30 @@ func (this *ScaleProperties) initFields() {
 }
 
 func NewScaleProperties() *ScaleProperties {
-    this := &ScaleProperties{}
+javaObject := new(ScaleProperties)
+ return JavaInit_NewScaleProperties(javaObject, javaObject) }
+func JavaInit_NewScaleProperties(this *ScaleProperties, javaSelf any) *ScaleProperties {
+ScaleProperties_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func (this *ScaleProperties) ToString() string {
-        return fmt.Sprint(NewStringMaker().Append(CommonLabels_GetInstance().COLON_SEP).Appendboolean(this.ShouldScale).Append("scaleX: ").Appendfloat(this.ScaleX).Append("scaleY: ").Appendfloat(this.ScaleY).Append("scaleWidth: ").Appendint(this.ScaleWidth).Append("scaleHeight: ").Appendint(this.ScaleHeight))
+        return JavaDesktopString(NewStringMaker().Append(CommonLabels_GetInstance().COLON_SEP).Appendboolean(this.ShouldScale).Append("scaleX: ").Appendfloat(this.ScaleX).Append("scaleY: ").Appendfloat(this.ScaleY).Append("scaleWidth: ").Appendint(this.ScaleWidth).Append("scaleHeight: ").Appendint(this.ScaleHeight))
 }
 
 func (this *ScaleProperties) String() string {
     return this.ToString()
 }
 
+
+var ScaleProperties_classInit JavaClassInit
+func ScaleProperties_EnsureInitialized() {
+ScaleProperties_classInit.Ensure(func() {
+ScaleProperties_Instance = NewScaleProperties()
+})
+}
+func ScaleProperties_Instance_Access() **ScaleProperties { ScaleProperties_EnsureInitialized(); return &ScaleProperties_Instance }

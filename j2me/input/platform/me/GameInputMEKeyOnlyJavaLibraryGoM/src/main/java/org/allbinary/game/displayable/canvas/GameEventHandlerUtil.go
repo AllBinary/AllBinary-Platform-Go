@@ -47,7 +47,10 @@ type GameEventHandlerUtil struct {
 
 
 func NewGameEventHandlerUtil() *GameEventHandlerUtil {
-    this := &GameEventHandlerUtil{}
+javaObject := new(GameEventHandlerUtil)
+ return JavaInit_NewGameEventHandlerUtil(javaObject, javaObject) }
+func JavaInit_NewGameEventHandlerUtil(this *GameEventHandlerUtil, javaSelf any) *GameEventHandlerUtil {
+    
     return this
 }
 

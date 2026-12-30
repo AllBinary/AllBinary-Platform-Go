@@ -60,8 +60,15 @@ func (this *CaptionAnimationHelper) initFields() {
 
 
 func NewCaptionAnimationHelper(captionAnimation IAnimation, captionDx int, captionDy int, dx int, dy int) *CaptionAnimationHelper {
-    this := &CaptionAnimationHelper{}
-    this.CaptionAnimationHelperBase = *NewCaptionAnimationHelperBase()
+captionAnimation = JavaDesktopDynamic(captionAnimation)
+
+javaObject := new(CaptionAnimationHelper)
+ return JavaInit_NewCaptionAnimationHelper(javaObject, javaObject, captionAnimation, captionDx, captionDy, dx, dy) }
+func JavaInit_NewCaptionAnimationHelper(this *CaptionAnimationHelper, javaSelf any, captionAnimation IAnimation, captionDx int, captionDy int, dx int, dy int) *CaptionAnimationHelper {
+captionAnimation = JavaDesktopDynamic(captionAnimation)
+
+    
+    JavaInit_NewCaptionAnimationHelperBase(&this.CaptionAnimationHelperBase, javaSelf)
     this.initFields()
         this.CaptionAnimation = NewCaptionAnimation(captionAnimation, this.TextAnimation, captionDx, captionDy, dx, dy)
     return this
@@ -94,6 +101,8 @@ func (this *CaptionAnimationHelper) Update(message string, basicColor *BasicColo
 
 
 func (this *CaptionAnimationHelper) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.Animation.PaintXY(graphics, x, y)
 }
 

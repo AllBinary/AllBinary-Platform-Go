@@ -62,13 +62,20 @@ func (this *CollidableRTSBehavior) CollidableRTSBehavior_() *CollidableRTSBehavi
 
 
 func NewCollidableRTSBehavior(collidable bool) *CollidableRTSBehavior {
-    this := &CollidableRTSBehavior{}
-        this.CollidableDestroyableDamageableBehavior = *NewCollidableDestroyableDamageableBehavior(collidable)
+javaObject := new(CollidableRTSBehavior)
+ return JavaInit_NewCollidableRTSBehavior(javaObject, javaObject, collidable) }
+func JavaInit_NewCollidableRTSBehavior(this *CollidableRTSBehavior, javaSelf any, collidable bool) *CollidableRTSBehavior {
+    
+        JavaInit_NewCollidableDestroyableDamageableBehavior(&this.CollidableDestroyableDamageableBehavior, javaSelf, collidable)
     return this
 }
 
 
 func (this *CollidableRTSBehavior) IsCollision(ownerLayer ICollidableCompositeLayer, collidableInterfaceCompositeInterface ICollidableCompositeLayer) bool {
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
+collidableInterfaceCompositeInterface = JavaDesktopDynamic(collidableInterfaceCompositeInterface)
+
         var collisionTypeFactory *CollisionTypeFactory = CollisionTypeFactory_GetInstance(); _ = collisionTypeFactory
         var collisionType *CollisionType = collidableInterfaceCompositeInterface.GetCollidableInferface().GetCollisionTypeWith(ownerLayer); _ = collisionType
         if collisionType == collisionTypeFactory.PICKUP {
@@ -87,6 +94,10 @@ func (this *CollidableRTSBehavior) IsCollision(ownerLayer ICollidableCompositeLa
 
 // throws Exception
 func (this *CollidableRTSBehavior) Collide(ownerLayer ICollidableCompositeLayer, collidableInterfaceCompositeInterface ICollidableCompositeLayer) {
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
+collidableInterfaceCompositeInterface = JavaDesktopDynamic(collidableInterfaceCompositeInterface)
+
         var collisionTypeFactory *CollisionTypeFactory = CollisionTypeFactory_GetInstance(); _ = collisionTypeFactory
         var collisionType *CollisionType = collidableInterfaceCompositeInterface.GetCollidableInferface().GetCollisionTypeWith(ownerLayer); _ = collisionType
         if collisionType == collisionTypeFactory.PICKUP {
@@ -100,5 +111,8 @@ func (this *CollidableRTSBehavior) Collide(ownerLayer ICollidableCompositeLayer,
 
 // throws Exception
 func (this *CollidableRTSBehavior) CollideNone(ownerLayer ICollidableCompositeLayer, collidableInterface ICollidableCompositeLayer) {
-}
+ownerLayer = JavaDesktopDynamic(ownerLayer)
 
+collidableInterface = JavaDesktopDynamic(collidableInterface)
+
+}

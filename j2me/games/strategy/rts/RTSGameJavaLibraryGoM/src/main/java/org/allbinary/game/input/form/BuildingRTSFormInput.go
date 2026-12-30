@@ -14,7 +14,8 @@
  */
 // Generated Code Do Not Modify
 
-package allbinary
+package ag
+// GoLazyPackageConverter: moved to the ag Go package (uses ag classes)
 
 import (
     "errors"
@@ -28,6 +29,7 @@ import (
     "strings"
     "time"
     "unicode"
+    . "org/allbinary"
 )
 
 var _ = errors.New
@@ -41,6 +43,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
+var _ = Java_Equals
 
 type BuildingRTSFormInput struct {
     RTSFormInput
@@ -93,8 +96,11 @@ func (this *BuildingRTSFormInput) initFields() {
 
 
 func NewBuildingRTSFormInput(groupInterface []*Group, isUnitProducer bool) *BuildingRTSFormInput {
-    this := &BuildingRTSFormInput{}
-        this.RTSFormInput = *NewRTSFormInput(groupInterface)
+javaObject := new(BuildingRTSFormInput)
+ return JavaInit_NewBuildingRTSFormInput(javaObject, javaObject, groupInterface, isUnitProducer) }
+func JavaInit_NewBuildingRTSFormInput(this *BuildingRTSFormInput, javaSelf any, groupInterface []*Group, isUnitProducer bool) *BuildingRTSFormInput {
+    
+        JavaInit_NewRTSFormInput(&this.RTSFormInput, javaSelf, groupInterface)
         this.initFields()
         this.IsUnitProducer = isUnitProducer
         var smallIntegerSingletonFactory *SmallIntegerSingletonFactory = SmallIntegerSingletonFactory_GetInstance(); _ = smallIntegerSingletonFactory
@@ -114,6 +120,8 @@ func NewBuildingRTSFormInput(groupInterface []*Group, isUnitProducer bool) *Buil
 
 // throws Exception
 func (this *BuildingRTSFormInput) SetAllBinaryGameLayerManager(allBinaryGameLayerManager IAllBinaryGameLayerManager) {
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
         this.RTSFormInput.SetAllBinaryGameLayerManager(allBinaryGameLayerManager)
         var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(allBinaryGameLayerManager); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
         var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
@@ -131,6 +139,14 @@ func (this *BuildingRTSFormInput) SetAllBinaryGameLayerManager(allBinaryGameLaye
 
 // throws Exception
 func (this *BuildingRTSFormInput) ProcessGameSpecific(associatedRtsLayer ICollidableDestroyableDamageableLayer, rtsPlayerLayerInterface RTSPlayerLayerInterface, layerManager IAllBinaryLayerManager, item IABCustomItem, itemIndex int) {
+rtsPlayerLayerInterface = JavaDesktopDynamic(rtsPlayerLayerInterface)
+
+associatedRtsLayer = JavaDesktopDynamic(associatedRtsLayer)
+
+layerManager = JavaDesktopDynamic(layerManager)
+
+item = JavaDesktopDynamic(item)
+
         this.RTSFormInput.Process(layerManager)
         this.BuildFromMotionInput(rtsPlayerLayerInterface, layerManager, item, itemIndex)
 }
@@ -142,6 +158,8 @@ func (this *BuildingRTSFormInput) IsPositionBlocked() bool {
 
 
 func (this *BuildingRTSFormInput) IsDemoLocked(item IABCustomItem) bool {
+item = JavaDesktopDynamic(item)
+
         var factoryItem *LayerInterfaceFactoryImageItem = func() *LayerInterfaceFactoryImageItem { value := any(item); if value == nil { var zero *LayerInterfaceFactoryImageItem; return zero }; return value.(*LayerInterfaceFactoryImageItem) }(); _ = factoryItem
         var layerInterfaceFactoryInterface DemoLockedWithCostLayerInterfaceFactoryInterface = func() DemoLockedWithCostLayerInterfaceFactoryInterface { value := any(factoryItem.GetLayerInterfaceFactoryInterface()); if value == nil { var zero DemoLockedWithCostLayerInterfaceFactoryInterface; return zero }; return value.(DemoLockedWithCostLayerInterfaceFactoryInterface) }(); _ = layerInterfaceFactoryInterface
         if LockedUtil_GetInstance().IsLocked() && layerInterfaceFactoryInterface.IsDemoLocked() {
@@ -155,6 +173,12 @@ func (this *BuildingRTSFormInput) IsDemoLocked(item IABCustomItem) bool {
 
 // throws Exception
 func (this *BuildingRTSFormInput) BuildFromMotionInput(rtsPlayerLayerInterface RTSPlayerLayerInterface, layerManager IAllBinaryLayerManager, item IABCustomItem, itemIndex int) {
+rtsPlayerLayerInterface = JavaDesktopDynamic(rtsPlayerLayerInterface)
+
+layerManager = JavaDesktopDynamic(layerManager)
+
+item = JavaDesktopDynamic(item)
+
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
         this.LogUtil.PutF(commonStrings.START, this, "buildFromMotionInput")
         if layerManager == nil {
@@ -168,7 +192,7 @@ func (this *BuildingRTSFormInput) BuildFromMotionInput(rtsPlayerLayerInterface R
             return
         }
         var geographicMapCellPosition IGeographicMapCellPosition = this.GetSelectedGeographicCellPosition(); _ = geographicMapCellPosition
-        if geographicMapCellPosition != SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION {
+        if geographicMapCellPosition != (*SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION_Access()) {
             if !this.IsPositionBlocked() {
                 var geographicMapCellType IGeographicMapCellType = geographicMapInterface.GetCellTypeAt(geographicMapCellPosition); _ = geographicMapCellType
                 var raceTrackGeographicMapCellTypeFactory IRaceTrackGeographicMapCellTypeFactory = func() IRaceTrackGeographicMapCellTypeFactory { value := any(geographicMapInterface.GetGeographicMapCellTypeFactory()); if value == nil { var zero IRaceTrackGeographicMapCellTypeFactory; return zero }; return value.(IRaceTrackGeographicMapCellTypeFactory) }(); _ = raceTrackGeographicMapCellTypeFactory
@@ -206,7 +230,13 @@ func (this *BuildingRTSFormInput) BuildFromMotionInput(rtsPlayerLayerInterface R
 
 // throws Exception
 func (this *BuildingRTSFormInput) AttemptBuild(rtsPlayerLayerInterface RTSPlayerLayerInterface, layerManager IAllBinaryLayerManager, layerInterface IRTSLayer, itemIndex int) bool {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Layer: ").Append(StringUtil_GetInstance().ToString(layerInterface))), this, "attemptBuild")
+rtsPlayerLayerInterface = JavaDesktopDynamic(rtsPlayerLayerInterface)
+
+layerManager = JavaDesktopDynamic(layerManager)
+
+layerInterface = JavaDesktopDynamic(layerInterface)
+
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("Layer: ").Append(StringUtil_GetInstance().ToString(layerInterface))), this, "attemptBuild")
         var geographicMapCellPositionArea IGeographicMapCellPositionAreaBase = layerInterface.RTSLayer_().GeographicMapCellPositionAreaBase; _ = geographicMapCellPositionArea
         var occupyList IBasicArrayList = geographicMapCellPositionArea.GetOccupyingGeographicMapCellPositionList(); _ = occupyList
         if !this.IsBuildAttemptValid(rtsPlayerLayerInterface, layerInterface) {
@@ -235,7 +265,7 @@ func (this *BuildingRTSFormInput) AttemptBuild(rtsPlayerLayerInterface RTSPlayer
         stringBuffer.Appendint(cost)
         stringBuffer.Append(" with ")
         stringBuffer.Appendint(capital.GetTotalMoney())
-        this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "attemptBuild")
+        this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, "attemptBuild")
         if cost <= capital.GetTotalMoney() {
             layerInterface.Construct(rtsPlayerLayerInterface)
             this.NewUnconstructedRTSLayerInterfaceArray[itemIndex] = CollidableDestroyableDamageableLayer_GetNullInstance()
@@ -255,6 +285,10 @@ func (this *BuildingRTSFormInput) AttemptBuild(rtsPlayerLayerInterface RTSPlayer
 
 // throws Exception
 func (this *BuildingRTSFormInput) IsBuildAttemptValid(rtsPlayerLayerInterface RTSPlayerLayerInterface, layerInterface IRTSLayer) bool {
+rtsPlayerLayerInterface = JavaDesktopDynamic(rtsPlayerLayerInterface)
+
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         var geographicMapCellPositionArea IGeographicMapCellPositionAreaBase = layerInterface.RTSLayer_().GeographicMapCellPositionAreaBase; _ = geographicMapCellPositionArea
         var occupyList IBasicArrayList = geographicMapCellPositionArea.GetOccupyingGeographicMapCellPositionList(); _ = occupyList
         if this.DropCellPositionHistory.AnyCellPositionWithDrop(occupyList) {
@@ -285,6 +319,12 @@ func (this *BuildingRTSFormInput) IsBuildAttemptValid(rtsPlayerLayerInterface RT
 
 // throws Exception
 func (this *BuildingRTSFormInput) Add(rtsPlayerLayerInterface RTSPlayerLayerInterface, layerManager IAllBinaryLayerManager, layerInterface IRTSLayer) {
+rtsPlayerLayerInterface = JavaDesktopDynamic(rtsPlayerLayerInterface)
+
+layerManager = JavaDesktopDynamic(layerManager)
+
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         var geographicMapCellPositionArea IGeographicMapCellPositionAreaBase = layerInterface.RTSLayer_().GeographicMapCellPositionAreaBase; _ = geographicMapCellPositionArea
         var occupyList IBasicArrayList = geographicMapCellPositionArea.GetOccupyingGeographicMapCellPositionList(); _ = occupyList
         this.DropCellPositionHistory.AddAll(occupyList, layerInterface)
@@ -299,6 +339,8 @@ func (this *BuildingRTSFormInput) Add(rtsPlayerLayerInterface RTSPlayerLayerInte
 
 
 func (this *BuildingRTSFormInput) IsSurroundingCellsOffMap(layerInterface IRTSLayer) bool {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         var geographicMapCellPositionArea IGeographicMapCellPositionAreaBase = layerInterface.RTSLayer_().GeographicMapCellPositionAreaBase; _ = geographicMapCellPositionArea
         var occupyList IBasicArrayList = geographicMapCellPositionArea.GetOccupyingGeographicMapCellPositionList(); _ = occupyList
         var surroundList IBasicArrayList = geographicMapCellPositionArea.GetSurroundingGeographicMapCellPositionList(); _ = surroundList
@@ -311,7 +353,7 @@ func (this *BuildingRTSFormInput) IsSurroundingCellsOffMap(layerInterface IRTSLa
         stringBuffer.Appendint(surroundSize)
         stringBuffer.Append(" surroundList: ")
         stringBuffer.Append(StringUtil_GetInstance().ToString(surroundList))
-        this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, "isSurroundingCellsOffMap")
+        this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, "isSurroundingCellsOffMap")
         var isSurroundOffMap bool = false; _ = isSurroundOffMap
         if occupySize == 1 && surroundSize != 8 {
             isSurroundOffMap = true
@@ -325,4 +367,3 @@ func (this *BuildingRTSFormInput) IsSurroundingCellsOffMap(layerInterface IRTSLa
         }
     panic("unreachable")
 }
-

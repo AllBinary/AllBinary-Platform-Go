@@ -51,7 +51,7 @@ type GameKeyEvent struct {
     OriginalKey int
 }
 
-var GameKeyEvent_NONE *GameKeyEvent = NewGameKeyEvent(NullUtil_GetInstance().NULL_OBJECT, -1, -1, -1, -1, false)
+var GameKeyEvent_NONE *GameKeyEvent 
 
 func (this *GameKeyEvent) initFields() {
     
@@ -63,13 +63,20 @@ func (this *GameKeyEvent) initFields() {
 
 
 func GameKeyEvent_CreateEvent(anyType any, sourceId int, key int) *GameKeyEvent {
+GameKeyEvent_EnsureInitialized()
+
         return NewGameKeyEvent(anyType, sourceId, 0, 0, key, false)
 }
 
 
 func NewGameKeyEvent(anyType any, sourceId int, originalKey int, gameActionKey int, key int, repeated bool) *GameKeyEvent {
-    this := &GameKeyEvent{}
-        this.AllBinaryEventObject = *NewAllBinaryEventObject(anyType)
+javaObject := new(GameKeyEvent)
+ return JavaInit_NewGameKeyEvent(javaObject, javaObject, anyType, sourceId, originalKey, gameActionKey, key, repeated) }
+func JavaInit_NewGameKeyEvent(this *GameKeyEvent, javaSelf any, anyType any, sourceId int, originalKey int, gameActionKey int, key int, repeated bool) *GameKeyEvent {
+GameKeyEvent_EnsureInitialized()
+
+    
+        JavaInit_NewAllBinaryEventObject(&this.AllBinaryEventObject, javaSelf, anyType)
         this.initFields()
         this.SourceId = sourceId
         this.SetOriginalKey(originalKey)
@@ -104,7 +111,7 @@ func (this *GameKeyEvent) ToString() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         stringBuffer.Append("\nKey: ")
         stringBuffer.Appendint(this.GetKey())
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *GameKeyEvent) String() string {
@@ -136,3 +143,11 @@ func (this *GameKeyEvent) GetSourceId() int {
         return this.SourceId
 }
 
+
+var GameKeyEvent_classInit JavaClassInit
+func GameKeyEvent_EnsureInitialized() {
+GameKeyEvent_classInit.Ensure(func() {
+GameKeyEvent_NONE = NewGameKeyEvent(NullUtil_GetInstance().NULL_OBJECT, -1, -1, -1, -1, false)
+})
+}
+func GameKeyEvent_NONE_Access() **GameKeyEvent { GameKeyEvent_EnsureInitialized(); return &GameKeyEvent_NONE }

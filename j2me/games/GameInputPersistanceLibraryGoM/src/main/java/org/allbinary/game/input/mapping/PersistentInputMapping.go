@@ -44,6 +44,8 @@ var _ = unicode.IsDigit
 
 //GameInputPersistanceLibrary
 type PersistentInputMapping struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
     CommonStrings *CommonStrings
     EnumerationUtil *EnumerationUtil
@@ -74,29 +76,38 @@ func (this *PersistentInputMapping) PersistentInputMapping_() *PersistentInputMa
     return this
 }
 
-var PersistentInputMapping_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var PersistentInputMapping_Instance any 
 
 func (this *PersistentInputMapping) initFields() {
     this.LogUtil = LogUtil_GetInstance()
     this.CommonStrings = CommonStrings_GetInstance()
     this.EnumerationUtil = EnumerationUtil_GetInstance()
     this.InputMapping = NewInputToGameKeyMapping()
-    this.InputMappingEventListenerInterface = NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENER
+    this.InputMappingEventListenerInterface = (*NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENER_Access())
     
     this.InputMappingEvent = NewInputMappingEvent(this)
 }
 
 
 func PersistentInputMapping_GetNullInstance() IPersistentInputMapping {
-        if PersistentInputMapping_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            PersistentInputMapping_Instance = NewPersistentInputMapping(GamePersistanceStrings_GetInstance().SAVED_INPUT_CONFIGURATION_RECORD_ID)
+PersistentInputMapping_EnsureInitialized()
+
+        if (*PersistentInputMapping_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*PersistentInputMapping_Instance_Access()) = NewPersistentInputMapping(GamePersistanceStrings_GetInstance().SAVED_INPUT_CONFIGURATION_RECORD_ID)
         }
-        return func() IPersistentInputMapping { value := any(PersistentInputMapping_Instance); if value == nil { var zero IPersistentInputMapping; return zero }; return value.(IPersistentInputMapping) }()
+        return func() IPersistentInputMapping { value := any((*PersistentInputMapping_Instance_Access())); if value == nil { var zero IPersistentInputMapping; return zero }; return value.(IPersistentInputMapping) }()
 }
 
 
 func NewPersistentInputMapping(name string) *PersistentInputMapping {
-    this := &PersistentInputMapping{}
+javaObject := new(PersistentInputMapping)
+ return JavaInit_NewPersistentInputMapping(javaObject, javaObject, name) }
+func JavaInit_NewPersistentInputMapping(this *PersistentInputMapping, javaSelf any, name string) *PersistentInputMapping {
+this.javaDesktopSelf = javaSelf
+
+PersistentInputMapping_EnsureInitialized()
+
+    
     this.initFields()
         this.InputPersistance = NewInputPersistance(name)
     return this
@@ -120,14 +131,18 @@ func (this *PersistentInputMapping) GetDefault() *InputToGameKeyMapping {
 
 // throws Exception
 func (this *PersistentInputMapping) SetDefault(abeClientInformation AbeClientInformationInterface) {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
         this.GetInputMapping().RemoveAll()
-        this.GetInputMapping().AddMapping(this.GetDefault())
+        this.GetInputMapping().AddMapping(JavaDesktopDynamic[IPersistentInputMapping](this).GetDefault())
         this.Save(abeClientInformation)
 }
 
 
 // throws Exception
 func (this *PersistentInputMapping) Update(abeClientInformation AbeClientInformationInterface) {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
         this.InputPersistance.DeleteAll(abeClientInformation)
         this.Save(abeClientInformation)
 }
@@ -135,6 +150,8 @@ func (this *PersistentInputMapping) Update(abeClientInformation AbeClientInforma
 
 // throws Exception
 func (this *PersistentInputMapping) Save(abeClientInformation AbeClientInformationInterface) {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
         this.InputPersistance.Save(abeClientInformation, this.GetInputMapping().GetHashtable())
         this.InputMappingEvent.SetInputToGameKeyMapping(this.GetInputMapping())
         if this.GetInputMappingEventListenerInterface() != nil {
@@ -145,6 +162,8 @@ func (this *PersistentInputMapping) Save(abeClientInformation AbeClientInformati
 
 // throws Exception
 func (this *PersistentInputMapping) Init(abeClientInformation AbeClientInformationInterface) {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
         this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.INIT)
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -184,11 +203,13 @@ func (this *PersistentInputMapping) Init(abeClientInformation AbeClientInformati
         stringBuffer.Appendint(this.GetTotalMapped())
         stringBuffer.Append(" to: ")
         stringBuffer.Appendint(totalMappedTo)
-        this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, this.CommonStrings.INIT)
+        this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, this.CommonStrings.INIT)
 }
 
 
 func (this *PersistentInputMapping) SetInputMappingEventListenerInterface(inputMappingEventListenerInterface InputMappingEventListenerInterface) {
+inputMappingEventListenerInterface = JavaDesktopDynamic(inputMappingEventListenerInterface)
+
         this.InputMappingEventListenerInterface = inputMappingEventListenerInterface
 }
 
@@ -205,12 +226,27 @@ func (this *PersistentInputMapping) GetInputMapping() *InputToGameKeyMapping {
 
 // throws Exception
 func (this *PersistentInputMapping) IsDelete(input IInput) bool {
-        panic(errors.New(fmt.Sprint(this.CommonStrings.NOT_IMPLEMENTED)))
+input = JavaDesktopDynamic(input)
+
+        panic(errors.New(JavaDesktopString(this.CommonStrings.NOT_IMPLEMENTED)))
 }
 
 
 // throws Exception
 func (this *PersistentInputMapping) IsSystemInput(input IInput) bool {
-        panic(errors.New(fmt.Sprint(this.CommonStrings.NOT_IMPLEMENTED)))
+input = JavaDesktopDynamic(input)
+
+        panic(errors.New(JavaDesktopString(this.CommonStrings.NOT_IMPLEMENTED)))
 }
 
+
+var PersistentInputMapping_classInit JavaClassInit
+func PersistentInputMapping_EnsureInitialized() {
+PersistentInputMapping_classInit.Ensure(func() {
+PersistentInputMapping_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func PersistentInputMapping_Instance_Access() *any { PersistentInputMapping_EnsureInitialized(); return &PersistentInputMapping_Instance }
+
+func (this *PersistentInputMapping) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *PersistentInputMapping) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

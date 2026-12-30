@@ -46,4 +46,3 @@ type IntermissionEnableListenerInterface interface {
     NotifyIntermission(enable bool)
 }
 
-

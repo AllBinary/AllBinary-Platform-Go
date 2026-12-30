@@ -29,6 +29,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type NullIndexedAnimation struct {
+javaDesktopSelf any
+
     IndexedAnimation
 }
 
@@ -46,8 +48,17 @@ func (this *NullIndexedAnimation) NullIndexedAnimation_() *NullIndexedAnimation 
 
 
 func NewNullIndexedAnimation(animationBehavior IAnimationBehavior) *NullIndexedAnimation {
-    this := &NullIndexedAnimation{}
-        this.IndexedAnimation = *NewIndexedAnimation(animationBehavior)
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(NullIndexedAnimation)
+ return JavaInit_NewNullIndexedAnimation(javaObject, javaObject, animationBehavior) }
+func JavaInit_NewNullIndexedAnimation(this *NullIndexedAnimation, javaSelf any, animationBehavior IAnimationBehavior) *NullIndexedAnimation {
+this.javaDesktopSelf = javaSelf
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewIndexedAnimation(&this.IndexedAnimation, javaSelf, animationBehavior)
     return this
 }
 
@@ -57,3 +68,6 @@ func (this *NullIndexedAnimation) GetAnimationSize() int {
         return 0
 }
 
+
+func (this *NullIndexedAnimation) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *NullIndexedAnimation) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

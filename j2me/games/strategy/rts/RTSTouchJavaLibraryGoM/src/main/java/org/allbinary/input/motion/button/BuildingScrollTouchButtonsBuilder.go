@@ -53,8 +53,11 @@ func (this *BuildingScrollTouchButtonsBuilder) initFields() {
 }
 
 func NewBuildingScrollTouchButtonsBuilder() *BuildingScrollTouchButtonsBuilder {
-    this := &BuildingScrollTouchButtonsBuilder{}
-    this.BaseTouchInput = *NewBaseTouchInput()
+javaObject := new(BuildingScrollTouchButtonsBuilder)
+ return JavaInit_NewBuildingScrollTouchButtonsBuilder(javaObject, javaObject) }
+func JavaInit_NewBuildingScrollTouchButtonsBuilder(this *BuildingScrollTouchButtonsBuilder, javaSelf any) *BuildingScrollTouchButtonsBuilder {
+    
+    JavaInit_NewBaseTouchInput(&this.BaseTouchInput, javaSelf)
     this.initFields()
     return this
 }
@@ -87,4 +90,3 @@ func (this *BuildingScrollTouchButtonsBuilder) GetList() IBasicArrayList {
         panic("unreachable")
     panic("unreachable")
 }
-

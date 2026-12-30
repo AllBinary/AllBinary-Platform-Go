@@ -49,7 +49,7 @@ type ImageTypeUtil struct {
     List IBasicArrayList
 }
 
-var ImageTypeUtil_SINGLETON *ImageTypeUtil = NewImageTypeUtil()
+var ImageTypeUtil_SINGLETON *ImageTypeUtil 
 
 func (this *ImageTypeUtil) initFields() {
     this.PNG = "png"
@@ -60,7 +60,12 @@ func (this *ImageTypeUtil) initFields() {
 
 
 func NewImageTypeUtil() *ImageTypeUtil {
-    this := &ImageTypeUtil{}
+javaObject := new(ImageTypeUtil)
+ return JavaInit_NewImageTypeUtil(javaObject, javaObject) }
+func JavaInit_NewImageTypeUtil(this *ImageTypeUtil, javaSelf any) *ImageTypeUtil {
+ImageTypeUtil_EnsureInitialized()
+
+    
     this.initFields()
         this.List.Add(this.JPG)
         this.List.Add(this.GIF)
@@ -82,6 +87,15 @@ func (this *ImageTypeUtil) IsSupported(mediaFileType string) bool {
 
 
 func ImageTypeUtil_GetInstance() *ImageTypeUtil {
-        return ImageTypeUtil_SINGLETON
+ImageTypeUtil_EnsureInitialized()
+
+        return (*ImageTypeUtil_SINGLETON_Access())
 }
 
+var ImageTypeUtil_classInit JavaClassInit
+func ImageTypeUtil_EnsureInitialized() {
+ImageTypeUtil_classInit.Ensure(func() {
+ImageTypeUtil_SINGLETON = NewImageTypeUtil()
+})
+}
+func ImageTypeUtil_SINGLETON_Access() **ImageTypeUtil { ImageTypeUtil_EnsureInitialized(); return &ImageTypeUtil_SINGLETON }

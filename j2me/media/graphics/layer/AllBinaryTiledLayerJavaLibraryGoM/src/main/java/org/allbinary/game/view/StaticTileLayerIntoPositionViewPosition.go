@@ -46,33 +46,51 @@ type StaticTileLayerIntoPositionViewPosition struct {
     ViewPosition
 }
 
-var StaticTileLayerIntoPositionViewPosition_TiledLayer ILayer = NullLayer_GetInstance()
-var StaticTileLayerIntoPositionViewPosition_Layer IAllBinaryLayer = AllBinaryLayer_NULL_ALLBINARY_LAYER
+var StaticTileLayerIntoPositionViewPosition_TiledLayer ILayer 
+var StaticTileLayerIntoPositionViewPosition_Layer IAllBinaryLayer 
 
 
 func NewStaticTileLayerIntoPositionViewPosition() *StaticTileLayerIntoPositionViewPosition {
-    this := &StaticTileLayerIntoPositionViewPosition{}
-        this.ViewPosition = *NewViewPosition(0, 0, 0)
+javaObject := new(StaticTileLayerIntoPositionViewPosition)
+ return JavaInit_NewStaticTileLayerIntoPositionViewPosition(javaObject, javaObject) }
+func JavaInit_NewStaticTileLayerIntoPositionViewPosition(this *StaticTileLayerIntoPositionViewPosition, javaSelf any) *StaticTileLayerIntoPositionViewPosition {
+StaticTileLayerIntoPositionViewPosition_EnsureInitialized()
+
+    
+        JavaInit_NewViewPosition(&this.ViewPosition, javaSelf, 0, 0, 0)
     return this
 }
 
 
 func (this *StaticTileLayerIntoPositionViewPosition) GetX() int {
-        return this.ViewPosition.GetX() - StaticTileLayerIntoPositionViewPosition_TiledLayer.GetXP()
+        return this.ViewPosition.GetX() - (*StaticTileLayerIntoPositionViewPosition_TiledLayer_Access()).GetXP()
 }
 
 
 func (this *StaticTileLayerIntoPositionViewPosition) GetY() int {
-        return this.ViewPosition.GetY() - StaticTileLayerIntoPositionViewPosition_TiledLayer.GetYP()
+        return this.ViewPosition.GetY() - (*StaticTileLayerIntoPositionViewPosition_TiledLayer_Access()).GetYP()
 }
 
 
 func (this *StaticTileLayerIntoPositionViewPosition) GetZ() int {
-        return this.ViewPosition.GetZ() - StaticTileLayerIntoPositionViewPosition_TiledLayer.GetZP()
+        return this.ViewPosition.GetZ() - (*StaticTileLayerIntoPositionViewPosition_TiledLayer_Access()).GetZP()
 }
 
 
 func StaticTileLayerIntoPositionViewPosition_SetTiledLayer(tiledLayer IAllBinaryTiledLayer) {
-        StaticTileLayerIntoPositionViewPosition_TiledLayer = tiledLayer
+tiledLayer = JavaDesktopDynamic(tiledLayer)
+
+StaticTileLayerIntoPositionViewPosition_EnsureInitialized()
+
+        (*StaticTileLayerIntoPositionViewPosition_TiledLayer_Access()) = tiledLayer
 }
 
+var StaticTileLayerIntoPositionViewPosition_classInit JavaClassInit
+func StaticTileLayerIntoPositionViewPosition_EnsureInitialized() {
+StaticTileLayerIntoPositionViewPosition_classInit.Ensure(func() {
+StaticTileLayerIntoPositionViewPosition_TiledLayer = NullLayer_GetInstance()
+StaticTileLayerIntoPositionViewPosition_Layer = (*AllBinaryLayer_NULL_ALLBINARY_LAYER_Access())
+})
+}
+func StaticTileLayerIntoPositionViewPosition_TiledLayer_Access() *ILayer { StaticTileLayerIntoPositionViewPosition_EnsureInitialized(); return &StaticTileLayerIntoPositionViewPosition_TiledLayer }
+func StaticTileLayerIntoPositionViewPosition_Layer_Access() *IAllBinaryLayer { StaticTileLayerIntoPositionViewPosition_EnsureInitialized(); return &StaticTileLayerIntoPositionViewPosition_Layer }

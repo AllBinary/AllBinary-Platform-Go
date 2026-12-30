@@ -68,8 +68,19 @@ func (this *ScrollMapPlayerGameInput) initFields() {
 
 
 func NewScrollMapPlayerGameInput(geographicMapInterface IBasicGeographicMap, list IBasicArrayList, playerInputId int) *ScrollMapPlayerGameInput {
-    this := &ScrollMapPlayerGameInput{}
-        this.PlayerGameInput = *NewPlayerGameInput(list, NewBasicArrayListD(), playerInputId)
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
+list = JavaDesktopDynamic(list)
+
+javaObject := new(ScrollMapPlayerGameInput)
+ return JavaInit_NewScrollMapPlayerGameInput(javaObject, javaObject, geographicMapInterface, list, playerInputId) }
+func JavaInit_NewScrollMapPlayerGameInput(this *ScrollMapPlayerGameInput, javaSelf any, geographicMapInterface IBasicGeographicMap, list IBasicArrayList, playerInputId int) *ScrollMapPlayerGameInput {
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
+list = JavaDesktopDynamic(list)
+
+    
+        JavaInit_NewPlayerGameInput(&this.PlayerGameInput, javaSelf, list, NewBasicArrayListD(), playerInputId)
         this.initFields()
         this.InitInputProcessors()
         this.GeographicMapInterface = geographicMapInterface
@@ -124,7 +135,7 @@ func (this *ScrollMapPlayerGameInput) ScrollY(anchor int) {
             var diffY int = (terrainTiledLayer.GetHeight() - displayInfo.GetLastHeight()) / 2; _ = diffY
             this.Move(0, diffY)
         } else {
-            panic(errors.New(fmt.Sprint("No Such Anchor Supported")))
+            panic(errors.New(JavaDesktopString("No Such Anchor Supported")))
         }
 }
 
@@ -176,12 +187,14 @@ func (this *ScrollMapPlayerGameInput) InitInputProcessors() {
 
 // throws Exception
 func (this *ScrollMapPlayerGameInput) ProcessInputKey(key int) {
-        this.InputProcessorArray[key].ProcessEvent(AllBinaryGameLayerManager_GetNullInstance(), GameKeyEvent_NONE)
+        this.InputProcessorArray[key].ProcessEvent(AllBinaryGameLayerManager_GetNullInstance(), (*GameKeyEvent_NONE_Access()))
 }
 
 
 // throws Exception
 func (this *ScrollMapPlayerGameInput) ProcessInput(layerManager IAllBinaryLayerManager) {
+layerManager = JavaDesktopDynamic(layerManager)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -200,7 +213,7 @@ func (this *ScrollMapPlayerGameInput) ProcessInput(layerManager IAllBinaryLayerM
             if this.IsSingleKeyProcessing {
                 this.Clear()
             } else {
-                this.Update()
+                JavaDesktopDynamic[IGameInput](this).Update()
             }
             return
         }(); tryControl1 == 1 {
@@ -275,4 +288,3 @@ func (this *ScrollMapPlayerGameInput) KeepOnMapMinX(newX int) bool {
         }
     panic("unreachable")
 }
-

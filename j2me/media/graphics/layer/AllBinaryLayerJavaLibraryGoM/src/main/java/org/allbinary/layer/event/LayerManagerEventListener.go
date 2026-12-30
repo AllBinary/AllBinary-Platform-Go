@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type LayerManagerEventListener struct {
+javaDesktopSelf any
+
 }
 
 // Implements LayerManagerEventListenerInterface
@@ -61,12 +63,19 @@ func (this *LayerManagerEventListener) LayerManagerEventListener_() *LayerManage
 
 
 func NewLayerManagerEventListener() *LayerManagerEventListener {
-    this := &LayerManagerEventListener{}
+javaObject := new(LayerManagerEventListener)
+ return JavaInit_NewLayerManagerEventListener(javaObject, javaObject) }
+func JavaInit_NewLayerManagerEventListener(this *LayerManagerEventListener, javaSelf any) *LayerManagerEventListener {
+this.javaDesktopSelf = javaSelf
+
+    
     return this
 }
 
 
 func (this *LayerManagerEventListener) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
 }
 
 
@@ -79,3 +88,6 @@ func (this *LayerManagerEventListener) OnCreateLayerManagerEvent(layerManagerEve
 func (this *LayerManagerEventListener) OnDeleteLayerManagerEvent(layerManagerEvent *LayerManagerEvent) {
 }
 
+
+func (this *LayerManagerEventListener) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *LayerManagerEventListener) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

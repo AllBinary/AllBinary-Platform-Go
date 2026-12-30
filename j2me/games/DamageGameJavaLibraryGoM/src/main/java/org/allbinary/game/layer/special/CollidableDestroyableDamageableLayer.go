@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type CollidableDestroyableDamageableLayer struct {
+javaDesktopSelf any
+
     CollidableCompositeLayer
     GroupInterface []*Group
     ReadyForExplosion bool
@@ -112,7 +114,7 @@ func (this *CollidableDestroyableDamageableLayer) CollidableDestroyableDamageabl
     return this
 }
 
-var CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER any = NullUtil_GetInstance().NULL_OBJECT
+var CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER any 
 var CollidableDestroyableDamageableLayer_READYFOREXPLOSION string = "ReadyForExplosion: "
 
 func (this *CollidableDestroyableDamageableLayer) initFields() {
@@ -133,16 +135,29 @@ func (this *CollidableDestroyableDamageableLayer) initFields() {
 
 
 func CollidableDestroyableDamageableLayer_GetNullInstance() ICollidableDestroyableDamageableLayer {
-        if CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER == NullUtil_GetInstance().NULL_OBJECT {
-            CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = NewCollidableDestroyableDamageableLayer(BasicGroupFactory_GetInstance().NONE_ARRAY, StringUtil_GetInstance().EMPTY_STRING, RectangleFactory_SINGLETON, ViewPositionBase_NULL_VIEW_POSITION)
+CollidableDestroyableDamageableLayer_EnsureInitialized()
+
+        if (*CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER_Access()) = NewCollidableDestroyableDamageableLayer(BasicGroupFactory_GetInstance().NONE_ARRAY, StringUtil_GetInstance().EMPTY_STRING, (*RectangleFactory_SINGLETON_Access()), (*ViewPositionBase_NULL_VIEW_POSITION_Access()))
         }
-        return func() ICollidableDestroyableDamageableLayer { value := any(CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER); if value == nil { var zero ICollidableDestroyableDamageableLayer; return zero }; return value.(ICollidableDestroyableDamageableLayer) }()
+        return func() ICollidableDestroyableDamageableLayer { value := any((*CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER_Access())); if value == nil { var zero ICollidableDestroyableDamageableLayer; return zero }; return value.(ICollidableDestroyableDamageableLayer) }()
 }
 
 
 func NewCollidableDestroyableDamageableLayer(groupInterface []*Group, name string, layerInfo *Rectangle, viewPosition IViewPositionBase) *CollidableDestroyableDamageableLayer {
-    this := &CollidableDestroyableDamageableLayer{}
-        this.CollidableCompositeLayer = *NewCollidableCompositeLayer(name, layerInfo, viewPosition, CollidableNeverCollideBehaviorFactory_GetInstance())
+viewPosition = JavaDesktopDynamic(viewPosition)
+
+javaObject := new(CollidableDestroyableDamageableLayer)
+ return JavaInit_NewCollidableDestroyableDamageableLayer(javaObject, javaObject, groupInterface, name, layerInfo, viewPosition) }
+func JavaInit_NewCollidableDestroyableDamageableLayer(this *CollidableDestroyableDamageableLayer, javaSelf any, groupInterface []*Group, name string, layerInfo *Rectangle, viewPosition IViewPositionBase) *CollidableDestroyableDamageableLayer {
+this.javaDesktopSelf = javaSelf
+
+viewPosition = JavaDesktopDynamic(viewPosition)
+
+CollidableDestroyableDamageableLayer_EnsureInitialized()
+
+    
+        JavaInit_NewCollidableCompositeLayer(&this.CollidableCompositeLayer, javaSelf, name, layerInfo, viewPosition, CollidableNeverCollideBehaviorFactory_GetInstance())
         this.initFields()
         this.InitWidth = layerInfo.GetWidth()
         this.InitHeight = layerInfo.GetHeight()
@@ -154,7 +169,7 @@ func NewCollidableDestroyableDamageableLayer(groupInterface []*Group, name strin
 
 // throws Exception
 func (this *CollidableDestroyableDamageableLayer) InitPosition() {
-        this.SetPosition(this.InitX, this.InitY, this.InitZ)
+        JavaDesktopDynamic[IAllBinaryLayer](this).SetPosition(this.InitX, this.InitY, this.InitZ)
 }
 
 
@@ -167,25 +182,27 @@ func (this *CollidableDestroyableDamageableLayer) InitPositionXYZ(x int, y int, 
 
 
 func (this *CollidableDestroyableDamageableLayer) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.CollidableCompositeLayer.Paint(graphics)
 }
 
 
 // throws Exception
 func (this *CollidableDestroyableDamageableLayer) Damage(damage int, damageType int) {
-        panic(errors.New(fmt.Sprint(this.CommonStrings.NOT_IMPLEMENTED)))
+        panic(errors.New(JavaDesktopString(this.CommonStrings.NOT_IMPLEMENTED)))
 }
 
 
 // throws Exception
 func (this *CollidableDestroyableDamageableLayer) GetDamage(damageType int) int {
-        panic(errors.New(fmt.Sprint(this.CommonStrings.NOT_IMPLEMENTED)))
+        panic(errors.New(JavaDesktopString(this.CommonStrings.NOT_IMPLEMENTED)))
 }
 
 
 // throws Exception
 func (this *CollidableDestroyableDamageableLayer) IsDestroyed() bool {
-        panic(errors.New(fmt.Sprint(this.CommonStrings.NOT_IMPLEMENTED)))
+        panic(errors.New(JavaDesktopString(this.CommonStrings.NOT_IMPLEMENTED)))
 }
 
 
@@ -201,6 +218,8 @@ func (this *CollidableDestroyableDamageableLayer) SetGroupInterface(teamInterfac
 
 // throws Exception
 func (this *CollidableDestroyableDamageableLayer) SetAllBinaryGameLayerManager(allBinaryGameLayerManager IAllBinaryGameLayerManager) {
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
         this.AllBinaryGameLayerManagerP = allBinaryGameLayerManager
         if this.AllBinaryGameLayerManagerP == nil {
             panic(errors.New(fmt.Sprint()))
@@ -270,31 +289,43 @@ func (this *CollidableDestroyableDamageableLayer) StrafeRight() {
 
 // throws Exception
 func (this *CollidableDestroyableDamageableLayer) Fire(layerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+layerManager = JavaDesktopDynamic(layerManager)
+
 }
 
 
 // throws Exception
 func (this *CollidableDestroyableDamageableLayer) Special1(layerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+layerManager = JavaDesktopDynamic(layerManager)
+
 }
 
 
 // throws Exception
 func (this *CollidableDestroyableDamageableLayer) Special2(layerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+layerManager = JavaDesktopDynamic(layerManager)
+
 }
 
 
 // throws Exception
 func (this *CollidableDestroyableDamageableLayer) Special3(layerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+layerManager = JavaDesktopDynamic(layerManager)
+
 }
 
 
 // throws Exception
 func (this *CollidableDestroyableDamageableLayer) Special4(layerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+layerManager = JavaDesktopDynamic(layerManager)
+
 }
 
 
 // throws Exception
 func (this *CollidableDestroyableDamageableLayer) Special5(layerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+layerManager = JavaDesktopDynamic(layerManager)
+
 }
 
 
@@ -320,11 +351,15 @@ func (this *CollidableDestroyableDamageableLayer) LeftAnalog(xAnalogValue int) {
 
 // throws Exception
 func (this *CollidableDestroyableDamageableLayer) RightTrigger(layerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent, xAnalogValue int) {
+layerManager = JavaDesktopDynamic(layerManager)
+
 }
 
 
 // throws Exception
 func (this *CollidableDestroyableDamageableLayer) LeftTrigger(layerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent, xAnalogValue int) {
+layerManager = JavaDesktopDynamic(layerManager)
+
 }
 
 
@@ -344,6 +379,8 @@ func (this *CollidableDestroyableDamageableLayer) SetPickupBehavior(pickupBehavi
 
 // throws Exception
 func (this *CollidableDestroyableDamageableLayer) AddPart(pickedUpLayerInterfaceFactoryInterface PickedUpLayerInterfaceFactoryInterface) {
+pickedUpLayerInterfaceFactoryInterface = JavaDesktopDynamic(pickedUpLayerInterfaceFactoryInterface)
+
 }
 
 
@@ -365,13 +402,13 @@ func (this *CollidableDestroyableDamageableLayer) ToStringAppend(stringBuffer *S
         var groupInterfaceArray []*Group = this.GetGroupInterface(); _ = groupInterfaceArray
         var size int = len(groupInterfaceArray); _ = size
         for index := int(0); index < size; index++ {
-            stringBuffer.Append(fmt.Sprint(groupInterfaceArray[index]))
+            stringBuffer.Append(JavaDesktopString(groupInterfaceArray[index]))
             stringBuffer.Append(commonSeps.COMMA)
         }
         var pickupBehavior *PickupBehavior = this.GetPickupBehavior(); _ = pickupBehavior
         if pickupBehavior != nil {
             stringBuffer.Append(commonSeps.NEW_LINE)
-            stringBuffer.Append(fmt.Sprint(pickupBehavior))
+            stringBuffer.Append(JavaDesktopString(pickupBehavior))
         }
         stringBuffer.Append(commonSeps.NEW_LINE)
         stringBuffer.Append(CollidableDestroyableDamageableLayer_READYFOREXPLOSION)
@@ -391,10 +428,20 @@ func (this *CollidableDestroyableDamageableLayer) ToStringAppend(stringBuffer *S
 func (this *CollidableDestroyableDamageableLayer) ToString() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         this.ToStringAppend(stringBuffer)
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *CollidableDestroyableDamageableLayer) String() string {
-    return this.ToString()
+    return JavaDesktopDynamic[ICollidableDestroyableDamageableLayer](this).ToString()
 }
 
+var CollidableDestroyableDamageableLayer_classInit JavaClassInit
+func CollidableDestroyableDamageableLayer_EnsureInitialized() {
+CollidableDestroyableDamageableLayer_classInit.Ensure(func() {
+CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER_Access() *any { CollidableDestroyableDamageableLayer_EnsureInitialized(); return &CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER }
+
+func (this *CollidableDestroyableDamageableLayer) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *CollidableDestroyableDamageableLayer) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

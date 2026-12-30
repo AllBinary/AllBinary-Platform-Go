@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type AnimationBehavior struct {
+javaDesktopSelf any
+
 }
 
 // The Java class AnimationBehavior has subclasses so its variables are this interface
@@ -55,19 +57,39 @@ func (this *AnimationBehavior) AnimationBehavior_() *AnimationBehavior {
     return this
 }
 
-var AnimationBehavior_Instance IAnimationBehavior = NewAnimationBehavior()
+var AnimationBehavior_Instance IAnimationBehavior 
 
 func NewAnimationBehavior() *AnimationBehavior {
-    this := &AnimationBehavior{}
+javaObject := new(AnimationBehavior)
+ return JavaInit_NewAnimationBehavior(javaObject, javaObject) }
+func JavaInit_NewAnimationBehavior(this *AnimationBehavior, javaSelf any) *AnimationBehavior {
+this.javaDesktopSelf = javaSelf
+
+AnimationBehavior_EnsureInitialized()
+
+    
     return this
 }
 
 
 func AnimationBehavior_GetInstance() IAnimationBehavior {
-        return AnimationBehavior_Instance
+AnimationBehavior_EnsureInitialized()
+
+        return (*AnimationBehavior_Instance_Access())
 }
 
 
 func (this *AnimationBehavior) Reset() {
 }
 
+
+var AnimationBehavior_classInit JavaClassInit
+func AnimationBehavior_EnsureInitialized() {
+AnimationBehavior_classInit.Ensure(func() {
+AnimationBehavior_Instance = NewAnimationBehavior()
+})
+}
+func AnimationBehavior_Instance_Access() *IAnimationBehavior { AnimationBehavior_EnsureInitialized(); return &AnimationBehavior_Instance }
+
+func (this *AnimationBehavior) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *AnimationBehavior) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

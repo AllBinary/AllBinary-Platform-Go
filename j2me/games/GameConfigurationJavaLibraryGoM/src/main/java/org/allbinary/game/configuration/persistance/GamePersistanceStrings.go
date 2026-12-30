@@ -49,7 +49,7 @@ type GamePersistanceStrings struct {
     SAVED_INPUT_CONFIGURATION_RECORD_ID string
 }
 
-var GamePersistanceStrings_Instance *GamePersistanceStrings = NewGamePersistanceStrings()
+var GamePersistanceStrings_Instance *GamePersistanceStrings 
 
 func (this *GamePersistanceStrings) initFields() {
     this.SAVED_GAME_RECORD_ID = "_SG"
@@ -59,13 +59,28 @@ func (this *GamePersistanceStrings) initFields() {
 }
 
 func NewGamePersistanceStrings() *GamePersistanceStrings {
-    this := &GamePersistanceStrings{}
+javaObject := new(GamePersistanceStrings)
+ return JavaInit_NewGamePersistanceStrings(javaObject, javaObject) }
+func JavaInit_NewGamePersistanceStrings(this *GamePersistanceStrings, javaSelf any) *GamePersistanceStrings {
+GamePersistanceStrings_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GamePersistanceStrings_GetInstance() *GamePersistanceStrings {
-        return GamePersistanceStrings_Instance
+GamePersistanceStrings_EnsureInitialized()
+
+        return (*GamePersistanceStrings_Instance_Access())
 }
 
+
+var GamePersistanceStrings_classInit JavaClassInit
+func GamePersistanceStrings_EnsureInitialized() {
+GamePersistanceStrings_classInit.Ensure(func() {
+GamePersistanceStrings_Instance = NewGamePersistanceStrings()
+})
+}
+func GamePersistanceStrings_Instance_Access() **GamePersistanceStrings { GamePersistanceStrings_EnsureInitialized(); return &GamePersistanceStrings_Instance }

@@ -43,8 +43,7 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type RaceTrackGeographicMapInterfaceFactoryInterface interface {
-    GetLevelInstance(id int) *RaceTrackGeographicMap
-    GetTrackInstance(id int) *RaceTrackGeographicMap
+    GetLevelInstance(id int) IRaceTrackGeographicMap
+    GetTrackInstance(id int) IRaceTrackGeographicMap
 }
-
 

@@ -48,13 +48,20 @@ type AllAnalogControllerVisitor struct {
 
 
 func NewAllAnalogControllerVisitor() *AllAnalogControllerVisitor {
-    this := &AllAnalogControllerVisitor{}
-    this.AnalogControllerVisitor = *NewAnalogControllerVisitor()
+javaObject := new(AllAnalogControllerVisitor)
+ return JavaInit_NewAllAnalogControllerVisitor(javaObject, javaObject) }
+func JavaInit_NewAllAnalogControllerVisitor(this *AllAnalogControllerVisitor, javaSelf any) *AllAnalogControllerVisitor {
+    
+    JavaInit_NewAnalogControllerVisitor(&this.AnalogControllerVisitor, javaSelf)
     return this
 }
 
 
 func (this *AllAnalogControllerVisitor) Process(allbinaryLayerManager IAllBinaryLayerManager, analogLocationInputProcessor IAnalogLocationInputProcessor) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
+analogLocationInputProcessor = JavaDesktopDynamic(analogLocationInputProcessor)
+
         var analogLocationInputList IBasicArrayList = AnalogLocationInputFactory_GetInstance().GetList(); _ = analogLocationInputList
         var analogLocationInput *AnalogLocationInput; _ = analogLocationInput
         for index := int(analogLocationInputList.Size() - 1); index >= 0; index-- {

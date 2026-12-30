@@ -49,14 +49,21 @@ type CollidableCharacterNoDamageBehavior struct {
 
 
 func NewCollidableCharacterNoDamageBehavior(collidable bool) *CollidableCharacterNoDamageBehavior {
-    this := &CollidableCharacterNoDamageBehavior{}
-        this.CollidableDestroyableDamageableBehavior = *NewCollidableDestroyableDamageableBehavior(collidable)
+javaObject := new(CollidableCharacterNoDamageBehavior)
+ return JavaInit_NewCollidableCharacterNoDamageBehavior(javaObject, javaObject, collidable) }
+func JavaInit_NewCollidableCharacterNoDamageBehavior(this *CollidableCharacterNoDamageBehavior, javaSelf any, collidable bool) *CollidableCharacterNoDamageBehavior {
+    
+        JavaInit_NewCollidableDestroyableDamageableBehavior(&this.CollidableDestroyableDamageableBehavior, javaSelf, collidable)
     return this
 }
 
 
 // throws Exception
 func (this *CollidableCharacterNoDamageBehavior) Collide(ownerLayer ICollidableCompositeLayer, collidableInterfaceCompositeInterface ICollidableCompositeLayer) {
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
+collidableInterfaceCompositeInterface = JavaDesktopDynamic(collidableInterfaceCompositeInterface)
+
         var collisionTypeFactory *CollisionTypeFactory = CollisionTypeFactory_GetInstance(); _ = collisionTypeFactory
         var collisionType *CollisionType = collidableInterfaceCompositeInterface.GetCollidableInferface().GetCollisionTypeWith(ownerLayer); _ = collisionType
         if collisionType == collisionTypeFactory.PICKUP {
@@ -69,6 +76,9 @@ func (this *CollidableCharacterNoDamageBehavior) Collide(ownerLayer ICollidableC
 
 // throws Exception
 func (this *CollidableCharacterNoDamageBehavior) CollideInterface(ownerLayer ICollidableCompositeLayer, collidableInterfaceCompositeInterface CollidableInterfaceCompositeInterface) {
+collidableInterfaceCompositeInterface = JavaDesktopDynamic(collidableInterfaceCompositeInterface)
+
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
         ForcedLogUtil_Log(this.CommonStrings.NOT_IMPLEMENTED, this)
 }
-

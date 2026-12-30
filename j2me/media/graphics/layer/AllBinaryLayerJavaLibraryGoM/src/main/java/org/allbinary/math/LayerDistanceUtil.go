@@ -46,25 +46,36 @@ type LayerDistanceUtil struct {
     MathUtil *MathUtil
 }
 
-var LayerDistanceUtil_Instance *LayerDistanceUtil = NewLayerDistanceUtil()
+var LayerDistanceUtil_Instance *LayerDistanceUtil 
 
 func (this *LayerDistanceUtil) initFields() {
     this.MathUtil = MathUtil_GetInstance()
 }
 
 func NewLayerDistanceUtil() *LayerDistanceUtil {
-    this := &LayerDistanceUtil{}
+javaObject := new(LayerDistanceUtil)
+ return JavaInit_NewLayerDistanceUtil(javaObject, javaObject) }
+func JavaInit_NewLayerDistanceUtil(this *LayerDistanceUtil, javaSelf any) *LayerDistanceUtil {
+LayerDistanceUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func LayerDistanceUtil_GetInstance() *LayerDistanceUtil {
-        return LayerDistanceUtil_Instance
+LayerDistanceUtil_EnsureInitialized()
+
+        return (*LayerDistanceUtil_Instance_Access())
 }
 
 
 func (this *LayerDistanceUtil) GetDistance(layerInterface IAllBinaryLayer, layerInterface2 IAllBinaryLayer) int {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
+layerInterface2 = JavaDesktopDynamic(layerInterface2)
+
         var dx int = (layerInterface.GetXP() + layerInterface.GetHalfWidth()) - (layerInterface2.GetXP() + layerInterface2.GetHalfWidth()); _ = dx
         var dy int = (layerInterface.GetYP() + layerInterface.GetHalfHeight()) - (layerInterface2.GetYP() + layerInterface2.GetHalfHeight()); _ = dy
         return this.MathUtil.Sqrt((dx * dx) + (dy * dy))
@@ -72,6 +83,10 @@ func (this *LayerDistanceUtil) GetDistance(layerInterface IAllBinaryLayer, layer
 
 
 func (this *LayerDistanceUtil) GetDistance3D(layerInterface IAllBinaryLayer, layerInterface2 IAllBinaryLayer) int {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
+layerInterface2 = JavaDesktopDynamic(layerInterface2)
+
         var dx int = (layerInterface.GetXP() + layerInterface.GetHalfWidth()) - (layerInterface2.GetXP() + layerInterface2.GetHalfWidth()); _ = dx
         var dy int = (layerInterface.GetYP() + layerInterface.GetHalfHeight()) - (layerInterface2.GetYP() + layerInterface2.GetHalfHeight()); _ = dy
         var dz int = (layerInterface.GetZP() + layerInterface.GetHalfDepth()) - (layerInterface2.GetZP() + layerInterface2.GetHalfDepth()); _ = dz
@@ -80,8 +95,20 @@ func (this *LayerDistanceUtil) GetDistance3D(layerInterface IAllBinaryLayer, lay
 
 
 func (this *LayerDistanceUtil) GetDistanceAt(layerInterface IAllBinaryLayer, point IGPoint) int {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
+point = JavaDesktopDynamic(point)
+
         var dx int = layerInterface.GetXP() - point.GetX(); _ = dx
         var dy int = layerInterface.GetYP() - point.GetY(); _ = dy
         return this.MathUtil.Sqrt((dx * dx) + (dy * dy))
 }
 
+
+var LayerDistanceUtil_classInit JavaClassInit
+func LayerDistanceUtil_EnsureInitialized() {
+LayerDistanceUtil_classInit.Ensure(func() {
+LayerDistanceUtil_Instance = NewLayerDistanceUtil()
+})
+}
+func LayerDistanceUtil_Instance_Access() **LayerDistanceUtil { LayerDistanceUtil_EnsureInitialized(); return &LayerDistanceUtil_Instance }

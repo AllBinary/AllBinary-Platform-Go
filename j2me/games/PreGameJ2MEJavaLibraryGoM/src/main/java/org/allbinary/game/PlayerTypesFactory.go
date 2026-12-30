@@ -48,7 +48,7 @@ type PlayerTypesFactory struct {
     PLAYER_TYPE_THREE *PlayerType
 }
 
-var PlayerTypesFactory_SINGLETON *PlayerTypesFactory = NewPlayerTypesFactory()
+var PlayerTypesFactory_SINGLETON *PlayerTypesFactory 
 
 func (this *PlayerTypesFactory) initFields() {
     this.PLAYER_TYPE_ONE = NewPlayerType("Player Type One", 0)
@@ -57,13 +57,28 @@ func (this *PlayerTypesFactory) initFields() {
 }
 
 func NewPlayerTypesFactory() *PlayerTypesFactory {
-    this := &PlayerTypesFactory{}
+javaObject := new(PlayerTypesFactory)
+ return JavaInit_NewPlayerTypesFactory(javaObject, javaObject) }
+func JavaInit_NewPlayerTypesFactory(this *PlayerTypesFactory, javaSelf any) *PlayerTypesFactory {
+PlayerTypesFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func PlayerTypesFactory_GetInstance() *PlayerTypesFactory {
-        return PlayerTypesFactory_SINGLETON
+PlayerTypesFactory_EnsureInitialized()
+
+        return (*PlayerTypesFactory_SINGLETON_Access())
 }
 
+
+var PlayerTypesFactory_classInit JavaClassInit
+func PlayerTypesFactory_EnsureInitialized() {
+PlayerTypesFactory_classInit.Ensure(func() {
+PlayerTypesFactory_SINGLETON = NewPlayerTypesFactory()
+})
+}
+func PlayerTypesFactory_SINGLETON_Access() **PlayerTypesFactory { PlayerTypesFactory_EnsureInitialized(); return &PlayerTypesFactory_SINGLETON }

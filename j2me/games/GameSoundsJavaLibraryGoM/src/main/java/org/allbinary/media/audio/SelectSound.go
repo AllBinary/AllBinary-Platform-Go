@@ -47,17 +47,32 @@ type SelectSound struct {
     CompositeSound
 }
 
-var SelectSound_SoundInterface ISound = NewSelectSound()
+var SelectSound_SoundInterface ISound 
 
 
 func NewSelectSound() *SelectSound {
-    this := &SelectSound{}
-        this.CompositeSound = *NewCompositeSound("resource:/wav/select.wav")
+javaObject := new(SelectSound)
+ return JavaInit_NewSelectSound(javaObject, javaObject) }
+func JavaInit_NewSelectSound(this *SelectSound, javaSelf any) *SelectSound {
+SelectSound_EnsureInitialized()
+
+    
+        JavaInit_NewCompositeSound(&this.CompositeSound, javaSelf, "resource:/wav/select.wav")
     return this
 }
 
 
 func SelectSound_GetInstance() ISound {
-        return SelectSound_SoundInterface
+SelectSound_EnsureInitialized()
+
+        return (*SelectSound_SoundInterface_Access())
 }
 
+
+var SelectSound_classInit JavaClassInit
+func SelectSound_EnsureInitialized() {
+SelectSound_classInit.Ensure(func() {
+SelectSound_SoundInterface = NewSelectSound()
+})
+}
+func SelectSound_SoundInterface_Access() *ISound { SelectSound_EnsureInitialized(); return &SelectSound_SoundInterface }

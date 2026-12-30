@@ -45,20 +45,29 @@ var _ = unicode.IsDigit
 type TiledLayerUtil struct {
 }
 
-var TiledLayerUtil_Instance *TiledLayerUtil = NewTiledLayerUtil()
+var TiledLayerUtil_Instance *TiledLayerUtil 
 
 func NewTiledLayerUtil() *TiledLayerUtil {
-    this := &TiledLayerUtil{}
+javaObject := new(TiledLayerUtil)
+ return JavaInit_NewTiledLayerUtil(javaObject, javaObject) }
+func JavaInit_NewTiledLayerUtil(this *TiledLayerUtil, javaSelf any) *TiledLayerUtil {
+TiledLayerUtil_EnsureInitialized()
+
+    
     return this
 }
 
 
 func TiledLayerUtil_GetInstance() *TiledLayerUtil {
-        return TiledLayerUtil_Instance
+TiledLayerUtil_EnsureInitialized()
+
+        return (*TiledLayerUtil_Instance_Access())
 }
 
 
 func (this *TiledLayerUtil) KeepOnBorderdMapX(terrainTiledLayer IAllBinaryTiledLayer, x int, width int, mapBorderBufferWidth int) int {
+terrainTiledLayer = JavaDesktopDynamic(terrainTiledLayer)
+
         var newX int = x; _ = newX
         var maxRight int = terrainTiledLayer.GetWidth() - width - mapBorderBufferWidth; _ = maxRight
         if x + width > maxRight {
@@ -72,6 +81,8 @@ func (this *TiledLayerUtil) KeepOnBorderdMapX(terrainTiledLayer IAllBinaryTiledL
 
 
 func (this *TiledLayerUtil) KeepOnBorderdMapY(terrainTiledLayer IAllBinaryTiledLayer, y int, height int, mapBorderBufferHeight int) int {
+terrainTiledLayer = JavaDesktopDynamic(terrainTiledLayer)
+
         var newY int = y; _ = newY
         var maxBottom int = terrainTiledLayer.GetHeight() - height - mapBorderBufferHeight; _ = maxBottom
         if y + height > maxBottom {
@@ -85,6 +96,8 @@ func (this *TiledLayerUtil) KeepOnBorderdMapY(terrainTiledLayer IAllBinaryTiledL
 
 
 func (this *TiledLayerUtil) KeepOnMapX(terrainTiledLayer IAllBinaryTiledLayer, x int, width int) int {
+terrainTiledLayer = JavaDesktopDynamic(terrainTiledLayer)
+
         var newX int = x; _ = newX
         var maxRight int = terrainTiledLayer.GetWidth() - width; _ = maxRight
         if x >= maxRight {
@@ -98,6 +111,8 @@ func (this *TiledLayerUtil) KeepOnMapX(terrainTiledLayer IAllBinaryTiledLayer, x
 
 
 func (this *TiledLayerUtil) KeepOnMapY(terrainTiledLayer IAllBinaryTiledLayer, y int, height int) int {
+terrainTiledLayer = JavaDesktopDynamic(terrainTiledLayer)
+
         var newY int = y; _ = newY
         var maxBottom int = terrainTiledLayer.GetHeight() - height; _ = maxBottom
         if y >= maxBottom {
@@ -109,3 +124,10 @@ func (this *TiledLayerUtil) KeepOnMapY(terrainTiledLayer IAllBinaryTiledLayer, y
         return newY
 }
 
+var TiledLayerUtil_classInit JavaClassInit
+func TiledLayerUtil_EnsureInitialized() {
+TiledLayerUtil_classInit.Ensure(func() {
+TiledLayerUtil_Instance = NewTiledLayerUtil()
+})
+}
+func TiledLayerUtil_Instance_Access() **TiledLayerUtil { TiledLayerUtil_EnsureInitialized(); return &TiledLayerUtil_Instance }

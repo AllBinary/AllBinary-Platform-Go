@@ -50,14 +50,21 @@ type LayerManagerEvent struct {
 
 
 func (this *LayerManagerEvent) initFields() {
-    this.LayerInterface = AllBinaryLayer_NULL_ALLBINARY_LAYER
+    this.LayerInterface = (*AllBinaryLayer_NULL_ALLBINARY_LAYER_Access())
     
 }
 
 
 func NewLayerManagerEvent(layerManager ILayerManager, crud string) *LayerManagerEvent {
-    this := &LayerManagerEvent{}
-        this.AllBinaryEventObject = *NewAllBinaryEventObject(layerManager)
+layerManager = JavaDesktopDynamic(layerManager)
+
+javaObject := new(LayerManagerEvent)
+ return JavaInit_NewLayerManagerEvent(javaObject, javaObject, layerManager, crud) }
+func JavaInit_NewLayerManagerEvent(this *LayerManagerEvent, javaSelf any, layerManager ILayerManager, crud string) *LayerManagerEvent {
+layerManager = JavaDesktopDynamic(layerManager)
+
+    
+        JavaInit_NewAllBinaryEventObject(&this.AllBinaryEventObject, javaSelf, layerManager)
         this.initFields()
         this.Crud = crud
     return this
@@ -70,6 +77,8 @@ func (this *LayerManagerEvent) GetLayerInterface() IAllBinaryLayer {
 
 
 func (this *LayerManagerEvent) SetLayerInterface(layerInterface IAllBinaryLayer) {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         this.LayerInterface = layerInterface
 }
 
@@ -78,10 +87,10 @@ func (this *LayerManagerEvent) ToString() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         stringBuffer.Append("LayerManagerEvent: \n")
         stringBuffer.Append("LayerInterface: ")
-        stringBuffer.Append(fmt.Sprint(this.GetLayerInterface()))
+        stringBuffer.Append(JavaDesktopString(this.GetLayerInterface()))
         stringBuffer.Append("\nCRUD: ")
         stringBuffer.Append(this.Crud)
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *LayerManagerEvent) String() string {

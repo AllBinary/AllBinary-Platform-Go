@@ -58,8 +58,11 @@ func (this *CircleFilledAnimation) initFields() {
 
 
 func NewCircleFilledAnimation(width int, height int, basicColor *BasicColor) *CircleFilledAnimation {
-    this := &CircleFilledAnimation{}
-        this.Animation = *NewAnimation()
+javaObject := new(CircleFilledAnimation)
+ return JavaInit_NewCircleFilledAnimation(javaObject, javaObject, width, height, basicColor) }
+func JavaInit_NewCircleFilledAnimation(this *CircleFilledAnimation, javaSelf any, width int, height int, basicColor *BasicColor) *CircleFilledAnimation {
+    
+        JavaInit_NewAnimation(&this.Animation, javaSelf)
         this.initFields()
         this.Width = width
         this.Height = height
@@ -73,6 +76,8 @@ func (this *CircleFilledAnimation) NextFrame() {
 
 
 func (this *CircleFilledAnimation) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.BasicSetColorUtil.SetBasicColorP3(graphics, this.GetBasicColorP(), this.GetColor())
         graphics.FillRect(x, y, this.Width, this.Height)
 }

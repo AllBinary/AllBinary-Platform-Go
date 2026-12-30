@@ -56,8 +56,11 @@ func (this *GameInitializedEvent) initFields() {
 
 
 func NewGameInitializedEvent(anyType any) *GameInitializedEvent {
-    this := &GameInitializedEvent{}
-        this.AllBinaryEventObject = *NewAllBinaryEventObject(anyType)
+javaObject := new(GameInitializedEvent)
+ return JavaInit_NewGameInitializedEvent(javaObject, javaObject, anyType) }
+func JavaInit_NewGameInitializedEvent(this *GameInitializedEvent, javaSelf any, anyType any) *GameInitializedEvent {
+    
+        JavaInit_NewAllBinaryEventObject(&this.AllBinaryEventObject, javaSelf, anyType)
         this.initFields()
     return this
 }

@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type Layer struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
     X int
     Y int
@@ -76,7 +78,7 @@ func (this *Layer) Layer_() *Layer {
     return this
 }
 
-var Layer_ID int = SmallIntegerSingletonFactory_GetInstance().GetAt(0)
+var Layer_ID int 
 
 func (this *Layer) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -90,7 +92,14 @@ func (this *Layer) initFields() {
 
 
 func NewLayer(width int, height int) *Layer {
-    this := &Layer{}
+javaObject := new(Layer)
+ return JavaInit_NewLayer(javaObject, javaObject, width, height) }
+func JavaInit_NewLayer(this *Layer, javaSelf any, width int, height int) *Layer {
+this.javaDesktopSelf = javaSelf
+
+Layer_EnsureInitialized()
+
+    
     this.initFields()
         this.SetLayerWidth(width)
         this.SetLayerHeight(height)
@@ -159,6 +168,8 @@ func (this *Layer) IsVisible() bool {
 
 
 func (this *Layer) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
         var canvasStrings *CanvasStrings = CanvasStrings_GetInstance(); _ = canvasStrings
         this.LogUtil.PutF(commonStrings.NOT_IMPLEMENTED, this, canvasStrings.PAINT)
@@ -184,3 +195,13 @@ func (this *Layer) SetLayerHeight(height int) {
 func (this *Layer) ToStringAppend(stringBuffer *StringMaker) {
 }
 
+var Layer_classInit JavaClassInit
+func Layer_EnsureInitialized() {
+Layer_classInit.Ensure(func() {
+Layer_ID = SmallIntegerSingletonFactory_GetInstance().GetAt(0)
+})
+}
+func Layer_ID_Access() *int { Layer_EnsureInitialized(); return &Layer_ID }
+
+func (this *Layer) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *Layer) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

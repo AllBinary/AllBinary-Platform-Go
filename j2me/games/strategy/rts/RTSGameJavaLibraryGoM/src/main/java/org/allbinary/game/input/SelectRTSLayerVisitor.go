@@ -49,8 +49,10 @@ type SelectRTSLayerVisitor struct {
 
 
 func NewSelectRTSLayerVisitor() *SelectRTSLayerVisitor {
-    this := &SelectRTSLayerVisitor{}
-    this.Visitor = *NewVisitor()
+javaObject := new(SelectRTSLayerVisitor)
+ return JavaInit_NewSelectRTSLayerVisitor(javaObject, javaObject) }
+func JavaInit_NewSelectRTSLayerVisitor(this *SelectRTSLayerVisitor, javaSelf any) *SelectRTSLayerVisitor {
+    
+    JavaInit_NewVisitor(&this.Visitor, javaSelf)
     return this
 }
-

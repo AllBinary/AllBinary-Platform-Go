@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ScrollSelectionForm struct {
+javaDesktopSelf any
+
     PaintableForm
     RectangleCollisionUtil *RectangleCollisionUtil
     Border int
@@ -85,8 +87,8 @@ func (this *ScrollSelectionForm) ScrollSelectionForm_() *ScrollSelectionForm {
     return this
 }
 
-var ScrollSelectionForm_NULL_SCROLL_SELECTION_FORM any = NullUtil_GetInstance().NULL_OBJECT
-var ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORM any = NullUtil_GetInstance().NULL_OBJECT
+var ScrollSelectionForm_NULL_SCROLL_SELECTION_FORM any 
+var ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORM any 
 var ScrollSelectionForm_INSIDE_FORM string = " inside form"
 var ScrollSelectionForm_IS_IN_FORM string = "isInForm"
 var ScrollSelectionForm_GET_SELECTED_INDEX string = "getSelectedIndexForPoint"
@@ -104,6 +106,10 @@ func (this *ScrollSelectionForm) initFields() {
 
 
 func ScrollSelectionForm_CreateForm(title string, items []IABCustomItem, formPaintableFactory IItemPaintableFactory, border int, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) IPaintableForm {
+formPaintableFactory = JavaDesktopDynamic(formPaintableFactory)
+
+ScrollSelectionForm_EnsureInitialized()
+
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 IPaintableForm) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -133,24 +139,39 @@ func ScrollSelectionForm_CreateForm(title string, items []IABCustomItem, formPai
 
 
 func ScrollSelectionForm_GetNullScrollSelectionForm() IScrollSelectionForm {
-        if ScrollSelectionForm_NULL_SCROLL_SELECTION_FORM == NullUtil_GetInstance().NULL_OBJECT {
-            ScrollSelectionForm_NULL_SCROLL_SELECTION_FORM = ScrollSelectionForm_CreateForm(StringUtil_GetInstance().EMPTY_STRING, make([]IABCustomItem, 0), ItemPaintableFactory_GetInstance(), 0, BasicColorFactory_GetInstance().BLACK, BasicColorFactory_GetInstance().WHITE)
+ScrollSelectionForm_EnsureInitialized()
+
+        if (*ScrollSelectionForm_NULL_SCROLL_SELECTION_FORM_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*ScrollSelectionForm_NULL_SCROLL_SELECTION_FORM_Access()) = ScrollSelectionForm_CreateForm(StringUtil_GetInstance().EMPTY_STRING, make([]IABCustomItem, 0), ItemPaintableFactory_GetInstance(), 0, BasicColorFactory_GetInstance().BLACK, BasicColorFactory_GetInstance().WHITE)
         }
-        return func() IScrollSelectionForm { value := any(ScrollSelectionForm_NULL_SCROLL_SELECTION_FORM); if value == nil { var zero IScrollSelectionForm; return zero }; return value.(IScrollSelectionForm) }()
+        return func() IScrollSelectionForm { value := any((*ScrollSelectionForm_NULL_SCROLL_SELECTION_FORM_Access())); if value == nil { var zero IScrollSelectionForm; return zero }; return value.(IScrollSelectionForm) }()
 }
 
 
 func ScrollSelectionForm_GetNullScrollSelectionFormHorizontal() IScrollSelectionForm {
-        if ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORM == NullUtil_GetInstance().NULL_OBJECT {
-            ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORM = ScrollSelectionForm_CreateForm(StringUtil_GetInstance().EMPTY_STRING, make([]IABCustomItem, 0), ItemPaintableFactory_GetInstance(), 0, BasicColorFactory_GetInstance().BLACK, BasicColorFactory_GetInstance().WHITE)
+ScrollSelectionForm_EnsureInitialized()
+
+        if (*ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORM_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORM_Access()) = ScrollSelectionForm_CreateForm(StringUtil_GetInstance().EMPTY_STRING, make([]IABCustomItem, 0), ItemPaintableFactory_GetInstance(), 0, BasicColorFactory_GetInstance().BLACK, BasicColorFactory_GetInstance().WHITE)
         }
-        return func() IScrollSelectionForm { value := any(ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORM); if value == nil { var zero IScrollSelectionForm; return zero }; return value.(IScrollSelectionForm) }()
+        return func() IScrollSelectionForm { value := any((*ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORM_Access())); if value == nil { var zero IScrollSelectionForm; return zero }; return value.(IScrollSelectionForm) }()
 }
 
 
 func NewScrollSelectionForm(title string, items []IABCustomItem, formPaintableFactory IItemPaintableFactory, border int, adjustedExtraBorder int, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *ScrollSelectionForm {
-    this := &ScrollSelectionForm{}
-        this.PaintableForm = *NewPaintableForm(title, items, backgroundBasicColor, foregroundBasicColor)
+formPaintableFactory = JavaDesktopDynamic(formPaintableFactory)
+
+javaObject := new(ScrollSelectionForm)
+ return JavaInit_NewScrollSelectionForm(javaObject, javaObject, title, items, formPaintableFactory, border, adjustedExtraBorder, backgroundBasicColor, foregroundBasicColor) }
+func JavaInit_NewScrollSelectionForm(this *ScrollSelectionForm, javaSelf any, title string, items []IABCustomItem, formPaintableFactory IItemPaintableFactory, border int, adjustedExtraBorder int, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *ScrollSelectionForm {
+this.javaDesktopSelf = javaSelf
+
+formPaintableFactory = JavaDesktopDynamic(formPaintableFactory)
+
+ScrollSelectionForm_EnsureInitialized()
+
+    
+        JavaInit_NewPaintableForm(&this.PaintableForm, javaSelf, title, items, backgroundBasicColor, foregroundBasicColor)
         this.initFields()
         this.AdjustedExtraBorder = adjustedExtraBorder
         this.ButtonBasicColor = foregroundBasicColor
@@ -176,50 +197,72 @@ func (this *ScrollSelectionForm) Init(rectangle *Rectangle, formType *FormType) 
             this.FormTypeItemIndexDx = NewScrollSelectionFormTempHorizontalDx(this)
         } else if formType == formTypeFactory.NULL_FORM_TYPE {
         } else {
-            panic(errors.New(fmt.Sprint(formTypeFactory.UNK)))
+            panic(errors.New(JavaDesktopString(formTypeFactory.UNK)))
         }
 }
 
 
 func (this *ScrollSelectionForm) PaintItemHorizontal(graphics IGraphics, index int, item IABCustomItem, x int, y int) int {
+graphics = JavaDesktopDynamic(graphics)
+
+item = JavaDesktopDynamic(item)
+
         var width int = item.GetMinimumWidth(); _ = width
         return x + width + this.Border
 }
 
 
 func (this *ScrollSelectionForm) PaintItemVertical(graphics IGraphics, index int, item IABCustomItem, x int, y int) int {
+graphics = JavaDesktopDynamic(graphics)
+
+item = JavaDesktopDynamic(item)
+
         var height int = item.GetMinimumHeight(); _ = height
         return y + height + this.Border
 }
 
 
 func (this *ScrollSelectionForm) PaintItemTempHorizontal(graphics IGraphics, index int, item IABCustomItem, x int, y int) int {
+graphics = JavaDesktopDynamic(graphics)
+
+item = JavaDesktopDynamic(item)
+
         return 0
 }
 
 
 func (this *ScrollSelectionForm) GetSelectedIndexForPointHorizontalDx(index int, item IABCustomItem, dx int, dy int) int {
+item = JavaDesktopDynamic(item)
+
         return dx - this.HalfBorder
 }
 
 
 func (this *ScrollSelectionForm) GetSelectedIndexForPointVerticalDx(index int, item IABCustomItem, dx int, dy int) int {
-        return dx + this.GetDiffX(item)
+item = JavaDesktopDynamic(item)
+
+        return dx + JavaDesktopDynamic[IScrollSelectionForm](this).GetDiffX(item)
 }
 
 
 func (this *ScrollSelectionForm) GetSelectedIndexForPointTempHorizontalDx(index int, item IABCustomItem, dx int, dy int) int {
-        return dx + this.GetDiffX(item)
+item = JavaDesktopDynamic(item)
+
+        return dx + JavaDesktopDynamic[IScrollSelectionForm](this).GetDiffX(item)
 }
 
 
 func (this *ScrollSelectionForm) Append(item IABCustomItem) int {
+item = JavaDesktopDynamic(item)
+
         return this.PaintableForm.Append(item)
 }
 
 
 // throws Exception
 func (this *ScrollSelectionForm) GetSelectedItem(point IGPoint) IABCustomItem {
+point = JavaDesktopDynamic(point)
+
         var index int = this.GetSelectedIndexForPoint(point); _ = index
         if index != -1 {
             return this.Get(index)
@@ -232,6 +275,8 @@ func (this *ScrollSelectionForm) GetSelectedItem(point IGPoint) IABCustomItem {
 
 // throws Exception
 func (this *ScrollSelectionForm) GetItemIndex(item IABCustomItem) int {
+item = JavaDesktopDynamic(item)
+
         var nextItem IABCustomItem; _ = nextItem
         var size int = this.Size(); _ = size
         for index := int(0); index < size; index++ {
@@ -251,10 +296,12 @@ func (this *ScrollSelectionForm) GetStartIndex() int {
 
 // throws Exception
 func (this *ScrollSelectionForm) GetSelectedIndexForPoint(point IGPoint) int {
-        var start int = this.GetStartIndex(); _ = start
+point = JavaDesktopDynamic(point)
+
+        var start int = JavaDesktopDynamic[IScrollSelectionForm](this).GetStartIndex(); _ = start
         var size int = this.Size(); _ = size
-        var dx int = this.GetDx(); _ = dx
-        var dy int = this.GetDy(); _ = dy
+        var dx int = JavaDesktopDynamic[IScrollSelectionForm](this).GetDx(); _ = dx
+        var dy int = JavaDesktopDynamic[IScrollSelectionForm](this).GetDy(); _ = dy
         var formTypeFactory *FormTypeFactory = FormTypeFactory_GetInstance(); _ = formTypeFactory
         var commonLabels *CommonLabels = CommonLabels_GetInstance(); _ = commonLabels
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
@@ -263,7 +310,7 @@ func (this *ScrollSelectionForm) GetSelectedIndexForPoint(point IGPoint) int {
         stringBuffer.Append(CommonSeps_GetInstance().SPACE)
         stringBuffer.Append(commonLabels.TOTAL_LABEL)
         stringBuffer.Appendint(size)
-        this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, ScrollSelectionForm_GET_SELECTED_INDEX)
+        this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, ScrollSelectionForm_GET_SELECTED_INDEX)
         var item IABCustomItem; _ = item
         var width int; _ = width
         var height int; _ = height
@@ -280,7 +327,7 @@ func (this *ScrollSelectionForm) GetSelectedIndexForPoint(point IGPoint) int {
                 stringBuffer.Append(CommonSeps_GetInstance().SPACE)
                 stringBuffer.Append(commonLabels.INDEX_LABEL)
                 stringBuffer.Appendint(index)
-                this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, ScrollSelectionForm_GET_SELECTED_INDEX)
+                this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, ScrollSelectionForm_GET_SELECTED_INDEX)
                 return index
             }
             if this.FormType == formTypeFactory.HORIZONTAL_FORM {
@@ -295,7 +342,7 @@ func (this *ScrollSelectionForm) GetSelectedIndexForPoint(point IGPoint) int {
                 }
             } else if this.FormType == formTypeFactory.NULL_FORM_TYPE {
             } else {
-                panic(errors.New(fmt.Sprint(formTypeFactory.UNK)))
+                panic(errors.New(JavaDesktopString(formTypeFactory.UNK)))
             }
         }
         return -1
@@ -323,7 +370,7 @@ func (this *ScrollSelectionForm) ProcessInputKey(gameKeyCode int) int {
             }
         } else if this.FormType == formTypeFactory.NULL_FORM_TYPE {
         } else {
-            panic(errors.New(fmt.Sprint(formTypeFactory.UNK)))
+            panic(errors.New(JavaDesktopString(formTypeFactory.UNK)))
         }
         var max_ int = this.Size() - 1; _ = max_
         if index < 0 {
@@ -338,8 +385,10 @@ func (this *ScrollSelectionForm) ProcessInputKey(gameKeyCode int) int {
 
 
 func (this *ScrollSelectionForm) IsInForm(point IGPoint) bool {
+point = JavaDesktopDynamic(point)
+
         if this.RectangleCollisionUtil.IsInside(this.X, this.Y - this.HalfBorder, this.Rectangle.GetMaxX() + this.Border, this.Rectangle.GetMaxY() + this.Border, point.GetX(), point.GetY()) {
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(StringUtil_GetInstance().ToString(point)).Append(ScrollSelectionForm_INSIDE_FORM)), this, ScrollSelectionForm_IS_IN_FORM)
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(StringUtil_GetInstance().ToString(point)).Append(ScrollSelectionForm_INSIDE_FORM)), this, ScrollSelectionForm_IS_IN_FORM)
             return true
         }
         return false
@@ -348,6 +397,10 @@ func (this *ScrollSelectionForm) IsInForm(point IGPoint) bool {
 
 // throws Exception
 func (this *ScrollSelectionForm) PaintItem(graphics IGraphics, index int, item IABCustomItem, x int, y int) int {
+graphics = JavaDesktopDynamic(graphics)
+
+item = JavaDesktopDynamic(item)
+
         item.PaintXY(graphics, x, y)
         var width int = item.GetMinimumWidth(); _ = width
         var height int = item.GetMinimumHeight(); _ = height
@@ -360,6 +413,10 @@ func (this *ScrollSelectionForm) PaintItem(graphics IGraphics, index int, item I
 
 // throws Exception
 func (this *ScrollSelectionForm) PaintUnselectedItem(graphics IGraphics, index int, item IABCustomItem, x int, y int) int {
+graphics = JavaDesktopDynamic(graphics)
+
+item = JavaDesktopDynamic(item)
+
         graphics.SetColor(this.GetButtonBasicColor().IntValue())
         item.PaintUnselected(graphics, x, y)
         return this.ScrollSelectionFormFormTypeItemIndexPaintable.Paint(graphics, index, item, x, y)
@@ -367,6 +424,8 @@ func (this *ScrollSelectionForm) PaintUnselectedItem(graphics IGraphics, index i
 
 
 func (this *ScrollSelectionForm) GetDiffX(item IABCustomItem) int {
+item = JavaDesktopDynamic(item)
+
         return 0
 }
 
@@ -390,3 +449,16 @@ func (this *ScrollSelectionForm) GetButtonBasicColor() *BasicColor {
         return this.ButtonBasicColor
 }
 
+
+var ScrollSelectionForm_classInit JavaClassInit
+func ScrollSelectionForm_EnsureInitialized() {
+ScrollSelectionForm_classInit.Ensure(func() {
+ScrollSelectionForm_NULL_SCROLL_SELECTION_FORM = NullUtil_GetInstance().NULL_OBJECT
+ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORM = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func ScrollSelectionForm_NULL_SCROLL_SELECTION_FORM_Access() *any { ScrollSelectionForm_EnsureInitialized(); return &ScrollSelectionForm_NULL_SCROLL_SELECTION_FORM }
+func ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORM_Access() *any { ScrollSelectionForm_EnsureInitialized(); return &ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORM }
+
+func (this *ScrollSelectionForm) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ScrollSelectionForm) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

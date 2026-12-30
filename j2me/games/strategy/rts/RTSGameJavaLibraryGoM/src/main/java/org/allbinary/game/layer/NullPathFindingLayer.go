@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type NullPathFindingLayer struct {
+javaDesktopSelf any
+
 }
 
 // Implements PathFindingLayerInterface
@@ -59,7 +61,7 @@ type INullPathFindingLayer interface {
     GetParentLayer() PathFindingLayerInterface
     GetRTSLayer2LogHelper() IRTSLayer2LogHelper
     SetTarget(targetGameLayer PathFindingLayerInterface)
-    Init(geographicMapCellHistory *GeographicMapCellHistory, geographicMapCellPositionBasicArrayList IBasicArrayList)
+    Init_Java(geographicMapCellHistory *GeographicMapCellHistory, geographicMapCellPositionBasicArrayList IBasicArrayList)
     GetMoveOutOfBuildAreaPath(geographicMapCellPosition IGeographicMapCellPosition) IBasicArrayList
     SetClosestGeographicMapCellHistory(pathsList IBasicArrayList)
     TeleportTo(geographicMapCellPosition IGeographicMapCellPosition)
@@ -90,10 +92,17 @@ func (this *NullPathFindingLayer) NullPathFindingLayer_() *NullPathFindingLayer 
     return this
 }
 
-var NullPathFindingLayer_NULL_PATH_FINDING_LAYER INullPathFindingLayer = NewNullPathFindingLayer()
+var NullPathFindingLayer_NULL_PATH_FINDING_LAYER INullPathFindingLayer 
 
 func NewNullPathFindingLayer() *NullPathFindingLayer {
-    this := &NullPathFindingLayer{}
+javaObject := new(NullPathFindingLayer)
+ return JavaInit_NewNullPathFindingLayer(javaObject, javaObject) }
+func JavaInit_NewNullPathFindingLayer(this *NullPathFindingLayer, javaSelf any) *NullPathFindingLayer {
+this.javaDesktopSelf = javaSelf
+
+NullPathFindingLayer_EnsureInitialized()
+
+    
     return this
 }
 
@@ -126,6 +135,8 @@ func (this *NullPathFindingLayer) GetHudPaintable() ISelectionHudPaintable {
 
 // throws Exception
 func (this *NullPathFindingLayer) HandleCost(ownerLayer PathFindingLayerInterface) {
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
         panic(errors.New(fmt.Sprint()))
 }
 
@@ -142,28 +153,38 @@ func (this *NullPathFindingLayer) GetRTSLayer2LogHelper() IRTSLayer2LogHelper {
 
 // throws Exception
 func (this *NullPathFindingLayer) SetTarget(targetGameLayer PathFindingLayerInterface) {
+targetGameLayer = JavaDesktopDynamic(targetGameLayer)
+
         panic(errors.New(fmt.Sprint()))
 }
 
 
 // throws Exception
-func (this *NullPathFindingLayer) Init(geographicMapCellHistory *GeographicMapCellHistory, geographicMapCellPositionBasicArrayList IBasicArrayList) {
+func (this *NullPathFindingLayer) Init_Java(geographicMapCellHistory *GeographicMapCellHistory, geographicMapCellPositionBasicArrayList IBasicArrayList) {
+geographicMapCellPositionBasicArrayList = JavaDesktopDynamic(geographicMapCellPositionBasicArrayList)
+
         panic(errors.New(fmt.Sprint()))
 }
 
 
 func (this *NullPathFindingLayer) GetMoveOutOfBuildAreaPath(geographicMapCellPosition IGeographicMapCellPosition) IBasicArrayList {
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
         panic(errors.New(fmt.Sprint()))
 }
 
 
 // throws Exception
 func (this *NullPathFindingLayer) SetClosestGeographicMapCellHistory(pathsList IBasicArrayList) {
+pathsList = JavaDesktopDynamic(pathsList)
+
         panic(errors.New(fmt.Sprint()))
 }
 
 
 func (this *NullPathFindingLayer) TeleportTo(geographicMapCellPosition IGeographicMapCellPosition) {
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
         panic(errors.New(fmt.Sprint()))
 }
 
@@ -209,6 +230,10 @@ func (this *NullPathFindingLayer) TrackToDXY(dx int, dy int) {
 
 // throws Exception
 func (this *NullPathFindingLayer) BuildingChase(allbinaryLayer IAllBinaryLayer, cellPosition IGeographicMapCellPosition) bool {
+cellPosition = JavaDesktopDynamic(cellPosition)
+
+allbinaryLayer = JavaDesktopDynamic(allbinaryLayer)
+
         panic(errors.New(fmt.Sprint()))
 }
 
@@ -280,3 +305,13 @@ func (this *NullPathFindingLayer) GetSourceId() int {
         panic(errors.New(fmt.Sprint()))
 }
 
+var NullPathFindingLayer_classInit JavaClassInit
+func NullPathFindingLayer_EnsureInitialized() {
+NullPathFindingLayer_classInit.Ensure(func() {
+NullPathFindingLayer_NULL_PATH_FINDING_LAYER = NewNullPathFindingLayer()
+})
+}
+func NullPathFindingLayer_NULL_PATH_FINDING_LAYER_Access() *INullPathFindingLayer { NullPathFindingLayer_EnsureInitialized(); return &NullPathFindingLayer_NULL_PATH_FINDING_LAYER }
+
+func (this *NullPathFindingLayer) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *NullPathFindingLayer) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

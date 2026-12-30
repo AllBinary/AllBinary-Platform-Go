@@ -52,13 +52,13 @@ type ImageCopyUtil struct {
     NO_COPY string
 }
 
-var ImageCopyUtil_Instance *ImageCopyUtil = NewImageCopyUtil()
+var ImageCopyUtil_Instance *ImageCopyUtil 
 
 func (this *ImageCopyUtil) initFields() {
     this.LogUtil = LogUtil_GetInstance()
     this.CommonStrings = CommonStrings_GetInstance()
     this.ImageCreationUtil = ImageCreationUtil_GetInstance()
-    this.Anchor = Anchor_TOP_LEFT
+    this.Anchor = (*Anchor_TOP_LEFT_Access())
     this.GameFeatureFactory = GameFeatureFactory_GetInstance()
     this.Features = Features_GetInstance()
     this.NO_COPY = "J2ME does not need to copy images after initial loading"
@@ -66,12 +66,19 @@ func (this *ImageCopyUtil) initFields() {
 
 
 func ImageCopyUtil_GetInstance() *ImageCopyUtil {
-        return ImageCopyUtil_Instance
+ImageCopyUtil_EnsureInitialized()
+
+        return (*ImageCopyUtil_Instance_Access())
 }
 
 
 func NewImageCopyUtil() *ImageCopyUtil {
-    this := &ImageCopyUtil{}
+javaObject := new(ImageCopyUtil)
+ return JavaInit_NewImageCopyUtil(javaObject, javaObject) }
+func JavaInit_NewImageCopyUtil(this *ImageCopyUtil, javaSelf any) *ImageCopyUtil {
+ImageCopyUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -79,12 +86,16 @@ func NewImageCopyUtil() *ImageCopyUtil {
 
 // throws Exception
 func (this *ImageCopyUtil) CreateImageForRotation(originalImage IImage) IImage {
+originalImage = JavaDesktopDynamic(originalImage)
+
         return this.CreateImage(originalImage)
 }
 
 
 // throws Exception
 func (this *ImageCopyUtil) CreateImage(originalImage IImage) IImage {
+originalImage = JavaDesktopDynamic(originalImage)
+
         if !this.Features.IsFeature(this.GameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION) {
             this.LogUtil.Put(this.NO_COPY, this, this.CommonStrings.CONSTRUCTOR, errors.New(fmt.Sprint()))
             return originalImage
@@ -94,7 +105,7 @@ func (this *ImageCopyUtil) CreateImage(originalImage IImage) IImage {
             image.GetGraphics().DrawImage(originalImage, 0, 0, this.Anchor)
             return image
         } else {
-            panic(errors.New(fmt.Sprint("Not Mutable")))
+            panic(errors.New(JavaDesktopString("Not Mutable")))
         }
     panic("unreachable")
 }
@@ -102,6 +113,8 @@ func (this *ImageCopyUtil) CreateImage(originalImage IImage) IImage {
 
 // throws Exception
 func (this *ImageCopyUtil) CreateImageScale(originalImage IImage, canvasScale float32, resize bool) IImage {
+originalImage = JavaDesktopDynamic(originalImage)
+
         if !this.Features.IsFeature(this.GameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION) {
             this.LogUtil.Put(this.NO_COPY, this, this.CommonStrings.CONSTRUCTOR, errors.New(fmt.Sprint()))
             return originalImage
@@ -124,8 +137,16 @@ func (this *ImageCopyUtil) CreateImageScale(originalImage IImage, canvasScale fl
             graphics.DrawImage(originalImage, halfWidthDelta, halfHeightDelta, this.Anchor)
             return image
         } else {
-            panic(errors.New(fmt.Sprint("Not Mutable")))
+            panic(errors.New(JavaDesktopString("Not Mutable")))
         }
     panic("unreachable")
 }
 
+
+var ImageCopyUtil_classInit JavaClassInit
+func ImageCopyUtil_EnsureInitialized() {
+ImageCopyUtil_classInit.Ensure(func() {
+ImageCopyUtil_Instance = NewImageCopyUtil()
+})
+}
+func ImageCopyUtil_Instance_Access() **ImageCopyUtil { ImageCopyUtil_EnsureInitialized(); return &ImageCopyUtil_Instance }

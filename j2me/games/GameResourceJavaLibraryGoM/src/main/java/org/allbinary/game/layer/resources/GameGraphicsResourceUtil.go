@@ -49,7 +49,7 @@ type GameGraphicsResourceUtil struct {
     Name string
 }
 
-var GameGraphicsResourceUtil_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GameGraphicsResourceUtil_Instance any 
 
 func (this *GameGraphicsResourceUtil) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -60,15 +60,22 @@ func (this *GameGraphicsResourceUtil) initFields() {
 
 
 func GameGraphicsResourceUtil_GetInstance() *GameGraphicsResourceUtil {
-        if GameGraphicsResourceUtil_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GameGraphicsResourceUtil_Instance = NewGameGraphicsResourceUtil()
+GameGraphicsResourceUtil_EnsureInitialized()
+
+        if (*GameGraphicsResourceUtil_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GameGraphicsResourceUtil_Instance_Access()) = NewGameGraphicsResourceUtil()
         }
-        return func() *GameGraphicsResourceUtil { value := any(GameGraphicsResourceUtil_Instance); if value == nil { var zero *GameGraphicsResourceUtil; return zero }; return value.(*GameGraphicsResourceUtil) }()
+        return func() *GameGraphicsResourceUtil { value := any((*GameGraphicsResourceUtil_Instance_Access())); if value == nil { var zero *GameGraphicsResourceUtil; return zero }; return value.(*GameGraphicsResourceUtil) }()
 }
 
 
 func NewGameGraphicsResourceUtil() *GameGraphicsResourceUtil {
-    this := &GameGraphicsResourceUtil{}
+javaObject := new(GameGraphicsResourceUtil)
+ return JavaInit_NewGameGraphicsResourceUtil(javaObject, javaObject) }
+func JavaInit_NewGameGraphicsResourceUtil(this *GameGraphicsResourceUtil, javaSelf any) *GameGraphicsResourceUtil {
+GameGraphicsResourceUtil_EnsureInitialized()
+
+    
     this.initFields()
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -121,14 +128,14 @@ func (this *GameGraphicsResourceUtil) GetStringForFeature(graphicsFeature *Graph
                 stringBuffer.Append(this.QUARTER)
                 stringBuffer.Append(this.SPRITE)
             } else {
-                panic(errors.New(fmt.Sprint("None/Unknown Sub Image Resource Type Specified")))
+                panic(errors.New(JavaDesktopString("None/Unknown Sub Image Resource Type Specified")))
             }
         } else if OpenGLFeatureUtil_GetInstance().IsAnyThreed() {
             stringBuffer.Append(CanvasStrings_GetInstance().OBJ_MODEL)
         } else {
-            panic(errors.New(fmt.Sprint("None/Unknown Main Image Resource Type Specified")))
+            panic(errors.New(JavaDesktopString("None/Unknown Main Image Resource Type Specified")))
         }
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 
@@ -136,3 +143,10 @@ func (this *GameGraphicsResourceUtil) GetName() string {
         return this.Name
 }
 
+var GameGraphicsResourceUtil_classInit JavaClassInit
+func GameGraphicsResourceUtil_EnsureInitialized() {
+GameGraphicsResourceUtil_classInit.Ensure(func() {
+GameGraphicsResourceUtil_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GameGraphicsResourceUtil_Instance_Access() *any { GameGraphicsResourceUtil_EnsureInitialized(); return &GameGraphicsResourceUtil_Instance }

@@ -49,8 +49,11 @@ type GameInputLayerManager struct {
 
 
 func NewGameInputLayerManager() *GameInputLayerManager {
-    this := &GameInputLayerManager{}
-        this.LayerManager = *NewLayerManager(LayerManagerNoDebug_GetInstance())
+javaObject := new(GameInputLayerManager)
+ return JavaInit_NewGameInputLayerManager(javaObject, javaObject) }
+func JavaInit_NewGameInputLayerManager(this *GameInputLayerManager, javaSelf any) *GameInputLayerManager {
+    
+        JavaInit_NewLayerManager(&this.LayerManager, javaSelf, LayerManagerNoDebug_GetInstance())
     return this
 }
 

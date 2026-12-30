@@ -50,7 +50,7 @@ type NoDecimalTrigTable struct {
     SCALE int
 }
 
-var NoDecimalTrigTable_Instance *NoDecimalTrigTable = NewNoDecimalTrigTable()
+var NoDecimalTrigTable_Instance *NoDecimalTrigTable 
 
 func (this *NoDecimalTrigTable) initFields() {
     this.MathUtil = MathUtil_GetInstance()
@@ -62,12 +62,19 @@ func (this *NoDecimalTrigTable) initFields() {
 
 
 func NoDecimalTrigTable_GetInstance() *NoDecimalTrigTable {
-        return NoDecimalTrigTable_Instance
+NoDecimalTrigTable_EnsureInitialized()
+
+        return (*NoDecimalTrigTable_Instance_Access())
 }
 
 
 func NewNoDecimalTrigTable() *NoDecimalTrigTable {
-    this := &NoDecimalTrigTable{}
+javaObject := new(NoDecimalTrigTable)
+ return JavaInit_NewNoDecimalTrigTable(javaObject, javaObject) }
+func JavaInit_NewNoDecimalTrigTable(this *NoDecimalTrigTable, javaSelf any) *NoDecimalTrigTable {
+NoDecimalTrigTable_EnsureInitialized()
+
+    
     this.initFields()
         var TOTAL_ANGLE int = int(AngleFactory_GetInstance().TOTAL_ANGLE); _ = TOTAL_ANGLE
         var MAX_VALUE int64 = (int64(Integer_MAX_VALUE)); _ = MAX_VALUE
@@ -1228,7 +1235,7 @@ func (this *NoDecimalTrigTable) AntiTan(dx int, dy int) int16 {
         stringBuffer.Append(CommonSeps_GetInstance().SPACE)
         stringBuffer.Append(PositionStrings_GetInstance().DX_LABEL)
         stringBuffer.Appendint(dy)
-        panic(errors.New(fmt.Sprint(fmt.Sprint(stringBuffer))))
+        panic(errors.New(JavaDesktopString(JavaDesktopString(stringBuffer))))
 }
 
 
@@ -1237,7 +1244,7 @@ func (this *NoDecimalTrigTable) AntiTanDebug(screenX int, screenY int, targetX i
         var METHOD_NAME string = "antiTanDebug"; _ = METHOD_NAME
         var TARGET_ANGLE string = " Targeting angle: "; _ = TARGET_ANGLE
         var stringMaker *StringMaker = NewStringMaker(); _ = stringMaker
-        PreLogUtil_Put(fmt.Sprint(stringMaker.Append("screenX: ").Appendint(screenX).Append(" screenY: ").Appendint(screenY).Append(" targetX: ").Appendint(targetX).Append(" targetY: ").Appendint(targetY)), this, METHOD_NAME)
+        PreLogUtil_Put(JavaDesktopString(stringMaker.Append("screenX: ").Appendint(screenX).Append(" screenY: ").Appendint(screenY).Append(" targetX: ").Appendint(targetX).Append(" targetY: ").Appendint(targetY)), this, METHOD_NAME)
         var targetX2 int = -targetX; _ = targetX2
         var targetY2 int = -targetY; _ = targetY2
         var screenX2 int = -screenX; _ = screenX2
@@ -1260,10 +1267,18 @@ func (this *NoDecimalTrigTable) AntiTanDebug(screenX int, screenY int, targetX i
                 angleOfTarget = this.AntiTan(dx[index], dy[index2])
                 angle = angleFactory.GetAt(int(angleOfTarget))
                 stringMaker.Delete(0, stringMaker.Length())
-                PreLogUtil_Put(fmt.Sprint(stringMaker.Append(CommonLabels_GetInstance().INDEX_LABEL).Appendint(index).Append(" index2: ").Appendint(index2).Append(PositionStrings_GetInstance().DX_LABEL).Appendint(dx[index]).Append(PositionStrings_GetInstance().DY_LABEL).Appendint(dy[index2]).Append(TARGET_ANGLE).Appendshort(angleOfTarget).Append(CommonSeps_GetInstance().EQUALS).Appendshort(angle.GetValue())), this, METHOD_NAME)
+                PreLogUtil_Put(JavaDesktopString(stringMaker.Append(CommonLabels_GetInstance().INDEX_LABEL).Appendint(index).Append(" index2: ").Appendint(index2).Append(PositionStrings_GetInstance().DX_LABEL).Appendint(dx[index]).Append(PositionStrings_GetInstance().DY_LABEL).Appendint(dy[index2]).Append(TARGET_ANGLE).Appendshort(angleOfTarget).Append(CommonSeps_GetInstance().EQUALS).Appendshort(angle.GetValue())), this, METHOD_NAME)
             }
         }
         angleOfTarget = this.AntiTan(dx[0], dy[0])
         return angleOfTarget
 }
 
+
+var NoDecimalTrigTable_classInit JavaClassInit
+func NoDecimalTrigTable_EnsureInitialized() {
+NoDecimalTrigTable_classInit.Ensure(func() {
+NoDecimalTrigTable_Instance = NewNoDecimalTrigTable()
+})
+}
+func NoDecimalTrigTable_Instance_Access() **NoDecimalTrigTable { NoDecimalTrigTable_EnsureInitialized(); return &NoDecimalTrigTable_Instance }

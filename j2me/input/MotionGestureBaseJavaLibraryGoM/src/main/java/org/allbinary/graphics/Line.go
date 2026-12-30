@@ -59,7 +59,18 @@ func (this *Line) initFields() {
 
 
 func NewLine(p1 IGPoint, p2 IGPoint) *Line {
-    this := &Line{}
+p1 = JavaDesktopDynamic(p1)
+
+p2 = JavaDesktopDynamic(p2)
+
+javaObject := new(Line)
+ return JavaInit_NewLine(javaObject, javaObject, p1, p2) }
+func JavaInit_NewLine(this *Line, javaSelf any, p1 IGPoint, p2 IGPoint) *Line {
+p1 = JavaDesktopDynamic(p1)
+
+p2 = JavaDesktopDynamic(p2)
+
+    
     this.initFields()
         this.P1 = PointFactory_GetInstance().ZERO_ZERO
         this.P2 = this.P1
@@ -101,12 +112,16 @@ func (this *Line) GetP2() IGPoint {
 
 
 func (this *Line) SetP1(p1 IGPoint) {
+p1 = JavaDesktopDynamic(p1)
+
         this.P1 = p1
         this.Update()
 }
 
 
 func (this *Line) SetP2(p2 IGPoint) {
+p2 = JavaDesktopDynamic(p2)
+
         this.P2 = p2
         this.Update()
 }

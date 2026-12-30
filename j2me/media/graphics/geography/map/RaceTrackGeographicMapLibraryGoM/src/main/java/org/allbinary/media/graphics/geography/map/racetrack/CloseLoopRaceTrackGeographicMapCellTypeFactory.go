@@ -46,20 +46,34 @@ type CloseLoopRaceTrackGeographicMapCellTypeFactory struct {
     RaceTrackGeographicMapCellTypeFactory
 }
 
-var CloseLoopRaceTrackGeographicMapCellTypeFactory_InstanceC *CloseLoopRaceTrackGeographicMapCellTypeFactory = NewCloseLoopRaceTrackGeographicMapCellTypeFactory()
+var CloseLoopRaceTrackGeographicMapCellTypeFactory_InstanceC *CloseLoopRaceTrackGeographicMapCellTypeFactory 
 
 
 func CloseLoopRaceTrackGeographicMapCellTypeFactory_GetInstance() *CloseLoopRaceTrackGeographicMapCellTypeFactory {
-        return CloseLoopRaceTrackGeographicMapCellTypeFactory_InstanceC
+CloseLoopRaceTrackGeographicMapCellTypeFactory_EnsureInitialized()
+
+        return (*CloseLoopRaceTrackGeographicMapCellTypeFactory_InstanceC_Access())
 }
 
 
 func NewCloseLoopRaceTrackGeographicMapCellTypeFactory() *CloseLoopRaceTrackGeographicMapCellTypeFactory {
-    this := &CloseLoopRaceTrackGeographicMapCellTypeFactory{}
-    this.RaceTrackGeographicMapCellTypeFactory = *NewRaceTrackGeographicMapCellTypeFactory()
+javaObject := new(CloseLoopRaceTrackGeographicMapCellTypeFactory)
+ return JavaInit_NewCloseLoopRaceTrackGeographicMapCellTypeFactory(javaObject, javaObject) }
+func JavaInit_NewCloseLoopRaceTrackGeographicMapCellTypeFactory(this *CloseLoopRaceTrackGeographicMapCellTypeFactory, javaSelf any) *CloseLoopRaceTrackGeographicMapCellTypeFactory {
+CloseLoopRaceTrackGeographicMapCellTypeFactory_EnsureInitialized()
+
+    
+    JavaInit_NewRaceTrackGeographicMapCellTypeFactory(&this.RaceTrackGeographicMapCellTypeFactory, javaSelf)
         this.EMPTY_CELL_TYPE = EmptyRaceRaceTrackGeographicMapCellTypeFactory_GetInstance().EMPTY_CELL_TYPE
         this.EASY_CELL_TYPE = this.EMPTY_CELL_TYPE
         this.FINISH_LINE_ROAD_CELL_TYPE = this.START_LINE_ROAD_CELL_TYPE
     return this
 }
 
+var CloseLoopRaceTrackGeographicMapCellTypeFactory_classInit JavaClassInit
+func CloseLoopRaceTrackGeographicMapCellTypeFactory_EnsureInitialized() {
+CloseLoopRaceTrackGeographicMapCellTypeFactory_classInit.Ensure(func() {
+CloseLoopRaceTrackGeographicMapCellTypeFactory_InstanceC = NewCloseLoopRaceTrackGeographicMapCellTypeFactory()
+})
+}
+func CloseLoopRaceTrackGeographicMapCellTypeFactory_InstanceC_Access() **CloseLoopRaceTrackGeographicMapCellTypeFactory { CloseLoopRaceTrackGeographicMapCellTypeFactory_EnsureInitialized(); return &CloseLoopRaceTrackGeographicMapCellTypeFactory_InstanceC }

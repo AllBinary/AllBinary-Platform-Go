@@ -56,8 +56,15 @@ func (this *GameCanvasPauseRunnable) initFields() {
 
 
 func NewGameCanvasPauseRunnable(allBinaryGameCanvas IAllBinaryGameCanvas) *GameCanvasPauseRunnable {
-    this := &GameCanvasPauseRunnable{}
-    this.GameRunnable = *NewGameRunnable()
+allBinaryGameCanvas = JavaDesktopDynamic(allBinaryGameCanvas)
+
+javaObject := new(GameCanvasPauseRunnable)
+ return JavaInit_NewGameCanvasPauseRunnable(javaObject, javaObject, allBinaryGameCanvas) }
+func JavaInit_NewGameCanvasPauseRunnable(this *GameCanvasPauseRunnable, javaSelf any, allBinaryGameCanvas IAllBinaryGameCanvas) *GameCanvasPauseRunnable {
+allBinaryGameCanvas = JavaDesktopDynamic(allBinaryGameCanvas)
+
+    
+    JavaInit_NewGameRunnable(&this.GameRunnable, javaSelf)
     this.initFields()
         this.AllBinaryGameCanvas = allBinaryGameCanvas
     return this
@@ -89,4 +96,3 @@ func (this *GameCanvasPauseRunnable) ProcessLoopSleep() {
             return
         }
 }
-

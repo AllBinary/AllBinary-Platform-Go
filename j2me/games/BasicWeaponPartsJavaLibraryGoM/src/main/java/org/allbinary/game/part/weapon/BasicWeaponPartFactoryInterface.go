@@ -46,4 +46,3 @@ type BasicWeaponPartFactoryInterface interface {
     GetInstance() IBasicWeaponPart
 }
 
-

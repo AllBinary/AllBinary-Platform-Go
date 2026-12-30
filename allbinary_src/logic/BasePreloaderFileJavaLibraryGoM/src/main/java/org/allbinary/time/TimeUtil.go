@@ -45,17 +45,24 @@ var _ = unicode.IsDigit
 type TimeUtil struct {
 }
 
-var TimeUtil_Instance *TimeUtil = NewTimeUtil()
-var TimeUtil_Calendar *Calendar = Calendar_GetInstance()
+var TimeUtil_Instance *TimeUtil 
+var TimeUtil_Calendar *Calendar 
 
 func NewTimeUtil() *TimeUtil {
-    this := &TimeUtil{}
+javaObject := new(TimeUtil)
+ return JavaInit_NewTimeUtil(javaObject, javaObject) }
+func JavaInit_NewTimeUtil(this *TimeUtil, javaSelf any) *TimeUtil {
+TimeUtil_EnsureInitialized()
+
+    
     return this
 }
 
 
 func TimeUtil_GetInstance() *TimeUtil {
-        return TimeUtil_Instance
+TimeUtil_EnsureInitialized()
+
+        return (*TimeUtil_Instance_Access())
 }
 
 
@@ -91,9 +98,19 @@ func (this *TimeUtil) SetExpirationCalendar(calendar *Calendar, yearsString stri
 
 
 func (this *TimeUtil) GetTotalTime(yearString string, monthString string, dayString string, hourString string, minuteString string, secondString string) int64 {
-        var time int64 = TimeUtil_Calendar.GetTimeInMillis(); _ = time
-        this.SetExpirationCalendar(TimeUtil_Calendar, yearString, monthString, dayString, hourString, minuteString, secondString)
-        var timeDelta int64 = TimeUtil_Calendar.GetTimeInMillis(); _ = timeDelta
+        var time int64 = (*TimeUtil_Calendar_Access()).GetTimeInMillis(); _ = time
+        this.SetExpirationCalendar((*TimeUtil_Calendar_Access()), yearString, monthString, dayString, hourString, minuteString, secondString)
+        var timeDelta int64 = (*TimeUtil_Calendar_Access()).GetTimeInMillis(); _ = timeDelta
         return timeDelta - time
 }
 
+
+var TimeUtil_classInit JavaClassInit
+func TimeUtil_EnsureInitialized() {
+TimeUtil_classInit.Ensure(func() {
+TimeUtil_Instance = NewTimeUtil()
+TimeUtil_Calendar = Calendar_GetInstance()
+})
+}
+func TimeUtil_Instance_Access() **TimeUtil { TimeUtil_EnsureInitialized(); return &TimeUtil_Instance }
+func TimeUtil_Calendar_Access() **Calendar { TimeUtil_EnsureInitialized(); return &TimeUtil_Calendar }

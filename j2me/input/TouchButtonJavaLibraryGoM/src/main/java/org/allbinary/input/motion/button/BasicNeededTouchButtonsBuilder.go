@@ -53,8 +53,11 @@ func (this *BasicNeededTouchButtonsBuilder) initFields() {
 }
 
 func NewBasicNeededTouchButtonsBuilder() *BasicNeededTouchButtonsBuilder {
-    this := &BasicNeededTouchButtonsBuilder{}
-    this.BaseTouchInput = *NewBaseTouchInput()
+javaObject := new(BasicNeededTouchButtonsBuilder)
+ return JavaInit_NewBasicNeededTouchButtonsBuilder(javaObject, javaObject) }
+func JavaInit_NewBasicNeededTouchButtonsBuilder(this *BasicNeededTouchButtonsBuilder, javaSelf any) *BasicNeededTouchButtonsBuilder {
+    
+    JavaInit_NewBaseTouchInput(&this.BaseTouchInput, javaSelf)
     this.initFields()
     return this
 }

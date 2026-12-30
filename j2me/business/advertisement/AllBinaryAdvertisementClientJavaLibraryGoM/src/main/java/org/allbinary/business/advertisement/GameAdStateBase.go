@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GameAdStateBase struct {
+javaDesktopSelf any
+
     AdConfigurationP IAdConfiguration
     AdvertisementsP *Advertisements
     OkayToShowAdsP bool
@@ -87,7 +89,16 @@ func (this *GameAdStateBase) initFields() {
 
 
 func NewGameAdStateBase(adConfiguration IAdConfiguration) *GameAdStateBase {
-    this := &GameAdStateBase{}
+adConfiguration = JavaDesktopDynamic(adConfiguration)
+
+javaObject := new(GameAdStateBase)
+ return JavaInit_NewGameAdStateBase(javaObject, javaObject, adConfiguration) }
+func JavaInit_NewGameAdStateBase(this *GameAdStateBase, javaSelf any, adConfiguration IAdConfiguration) *GameAdStateBase {
+this.javaDesktopSelf = javaSelf
+
+adConfiguration = JavaDesktopDynamic(adConfiguration)
+
+    
     this.initFields()
         this.AdConfigurationP = adConfiguration
     return this
@@ -126,6 +137,8 @@ func (this *GameAdStateBase) Hide() {
 
 
 func (this *GameAdStateBase) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         ForcedLogUtil_Log(EventStrings_GetInstance().PERFORMANCE_MESSAGE, this)
 }
 
@@ -191,3 +204,5 @@ func (this *GameAdStateBase) IsEnabled() bool {
         return false
 }
 
+func (this *GameAdStateBase) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GameAdStateBase) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

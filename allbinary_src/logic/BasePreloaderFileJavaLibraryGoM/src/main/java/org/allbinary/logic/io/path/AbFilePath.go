@@ -49,13 +49,16 @@ type AbFilePath struct {
 
 
 func NewAbFilePath(aPath string) *AbFilePath {
-    this := &AbFilePath{}
-        this.AbPath = *NewAbPath(StringUtil_GetInstance().EMPTY_STRING, StringUtil_GetInstance().EMPTY_STRING)
+javaObject := new(AbFilePath)
+ return JavaInit_NewAbFilePath(javaObject, javaObject, aPath) }
+func JavaInit_NewAbFilePath(this *AbFilePath, javaSelf any, aPath string) *AbFilePath {
+    
+        JavaInit_NewAbPath(&this.AbPath, javaSelf, StringUtil_GetInstance().EMPTY_STRING, StringUtil_GetInstance().EMPTY_STRING)
         var pathData *AbPathData = AbPathData_GetInstance(); _ = pathData
         var abPathUtil *PathUtil = PathUtil_GetInstance(); _ = abPathUtil
         this.Schema = this.GetSchema(aPath)
         this.SetName(pathData.GetNameFromPath(aPath))
-        this.SetPath(abPathUtil.Adjust(this.GetPathFromPath(fmt.Sprint(abPathUtil.RemoveNameFromPath(aPath)))))
+        this.SetPath(abPathUtil.Adjust(this.GetPathFromPath(JavaDesktopString(abPathUtil.RemoveNameFromPath(aPath)))))
     return this
 }
 

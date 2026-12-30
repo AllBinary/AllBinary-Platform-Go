@@ -51,13 +51,19 @@ type UpDownVectorAIFactory struct {
 
 
 func NewUpDownVectorAIFactory() *UpDownVectorAIFactory {
-    this := &UpDownVectorAIFactory{}
+javaObject := new(UpDownVectorAIFactory)
+ return JavaInit_NewUpDownVectorAIFactory(javaObject, javaObject) }
+func JavaInit_NewUpDownVectorAIFactory(this *UpDownVectorAIFactory, javaSelf any) *UpDownVectorAIFactory {
+    
     return this
 }
 
 
 // throws Exception
 func (this *UpDownVectorAIFactory) GetInstance(hashtable *ABHashtable[any, any], ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) ArtificialIntelligenceInterface {
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
         return NewUpDownVectorAI(ownerLayerInterface, gameInput)
 }
-

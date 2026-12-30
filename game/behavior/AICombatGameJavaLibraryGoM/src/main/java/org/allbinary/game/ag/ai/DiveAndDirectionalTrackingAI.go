@@ -80,7 +80,7 @@ func (this *DiveAndDirectionalTrackingAI) initFields() {
     
     this.DirectionOfTarget = Direction_GetInstance(0)
     this.MIN_DISTANCE = 40
-    this.LastTrackingLayerInterface = AllBinaryLayer_NULL_ALLBINARY_LAYER
+    this.LastTrackingLayerInterface = (*AllBinaryLayer_NULL_ALLBINARY_LAYER_Access())
     
     
     this.LastDirection = DirectionFactory_GetInstance().NO_DIRECTION
@@ -88,8 +88,27 @@ func (this *DiveAndDirectionalTrackingAI) initFields() {
 
 
 func NewDiveAndDirectionalTrackingAI(ownerLayerInterface IAllBinaryLayer, artificialIntelligenceInterface ArtificialIntelligenceInterface, gameInput IGameInput, visitor IVisitor) *DiveAndDirectionalTrackingAI {
-    this := &DiveAndDirectionalTrackingAI{}
-        this.BasicAI = *NewBasicAI(ownerLayerInterface, gameInput)
+artificialIntelligenceInterface = JavaDesktopDynamic(artificialIntelligenceInterface)
+
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+visitor = JavaDesktopDynamic(visitor)
+
+javaObject := new(DiveAndDirectionalTrackingAI)
+ return JavaInit_NewDiveAndDirectionalTrackingAI(javaObject, javaObject, ownerLayerInterface, artificialIntelligenceInterface, gameInput, visitor) }
+func JavaInit_NewDiveAndDirectionalTrackingAI(this *DiveAndDirectionalTrackingAI, javaSelf any, ownerLayerInterface IAllBinaryLayer, artificialIntelligenceInterface ArtificialIntelligenceInterface, gameInput IGameInput, visitor IVisitor) *DiveAndDirectionalTrackingAI {
+artificialIntelligenceInterface = JavaDesktopDynamic(artificialIntelligenceInterface)
+
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+visitor = JavaDesktopDynamic(visitor)
+
+    
+        JavaInit_NewBasicAI(&this.BasicAI, javaSelf, ownerLayerInterface, gameInput)
         this.initFields()
         this.AiVistor = visitor
         this.ArtificialIntelligenceInterface = artificialIntelligenceInterface
@@ -105,6 +124,8 @@ func NewDiveAndDirectionalTrackingAI(ownerLayerInterface IAllBinaryLayer, artifi
 
 // throws Exception
 func (this *DiveAndDirectionalTrackingAI) ProcessAI(allBinaryLayerManager IAllBinaryLayerManager) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
         if this.IsBeyondTarget() {
             this.Init()
             this.VelocityInterface.Zero()
@@ -128,6 +149,8 @@ func (this *DiveAndDirectionalTrackingAI) Init() {
 
 // throws Exception
 func (this *DiveAndDirectionalTrackingAI) Target(allBinaryLayerManager IAllBinaryLayerManager) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
         if this.List.Size() == 0 {
             return
         }
@@ -297,6 +320,8 @@ func (this *DiveAndDirectionalTrackingAI) IsBeyondTarget() bool {
 
 
 func (this *DiveAndDirectionalTrackingAI) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         ForcedLogUtil_Log(EventStrings_GetInstance().PERFORMANCE_MESSAGE, this)
 }
 
@@ -310,6 +335,7 @@ func (this *DiveAndDirectionalTrackingAI) OnDestroyed(destroyedEvent *DestroyedE
         if this.GetOwnerLayerInterface() == destroyedEvent.GetLayerInterface() {
             TrackingEventHandler_GetInstance().RemoveListener(this)
             DestroyedEventHandler_GetInstance().RemoveListener(this)
+            this.List.Clear()
         }
 }
 
@@ -347,10 +373,9 @@ func (this *DiveAndDirectionalTrackingAI) ToString() string {
         stringBuffer.Append(this.BasicAI.ToString())
         stringBuffer.Append(" LastDirection: ")
         stringBuffer.Append(StringUtil_GetInstance().ToString(this.GetLastDirection()))
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *DiveAndDirectionalTrackingAI) String() string {
     return this.ToString()
 }
-

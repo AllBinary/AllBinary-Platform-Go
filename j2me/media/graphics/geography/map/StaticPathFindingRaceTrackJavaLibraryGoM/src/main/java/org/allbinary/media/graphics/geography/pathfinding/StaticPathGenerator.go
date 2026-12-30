@@ -43,11 +43,25 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type StaticPathGenerator struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
     BasicArrayListUtil *BasicArrayListUtil
 }
 
 // Implements PathGeneratorInterface
+
+// The Java class StaticPathGenerator has subclasses so its variables are this interface
+type IStaticPathGenerator interface {
+    StaticPathGenerator_() *StaticPathGenerator
+    Init(geographicMapInterface any, totalPaths int)
+    GetGeographicMapCellPositionListFromBasicGeographicMapCellPositionList(geographicMapCellPositionFactory IBasicGeographicMapCellPositionFactory, pathList IBasicArrayList) IBasicArrayList
+    CreateList(geographicMapInterface IBasicGeographicMap, geographicMapCellHistory *GeographicMapCellHistory, pathFindingInfo *PathFindingInfo, totalPaths int) IBasicArrayList
+}
+
+func (this *StaticPathGenerator) StaticPathGenerator_() *StaticPathGenerator {
+    return this
+}
 
 
 func (this *StaticPathGenerator) initFields() {
@@ -57,7 +71,12 @@ func (this *StaticPathGenerator) initFields() {
 
 
 func NewStaticPathGenerator() *StaticPathGenerator {
-    this := &StaticPathGenerator{}
+javaObject := new(StaticPathGenerator)
+ return JavaInit_NewStaticPathGenerator(javaObject, javaObject) }
+func JavaInit_NewStaticPathGenerator(this *StaticPathGenerator, javaSelf any) *StaticPathGenerator {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         PreLogUtil_Put("Using Static Path Finding", this, CommonStrings_GetInstance().CONSTRUCTOR)
     return this
@@ -71,6 +90,10 @@ func (this *StaticPathGenerator) Init(geographicMapInterface any, totalPaths int
 
 // throws Exception
 func (this *StaticPathGenerator) GetGeographicMapCellPositionListFromBasicGeographicMapCellPositionList(geographicMapCellPositionFactory IBasicGeographicMapCellPositionFactory, pathList IBasicArrayList) IBasicArrayList {
+geographicMapCellPositionFactory = JavaDesktopDynamic(geographicMapCellPositionFactory)
+
+pathList = JavaDesktopDynamic(pathList)
+
         var list IBasicArrayList = NewBasicArrayListD(); _ = list
         var size int = pathList.Size(); _ = size
         var basicGeographicMapCellPosition ICellPosition; _ = basicGeographicMapCellPosition
@@ -86,6 +109,8 @@ func (this *StaticPathGenerator) GetGeographicMapCellPositionListFromBasicGeogra
 
 // throws Exception
 func (this *StaticPathGenerator) CreateList(geographicMapInterface IBasicGeographicMap, geographicMapCellHistory *GeographicMapCellHistory, pathFindingInfo *PathFindingInfo, totalPaths int) IBasicArrayList {
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 IBasicArrayList) {
             defer func() {
@@ -114,7 +139,7 @@ func (this *StaticPathGenerator) CreateList(geographicMapInterface IBasicGeograp
                 pathCacheFactory.Add(mapIdInteger, list)
                 pathCacheFactory.Remove(smallIntegerSingletonFactory.GetAt(id))
             }
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Using Cached Path(s): ").Append(StringUtil_GetInstance().ToString(list))), this, commonStrings.GET_INSTANCE)
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("Using Cached Path(s): ").Append(StringUtil_GetInstance().ToString(list))), this, commonStrings.GET_INSTANCE)
             tryControl1, tryResult1 = 1, list; return
             return
         }(); tryControl1 == 1 {
@@ -124,3 +149,5 @@ func (this *StaticPathGenerator) CreateList(geographicMapInterface IBasicGeograp
     panic("unreachable")
 }
 
+func (this *StaticPathGenerator) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *StaticPathGenerator) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

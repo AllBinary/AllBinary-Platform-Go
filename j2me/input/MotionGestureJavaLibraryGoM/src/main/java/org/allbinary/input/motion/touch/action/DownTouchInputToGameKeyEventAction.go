@@ -46,20 +46,34 @@ type DownTouchInputToGameKeyEventAction struct {
     GameKeyCompleteMotionGestureInputEvent
 }
 
-var DownTouchInputToGameKeyEventAction_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var DownTouchInputToGameKeyEventAction_Instance any 
 
 
 func DownTouchInputToGameKeyEventAction_GetInstance() IGameKeyCompleteMotionGestureInputEvent {
-        if DownTouchInputToGameKeyEventAction_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            DownTouchInputToGameKeyEventAction_Instance = NewDownTouchInputToGameKeyEventAction()
+DownTouchInputToGameKeyEventAction_EnsureInitialized()
+
+        if (*DownTouchInputToGameKeyEventAction_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*DownTouchInputToGameKeyEventAction_Instance_Access()) = NewDownTouchInputToGameKeyEventAction()
         }
-        return func() IGameKeyCompleteMotionGestureInputEvent { value := any(DownTouchInputToGameKeyEventAction_Instance); if value == nil { var zero IGameKeyCompleteMotionGestureInputEvent; return zero }; return value.(IGameKeyCompleteMotionGestureInputEvent) }()
+        return func() IGameKeyCompleteMotionGestureInputEvent { value := any((*DownTouchInputToGameKeyEventAction_Instance_Access())); if value == nil { var zero IGameKeyCompleteMotionGestureInputEvent; return zero }; return value.(IGameKeyCompleteMotionGestureInputEvent) }()
 }
 
 
 func NewDownTouchInputToGameKeyEventAction() *DownTouchInputToGameKeyEventAction {
-    this := &DownTouchInputToGameKeyEventAction{}
-        this.GameKeyCompleteMotionGestureInputEvent = *NewGameKeyCompleteMotionGestureInputEvent("Down Action", TouchMotionGestureFactory_GetInstance().DOWN, PlatformInputMappingFactory_GetInstance().GetPersistentInputMappingInstance().GetInputMapping())
+javaObject := new(DownTouchInputToGameKeyEventAction)
+ return JavaInit_NewDownTouchInputToGameKeyEventAction(javaObject, javaObject) }
+func JavaInit_NewDownTouchInputToGameKeyEventAction(this *DownTouchInputToGameKeyEventAction, javaSelf any) *DownTouchInputToGameKeyEventAction {
+DownTouchInputToGameKeyEventAction_EnsureInitialized()
+
+    
+        JavaInit_NewGameKeyCompleteMotionGestureInputEvent(&this.GameKeyCompleteMotionGestureInputEvent, javaSelf, "Down Action", TouchMotionGestureFactory_GetInstance().DOWN, PlatformInputMappingFactory_GetInstance().GetPersistentInputMappingInstance().GetInputMapping())
     return this
 }
 
+var DownTouchInputToGameKeyEventAction_classInit JavaClassInit
+func DownTouchInputToGameKeyEventAction_EnsureInitialized() {
+DownTouchInputToGameKeyEventAction_classInit.Ensure(func() {
+DownTouchInputToGameKeyEventAction_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func DownTouchInputToGameKeyEventAction_Instance_Access() *any { DownTouchInputToGameKeyEventAction_EnsureInitialized(); return &DownTouchInputToGameKeyEventAction_Instance }

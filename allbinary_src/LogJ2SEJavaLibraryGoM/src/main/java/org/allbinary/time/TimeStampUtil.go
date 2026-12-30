@@ -47,7 +47,7 @@ type TimeStampUtil struct {
     SimpleDataFormat *SimpleDateFormat
 }
 
-var TimeStampUtil_Instance *TimeStampUtil = NewTimeStampUtil()
+var TimeStampUtil_Instance *TimeStampUtil 
 
 func (this *TimeStampUtil) initFields() {
     this.SimpleDataFormat = NewSimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS")
@@ -55,12 +55,19 @@ func (this *TimeStampUtil) initFields() {
 
 
 func TimeStampUtil_GetInstance() *TimeStampUtil {
-        return TimeStampUtil_Instance
+TimeStampUtil_EnsureInitialized()
+
+        return (*TimeStampUtil_Instance_Access())
 }
 
 
 func NewTimeStampUtil() *TimeStampUtil {
-    this := &TimeStampUtil{}
+javaObject := new(TimeStampUtil)
+ return JavaInit_NewTimeStampUtil(javaObject, javaObject) }
+func JavaInit_NewTimeStampUtil(this *TimeStampUtil, javaSelf any) *TimeStampUtil {
+TimeStampUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -72,3 +79,10 @@ func (this *TimeStampUtil) GetAsString() string {
         return this.SimpleDataFormat.Format(date)
 }
 
+var TimeStampUtil_classInit JavaClassInit
+func TimeStampUtil_EnsureInitialized() {
+TimeStampUtil_classInit.Ensure(func() {
+TimeStampUtil_Instance = NewTimeStampUtil()
+})
+}
+func TimeStampUtil_Instance_Access() **TimeStampUtil { TimeStampUtil_EnsureInitialized(); return &TimeStampUtil_Instance }

@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type CountedPickedUpLayerInterfaceFactory struct {
+javaDesktopSelf any
+
     PickedUpLayerInterfaceFactory
     Id int
 }
@@ -62,7 +64,7 @@ func (this *CountedPickedUpLayerInterfaceFactory) CountedPickedUpLayerInterfaceF
     return this
 }
 
-var CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY ICountedPickedUpLayerInterfaceFactory = NewCountedPickedUpLayerInterfaceFactory(PickedUpLayerTypeFactory_GetInstance().NONE, IconLayer_NULL_ICON_LAYER, NullAnimationFactory_GetFactoryInstance().GetInstance(0))
+var CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY ICountedPickedUpLayerInterfaceFactory 
 
 func (this *CountedPickedUpLayerInterfaceFactory) initFields() {
     
@@ -70,8 +72,19 @@ func (this *CountedPickedUpLayerInterfaceFactory) initFields() {
 
 
 func NewCountedPickedUpLayerInterfaceFactory(pickeUpLayerType *PickedUpLayerType, iconLayer *IconLayer, animationInterface IAnimation) *CountedPickedUpLayerInterfaceFactory {
-    this := &CountedPickedUpLayerInterfaceFactory{}
-        this.PickedUpLayerInterfaceFactory = *NewPickedUpLayerInterfaceFactory(pickeUpLayerType, iconLayer, animationInterface)
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+javaObject := new(CountedPickedUpLayerInterfaceFactory)
+ return JavaInit_NewCountedPickedUpLayerInterfaceFactory(javaObject, javaObject, pickeUpLayerType, iconLayer, animationInterface) }
+func JavaInit_NewCountedPickedUpLayerInterfaceFactory(this *CountedPickedUpLayerInterfaceFactory, javaSelf any, pickeUpLayerType *PickedUpLayerType, iconLayer *IconLayer, animationInterface IAnimation) *CountedPickedUpLayerInterfaceFactory {
+this.javaDesktopSelf = javaSelf
+
+animationInterface = JavaDesktopDynamic(animationInterface)
+
+CountedPickedUpLayerInterfaceFactory_EnsureInitialized()
+
+    
+        JavaInit_NewPickedUpLayerInterfaceFactory(&this.PickedUpLayerInterfaceFactory, javaSelf, pickeUpLayerType, iconLayer, animationInterface)
         this.initFields()
         var list IBasicArrayList = CountedPickedUpLayerInterfaceFactoryPool_GetInstance().GetList(); _ = list
         this.Id = list.Size()
@@ -82,7 +95,7 @@ func NewCountedPickedUpLayerInterfaceFactory(pickeUpLayerType *PickedUpLayerType
 
 // throws Exception
 func (this *CountedPickedUpLayerInterfaceFactory) GetNextInstance(hashtable *ABHashtable[any, any], x int, y int, z int) IAllBinaryLayer {
-        panic(errors.New(fmt.Sprint(CommonStrings_GetInstance().NOT_IMPLEMENTED)))
+        panic(errors.New(JavaDesktopString(CommonStrings_GetInstance().NOT_IMPLEMENTED)))
 }
 
 
@@ -95,3 +108,13 @@ func (this *CountedPickedUpLayerInterfaceFactory) GetId() int {
         return this.Id
 }
 
+var CountedPickedUpLayerInterfaceFactory_classInit JavaClassInit
+func CountedPickedUpLayerInterfaceFactory_EnsureInitialized() {
+CountedPickedUpLayerInterfaceFactory_classInit.Ensure(func() {
+CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY = NewCountedPickedUpLayerInterfaceFactory(PickedUpLayerTypeFactory_GetInstance().NONE, (*IconLayer_NULL_ICON_LAYER_Access()), NullAnimationFactory_GetFactoryInstance().GetInstance(0))
+})
+}
+func CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY_Access() *ICountedPickedUpLayerInterfaceFactory { CountedPickedUpLayerInterfaceFactory_EnsureInitialized(); return &CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY }
+
+func (this *CountedPickedUpLayerInterfaceFactory) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *CountedPickedUpLayerInterfaceFactory) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

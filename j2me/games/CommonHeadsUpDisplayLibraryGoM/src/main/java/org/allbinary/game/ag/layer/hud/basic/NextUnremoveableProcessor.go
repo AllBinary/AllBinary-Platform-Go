@@ -46,7 +46,7 @@ var _ = Java_Equals
 
 type NextUnremoveableProcessor struct {
     Processor
-    UpdateMeasurementProcessor *PlayerGameNotificationHud
+    UpdateMeasurementProcessor IPlayerGameNotificationHud
 }
 
 
@@ -55,9 +55,16 @@ func (this *NextUnremoveableProcessor) initFields() {
 }
 
 
-func NewNextUnremoveableProcessor(updateMeasurementProcessor *PlayerGameNotificationHud) *NextUnremoveableProcessor {
-    this := &NextUnremoveableProcessor{}
-    this.Processor = *NewProcessor()
+func NewNextUnremoveableProcessor(updateMeasurementProcessor IPlayerGameNotificationHud) *NextUnremoveableProcessor {
+updateMeasurementProcessor = JavaDesktopDynamic(updateMeasurementProcessor)
+
+javaObject := new(NextUnremoveableProcessor)
+ return JavaInit_NewNextUnremoveableProcessor(javaObject, javaObject, updateMeasurementProcessor) }
+func JavaInit_NewNextUnremoveableProcessor(this *NextUnremoveableProcessor, javaSelf any, updateMeasurementProcessor IPlayerGameNotificationHud) *NextUnremoveableProcessor {
+updateMeasurementProcessor = JavaDesktopDynamic(updateMeasurementProcessor)
+
+    
+    JavaInit_NewProcessor(&this.Processor, javaSelf)
     this.initFields()
         this.UpdateMeasurementProcessor = updateMeasurementProcessor
     return this
@@ -68,4 +75,3 @@ func NewNextUnremoveableProcessor(updateMeasurementProcessor *PlayerGameNotifica
 func (this *NextUnremoveableProcessor) Process() {
         this.UpdateMeasurementProcessor.SetNextUnremoveableProcess()
 }
-

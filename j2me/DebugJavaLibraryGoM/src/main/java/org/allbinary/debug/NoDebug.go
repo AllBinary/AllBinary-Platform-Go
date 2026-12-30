@@ -47,16 +47,23 @@ type NoDebug struct {
 
 // Implements DebugInterface
 
-var NoDebug_SINGLETON DebugInterface = NewNoDebug()
+var NoDebug_SINGLETON DebugInterface 
 
 func NewNoDebug() *NoDebug {
-    this := &NoDebug{}
+javaObject := new(NoDebug)
+ return JavaInit_NewNoDebug(javaObject, javaObject) }
+func JavaInit_NewNoDebug(this *NoDebug, javaSelf any) *NoDebug {
+NoDebug_EnsureInitialized()
+
+    
     return this
 }
 
 
 func NoDebug_GetInstance() DebugInterface {
-        return NoDebug_SINGLETON
+NoDebug_EnsureInitialized()
+
+        return (*NoDebug_SINGLETON_Access())
 }
 
 
@@ -82,3 +89,11 @@ func (this *NoDebug) IsRunning() bool {
         return false
 }
 
+
+var NoDebug_classInit JavaClassInit
+func NoDebug_EnsureInitialized() {
+NoDebug_classInit.Ensure(func() {
+NoDebug_SINGLETON = NewNoDebug()
+})
+}
+func NoDebug_SINGLETON_Access() *DebugInterface { NoDebug_EnsureInitialized(); return &NoDebug_SINGLETON }

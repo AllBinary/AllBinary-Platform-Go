@@ -49,8 +49,11 @@ type AllBinaryEventCircularPool struct {
 
 
 func NewAllBinaryEventCircularPool(max_ int) *AllBinaryEventCircularPool {
-    this := &AllBinaryEventCircularPool{}
-    this.BaseCircularPool = *NewBaseCircularPool()
+javaObject := new(AllBinaryEventCircularPool)
+ return JavaInit_NewAllBinaryEventCircularPool(javaObject, javaObject, max_) }
+func JavaInit_NewAllBinaryEventCircularPool(this *AllBinaryEventCircularPool, javaSelf any, max_ int) *AllBinaryEventCircularPool {
+    
+    JavaInit_NewBaseCircularPool(&this.BaseCircularPool, javaSelf)
         this.OBJECT_ARRAY = make([]any, max_)
         this.CircularIndexUtil = CircularIndexUtil_CreateInstance(max_)
     return this
@@ -58,6 +61,8 @@ func NewAllBinaryEventCircularPool(max_ int) *AllBinaryEventCircularPool {
 
 
 func (this *AllBinaryEventCircularPool) InitAllBinaryEventCircularPool(allBinaryEventObjectFactoryInterface AllBinaryEventObjectFactoryInterface) {
+allBinaryEventObjectFactoryInterface = JavaDesktopDynamic(allBinaryEventObjectFactoryInterface)
+
         this.CircularIndexUtil.SetIndex(0)
         var size int = this.CircularIndexUtil.GetSize(); _ = size
         for index := int(0); index < size; index++ {

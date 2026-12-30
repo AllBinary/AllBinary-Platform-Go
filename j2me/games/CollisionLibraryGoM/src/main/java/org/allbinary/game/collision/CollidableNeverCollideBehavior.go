@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type CollidableNeverCollideBehavior struct {
+javaDesktopSelf any
+
     CollidableBaseBehavior
 }
 
@@ -63,27 +65,50 @@ func (this *CollidableNeverCollideBehavior) CollidableNeverCollideBehavior_() *C
 
 
 func NewCollidableNeverCollideBehavior(isCollidable bool) *CollidableNeverCollideBehavior {
-    this := &CollidableNeverCollideBehavior{}
-        this.CollidableBaseBehavior = *NewCollidableBaseBehavior(isCollidable)
+javaObject := new(CollidableNeverCollideBehavior)
+ return JavaInit_NewCollidableNeverCollideBehavior(javaObject, javaObject, isCollidable) }
+func JavaInit_NewCollidableNeverCollideBehavior(this *CollidableNeverCollideBehavior, javaSelf any, isCollidable bool) *CollidableNeverCollideBehavior {
+this.javaDesktopSelf = javaSelf
+
+    
+        JavaInit_NewCollidableBaseBehavior(&this.CollidableBaseBehavior, javaSelf, isCollidable)
     return this
 }
 
 
 func (this *CollidableNeverCollideBehavior) IsCollision(ownerLayer ICollidableCompositeLayer, allbinaryCollidableLayer ICollidableCompositeLayer) bool {
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
+allbinaryCollidableLayer = JavaDesktopDynamic(allbinaryCollidableLayer)
+
         return false
 }
 
 
 // throws Exception
 func (this *CollidableNeverCollideBehavior) Collide(ownerLayer ICollidableCompositeLayer, allbinaryCollidableLayer ICollidableCompositeLayer) {
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
+allbinaryCollidableLayer = JavaDesktopDynamic(allbinaryCollidableLayer)
+
 }
 
 
 func (this *CollidableNeverCollideBehavior) CollideInterface(ownerLayer ICollidableCompositeLayer, collidableInterfaceCompositeInterface CollidableInterfaceCompositeInterface) {
+collidableInterfaceCompositeInterface = JavaDesktopDynamic(collidableInterfaceCompositeInterface)
+
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
 }
 
 
 func (this *CollidableNeverCollideBehavior) IsCollisionInterface(ownerLayer ICollidableCompositeLayer, collidableInterfaceCompositeInterface CollidableInterfaceCompositeInterface) bool {
+collidableInterfaceCompositeInterface = JavaDesktopDynamic(collidableInterfaceCompositeInterface)
+
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
         return false
 }
 
+func (this *CollidableNeverCollideBehavior) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *CollidableNeverCollideBehavior) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

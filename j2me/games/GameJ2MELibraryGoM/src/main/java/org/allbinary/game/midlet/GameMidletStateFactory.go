@@ -33,7 +33,7 @@ type GameMidletStateFactory struct {
     CurrentGameState *GameState
 }
 
-var GameMidletStateFactory_INSTANCE *GameMidletStateFactory = NewGameMidletStateFactory()
+var GameMidletStateFactory_INSTANCE *GameMidletStateFactory 
 
 func (this *GameMidletStateFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -42,14 +42,21 @@ func (this *GameMidletStateFactory) initFields() {
 
 
 func NewGameMidletStateFactory() *GameMidletStateFactory {
-    this := &GameMidletStateFactory{}
+javaObject := new(GameMidletStateFactory)
+ return JavaInit_NewGameMidletStateFactory(javaObject, javaObject) }
+func JavaInit_NewGameMidletStateFactory(this *GameMidletStateFactory, javaSelf any) *GameMidletStateFactory {
+GameMidletStateFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GameMidletStateFactory_GetInstance() *GameMidletStateFactory {
-        return GameMidletStateFactory_INSTANCE
+GameMidletStateFactory_EnsureInitialized()
+
+        return (*GameMidletStateFactory_INSTANCE_Access())
 }
 
 
@@ -59,7 +66,14 @@ func (this *GameMidletStateFactory) GetCurrentGameState() *GameState {
 
 
 func (this *GameMidletStateFactory) SetCurrentGameState(currentGameState *GameState) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(CommonLabels_GetInstance().CURRENT).Append(" GameState: ").Append(StringUtil_GetInstance().ToString(currentGameState))), this, "setCurrentGameState")
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(CommonLabels_GetInstance().CURRENT).Append(" GameState: ").Append(StringUtil_GetInstance().ToString(currentGameState))), this, "setCurrentGameState")
         this.CurrentGameState = currentGameState
 }
 
+var GameMidletStateFactory_classInit JavaClassInit
+func GameMidletStateFactory_EnsureInitialized() {
+GameMidletStateFactory_classInit.Ensure(func() {
+GameMidletStateFactory_INSTANCE = NewGameMidletStateFactory()
+})
+}
+func GameMidletStateFactory_INSTANCE_Access() **GameMidletStateFactory { GameMidletStateFactory_EnsureInitialized(); return &GameMidletStateFactory_INSTANCE }

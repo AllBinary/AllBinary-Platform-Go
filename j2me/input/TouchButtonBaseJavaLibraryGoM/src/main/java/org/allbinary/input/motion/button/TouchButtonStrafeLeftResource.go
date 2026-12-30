@@ -46,17 +46,32 @@ type TouchButtonStrafeLeftResource struct {
     TouchButtonResource
 }
 
-var TouchButtonStrafeLeftResource_Instance ITouchButtonResource = NewTouchButtonStrafeLeftResource()
+var TouchButtonStrafeLeftResource_Instance ITouchButtonResource 
 
 
 func TouchButtonStrafeLeftResource_GetInstance() ITouchButtonResource {
-        return TouchButtonStrafeLeftResource_Instance
+TouchButtonStrafeLeftResource_EnsureInitialized()
+
+        return (*TouchButtonStrafeLeftResource_Instance_Access())
 }
 
 
 func NewTouchButtonStrafeLeftResource() *TouchButtonStrafeLeftResource {
-    this := &TouchButtonStrafeLeftResource{}
-        this.TouchButtonResource = *NewTouchButtonResource("/touch_button_strafe_left_arrow_64_by_64.png", "/touch_button_strafe_left_arrow_hint_64_by_64.png")
+javaObject := new(TouchButtonStrafeLeftResource)
+ return JavaInit_NewTouchButtonStrafeLeftResource(javaObject, javaObject) }
+func JavaInit_NewTouchButtonStrafeLeftResource(this *TouchButtonStrafeLeftResource, javaSelf any) *TouchButtonStrafeLeftResource {
+TouchButtonStrafeLeftResource_EnsureInitialized()
+
+    
+        JavaInit_NewTouchButtonResource(&this.TouchButtonResource, javaSelf, "/touch_button_strafe_left_arrow_64_by_64.png", "/touch_button_strafe_left_arrow_hint_64_by_64.png")
     return this
 }
 
+
+var TouchButtonStrafeLeftResource_classInit JavaClassInit
+func TouchButtonStrafeLeftResource_EnsureInitialized() {
+TouchButtonStrafeLeftResource_classInit.Ensure(func() {
+TouchButtonStrafeLeftResource_Instance = NewTouchButtonStrafeLeftResource()
+})
+}
+func TouchButtonStrafeLeftResource_Instance_Access() *ITouchButtonResource { TouchButtonStrafeLeftResource_EnsureInitialized(); return &TouchButtonStrafeLeftResource_Instance }

@@ -46,7 +46,7 @@ type AboutPaintableFactory struct {
     PaintableArray []IPaintable
 }
 
-var AboutPaintableFactory_Instance *AboutPaintableFactory = NewAboutPaintableFactory()
+var AboutPaintableFactory_Instance *AboutPaintableFactory 
 
 func (this *AboutPaintableFactory) initFields() {
     this.PaintableArray = []IPaintable{NullPaintable_GetInstance()}
@@ -54,12 +54,19 @@ func (this *AboutPaintableFactory) initFields() {
 
 
 func AboutPaintableFactory_GetInstance() *AboutPaintableFactory {
-        return AboutPaintableFactory_Instance
+AboutPaintableFactory_EnsureInitialized()
+
+        return (*AboutPaintableFactory_Instance_Access())
 }
 
 
 func NewAboutPaintableFactory() *AboutPaintableFactory {
-    this := &AboutPaintableFactory{}
+javaObject := new(AboutPaintableFactory)
+ return JavaInit_NewAboutPaintableFactory(javaObject, javaObject) }
+func JavaInit_NewAboutPaintableFactory(this *AboutPaintableFactory, javaSelf any) *AboutPaintableFactory {
+AboutPaintableFactory_EnsureInitialized()
+
+    
     this.initFields()
         var INFO []string = []string{"Built with the", "AllBinary Platform", StringUtil_GetInstance().EMPTY_STRING, "Comments or Questions:", "support@allbinary.com"}; _ = INFO
         var DEVELOPERS []string = []string{"Developed By:", "Travis Berthelot"}; _ = DEVELOPERS
@@ -67,3 +74,11 @@ func NewAboutPaintableFactory() *AboutPaintableFactory {
     return this
 }
 
+
+var AboutPaintableFactory_classInit JavaClassInit
+func AboutPaintableFactory_EnsureInitialized() {
+AboutPaintableFactory_classInit.Ensure(func() {
+AboutPaintableFactory_Instance = NewAboutPaintableFactory()
+})
+}
+func AboutPaintableFactory_Instance_Access() **AboutPaintableFactory { AboutPaintableFactory_EnsureInitialized(); return &AboutPaintableFactory_Instance }

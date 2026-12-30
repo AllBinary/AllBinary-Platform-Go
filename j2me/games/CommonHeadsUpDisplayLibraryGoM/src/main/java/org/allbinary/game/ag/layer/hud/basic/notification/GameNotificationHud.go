@@ -45,6 +45,8 @@ var _ = unicode.IsDigit
 var _ = Java_Equals
 
 type GameNotificationHud struct {
+javaDesktopSelf any
+
     BasicHud
     METHOD_NAME string
     LastGameNotificationEvent *GameNotificationEvent
@@ -68,23 +70,32 @@ func (this *GameNotificationHud) GameNotificationHud_() *GameNotificationHud {
     return this
 }
 
-var GameNotificationHud_NULL_GAME_NOTIFICATION IGameNotificationHud = NewGameNotificationHud(BasicHudFactory_GetInstance().TOPCENTER, BasicHudFactory_GetInstance().HORIZONTAL, 0, BasicColorFactory_GetInstance().RED)
+var GameNotificationHud_NULL_GAME_NOTIFICATION IGameNotificationHud 
 
 func (this *GameNotificationHud) initFields() {
     this.METHOD_NAME = "onGameNotificationEvent"
-    this.LastGameNotificationEvent = GameNotification_NULL_GAME_NOTIFICATION_EVENT
+    this.LastGameNotificationEvent = (*GameNotification_NULL_GAME_NOTIFICATION_EVENT_Access())
 }
 
 
 func NewGameNotificationHud(location int, direction int, bufferZone int, basicColor *BasicColor) *GameNotificationHud {
-    this := &GameNotificationHud{}
-        this.BasicHud = *NewBasicHud(location, direction, bufferZone, basicColor)
+javaObject := new(GameNotificationHud)
+ return JavaInit_NewGameNotificationHud(javaObject, javaObject, location, direction, bufferZone, basicColor) }
+func JavaInit_NewGameNotificationHud(this *GameNotificationHud, javaSelf any, location int, direction int, bufferZone int, basicColor *BasicColor) *GameNotificationHud {
+this.javaDesktopSelf = javaSelf
+
+GameNotificationHud_EnsureInitialized()
+
+    
+        JavaInit_NewBasicHud(&this.BasicHud, javaSelf, location, direction, bufferZone, basicColor)
         this.initFields()
     return this
 }
 
 
 func (this *GameNotificationHud) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         ForcedLogUtil_Log(EventStrings_GetInstance().PERFORMANCE_MESSAGE, this)
 }
 
@@ -95,7 +106,7 @@ func (this *GameNotificationHud) OnGameNotificationEvent(gameNotificationEvent *
             this.LastGameNotificationEvent = gameNotificationEvent
             this.LogUtil.PutF(gameNotificationEvent.GetString(), this, this.METHOD_NAME)
         }
-        this.Add(gameNotificationEvent.GetString(), gameNotificationEvent.GetSeconds(), gameNotificationEvent.GetBasicColorP(), gameNotificationEvent.GetPermanent())
+        JavaDesktopDynamic[IGameNotificationHud](this).Add(gameNotificationEvent.GetString(), gameNotificationEvent.GetSeconds(), gameNotificationEvent.GetBasicColorP(), gameNotificationEvent.GetPermanent())
 }
 
 
@@ -109,9 +120,21 @@ func (this *GameNotificationHud) ProcessTick() {
 
 
 func (this *GameNotificationHud) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
 
 func (this *GameNotificationHud) Clear() {
 }
 
+var GameNotificationHud_classInit JavaClassInit
+func GameNotificationHud_EnsureInitialized() {
+GameNotificationHud_classInit.Ensure(func() {
+GameNotificationHud_NULL_GAME_NOTIFICATION = NewGameNotificationHud(BasicHudFactory_GetInstance().TOPCENTER, BasicHudFactory_GetInstance().HORIZONTAL, 0, BasicColorFactory_GetInstance().RED)
+})
+}
+func GameNotificationHud_NULL_GAME_NOTIFICATION_Access() *IGameNotificationHud { GameNotificationHud_EnsureInitialized(); return &GameNotificationHud_NULL_GAME_NOTIFICATION }
+
+func (this *GameNotificationHud) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GameNotificationHud) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

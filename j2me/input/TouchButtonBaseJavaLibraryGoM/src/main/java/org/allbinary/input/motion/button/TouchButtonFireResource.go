@@ -46,17 +46,32 @@ type TouchButtonFireResource struct {
     TouchButtonResource
 }
 
-var TouchButtonFireResource_Instance ITouchButtonResource = NewTouchButtonFireResource()
+var TouchButtonFireResource_Instance ITouchButtonResource 
 
 
 func TouchButtonFireResource_GetInstance() ITouchButtonResource {
-        return TouchButtonFireResource_Instance
+TouchButtonFireResource_EnsureInitialized()
+
+        return (*TouchButtonFireResource_Instance_Access())
 }
 
 
 func NewTouchButtonFireResource() *TouchButtonFireResource {
-    this := &TouchButtonFireResource{}
-        this.TouchButtonResource = *NewTouchButtonResource("/touch_button_fire_64_by_64.png", "/touch_button_fire_hint_64_by_64.png")
+javaObject := new(TouchButtonFireResource)
+ return JavaInit_NewTouchButtonFireResource(javaObject, javaObject) }
+func JavaInit_NewTouchButtonFireResource(this *TouchButtonFireResource, javaSelf any) *TouchButtonFireResource {
+TouchButtonFireResource_EnsureInitialized()
+
+    
+        JavaInit_NewTouchButtonResource(&this.TouchButtonResource, javaSelf, "/touch_button_fire_64_by_64.png", "/touch_button_fire_hint_64_by_64.png")
     return this
 }
 
+
+var TouchButtonFireResource_classInit JavaClassInit
+func TouchButtonFireResource_EnsureInitialized() {
+TouchButtonFireResource_classInit.Ensure(func() {
+TouchButtonFireResource_Instance = NewTouchButtonFireResource()
+})
+}
+func TouchButtonFireResource_Instance_Access() *ITouchButtonResource { TouchButtonFireResource_EnsureInitialized(); return &TouchButtonFireResource_Instance }

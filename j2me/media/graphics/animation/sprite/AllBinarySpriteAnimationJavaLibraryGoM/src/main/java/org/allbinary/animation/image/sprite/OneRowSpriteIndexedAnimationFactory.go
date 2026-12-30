@@ -55,6 +55,10 @@ func (this *OneRowSpriteIndexedAnimationFactory) initFields() {
 
 // throws Exception
 func OneRowSpriteIndexedAnimationFactory_CreateFactoryDX(image IImage, dx int, animationBehaviorFactory IAnimationBehaviorFactory) *OneRowSpriteIndexedAnimationFactory {
+image = JavaDesktopDynamic(image)
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
         var oneRowSpriteIndexedAnimationFactory *OneRowSpriteIndexedAnimationFactory = NewOneRowSpriteIndexedAnimationFactory(image, PrimitiveIntUtil_GetArrayInstance(), image.GetHeight(), image.GetHeight(), 0, 0, animationBehaviorFactory); _ = oneRowSpriteIndexedAnimationFactory
         oneRowSpriteIndexedAnimationFactory.InitW(dx)
         return oneRowSpriteIndexedAnimationFactory
@@ -63,6 +67,10 @@ func OneRowSpriteIndexedAnimationFactory_CreateFactoryDX(image IImage, dx int, a
 
 // throws Exception
 func OneRowSpriteIndexedAnimationFactory_CreateFactoryDXY(image IImage, dx int, dy int, animationBehaviorFactory IAnimationBehaviorFactory) *OneRowSpriteIndexedAnimationFactory {
+image = JavaDesktopDynamic(image)
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
         var oneRowSpriteIndexedAnimationFactory *OneRowSpriteIndexedAnimationFactory = NewOneRowSpriteIndexedAnimationFactory(image, PrimitiveIntUtil_GetArrayInstance(), image.GetHeight(), image.GetHeight(), 0, 0, animationBehaviorFactory); _ = oneRowSpriteIndexedAnimationFactory
         oneRowSpriteIndexedAnimationFactory.Init(dx, dy)
         return oneRowSpriteIndexedAnimationFactory
@@ -71,19 +79,38 @@ func OneRowSpriteIndexedAnimationFactory_CreateFactoryDXY(image IImage, dx int, 
 
 // throws Exception
 func OneRowSpriteIndexedAnimationFactory_CreateFactoryWH(image IImage, width int, height int, animationBehaviorFactory IAnimationBehaviorFactory) *OneRowSpriteIndexedAnimationFactory {
+image = JavaDesktopDynamic(image)
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
         return NewOneRowSpriteIndexedAnimationFactory(image, PrimitiveIntUtil_GetArrayInstance(), width, height, 0, 0, animationBehaviorFactory)
 }
 
 
 // throws Exception
 func OneRowSpriteIndexedAnimationFactory_CreateFactory(image IImage, animationBehaviorFactory IAnimationBehaviorFactory) *OneRowSpriteIndexedAnimationFactory {
+image = JavaDesktopDynamic(image)
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
         return NewOneRowSpriteIndexedAnimationFactory(image, PrimitiveIntUtil_GetArrayInstance(), image.GetHeight(), image.GetHeight(), 0, 0, animationBehaviorFactory)
 }
 
 
 func NewOneRowSpriteIndexedAnimationFactory(image IImage, sequenceArray []int, width int, height int, dx int, dy int, animationBehaviorFactory IAnimationBehaviorFactory) *OneRowSpriteIndexedAnimationFactory {
-    this := &OneRowSpriteIndexedAnimationFactory{}
-        this.BaseImageAnimationFactory = *NewBaseImageAnimationFactory(image, sequenceArray, width, height, dx, dy, animationBehaviorFactory)
+image = JavaDesktopDynamic(image)
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+javaObject := new(OneRowSpriteIndexedAnimationFactory)
+ return JavaInit_NewOneRowSpriteIndexedAnimationFactory(javaObject, javaObject, image, sequenceArray, width, height, dx, dy, animationBehaviorFactory) }
+func JavaInit_NewOneRowSpriteIndexedAnimationFactory(this *OneRowSpriteIndexedAnimationFactory, javaSelf any, image IImage, sequenceArray []int, width int, height int, dx int, dy int, animationBehaviorFactory IAnimationBehaviorFactory) *OneRowSpriteIndexedAnimationFactory {
+image = JavaDesktopDynamic(image)
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+    
+        JavaInit_NewBaseImageAnimationFactory(&this.BaseImageAnimationFactory, javaSelf, image, sequenceArray, width, height, dx, dy, animationBehaviorFactory)
         this.initFields()
     return this
 }
@@ -111,4 +138,3 @@ func (this *OneRowSpriteIndexedAnimationFactory) GetInstance(instanceId int) IAn
         }
     panic("unreachable")
 }
-

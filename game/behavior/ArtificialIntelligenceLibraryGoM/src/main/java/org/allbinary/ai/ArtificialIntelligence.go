@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ArtificialIntelligence struct {
+javaDesktopSelf any
+
 }
 
 // Implements ArtificialIntelligenceInterface
@@ -59,22 +61,33 @@ func (this *ArtificialIntelligence) ArtificialIntelligence_() *ArtificialIntelli
 }
 
 var ArtificialIntelligence_AI_ID int = 2
-var ArtificialIntelligence_Instance IArtificialIntelligence = NewArtificialIntelligence()
+var ArtificialIntelligence_Instance IArtificialIntelligence 
 
 
 func ArtificialIntelligence_GetInstance() IArtificialIntelligence {
-        return ArtificialIntelligence_Instance
+ArtificialIntelligence_EnsureInitialized()
+
+        return (*ArtificialIntelligence_Instance_Access())
 }
 
 
 func NewArtificialIntelligence() *ArtificialIntelligence {
-    this := &ArtificialIntelligence{}
+javaObject := new(ArtificialIntelligence)
+ return JavaInit_NewArtificialIntelligence(javaObject, javaObject) }
+func JavaInit_NewArtificialIntelligence(this *ArtificialIntelligence, javaSelf any) *ArtificialIntelligence {
+this.javaDesktopSelf = javaSelf
+
+ArtificialIntelligence_EnsureInitialized()
+
+    
     return this
 }
 
 
 // throws Exception
 func (this *ArtificialIntelligence) ProcessAI(layerManager IAllBinaryLayerManager) {
+layerManager = JavaDesktopDynamic(layerManager)
+
 }
 
 
@@ -82,3 +95,13 @@ func (this *ArtificialIntelligence) GetId() int {
         return 1
 }
 
+var ArtificialIntelligence_classInit JavaClassInit
+func ArtificialIntelligence_EnsureInitialized() {
+ArtificialIntelligence_classInit.Ensure(func() {
+ArtificialIntelligence_Instance = NewArtificialIntelligence()
+})
+}
+func ArtificialIntelligence_Instance_Access() *IArtificialIntelligence { ArtificialIntelligence_EnsureInitialized(); return &ArtificialIntelligence_Instance }
+
+func (this *ArtificialIntelligence) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ArtificialIntelligence) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -46,12 +46,17 @@ type NoTimeDelayHelper struct {
     TimeDelayHelper
 }
 
-var NoTimeDelayHelper_SINGLETON *NoTimeDelayHelper = NewNoTimeDelayHelper()
+var NoTimeDelayHelper_SINGLETON *NoTimeDelayHelper 
 
 
 func NewNoTimeDelayHelper() *NoTimeDelayHelper {
-    this := &NoTimeDelayHelper{}
-        this.TimeDelayHelper = *NewTimeDelayHelper(0)
+javaObject := new(NoTimeDelayHelper)
+ return JavaInit_NewNoTimeDelayHelper(javaObject, javaObject) }
+func JavaInit_NewNoTimeDelayHelper(this *NoTimeDelayHelper, javaSelf any) *NoTimeDelayHelper {
+NoTimeDelayHelper_EnsureInitialized()
+
+    
+        JavaInit_NewTimeDelayHelper(&this.TimeDelayHelper, javaSelf, 0)
     return this
 }
 
@@ -75,3 +80,11 @@ func (this *NoTimeDelayHelper) IsTimeSince(delay int, currentTime int64) bool {
         return true
 }
 
+
+var NoTimeDelayHelper_classInit JavaClassInit
+func NoTimeDelayHelper_EnsureInitialized() {
+NoTimeDelayHelper_classInit.Ensure(func() {
+NoTimeDelayHelper_SINGLETON = NewNoTimeDelayHelper()
+})
+}
+func NoTimeDelayHelper_SINGLETON_Access() **NoTimeDelayHelper { NoTimeDelayHelper_EnsureInitialized(); return &NoTimeDelayHelper_SINGLETON }

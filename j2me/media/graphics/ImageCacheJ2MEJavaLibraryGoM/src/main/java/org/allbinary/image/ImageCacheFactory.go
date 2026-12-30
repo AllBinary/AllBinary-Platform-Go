@@ -45,19 +45,36 @@ var _ = unicode.IsDigit
 type ImageCacheFactory struct {
 }
 
-var ImageCacheFactory_IMAGE_CACHE IImageCache = NewImageCache()
+var ImageCacheFactory_IMAGE_CACHE IImageCache 
 
 func NewImageCacheFactory() *ImageCacheFactory {
-    this := &ImageCacheFactory{}
+javaObject := new(ImageCacheFactory)
+ return JavaInit_NewImageCacheFactory(javaObject, javaObject) }
+func JavaInit_NewImageCacheFactory(this *ImageCacheFactory, javaSelf any) *ImageCacheFactory {
+ImageCacheFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func ImageCacheFactory_GetInstance() IImageCache {
-        return ImageCacheFactory_IMAGE_CACHE
+ImageCacheFactory_EnsureInitialized()
+
+        return (*ImageCacheFactory_IMAGE_CACHE_Access())
 }
 
 
 func ImageCacheFactory_Init() {
+ImageCacheFactory_EnsureInitialized()
+
 }
 
+
+var ImageCacheFactory_classInit JavaClassInit
+func ImageCacheFactory_EnsureInitialized() {
+ImageCacheFactory_classInit.Ensure(func() {
+ImageCacheFactory_IMAGE_CACHE = NewImageCache()
+})
+}
+func ImageCacheFactory_IMAGE_CACHE_Access() *IImageCache { ImageCacheFactory_EnsureInitialized(); return &ImageCacheFactory_IMAGE_CACHE }

@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BasicBuildGameInitializerFactory struct {
+javaDesktopSelf any
+
 }
 
 // Implements GameInitializationInterfaceFactoryInterface
@@ -57,15 +59,32 @@ func (this *BasicBuildGameInitializerFactory) BasicBuildGameInitializerFactory_(
     return this
 }
 
-var BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY IBasicBuildGameInitializerFactory = NewBasicBuildGameInitializerFactory()
+var BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY IBasicBuildGameInitializerFactory 
 
 func NewBasicBuildGameInitializerFactory() *BasicBuildGameInitializerFactory {
-    this := &BasicBuildGameInitializerFactory{}
+javaObject := new(BasicBuildGameInitializerFactory)
+ return JavaInit_NewBasicBuildGameInitializerFactory(javaObject, javaObject) }
+func JavaInit_NewBasicBuildGameInitializerFactory(this *BasicBuildGameInitializerFactory, javaSelf any) *BasicBuildGameInitializerFactory {
+this.javaDesktopSelf = javaSelf
+
+BasicBuildGameInitializerFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func (this *BasicBuildGameInitializerFactory) GetInstance() GameInitializationInterface {
-        return BaseGameInitialization_NULL_BASE_GAME_INITIALIZATION
+        return (*BaseGameInitialization_NULL_BASE_GAME_INITIALIZATION_Access())
 }
 
+var BasicBuildGameInitializerFactory_classInit JavaClassInit
+func BasicBuildGameInitializerFactory_EnsureInitialized() {
+BasicBuildGameInitializerFactory_classInit.Ensure(func() {
+BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY = NewBasicBuildGameInitializerFactory()
+})
+}
+func BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY_Access() *IBasicBuildGameInitializerFactory { BasicBuildGameInitializerFactory_EnsureInitialized(); return &BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY }
+
+func (this *BasicBuildGameInitializerFactory) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BasicBuildGameInitializerFactory) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

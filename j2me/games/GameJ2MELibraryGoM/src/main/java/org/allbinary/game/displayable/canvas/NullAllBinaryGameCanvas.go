@@ -47,10 +47,15 @@ type NullAllBinaryGameCanvas struct {
 
 // Implements AllBinaryGameCanvasInterface
 
-var NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVAS *NullAllBinaryGameCanvas = NewNullAllBinaryGameCanvas()
+var NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVAS *NullAllBinaryGameCanvas 
 
 func NewNullAllBinaryGameCanvas() *NullAllBinaryGameCanvas {
-    this := &NullAllBinaryGameCanvas{}
+javaObject := new(NullAllBinaryGameCanvas)
+ return JavaInit_NewNullAllBinaryGameCanvas(javaObject, javaObject) }
+func JavaInit_NewNullAllBinaryGameCanvas(this *NullAllBinaryGameCanvas, javaSelf any) *NullAllBinaryGameCanvas {
+NullAllBinaryGameCanvas_EnsureInitialized()
+
+    
     return this
 }
 
@@ -61,6 +66,8 @@ func (this *NullAllBinaryGameCanvas) GetLayerManager() IAllBinaryGameLayerManage
 
 
 func (this *NullAllBinaryGameCanvas) AddCommand(cmd ICommand) {
+cmd = JavaDesktopDynamic(cmd)
+
         panic(errors.New(fmt.Sprint()))
 }
 
@@ -76,11 +83,22 @@ func (this *NullAllBinaryGameCanvas) GetWidth() int {
 
 
 func (this *NullAllBinaryGameCanvas) RemoveCommand(cmd ICommand) {
+cmd = JavaDesktopDynamic(cmd)
+
         panic(errors.New(fmt.Sprint()))
 }
 
 
 func (this *NullAllBinaryGameCanvas) SetCommandListener(l CommandListener) {
+l = JavaDesktopDynamic(l)
+
         panic(errors.New(fmt.Sprint()))
 }
 
+var NullAllBinaryGameCanvas_classInit JavaClassInit
+func NullAllBinaryGameCanvas_EnsureInitialized() {
+NullAllBinaryGameCanvas_classInit.Ensure(func() {
+NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVAS = NewNullAllBinaryGameCanvas()
+})
+}
+func NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVAS_Access() **NullAllBinaryGameCanvas { NullAllBinaryGameCanvas_EnsureInitialized(); return &NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVAS }

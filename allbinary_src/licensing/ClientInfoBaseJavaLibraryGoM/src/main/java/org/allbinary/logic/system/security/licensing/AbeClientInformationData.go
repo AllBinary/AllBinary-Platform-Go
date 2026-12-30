@@ -61,7 +61,7 @@ type AbeClientInformationData struct {
     SPECIAL string
 }
 
-var AbeClientInformationData_Instance *AbeClientInformationData = NewAbeClientInformationData()
+var AbeClientInformationData_Instance *AbeClientInformationData 
 
 func (this *AbeClientInformationData) initFields() {
     this.KEY = "KEY"
@@ -84,13 +84,28 @@ func (this *AbeClientInformationData) initFields() {
 
 
 func AbeClientInformationData_GetInstance() *AbeClientInformationData {
-        return AbeClientInformationData_Instance
+AbeClientInformationData_EnsureInitialized()
+
+        return (*AbeClientInformationData_Instance_Access())
 }
 
 
 func NewAbeClientInformationData() *AbeClientInformationData {
-    this := &AbeClientInformationData{}
+javaObject := new(AbeClientInformationData)
+ return JavaInit_NewAbeClientInformationData(javaObject, javaObject) }
+func JavaInit_NewAbeClientInformationData(this *AbeClientInformationData, javaSelf any) *AbeClientInformationData {
+AbeClientInformationData_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
+
+var AbeClientInformationData_classInit JavaClassInit
+func AbeClientInformationData_EnsureInitialized() {
+AbeClientInformationData_classInit.Ensure(func() {
+AbeClientInformationData_Instance = NewAbeClientInformationData()
+})
+}
+func AbeClientInformationData_Instance_Access() **AbeClientInformationData { AbeClientInformationData_EnsureInitialized(); return &AbeClientInformationData_Instance }

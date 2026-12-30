@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ImageAnimation struct {
+javaDesktopSelf any
+
     IndexedAnimation
     Image IImage
     Anchor int
@@ -73,13 +75,26 @@ func (this *ImageAnimation) ImageAnimation_() *ImageAnimation {
 
 func (this *ImageAnimation) initFields() {
     
-    this.Anchor = Anchor_TOP_LEFT
+    this.Anchor = (*Anchor_TOP_LEFT_Access())
 }
 
 
 func NewImageAnimation(image IImage, animationBehavior IAnimationBehavior) *ImageAnimation {
-    this := &ImageAnimation{}
-        this.IndexedAnimation = *NewIndexedAnimation(animationBehavior)
+image = JavaDesktopDynamic(image)
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(ImageAnimation)
+ return JavaInit_NewImageAnimation(javaObject, javaObject, image, animationBehavior) }
+func JavaInit_NewImageAnimation(this *ImageAnimation, javaSelf any, image IImage, animationBehavior IAnimationBehavior) *ImageAnimation {
+this.javaDesktopSelf = javaSelf
+
+image = JavaDesktopDynamic(image)
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewIndexedAnimation(&this.IndexedAnimation, javaSelf, animationBehavior)
         this.initFields()
         this.Image = image
     return this
@@ -88,7 +103,7 @@ func NewImageAnimation(image IImage, animationBehavior IAnimationBehavior) *Imag
 
 // throws Exception
 func (this *ImageAnimation) GetAnimationSize() int {
-        return this.GetSize()
+        return JavaDesktopDynamic[IImageAnimation](this).GetSize()
 }
 
 
@@ -124,6 +139,8 @@ func (this *ImageAnimation) GetSequence() []int {
 
 
 func (this *ImageAnimation) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         graphics.DrawImage(this.Image, x, y, this.Anchor)
 }
 
@@ -144,3 +161,5 @@ func (this *ImageAnimation) Finalize() {
         DisposalUtil_GetInstance().DisposeImage(this.Image)
 }
 
+func (this *ImageAnimation) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ImageAnimation) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

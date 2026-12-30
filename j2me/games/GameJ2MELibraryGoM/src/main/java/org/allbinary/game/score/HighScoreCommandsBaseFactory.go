@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type HighScoreCommandsBaseFactory struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
     HIGH_SCORE_COMMANDS []ICommand
 }
@@ -66,7 +68,12 @@ func (this *HighScoreCommandsBaseFactory) initFields() {
 
 
 func NewHighScoreCommandsBaseFactory(HIGH_SCORE_COMMANDS []ICommand) *HighScoreCommandsBaseFactory {
-    this := &HighScoreCommandsBaseFactory{}
+javaObject := new(HighScoreCommandsBaseFactory)
+ return JavaInit_NewHighScoreCommandsBaseFactory(javaObject, javaObject, HIGH_SCORE_COMMANDS) }
+func JavaInit_NewHighScoreCommandsBaseFactory(this *HighScoreCommandsBaseFactory, javaSelf any, HIGH_SCORE_COMMANDS []ICommand) *HighScoreCommandsBaseFactory {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         this.HIGH_SCORE_COMMANDS = HIGH_SCORE_COMMANDS
     return this
@@ -74,6 +81,8 @@ func NewHighScoreCommandsBaseFactory(HIGH_SCORE_COMMANDS []ICommand) *HighScoreC
 
 
 func (this *HighScoreCommandsBaseFactory) IsHighScoreCommand(command ICommand) bool {
+command = JavaDesktopDynamic(command)
+
         for index := int(len(this.HIGH_SCORE_COMMANDS) - 1); index >= 0; index-- {
             if command == this.HIGH_SCORE_COMMANDS[index] {
                 return true
@@ -85,11 +94,15 @@ func (this *HighScoreCommandsBaseFactory) IsHighScoreCommand(command ICommand) b
 
 // throws Exception
 func (this *HighScoreCommandsBaseFactory) GetIndex(command ICommand) int {
+command = JavaDesktopDynamic(command)
+
         for index := int(len(this.HIGH_SCORE_COMMANDS) - 1); index >= 0; index-- {
             if command == this.HIGH_SCORE_COMMANDS[index] {
                 return index
             }
         }
-        panic(errors.New(fmt.Sprint("No Such Command")))
+        panic(errors.New(JavaDesktopString("No Such Command")))
 }
 
+func (this *HighScoreCommandsBaseFactory) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *HighScoreCommandsBaseFactory) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -65,7 +65,10 @@ func (this *TouchButtonRecognizer) initFields() {
 
 
 func NewTouchButtonRecognizer() *TouchButtonRecognizer {
-    this := &TouchButtonRecognizer{}
+javaObject := new(TouchButtonRecognizer)
+ return JavaInit_NewTouchButtonRecognizer(javaObject, javaObject) }
+func JavaInit_NewTouchButtonRecognizer(this *TouchButtonRecognizer, javaSelf any) *TouchButtonRecognizer {
+    
     this.initFields()
         if TouchScreenFactory_GetInstance().IsMultiTouch() {
             this.ReleaseHelper = NewMultitouchReleaseHelper(this)

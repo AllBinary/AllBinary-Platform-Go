@@ -47,7 +47,10 @@ type TouchButtonVisitor struct {
 
 
 func NewTouchButtonVisitor() *TouchButtonVisitor {
-    this := &TouchButtonVisitor{}
+javaObject := new(TouchButtonVisitor)
+ return JavaInit_NewTouchButtonVisitor(javaObject, javaObject) }
+func JavaInit_NewTouchButtonVisitor(this *TouchButtonVisitor, javaSelf any) *TouchButtonVisitor {
+    
     return this
 }
 

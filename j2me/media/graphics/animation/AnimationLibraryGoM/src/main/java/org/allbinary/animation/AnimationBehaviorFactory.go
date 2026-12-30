@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type AnimationBehaviorFactory struct {
+javaDesktopSelf any
+
 }
 
 // The Java class AnimationBehaviorFactory has subclasses so its variables are this interface
@@ -55,16 +57,25 @@ func (this *AnimationBehaviorFactory) AnimationBehaviorFactory_() *AnimationBeha
     return this
 }
 
-var AnimationBehaviorFactory_Instance IAnimationBehaviorFactory = NewAnimationBehaviorFactory()
+var AnimationBehaviorFactory_Instance IAnimationBehaviorFactory 
 
 func NewAnimationBehaviorFactory() *AnimationBehaviorFactory {
-    this := &AnimationBehaviorFactory{}
+javaObject := new(AnimationBehaviorFactory)
+ return JavaInit_NewAnimationBehaviorFactory(javaObject, javaObject) }
+func JavaInit_NewAnimationBehaviorFactory(this *AnimationBehaviorFactory, javaSelf any) *AnimationBehaviorFactory {
+this.javaDesktopSelf = javaSelf
+
+AnimationBehaviorFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func AnimationBehaviorFactory_GetInstance() IAnimationBehaviorFactory {
-        return AnimationBehaviorFactory_Instance
+AnimationBehaviorFactory_EnsureInitialized()
+
+        return (*AnimationBehaviorFactory_Instance_Access())
 }
 
 
@@ -72,3 +83,14 @@ func (this *AnimationBehaviorFactory) GetOrCreateInstance() IAnimationBehavior {
         return AnimationBehavior_GetInstance()
 }
 
+
+var AnimationBehaviorFactory_classInit JavaClassInit
+func AnimationBehaviorFactory_EnsureInitialized() {
+AnimationBehaviorFactory_classInit.Ensure(func() {
+AnimationBehaviorFactory_Instance = NewAnimationBehaviorFactory()
+})
+}
+func AnimationBehaviorFactory_Instance_Access() *IAnimationBehaviorFactory { AnimationBehaviorFactory_EnsureInitialized(); return &AnimationBehaviorFactory_Instance }
+
+func (this *AnimationBehaviorFactory) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *AnimationBehaviorFactory) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

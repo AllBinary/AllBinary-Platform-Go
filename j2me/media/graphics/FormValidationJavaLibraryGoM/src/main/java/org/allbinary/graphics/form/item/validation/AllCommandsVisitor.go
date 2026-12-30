@@ -49,8 +49,11 @@ type AllCommandsVisitor struct {
 
 
 func NewAllCommandsVisitor() *AllCommandsVisitor {
-    this := &AllCommandsVisitor{}
-    this.Visitor = *NewVisitor()
+javaObject := new(AllCommandsVisitor)
+ return JavaInit_NewAllCommandsVisitor(javaObject, javaObject) }
+func JavaInit_NewAllCommandsVisitor(this *AllCommandsVisitor, javaSelf any) *AllCommandsVisitor {
+    
+    JavaInit_NewVisitor(&this.Visitor, javaSelf)
     return this
 }
 

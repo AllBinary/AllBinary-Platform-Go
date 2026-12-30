@@ -29,6 +29,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type PaintableForm struct {
+javaDesktopSelf any
+
     ABCustomForm
     CanvasStrings *CanvasStrings
     Rectangle *Rectangle
@@ -49,11 +51,11 @@ func (this *PaintableForm) PaintableForm_() *PaintableForm {
     return this
 }
 
-var PaintableForm_NULL_PAINTABLE_FORM any = NullUtil_GetInstance().NULL_OBJECT
+var PaintableForm_NULL_PAINTABLE_FORM any 
 
 func (this *PaintableForm) initFields() {
     this.CanvasStrings = CanvasStrings_GetInstance()
-    this.Rectangle = RectangleFactory_SINGLETON
+    this.Rectangle = (*RectangleFactory_SINGLETON_Access())
     
     
     this.FormType = FormTypeFactory_GetInstance().NULL_FORM_TYPE
@@ -61,16 +63,25 @@ func (this *PaintableForm) initFields() {
 
 
 func PaintableForm_GetNullPaintableForm() IPaintableForm {
-        if PaintableForm_NULL_PAINTABLE_FORM == NullUtil_GetInstance().NULL_OBJECT {
-            PaintableForm_NULL_PAINTABLE_FORM = NewPaintableForm(StringUtil_GetInstance().EMPTY_STRING, make([]IABCustomItem, 0), BasicColorFactory_GetInstance().BLACK, BasicColorFactory_GetInstance().WHITE)
+PaintableForm_EnsureInitialized()
+
+        if (*PaintableForm_NULL_PAINTABLE_FORM_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*PaintableForm_NULL_PAINTABLE_FORM_Access()) = NewPaintableForm(StringUtil_GetInstance().EMPTY_STRING, make([]IABCustomItem, 0), BasicColorFactory_GetInstance().BLACK, BasicColorFactory_GetInstance().WHITE)
         }
-        return func() IPaintableForm { value := any(PaintableForm_NULL_PAINTABLE_FORM); if value == nil { var zero IPaintableForm; return zero }; return value.(IPaintableForm) }()
+        return func() IPaintableForm { value := any((*PaintableForm_NULL_PAINTABLE_FORM_Access())); if value == nil { var zero IPaintableForm; return zero }; return value.(IPaintableForm) }()
 }
 
 
 func NewPaintableForm(title string, items []IABCustomItem, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *PaintableForm {
-    this := &PaintableForm{}
-        this.ABCustomForm = *NewABCustomForm(title, items, backgroundBasicColor, foregroundBasicColor)
+javaObject := new(PaintableForm)
+ return JavaInit_NewPaintableForm(javaObject, javaObject, title, items, backgroundBasicColor, foregroundBasicColor) }
+func JavaInit_NewPaintableForm(this *PaintableForm, javaSelf any, title string, items []IABCustomItem, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor) *PaintableForm {
+this.javaDesktopSelf = javaSelf
+
+PaintableForm_EnsureInitialized()
+
+    
+        JavaInit_NewABCustomForm(&this.ABCustomForm, javaSelf, title, items, backgroundBasicColor, foregroundBasicColor)
         this.initFields()
         this.SetSelectedIndex(0)
     return this
@@ -91,3 +102,14 @@ func (this *PaintableForm) GetWidth() int {
         return this.Rectangle.GetWidth()
 }
 
+
+var PaintableForm_classInit JavaClassInit
+func PaintableForm_EnsureInitialized() {
+PaintableForm_classInit.Ensure(func() {
+PaintableForm_NULL_PAINTABLE_FORM = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func PaintableForm_NULL_PAINTABLE_FORM_Access() *any { PaintableForm_EnsureInitialized(); return &PaintableForm_NULL_PAINTABLE_FORM }
+
+func (this *PaintableForm) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *PaintableForm) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

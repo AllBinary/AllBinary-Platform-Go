@@ -48,15 +48,21 @@ type CapitalEventHandler struct {
 
 
 func NewCapitalEventHandler() *CapitalEventHandler {
-    this := &CapitalEventHandler{}
-    this.BasicEventHandler = *NewBasicEventHandler()
+javaObject := new(CapitalEventHandler)
+ return JavaInit_NewCapitalEventHandler(javaObject, javaObject) }
+func JavaInit_NewCapitalEventHandler(this *CapitalEventHandler, javaSelf any) *CapitalEventHandler {
+    
+    JavaInit_NewBasicEventHandler(&this.BasicEventHandler, javaSelf)
     return this
 }
 
 
 // throws Exception
 func (this *CapitalEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
+eventObject = JavaDesktopDynamic(eventObject)
+
         var capitalEventListenerInterface CapitalEventListenerInterface = (func() CapitalEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero CapitalEventListenerInterface; return zero }; return value.(CapitalEventListenerInterface) }()); _ = capitalEventListenerInterface
         capitalEventListenerInterface.OnCapitalChangeEvent(func() *CapitalEvent { value := any(eventObject); if value == nil { var zero *CapitalEvent; return zero }; return value.(*CapitalEvent) }())
 }
-

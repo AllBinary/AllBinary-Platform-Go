@@ -51,14 +51,17 @@ type FakeLayerManager struct {
 
 
 func (this *FakeLayerManager) initFields() {
-    this.GeographicMapInterfaceArray = BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY
-    this.CachedGeographicMapCellTypes = GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY
+    this.GeographicMapInterfaceArray = (*BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY_Access())
+    this.CachedGeographicMapCellTypes = (*GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY_Access())
 }
 
 
 func NewFakeLayerManager(gameInfo *GameInfo) *FakeLayerManager {
-    this := &FakeLayerManager{}
-        this.AllBinaryGameLayerManager = *NewAllBinaryGameLayerManager(BasicColorFactory_GetInstance().BLACK, BasicColorFactory_GetInstance().WHITE, gameInfo)
+javaObject := new(FakeLayerManager)
+ return JavaInit_NewFakeLayerManager(javaObject, javaObject, gameInfo) }
+func JavaInit_NewFakeLayerManager(this *FakeLayerManager, javaSelf any, gameInfo *GameInfo) *FakeLayerManager {
+    
+        JavaInit_NewAllBinaryGameLayerManager(&this.AllBinaryGameLayerManager, javaSelf, BasicColorFactory_GetInstance().BLACK, BasicColorFactory_GetInstance().WHITE, gameInfo)
         this.initFields()
     return this
 }
@@ -78,4 +81,3 @@ func (this *FakeLayerManager) SetGeographicMapInterface(geographicMapInterfaceAr
 func (this *FakeLayerManager) GeographicMapCellTypeArray() []IGeographicMapCellType {
         return this.CachedGeographicMapCellTypes
 }
-

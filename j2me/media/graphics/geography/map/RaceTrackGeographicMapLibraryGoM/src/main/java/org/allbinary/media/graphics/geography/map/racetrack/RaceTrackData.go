@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type RaceTrackData struct {
+javaDesktopSelf any
+
     TileSetImage IImage
     MiniTileSetImage IImage
     CellWidth int
@@ -56,10 +58,39 @@ type RaceTrackData struct {
     Id int
 }
 
+// The Java class RaceTrackData has subclasses so its variables are this interface
+type IRaceTrackData interface {
+    RaceTrackData_() *RaceTrackData
+    SetMapArray(mapArray [][]int)
+    GetMapArray() [][]int
+    SetCellTypeIdToGeographicMapCellTypeArray(cellTypeIdToGeographicMapCellTypeArray []int)
+    GetCellTypeIdToGeographicMapCellTypeArray() []int
+    SetCellWidth(cellWidth int)
+    GetCellWidth() int
+    SetCellHeight(cellHeight int)
+    GetCellHeight() int
+    GetOverPassGeographicMapCellPositionArray() []ICellPosition
+    SetOverPassGeographicMapCellPositionArray(overPassGeographicMapCellPositionArray []ICellPosition)
+    GetTileSetImage() IImage
+    SetTileSetImage(tileSetImage IImage)
+    GetMiniTileSetImage() IImage
+    SetMiniTileSetImage(miniTileSetImage IImage)
+    GetMiniCellWidth() int
+    SetMiniCellWidth(miniCellWidth int)
+    GetMiniCellHeight() int
+    SetMiniCellHeight(miniCellHeight int)
+    SetId(id int)
+    GetId() int
+}
+
+func (this *RaceTrackData) RaceTrackData_() *RaceTrackData {
+    return this
+}
+
 
 func (this *RaceTrackData) initFields() {
-    this.TileSetImage = NullImage_NULL_IMAGE
-    this.MiniTileSetImage = NullImage_NULL_IMAGE
+    this.TileSetImage = (*NullImage_NULL_IMAGE_Access())
+    this.MiniTileSetImage = (*NullImage_NULL_IMAGE_Access())
     this.CellWidth = 0
     this.CellHeight = 0
     this.MiniCellWidth = 0
@@ -73,7 +104,12 @@ func (this *RaceTrackData) initFields() {
 
 
 func NewRaceTrackData(id int, cellWidth int, cellHeight int, miniCellWidth int, miniCellHeight int, cellTypeIdToGeographicMapCellTypeArray []int, mapArray [][]int) *RaceTrackData {
-    this := &RaceTrackData{}
+javaObject := new(RaceTrackData)
+ return JavaInit_NewRaceTrackData(javaObject, javaObject, id, cellWidth, cellHeight, miniCellWidth, miniCellHeight, cellTypeIdToGeographicMapCellTypeArray, mapArray) }
+func JavaInit_NewRaceTrackData(this *RaceTrackData, javaSelf any, id int, cellWidth int, cellHeight int, miniCellWidth int, miniCellHeight int, cellTypeIdToGeographicMapCellTypeArray []int, mapArray [][]int) *RaceTrackData {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         this.Id = id
         this.CellWidth = cellWidth
@@ -142,6 +178,8 @@ func (this *RaceTrackData) GetTileSetImage() IImage {
 
 
 func (this *RaceTrackData) SetTileSetImage(tileSetImage IImage) {
+tileSetImage = JavaDesktopDynamic(tileSetImage)
+
         this.TileSetImage = tileSetImage
 }
 
@@ -152,6 +190,8 @@ func (this *RaceTrackData) GetMiniTileSetImage() IImage {
 
 
 func (this *RaceTrackData) SetMiniTileSetImage(miniTileSetImage IImage) {
+miniTileSetImage = JavaDesktopDynamic(miniTileSetImage)
+
         this.MiniTileSetImage = miniTileSetImage
 }
 
@@ -185,3 +225,5 @@ func (this *RaceTrackData) GetId() int {
         return this.Id
 }
 
+func (this *RaceTrackData) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *RaceTrackData) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

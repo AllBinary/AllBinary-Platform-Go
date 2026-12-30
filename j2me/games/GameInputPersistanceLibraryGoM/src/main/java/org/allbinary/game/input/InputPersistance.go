@@ -57,8 +57,11 @@ func (this *InputPersistance) initFields() {
 
 
 func NewInputPersistance(name string) *InputPersistance {
-    this := &InputPersistance{}
-        this.BasicPersitance = *NewBasicPersitance(name)
+javaObject := new(InputPersistance)
+ return JavaInit_NewInputPersistance(javaObject, javaObject, name) }
+func JavaInit_NewInputPersistance(this *InputPersistance, javaSelf any, name string) *InputPersistance {
+    
+        JavaInit_NewBasicPersitance(&this.BasicPersitance, javaSelf, name)
         this.initFields()
     return this
 }
@@ -66,7 +69,9 @@ func NewInputPersistance(name string) *InputPersistance {
 
 // throws Exception
 func (this *InputPersistance) LoadAll(abeClientInformation AbeClientInformationInterface) {
-        var recordStore IRecordStore = NullRecordStore_NULL_RECORD_STORE; _ = recordStore
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+        var recordStore IRecordStore = (*NullRecordStore_NULL_RECORD_STORE_Access()); _ = recordStore
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -80,7 +85,7 @@ func (this *InputPersistance) LoadAll(abeClientInformation AbeClientInformationI
             }
             }()
             recordStore = RecordStore_OpenRecordStore(this.GetRecordId(abeClientInformation), true)
-            var recordEnum RecordEnumeration = recordStore.EnumerateRecords(NullRecordFilter_NULL_RECORD_FILTER, NullRecordComparator_NULL_RECORD_COMPARATOR, true); _ = recordEnum
+            var recordEnum RecordEnumeration = recordStore.EnumerateRecords((*NullRecordFilter_NULL_RECORD_FILTER_Access()), (*NullRecordComparator_NULL_RECORD_COMPARATOR_Access()), true); _ = recordEnum
             var gameActionInputId int64; _ = gameActionInputId
             var inputId int64; _ = inputId
             var gameActionInput IInput; _ = gameActionInput
@@ -97,7 +102,7 @@ func (this *InputPersistance) LoadAll(abeClientInformation AbeClientInformationI
             for recordEnum.HasNextElement() {
                 var id int = recordEnum.NextRecordId(); _ = id
                 stringBuffer.Delete(0, stringBuffer.Length())
-                this.LogUtil.PutF(fmt.Sprint(stringBuffer.Append(this.PersistanceStrings.LOADING_ID).Appendint(id)), this, this.PersistanceStrings.LOAD_ALL)
+                this.LogUtil.PutF(JavaDesktopString(stringBuffer.Append(this.PersistanceStrings.LOADING_ID).Appendint(id)), this, this.PersistanceStrings.LOAD_ALL)
                 recordAsBytes = this.TsUtil.GetRecord(recordStore, id)
                 if recordAsBytes != nil {
                     byteArrayInputStream = NewByteArrayInputStream(recordAsBytes)
@@ -120,7 +125,7 @@ func (this *InputPersistance) LoadAll(abeClientInformation AbeClientInformationI
                                 stringBuffer.Appendlong(inputId)
                                 stringBuffer.Append(this.PersistanceStrings.GAME_ACTION_INPUT)
                                 stringBuffer.Appendlong(gameActionInputId)
-                                PreLogUtil_Put(fmt.Sprint(stringBuffer), this, this.PersistanceStrings.LOAD_ALL)
+                                PreLogUtil_Put(JavaDesktopString(stringBuffer), this, this.PersistanceStrings.LOAD_ALL)
                             }
                             if gameActionInput == nil {
                                 stringBuffer.Delete(0, stringBuffer.Length())
@@ -128,7 +133,7 @@ func (this *InputPersistance) LoadAll(abeClientInformation AbeClientInformationI
                                 stringBuffer.Appendlong(gameActionInputId)
                                 stringBuffer.Append(this.PersistanceStrings.ID)
                                 stringBuffer.Appendlong(inputId)
-                                PreLogUtil_Put(fmt.Sprint(stringBuffer), this, this.PersistanceStrings.LOAD_ALL)
+                                PreLogUtil_Put(JavaDesktopString(stringBuffer), this, this.PersistanceStrings.LOAD_ALL)
                             }
                         } else {
                         }
@@ -148,7 +153,9 @@ func (this *InputPersistance) LoadAll(abeClientInformation AbeClientInformationI
 
 // throws Exception
 func (this *InputPersistance) Save(abeClientInformation AbeClientInformationInterface, hashtable *ABHashtable[any, any]) {
-        var recordStore IRecordStore = NullRecordStore_NULL_RECORD_STORE; _ = recordStore
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+        var recordStore IRecordStore = (*NullRecordStore_NULL_RECORD_STORE_Access()); _ = recordStore
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -162,7 +169,7 @@ func (this *InputPersistance) Save(abeClientInformation AbeClientInformationInte
             }
             }()
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-            PreLogUtil_Put(fmt.Sprint(stringBuffer.Append(this.PersistanceStrings.SAVING).Append(StringUtil_GetInstance().ToString(hashtable))), this, this.CommonStrings.SAVE)
+            PreLogUtil_Put(JavaDesktopString(stringBuffer.Append(this.PersistanceStrings.SAVING).Append(StringUtil_GetInstance().ToString(hashtable))), this, this.CommonStrings.SAVE)
             recordStore = RecordStore_OpenRecordStore(this.GetRecordId(abeClientInformation), true)
             var byteArrayOutputStream *ByteArrayOutputStream = NewByteArrayOutputStream(); _ = byteArrayOutputStream
             var outputStream IDataOutputStream = NewDataOutputStream(byteArrayOutputStream); _ = outputStream
@@ -178,11 +185,11 @@ func (this *InputPersistance) Save(abeClientInformation AbeClientInformationInte
                 gameActionInput = func() IInput { value := any(inputObjectArray[index]); if value == nil { var zero IInput; return zero }; return value.(IInput) }()
                 list = func() IBasicArrayList { value := any(hashtable.Get(func() any { value := any(inputObjectArray[index]); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }()
                 for index2 := int(0); index2 < list.Size(); index2++ {
-                    var gameActionInputIdAsString string = fmt.Sprint(smallIntegerSingletonFactory.GetAt(gameActionInput.GetId())); _ = gameActionInputIdAsString
+                    var gameActionInputIdAsString string = JavaDesktopString(smallIntegerSingletonFactory.GetAt(gameActionInput.GetId())); _ = gameActionInputIdAsString
                     outputStream.WriteUTF(gameActionInputIdAsString)
                     outputStream.WriteUTF(commonSeps.EQUALS)
                     input = func() IInput { value := any(list.BasicArrayList_().ObjectArray[index2]); if value == nil { var zero IInput; return zero }; return value.(IInput) }()
-                    var inputIdAsString string = fmt.Sprint(smallIntegerSingletonFactory.GetAt(input.GetId())); _ = inputIdAsString
+                    var inputIdAsString string = JavaDesktopString(smallIntegerSingletonFactory.GetAt(input.GetId())); _ = inputIdAsString
                     outputStream.WriteUTF(inputIdAsString)
                 }
             }

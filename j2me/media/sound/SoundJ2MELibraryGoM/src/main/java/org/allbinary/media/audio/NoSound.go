@@ -46,18 +46,33 @@ type NoSound struct {
     Sound
 }
 
-var NoSound_Instance *NoSound = NewNoSound()
+var NoSound_Instance *NoSound 
 
 
 func NoSound_GetInstance() *NoSound {
-        return NoSound_Instance
+NoSound_EnsureInitialized()
+
+        return (*NoSound_Instance_Access())
 }
 
 
 func NewNoSound() *NoSound {
-    this := &NoSound{}
-        this.Sound = *NewSound(StringUtil_GetInstance().EMPTY_STRING)
-        this.SetPlayerP(NoPlayer_NO_PLAYER)
+javaObject := new(NoSound)
+ return JavaInit_NewNoSound(javaObject, javaObject) }
+func JavaInit_NewNoSound(this *NoSound, javaSelf any) *NoSound {
+NoSound_EnsureInitialized()
+
+    
+        JavaInit_NewSound(&this.Sound, javaSelf, StringUtil_GetInstance().EMPTY_STRING)
+        this.SetPlayerP((*NoPlayer_NO_PLAYER_Access()))
     return this
 }
 
+
+var NoSound_classInit JavaClassInit
+func NoSound_EnsureInitialized() {
+NoSound_classInit.Ensure(func() {
+NoSound_Instance = NewNoSound()
+})
+}
+func NoSound_Instance_Access() **NoSound { NoSound_EnsureInitialized(); return &NoSound_Instance }

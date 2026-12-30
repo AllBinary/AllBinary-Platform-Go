@@ -46,17 +46,31 @@ type HighScoreCommandsFactory struct {
     HighScoreCommandsBaseFactory
 }
 
-var HighScoreCommandsFactory_Instance *HighScoreCommandsFactory = NewHighScoreCommandsFactory()
+var HighScoreCommandsFactory_Instance *HighScoreCommandsFactory 
 
 
 func HighScoreCommandsFactory_GetInstance() *HighScoreCommandsFactory {
-        return HighScoreCommandsFactory_Instance
+HighScoreCommandsFactory_EnsureInitialized()
+
+        return (*HighScoreCommandsFactory_Instance_Access())
 }
 
 
 func NewHighScoreCommandsFactory() *HighScoreCommandsFactory {
-    this := &HighScoreCommandsFactory{}
-        this.HighScoreCommandsBaseFactory = *NewHighScoreCommandsBaseFactory([]ICommand{HighScoreCommands_GetInstance().PERSONAL, HighScoreCommands_GetInstance().WORLD})
+javaObject := new(HighScoreCommandsFactory)
+ return JavaInit_NewHighScoreCommandsFactory(javaObject, javaObject) }
+func JavaInit_NewHighScoreCommandsFactory(this *HighScoreCommandsFactory, javaSelf any) *HighScoreCommandsFactory {
+HighScoreCommandsFactory_EnsureInitialized()
+
+    
+        JavaInit_NewHighScoreCommandsBaseFactory(&this.HighScoreCommandsBaseFactory, javaSelf, []ICommand{HighScoreCommands_GetInstance().PERSONAL, HighScoreCommands_GetInstance().WORLD})
     return this
 }
 
+var HighScoreCommandsFactory_classInit JavaClassInit
+func HighScoreCommandsFactory_EnsureInitialized() {
+HighScoreCommandsFactory_classInit.Ensure(func() {
+HighScoreCommandsFactory_Instance = NewHighScoreCommandsFactory()
+})
+}
+func HighScoreCommandsFactory_Instance_Access() **HighScoreCommandsFactory { HighScoreCommandsFactory_EnsureInitialized(); return &HighScoreCommandsFactory_Instance }

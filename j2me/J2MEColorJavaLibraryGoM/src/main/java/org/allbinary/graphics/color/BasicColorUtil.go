@@ -49,7 +49,7 @@ type BasicColorUtil struct {
     FfOpaque bool
 }
 
-var BasicColorUtil_Instance *BasicColorUtil = NewBasicColorUtil()
+var BasicColorUtil_Instance *BasicColorUtil 
 
 func (this *BasicColorUtil) initFields() {
     this.ZERO_ARRAY = make([]*BasicColor, 0)
@@ -59,14 +59,21 @@ func (this *BasicColorUtil) initFields() {
 }
 
 func NewBasicColorUtil() *BasicColorUtil {
-    this := &BasicColorUtil{}
+javaObject := new(BasicColorUtil)
+ return JavaInit_NewBasicColorUtil(javaObject, javaObject) }
+func JavaInit_NewBasicColorUtil(this *BasicColorUtil, javaSelf any) *BasicColorUtil {
+BasicColorUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func BasicColorUtil_GetInstance() *BasicColorUtil {
-        return BasicColorUtil_Instance
+BasicColorUtil_EnsureInitialized()
+
+        return (*BasicColorUtil_Instance_Access())
 }
 
 
@@ -98,3 +105,11 @@ func (this *BasicColorUtil) Invert(color int) int {
         return (0xFFFFFF - color) | this.ALPHA
 }
 
+
+var BasicColorUtil_classInit JavaClassInit
+func BasicColorUtil_EnsureInitialized() {
+BasicColorUtil_classInit.Ensure(func() {
+BasicColorUtil_Instance = NewBasicColorUtil()
+})
+}
+func BasicColorUtil_Instance_Access() **BasicColorUtil { BasicColorUtil_EnsureInitialized(); return &BasicColorUtil_Instance }

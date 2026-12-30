@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type HelpPaintable struct {
+javaDesktopSelf any
+
     Paintable
     DisplayInfo *DisplayInfoSingleton
     UpdateMyFontProcessor IMyFontProcessor
@@ -76,7 +78,7 @@ func (this *HelpPaintable) initFields() {
     this.DisplayInfo = DisplayInfoSingleton_GetInstance()
     this.UpdateMyFontProcessor = NewUpdateMyFontProcessor(this)
     this.MyFontProcessor = this.UpdateMyFontProcessor
-    this.Anchor = Anchor_TOP_LEFT
+    this.Anchor = (*Anchor_TOP_LEFT_Access())
     
     this.InputInfo = StringUtil_GetInstance().GetArrayInstance()
     
@@ -87,8 +89,13 @@ func (this *HelpPaintable) initFields() {
 
 
 func NewHelpPaintable(title string, backgroundBasicColor *BasicColor, basicColor *BasicColor) *HelpPaintable {
-    this := &HelpPaintable{}
-    this.Paintable = *NewPaintable()
+javaObject := new(HelpPaintable)
+ return JavaInit_NewHelpPaintable(javaObject, javaObject, title, backgroundBasicColor, basicColor) }
+func JavaInit_NewHelpPaintable(this *HelpPaintable, javaSelf any, title string, backgroundBasicColor *BasicColor, basicColor *BasicColor) *HelpPaintable {
+this.javaDesktopSelf = javaSelf
+
+    
+    JavaInit_NewPaintable(&this.Paintable, javaSelf)
     this.initFields()
         this.Title = title
         this.BasicColor = basicColor
@@ -97,6 +104,8 @@ func NewHelpPaintable(title string, backgroundBasicColor *BasicColor, basicColor
 
 
 func (this *HelpPaintable) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var font IFont = graphics.GetFont(); _ = font
         this.TitleBeginWidth = (font.StringWidth(this.Title) >> 1)
         this.CharHeight = font.GetHeight()
@@ -116,6 +125,8 @@ func (this *HelpPaintable) SetInputInfoP(inputInfo []string) {
 
 
 func (this *HelpPaintable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
         var halfWidth int = this.DisplayInfo.GetLastHalfWidth(); _ = halfWidth
         graphics.SetColor(this.BasicColor.IntValue())
@@ -126,3 +137,5 @@ func (this *HelpPaintable) Paint(graphics IGraphics) {
         }
 }
 
+func (this *HelpPaintable) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *HelpPaintable) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -54,8 +54,11 @@ func (this *LockableFormPaintableFactory) initFields() {
 
 
 func NewLockableFormPaintableFactory(lockedIndex int) *LockableFormPaintableFactory {
-    this := &LockableFormPaintableFactory{}
-    this.ItemPaintableFactory = *NewItemPaintableFactory()
+javaObject := new(LockableFormPaintableFactory)
+ return JavaInit_NewLockableFormPaintableFactory(javaObject, javaObject, lockedIndex) }
+func JavaInit_NewLockableFormPaintableFactory(this *LockableFormPaintableFactory, javaSelf any, lockedIndex int) *LockableFormPaintableFactory {
+    
+    JavaInit_NewItemPaintableFactory(&this.ItemPaintableFactory, javaSelf)
     this.initFields()
         this.LockedIndex = lockedIndex
     return this
@@ -64,6 +67,7 @@ func NewLockableFormPaintableFactory(lockedIndex int) *LockableFormPaintableFact
 
 // throws Exception
 func (this *LockableFormPaintableFactory) GetInstanceItemPaintable(paintableForm IPaintableForm) IItemPaintable {
+paintableForm = JavaDesktopDynamic(paintableForm)
+
         return NewLockablePaintable(this.LockedIndex)
 }
-

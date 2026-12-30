@@ -35,6 +35,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type TouchButtonResource struct {
+javaDesktopSelf any
+
     RESOURCE string
     HINT string
 }
@@ -56,10 +58,17 @@ func (this *TouchButtonResource) initFields() {
 
 
 func NewTouchButtonResource(resource string, hint string) *TouchButtonResource {
-    this := &TouchButtonResource{}
+javaObject := new(TouchButtonResource)
+ return JavaInit_NewTouchButtonResource(javaObject, javaObject, resource, hint) }
+func JavaInit_NewTouchButtonResource(this *TouchButtonResource, javaSelf any, resource string, hint string) *TouchButtonResource {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         this.RESOURCE = resource
         this.HINT = hint
     return this
 }
 
+func (this *TouchButtonResource) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *TouchButtonResource) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -51,7 +51,7 @@ type AudioContentTypeDataFactory struct {
     MIME_AUDIO_SP_MIDI *AudioContentTypeData
 }
 
-var AudioContentTypeDataFactory_Instance *AudioContentTypeDataFactory = NewAudioContentTypeDataFactory()
+var AudioContentTypeDataFactory_Instance *AudioContentTypeDataFactory 
 
 func (this *AudioContentTypeDataFactory) initFields() {
     this.MIME_AUDIO_TONE = NewAudioContentTypeData("audio/x-tone-seq")
@@ -64,13 +64,27 @@ func (this *AudioContentTypeDataFactory) initFields() {
 
 
 func AudioContentTypeDataFactory_GetInstance() *AudioContentTypeDataFactory {
-        return AudioContentTypeDataFactory_Instance
+AudioContentTypeDataFactory_EnsureInitialized()
+
+        return (*AudioContentTypeDataFactory_Instance_Access())
 }
 
 
 func NewAudioContentTypeDataFactory() *AudioContentTypeDataFactory {
-    this := &AudioContentTypeDataFactory{}
+javaObject := new(AudioContentTypeDataFactory)
+ return JavaInit_NewAudioContentTypeDataFactory(javaObject, javaObject) }
+func JavaInit_NewAudioContentTypeDataFactory(this *AudioContentTypeDataFactory, javaSelf any) *AudioContentTypeDataFactory {
+AudioContentTypeDataFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
+var AudioContentTypeDataFactory_classInit JavaClassInit
+func AudioContentTypeDataFactory_EnsureInitialized() {
+AudioContentTypeDataFactory_classInit.Ensure(func() {
+AudioContentTypeDataFactory_Instance = NewAudioContentTypeDataFactory()
+})
+}
+func AudioContentTypeDataFactory_Instance_Access() **AudioContentTypeDataFactory { AudioContentTypeDataFactory_EnsureInitialized(); return &AudioContentTypeDataFactory_Instance }

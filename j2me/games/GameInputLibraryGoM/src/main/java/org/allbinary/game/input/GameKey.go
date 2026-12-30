@@ -46,21 +46,34 @@ type GameKey struct {
     Input
 }
 
-var GameKey_NULL_GAME_KEY *GameKey = NewGameKey(-1, StringUtil_GetInstance().NULL_STRING)
+var GameKey_NULL_GAME_KEY *GameKey 
 
 
 func NewGameKey(key int, name string) *GameKey {
-    this := &GameKey{}
-        this.Input = *NewInput(key, name)
+javaObject := new(GameKey)
+ return JavaInit_NewGameKey(javaObject, javaObject, key, name) }
+func JavaInit_NewGameKey(this *GameKey, javaSelf any, key int, name string) *GameKey {
+GameKey_EnsureInitialized()
+
+    
+        JavaInit_NewInput(&this.Input, javaSelf, key, name)
     return this
 }
 
 
 func (this *GameKey) ToString() string {
-        return fmt.Sprint(NewStringMaker().Append("GameKey ").Append(this.Input.ToString()))
+        return JavaDesktopString(NewStringMaker().Append("GameKey ").Append(this.Input.ToString()))
 }
 
 func (this *GameKey) String() string {
     return this.ToString()
 }
 
+
+var GameKey_classInit JavaClassInit
+func GameKey_EnsureInitialized() {
+GameKey_classInit.Ensure(func() {
+GameKey_NULL_GAME_KEY = NewGameKey(-1, StringUtil_GetInstance().NULL_STRING)
+})
+}
+func GameKey_NULL_GAME_KEY_Access() **GameKey { GameKey_EnsureInitialized(); return &GameKey_NULL_GAME_KEY }

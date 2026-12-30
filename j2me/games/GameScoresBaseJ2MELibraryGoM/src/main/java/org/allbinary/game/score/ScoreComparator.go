@@ -57,7 +57,10 @@ func (this *ScoreComparator) initFields() {
 
 
 func NewScoreComparator(isHighestBest bool) *ScoreComparator {
-    this := &ScoreComparator{}
+javaObject := new(ScoreComparator)
+ return JavaInit_NewScoreComparator(javaObject, javaObject, isHighestBest) }
+func JavaInit_NewScoreComparator(this *ScoreComparator, javaSelf any, isHighestBest bool) *ScoreComparator {
+    
     this.initFields()
         this.IsHighestBest = isHighestBest
     return this
@@ -124,4 +127,3 @@ func (this *ScoreComparator) GetLowTooHigh(scoreOne int64, scoreTwo int64) int {
         }
     panic("unreachable")
 }
-

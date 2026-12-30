@@ -47,21 +47,28 @@ type OperatingSystemFactory struct {
     GenericOperatingSystem IGenericOperatingSystem
 }
 
-var OperatingSystemFactory_Instance *OperatingSystemFactory = NewOperatingSystemFactory()
+var OperatingSystemFactory_Instance *OperatingSystemFactory 
 
 func (this *OperatingSystemFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
-    this.GenericOperatingSystem = NoOperatingSystem_NO_OPERATING_SYSTEM
+    this.GenericOperatingSystem = (*NoOperatingSystem_NO_OPERATING_SYSTEM_Access())
 }
 
 
 func OperatingSystemFactory_GetInstance() *OperatingSystemFactory {
-        return OperatingSystemFactory_Instance
+OperatingSystemFactory_EnsureInitialized()
+
+        return (*OperatingSystemFactory_Instance_Access())
 }
 
 
 func NewOperatingSystemFactory() *OperatingSystemFactory {
-    this := &OperatingSystemFactory{}
+javaObject := new(OperatingSystemFactory)
+ return JavaInit_NewOperatingSystemFactory(javaObject, javaObject) }
+func JavaInit_NewOperatingSystemFactory(this *OperatingSystemFactory, javaSelf any) *OperatingSystemFactory {
+OperatingSystemFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -78,7 +85,7 @@ func (this *OperatingSystemFactory) GetOperatingSystemInstance() IGenericOperati
             this.LogUtil.Put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
                 }
             }()
-            var osString string = fmt.Sprint(NewStringMaker().Append("OperatingSystem Info: ").Append(fmt.Sprint(this.GenericOperatingSystem))); _ = osString
+            var osString string = JavaDesktopString(NewStringMaker().Append("OperatingSystem Info: ").Append(JavaDesktopString(this.GenericOperatingSystem))); _ = osString
             fmt.Println(osString)
             this.LogUtil.PutF(osString, this, commonStrings.GET_INSTANCE)
             return
@@ -88,3 +95,11 @@ func (this *OperatingSystemFactory) GetOperatingSystemInstance() IGenericOperati
         return this.GenericOperatingSystem
 }
 
+
+var OperatingSystemFactory_classInit JavaClassInit
+func OperatingSystemFactory_EnsureInitialized() {
+OperatingSystemFactory_classInit.Ensure(func() {
+OperatingSystemFactory_Instance = NewOperatingSystemFactory()
+})
+}
+func OperatingSystemFactory_Instance_Access() **OperatingSystemFactory { OperatingSystemFactory_EnsureInitialized(); return &OperatingSystemFactory_Instance }

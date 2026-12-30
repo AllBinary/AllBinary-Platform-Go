@@ -50,28 +50,41 @@ func (this *ShaderOpenGLProcessor) ShaderOpenGLProcessor_() *ShaderOpenGLProcess
 
 
 func NewShaderOpenGLProcessor() *ShaderOpenGLProcessor {
-    this := &ShaderOpenGLProcessor{}
-    this.OpenGLProcessor = *NewOpenGLProcessor()
+javaObject := new(ShaderOpenGLProcessor)
+ return JavaInit_NewShaderOpenGLProcessor(javaObject, javaObject) }
+func JavaInit_NewShaderOpenGLProcessor(this *ShaderOpenGLProcessor, javaSelf any) *ShaderOpenGLProcessor {
+    
+    JavaInit_NewOpenGLProcessor(&this.OpenGLProcessor, javaSelf)
     return this
 }
 
 
 func (this *ShaderOpenGLProcessor) Process0(gl GL10) {
+gl = JavaDesktopDynamic(gl)
+
 }
 
 
 func (this *ShaderOpenGLProcessor) Process1(gl GL10) {
+gl = JavaDesktopDynamic(gl)
+
 }
 
 
 func (this *ShaderOpenGLProcessor) Process(gl GL10) {
+gl = JavaDesktopDynamic(gl)
+
 }
 
 
 func (this *ShaderOpenGLProcessor) Process2(gl GL10) {
+gl = JavaDesktopDynamic(gl)
+
 }
 
 
 func (this *ShaderOpenGLProcessor) Process3(gl GL10) {
+gl = JavaDesktopDynamic(gl)
+
 }
 

@@ -32,7 +32,7 @@ type AnalogLocationInputFactory struct {
     List IBasicArrayList
 }
 
-var AnalogLocationInputFactory_Instance *AnalogLocationInputFactory = NewAnalogLocationInputFactory()
+var AnalogLocationInputFactory_Instance *AnalogLocationInputFactory 
 
 func (this *AnalogLocationInputFactory) initFields() {
     this.List = NewBasicArrayListD()
@@ -40,23 +40,30 @@ func (this *AnalogLocationInputFactory) initFields() {
 
 
 func AnalogLocationInputFactory_GetInstance() *AnalogLocationInputFactory {
-        return AnalogLocationInputFactory_Instance
+AnalogLocationInputFactory_EnsureInitialized()
+
+        return (*AnalogLocationInputFactory_Instance_Access())
 }
 
 
 func NewAnalogLocationInputFactory() *AnalogLocationInputFactory {
-    this := &AnalogLocationInputFactory{}
+javaObject := new(AnalogLocationInputFactory)
+ return JavaInit_NewAnalogLocationInputFactory(javaObject, javaObject) }
+func JavaInit_NewAnalogLocationInputFactory(this *AnalogLocationInputFactory, javaSelf any) *AnalogLocationInputFactory {
+AnalogLocationInputFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func (this *AnalogLocationInputFactory) AddPlayer(playerInputId int) {
-        var analogLocationInput *AnalogLocationInput = AnalogLocationInput_NULL_ANALOG_LOCATION_INPUT; _ = analogLocationInput
+        var analogLocationInput *AnalogLocationInput = (*AnalogLocationInput_NULL_ANALOG_LOCATION_INPUT_Access()); _ = analogLocationInput
         if playerInputId < this.List.Size() {
             analogLocationInput = func() *AnalogLocationInput { value := any(this.List.Get(playerInputId)); if value == nil { var zero *AnalogLocationInput; return zero }; return value.(*AnalogLocationInput) }()
         }
-        if analogLocationInput == AnalogLocationInput_NULL_ANALOG_LOCATION_INPUT {
+        if analogLocationInput == (*AnalogLocationInput_NULL_ANALOG_LOCATION_INPUT_Access()) {
             analogLocationInput = NewAnalogLocationInput(playerInputId)
             this.List.Add(analogLocationInput)
         }
@@ -72,3 +79,11 @@ func (this *AnalogLocationInputFactory) GetList() IBasicArrayList {
         return this.List
 }
 
+
+var AnalogLocationInputFactory_classInit JavaClassInit
+func AnalogLocationInputFactory_EnsureInitialized() {
+AnalogLocationInputFactory_classInit.Ensure(func() {
+AnalogLocationInputFactory_Instance = NewAnalogLocationInputFactory()
+})
+}
+func AnalogLocationInputFactory_Instance_Access() **AnalogLocationInputFactory { AnalogLocationInputFactory_EnsureInitialized(); return &AnalogLocationInputFactory_Instance }

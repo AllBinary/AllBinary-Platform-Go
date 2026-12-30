@@ -49,7 +49,7 @@ type HttpData struct {
     URL_LABEL string
 }
 
-var HttpData_Instance *HttpData = NewHttpData()
+var HttpData_Instance *HttpData 
 
 func (this *HttpData) initFields() {
     
@@ -60,12 +60,19 @@ func (this *HttpData) initFields() {
 
 
 func HttpData_GetInstance() *HttpData {
-        return HttpData_Instance
+HttpData_EnsureInitialized()
+
+        return (*HttpData_Instance_Access())
 }
 
 
 func NewHttpData() *HttpData {
-    this := &HttpData{}
+javaObject := new(HttpData)
+ return JavaInit_NewHttpData(javaObject, javaObject) }
+func JavaInit_NewHttpData(this *HttpData, javaSelf any) *HttpData {
+HttpData_EnsureInitialized()
+
+    
     this.initFields()
         var commonSeps *CommonSeps = CommonSeps_GetInstance(); _ = commonSeps
         this.EQUALS = commonSeps.EQUALS
@@ -74,3 +81,11 @@ func NewHttpData() *HttpData {
     return this
 }
 
+
+var HttpData_classInit JavaClassInit
+func HttpData_EnsureInitialized() {
+HttpData_classInit.Ensure(func() {
+HttpData_Instance = NewHttpData()
+})
+}
+func HttpData_Instance_Access() **HttpData { HttpData_EnsureInitialized(); return &HttpData_Instance }

@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BasicAI struct {
+javaDesktopSelf any
+
     ArtificialIntelligence
     LogUtil *LogUtil
     CommonStrings *CommonStrings
@@ -73,8 +75,8 @@ func (this *BasicAI) BasicAI_() *BasicAI {
     return this
 }
 
-var BasicAI_AI_VISITOR int = SmallIntegerSingletonFactory_GetInstance().GetAt(2)
-var BasicAI_ID int = SmallIntegerSingletonFactory_GetInstance().GetAt(1)
+var BasicAI_AI_VISITOR int 
+var BasicAI_ID int 
 
 func (this *BasicAI) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -87,8 +89,23 @@ func (this *BasicAI) initFields() {
 
 
 func NewBasicAI(ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *BasicAI {
-    this := &BasicAI{}
-    this.ArtificialIntelligence = *NewArtificialIntelligence()
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+javaObject := new(BasicAI)
+ return JavaInit_NewBasicAI(javaObject, javaObject, ownerLayerInterface, gameInput) }
+func JavaInit_NewBasicAI(this *BasicAI, javaSelf any, ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *BasicAI {
+this.javaDesktopSelf = javaSelf
+
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+BasicAI_EnsureInitialized()
+
+    
+    JavaInit_NewArtificialIntelligence(&this.ArtificialIntelligence, javaSelf)
     this.initFields()
         this.OwnerLayerInterface = ownerLayerInterface
         this.GameInput = gameInput
@@ -98,7 +115,9 @@ func NewBasicAI(ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *Basi
 
 // throws Exception
 func (this *BasicAI) ProcessAI(allBinaryLayerManager IAllBinaryLayerManager) {
-        panic(errors.New(fmt.Sprint(this.CommonStrings.NOT_IMPLEMENTED)))
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
+        panic(errors.New(JavaDesktopString(this.CommonStrings.NOT_IMPLEMENTED)))
 }
 
 
@@ -138,14 +157,14 @@ func (this *BasicAI) GetName() string {
 func (this *BasicAI) ToString() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         stringBuffer.Append(CommonSeps_GetInstance().NEW_LINE)
-        stringBuffer.Append(this.GetName())
+        stringBuffer.Append(JavaDesktopDynamic[IBasicAI](this).GetName())
         stringBuffer.Append(" LastKey: ")
         stringBuffer.Append(CanvasUtil_GetKeyName(this.GetLastKey()))
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *BasicAI) String() string {
-    return this.ToString()
+    return JavaDesktopDynamic[IBasicAI](this).ToString()
 }
 
 
@@ -153,3 +172,15 @@ func (this *BasicAI) GetSourceId() int {
         return 1
 }
 
+var BasicAI_classInit JavaClassInit
+func BasicAI_EnsureInitialized() {
+BasicAI_classInit.Ensure(func() {
+BasicAI_AI_VISITOR = SmallIntegerSingletonFactory_GetInstance().GetAt(2)
+BasicAI_ID = SmallIntegerSingletonFactory_GetInstance().GetAt(1)
+})
+}
+func BasicAI_AI_VISITOR_Access() *int { BasicAI_EnsureInitialized(); return &BasicAI_AI_VISITOR }
+func BasicAI_ID_Access() *int { BasicAI_EnsureInitialized(); return &BasicAI_ID }
+
+func (this *BasicAI) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BasicAI) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

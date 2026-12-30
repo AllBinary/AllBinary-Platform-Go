@@ -49,13 +49,17 @@ type CollidableAlwaysPickupNeverCollideBehavior struct {
 
 
 func NewCollidableAlwaysPickupNeverCollideBehavior() *CollidableAlwaysPickupNeverCollideBehavior {
-    this := &CollidableAlwaysPickupNeverCollideBehavior{}
-        this.CollidableNeverCollideBehavior = *NewCollidableNeverCollideBehavior(true)
+javaObject := new(CollidableAlwaysPickupNeverCollideBehavior)
+ return JavaInit_NewCollidableAlwaysPickupNeverCollideBehavior(javaObject, javaObject) }
+func JavaInit_NewCollidableAlwaysPickupNeverCollideBehavior(this *CollidableAlwaysPickupNeverCollideBehavior, javaSelf any) *CollidableAlwaysPickupNeverCollideBehavior {
+    
+        JavaInit_NewCollidableNeverCollideBehavior(&this.CollidableNeverCollideBehavior, javaSelf, true)
     return this
 }
 
 
 func (this *CollidableAlwaysPickupNeverCollideBehavior) GetCollisionTypeWith(layerInterface IAllBinaryLayer) *CollisionType {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         return CollisionTypeFactory_GetInstance().PICKUP
 }
-

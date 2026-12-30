@@ -45,28 +45,47 @@ var _ = unicode.IsDigit
 type ImageModifierUtil struct {
 }
 
-var ImageModifierUtil_Instance *ImageModifierUtil = NewImageModifierUtil()
+var ImageModifierUtil_Instance *ImageModifierUtil 
 
 func NewImageModifierUtil() *ImageModifierUtil {
-    this := &ImageModifierUtil{}
+javaObject := new(ImageModifierUtil)
+ return JavaInit_NewImageModifierUtil(javaObject, javaObject) }
+func JavaInit_NewImageModifierUtil(this *ImageModifierUtil, javaSelf any) *ImageModifierUtil {
+ImageModifierUtil_EnsureInitialized()
+
+    
     return this
 }
 
 
 func ImageModifierUtil_GetInstanceOrCreate() *ImageModifierUtil {
-        return ImageModifierUtil_Instance
+ImageModifierUtil_EnsureInitialized()
+
+        return (*ImageModifierUtil_Instance_Access())
 }
 
 
 func (this *ImageModifierUtil) SetColor(unusedOriginalImage IImage, image IImage, imageIndex int, basicColor *BasicColor) {
+unusedOriginalImage = JavaDesktopDynamic(unusedOriginalImage)
+
+image = JavaDesktopDynamic(image)
+
 }
 
 
 func (this *ImageModifierUtil) ChangeColor(unusedOriginalImage IImage, image IImage, imageIndex int, basicColor *BasicColor) {
+unusedOriginalImage = JavaDesktopDynamic(unusedOriginalImage)
+
+image = JavaDesktopDynamic(image)
+
 }
 
 
 func (this *ImageModifierUtil) SetAlpha(originalImage IImage, image IImage, imageIndex int, alphaInt int) {
+originalImage = JavaDesktopDynamic(originalImage)
+
+image = JavaDesktopDynamic(image)
+
 }
 
 
@@ -76,9 +95,19 @@ func (this *ImageModifierUtil) GetImageArray(originalImageArray []IImage) []IIma
 
 
 func (this *ImageModifierUtil) HandleImage(imageArray []IImage, index int, image IImage) {
+image = JavaDesktopDynamic(image)
+
 }
 
 
 func (this *ImageModifierUtil) Reset() {
 }
 
+
+var ImageModifierUtil_classInit JavaClassInit
+func ImageModifierUtil_EnsureInitialized() {
+ImageModifierUtil_classInit.Ensure(func() {
+ImageModifierUtil_Instance = NewImageModifierUtil()
+})
+}
+func ImageModifierUtil_Instance_Access() **ImageModifierUtil { ImageModifierUtil_EnsureInitialized(); return &ImageModifierUtil_Instance }

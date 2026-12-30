@@ -48,17 +48,31 @@ type DropWeaponSound struct {
     CompositeSound
 }
 
-var DropWeaponSound_SoundInterface ISound = NewDropWeaponSound()
+var DropWeaponSound_SoundInterface ISound 
 
 
 func NewDropWeaponSound() *DropWeaponSound {
-    this := &DropWeaponSound{}
-        this.CompositeSound = *NewCompositeSound("resource:/wav/mine.wav")
+javaObject := new(DropWeaponSound)
+ return JavaInit_NewDropWeaponSound(javaObject, javaObject) }
+func JavaInit_NewDropWeaponSound(this *DropWeaponSound, javaSelf any) *DropWeaponSound {
+DropWeaponSound_EnsureInitialized()
+
+    
+        JavaInit_NewCompositeSound(&this.CompositeSound, javaSelf, "resource:/wav/mine.wav")
     return this
 }
 
 
 func DropWeaponSound_GetInstance() ISound {
-        return DropWeaponSound_SoundInterface
+DropWeaponSound_EnsureInitialized()
+
+        return (*DropWeaponSound_SoundInterface_Access())
 }
 
+var DropWeaponSound_classInit JavaClassInit
+func DropWeaponSound_EnsureInitialized() {
+DropWeaponSound_classInit.Ensure(func() {
+DropWeaponSound_SoundInterface = NewDropWeaponSound()
+})
+}
+func DropWeaponSound_SoundInterface_Access() *ISound { DropWeaponSound_EnsureInitialized(); return &DropWeaponSound_SoundInterface }

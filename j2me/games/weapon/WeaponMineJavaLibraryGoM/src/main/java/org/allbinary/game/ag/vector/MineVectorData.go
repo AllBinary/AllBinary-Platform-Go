@@ -47,11 +47,23 @@ var _ = Java_Equals
 type MineVectorData struct {
 }
 
-var MineVectorData_Points [][][]int = [][][]int{[][]int{[]int{10, 5}, []int{2, 6}, []int{1000, 1000}, []int{2, 2}, []int{10, 9}, []int{1000, 1000}, []int{10, 2}, []int{2, 9}, []int{1000, 1000}, []int{2, 5}, []int{10, 6}, []int{1000, 1000}, []int{7, 9}, []int{5, 2}, []int{1000, 1000}, []int{7, 2}, []int{5, 9}, []int{1000, 1000}}}
+var MineVectorData_Points [][][]int 
 
 
 func NewMineVectorData() *MineVectorData {
-    this := &MineVectorData{}
+javaObject := new(MineVectorData)
+ return JavaInit_NewMineVectorData(javaObject, javaObject) }
+func JavaInit_NewMineVectorData(this *MineVectorData, javaSelf any) *MineVectorData {
+MineVectorData_EnsureInitialized()
+
+    
     return this
 }
 
+var MineVectorData_classInit JavaClassInit
+func MineVectorData_EnsureInitialized() {
+MineVectorData_classInit.Ensure(func() {
+MineVectorData_Points = [][][]int{[][]int{[]int{10, 5}, []int{2, 6}, []int{1000, 1000}, []int{2, 2}, []int{10, 9}, []int{1000, 1000}, []int{10, 2}, []int{2, 9}, []int{1000, 1000}, []int{2, 5}, []int{10, 6}, []int{1000, 1000}, []int{7, 9}, []int{5, 2}, []int{1000, 1000}, []int{7, 2}, []int{5, 9}, []int{1000, 1000}}}
+})
+}
+func MineVectorData_Points_Access() *[][][]int { MineVectorData_EnsureInitialized(); return &MineVectorData_Points }

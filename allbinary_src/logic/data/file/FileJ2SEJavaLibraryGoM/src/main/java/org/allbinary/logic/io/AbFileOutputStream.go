@@ -73,7 +73,10 @@ func AbFileOutputStream_CreateFromFilePathAppend(name string, append_ bool) *AbF
 
 
 func NewAbFileOutputStream(name string, append_ bool) *AbFileOutputStream {
-    this := &AbFileOutputStream{}
+javaObject := new(AbFileOutputStream)
+ return JavaInit_NewAbFileOutputStream(javaObject, javaObject, name, append_) }
+func JavaInit_NewAbFileOutputStream(this *AbFileOutputStream, javaSelf any, name string, append_ bool) *AbFileOutputStream {
+    
         this.FileOutputStream = *NewFileOutputStream(name, append_)
     return this
 }

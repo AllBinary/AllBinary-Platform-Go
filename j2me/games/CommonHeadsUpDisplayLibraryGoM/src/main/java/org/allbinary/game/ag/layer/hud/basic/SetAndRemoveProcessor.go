@@ -46,7 +46,7 @@ var _ = Java_Equals
 
 type SetAndRemoveProcessor struct {
     Processor
-    UpdateMeasurementProcessor *PlayerGameNotificationHud
+    UpdateMeasurementProcessor IPlayerGameNotificationHud
 }
 
 
@@ -55,9 +55,16 @@ func (this *SetAndRemoveProcessor) initFields() {
 }
 
 
-func NewSetAndRemoveProcessor(updateMeasurementProcessor *PlayerGameNotificationHud) *SetAndRemoveProcessor {
-    this := &SetAndRemoveProcessor{}
-    this.Processor = *NewProcessor()
+func NewSetAndRemoveProcessor(updateMeasurementProcessor IPlayerGameNotificationHud) *SetAndRemoveProcessor {
+updateMeasurementProcessor = JavaDesktopDynamic(updateMeasurementProcessor)
+
+javaObject := new(SetAndRemoveProcessor)
+ return JavaInit_NewSetAndRemoveProcessor(javaObject, javaObject, updateMeasurementProcessor) }
+func JavaInit_NewSetAndRemoveProcessor(this *SetAndRemoveProcessor, javaSelf any, updateMeasurementProcessor IPlayerGameNotificationHud) *SetAndRemoveProcessor {
+updateMeasurementProcessor = JavaDesktopDynamic(updateMeasurementProcessor)
+
+    
+    JavaInit_NewProcessor(&this.Processor, javaSelf)
     this.initFields()
         this.UpdateMeasurementProcessor = updateMeasurementProcessor
     return this
@@ -68,4 +75,3 @@ func NewSetAndRemoveProcessor(updateMeasurementProcessor *PlayerGameNotification
 func (this *SetAndRemoveProcessor) Process() {
         this.UpdateMeasurementProcessor.SetAndRemoveProcess()
 }
-

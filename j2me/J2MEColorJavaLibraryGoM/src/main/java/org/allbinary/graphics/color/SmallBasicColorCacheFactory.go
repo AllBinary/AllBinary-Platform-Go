@@ -49,7 +49,7 @@ type SmallBasicColorCacheFactory struct {
     ColorIndex int
 }
 
-var SmallBasicColorCacheFactory_Instance *SmallBasicColorCacheFactory = NewSmallBasicColorCacheFactory()
+var SmallBasicColorCacheFactory_Instance *SmallBasicColorCacheFactory 
 
 func (this *SmallBasicColorCacheFactory) initFields() {
     this.SIZE = 255
@@ -60,12 +60,19 @@ func (this *SmallBasicColorCacheFactory) initFields() {
 
 
 func SmallBasicColorCacheFactory_GetInstance() *SmallBasicColorCacheFactory {
-        return SmallBasicColorCacheFactory_Instance
+SmallBasicColorCacheFactory_EnsureInitialized()
+
+        return (*SmallBasicColorCacheFactory_Instance_Access())
 }
 
 
 func NewSmallBasicColorCacheFactory() *SmallBasicColorCacheFactory {
-    this := &SmallBasicColorCacheFactory{}
+javaObject := new(SmallBasicColorCacheFactory)
+ return JavaInit_NewSmallBasicColorCacheFactory(javaObject, javaObject) }
+func JavaInit_NewSmallBasicColorCacheFactory(this *SmallBasicColorCacheFactory, javaSelf any) *SmallBasicColorCacheFactory {
+SmallBasicColorCacheFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -91,3 +98,11 @@ func (this *SmallBasicColorCacheFactory) GetAndOrCreate(colorAsInt int) *BasicCo
         return basicColor
 }
 
+
+var SmallBasicColorCacheFactory_classInit JavaClassInit
+func SmallBasicColorCacheFactory_EnsureInitialized() {
+SmallBasicColorCacheFactory_classInit.Ensure(func() {
+SmallBasicColorCacheFactory_Instance = NewSmallBasicColorCacheFactory()
+})
+}
+func SmallBasicColorCacheFactory_Instance_Access() **SmallBasicColorCacheFactory { SmallBasicColorCacheFactory_EnsureInitialized(); return &SmallBasicColorCacheFactory_Instance }

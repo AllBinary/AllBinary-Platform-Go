@@ -46,20 +46,34 @@ type LockedResources struct {
     LOCKED_DEMO_GAME_FEATURE_RESOURCE string
 }
 
-var LockedResources_Instance *LockedResources = NewLockedResources()
+var LockedResources_Instance *LockedResources 
 
 func (this *LockedResources) initFields() {
     this.LOCKED_DEMO_GAME_FEATURE_RESOURCE = "/locked_demo_game_feature_64_by_64.png"
 }
 
 func NewLockedResources() *LockedResources {
-    this := &LockedResources{}
+javaObject := new(LockedResources)
+ return JavaInit_NewLockedResources(javaObject, javaObject) }
+func JavaInit_NewLockedResources(this *LockedResources, javaSelf any) *LockedResources {
+LockedResources_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func LockedResources_GetInstance() *LockedResources {
-        return LockedResources_Instance
+LockedResources_EnsureInitialized()
+
+        return (*LockedResources_Instance_Access())
 }
 
+var LockedResources_classInit JavaClassInit
+func LockedResources_EnsureInitialized() {
+LockedResources_classInit.Ensure(func() {
+LockedResources_Instance = NewLockedResources()
+})
+}
+func LockedResources_Instance_Access() **LockedResources { LockedResources_EnsureInitialized(); return &LockedResources_Instance }

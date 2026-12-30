@@ -46,20 +46,34 @@ type NormalRaceTrackGeographicMapCellTypeFactory struct {
     RaceTrackGeographicMapCellTypeFactory
 }
 
-var NormalRaceTrackGeographicMapCellTypeFactory_InstanceC *NormalRaceTrackGeographicMapCellTypeFactory = NewNormalRaceTrackGeographicMapCellTypeFactory()
+var NormalRaceTrackGeographicMapCellTypeFactory_InstanceC *NormalRaceTrackGeographicMapCellTypeFactory 
 
 
 func NormalRaceTrackGeographicMapCellTypeFactory_GetInstance() *NormalRaceTrackGeographicMapCellTypeFactory {
-        return NormalRaceTrackGeographicMapCellTypeFactory_InstanceC
+NormalRaceTrackGeographicMapCellTypeFactory_EnsureInitialized()
+
+        return (*NormalRaceTrackGeographicMapCellTypeFactory_InstanceC_Access())
 }
 
 
 func NewNormalRaceTrackGeographicMapCellTypeFactory() *NormalRaceTrackGeographicMapCellTypeFactory {
-    this := &NormalRaceTrackGeographicMapCellTypeFactory{}
-    this.RaceTrackGeographicMapCellTypeFactory = *NewRaceTrackGeographicMapCellTypeFactory()
+javaObject := new(NormalRaceTrackGeographicMapCellTypeFactory)
+ return JavaInit_NewNormalRaceTrackGeographicMapCellTypeFactory(javaObject, javaObject) }
+func JavaInit_NewNormalRaceTrackGeographicMapCellTypeFactory(this *NormalRaceTrackGeographicMapCellTypeFactory, javaSelf any) *NormalRaceTrackGeographicMapCellTypeFactory {
+NormalRaceTrackGeographicMapCellTypeFactory_EnsureInitialized()
+
+    
+    JavaInit_NewRaceTrackGeographicMapCellTypeFactory(&this.RaceTrackGeographicMapCellTypeFactory, javaSelf)
         this.EMPTY_CELL_TYPE = EmptyRaceRaceTrackGeographicMapCellTypeFactory_GetInstance().EMPTY_CELL_TYPE
         this.EASY_CELL_TYPE = this.EMPTY_CELL_TYPE
         this.FINISH_LINE_ROAD_CELL_TYPE = this.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE
     return this
 }
 
+var NormalRaceTrackGeographicMapCellTypeFactory_classInit JavaClassInit
+func NormalRaceTrackGeographicMapCellTypeFactory_EnsureInitialized() {
+NormalRaceTrackGeographicMapCellTypeFactory_classInit.Ensure(func() {
+NormalRaceTrackGeographicMapCellTypeFactory_InstanceC = NewNormalRaceTrackGeographicMapCellTypeFactory()
+})
+}
+func NormalRaceTrackGeographicMapCellTypeFactory_InstanceC_Access() **NormalRaceTrackGeographicMapCellTypeFactory { NormalRaceTrackGeographicMapCellTypeFactory_EnsureInitialized(); return &NormalRaceTrackGeographicMapCellTypeFactory_InstanceC }

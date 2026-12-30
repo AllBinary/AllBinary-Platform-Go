@@ -53,8 +53,11 @@ func (this *UpgradeDowngradeTouchButtonsBuilder) initFields() {
 }
 
 func NewUpgradeDowngradeTouchButtonsBuilder() *UpgradeDowngradeTouchButtonsBuilder {
-    this := &UpgradeDowngradeTouchButtonsBuilder{}
-    this.BaseTouchInput = *NewBaseTouchInput()
+javaObject := new(UpgradeDowngradeTouchButtonsBuilder)
+ return JavaInit_NewUpgradeDowngradeTouchButtonsBuilder(javaObject, javaObject) }
+func JavaInit_NewUpgradeDowngradeTouchButtonsBuilder(this *UpgradeDowngradeTouchButtonsBuilder, javaSelf any) *UpgradeDowngradeTouchButtonsBuilder {
+    
+    JavaInit_NewBaseTouchInput(&this.BaseTouchInput, javaSelf)
     this.initFields()
     return this
 }
@@ -90,4 +93,3 @@ func (this *UpgradeDowngradeTouchButtonsBuilder) GetList() IBasicArrayList {
         panic("unreachable")
     panic("unreachable")
 }
-

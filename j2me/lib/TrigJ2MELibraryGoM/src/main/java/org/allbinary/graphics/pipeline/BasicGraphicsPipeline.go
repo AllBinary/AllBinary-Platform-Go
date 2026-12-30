@@ -71,7 +71,14 @@ func (this *BasicGraphicsPipeline) initFields() {
 
 
 func NewBasicGraphicsPipeline(points IBasicArrayList) *BasicGraphicsPipeline {
-    this := &BasicGraphicsPipeline{}
+points = JavaDesktopDynamic(points)
+
+javaObject := new(BasicGraphicsPipeline)
+ return JavaInit_NewBasicGraphicsPipeline(javaObject, javaObject, points) }
+func JavaInit_NewBasicGraphicsPipeline(this *BasicGraphicsPipeline, javaSelf any, points IBasicArrayList) *BasicGraphicsPipeline {
+points = JavaDesktopDynamic(points)
+
+    
     this.initFields()
         this.PointBasicArrayList = points
     return this
@@ -79,6 +86,8 @@ func NewBasicGraphicsPipeline(points IBasicArrayList) *BasicGraphicsPipeline {
 
 
 func (this *BasicGraphicsPipeline) SetInitMatrix(points IBasicArrayList) {
+points = JavaDesktopDynamic(points)
+
         this.PointBasicArrayList = points
 }
 
@@ -107,6 +116,8 @@ func (this *BasicGraphicsPipeline) Translate(x int, y int) {
 
 // throws Exception
 func (this *BasicGraphicsPipeline) RotateToAngle(angle IAngle) {
+angle = JavaDesktopDynamic(angle)
+
         this.Rotate(int(angle.GetValue()))
 }
 

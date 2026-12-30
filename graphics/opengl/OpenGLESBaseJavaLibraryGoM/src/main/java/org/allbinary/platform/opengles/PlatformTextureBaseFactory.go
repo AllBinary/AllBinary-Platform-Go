@@ -56,19 +56,36 @@ func (this *PlatformTextureBaseFactory) PlatformTextureBaseFactory_() *PlatformT
     return this
 }
 
-var PlatformTextureBaseFactory_NULL_PLATFORM_TEXTURE_BASE_FACTORY IPlatformTextureBaseFactory = NewPlatformTextureBaseFactory()
+var PlatformTextureBaseFactory_NULL_PLATFORM_TEXTURE_BASE_FACTORY IPlatformTextureBaseFactory 
 
 func (this *PlatformTextureBaseFactory) initFields() {
     this.CommonStrings = CommonStrings_GetInstance()
 }
 
 func NewPlatformTextureBaseFactory() *PlatformTextureBaseFactory {
-    this := &PlatformTextureBaseFactory{}
+javaObject := new(PlatformTextureBaseFactory)
+ return JavaInit_NewPlatformTextureBaseFactory(javaObject, javaObject) }
+func JavaInit_NewPlatformTextureBaseFactory(this *PlatformTextureBaseFactory, javaSelf any) *PlatformTextureBaseFactory {
+PlatformTextureBaseFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func (this *PlatformTextureBaseFactory) Load(gl GL10, target int, level int, image IImage, border int, flip bool) {
+gl = JavaDesktopDynamic(gl)
+
+image = JavaDesktopDynamic(image)
+
 }
 
+
+var PlatformTextureBaseFactory_classInit JavaClassInit
+func PlatformTextureBaseFactory_EnsureInitialized() {
+PlatformTextureBaseFactory_classInit.Ensure(func() {
+PlatformTextureBaseFactory_NULL_PLATFORM_TEXTURE_BASE_FACTORY = NewPlatformTextureBaseFactory()
+})
+}
+func PlatformTextureBaseFactory_NULL_PLATFORM_TEXTURE_BASE_FACTORY_Access() *IPlatformTextureBaseFactory { PlatformTextureBaseFactory_EnsureInitialized(); return &PlatformTextureBaseFactory_NULL_PLATFORM_TEXTURE_BASE_FACTORY }

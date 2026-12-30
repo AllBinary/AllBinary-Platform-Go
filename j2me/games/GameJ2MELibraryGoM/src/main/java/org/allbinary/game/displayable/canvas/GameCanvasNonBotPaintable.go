@@ -54,8 +54,15 @@ func (this *GameCanvasNonBotPaintable) initFields() {
 
 
 func NewGameCanvasNonBotPaintable(gameCanvas IAllBinaryGameCanvas) *GameCanvasNonBotPaintable {
-    this := &GameCanvasNonBotPaintable{}
-    this.Paintable = *NewPaintable()
+gameCanvas = JavaDesktopDynamic(gameCanvas)
+
+javaObject := new(GameCanvasNonBotPaintable)
+ return JavaInit_NewGameCanvasNonBotPaintable(javaObject, javaObject, gameCanvas) }
+func JavaInit_NewGameCanvasNonBotPaintable(this *GameCanvasNonBotPaintable, javaSelf any, gameCanvas IAllBinaryGameCanvas) *GameCanvasNonBotPaintable {
+gameCanvas = JavaDesktopDynamic(gameCanvas)
+
+    
+    JavaInit_NewPaintable(&this.Paintable, javaSelf)
     this.initFields()
         this.GameCanvas = gameCanvas
     return this
@@ -63,6 +70,7 @@ func NewGameCanvasNonBotPaintable(gameCanvas IAllBinaryGameCanvas) *GameCanvasNo
 
 
 func (this *GameCanvasNonBotPaintable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.GameCanvas.NonBotPaint(graphics)
 }
-

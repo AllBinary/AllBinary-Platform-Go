@@ -49,7 +49,10 @@ type HighScoresCanvasChangeLevelInputProcessorFactory struct {
 
 
 func NewHighScoresCanvasChangeLevelInputProcessorFactory() *HighScoresCanvasChangeLevelInputProcessorFactory {
-    this := &HighScoresCanvasChangeLevelInputProcessorFactory{}
+javaObject := new(HighScoresCanvasChangeLevelInputProcessorFactory)
+ return JavaInit_NewHighScoresCanvasChangeLevelInputProcessorFactory(javaObject, javaObject) }
+func JavaInit_NewHighScoresCanvasChangeLevelInputProcessorFactory(this *HighScoresCanvasChangeLevelInputProcessorFactory, javaSelf any) *HighScoresCanvasChangeLevelInputProcessorFactory {
+    
     return this
 }
 
@@ -57,4 +60,3 @@ func NewHighScoresCanvasChangeLevelInputProcessorFactory() *HighScoresCanvasChan
 func (this *HighScoresCanvasChangeLevelInputProcessorFactory) GetInstance(highScoresCanvas *HighScoresCanvas) IHighScoresCanvasInputProcessor {
         return NewHighScoresCanvasLevelChangeInputProcessor(highScoresCanvas)
 }
-

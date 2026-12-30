@@ -49,8 +49,11 @@ type SingleLayerLayerManager struct {
 
 
 func NewSingleLayerLayerManager() *SingleLayerLayerManager {
-    this := &SingleLayerLayerManager{}
-        this.LayerManager = *NewLayerManager(LayerManagerNoDebug_GetInstance())
+javaObject := new(SingleLayerLayerManager)
+ return JavaInit_NewSingleLayerLayerManager(javaObject, javaObject) }
+func JavaInit_NewSingleLayerLayerManager(this *SingleLayerLayerManager, javaSelf any) *SingleLayerLayerManager {
+    
+        JavaInit_NewLayerManager(&this.LayerManager, javaSelf, LayerManagerNoDebug_GetInstance())
     return this
 }
 

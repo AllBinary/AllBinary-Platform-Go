@@ -47,7 +47,7 @@ type RandomRotationFactory struct {
     AngleFactory *AngleFactory
 }
 
-var RandomRotationFactory_Instance *RandomRotationFactory = NewRandomRotationFactory()
+var RandomRotationFactory_Instance *RandomRotationFactory 
 
 func (this *RandomRotationFactory) initFields() {
     this.MyRandomFactory = MyRandomFactory_GetInstance()
@@ -55,19 +55,28 @@ func (this *RandomRotationFactory) initFields() {
 }
 
 func NewRandomRotationFactory() *RandomRotationFactory {
-    this := &RandomRotationFactory{}
+javaObject := new(RandomRotationFactory)
+ return JavaInit_NewRandomRotationFactory(javaObject, javaObject) }
+func JavaInit_NewRandomRotationFactory(this *RandomRotationFactory, javaSelf any) *RandomRotationFactory {
+RandomRotationFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func RandomRotationFactory_GetInstance() *RandomRotationFactory {
-        return RandomRotationFactory_Instance
+RandomRotationFactory_EnsureInitialized()
+
+        return (*RandomRotationFactory_Instance_Access())
 }
 
 
 // throws Exception
 func (this *RandomRotationFactory) GetInstanceList(vector IBasicArrayList, howMuch int) IBasicArrayList {
+vector = JavaDesktopDynamic(vector)
+
         var graphicsPipe IBasicGraphicsPipeline = NewBasicGraphicsPipeline(vector); _ = graphicsPipe
         graphicsPipe.CreateMatrix()
         graphicsPipe.RotateToAngle(this.AngleFactory.GetAt(this.GetNextRandomAngle(howMuch)))
@@ -79,3 +88,11 @@ func (this *RandomRotationFactory) GetNextRandomAngle(howMuch int) int {
         return this.MyRandomFactory.GetNextInt(howMuch * 10)
 }
 
+
+var RandomRotationFactory_classInit JavaClassInit
+func RandomRotationFactory_EnsureInitialized() {
+RandomRotationFactory_classInit.Ensure(func() {
+RandomRotationFactory_Instance = NewRandomRotationFactory()
+})
+}
+func RandomRotationFactory_Instance_Access() **RandomRotationFactory { RandomRotationFactory_EnsureInitialized(); return &RandomRotationFactory_Instance }

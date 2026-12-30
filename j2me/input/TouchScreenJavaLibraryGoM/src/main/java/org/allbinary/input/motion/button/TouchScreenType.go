@@ -53,7 +53,10 @@ func (this *TouchScreenType) initFields() {
 
 
 func NewTouchScreenType(name string) *TouchScreenType {
-    this := &TouchScreenType{}
+javaObject := new(TouchScreenType)
+ return JavaInit_NewTouchScreenType(javaObject, javaObject, name) }
+func JavaInit_NewTouchScreenType(this *TouchScreenType, javaSelf any, name string) *TouchScreenType {
+    
     this.initFields()
         this.Name = name
     return this

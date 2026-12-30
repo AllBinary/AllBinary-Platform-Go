@@ -51,7 +51,7 @@ type LifePickedUpLayerInterfaceFactory struct {
 
 // Implements PickupProcessorInterface
 
-var LifePickedUpLayerInterfaceFactory_PickedUpLayerInterfaceFactoryInterface PickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY
+var LifePickedUpLayerInterfaceFactory_PickedUpLayerInterfaceFactoryInterface PickedUpLayerInterfaceFactoryInterface 
 
 func (this *LifePickedUpLayerInterfaceFactory) initFields() {
     this.Pool = NewLifeLayerCircularStaticPool(NewLifeLayerFactory(), 1)
@@ -60,13 +60,20 @@ func (this *LifePickedUpLayerInterfaceFactory) initFields() {
 
 // throws Exception
 func LifePickedUpLayerInterfaceFactory_Init() {
-        LifePickedUpLayerInterfaceFactory_PickedUpLayerInterfaceFactoryInterface = NewLifePickedUpLayerInterfaceFactory()
+LifePickedUpLayerInterfaceFactory_EnsureInitialized()
+
+        (*LifePickedUpLayerInterfaceFactory_PickedUpLayerInterfaceFactoryInterface_Access()) = NewLifePickedUpLayerInterfaceFactory()
 }
 
 
 func NewLifePickedUpLayerInterfaceFactory() *LifePickedUpLayerInterfaceFactory {
-    this := &LifePickedUpLayerInterfaceFactory{}
-        this.PickedUpLayerInterfaceFactory = *NewPickedUpLayerInterfaceFactory(PickedUpLayerTypeFactory_GetInstance().LIFE, IconLayerFactory_GetInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory_GetInstance().Get(LifeResources_GetInstance().RESOURCE).GetInstance(0), 10, 10), FeaturedAnimationInterfaceFactoryInterfaceFactory_GetInstance().Get(LifeResources_GetInstance().RESOURCE).GetInstance(0))
+javaObject := new(LifePickedUpLayerInterfaceFactory)
+ return JavaInit_NewLifePickedUpLayerInterfaceFactory(javaObject, javaObject) }
+func JavaInit_NewLifePickedUpLayerInterfaceFactory(this *LifePickedUpLayerInterfaceFactory, javaSelf any) *LifePickedUpLayerInterfaceFactory {
+LifePickedUpLayerInterfaceFactory_EnsureInitialized()
+
+    
+        JavaInit_NewPickedUpLayerInterfaceFactory(&this.PickedUpLayerInterfaceFactory, javaSelf, PickedUpLayerTypeFactory_GetInstance().LIFE, IconLayerFactory_GetInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory_GetInstance().Get(LifeResources_GetInstance().RESOURCE).GetInstance(0), 10, 10), FeaturedAnimationInterfaceFactoryInterfaceFactory_GetInstance().Get(LifeResources_GetInstance().RESOURCE).GetInstance(0))
         this.initFields()
     return this
 }
@@ -78,12 +85,23 @@ func (this *LifePickedUpLayerInterfaceFactory) GetTotal() int {
 
 
 func LifePickedUpLayerInterfaceFactory_GetInstance() PickedUpLayerInterfaceFactoryInterface {
-        return LifePickedUpLayerInterfaceFactory_PickedUpLayerInterfaceFactoryInterface
+LifePickedUpLayerInterfaceFactory_EnsureInitialized()
+
+        return (*LifePickedUpLayerInterfaceFactory_PickedUpLayerInterfaceFactoryInterface_Access())
 }
 
 
 // throws Exception
 func (this *LifePickedUpLayerInterfaceFactory) Process(sourceLayerInterface IAllBinaryLayer) {
+sourceLayerInterface = JavaDesktopDynamic(sourceLayerInterface)
+
         this.Pool.Visit(sourceLayerInterface)
 }
 
+var LifePickedUpLayerInterfaceFactory_classInit JavaClassInit
+func LifePickedUpLayerInterfaceFactory_EnsureInitialized() {
+LifePickedUpLayerInterfaceFactory_classInit.Ensure(func() {
+LifePickedUpLayerInterfaceFactory_PickedUpLayerInterfaceFactoryInterface = (*CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY_Access())
+})
+}
+func LifePickedUpLayerInterfaceFactory_PickedUpLayerInterfaceFactoryInterface_Access() *PickedUpLayerInterfaceFactoryInterface { LifePickedUpLayerInterfaceFactory_EnsureInitialized(); return &LifePickedUpLayerInterfaceFactory_PickedUpLayerInterfaceFactoryInterface }

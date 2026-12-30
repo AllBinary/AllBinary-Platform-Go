@@ -48,7 +48,10 @@ type PrimitiveIntUtil struct {
 
 
 func NewPrimitiveIntUtil() *PrimitiveIntUtil {
-    this := &PrimitiveIntUtil{}
+javaObject := new(PrimitiveIntUtil)
+ return JavaInit_NewPrimitiveIntUtil(javaObject, javaObject) }
+func JavaInit_NewPrimitiveIntUtil(this *PrimitiveIntUtil, javaSelf any) *PrimitiveIntUtil {
+    
     return this
 }
 

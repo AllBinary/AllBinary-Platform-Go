@@ -47,15 +47,22 @@ type NullEmulatorView struct {
 
 // Implements EmulatorViewInterface
 
-var NullEmulatorView_NULL_EMULATOR_VIEW *NullEmulatorView = NewNullEmulatorView()
+var NullEmulatorView_NULL_EMULATOR_VIEW *NullEmulatorView 
 
 func NewNullEmulatorView() *NullEmulatorView {
-    this := &NullEmulatorView{}
+javaObject := new(NullEmulatorView)
+ return JavaInit_NewNullEmulatorView(javaObject, javaObject) }
+func JavaInit_NewNullEmulatorView(this *NullEmulatorView, javaSelf any) *NullEmulatorView {
+NullEmulatorView_EnsureInitialized()
+
+    
     return this
 }
 
 
 func (this *NullEmulatorView) SetMidlet(midlet IMIDlet) {
+midlet = JavaDesktopDynamic(midlet)
+
 }
 
 
@@ -64,5 +71,15 @@ func (this *NullEmulatorView) OnEmulatorInitComplete(midletActivity any) {
 
 
 func (this *NullEmulatorView) OnSetDisplayable(displayable IDisplayable) {
+displayable = JavaDesktopDynamic(displayable)
+
 }
 
+
+var NullEmulatorView_classInit JavaClassInit
+func NullEmulatorView_EnsureInitialized() {
+NullEmulatorView_classInit.Ensure(func() {
+NullEmulatorView_NULL_EMULATOR_VIEW = NewNullEmulatorView()
+})
+}
+func NullEmulatorView_NULL_EMULATOR_VIEW_Access() **NullEmulatorView { NullEmulatorView_EnsureInitialized(); return &NullEmulatorView_NULL_EMULATOR_VIEW }

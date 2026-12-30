@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GLHolder struct {
+javaDesktopSelf any
+
     IsCreated bool
 }
 
@@ -53,7 +55,12 @@ func (this *GLHolder) initFields() {
 
 
 func NewGLHolder() *GLHolder {
-    this := &GLHolder{}
+javaObject := new(GLHolder)
+ return JavaInit_NewGLHolder(javaObject, javaObject) }
+func JavaInit_NewGLHolder(this *GLHolder, javaSelf any) *GLHolder {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
     return this
 }
@@ -70,3 +77,6 @@ func (this *GLHolder) RunOnSurfaceChanged(renderer any, width int, height int) {
 func (this *GLHolder) Run(renderer any) {
 }
 
+
+func (this *GLHolder) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GLHolder) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

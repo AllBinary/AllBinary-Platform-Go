@@ -55,7 +55,10 @@ func (this *LicenseInitInfo) initFields() {
 
 
 func NewLicenseInitInfo() *LicenseInitInfo {
-    this := &LicenseInitInfo{}
+javaObject := new(LicenseInitInfo)
+ return JavaInit_NewLicenseInitInfo(javaObject, javaObject) }
+func JavaInit_NewLicenseInitInfo(this *LicenseInitInfo, javaSelf any) *LicenseInitInfo {
+    
     this.initFields()
     return this
 }
@@ -102,8 +105,9 @@ func (this *LicenseInitInfo) GetServerList() IBasicArrayList {
 
 
 func (this *LicenseInitInfo) SetServerList(servers IBasicArrayList) {
+servers = JavaDesktopDynamic(servers)
+
         if DebugFactory_GetInstance() == NoDebug_GetInstance() {
             this.ServerList = servers
         }
 }
-

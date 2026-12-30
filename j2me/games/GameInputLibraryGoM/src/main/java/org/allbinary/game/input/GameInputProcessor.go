@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GameInputProcessor struct {
+javaDesktopSelf any
+
 }
 
 // The Java class GameInputProcessor has subclasses so its variables are this interface
@@ -59,41 +61,70 @@ func (this *GameInputProcessor) GameInputProcessor_() *GameInputProcessor {
     return this
 }
 
-var GameInputProcessor_Instance IGameInputProcessor = NewGameInputProcessor()
+var GameInputProcessor_Instance IGameInputProcessor 
 
 
 func GameInputProcessor_GetInstance() IGameInputProcessor {
-        return GameInputProcessor_Instance
+GameInputProcessor_EnsureInitialized()
+
+        return (*GameInputProcessor_Instance_Access())
 }
 
 
 func NewGameInputProcessor() *GameInputProcessor {
-    this := &GameInputProcessor{}
+javaObject := new(GameInputProcessor)
+ return JavaInit_NewGameInputProcessor(javaObject, javaObject) }
+func JavaInit_NewGameInputProcessor(this *GameInputProcessor, javaSelf any) *GameInputProcessor {
+this.javaDesktopSelf = javaSelf
+
+GameInputProcessor_EnsureInitialized()
+
+    
     return this
 }
 
 
 // throws Exception
 func (this *GameInputProcessor) ProcessEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
 }
 
 
 // throws Exception
 func (this *GameInputProcessor) ProcessReleasedEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
 }
 
 
 // throws Exception
 func (this *GameInputProcessor) ProcessAnalog(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent, analogValue int) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
 }
 
 
 // throws Exception
 func (this *GameInputProcessor) Process(allbinaryLayerManager IAllBinaryLayerManager, keyAsInteger int) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
 }
 
 
 // throws Exception
 func (this *GameInputProcessor) ProcessReleased(allbinaryLayerManager IAllBinaryLayerManager, keyAsInteger int) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
 }
 
+var GameInputProcessor_classInit JavaClassInit
+func GameInputProcessor_EnsureInitialized() {
+GameInputProcessor_classInit.Ensure(func() {
+GameInputProcessor_Instance = NewGameInputProcessor()
+})
+}
+func GameInputProcessor_Instance_Access() *IGameInputProcessor { GameInputProcessor_EnsureInitialized(); return &GameInputProcessor_Instance }
+
+func (this *GameInputProcessor) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GameInputProcessor) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

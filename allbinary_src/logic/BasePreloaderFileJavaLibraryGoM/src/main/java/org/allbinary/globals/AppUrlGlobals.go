@@ -48,15 +48,20 @@ type AppUrlGlobals struct {
     Path string
 }
 
-var AppUrlGlobals_NULL_APP_URL_GLOBALS *AppUrlGlobals = NewAppUrlGlobals()
+var AppUrlGlobals_NULL_APP_URL_GLOBALS *AppUrlGlobals 
 
 func (this *AppUrlGlobals) initFields() {
     this.Path = StringUtil_GetInstance().EMPTY_STRING
 }
 
 func NewAppUrlGlobals() *AppUrlGlobals {
-    this := &AppUrlGlobals{}
-    this.UrlGlobalsInterface = *NewUrlGlobalsInterface()
+javaObject := new(AppUrlGlobals)
+ return JavaInit_NewAppUrlGlobals(javaObject, javaObject) }
+func JavaInit_NewAppUrlGlobals(this *AppUrlGlobals, javaSelf any) *AppUrlGlobals {
+AppUrlGlobals_EnsureInitialized()
+
+    
+    JavaInit_NewUrlGlobalsInterface(&this.UrlGlobalsInterface, javaSelf)
     this.initFields()
     return this
 }
@@ -91,3 +96,11 @@ func (this *AppUrlGlobals) GetMainPath() string {
         return this.Path
 }
 
+
+var AppUrlGlobals_classInit JavaClassInit
+func AppUrlGlobals_EnsureInitialized() {
+AppUrlGlobals_classInit.Ensure(func() {
+AppUrlGlobals_NULL_APP_URL_GLOBALS = NewAppUrlGlobals()
+})
+}
+func AppUrlGlobals_NULL_APP_URL_GLOBALS_Access() **AppUrlGlobals { AppUrlGlobals_EnsureInitialized(); return &AppUrlGlobals_NULL_APP_URL_GLOBALS }

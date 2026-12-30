@@ -57,7 +57,10 @@ func (this *RatioProcessor) RatioProcessor_() *RatioProcessor {
 
 
 func NewRatioProcessor() *RatioProcessor {
-    this := &RatioProcessor{}
+javaObject := new(RatioProcessor)
+ return JavaInit_NewRatioProcessor(javaObject, javaObject) }
+func JavaInit_NewRatioProcessor(this *RatioProcessor, javaSelf any) *RatioProcessor {
+    
     return this
 }
 

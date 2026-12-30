@@ -55,7 +55,10 @@ func (this *PlayerType) initFields() {
 
 
 func NewPlayerType(name string, value int) *PlayerType {
-    this := &PlayerType{}
+javaObject := new(PlayerType)
+ return JavaInit_NewPlayerType(javaObject, javaObject, name, value) }
+func JavaInit_NewPlayerType(this *PlayerType, javaSelf any, name string, value int) *PlayerType {
+    
     this.initFields()
         this.Name = name
         this.Id = value

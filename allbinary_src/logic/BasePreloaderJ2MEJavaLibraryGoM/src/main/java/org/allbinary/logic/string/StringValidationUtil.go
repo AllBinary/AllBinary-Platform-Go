@@ -47,7 +47,7 @@ type StringValidationUtil struct {
     TsUtil *TsUtil
 }
 
-var StringValidationUtil_Instance *StringValidationUtil = NewStringValidationUtil()
+var StringValidationUtil_Instance *StringValidationUtil 
 
 func (this *StringValidationUtil) initFields() {
     this.StringUtil = StringUtil_GetInstance()
@@ -56,12 +56,19 @@ func (this *StringValidationUtil) initFields() {
 
 
 func StringValidationUtil_GetInstance() *StringValidationUtil {
-        return StringValidationUtil_Instance
+StringValidationUtil_EnsureInitialized()
+
+        return (*StringValidationUtil_Instance_Access())
 }
 
 
 func NewStringValidationUtil() *StringValidationUtil {
-    this := &StringValidationUtil{}
+javaObject := new(StringValidationUtil)
+ return JavaInit_NewStringValidationUtil(javaObject, javaObject) }
+func JavaInit_NewStringValidationUtil(this *StringValidationUtil, javaSelf any) *StringValidationUtil {
+StringValidationUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -152,3 +159,11 @@ func (this *StringValidationUtil) IsEmpty(string_ string) bool {
     panic("unreachable")
 }
 
+
+var StringValidationUtil_classInit JavaClassInit
+func StringValidationUtil_EnsureInitialized() {
+StringValidationUtil_classInit.Ensure(func() {
+StringValidationUtil_Instance = NewStringValidationUtil()
+})
+}
+func StringValidationUtil_Instance_Access() **StringValidationUtil { StringValidationUtil_EnsureInitialized(); return &StringValidationUtil_Instance }

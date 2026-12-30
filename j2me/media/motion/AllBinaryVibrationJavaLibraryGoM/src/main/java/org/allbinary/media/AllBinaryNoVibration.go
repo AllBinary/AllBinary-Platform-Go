@@ -46,11 +46,16 @@ type AllBinaryNoVibration struct {
     AllBinaryVibrationME
 }
 
-var AllBinaryNoVibration_NO_VIBRATION IAllBinaryVibrationME = NewAllBinaryNoVibration()
+var AllBinaryNoVibration_NO_VIBRATION IAllBinaryVibrationME 
 
 func NewAllBinaryNoVibration() *AllBinaryNoVibration {
-    this := &AllBinaryNoVibration{}
-    this.AllBinaryVibrationME = *NewAllBinaryVibrationME()
+javaObject := new(AllBinaryNoVibration)
+ return JavaInit_NewAllBinaryNoVibration(javaObject, javaObject) }
+func JavaInit_NewAllBinaryNoVibration(this *AllBinaryNoVibration, javaSelf any) *AllBinaryNoVibration {
+AllBinaryNoVibration_EnsureInitialized()
+
+    
+    JavaInit_NewAllBinaryVibrationME(&this.AllBinaryVibrationME, javaSelf)
     return this
 }
 
@@ -58,3 +63,10 @@ func NewAllBinaryNoVibration() *AllBinaryNoVibration {
 func (this *AllBinaryNoVibration) Vibrate(duration int, type_ int, volume int) {
 }
 
+var AllBinaryNoVibration_classInit JavaClassInit
+func AllBinaryNoVibration_EnsureInitialized() {
+AllBinaryNoVibration_classInit.Ensure(func() {
+AllBinaryNoVibration_NO_VIBRATION = NewAllBinaryNoVibration()
+})
+}
+func AllBinaryNoVibration_NO_VIBRATION_Access() *IAllBinaryVibrationME { AllBinaryNoVibration_EnsureInitialized(); return &AllBinaryNoVibration_NO_VIBRATION }

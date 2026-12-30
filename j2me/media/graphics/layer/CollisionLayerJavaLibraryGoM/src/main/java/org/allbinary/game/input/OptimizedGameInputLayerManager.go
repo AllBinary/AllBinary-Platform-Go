@@ -49,8 +49,10 @@ type OptimizedGameInputLayerManager struct {
 
 
 func NewOptimizedGameInputLayerManager() *OptimizedGameInputLayerManager {
-    this := &OptimizedGameInputLayerManager{}
-        this.LayerManager = *NewLayerManager(LayerManagerNoDebug_GetInstance())
+javaObject := new(OptimizedGameInputLayerManager)
+ return JavaInit_NewOptimizedGameInputLayerManager(javaObject, javaObject) }
+func JavaInit_NewOptimizedGameInputLayerManager(this *OptimizedGameInputLayerManager, javaSelf any) *OptimizedGameInputLayerManager {
+    
+        JavaInit_NewLayerManager(&this.LayerManager, javaSelf, LayerManagerNoDebug_GetInstance())
     return this
 }
-

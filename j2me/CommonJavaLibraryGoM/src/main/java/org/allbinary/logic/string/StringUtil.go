@@ -51,7 +51,7 @@ type StringUtil struct {
     StringArray []string
 }
 
-var StringUtil_Instance *StringUtil = NewStringUtil()
+var StringUtil_Instance *StringUtil 
 
 func (this *StringUtil) initFields() {
     this.INIT_STRING = Java_InitString
@@ -64,12 +64,19 @@ func (this *StringUtil) initFields() {
 
 
 func StringUtil_GetInstance() *StringUtil {
-        return StringUtil_Instance
+StringUtil_EnsureInitialized()
+
+        return (*StringUtil_Instance_Access())
 }
 
 
 func NewStringUtil() *StringUtil {
-    this := &StringUtil{}
+javaObject := new(StringUtil)
+ return JavaInit_NewStringUtil(javaObject, javaObject) }
+func JavaInit_NewStringUtil(this *StringUtil, javaSelf any) *StringUtil {
+StringUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -99,10 +106,18 @@ func (this *StringUtil) Count(string_ string, aChar rune) int {
 
 func (this *StringUtil) ToString(anyType any) string {
         if anyType != nil {
-            return fmt.Sprint(anyType)
+            return JavaDesktopString(anyType)
         } else {
             return this.NULL_STRING
         }
     panic("unreachable")
 }
 
+
+var StringUtil_classInit JavaClassInit
+func StringUtil_EnsureInitialized() {
+StringUtil_classInit.Ensure(func() {
+StringUtil_Instance = NewStringUtil()
+})
+}
+func StringUtil_Instance_Access() **StringUtil { StringUtil_EnsureInitialized(); return &StringUtil_Instance }

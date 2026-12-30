@@ -57,11 +57,16 @@ func (this *MultiplayerBehavior) MultiplayerBehavior_() *MultiplayerBehavior {
     return this
 }
 
-var MultiplayerBehavior_NULL_MULTIPLAYER_BEHAVIOR IMultiplayerBehavior = NewMultiplayerBehavior(StringUtil_GetInstance().EMPTY_STRING)
+var MultiplayerBehavior_NULL_MULTIPLAYER_BEHAVIOR IMultiplayerBehavior 
 
 
 func NewMultiplayerBehavior(username string) *MultiplayerBehavior {
-    this := &MultiplayerBehavior{}
+javaObject := new(MultiplayerBehavior)
+ return JavaInit_NewMultiplayerBehavior(javaObject, javaObject, username) }
+func JavaInit_NewMultiplayerBehavior(this *MultiplayerBehavior, javaSelf any, username string) *MultiplayerBehavior {
+MultiplayerBehavior_EnsureInitialized()
+
+    
     return this
 }
 
@@ -78,3 +83,10 @@ func (this *MultiplayerBehavior) GetApproximateElapsed() int64 {
         return 0
 }
 
+var MultiplayerBehavior_classInit JavaClassInit
+func MultiplayerBehavior_EnsureInitialized() {
+MultiplayerBehavior_classInit.Ensure(func() {
+MultiplayerBehavior_NULL_MULTIPLAYER_BEHAVIOR = NewMultiplayerBehavior(StringUtil_GetInstance().EMPTY_STRING)
+})
+}
+func MultiplayerBehavior_NULL_MULTIPLAYER_BEHAVIOR_Access() *IMultiplayerBehavior { MultiplayerBehavior_EnsureInitialized(); return &MultiplayerBehavior_NULL_MULTIPLAYER_BEHAVIOR }

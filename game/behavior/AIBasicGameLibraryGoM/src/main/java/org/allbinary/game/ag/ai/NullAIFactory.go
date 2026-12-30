@@ -49,20 +49,38 @@ type NullAIFactory struct {
 
 // Implements ArtificialIntelligenceInterfaceFactoryInterface
 
-var NullAIFactory_NULL_AI *NullAI = NewNullAI()
+var NullAIFactory_NULL_AI *NullAI 
 
 func NewNullAIFactory() *NullAIFactory {
-    this := &NullAIFactory{}
+javaObject := new(NullAIFactory)
+ return JavaInit_NewNullAIFactory(javaObject, javaObject) }
+func JavaInit_NewNullAIFactory(this *NullAIFactory, javaSelf any) *NullAIFactory {
+NullAIFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func (this *NullAIFactory) GetInstance(hashtable *ABHashtable[any, any], ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) ArtificialIntelligenceInterface {
-        return NullAIFactory_NULL_AI
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+        return (*NullAIFactory_NULL_AI_Access())
 }
 
 
 func NullAIFactory_GetInstance() ArtificialIntelligenceInterface {
-        return NullAIFactory_NULL_AI
+NullAIFactory_EnsureInitialized()
+
+        return (*NullAIFactory_NULL_AI_Access())
 }
 
+var NullAIFactory_classInit JavaClassInit
+func NullAIFactory_EnsureInitialized() {
+NullAIFactory_classInit.Ensure(func() {
+NullAIFactory_NULL_AI = NewNullAI()
+})
+}
+func NullAIFactory_NULL_AI_Access() **NullAI { NullAIFactory_EnsureInitialized(); return &NullAIFactory_NULL_AI }

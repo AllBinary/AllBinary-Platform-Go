@@ -59,7 +59,10 @@ func (this *DefaultGameInitializationListener) initFields() {
 
 
 func NewDefaultGameInitializationListener() *DefaultGameInitializationListener {
-    this := &DefaultGameInitializationListener{}
+javaObject := new(DefaultGameInitializationListener)
+ return JavaInit_NewDefaultGameInitializationListener(javaObject, javaObject) }
+func JavaInit_NewDefaultGameInitializationListener(this *DefaultGameInitializationListener, javaSelf any) *DefaultGameInitializationListener {
+    
     this.initFields()
         var gameInitializedEventHandler *GameInitializedEventHandler = GameInitializedEventHandler_GetInstance(); _ = gameInitializedEventHandler
         gameInitializedEventHandler.RemoveAllListeners()
@@ -69,6 +72,8 @@ func NewDefaultGameInitializationListener() *DefaultGameInitializationListener {
 
 
 func (this *DefaultGameInitializationListener) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         ForcedLogUtil_Log(EventStrings_GetInstance().PERFORMANCE_MESSAGE, this)
 }
 
@@ -100,4 +105,3 @@ func (this *DefaultGameInitializationListener) OnGameInitialized(gameInitialized
             return
         }
 }
-

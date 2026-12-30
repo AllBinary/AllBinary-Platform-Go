@@ -45,16 +45,23 @@ var _ = unicode.IsDigit
 type ImageJ2MEScaleUtil struct {
 }
 
-var ImageJ2MEScaleUtil_Instance *ImageJ2MEScaleUtil = NewImageJ2MEScaleUtil()
+var ImageJ2MEScaleUtil_Instance *ImageJ2MEScaleUtil 
 
 
 func ImageJ2MEScaleUtil_GetInstance() *ImageJ2MEScaleUtil {
-        return ImageJ2MEScaleUtil_Instance
+ImageJ2MEScaleUtil_EnsureInitialized()
+
+        return (*ImageJ2MEScaleUtil_Instance_Access())
 }
 
 
 func NewImageJ2MEScaleUtil() *ImageJ2MEScaleUtil {
-    this := &ImageJ2MEScaleUtil{}
+javaObject := new(ImageJ2MEScaleUtil)
+ return JavaInit_NewImageJ2MEScaleUtil(javaObject, javaObject) }
+func JavaInit_NewImageJ2MEScaleUtil(this *ImageJ2MEScaleUtil, javaSelf any) *ImageJ2MEScaleUtil {
+ImageJ2MEScaleUtil_EnsureInitialized()
+
+    
     return this
 }
 
@@ -71,7 +78,16 @@ func (this *ImageJ2MEScaleUtil) ScaleArray(images []IImage, width int, height in
 
 // throws Exception
 func (this *ImageJ2MEScaleUtil) Scale(image IImage, width int, height int) IImage {
+image = JavaDesktopDynamic(image)
+
         var scaledImage IImage = ImageCopyUtil_GetInstance().CreateImageWH(image, width, height, true); _ = scaledImage
         return scaledImage
 }
 
+var ImageJ2MEScaleUtil_classInit JavaClassInit
+func ImageJ2MEScaleUtil_EnsureInitialized() {
+ImageJ2MEScaleUtil_classInit.Ensure(func() {
+ImageJ2MEScaleUtil_Instance = NewImageJ2MEScaleUtil()
+})
+}
+func ImageJ2MEScaleUtil_Instance_Access() **ImageJ2MEScaleUtil { ImageJ2MEScaleUtil_EnsureInitialized(); return &ImageJ2MEScaleUtil_Instance }

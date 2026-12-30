@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type CellPosition struct {
+javaDesktopSelf any
+
     V
     Id int
     Column int
@@ -72,8 +74,13 @@ func (this *CellPosition) initFields() {
 
 
 func NewCellPosition(column int, row int, columns int, rows int) *CellPosition {
-    this := &CellPosition{}
-    this.V = *NewV()
+javaObject := new(CellPosition)
+ return JavaInit_NewCellPosition(javaObject, javaObject, column, row, columns, rows) }
+func JavaInit_NewCellPosition(this *CellPosition, javaSelf any, column int, row int, columns int, rows int) *CellPosition {
+this.javaDesktopSelf = javaSelf
+
+    
+    JavaInit_NewV(&this.V, javaSelf)
     this.initFields()
         this.Column = column
         this.Row = row
@@ -102,6 +109,8 @@ func (this *CellPosition) String() string {
 
 
 func CellPosition_ToStringCellPosition(basicGeographicMapCellPosition ICellPosition) string {
+basicGeographicMapCellPosition = JavaDesktopDynamic(basicGeographicMapCellPosition)
+
         return CellPosition_ToStringColRow(basicGeographicMapCellPosition.GetColumn(), basicGeographicMapCellPosition.GetRow())
 }
 
@@ -114,7 +123,7 @@ func CellPosition_ToStringColRow(i_column int, i_row int) string {
         stringBuffer.Append(commonSeps.COMMA)
         stringBuffer.Appendint(i_row)
         stringBuffer.Append(commonSeps.PARENTHESIS_CLOSE)
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 
@@ -122,3 +131,6 @@ func (this *CellPosition) GetId() int {
         return this.Id
 }
 
+
+func (this *CellPosition) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *CellPosition) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

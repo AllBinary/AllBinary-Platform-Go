@@ -46,28 +46,39 @@ type DestroyedLayerProcessor struct {
     BasicLayerProcessor
 }
 
-var DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSOR IBasicLayerProcessor = BasicLayerProcessor_NULL_LAYER_PROCESSOR
+var DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSOR IBasicLayerProcessor 
 
 
 func NewDestroyedLayerProcessor() *DestroyedLayerProcessor {
-    this := &DestroyedLayerProcessor{}
-    this.BasicLayerProcessor = *NewBasicLayerProcessor()
+javaObject := new(DestroyedLayerProcessor)
+ return JavaInit_NewDestroyedLayerProcessor(javaObject, javaObject) }
+func JavaInit_NewDestroyedLayerProcessor(this *DestroyedLayerProcessor, javaSelf any) *DestroyedLayerProcessor {
+DestroyedLayerProcessor_EnsureInitialized()
+
+    
+    JavaInit_NewBasicLayerProcessor(&this.BasicLayerProcessor, javaSelf)
     return this
 }
 
 
 func DestroyedLayerProcessor_Init() {
-        DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSOR = NewDestroyedLayerProcessor()
+DestroyedLayerProcessor_EnsureInitialized()
+
+        (*DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSOR_Access()) = NewDestroyedLayerProcessor()
 }
 
 
 func DestroyedLayerProcessor_GetInstance() IBasicLayerProcessor {
-        return DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSOR
+DestroyedLayerProcessor_EnsureInitialized()
+
+        return (*DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSOR_Access())
 }
 
 
 // throws Exception
 func (this *DestroyedLayerProcessor) Process(allBinaryLayerManager IAllBinaryLayerManager) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
         var list IBasicArrayList = this.GetList(); _ = list
         var size int = list.Size(); _ = size
         var destroyedEventHandler *DestroyedEventHandler = DestroyedEventHandler_GetInstance(); _ = destroyedEventHandler
@@ -81,6 +92,7 @@ func (this *DestroyedLayerProcessor) Process(allBinaryLayerManager IAllBinaryLay
                 allBinaryLayerManager.Remove(layerInterface)
                 destroyedEvent = destroyEventCircularStaticPool.GetInstanceForLayer(layerInterface)
                 destroyedEventHandler.FireEvent(destroyedEvent)
+                layerInterface.Release()
             } else {
                 var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
             }
@@ -88,3 +100,10 @@ func (this *DestroyedLayerProcessor) Process(allBinaryLayerManager IAllBinaryLay
         list.Clear()
 }
 
+var DestroyedLayerProcessor_classInit JavaClassInit
+func DestroyedLayerProcessor_EnsureInitialized() {
+DestroyedLayerProcessor_classInit.Ensure(func() {
+DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSOR = (*BasicLayerProcessor_NULL_LAYER_PROCESSOR_Access())
+})
+}
+func DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSOR_Access() *IBasicLayerProcessor { DestroyedLayerProcessor_EnsureInitialized(); return &DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSOR }

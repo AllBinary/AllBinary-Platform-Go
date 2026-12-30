@@ -72,8 +72,11 @@ func TimeHudWidget_GetInstance(location int, direction int, basicColor *BasicCol
 
 
 func NewTimeHudWidget(location int, direction int, bufferZone int, basicColor *BasicColor, timer *HudTimer) *TimeHudWidget {
-    this := &TimeHudWidget{}
-        this.BasicHud = *NewBasicHud(location, direction, bufferZone, basicColor)
+javaObject := new(TimeHudWidget)
+ return JavaInit_NewTimeHudWidget(javaObject, javaObject, location, direction, bufferZone, basicColor, timer) }
+func JavaInit_NewTimeHudWidget(this *TimeHudWidget, javaSelf any, location int, direction int, bufferZone int, basicColor *BasicColor, timer *HudTimer) *TimeHudWidget {
+    
+        JavaInit_NewBasicHud(&this.BasicHud, javaSelf, location, direction, bufferZone, basicColor)
         this.initFields()
         this.Timer = timer
         this.Set()
@@ -83,6 +86,8 @@ func NewTimeHudWidget(location int, direction int, bufferZone int, basicColor *B
 
 
 func (this *TimeHudWidget) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var font IFont = graphics.GetFont(); _ = font
         this.UpdateMaxWidth = font.GetSize() * 5
         this.Offset = font.StringWidth(this.TIME_STRING) + MyFontProcessor_DefaultStringWidth(font, 3)
@@ -108,6 +113,7 @@ func (this *TimeHudWidget) GetTimer() *HudTimer {
 
 
 func (this *TimeHudWidget) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.BasicHud.PaintDX(graphics, this.TIME_CHAR_ARRAY, 0, len(this.TIME_CHAR_ARRAY), this.String_, 0, this.TotalDigits, this.Offset)
 }
-

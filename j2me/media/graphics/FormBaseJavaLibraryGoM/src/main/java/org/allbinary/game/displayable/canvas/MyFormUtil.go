@@ -48,27 +48,36 @@ type MyFormUtil struct {
     PopupMenuRectangle *Rectangle
 }
 
-var MyFormUtil_Instance *MyFormUtil = NewMyFormUtil()
+var MyFormUtil_Instance *MyFormUtil 
 
 func (this *MyFormUtil) initFields() {
     this.LogUtil = LogUtil_GetInstance()
     this.CommonStrings = CommonStrings_GetInstance()
-    this.PopupMenuRectangle = RectangleFactory_SINGLETON
+    this.PopupMenuRectangle = (*RectangleFactory_SINGLETON_Access())
 }
 
 func NewMyFormUtil() *MyFormUtil {
-    this := &MyFormUtil{}
+javaObject := new(MyFormUtil)
+ return JavaInit_NewMyFormUtil(javaObject, javaObject) }
+func JavaInit_NewMyFormUtil(this *MyFormUtil, javaSelf any) *MyFormUtil {
+MyFormUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func MyFormUtil_GetInstance() *MyFormUtil {
-        return MyFormUtil_Instance
+MyFormUtil_EnsureInitialized()
+
+        return (*MyFormUtil_Instance_Access())
 }
 
 
 func (this *MyFormUtil) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var font IFont = graphics.GetFont(); _ = font
         var displayInfo *DisplayInfoSingleton = DisplayInfoSingleton_GetInstance(); _ = displayInfo
         var features *Features = Features_GetInstance(); _ = features
@@ -88,3 +97,11 @@ func (this *MyFormUtil) GetPopupMenuRectangle() *Rectangle {
         return this.PopupMenuRectangle
 }
 
+
+var MyFormUtil_classInit JavaClassInit
+func MyFormUtil_EnsureInitialized() {
+MyFormUtil_classInit.Ensure(func() {
+MyFormUtil_Instance = NewMyFormUtil()
+})
+}
+func MyFormUtil_Instance_Access() **MyFormUtil { MyFormUtil_EnsureInitialized(); return &MyFormUtil_Instance }

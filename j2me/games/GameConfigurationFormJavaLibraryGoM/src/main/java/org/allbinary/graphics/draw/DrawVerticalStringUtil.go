@@ -50,34 +50,45 @@ type DrawVerticalStringUtil struct {
     OffsetXArray []int
 }
 
-var DrawVerticalStringUtil_Instance *DrawVerticalStringUtil = NewDrawVerticalStringUtil()
+var DrawVerticalStringUtil_Instance *DrawVerticalStringUtil 
 
 func (this *DrawVerticalStringUtil) initFields() {
     this.EMPTY_STRING = StringUtil_GetInstance().EMPTY_STRING
-    this.Anchor = Anchor_TOP_LEFT
+    this.Anchor = (*Anchor_TOP_LEFT_Access())
     
     
     this.OffsetXArray = NullUtil_GetInstance().NULL_INT_ARRAY
 }
 
 func NewDrawVerticalStringUtil() *DrawVerticalStringUtil {
-    this := &DrawVerticalStringUtil{}
+javaObject := new(DrawVerticalStringUtil)
+ return JavaInit_NewDrawVerticalStringUtil(javaObject, javaObject) }
+func JavaInit_NewDrawVerticalStringUtil(this *DrawVerticalStringUtil, javaSelf any) *DrawVerticalStringUtil {
+DrawVerticalStringUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func DrawVerticalStringUtil_GetInstance() *DrawVerticalStringUtil {
-        return DrawVerticalStringUtil_Instance
+DrawVerticalStringUtil_EnsureInitialized()
+
+        return (*DrawVerticalStringUtil_Instance_Access())
 }
 
 
 func (this *DrawVerticalStringUtil) UpdateMeasurement(graphics IGraphics, string_ string) {
+graphics = JavaDesktopDynamic(graphics)
+
         var openGLFeatureUtil *OpenGLFeatureUtil = OpenGLFeatureUtil_GetInstance(); _ = openGLFeatureUtil
         var font IFont = graphics.GetFont(); _ = font
         this.CharHeight = font.GetHeight()
         this.OffsetY = 0
-        if J2MEUtil_IsHTML() {
+        var isExact bool = !TextAnimation_IsFontTextureOffset(); _ = isExact
+        if isExact {
+        } else if J2MEUtil_IsHTML() {
             this.CharHeight += 1
         } else if openGLFeatureUtil.IsAnyThreed() {
             this.CharHeight += 2
@@ -91,7 +102,9 @@ func (this *DrawVerticalStringUtil) UpdateMeasurement(graphics IGraphics, string
         var offsetXArray []int = make([]int, size); _ = offsetXArray
         for index := int(size - 1); index >= 0; index-- {
             aChar = rune(string_[index])
-            if openGLFeatureUtil.IsAnyThreed() {
+            if isExact {
+                offsetXArray[index] = -(font.CharWidth(aChar) >> 1)
+            } else if openGLFeatureUtil.IsAnyThreed() {
                 offsetXArray[index] = font.CharWidth(aChar) / 2
             }
         }
@@ -100,6 +113,8 @@ func (this *DrawVerticalStringUtil) UpdateMeasurement(graphics IGraphics, string
 
 
 func (this *DrawVerticalStringUtil) PaintVerticle(graphics IGraphics, string_ string, x int, y int, anchor int) {
+graphics = JavaDesktopDynamic(graphics)
+
         var size int = len(string_); _ = size
         var aChar rune; _ = aChar
         for index := int(size - 1); index >= 0; index-- {
@@ -110,13 +125,15 @@ func (this *DrawVerticalStringUtil) PaintVerticle(graphics IGraphics, string_ st
 
 
 func (this *DrawVerticalStringUtil) DrawCenterString(graphics IGraphics, string_ string, offset int, length int, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         var width int = (graphics.GetFont().SubstringWidth(string_, offset, length) >> 1); _ = width
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append("Exception: stringLength: ").Appendint(len(string_)).Append(" offset: ").Appendint(offset).Append(" currentLength: ").Appendint(length)), this, "drawCenterString")
+            PreLogUtil_Put(JavaDesktopString(NewStringMaker().Append("Exception: stringLength: ").Appendint(len(string_)).Append(" offset: ").Appendint(offset).Append(" currentLength: ").Appendint(length)), this, "drawCenterString")
                 }
             }()
             graphics.DrawSubstring(string_, offset, length, x - width, y, this.Anchor)
@@ -128,6 +145,8 @@ func (this *DrawVerticalStringUtil) DrawCenterString(graphics IGraphics, string_
 
 
 func (this *DrawVerticalStringUtil) DrawCenterStrings(graphics IGraphics, stringArray []string, maxWidth int, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         var extraLines int = 0; _ = extraLines
         for index := int(0); index < len(stringArray); index++ {
             var string_ string = stringArray[index]; _ = string_
@@ -162,3 +181,10 @@ func (this *DrawVerticalStringUtil) DrawCenterStrings(graphics IGraphics, string
         }
 }
 
+var DrawVerticalStringUtil_classInit JavaClassInit
+func DrawVerticalStringUtil_EnsureInitialized() {
+DrawVerticalStringUtil_classInit.Ensure(func() {
+DrawVerticalStringUtil_Instance = NewDrawVerticalStringUtil()
+})
+}
+func DrawVerticalStringUtil_Instance_Access() **DrawVerticalStringUtil { DrawVerticalStringUtil_EnsureInitialized(); return &DrawVerticalStringUtil_Instance }

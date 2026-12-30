@@ -46,4 +46,3 @@ type VehiclePropertiesCompositeInterface interface {
     GetVehicleProperties() *VehicleProperties
 }
 
-

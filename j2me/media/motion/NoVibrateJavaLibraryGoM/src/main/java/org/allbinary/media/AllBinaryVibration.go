@@ -46,26 +46,35 @@ type AllBinaryVibration struct {
     AllBinaryVibrationME
 }
 
-var AllBinaryVibration_VIBRATION IAllBinaryVibrationME = AllBinaryNoVibration_NO_VIBRATION
+var AllBinaryVibration_VIBRATION IAllBinaryVibrationME 
 
 
 func NewAllBinaryVibration() *AllBinaryVibration {
-    this := &AllBinaryVibration{}
-    this.AllBinaryVibrationME = *NewAllBinaryVibrationME()
+javaObject := new(AllBinaryVibration)
+ return JavaInit_NewAllBinaryVibration(javaObject, javaObject) }
+func JavaInit_NewAllBinaryVibration(this *AllBinaryVibration, javaSelf any) *AllBinaryVibration {
+AllBinaryVibration_EnsureInitialized()
+
+    
+    JavaInit_NewAllBinaryVibrationME(&this.AllBinaryVibrationME, javaSelf)
     return this
 }
 
 
 func AllBinaryVibration_GetInstance() IAllBinaryVibrationME {
-        return AllBinaryVibration_VIBRATION
+AllBinaryVibration_EnsureInitialized()
+
+        return (*AllBinaryVibration_VIBRATION_Access())
 }
 
 
 func AllBinaryVibration_Init() {
+AllBinaryVibration_EnsureInitialized()
+
         if int(GameConfigurationCentral_GetInstance().VIBRATION.GetValue()) == 0 {
-            AllBinaryVibration_VIBRATION = AllBinaryNoVibration_NO_VIBRATION
+            (*AllBinaryVibration_VIBRATION_Access()) = (*AllBinaryNoVibration_NO_VIBRATION_Access())
         } else {
-            AllBinaryVibration_VIBRATION = NewAllBinaryVibration()
+            (*AllBinaryVibration_VIBRATION_Access()) = NewAllBinaryVibration()
         }
 }
 
@@ -73,3 +82,10 @@ func AllBinaryVibration_Init() {
 func (this *AllBinaryVibration) Vibrate(duration int, type_ int, volume int) {
 }
 
+var AllBinaryVibration_classInit JavaClassInit
+func AllBinaryVibration_EnsureInitialized() {
+AllBinaryVibration_classInit.Ensure(func() {
+AllBinaryVibration_VIBRATION = (*AllBinaryNoVibration_NO_VIBRATION_Access())
+})
+}
+func AllBinaryVibration_VIBRATION_Access() *IAllBinaryVibrationME { AllBinaryVibration_EnsureInitialized(); return &AllBinaryVibration_VIBRATION }

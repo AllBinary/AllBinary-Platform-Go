@@ -46,25 +46,42 @@ type OpenGLESImageExclusionUtil struct {
     List IBasicArrayList
 }
 
-var OpenGLESImageExclusionUtil_Instance *OpenGLESImageExclusionUtil = NewOpenGLESImageExclusionUtil()
+var OpenGLESImageExclusionUtil_Instance *OpenGLESImageExclusionUtil 
 
 func (this *OpenGLESImageExclusionUtil) initFields() {
     this.List = NewBasicArrayListD()
 }
 
 func NewOpenGLESImageExclusionUtil() *OpenGLESImageExclusionUtil {
-    this := &OpenGLESImageExclusionUtil{}
+javaObject := new(OpenGLESImageExclusionUtil)
+ return JavaInit_NewOpenGLESImageExclusionUtil(javaObject, javaObject) }
+func JavaInit_NewOpenGLESImageExclusionUtil(this *OpenGLESImageExclusionUtil, javaSelf any) *OpenGLESImageExclusionUtil {
+OpenGLESImageExclusionUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func OpenGLESImageExclusionUtil_GetInstance() *OpenGLESImageExclusionUtil {
-        return OpenGLESImageExclusionUtil_Instance
+OpenGLESImageExclusionUtil_EnsureInitialized()
+
+        return (*OpenGLESImageExclusionUtil_Instance_Access())
 }
 
 
 func (this *OpenGLESImageExclusionUtil) IsCustomScaling(image IImage) bool {
+image = JavaDesktopDynamic(image)
+
         return false
 }
 
+
+var OpenGLESImageExclusionUtil_classInit JavaClassInit
+func OpenGLESImageExclusionUtil_EnsureInitialized() {
+OpenGLESImageExclusionUtil_classInit.Ensure(func() {
+OpenGLESImageExclusionUtil_Instance = NewOpenGLESImageExclusionUtil()
+})
+}
+func OpenGLESImageExclusionUtil_Instance_Access() **OpenGLESImageExclusionUtil { OpenGLESImageExclusionUtil_EnsureInitialized(); return &OpenGLESImageExclusionUtil_Instance }

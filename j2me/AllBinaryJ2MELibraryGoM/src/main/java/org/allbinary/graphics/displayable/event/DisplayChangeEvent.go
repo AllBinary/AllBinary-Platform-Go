@@ -49,8 +49,11 @@ type DisplayChangeEvent struct {
 
 
 func NewDisplayChangeEvent(anyType any) *DisplayChangeEvent {
-    this := &DisplayChangeEvent{}
-        this.AllBinaryEventObject = *NewAllBinaryEventObject(anyType)
+javaObject := new(DisplayChangeEvent)
+ return JavaInit_NewDisplayChangeEvent(javaObject, javaObject, anyType) }
+func JavaInit_NewDisplayChangeEvent(this *DisplayChangeEvent, javaSelf any, anyType any) *DisplayChangeEvent {
+    
+        JavaInit_NewAllBinaryEventObject(&this.AllBinaryEventObject, javaSelf, anyType)
     return this
 }
 

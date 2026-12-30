@@ -60,8 +60,11 @@ func (this *NumberTextFieldItemValidator) initFields() {
 
 
 func NewNumberTextFieldItemValidator(textFieldItem *ABTextFieldItem, maxChars int, min_ int, max_ int) *NumberTextFieldItemValidator {
-    this := &NumberTextFieldItemValidator{}
-    this.ValidatorBase = *NewValidatorBase()
+javaObject := new(NumberTextFieldItemValidator)
+ return JavaInit_NewNumberTextFieldItemValidator(javaObject, javaObject, textFieldItem, maxChars, min_, max_) }
+func JavaInit_NewNumberTextFieldItemValidator(this *NumberTextFieldItemValidator, javaSelf any, textFieldItem *ABTextFieldItem, maxChars int, min_ int, max_ int) *NumberTextFieldItemValidator {
+    
+    JavaInit_NewValidatorBase(&this.ValidatorBase, javaSelf)
     this.initFields()
         this.TextFieldItem = textFieldItem
         this.Min = min_
@@ -125,16 +128,16 @@ func (this *NumberTextFieldItemValidator) ToList() IBasicArrayList {
                         e := Java_ToError(recovered)
                         _ = e
                 stringMaker.Delete(0, stringMaker.Length())
-                list.Add(fmt.Sprint(stringMaker.Append(name).Append(" is not a number")))
+                list.Add(JavaDesktopString(stringMaker.Append(name).Append(" is not a number")))
                     }
                 }()
                 var number int = smallIntegerSingletonFactory.CreateInstance(Java_ParseInt(this.TextFieldItem.GetString())); _ = number
                 if int(number) > this.Min {
                     stringMaker.Delete(0, stringMaker.Length())
-                    list.Add(fmt.Sprint(stringMaker.Append(name).Append(" is to small")))
+                    list.Add(JavaDesktopString(stringMaker.Append(name).Append(" is to small")))
                 } else if int(number) > this.Max {
                     stringMaker.Delete(0, stringMaker.Length())
-                    list.Add(fmt.Sprint(stringMaker.Append(name).Append(" is to large")))
+                    list.Add(JavaDesktopString(stringMaker.Append(name).Append(" is to large")))
                 }
                 return
             }(); tryControl1 == 1 {
@@ -143,10 +146,10 @@ func (this *NumberTextFieldItemValidator) ToList() IBasicArrayList {
         } else {
             if textLength < 1 {
                 stringMaker.Delete(0, stringMaker.Length())
-                list.Add(fmt.Sprint(stringMaker.Append(name).Append(" is to short")))
+                list.Add(JavaDesktopString(stringMaker.Append(name).Append(" is to short")))
             } else if textLength > this.MaxChars {
                 stringMaker.Delete(0, stringMaker.Length())
-                list.Add(fmt.Sprint(stringMaker.Append(name).Append(" is to long")))
+                list.Add(JavaDesktopString(stringMaker.Append(name).Append(" is to long")))
             }
         }
         return list

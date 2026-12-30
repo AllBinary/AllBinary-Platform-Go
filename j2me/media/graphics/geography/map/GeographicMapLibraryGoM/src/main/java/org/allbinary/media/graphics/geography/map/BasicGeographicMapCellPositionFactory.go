@@ -81,7 +81,14 @@ func (this *BasicGeographicMapCellPositionFactory) initFields() {
 
 
 func NewBasicGeographicMapCellPositionFactory(geographicMapInterface IBasicGeographicMap) *BasicGeographicMapCellPositionFactory {
-    this := &BasicGeographicMapCellPositionFactory{}
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
+javaObject := new(BasicGeographicMapCellPositionFactory)
+ return JavaInit_NewBasicGeographicMapCellPositionFactory(javaObject, javaObject, geographicMapInterface) }
+func JavaInit_NewBasicGeographicMapCellPositionFactory(this *BasicGeographicMapCellPositionFactory, javaSelf any, geographicMapInterface IBasicGeographicMap) *BasicGeographicMapCellPositionFactory {
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
+    
     this.initFields()
         this.GeographicMapInterface = geographicMapInterface
         this.GeographicMapCellPositionFactoryInterface = this.GeographicMapInterface.GetGeographicMapCellPositionFactoryInterface()
@@ -111,6 +118,8 @@ func (this *BasicGeographicMapCellPositionFactory) Init() {
 
 // throws Exception
 func (this *BasicGeographicMapCellPositionFactory) Visit(geographicMapCelPositionFactoryInitVisitorInterface GeographicMapCellPositionFactoryInitVisitorInterface) {
+geographicMapCelPositionFactoryInitVisitorInterface = JavaDesktopDynamic(geographicMapCelPositionFactoryInitVisitorInterface)
+
         var tiledLayer IAllBinaryTiledLayer = this.TiledLayer; _ = tiledLayer
         var columns int = this.GetColumns(); _ = columns
         var rows int = this.GetRows(); _ = rows
@@ -120,7 +129,7 @@ func (this *BasicGeographicMapCellPositionFactory) Visit(geographicMapCelPositio
                     e := Java_ToError(recovered)
                     _ = e
             var commonSeps *CommonSeps = CommonSeps_GetInstance(); _ = commonSeps
-            this.LogUtil.Put(fmt.Sprint(NewStringMaker().Append(commonSeps.BRACKET_OPEN).Appendint(rows).Append(commonSeps.BRACKET_CLOSE).Append(commonSeps.BRACKET_OPEN).Appendint(columns).Append(commonSeps.BRACKET_CLOSE)), this, "visit", e)
+            this.LogUtil.Put(JavaDesktopString(NewStringMaker().Append(commonSeps.BRACKET_OPEN).Appendint(rows).Append(commonSeps.BRACKET_CLOSE).Append(commonSeps.BRACKET_OPEN).Appendint(columns).Append(commonSeps.BRACKET_CLOSE)), this, "visit", e)
             panic(e)
                 }
             }()
@@ -146,6 +155,8 @@ func (this *BasicGeographicMapCellPositionFactory) GetAt(i_column int, i_row int
 
 // throws Exception
 func (this *BasicGeographicMapCellPositionFactory) GetInstance(anotherMapGeographicMapCellPosition IGeographicMapCellPosition) IGeographicMapCellPosition {
+anotherMapGeographicMapCellPosition = JavaDesktopDynamic(anotherMapGeographicMapCellPosition)
+
         return this.GetAt(anotherMapGeographicMapCellPosition.GetColumn(), anotherMapGeographicMapCellPosition.GetRow())
 }
 
@@ -169,4 +180,3 @@ func (this *BasicGeographicMapCellPositionFactory) GetColumns() int {
 func (this *BasicGeographicMapCellPositionFactory) GetRows() int {
         return this.Rows
 }
-

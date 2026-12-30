@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type Input struct {
+javaDesktopSelf any
+
     Id int
     Name string
 }
@@ -69,7 +71,12 @@ func (this *Input) initFields() {
 
 
 func NewInput(id int, name string) *Input {
-    this := &Input{}
+javaObject := new(Input)
+ return JavaInit_NewInput(javaObject, javaObject, id, name) }
+func JavaInit_NewInput(this *Input, javaSelf any, id int, name string) *Input {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         this.SetId(id)
         this.SetName(name)
@@ -103,10 +110,13 @@ func (this *Input) ToString() string {
         stringBuffer.Append(this.GetName())
         stringBuffer.Append(" Id: ")
         stringBuffer.Appendint(this.GetId())
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *Input) String() string {
-    return this.ToString()
+    return JavaDesktopDynamic[IInput](this).ToString()
 }
 
+
+func (this *Input) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *Input) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

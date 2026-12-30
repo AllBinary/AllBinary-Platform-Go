@@ -57,7 +57,14 @@ func (this *MineLayerFactory) initFields() {
 
 
 func NewMineLayerFactory(viewPositionFactoryInterface ViewPositionFactoryInterface) *MineLayerFactory {
-    this := &MineLayerFactory{}
+viewPositionFactoryInterface = JavaDesktopDynamic(viewPositionFactoryInterface)
+
+javaObject := new(MineLayerFactory)
+ return JavaInit_NewMineLayerFactory(javaObject, javaObject, viewPositionFactoryInterface) }
+func JavaInit_NewMineLayerFactory(this *MineLayerFactory, javaSelf any, viewPositionFactoryInterface ViewPositionFactoryInterface) *MineLayerFactory {
+viewPositionFactoryInterface = JavaDesktopDynamic(viewPositionFactoryInterface)
+
+    
     this.initFields()
         this.ViewPositionFactoryInterface = viewPositionFactoryInterface
     return this
@@ -68,4 +75,3 @@ func NewMineLayerFactory(viewPositionFactoryInterface ViewPositionFactoryInterfa
 func (this *MineLayerFactory) GetInstance() IAllBinaryLayer {
         return NewMineLayer(this.ViewPositionFactoryInterface.GetInstance())
 }
-

@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BasicEventHandler struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
     CommonStrings *CommonStrings
     EventStrings *EventStrings
@@ -81,7 +83,12 @@ func (this *BasicEventHandler) initFields() {
 
 
 func NewBasicEventHandler() *BasicEventHandler {
-    this := &BasicEventHandler{}
+javaObject := new(BasicEventHandler)
+ return JavaInit_NewBasicEventHandler(javaObject, javaObject) }
+func JavaInit_NewBasicEventHandler(this *BasicEventHandler, javaSelf any) *BasicEventHandler {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         this.EventListenerInterfaceList = NewBasicArrayListD()
     return this
@@ -94,6 +101,8 @@ func (this *BasicEventHandler) RemoveAllListeners() {
 
 
 func (this *BasicEventHandler) AddListeners(vector IBasicArrayList) {
+vector = JavaDesktopDynamic(vector)
+
         var eventListenerInterface EventListenerInterface; _ = eventListenerInterface
         var size int = vector.Size(); _ = size
         for index := int(0); index < size; index++ {
@@ -104,16 +113,20 @@ func (this *BasicEventHandler) AddListeners(vector IBasicArrayList) {
 
 
 func (this *BasicEventHandler) RemoveListeners(vector IBasicArrayList) {
+vector = JavaDesktopDynamic(vector)
+
         var eventListenerInterface EventListenerInterface; _ = eventListenerInterface
         var size int = vector.Size(); _ = size
         for index := int(0); index < size; index++ {
             eventListenerInterface = func() EventListenerInterface { value := any(vector.Get(index)); if value == nil { var zero EventListenerInterface; return zero }; return value.(EventListenerInterface) }()
-            this.RemoveListener(eventListenerInterface)
+            JavaDesktopDynamic[IBasicEventHandler](this).RemoveListener(eventListenerInterface)
         }
 }
 
 
 func (this *BasicEventHandler) AddListenerSingleThreaded(eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
         if !this.EventListenerInterfaceList.Contains(eventListenerInterface) {
             this.EventListenerInterfaceList.Add(eventListenerInterface)
         }
@@ -121,6 +134,8 @@ func (this *BasicEventHandler) AddListenerSingleThreaded(eventListenerInterface 
 
 
 func (this *BasicEventHandler) AddListenerInterface(eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
         if !this.EventListenerInterfaceList.Contains(eventListenerInterface) {
             this.EventListenerInterfaceList.Add(eventListenerInterface)
         }
@@ -128,17 +143,23 @@ func (this *BasicEventHandler) AddListenerInterface(eventListenerInterface Event
 
 
 func (this *BasicEventHandler) RemoveListenerSingleThreaded(eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
         this.EventListenerInterfaceList.Remove(eventListenerInterface)
 }
 
 
 func (this *BasicEventHandler) RemoveListener(eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
         this.EventListenerInterfaceList.Remove(eventListenerInterface)
 }
 
 
 // throws Exception
 func (this *BasicEventHandler) FireEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         var eventListenerInterface EventListenerInterface; _ = eventListenerInterface
         var index int = 0; _ = index
         for index < this.EventListenerInterfaceList.Size() {
@@ -151,7 +172,7 @@ func (this *BasicEventHandler) FireEvent(eventObject IAllBinaryEventObject) {
                     }
                 }()
                 eventListenerInterface = func() EventListenerInterface { value := any(this.EventListenerInterfaceList.Get(index)); if value == nil { var zero EventListenerInterface; return zero }; return value.(EventListenerInterface) }()
-                this.Process(eventObject, eventListenerInterface)
+                JavaDesktopDynamic[IBasicEventHandler](this).Process(eventObject, eventListenerInterface)
                 return
             }(); tryControl1 == 1 {
                 return
@@ -163,6 +184,10 @@ func (this *BasicEventHandler) FireEvent(eventObject IAllBinaryEventObject) {
 
 // throws Exception
 func (this *BasicEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
+eventObject = JavaDesktopDynamic(eventObject)
+
         eventListenerInterface.OnEvent(eventObject)
 }
 
@@ -189,17 +214,20 @@ func (this *BasicEventHandler) ToString() string {
                 }()
                 eventListenerInterface = func() EventListenerInterface { value := any(this.EventListenerInterfaceList.Get(index)); if value == nil { var zero EventListenerInterface; return zero }; return value.(EventListenerInterface) }()
                 stringBuffer.Append(this.EventStrings.LISTENER_LABEL)
-                stringBuffer.Append(fmt.Sprint(eventListenerInterface))
+                stringBuffer.Append(JavaDesktopString(eventListenerInterface))
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
             }
             index++
         }
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *BasicEventHandler) String() string {
-    return this.ToString()
+    return JavaDesktopDynamic[IBasicEventHandler](this).ToString()
 }
 
+
+func (this *BasicEventHandler) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BasicEventHandler) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

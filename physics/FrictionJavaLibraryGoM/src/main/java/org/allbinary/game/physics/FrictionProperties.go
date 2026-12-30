@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type FrictionProperties struct {
+javaDesktopSelf any
+
 }
 
 // The Java class FrictionProperties has subclasses so its variables are this interface
@@ -58,12 +60,19 @@ func (this *FrictionProperties) FrictionProperties_() *FrictionProperties {
 
 
 func NewFrictionProperties() *FrictionProperties {
-    this := &FrictionProperties{}
+javaObject := new(FrictionProperties)
+ return JavaInit_NewFrictionProperties(javaObject, javaObject) }
+func JavaInit_NewFrictionProperties(this *FrictionProperties, javaSelf any) *FrictionProperties {
+this.javaDesktopSelf = javaSelf
+
+    
     return this
 }
 
 
 func (this *FrictionProperties) Friction(velocityProperties *VelocityProperties, nominator int) {
-        DragVelocityBehavior_Instance.Reduce(velocityProperties, nominator, FrictionData_GetFrictionDenominator())
+        (*DragVelocityBehavior_Instance_Access()).Reduce(velocityProperties, nominator, FrictionData_GetFrictionDenominator())
 }
 
+func (this *FrictionProperties) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *FrictionProperties) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

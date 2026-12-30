@@ -48,7 +48,7 @@ type SystemHardwareFactory struct {
     HardwareInterface HardwareInterface
 }
 
-var SystemHardwareFactory_Instance *SystemHardwareFactory = NewSystemHardwareFactory()
+var SystemHardwareFactory_Instance *SystemHardwareFactory 
 
 func (this *SystemHardwareFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -58,18 +58,27 @@ func (this *SystemHardwareFactory) initFields() {
 
 
 func SystemHardwareFactory_GetInstance() *SystemHardwareFactory {
-        return SystemHardwareFactory_Instance
+SystemHardwareFactory_EnsureInitialized()
+
+        return (*SystemHardwareFactory_Instance_Access())
 }
 
 
 func NewSystemHardwareFactory() *SystemHardwareFactory {
-    this := &SystemHardwareFactory{}
+javaObject := new(SystemHardwareFactory)
+ return JavaInit_NewSystemHardwareFactory(javaObject, javaObject) }
+func JavaInit_NewSystemHardwareFactory(this *SystemHardwareFactory, javaSelf any) *SystemHardwareFactory {
+SystemHardwareFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func (this *SystemHardwareFactory) GetInstance(operatingSystemInterface IGenericOperatingSystem) HardwareInterface {
+operatingSystemInterface = JavaDesktopDynamic(operatingSystemInterface)
+
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 HardwareInterface) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -91,14 +100,24 @@ func (this *SystemHardwareFactory) GetInstance(operatingSystemInterface IGeneric
 
 
 func SystemHardwareFactory_Static_toString() string {
+SystemHardwareFactory_EnsureInitialized()
+
         var systemHardwareFactory *SystemHardwareFactory = SystemHardwareFactory_GetInstance(); _ = systemHardwareFactory
         var osBuffer *StringMaker = NewStringMaker(); _ = osBuffer
         osBuffer.Append("Hardware Info: \n")
         if systemHardwareFactory.HardwareInterface != nil {
-            osBuffer.Append(fmt.Sprint(systemHardwareFactory.HardwareInterface))
+            osBuffer.Append(JavaDesktopString(systemHardwareFactory.HardwareInterface))
         } else {
             osBuffer.Append(StringUtil_GetInstance().NULL_STRING)
         }
-        return fmt.Sprint(osBuffer)
+        return JavaDesktopString(osBuffer)
 }
 
+
+var SystemHardwareFactory_classInit JavaClassInit
+func SystemHardwareFactory_EnsureInitialized() {
+SystemHardwareFactory_classInit.Ensure(func() {
+SystemHardwareFactory_Instance = NewSystemHardwareFactory()
+})
+}
+func SystemHardwareFactory_Instance_Access() **SystemHardwareFactory { SystemHardwareFactory_EnsureInitialized(); return &SystemHardwareFactory_Instance }

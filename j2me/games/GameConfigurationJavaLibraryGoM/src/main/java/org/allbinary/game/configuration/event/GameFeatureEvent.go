@@ -54,8 +54,11 @@ func (this *GameFeatureEvent) initFields() {
 
 
 func NewGameFeatureEvent(anyType any, whatChanged string) *GameFeatureEvent {
-    this := &GameFeatureEvent{}
-        this.AllBinaryEventObject = *NewAllBinaryEventObject(anyType)
+javaObject := new(GameFeatureEvent)
+ return JavaInit_NewGameFeatureEvent(javaObject, javaObject, anyType, whatChanged) }
+func JavaInit_NewGameFeatureEvent(this *GameFeatureEvent, javaSelf any, anyType any, whatChanged string) *GameFeatureEvent {
+    
+        JavaInit_NewAllBinaryEventObject(&this.AllBinaryEventObject, javaSelf, anyType)
         this.initFields()
         this.WhatChanged = whatChanged
     return this

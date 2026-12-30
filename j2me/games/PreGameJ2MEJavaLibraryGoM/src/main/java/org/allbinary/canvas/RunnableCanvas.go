@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type RunnableCanvas struct {
+javaDesktopSelf any
+
     MyCanvas
     NullUtil *NullUtil
     StdUtil *StdUtil
@@ -106,8 +108,8 @@ func (this *RunnableCanvas) initFields() {
     this.StdUtil = StdUtil_GetInstance()
     this.SystemWrapper = ABSystemWrapper_GetInstance()
     this.TsUtil = TsUtil_GetInstance()
-    this.Thread = NullThread_NULL_THREAD
-    this.CurrentThread = NullThread_NULL_THREAD
+    this.Thread = (*NullThread_NULL_THREAD_Access())
+    this.CurrentThread = (*NullThread_NULL_THREAD_Access())
     
     this.LoopTimeHelper = NewTimeDelayHelper(NullWaitGameRunnable_GetInstance().GameRunnable_().WAIT)
     this.RunnableCanvasRefreshHelper = Processor_GetInstance()
@@ -127,13 +129,26 @@ func (this *RunnableCanvas) initFields() {
 
 
 func NewRunnableCanvas(commandListener CommandListener, childNameList IBasicArrayList, hasParam bool) *RunnableCanvas {
-    this := &RunnableCanvas{}
-        this.MyCanvas = *NewMyCanvas(CommonStrings_GetInstance().UNKNOWN, childNameList)
+commandListener = JavaDesktopDynamic(commandListener)
+
+childNameList = JavaDesktopDynamic(childNameList)
+
+javaObject := new(RunnableCanvas)
+ return JavaInit_NewRunnableCanvas(javaObject, javaObject, commandListener, childNameList, hasParam) }
+func JavaInit_NewRunnableCanvas(this *RunnableCanvas, javaSelf any, commandListener CommandListener, childNameList IBasicArrayList, hasParam bool) *RunnableCanvas {
+commandListener = JavaDesktopDynamic(commandListener)
+
+this.javaDesktopSelf = javaSelf
+
+childNameList = JavaDesktopDynamic(childNameList)
+
+    
+        JavaInit_NewMyCanvas(&this.MyCanvas, javaSelf, CommonStrings_GetInstance().UNKNOWN, childNameList)
         this.initFields()
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("RunnableCanvas delay: ").Appendint(this.LoopTimeHelper.TimeDelayHelper_().Delay)), this, this.CommonStrings.CONSTRUCTOR)
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("RunnableCanvas delay: ").Appendint(this.LoopTimeHelper.TimeDelayHelper_().Delay)), this, this.CommonStrings.CONSTRUCTOR)
         this.RunnableCanvasRefreshHelper = NewRunnableCanvasRefreshHelper(this)
         if commandListener != nil {
-            this.InitCommands(commandListener)
+            JavaDesktopDynamic[IRunnableCanvas](this).InitCommands(commandListener)
         } else if hasParam {
             this.LogUtil.PutF("commandListener was null", this, "initCommands")
         }
@@ -142,6 +157,8 @@ func NewRunnableCanvas(commandListener CommandListener, childNameList IBasicArra
 
 
 func (this *RunnableCanvas) InitCommands(cmdListener CommandListener) {
+cmdListener = JavaDesktopDynamic(cmdListener)
+
         this.LogUtil.PutF(this.CommonStrings.NOT_IMPLEMENTED, this, "initCommands")
 }
 
@@ -164,31 +181,32 @@ func (this *RunnableCanvas) SetThread(thread IThread) {
 func (this *RunnableCanvas) SetRunning(running bool) {
         this.Running = running
         if !this.Running {
-            this.Thread = NullThread_NULL_THREAD
-            { // synchronized (this)
-                this.ThreadObjectUtil.NotifyObject(this)
+            this.Thread = (*NullThread_NULL_THREAD_Access())
+            { // synchronized (this.LockObject)
+                this.ThreadObjectUtil.NotifyObject(this.LockObject)
             }
         }
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.IS_RUNNING).Appendboolean(this.Running)), this, this.SET_RUNNING)
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.IS_RUNNING).Appendboolean(this.Running)), this, this.SET_RUNNING)
 }
 
 
-// synchronized
 func (this *RunnableCanvas) IsRunning() bool {
-        if this.Thread == this.CurrentThread {
-            return this.Running
-        } else {
-            var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
-            stringBuffer.Append(this.THREAD)
-            if this.Thread != nil {
-                stringBuffer.Append(fmt.Sprint(this.Thread))
+        { // synchronized (this.LockObject)
+            if this.Thread == this.CurrentThread {
+                return this.Running
+            } else {
+                var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
+                stringBuffer.Append(this.THREAD)
+                if this.Thread != nil {
+                    stringBuffer.Append(JavaDesktopString(this.Thread))
+                }
+                stringBuffer.Append(this.NOT_EQUAL)
+                if this.CurrentThread != nil {
+                    stringBuffer.Append(StringUtil_GetInstance().ToString(this.CurrentThread))
+                }
+                this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, this.IS_RUNNING)
+                return false
             }
-            stringBuffer.Append(this.NOT_EQUAL)
-            if this.CurrentThread != nil {
-                stringBuffer.Append(StringUtil_GetInstance().ToString(this.CurrentThread))
-            }
-            this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, this.IS_RUNNING)
-            return false
         }
     panic("unreachable")
 }
@@ -202,7 +220,7 @@ func (this *RunnableCanvas) GetLoopTimeHelperP() ITimeDelayHelper {
 func (this *RunnableCanvas) SetWait(wait int) {
         this.LoopTimeHelper.TimeDelayHelper_().Delay = wait
         this.PauseWait = int64(wait) * 3
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("setWait - delay: ").Appendint(this.LoopTimeHelper.TimeDelayHelper_().Delay)), this, this.CommonStrings.CONSTRUCTOR)
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("setWait - delay: ").Appendint(this.LoopTimeHelper.TimeDelayHelper_().Delay)), this, this.CommonStrings.CONSTRUCTOR)
 }
 
 
@@ -241,21 +259,22 @@ func (this *RunnableCanvas) ShowNotify() {
 // throws Exception
 func (this *RunnableCanvas) StopWaiting() {
         this.Notified = true
-        { // synchronized (this)
-            this.ThreadObjectUtil.NotifyObject(this)
+        { // synchronized (this.LockObject)
+            this.ThreadObjectUtil.NotifyObject(this.LockObject)
         }
         this.Repaint()
 }
 
 
 // throws Exception
-// synchronized
 func (this *RunnableCanvas) WaitOnNotify_Java(wait int64) {
-        if !this.Notified {
-            if wait > 0 {
-                this.ThreadObjectUtil.WaitObjectFor(this, wait)
-            } else {
-                this.ThreadObjectUtil.WaitObject(this)
+        { // synchronized (this.LockObject)
+            if !this.Notified {
+                if wait > 0 {
+                    this.ThreadObjectUtil.WaitObjectFor(this.LockObject, wait)
+                } else {
+                    this.ThreadObjectUtil.WaitObject(this.LockObject)
+                }
             }
         }
 }
@@ -281,17 +300,17 @@ func (this *RunnableCanvas) ProcessGameSleep(sleep int64) {
 // throws Exception
 func (this *RunnableCanvas) ProcessLoopSleep() {
         this.RunnableCanvasRefreshHelper.Process()
-        if this.IsPaused() {
+        if JavaDesktopDynamic[IMyCanvas](this).IsPaused() {
             var stringMaker *StringMaker = NewStringMaker(); _ = stringMaker
-            if this.IsRunning() && !this.IsSingleThread() {
+            if JavaDesktopDynamic[IRunnableCanvas](this).IsRunning() && !JavaDesktopDynamic[IRunnableCanvas](this).IsSingleThread() {
                 stringMaker.Delete(0, stringMaker.Length())
                 var currentTimeMillis int64 = this.SystemWrapper.CurrentTimeMillis(); _ = currentTimeMillis
-                this.LogUtil.PutF(fmt.Sprint(stringMaker.Append(this.START_PAUSE).Appendlong(currentTimeMillis).Append(this.PAUSE_SLEEP).Appendlong(this.PauseWait)), this, this.PROCESS_LOOP_SLEEP)
-                for this.IsPaused() && this.IsRunning() && !this.IsSingleThread() {
-                    this.ProcessSleep()
-                    if !this.IsPausable() {
+                this.LogUtil.PutF(JavaDesktopString(stringMaker.Append(this.START_PAUSE).Appendlong(currentTimeMillis).Append(this.PAUSE_SLEEP).Appendlong(this.PauseWait)), this, this.PROCESS_LOOP_SLEEP)
+                for JavaDesktopDynamic[IMyCanvas](this).IsPaused() && JavaDesktopDynamic[IRunnableCanvas](this).IsRunning() && !JavaDesktopDynamic[IRunnableCanvas](this).IsSingleThread() {
+                    JavaDesktopDynamic[IRunnableCanvas](this).ProcessSleep()
+                    if !JavaDesktopDynamic[IRunnableCanvas](this).IsPausable() {
                         stringMaker.Delete(0, stringMaker.Length())
-                        this.LogUtil.PutF(fmt.Sprint(stringMaker.Append(this.END_PAUSE).Appendlong(currentTimeMillis)), this, this.PROCESS_LOOP_SLEEP)
+                        this.LogUtil.PutF(JavaDesktopString(stringMaker.Append(this.END_PAUSE).Appendlong(currentTimeMillis)), this, this.PROCESS_LOOP_SLEEP)
                         return
                     }
                 }
@@ -313,7 +332,7 @@ func (this *RunnableCanvas) IsSingleThread() bool {
 
 
 func (this *RunnableCanvas) Run() {
-        this.SetCurrentThread()
+        JavaDesktopDynamic[IRunnableCanvas](this).SetCurrentThread()
 }
 
 
@@ -326,3 +345,5 @@ func (this *RunnableCanvas) GetType() int {
         return -1
 }
 
+func (this *RunnableCanvas) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *RunnableCanvas) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

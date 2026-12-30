@@ -49,13 +49,18 @@ type AllBinaryTiledLayerFactory struct {
 
 
 func NewAllBinaryTiledLayerFactory() *AllBinaryTiledLayerFactory {
-    this := &AllBinaryTiledLayerFactory{}
+javaObject := new(AllBinaryTiledLayerFactory)
+ return JavaInit_NewAllBinaryTiledLayerFactory(javaObject, javaObject) }
+func JavaInit_NewAllBinaryTiledLayerFactory(this *AllBinaryTiledLayerFactory, javaSelf any) *AllBinaryTiledLayerFactory {
+    
     return this
 }
 
 
 // throws Exception
-func (this *AllBinaryTiledLayerFactory) GetInstance(raceTrackInfo *RaceTrackInfo, raceTrackData *RaceTrackData) IAllBinaryTiledLayer {
+func (this *AllBinaryTiledLayerFactory) GetInstance(raceTrackInfo *RaceTrackInfo, raceTrackData IRaceTrackData) IAllBinaryTiledLayer {
+raceTrackData = JavaDesktopDynamic(raceTrackData)
+
         var allbinaryTiledLayer IAllBinaryTiledLayer; _ = allbinaryTiledLayer
         var tiledLayer *TiledLayer = NewTiledLayerFactory().GetInstance(raceTrackData); _ = tiledLayer
         allbinaryTiledLayer = NewAllBinaryJ2METiledLayer(raceTrackData.GetId(), tiledLayer, raceTrackData.GetMapArray(), BasicColorFactory_GetInstance().RED.IntValue())
@@ -65,11 +70,12 @@ func (this *AllBinaryTiledLayerFactory) GetInstance(raceTrackInfo *RaceTrackInfo
 
 
 // throws Exception
-func (this *AllBinaryTiledLayerFactory) GetMiniInstance(raceTrackData *RaceTrackData) IAllBinaryTiledLayer {
+func (this *AllBinaryTiledLayerFactory) GetMiniInstance(raceTrackData IRaceTrackData) IAllBinaryTiledLayer {
+raceTrackData = JavaDesktopDynamic(raceTrackData)
+
         var smallIntegerSingletonFactory *SmallIntegerSingletonFactory = SmallIntegerSingletonFactory_GetInstance(); _ = smallIntegerSingletonFactory
         var tiledLayer *TiledLayer = NewTiledLayerFactory().GetMiniInstance(raceTrackData); _ = tiledLayer
         var allbinaryTiledLayer IAllBinaryTiledLayer = NewAllBinaryJ2METiledLayer(smallIntegerSingletonFactory.GetAt(int(raceTrackData.GetId()) + 100 + 1), tiledLayer, raceTrackData.GetMapArray(), BasicColorFactory_GetInstance().RED.IntValue()); _ = allbinaryTiledLayer
         allbinaryTiledLayer.SetCells(raceTrackData.GetMapArray())
         return allbinaryTiledLayer
 }
-

@@ -54,8 +54,11 @@ func (this *InputMappingEvent) initFields() {
 
 
 func NewInputMappingEvent(anyType any) *InputMappingEvent {
-    this := &InputMappingEvent{}
-        this.AllBinaryEventObject = *NewAllBinaryEventObject(anyType)
+javaObject := new(InputMappingEvent)
+ return JavaInit_NewInputMappingEvent(javaObject, javaObject, anyType) }
+func JavaInit_NewInputMappingEvent(this *InputMappingEvent, javaSelf any, anyType any) *InputMappingEvent {
+    
+        JavaInit_NewAllBinaryEventObject(&this.AllBinaryEventObject, javaSelf, anyType)
         this.initFields()
     return this
 }

@@ -47,7 +47,7 @@ type PathCacheFactory struct {
     Hashtable *ABHashtable[any, any]
 }
 
-var PathCacheFactory_PathFactory *PathCacheFactory = NewPathCacheFactory()
+var PathCacheFactory_PathFactory *PathCacheFactory 
 
 func (this *PathCacheFactory) initFields() {
     this.BasicArrayListUtil = BasicArrayListUtil_GetInstance()
@@ -56,14 +56,21 @@ func (this *PathCacheFactory) initFields() {
 
 
 func NewPathCacheFactory() *PathCacheFactory {
-    this := &PathCacheFactory{}
+javaObject := new(PathCacheFactory)
+ return JavaInit_NewPathCacheFactory(javaObject, javaObject) }
+func JavaInit_NewPathCacheFactory(this *PathCacheFactory, javaSelf any) *PathCacheFactory {
+PathCacheFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func PathCacheFactory_GetInstance() *PathCacheFactory {
-        return PathCacheFactory_PathFactory
+PathCacheFactory_EnsureInitialized()
+
+        return (*PathCacheFactory_PathFactory_Access())
 }
 
 
@@ -73,6 +80,8 @@ func (this *PathCacheFactory) GetSize() int {
 
 
 func (this *PathCacheFactory) Add(pathId int, list IBasicArrayList) {
+list = JavaDesktopDynamic(list)
+
         this.Hashtable.Put(pathId, list)
 }
 
@@ -86,7 +95,7 @@ func (this *PathCacheFactory) Remove(pathId int) {
 func (this *PathCacheFactory) RemoveAll() {
         this.Hashtable.Clear()
         if this.Hashtable.Size() > 0 {
-            panic(errors.New(fmt.Sprint("Did not clear")))
+            panic(errors.New(JavaDesktopString("Did not clear")))
         }
 }
 
@@ -100,3 +109,10 @@ func (this *PathCacheFactory) GetOrCreate(pathIdInteger int) IBasicArrayList {
         return func() IBasicArrayList { value := any(listCanBeNull); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }()
 }
 
+var PathCacheFactory_classInit JavaClassInit
+func PathCacheFactory_EnsureInitialized() {
+PathCacheFactory_classInit.Ensure(func() {
+PathCacheFactory_PathFactory = NewPathCacheFactory()
+})
+}
+func PathCacheFactory_PathFactory_Access() **PathCacheFactory { PathCacheFactory_EnsureInitialized(); return &PathCacheFactory_PathFactory }

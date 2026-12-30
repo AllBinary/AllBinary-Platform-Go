@@ -47,7 +47,10 @@ type PaintableFactory struct {
 
 
 func NewPaintableFactory() *PaintableFactory {
-    this := &PaintableFactory{}
+javaObject := new(PaintableFactory)
+ return JavaInit_NewPaintableFactory(javaObject, javaObject) }
+func JavaInit_NewPaintableFactory(this *PaintableFactory, javaSelf any) *PaintableFactory {
+    
     return this
 }
 

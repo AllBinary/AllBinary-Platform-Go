@@ -54,8 +54,15 @@ func (this *ScrollSelectionFormVericalDx) initFields() {
 
 
 func NewScrollSelectionFormVericalDx(scrollSelectionForm IScrollSelectionForm) *ScrollSelectionFormVericalDx {
-    this := &ScrollSelectionFormVericalDx{}
-    this.ItemIndexDx = *NewItemIndexDx()
+scrollSelectionForm = JavaDesktopDynamic(scrollSelectionForm)
+
+javaObject := new(ScrollSelectionFormVericalDx)
+ return JavaInit_NewScrollSelectionFormVericalDx(javaObject, javaObject, scrollSelectionForm) }
+func JavaInit_NewScrollSelectionFormVericalDx(this *ScrollSelectionFormVericalDx, javaSelf any, scrollSelectionForm IScrollSelectionForm) *ScrollSelectionFormVericalDx {
+scrollSelectionForm = JavaDesktopDynamic(scrollSelectionForm)
+
+    
+    JavaInit_NewItemIndexDx(&this.ItemIndexDx, javaSelf)
     this.initFields()
         this.ScrollSelectionForm = scrollSelectionForm
     return this
@@ -64,6 +71,8 @@ func NewScrollSelectionFormVericalDx(scrollSelectionForm IScrollSelectionForm) *
 
 // throws Exception
 func (this *ScrollSelectionFormVericalDx) GetDx(index int, item IABCustomItem, dx int, dy int) int {
+item = JavaDesktopDynamic(item)
+
         return this.ScrollSelectionForm.GetSelectedIndexForPointVerticalDx(index, item, dx, dy)
 }
 

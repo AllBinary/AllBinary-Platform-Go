@@ -47,7 +47,10 @@ type BasicColorUtilFactory struct {
 
 
 func NewBasicColorUtilFactory() *BasicColorUtilFactory {
-    this := &BasicColorUtilFactory{}
+javaObject := new(BasicColorUtilFactory)
+ return JavaInit_NewBasicColorUtilFactory(javaObject, javaObject) }
+func JavaInit_NewBasicColorUtilFactory(this *BasicColorUtilFactory, javaSelf any) *BasicColorUtilFactory {
+    
     return this
 }
 

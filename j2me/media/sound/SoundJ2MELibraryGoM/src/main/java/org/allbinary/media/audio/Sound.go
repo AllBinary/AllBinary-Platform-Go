@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type Sound struct {
+javaDesktopSelf any
+
     Resource string
     Player Player
 }
@@ -67,12 +69,17 @@ func (this *Sound) Sound_() *Sound {
 
 func (this *Sound) initFields() {
     
-    this.Player = NoPlayer_NO_PLAYER
+    this.Player = (*NoPlayer_NO_PLAYER_Access())
 }
 
 
 func NewSound(resource string) *Sound {
-    this := &Sound{}
+javaObject := new(Sound)
+ return JavaInit_NewSound(javaObject, javaObject, resource) }
+func JavaInit_NewSound(this *Sound, javaSelf any, resource string) *Sound {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         this.Resource = resource
     return this
@@ -90,6 +97,8 @@ func (this *Sound) GetPlayerP() Player {
 
 
 func (this *Sound) SetPlayerP(player Player) {
+player = JavaDesktopDynamic(player)
+
         this.Player = player
 }
 
@@ -121,3 +130,5 @@ func (this *Sound) Run() {
         }
 }
 
+func (this *Sound) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *Sound) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

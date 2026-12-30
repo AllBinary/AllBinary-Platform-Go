@@ -56,8 +56,15 @@ func (this *RunnableCanvasSingleThreadStartRunnable) initFields() {
 
 
 func NewRunnableCanvasSingleThreadStartRunnable(demoCanvas IRunnableCanvas) *RunnableCanvasSingleThreadStartRunnable {
-    this := &RunnableCanvasSingleThreadStartRunnable{}
-    this.GameRunnable = *NewGameRunnable()
+demoCanvas = JavaDesktopDynamic(demoCanvas)
+
+javaObject := new(RunnableCanvasSingleThreadStartRunnable)
+ return JavaInit_NewRunnableCanvasSingleThreadStartRunnable(javaObject, javaObject, demoCanvas) }
+func JavaInit_NewRunnableCanvasSingleThreadStartRunnable(this *RunnableCanvasSingleThreadStartRunnable, javaSelf any, demoCanvas IRunnableCanvas) *RunnableCanvasSingleThreadStartRunnable {
+demoCanvas = JavaDesktopDynamic(demoCanvas)
+
+    
+    JavaInit_NewGameRunnable(&this.GameRunnable, javaSelf)
     this.initFields()
         this.RunnableCanvas = demoCanvas
     return this
@@ -86,4 +93,3 @@ func (this *RunnableCanvasSingleThreadStartRunnable) Run() {
 func (this *RunnableCanvasSingleThreadStartRunnable) ProcessLoopSleep() {
         this.RunnableCanvas.ProcessLoopSleep()
 }
-

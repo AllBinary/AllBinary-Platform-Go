@@ -50,7 +50,7 @@ type GameNotification struct {
     ColorList IBasicArrayList
 }
 
-var GameNotification_NULL_GAME_NOTIFICATION_EVENT *GameNotificationEvent = NewGameNotificationEvent(NullUtil_GetInstance().NULL_OBJECT, StringUtil_GetInstance().EMPTY_STRING, int(0), BasicColorFactory_GetInstance().RED, BooleanFactory_GetInstance().FALSE)
+var GameNotification_NULL_GAME_NOTIFICATION_EVENT *GameNotificationEvent 
 
 func (this *GameNotification) initFields() {
     this.StringList = NewBasicArrayListD()
@@ -59,7 +59,12 @@ func (this *GameNotification) initFields() {
 }
 
 func NewGameNotification() *GameNotification {
-    this := &GameNotification{}
+javaObject := new(GameNotification)
+ return JavaInit_NewGameNotification(javaObject, javaObject) }
+func JavaInit_NewGameNotification(this *GameNotification, javaSelf any) *GameNotification {
+GameNotification_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -85,3 +90,10 @@ func (this *GameNotification) GetSize() int {
         return this.StringList.Size()
 }
 
+var GameNotification_classInit JavaClassInit
+func GameNotification_EnsureInitialized() {
+GameNotification_classInit.Ensure(func() {
+GameNotification_NULL_GAME_NOTIFICATION_EVENT = NewGameNotificationEvent(NullUtil_GetInstance().NULL_OBJECT, StringUtil_GetInstance().EMPTY_STRING, int(0), BasicColorFactory_GetInstance().RED, BooleanFactory_GetInstance().FALSE)
+})
+}
+func GameNotification_NULL_GAME_NOTIFICATION_EVENT_Access() **GameNotificationEvent { GameNotification_EnsureInitialized(); return &GameNotification_NULL_GAME_NOTIFICATION_EVENT }

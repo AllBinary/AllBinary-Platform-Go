@@ -45,16 +45,23 @@ var _ = unicode.IsDigit
 type FileFactory struct {
 }
 
-var FileFactory_Instance *FileFactory = NewFileFactory()
+var FileFactory_Instance *FileFactory 
 
 func NewFileFactory() *FileFactory {
-    this := &FileFactory{}
+javaObject := new(FileFactory)
+ return JavaInit_NewFileFactory(javaObject, javaObject) }
+func JavaInit_NewFileFactory(this *FileFactory, javaSelf any) *FileFactory {
+FileFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func FileFactory_GetInstance() *FileFactory {
-        return FileFactory_Instance
+FileFactory_EnsureInitialized()
+
+        return (*FileFactory_Instance_Access())
 }
 
 
@@ -94,3 +101,11 @@ func (this *FileFactory) IsFile(path string) bool {
     panic("unreachable")
 }
 
+
+var FileFactory_classInit JavaClassInit
+func FileFactory_EnsureInitialized() {
+FileFactory_classInit.Ensure(func() {
+FileFactory_Instance = NewFileFactory()
+})
+}
+func FileFactory_Instance_Access() **FileFactory { FileFactory_EnsureInitialized(); return &FileFactory_Instance }

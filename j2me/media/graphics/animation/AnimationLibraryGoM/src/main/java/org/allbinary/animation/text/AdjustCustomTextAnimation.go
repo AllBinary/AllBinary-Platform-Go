@@ -56,8 +56,15 @@ func (this *AdjustCustomTextAnimation) initFields() {
 
 
 func NewAdjustCustomTextAnimation(text string, fontSize int, dx int, dy int, animationBehavior IAnimationBehavior) *AdjustCustomTextAnimation {
-    this := &AdjustCustomTextAnimation{}
-        this.CustomTextAnimation = *NewCustomTextAnimation(text, fontSize, animationBehavior)
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(AdjustCustomTextAnimation)
+ return JavaInit_NewAdjustCustomTextAnimation(javaObject, javaObject, text, fontSize, dx, dy, animationBehavior) }
+func JavaInit_NewAdjustCustomTextAnimation(this *AdjustCustomTextAnimation, javaSelf any, text string, fontSize int, dx int, dy int, animationBehavior IAnimationBehavior) *AdjustCustomTextAnimation {
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewCustomTextAnimation(&this.CustomTextAnimation, javaSelf, text, fontSize, animationBehavior)
         this.initFields()
         this.Dx = dx
         this.Dy = dy
@@ -86,6 +93,8 @@ func (this *AdjustCustomTextAnimation) SetDy(dy int) {
 
 
 func (this *AdjustCustomTextAnimation) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.CustomTextAnimation.PaintXY(graphics, x + this.Dx, y + this.Dy)
 }
 

@@ -47,10 +47,15 @@ type NullVehicleLayer struct {
 
 // Implements VehicleLayerInterface
 
-var NullVehicleLayer_NULL_VEHICLE_LAYER *NullVehicleLayer = NewNullVehicleLayer()
+var NullVehicleLayer_NULL_VEHICLE_LAYER *NullVehicleLayer 
 
 func NewNullVehicleLayer() *NullVehicleLayer {
-    this := &NullVehicleLayer{}
+javaObject := new(NullVehicleLayer)
+ return JavaInit_NewNullVehicleLayer(javaObject, javaObject) }
+func JavaInit_NewNullVehicleLayer(this *NullVehicleLayer, javaSelf any) *NullVehicleLayer {
+NullVehicleLayer_EnsureInitialized()
+
+    
     return this
 }
 
@@ -186,6 +191,8 @@ func (this *NullVehicleLayer) GetRotationAnimationInterface() IRotationAnimation
 
 
 func (this *NullVehicleLayer) SetRotationAnimationInterface(animationInterface IRotationAnimation) {
+animationInterface = JavaDesktopDynamic(animationInterface)
+
         panic(errors.New(fmt.Sprint()))
 }
 
@@ -227,9 +234,20 @@ func (this *NullVehicleLayer) SetGeographicMapCellHistoryArray(geographicMapCell
 
 
 func (this *NullVehicleLayer) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
 
 func (this *NullVehicleLayer) PaintThreed(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
+var NullVehicleLayer_classInit JavaClassInit
+func NullVehicleLayer_EnsureInitialized() {
+NullVehicleLayer_classInit.Ensure(func() {
+NullVehicleLayer_NULL_VEHICLE_LAYER = NewNullVehicleLayer()
+})
+}
+func NullVehicleLayer_NULL_VEHICLE_LAYER_Access() **NullVehicleLayer { NullVehicleLayer_EnsureInitialized(); return &NullVehicleLayer_NULL_VEHICLE_LAYER }

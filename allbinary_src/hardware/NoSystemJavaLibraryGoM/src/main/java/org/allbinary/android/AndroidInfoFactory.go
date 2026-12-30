@@ -46,21 +46,28 @@ type AndroidInfoFactory struct {
     Version int
 }
 
-var AndroidInfoFactory_Instance *AndroidInfoFactory = NewAndroidInfoFactory()
+var AndroidInfoFactory_Instance *AndroidInfoFactory 
 
 func (this *AndroidInfoFactory) initFields() {
     this.Version = 8
 }
 
 func NewAndroidInfoFactory() *AndroidInfoFactory {
-    this := &AndroidInfoFactory{}
+javaObject := new(AndroidInfoFactory)
+ return JavaInit_NewAndroidInfoFactory(javaObject, javaObject) }
+func JavaInit_NewAndroidInfoFactory(this *AndroidInfoFactory, javaSelf any) *AndroidInfoFactory {
+AndroidInfoFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func AndroidInfoFactory_GetInstance() *AndroidInfoFactory {
-        return AndroidInfoFactory_Instance
+AndroidInfoFactory_EnsureInitialized()
+
+        return (*AndroidInfoFactory_Instance_Access())
 }
 
 
@@ -68,3 +75,11 @@ func (this *AndroidInfoFactory) GetVersion() int {
         return this.Version
 }
 
+
+var AndroidInfoFactory_classInit JavaClassInit
+func AndroidInfoFactory_EnsureInitialized() {
+AndroidInfoFactory_classInit.Ensure(func() {
+AndroidInfoFactory_Instance = NewAndroidInfoFactory()
+})
+}
+func AndroidInfoFactory_Instance_Access() **AndroidInfoFactory { AndroidInfoFactory_EnsureInitialized(); return &AndroidInfoFactory_Instance }

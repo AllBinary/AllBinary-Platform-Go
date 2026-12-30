@@ -33,7 +33,10 @@ type ImageItem struct {
 
 
 func NewImageItem() *ImageItem {
-    this := &ImageItem{}
+javaObject := new(ImageItem)
+ return JavaInit_NewImageItem(javaObject, javaObject) }
+func JavaInit_NewImageItem(this *ImageItem, javaSelf any) *ImageItem {
+    
     return this
 }
 

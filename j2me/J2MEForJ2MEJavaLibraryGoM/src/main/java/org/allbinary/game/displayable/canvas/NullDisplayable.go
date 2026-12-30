@@ -34,7 +34,7 @@ type NullDisplayable struct {
     BaseGameStatistics IBaseGameStatistics
 }
 
-var NullDisplayable_SINGLETON *NullDisplayable = NewNullDisplayable()
+var NullDisplayable_SINGLETON *NullDisplayable 
 
 func (this *NullDisplayable) initFields() {
     this.BaseGameStatistics = GameStatisticsFactory_GetInstance()
@@ -42,19 +42,36 @@ func (this *NullDisplayable) initFields() {
 
 
 func NullDisplayable_GetInstance() *NullDisplayable {
-        return NullDisplayable_SINGLETON
+NullDisplayable_EnsureInitialized()
+
+        return (*NullDisplayable_SINGLETON_Access())
 }
 
 
 func NewNullDisplayable() *NullDisplayable {
-    this := &NullDisplayable{}
-    this.Canvas = *NewCanvas()
+javaObject := new(NullDisplayable)
+ return JavaInit_NewNullDisplayable(javaObject, javaObject) }
+func JavaInit_NewNullDisplayable(this *NullDisplayable, javaSelf any) *NullDisplayable {
+NullDisplayable_EnsureInitialized()
+
+    
+    JavaInit_NewCanvas(&this.Canvas, javaSelf)
     this.initFields()
     return this
 }
 
 
 func (this *NullDisplayable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.BaseGameStatistics.NextRefresh()
 }
 
+
+var NullDisplayable_classInit JavaClassInit
+func NullDisplayable_EnsureInitialized() {
+NullDisplayable_classInit.Ensure(func() {
+NullDisplayable_SINGLETON = NewNullDisplayable()
+})
+}
+func NullDisplayable_SINGLETON_Access() **NullDisplayable { NullDisplayable_EnsureInitialized(); return &NullDisplayable_SINGLETON }

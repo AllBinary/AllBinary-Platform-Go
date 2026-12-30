@@ -49,7 +49,10 @@ var SWTUtil_IsSWT bool = true
 var SWTUtil_SWT string = "SWT"
 
 func NewSWTUtil() *SWTUtil {
-    this := &SWTUtil{}
+javaObject := new(SWTUtil)
+ return JavaInit_NewSWTUtil(javaObject, javaObject) }
+func JavaInit_NewSWTUtil(this *SWTUtil, javaSelf any) *SWTUtil {
+    
     return this
 }
 

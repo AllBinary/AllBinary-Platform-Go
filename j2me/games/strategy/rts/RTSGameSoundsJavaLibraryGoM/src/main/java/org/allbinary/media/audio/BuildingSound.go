@@ -45,17 +45,31 @@ type BuildingSound struct {
     CompositeSound
 }
 
-var BuildingSound_SoundInterface ISound = NewBuildingSound()
+var BuildingSound_SoundInterface ISound 
 
 
 func NewBuildingSound() *BuildingSound {
-    this := &BuildingSound{}
-        this.CompositeSound = *NewCompositeSound("resource:/wav/building.wav")
+javaObject := new(BuildingSound)
+ return JavaInit_NewBuildingSound(javaObject, javaObject) }
+func JavaInit_NewBuildingSound(this *BuildingSound, javaSelf any) *BuildingSound {
+BuildingSound_EnsureInitialized()
+
+    
+        JavaInit_NewCompositeSound(&this.CompositeSound, javaSelf, "resource:/wav/building.wav")
     return this
 }
 
 
 func BuildingSound_GetInstance() ISound {
-        return BuildingSound_SoundInterface
+BuildingSound_EnsureInitialized()
+
+        return (*BuildingSound_SoundInterface_Access())
 }
 
+var BuildingSound_classInit JavaClassInit
+func BuildingSound_EnsureInitialized() {
+BuildingSound_classInit.Ensure(func() {
+BuildingSound_SoundInterface = NewBuildingSound()
+})
+}
+func BuildingSound_SoundInterface_Access() *ISound { BuildingSound_EnsureInitialized(); return &BuildingSound_SoundInterface }

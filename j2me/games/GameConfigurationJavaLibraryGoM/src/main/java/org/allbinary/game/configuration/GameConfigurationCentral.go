@@ -62,7 +62,7 @@ type GameConfigurationCentral struct {
     GameControlFidelity int
 }
 
-var GameConfigurationCentral_SINGLETON any = NullUtil_GetInstance().NULL_OBJECT
+var GameConfigurationCentral_SINGLETON any 
 
 func (this *GameConfigurationCentral) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -86,15 +86,22 @@ func (this *GameConfigurationCentral) initFields() {
 
 
 func GameConfigurationCentral_GetInstance() *GameConfigurationCentral {
-        if GameConfigurationCentral_SINGLETON == NullUtil_GetInstance().NULL_OBJECT {
-            GameConfigurationCentral_SINGLETON = NewGameConfigurationCentral()
+GameConfigurationCentral_EnsureInitialized()
+
+        if (*GameConfigurationCentral_SINGLETON_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GameConfigurationCentral_SINGLETON_Access()) = NewGameConfigurationCentral()
         }
-        return func() *GameConfigurationCentral { value := any(GameConfigurationCentral_SINGLETON); if value == nil { var zero *GameConfigurationCentral; return zero }; return value.(*GameConfigurationCentral) }()
+        return func() *GameConfigurationCentral { value := any((*GameConfigurationCentral_SINGLETON_Access())); if value == nil { var zero *GameConfigurationCentral; return zero }; return value.(*GameConfigurationCentral) }()
 }
 
 
 func NewGameConfigurationCentral() *GameConfigurationCentral {
-    this := &GameConfigurationCentral{}
+javaObject := new(GameConfigurationCentral)
+ return JavaInit_NewGameConfigurationCentral(javaObject, javaObject) }
+func JavaInit_NewGameConfigurationCentral(this *GameConfigurationCentral, javaSelf any) *GameConfigurationCentral {
+GameConfigurationCentral_EnsureInitialized()
+
+    
     this.initFields()
         var smallIntegerSingletonFactory *SmallIntegerSingletonFactory = SmallIntegerSingletonFactory_GetInstance(); _ = smallIntegerSingletonFactory
         this.SCALE = NewGameConfiguration("Scale", smallIntegerSingletonFactory.GetAt(2), smallIntegerSingletonFactory.GetAt(2), smallIntegerSingletonFactory.GetAt(3))
@@ -117,6 +124,8 @@ func NewGameConfigurationCentral() *GameConfigurationCentral {
 
 
 func (this *GameConfigurationCentral) Load(abeClientInformation AbeClientInformationInterface) {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -211,10 +220,18 @@ func (this *GameConfigurationCentral) ToString() string {
         stringBuffer.Append(this.MAX_LAYERS.GetName())
         stringBuffer.Append(commonStrings.EQUALS)
         stringBuffer.Appendint(int(this.MAX_LAYERS.GetValue()))
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *GameConfigurationCentral) String() string {
     return this.ToString()
 }
 
+
+var GameConfigurationCentral_classInit JavaClassInit
+func GameConfigurationCentral_EnsureInitialized() {
+GameConfigurationCentral_classInit.Ensure(func() {
+GameConfigurationCentral_SINGLETON = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GameConfigurationCentral_SINGLETON_Access() *any { GameConfigurationCentral_EnsureInitialized(); return &GameConfigurationCentral_SINGLETON }

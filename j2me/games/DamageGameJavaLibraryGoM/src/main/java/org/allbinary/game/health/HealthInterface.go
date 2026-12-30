@@ -53,4 +53,3 @@ type HealthInterface interface {
     AddListener(healthListenerInterface HealthListenerInterface)
 }
 
-

@@ -60,7 +60,7 @@ func (this *ShaderManager) ShaderManager_() *ShaderManager {
     return this
 }
 
-var ShaderManager_Instance IShaderManager = NewShaderManager(-1, -1)
+var ShaderManager_Instance IShaderManager 
 
 func (this *ShaderManager) initFields() {
     this.LOAD_SHADER = "loadShader"
@@ -71,12 +71,19 @@ func (this *ShaderManager) initFields() {
 
 
 func ShaderManager_GetInstance() IShaderManager {
-        return ShaderManager_Instance
+ShaderManager_EnsureInitialized()
+
+        return (*ShaderManager_Instance_Access())
 }
 
 
 func NewShaderManager(GL_VERTEX_SHADER int, GL_FRAGMENT_SHADER int) *ShaderManager {
-    this := &ShaderManager{}
+javaObject := new(ShaderManager)
+ return JavaInit_NewShaderManager(javaObject, javaObject, GL_VERTEX_SHADER, GL_FRAGMENT_SHADER) }
+func JavaInit_NewShaderManager(this *ShaderManager, javaSelf any, GL_VERTEX_SHADER int, GL_FRAGMENT_SHADER int) *ShaderManager {
+ShaderManager_EnsureInitialized()
+
+    
     this.initFields()
         this.GL_VERTEX_SHADER = GL_VERTEX_SHADER
         this.GL_FRAGMENT_SHADER = GL_FRAGMENT_SHADER
@@ -85,11 +92,25 @@ func NewShaderManager(GL_VERTEX_SHADER int, GL_FRAGMENT_SHADER int) *ShaderManag
 
 
 func (this *ShaderManager) Load(gl GL10, resource string, shaderAsStringArray []string, shaderType int) int {
+gl = JavaDesktopDynamic(gl)
+
         return -1
 }
 
 
 func (this *ShaderManager) LoadShader(gl GL10, resource string, stringList IBasicArrayList, shaderType int) int {
+gl = JavaDesktopDynamic(gl)
+
+stringList = JavaDesktopDynamic(stringList)
+
         return -1
 }
 
+
+var ShaderManager_classInit JavaClassInit
+func ShaderManager_EnsureInitialized() {
+ShaderManager_classInit.Ensure(func() {
+ShaderManager_Instance = NewShaderManager(-1, -1)
+})
+}
+func ShaderManager_Instance_Access() *IShaderManager { ShaderManager_EnsureInitialized(); return &ShaderManager_Instance }

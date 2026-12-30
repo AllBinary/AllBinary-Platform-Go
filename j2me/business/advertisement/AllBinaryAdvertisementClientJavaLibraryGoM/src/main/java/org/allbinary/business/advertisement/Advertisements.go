@@ -56,13 +56,18 @@ func (this *Advertisements) initFields() {
 }
 
 func NewAdvertisements() *Advertisements {
-    this := &Advertisements{}
+javaObject := new(Advertisements)
+ return JavaInit_NewAdvertisements(javaObject, javaObject) }
+func JavaInit_NewAdvertisements(this *Advertisements, javaSelf any) *Advertisements {
+    
     this.initFields()
     return this
 }
 
 
 func (this *Advertisements) AddPage(advertisementProcessorInterface IAdvertisementProcessorInterface) {
+advertisementProcessorInterface = JavaDesktopDynamic(advertisementProcessorInterface)
+
         if !this.PageList.Contains(advertisementProcessorInterface) {
             this.PageList.Add(advertisementProcessorInterface)
         }
@@ -100,6 +105,8 @@ func (this *Advertisements) StopAllPage() {
 
 
 func (this *Advertisements) AddBanner(advertisementProcessorInterface IAdvertisementProcessorInterface) {
+advertisementProcessorInterface = JavaDesktopDynamic(advertisementProcessorInterface)
+
         if !this.BannerList.Contains(advertisementProcessorInterface) {
             this.BannerList.Add(advertisementProcessorInterface)
         }
@@ -132,4 +139,3 @@ func (this *Advertisements) StopAll() {
         this.StopAllBanner()
         this.StopAllPage()
 }
-

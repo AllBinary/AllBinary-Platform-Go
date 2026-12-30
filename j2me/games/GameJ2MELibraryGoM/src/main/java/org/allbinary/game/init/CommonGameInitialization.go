@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type CommonGameInitialization struct {
+javaDesktopSelf any
+
     BaseGameInitialization
     CommonStrings *CommonStrings
 }
@@ -66,8 +68,13 @@ func (this *CommonGameInitialization) initFields() {
 
 
 func NewCommonGameInitialization(resourceInitializationArray []IResourceInitialization, portion int) *CommonGameInitialization {
-    this := &CommonGameInitialization{}
-        this.BaseGameInitialization = *NewBaseGameInitialization(resourceInitializationArray, portion)
+javaObject := new(CommonGameInitialization)
+ return JavaInit_NewCommonGameInitialization(javaObject, javaObject, resourceInitializationArray, portion) }
+func JavaInit_NewCommonGameInitialization(this *CommonGameInitialization, javaSelf any, resourceInitializationArray []IResourceInitialization, portion int) *CommonGameInitialization {
+this.javaDesktopSelf = javaSelf
+
+    
+        JavaInit_NewBaseGameInitialization(&this.BaseGameInitialization, javaSelf, resourceInitializationArray, portion)
         this.initFields()
     return this
 }
@@ -75,6 +82,10 @@ func NewCommonGameInitialization(resourceInitializationArray []IResourceInitiali
 
 // throws Exception
 func (this *CommonGameInitialization) Init(abeClientInformation AbeClientInformationInterface, commandListener CommandListener, level int) {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+commandListener = JavaDesktopDynamic(commandListener)
+
         this.BaseGameInitialization.Init(abeClientInformation, commandListener, level)
         var resourceLoadingLevelFactory *ResourceLoadingLevelFactory = ResourceLoadingLevelFactory_GetInstance(); _ = resourceLoadingLevelFactory
         if !this.IsGameInitialized() && level == resourceLoadingLevelFactory.LOAD_ALL.GetLevel() {
@@ -86,7 +97,7 @@ func (this *CommonGameInitialization) Init(abeClientInformation AbeClientInforma
             progressCanvas.AddNormalPortion(50, "Points")
             AngleFactory_GetInstance()
             progressCanvas.AddNormalPortion(50, "Angles")
-            this.InitGame()
+            JavaDesktopDynamic[ICommonGameInitialization](this).InitGame()
             this.ResourceInitializationArray[this.GAME_RESOURCES].Init()
         }
         this.BaseGameInitialization.ResourceInitialization(level)
@@ -95,6 +106,8 @@ func (this *CommonGameInitialization) Init(abeClientInformation AbeClientInforma
 
 // throws Exception
 func (this *CommonGameInitialization) InitGame() {
-        panic(errors.New(fmt.Sprint(this.CommonStrings.NOT_IMPLEMENTED)))
+        panic(errors.New(JavaDesktopString(this.CommonStrings.NOT_IMPLEMENTED)))
 }
 
+func (this *CommonGameInitialization) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *CommonGameInitialization) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

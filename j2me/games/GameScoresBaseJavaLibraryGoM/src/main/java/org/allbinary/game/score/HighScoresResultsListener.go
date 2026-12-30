@@ -46,4 +46,3 @@ type HighScoresResultsListener interface {
     SetHighScoresArray(highScoresArrayP []IHighScores)
 }
 
-

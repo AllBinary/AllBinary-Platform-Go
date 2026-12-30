@@ -46,7 +46,7 @@ type Globals struct {
     LogUtil *LogUtil
 }
 
-var Globals_Instance *Globals = NewGlobals()
+var Globals_Instance *Globals 
 
 func (this *Globals) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -54,12 +54,19 @@ func (this *Globals) initFields() {
 
 
 func Globals_GetInstance() *Globals {
-        return Globals_Instance
+Globals_EnsureInitialized()
+
+        return (*Globals_Instance_Access())
 }
 
 
 func NewGlobals() *Globals {
-    this := &Globals{}
+javaObject := new(Globals)
+ return JavaInit_NewGlobals(javaObject, javaObject) }
+func JavaInit_NewGlobals(this *Globals, javaSelf any) *Globals {
+Globals_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -76,7 +83,7 @@ func (this *Globals) Init(classLoader *ClassLoader, pathString string) {
         stringBuffer.Append(pathString)
         stringBuffer.Append(" ClassLoader: ")
         stringBuffer.Append(Java_ClassName(reflect.TypeOf(classLoader)))
-        this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, commonStrings.INIT)
+        this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, commonStrings.INIT)
         var stringValidationUtil *StringValidationUtil = StringValidationUtil_GetInstance(); _ = stringValidationUtil
         if stringValidationUtil.IsEmpty(pathString) {
             stringBuffer.Delete(0, stringBuffer.Length())
@@ -86,11 +93,19 @@ func (this *Globals) Init(classLoader *ClassLoader, pathString string) {
             stringBuffer.Append(CommonSeps_GetInstance().EQUALS)
             stringBuffer.Append(CommonSeps_GetInstance().SPACE)
             stringBuffer.Append(URLGLOBALS_GetWebappPath())
-            this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, commonStrings.INIT)
+            this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, commonStrings.INIT)
         }
         stringBuffer.Delete(0, stringBuffer.Length())
         stringBuffer.Append("Webapp Path Set To: ")
         stringBuffer.Append(URLGLOBALS_GetWebappPath())
-        this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, commonStrings.INIT)
+        this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, commonStrings.INIT)
 }
 
+
+var Globals_classInit JavaClassInit
+func Globals_EnsureInitialized() {
+Globals_classInit.Ensure(func() {
+Globals_Instance = NewGlobals()
+})
+}
+func Globals_Instance_Access() **Globals { Globals_EnsureInitialized(); return &Globals_Instance }

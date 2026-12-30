@@ -49,8 +49,11 @@ type AbFileLocalInputStream struct {
 
 
 func NewAbFileLocalInputStream(file *AbFile) *AbFileLocalInputStream {
-    this := &AbFileLocalInputStream{}
-        this.AbFileInputStream = *NewAbFileInputStream(AbFileNativeUtil_Get(file).GetPath())
+javaObject := new(AbFileLocalInputStream)
+ return JavaInit_NewAbFileLocalInputStream(javaObject, javaObject, file) }
+func JavaInit_NewAbFileLocalInputStream(this *AbFileLocalInputStream, javaSelf any, file *AbFile) *AbFileLocalInputStream {
+    
+        JavaInit_NewAbFileInputStream(&this.AbFileInputStream, javaSelf, AbFileNativeUtil_Get(file).GetPath())
     return this
 }
 

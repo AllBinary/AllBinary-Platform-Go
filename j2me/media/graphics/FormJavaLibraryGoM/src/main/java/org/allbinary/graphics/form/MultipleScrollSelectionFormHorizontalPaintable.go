@@ -54,8 +54,11 @@ func (this *MultipleScrollSelectionFormHorizontalPaintable) initFields() {
 
 
 func NewMultipleScrollSelectionFormHorizontalPaintable(multipleScrollSelectionForm *MultipleScrollSelectionHorizontalForm) *MultipleScrollSelectionFormHorizontalPaintable {
-    this := &MultipleScrollSelectionFormHorizontalPaintable{}
-    this.ItemIndexPaintable = *NewItemIndexPaintable()
+javaObject := new(MultipleScrollSelectionFormHorizontalPaintable)
+ return JavaInit_NewMultipleScrollSelectionFormHorizontalPaintable(javaObject, javaObject, multipleScrollSelectionForm) }
+func JavaInit_NewMultipleScrollSelectionFormHorizontalPaintable(this *MultipleScrollSelectionFormHorizontalPaintable, javaSelf any, multipleScrollSelectionForm *MultipleScrollSelectionHorizontalForm) *MultipleScrollSelectionFormHorizontalPaintable {
+    
+    JavaInit_NewItemIndexPaintable(&this.ItemIndexPaintable, javaSelf)
     this.initFields()
         this.MultipleScrollSelectionForm = multipleScrollSelectionForm
     return this
@@ -64,6 +67,10 @@ func NewMultipleScrollSelectionFormHorizontalPaintable(multipleScrollSelectionFo
 
 // throws Exception
 func (this *MultipleScrollSelectionFormHorizontalPaintable) Paint(graphics IGraphics, index int, item IABCustomItem, dx int, dy int) int {
+graphics = JavaDesktopDynamic(graphics)
+
+item = JavaDesktopDynamic(item)
+
         return this.MultipleScrollSelectionForm.PaintHorizontal(graphics, index, item, dx, dy)
 }
 

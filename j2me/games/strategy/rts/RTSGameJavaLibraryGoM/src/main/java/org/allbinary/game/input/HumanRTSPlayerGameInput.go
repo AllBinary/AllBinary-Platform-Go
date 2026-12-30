@@ -14,7 +14,8 @@
  */
 // Generated Code Do Not Modify
 
-package allbinary
+package ag
+// GoLazyPackageConverter: moved to the ag Go package (uses ag classes)
 
 import (
     "errors"
@@ -28,6 +29,7 @@ import (
     "strings"
     "time"
     "unicode"
+    . "org/allbinary"
 )
 
 var _ = errors.New
@@ -41,6 +43,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
+var _ = Java_Equals
 
 type HumanRTSPlayerGameInput struct {
     RTSPlayerGameInput
@@ -50,7 +53,7 @@ type HumanRTSPlayerGameInput struct {
     TouchMotionGestureFactory *TouchMotionGestureFactory
     PRESSED *MotionGestureInput
     RELEASED *MotionGestureInput
-    TouchButtonsBuilderFactory *TouchButtonsBuilderFactory
+    TouchButtonsBuilderFactory ITouchButtonsBuilderFactory
     NotYoursGameNotificationEvent *GameNotificationEvent
     SelectedRtsLayer ICollidableDestroyableDamageableLayer
     StartPoint IGPoint
@@ -87,9 +90,36 @@ func (this *HumanRTSPlayerGameInput) initFields() {
 }
 
 
-func NewHumanRTSPlayerGameInput(gameCanvas IAllBinaryGameCanvas, inputList IBasicArrayList, playerInputId int, towerInfoPaintable *RTSLayerInfoPaintable, rtsPlayerLayerInterface RTSPlayerLayerInterface, layerPositionFinderInterface LayerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface SelectRTSLayerVisitorFactoryInterface, touchButtonsBuilderFactory *TouchButtonsBuilderFactory) *HumanRTSPlayerGameInput {
-    this := &HumanRTSPlayerGameInput{}
-        this.RTSPlayerGameInput = *NewRTSPlayerGameInput(gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface, layerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface)
+func NewHumanRTSPlayerGameInput(gameCanvas IAllBinaryGameCanvas, inputList IBasicArrayList, playerInputId int, towerInfoPaintable *RTSLayerInfoPaintable, rtsPlayerLayerInterface RTSPlayerLayerInterface, layerPositionFinderInterface LayerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface SelectRTSLayerVisitorFactoryInterface, touchButtonsBuilderFactory ITouchButtonsBuilderFactory) *HumanRTSPlayerGameInput {
+rtsPlayerLayerInterface = JavaDesktopDynamic(rtsPlayerLayerInterface)
+
+layerPositionFinderInterface = JavaDesktopDynamic(layerPositionFinderInterface)
+
+selectRTSLayerVisitorFactoryInterface = JavaDesktopDynamic(selectRTSLayerVisitorFactoryInterface)
+
+gameCanvas = JavaDesktopDynamic(gameCanvas)
+
+inputList = JavaDesktopDynamic(inputList)
+
+touchButtonsBuilderFactory = JavaDesktopDynamic(touchButtonsBuilderFactory)
+
+javaObject := new(HumanRTSPlayerGameInput)
+ return JavaInit_NewHumanRTSPlayerGameInput(javaObject, javaObject, gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface, layerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface, touchButtonsBuilderFactory) }
+func JavaInit_NewHumanRTSPlayerGameInput(this *HumanRTSPlayerGameInput, javaSelf any, gameCanvas IAllBinaryGameCanvas, inputList IBasicArrayList, playerInputId int, towerInfoPaintable *RTSLayerInfoPaintable, rtsPlayerLayerInterface RTSPlayerLayerInterface, layerPositionFinderInterface LayerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface SelectRTSLayerVisitorFactoryInterface, touchButtonsBuilderFactory ITouchButtonsBuilderFactory) *HumanRTSPlayerGameInput {
+rtsPlayerLayerInterface = JavaDesktopDynamic(rtsPlayerLayerInterface)
+
+layerPositionFinderInterface = JavaDesktopDynamic(layerPositionFinderInterface)
+
+selectRTSLayerVisitorFactoryInterface = JavaDesktopDynamic(selectRTSLayerVisitorFactoryInterface)
+
+gameCanvas = JavaDesktopDynamic(gameCanvas)
+
+inputList = JavaDesktopDynamic(inputList)
+
+touchButtonsBuilderFactory = JavaDesktopDynamic(touchButtonsBuilderFactory)
+
+    
+        JavaInit_NewRTSPlayerGameInput(&this.RTSPlayerGameInput, javaSelf, gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface, layerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface)
         this.initFields()
         this.TouchButtonsBuilderFactory = touchButtonsBuilderFactory
         var basicColorFactory *BasicColorFactory = BasicColorFactory_GetInstance(); _ = basicColorFactory
@@ -101,6 +131,8 @@ func NewHumanRTSPlayerGameInput(gameCanvas IAllBinaryGameCanvas, inputList IBasi
 
 // throws Exception
 func (this *HumanRTSPlayerGameInput) SetAllBinaryGameLayerManager(allBinaryGameLayerManager IAllBinaryGameLayerManager) {
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
         var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(allBinaryGameLayerManager); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
         var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
         this.NotYoursGameNotificationEvent.SetBasicColorP(geographicMapInterface.GetForegroundBasicColor())
@@ -109,6 +141,8 @@ func (this *HumanRTSPlayerGameInput) SetAllBinaryGameLayerManager(allBinaryGameL
 
 // throws Exception
 func (this *HumanRTSPlayerGameInput) ProcessDraggingMotionInput(layerManager IAllBinaryLayerManager) bool {
+layerManager = JavaDesktopDynamic(layerManager)
+
         var motionGestureEvent *MotionGestureEvent = func() *MotionGestureEvent { value := any(this.GetMotionGestureInputList().Get(this.GetMotionGestureInputList().Size() - 1)); if value == nil { var zero *MotionGestureEvent; return zero }; return value.(*MotionGestureEvent) }(); _ = motionGestureEvent
         var motionGestureInput *MotionGestureInput = motionGestureEvent.GetMotionGesture(); _ = motionGestureInput
         var rtsFormInput IRTSFormInput = this.GetSelectedRtsFormInput(); _ = rtsFormInput
@@ -162,7 +196,7 @@ func (this *HumanRTSPlayerGameInput) MakeSelection() {
         stringBuffer.Appendint(rectX2)
         stringBuffer.Append(this.SPACE)
         stringBuffer.Appendint(rectY2)
-        this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, this.METHOD)
+        this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, this.METHOD)
         var rtsLayer IRTSLayer; _ = rtsLayer
         for index := int(rtsLayerList.Size() - 1); index >= 0; index-- {
             rtsLayer = func() IRTSLayer { value := any(rtsLayerList.Get(index)); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }()
@@ -175,9 +209,9 @@ func (this *HumanRTSPlayerGameInput) MakeSelection() {
             stringBuffer.Appendint((viewPosition.GetX() + rtsLayer.GetHalfWidth()))
             stringBuffer.Append(this.SPACE)
             stringBuffer.Appendint((viewPosition.GetY() + rtsLayer.GetHalfHeight()))
-            this.LogUtil.PutF(fmt.Sprint(stringBuffer), this, this.METHOD)
+            this.LogUtil.PutF(JavaDesktopString(stringBuffer), this, this.METHOD)
             if this.RectangleCollisionUtil.IsInside(rectX1, rectY1, rectX2, rectY2, viewPosition.GetX() + rtsLayer.GetHalfWidth(), viewPosition.GetY() + rtsLayer.GetHalfHeight()) {
-                this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.ADDING).Append(rtsLayer.GetName())), this, this.METHOD)
+                this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.ADDING).Append(rtsLayer.GetName())), this, this.METHOD)
                 rtsLayer.Select()
                 this.GetSelectedBuildingPlayerGameInput().AddSelectedRTSLayer(rtsLayer)
             }
@@ -196,6 +230,8 @@ func (this *HumanRTSPlayerGameInput) MakeSelection() {
 
 // throws Exception
 func (this *HumanRTSPlayerGameInput) ProcessSelectionBoxMotionInput(layerManager IAllBinaryLayerManager) {
+layerManager = JavaDesktopDynamic(layerManager)
+
         for index := int(this.GetMotionGestureInputList().Size() - 1); index >= 0; index-- {
             var motionGestureEvent *MotionGestureEvent = func() *MotionGestureEvent { value := any(this.GetMotionGestureInputList().Get(index)); if value == nil { var zero *MotionGestureEvent; return zero }; return value.(*MotionGestureEvent) }(); _ = motionGestureEvent
             var motionGestureInput *MotionGestureInput = motionGestureEvent.GetMotionGesture(); _ = motionGestureInput
@@ -217,6 +253,8 @@ func (this *HumanRTSPlayerGameInput) ProcessSelectionBoxMotionInput(layerManager
 
 // throws Exception
 func (this *HumanRTSPlayerGameInput) ProcessMotionInput(layerManager IAllBinaryLayerManager) {
+layerManager = JavaDesktopDynamic(layerManager)
+
         if this.GetMotionGestureInputList().Size() > 0 {
             var endDrag bool = this.ProcessDraggingMotionInput(layerManager); _ = endDrag
             if !this.IsDragging {
@@ -231,14 +269,18 @@ func (this *HumanRTSPlayerGameInput) ProcessMotionInput(layerManager IAllBinaryL
 
 
 func (this *HumanRTSPlayerGameInput) SetSelectedRtsFormInput(selectedRtsFormInput IRTSFormInput) {
+selectedRtsFormInput = JavaDesktopDynamic(selectedRtsFormInput)
+
         var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(CommonLabels_GetInstance().START).Append(StringUtil_GetInstance().ToString(selectedRtsFormInput))), this, "setSelectedRtsFormInput")
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(CommonLabels_GetInstance().START).Append(StringUtil_GetInstance().ToString(selectedRtsFormInput))), this, "setSelectedRtsFormInput")
         this.RTSPlayerGameInput.SetSelectedRtsFormInput(selectedRtsFormInput)
         this.SetSelectedRtsLayer(CollidableDestroyableDamageableLayer_GetNullInstance())
 }
 
 
 func (this *HumanRTSPlayerGameInput) UpdateFormForLayer(rtsLayer IRTSLayer) {
+rtsLayer = JavaDesktopDynamic(rtsLayer)
+
         var scrollSelectionForm IScrollSelectionForm = rtsLayer.GetScrollSelectionForm(); _ = scrollSelectionForm
         if scrollSelectionForm != ScrollSelectionForm_GetNullScrollSelectionForm() && this.GetRtsPlayerLayerInterface().GetGroupInterface()[0] == rtsLayer.GetGroupInterface()[0] {
             this.UpdateForm(scrollSelectionForm, rtsLayer.GetRTSFormInput())
@@ -253,6 +295,10 @@ func (this *HumanRTSPlayerGameInput) UpdateFormForLayer(rtsLayer IRTSLayer) {
 
 
 func (this *HumanRTSPlayerGameInput) UpdateForm(scrollSelectionForm IScrollSelectionForm, rtfFormInput IRTSFormInput) {
+scrollSelectionForm = JavaDesktopDynamic(scrollSelectionForm)
+
+rtfFormInput = JavaDesktopDynamic(rtfFormInput)
+
         this.GetRtsPlayerLayerInterface().SetCurrentScrollSelectionForm(scrollSelectionForm)
         this.SetSelectedRtsFormInput(rtfFormInput)
 }
@@ -260,6 +306,10 @@ func (this *HumanRTSPlayerGameInput) UpdateForm(scrollSelectionForm IScrollSelec
 
 // throws Exception
 func (this *HumanRTSPlayerGameInput) SetSelectedRTSLayer(rtSLayer ICollidableDestroyableDamageableLayer, geographicMapCellPosition IGeographicMapCellPosition) {
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
+rtSLayer = JavaDesktopDynamic(rtSLayer)
+
         if rtSLayer != CollidableDestroyableDamageableLayer_GetNullInstance() && this.GetRtsPlayerLayerInterface().GetGroupInterface()[0] != rtSLayer.GetGroupInterface()[0] {
             this.GetRtsPlayerLayerInterface().Add(ErrorSound_GetInstance())
             GameNotificationEventHandler_GetInstance().FireEvent(this.NotYoursGameNotificationEvent)
@@ -323,6 +373,8 @@ func (this *HumanRTSPlayerGameInput) UpdatePaintable() {
 
 
 func (this *HumanRTSPlayerGameInput) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.RTSPlayerGameInput.Paint(graphics)
         if this.StartPoint != PointFactory_GetInstance().ZERO_ZERO && this.EndPoint != PointFactory_GetInstance().ZERO_ZERO {
             graphics.SetColor(BasicColorFactory_GetInstance().RED.IntValue())
@@ -358,6 +410,7 @@ func (this *HumanRTSPlayerGameInput) GetSelectedRtsLayer() ICollidableDestroyabl
 
 
 func (this *HumanRTSPlayerGameInput) SetSelectedRtsLayer(selectedRtsLayer ICollidableDestroyableDamageableLayer) {
+selectedRtsLayer = JavaDesktopDynamic(selectedRtsLayer)
+
         this.SelectedRtsLayer = selectedRtsLayer
 }
-

@@ -52,7 +52,7 @@ type SmallLongFactory struct {
     LastNegativeMin int
 }
 
-var SmallLongFactory_Instance *SmallLongFactory = NewSmallLongFactory()
+var SmallLongFactory_Instance *SmallLongFactory 
 
 func (this *SmallLongFactory) initFields() {
     this.NEGATIVE_MAX = 500
@@ -66,7 +66,9 @@ func (this *SmallLongFactory) initFields() {
 
 
 func SmallLongFactory_GetInstance() *SmallLongFactory {
-        return SmallLongFactory_Instance
+SmallLongFactory_EnsureInitialized()
+
+        return (*SmallLongFactory_Instance_Access())
 }
 
 
@@ -104,7 +106,12 @@ func (this *SmallLongFactory) Init() {
 
 
 func NewSmallLongFactory() *SmallLongFactory {
-    this := &SmallLongFactory{}
+javaObject := new(SmallLongFactory)
+ return JavaInit_NewSmallLongFactory(javaObject, javaObject) }
+func JavaInit_NewSmallLongFactory(this *SmallLongFactory, javaSelf any) *SmallLongFactory {
+SmallLongFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -121,8 +128,16 @@ func (this *SmallLongFactory) GetInstanceNoThrow(index int64) int64 {
 func (this *SmallLongFactory) GetString(index int) string {
         var i int = index + this.NEGATIVE_MAX; _ = i
         if this.STRING_ARRAY[i] == "" {
-            this.STRING_ARRAY[i] = fmt.Sprint(this.INTEGER_ARRAY[i])
+            this.STRING_ARRAY[i] = JavaDesktopString(this.INTEGER_ARRAY[i])
         }
         return this.STRING_ARRAY[i]
 }
 
+
+var SmallLongFactory_classInit JavaClassInit
+func SmallLongFactory_EnsureInitialized() {
+SmallLongFactory_classInit.Ensure(func() {
+SmallLongFactory_Instance = NewSmallLongFactory()
+})
+}
+func SmallLongFactory_Instance_Access() **SmallLongFactory { SmallLongFactory_EnsureInitialized(); return &SmallLongFactory_Instance }

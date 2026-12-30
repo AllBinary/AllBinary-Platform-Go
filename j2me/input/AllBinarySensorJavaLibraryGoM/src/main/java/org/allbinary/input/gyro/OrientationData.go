@@ -47,7 +47,7 @@ type OrientationData struct {
     ORIENTATION_TYPE string
 }
 
-var OrientationData_SINGLETON *OrientationData = NewOrientationData()
+var OrientationData_SINGLETON *OrientationData 
 
 func (this *OrientationData) initFields() {
     this.ORIENTATION_SENSOR_INPUT = "Orientation Sensor Input"
@@ -56,13 +56,28 @@ func (this *OrientationData) initFields() {
 
 
 func NewOrientationData() *OrientationData {
-    this := &OrientationData{}
+javaObject := new(OrientationData)
+ return JavaInit_NewOrientationData(javaObject, javaObject) }
+func JavaInit_NewOrientationData(this *OrientationData, javaSelf any) *OrientationData {
+OrientationData_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func OrientationData_GetInstance() *OrientationData {
-        return OrientationData_SINGLETON
+OrientationData_EnsureInitialized()
+
+        return (*OrientationData_SINGLETON_Access())
 }
 
+
+var OrientationData_classInit JavaClassInit
+func OrientationData_EnsureInitialized() {
+OrientationData_classInit.Ensure(func() {
+OrientationData_SINGLETON = NewOrientationData()
+})
+}
+func OrientationData_SINGLETON_Access() **OrientationData { OrientationData_EnsureInitialized(); return &OrientationData_SINGLETON }

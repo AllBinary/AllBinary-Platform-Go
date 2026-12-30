@@ -47,7 +47,10 @@ type ForcedLogUtil struct {
 
 
 func NewForcedLogUtil() *ForcedLogUtil {
-    this := &ForcedLogUtil{}
+javaObject := new(ForcedLogUtil)
+ return JavaInit_NewForcedLogUtil(javaObject, javaObject) }
+func JavaInit_NewForcedLogUtil(this *ForcedLogUtil, javaSelf any) *ForcedLogUtil {
+    
     return this
 }
 
@@ -61,7 +64,7 @@ func ForcedLogUtil_Log(message string, anyType any) {
             PreLogUtil_PutOE(CommonStrings_GetInstance().EXCEPTION, anyType, "log", e)
                 }
             }()
-            panic(errors.New(fmt.Sprint(message)))
+            panic(errors.New(JavaDesktopString(message)))
             return
         }(); tryControl1 == 1 {
             return

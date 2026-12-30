@@ -49,7 +49,7 @@ type TouchFeatureFactory struct {
     HIDE_SCREEN_BUTTONS *TouchFeature
 }
 
-var TouchFeatureFactory_Instance *TouchFeatureFactory = NewTouchFeatureFactory()
+var TouchFeatureFactory_Instance *TouchFeatureFactory 
 
 func (this *TouchFeatureFactory) initFields() {
     this.TOUCH_ENABLED = NewTouchFeature("Touch Enabled")
@@ -60,13 +60,28 @@ func (this *TouchFeatureFactory) initFields() {
 
 
 func TouchFeatureFactory_GetInstance() *TouchFeatureFactory {
-        return TouchFeatureFactory_Instance
+TouchFeatureFactory_EnsureInitialized()
+
+        return (*TouchFeatureFactory_Instance_Access())
 }
 
 
 func NewTouchFeatureFactory() *TouchFeatureFactory {
-    this := &TouchFeatureFactory{}
+javaObject := new(TouchFeatureFactory)
+ return JavaInit_NewTouchFeatureFactory(javaObject, javaObject) }
+func JavaInit_NewTouchFeatureFactory(this *TouchFeatureFactory, javaSelf any) *TouchFeatureFactory {
+TouchFeatureFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
+
+var TouchFeatureFactory_classInit JavaClassInit
+func TouchFeatureFactory_EnsureInitialized() {
+TouchFeatureFactory_classInit.Ensure(func() {
+TouchFeatureFactory_Instance = NewTouchFeatureFactory()
+})
+}
+func TouchFeatureFactory_Instance_Access() **TouchFeatureFactory { TouchFeatureFactory_EnsureInitialized(); return &TouchFeatureFactory_Instance }

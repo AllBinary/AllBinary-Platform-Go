@@ -46,16 +46,30 @@ type NullDropCellPositionGenerator struct {
     BaseDropCellPositionGenerator
 }
 
-var NullDropCellPositionGenerator_Instance *NullDropCellPositionGenerator = NewNullDropCellPositionGenerator()
+var NullDropCellPositionGenerator_Instance *NullDropCellPositionGenerator 
 
 func NewNullDropCellPositionGenerator() *NullDropCellPositionGenerator {
-    this := &NullDropCellPositionGenerator{}
-    this.BaseDropCellPositionGenerator = *NewBaseDropCellPositionGenerator()
+javaObject := new(NullDropCellPositionGenerator)
+ return JavaInit_NewNullDropCellPositionGenerator(javaObject, javaObject) }
+func JavaInit_NewNullDropCellPositionGenerator(this *NullDropCellPositionGenerator, javaSelf any) *NullDropCellPositionGenerator {
+NullDropCellPositionGenerator_EnsureInitialized()
+
+    
+    JavaInit_NewBaseDropCellPositionGenerator(&this.BaseDropCellPositionGenerator, javaSelf)
     return this
 }
 
 
 func NullDropCellPositionGenerator_GetInstance() *NullDropCellPositionGenerator {
-        return NullDropCellPositionGenerator_Instance
+NullDropCellPositionGenerator_EnsureInitialized()
+
+        return (*NullDropCellPositionGenerator_Instance_Access())
 }
 
+var NullDropCellPositionGenerator_classInit JavaClassInit
+func NullDropCellPositionGenerator_EnsureInitialized() {
+NullDropCellPositionGenerator_classInit.Ensure(func() {
+NullDropCellPositionGenerator_Instance = NewNullDropCellPositionGenerator()
+})
+}
+func NullDropCellPositionGenerator_Instance_Access() **NullDropCellPositionGenerator { NullDropCellPositionGenerator_EnsureInitialized(); return &NullDropCellPositionGenerator_Instance }

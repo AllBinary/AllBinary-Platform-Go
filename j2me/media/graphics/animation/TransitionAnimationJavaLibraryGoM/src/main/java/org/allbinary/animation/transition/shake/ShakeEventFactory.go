@@ -49,7 +49,7 @@ type ShakeEventFactory struct {
     LARGE *ShakeEvent
 }
 
-var ShakeEventFactory_Instance *ShakeEventFactory = NewShakeEventFactory()
+var ShakeEventFactory_Instance *ShakeEventFactory 
 
 func (this *ShakeEventFactory) initFields() {
     this.MICRO = NewShakeEvent()
@@ -59,17 +59,31 @@ func (this *ShakeEventFactory) initFields() {
 }
 
 func NewShakeEventFactory() *ShakeEventFactory {
-    this := &ShakeEventFactory{}
+javaObject := new(ShakeEventFactory)
+ return JavaInit_NewShakeEventFactory(javaObject, javaObject) }
+func JavaInit_NewShakeEventFactory(this *ShakeEventFactory, javaSelf any) *ShakeEventFactory {
+ShakeEventFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func ShakeEventFactory_GetInstance() *ShakeEventFactory {
-        return ShakeEventFactory_Instance
+ShakeEventFactory_EnsureInitialized()
+
+        return (*ShakeEventFactory_Instance_Access())
 }
 
 
 func (this *ShakeEventFactory) Init() {
 }
 
+var ShakeEventFactory_classInit JavaClassInit
+func ShakeEventFactory_EnsureInitialized() {
+ShakeEventFactory_classInit.Ensure(func() {
+ShakeEventFactory_Instance = NewShakeEventFactory()
+})
+}
+func ShakeEventFactory_Instance_Access() **ShakeEventFactory { ShakeEventFactory_EnsureInitialized(); return &ShakeEventFactory_Instance }

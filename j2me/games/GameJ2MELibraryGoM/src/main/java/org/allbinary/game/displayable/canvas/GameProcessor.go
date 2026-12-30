@@ -54,8 +54,15 @@ func (this *GameProcessor) initFields() {
 
 
 func NewGameProcessor(gameCanvas IAllBinaryGameCanvas) *GameProcessor {
-    this := &GameProcessor{}
-    this.Processor = *NewProcessor()
+gameCanvas = JavaDesktopDynamic(gameCanvas)
+
+javaObject := new(GameProcessor)
+ return JavaInit_NewGameProcessor(javaObject, javaObject, gameCanvas) }
+func JavaInit_NewGameProcessor(this *GameProcessor, javaSelf any, gameCanvas IAllBinaryGameCanvas) *GameProcessor {
+gameCanvas = JavaDesktopDynamic(gameCanvas)
+
+    
+    JavaInit_NewProcessor(&this.Processor, javaSelf)
     this.initFields()
         this.GameCanvas = gameCanvas
     return this
@@ -66,4 +73,3 @@ func NewGameProcessor(gameCanvas IAllBinaryGameCanvas) *GameProcessor {
 func (this *GameProcessor) Process() {
         this.GameCanvas.ProcessPlayingGame()
 }
-

@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type TrueTypeFontUtilBase struct {
+javaDesktopSelf any
+
     ShortPattern string
     PatternAsBytes []int8
     Pattern string
@@ -95,7 +97,12 @@ func (this *TrueTypeFontUtilBase) initFields() {
 
 
 func NewTrueTypeFontUtilBase(scale int) *TrueTypeFontUtilBase {
-    this := &TrueTypeFontUtilBase{}
+javaObject := new(TrueTypeFontUtilBase)
+ return JavaInit_NewTrueTypeFontUtilBase(javaObject, javaObject, scale) }
+func JavaInit_NewTrueTypeFontUtilBase(this *TrueTypeFontUtilBase, javaSelf any, scale int) *TrueTypeFontUtilBase {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         var shortPattern string = StringUtil_GetInstance().EMPTY_STRING; _ = shortPattern
         if AvianUtil_IsAvian() {
@@ -111,7 +118,7 @@ func NewTrueTypeFontUtilBase(scale int) *TrueTypeFontUtilBase {
         this.FontSize = (20 + 6) * this.Scale
         this.BaseCharWidth = this.FontSize + (6 * this.Scale)
         this.CellSize = this.FontSize + (6 * this.Scale)
-        this.TextureSize = this.GetAsTextureSize(this.CELLS_PER_ROW * this.CellSize)
+        this.TextureSize = JavaDesktopDynamic[ITrueTypeFontUtilBase](this).GetAsTextureSize(this.CELLS_PER_ROW * this.CellSize)
         this.ActualCellsPerRow = this.TextureSize / this.CellSize
     return this
 }
@@ -153,3 +160,6 @@ func (this *TrueTypeFontUtilBase) GetYOffset() int {
         return ((this.Scale - 1) * this.CellSize)
 }
 
+
+func (this *TrueTypeFontUtilBase) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *TrueTypeFontUtilBase) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

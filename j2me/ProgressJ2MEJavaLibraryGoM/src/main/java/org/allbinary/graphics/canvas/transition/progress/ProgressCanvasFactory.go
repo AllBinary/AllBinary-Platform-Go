@@ -45,23 +45,40 @@ var _ = unicode.IsDigit
 type ProgressCanvasFactory struct {
 }
 
-var ProgressCanvasFactory_PROGRESS_FORM_SCREEN any = NullUtil_GetInstance().NULL_OBJECT
+var ProgressCanvasFactory_PROGRESS_FORM_SCREEN any 
 
 func NewProgressCanvasFactory() *ProgressCanvasFactory {
-    this := &ProgressCanvasFactory{}
+javaObject := new(ProgressCanvasFactory)
+ return JavaInit_NewProgressCanvasFactory(javaObject, javaObject) }
+func JavaInit_NewProgressCanvasFactory(this *ProgressCanvasFactory, javaSelf any) *ProgressCanvasFactory {
+ProgressCanvasFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func ProgressCanvasFactory_GetInstance() IProgressCanvas {
-        if ProgressCanvasFactory_PROGRESS_FORM_SCREEN == NullUtil_GetInstance().NULL_OBJECT {
-            ProgressCanvasFactory_PROGRESS_FORM_SCREEN = NewProgressCanvas(StringUtil_GetInstance().EMPTY_STRING, BasicColorFactory_GetInstance().BLACK, BasicColorFactory_GetInstance().WHITE)
+ProgressCanvasFactory_EnsureInitialized()
+
+        if (*ProgressCanvasFactory_PROGRESS_FORM_SCREEN_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*ProgressCanvasFactory_PROGRESS_FORM_SCREEN_Access()) = NewProgressCanvas(StringUtil_GetInstance().EMPTY_STRING, BasicColorFactory_GetInstance().BLACK, BasicColorFactory_GetInstance().WHITE)
         }
-        return func() IProgressCanvas { value := any(ProgressCanvasFactory_PROGRESS_FORM_SCREEN); if value == nil { var zero IProgressCanvas; return zero }; return value.(IProgressCanvas) }()
+        return func() IProgressCanvas { value := any((*ProgressCanvasFactory_PROGRESS_FORM_SCREEN_Access())); if value == nil { var zero IProgressCanvas; return zero }; return value.(IProgressCanvas) }()
 }
 
 
 func ProgressCanvasFactory_GetLazyInstance() PaintableInterface {
+ProgressCanvasFactory_EnsureInitialized()
+
         return NullPaintable_GetInstance()
 }
 
+
+var ProgressCanvasFactory_classInit JavaClassInit
+func ProgressCanvasFactory_EnsureInitialized() {
+ProgressCanvasFactory_classInit.Ensure(func() {
+ProgressCanvasFactory_PROGRESS_FORM_SCREEN = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func ProgressCanvasFactory_PROGRESS_FORM_SCREEN_Access() *any { ProgressCanvasFactory_EnsureInitialized(); return &ProgressCanvasFactory_PROGRESS_FORM_SCREEN }

@@ -45,10 +45,22 @@ var _ = unicode.IsDigit
 type SpecialGameInputFactory struct {
 }
 
-var SpecialGameInputFactory_NO_SPECIAL_GAME_INPUT ISpecialGameInput = NewSpecialGameInput()
+var SpecialGameInputFactory_NO_SPECIAL_GAME_INPUT ISpecialGameInput 
 
 func NewSpecialGameInputFactory() *SpecialGameInputFactory {
-    this := &SpecialGameInputFactory{}
+javaObject := new(SpecialGameInputFactory)
+ return JavaInit_NewSpecialGameInputFactory(javaObject, javaObject) }
+func JavaInit_NewSpecialGameInputFactory(this *SpecialGameInputFactory, javaSelf any) *SpecialGameInputFactory {
+SpecialGameInputFactory_EnsureInitialized()
+
+    
     return this
 }
 
+var SpecialGameInputFactory_classInit JavaClassInit
+func SpecialGameInputFactory_EnsureInitialized() {
+SpecialGameInputFactory_classInit.Ensure(func() {
+SpecialGameInputFactory_NO_SPECIAL_GAME_INPUT = NewSpecialGameInput()
+})
+}
+func SpecialGameInputFactory_NO_SPECIAL_GAME_INPUT_Access() *ISpecialGameInput { SpecialGameInputFactory_EnsureInitialized(); return &SpecialGameInputFactory_NO_SPECIAL_GAME_INPUT }

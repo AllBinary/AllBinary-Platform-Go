@@ -45,21 +45,37 @@ var _ = unicode.IsDigit
 type GyroSensorFactory struct {
 }
 
-var GyroSensorFactory_AllBinaryGyroSensor IAllBinaryOrientationSensor = AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSOR
+var GyroSensorFactory_AllBinaryGyroSensor IAllBinaryOrientationSensor 
 
 func NewGyroSensorFactory() *GyroSensorFactory {
-    this := &GyroSensorFactory{}
+javaObject := new(GyroSensorFactory)
+ return JavaInit_NewGyroSensorFactory(javaObject, javaObject) }
+func JavaInit_NewGyroSensorFactory(this *GyroSensorFactory, javaSelf any) *GyroSensorFactory {
+GyroSensorFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 // throws Exception
 func GyroSensorFactory_Init() {
-        GyroSensorFactory_AllBinaryGyroSensor = NewNoGyroSensor()
+GyroSensorFactory_EnsureInitialized()
+
+        (*GyroSensorFactory_AllBinaryGyroSensor_Access()) = NewNoGyroSensor()
 }
 
 
 func GyroSensorFactory_GetInstance() IAllBinaryOrientationSensor {
-        return GyroSensorFactory_AllBinaryGyroSensor
+GyroSensorFactory_EnsureInitialized()
+
+        return (*GyroSensorFactory_AllBinaryGyroSensor_Access())
 }
 
+var GyroSensorFactory_classInit JavaClassInit
+func GyroSensorFactory_EnsureInitialized() {
+GyroSensorFactory_classInit.Ensure(func() {
+GyroSensorFactory_AllBinaryGyroSensor = (*AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSOR_Access())
+})
+}
+func GyroSensorFactory_AllBinaryGyroSensor_Access() *IAllBinaryOrientationSensor { GyroSensorFactory_EnsureInitialized(); return &GyroSensorFactory_AllBinaryGyroSensor }

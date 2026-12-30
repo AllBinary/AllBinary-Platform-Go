@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type AllBinaryMidlet struct {
+javaDesktopSelf any
+
     MIDlet
     LogUtil *LogUtil
     CommonStrings *CommonStrings
@@ -79,7 +81,7 @@ func (this *AllBinaryMidlet) AllBinaryMidlet_() *AllBinaryMidlet {
     return this
 }
 
-var AllBinaryMidlet_NULL_ALLBINARY_MIDLET any = NullUtil_GetInstance().NULL_OBJECT
+var AllBinaryMidlet_NULL_ALLBINARY_MIDLET any 
 
 func (this *AllBinaryMidlet) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -94,16 +96,25 @@ func (this *AllBinaryMidlet) initFields() {
 
 
 func AllBinaryMidlet_GetNullInstance() IAllBinaryMidlet {
-        if AllBinaryMidlet_NULL_ALLBINARY_MIDLET == NullUtil_GetInstance().NULL_OBJECT {
-            AllBinaryMidlet_NULL_ALLBINARY_MIDLET = NewAllBinaryMidlet()
+AllBinaryMidlet_EnsureInitialized()
+
+        if (*AllBinaryMidlet_NULL_ALLBINARY_MIDLET_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*AllBinaryMidlet_NULL_ALLBINARY_MIDLET_Access()) = NewAllBinaryMidlet()
         }
-        return func() IAllBinaryMidlet { value := any(AllBinaryMidlet_NULL_ALLBINARY_MIDLET); if value == nil { var zero IAllBinaryMidlet; return zero }; return value.(IAllBinaryMidlet) }()
+        return func() IAllBinaryMidlet { value := any((*AllBinaryMidlet_NULL_ALLBINARY_MIDLET_Access())); if value == nil { var zero IAllBinaryMidlet; return zero }; return value.(IAllBinaryMidlet) }()
 }
 
 
 func NewAllBinaryMidlet() *AllBinaryMidlet {
-    this := &AllBinaryMidlet{}
-    this.MIDlet = *NewMIDlet()
+javaObject := new(AllBinaryMidlet)
+ return JavaInit_NewAllBinaryMidlet(javaObject, javaObject) }
+func JavaInit_NewAllBinaryMidlet(this *AllBinaryMidlet, javaSelf any) *AllBinaryMidlet {
+this.javaDesktopSelf = javaSelf
+
+AllBinaryMidlet_EnsureInitialized()
+
+    
+    JavaInit_NewMIDlet(&this.MIDlet, javaSelf)
     this.initFields()
         this.LogUtil.PutF(this.CommonStrings.CONSTRUCTOR, this, "AllBinaryMidlet::AllBinaryMidlet")
     return this
@@ -111,10 +122,15 @@ func NewAllBinaryMidlet() *AllBinaryMidlet {
 
 
 func (this *AllBinaryMidlet) SetDisplay(newDisplay IDisplayable) {
+newDisplay = JavaDesktopDynamic(newDisplay)
+
         var title string = StringUtil_GetInstance().EMPTY_STRING; _ = title
-        if newDisplay != NullCanvas_NULL_CANVAS {
+        if newDisplay != (*NullCanvas_NULL_CANVAS_Access()) {
             title = newDisplay.GetTitle()
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.SETTING_).Append(title).Append(this._DISPLAY_).Append(StringUtil_GetInstance().ToString(newDisplay))), this, this.SET_DISPLAY)
+            if title == "" {
+                title = StringUtil_GetInstance().EMPTY_STRING
+            }
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.SETTING_).Append(title).Append(this._DISPLAY_).Append(StringUtil_GetInstance().ToString(newDisplay))), this, this.SET_DISPLAY)
         }
         var display *Display = this.GetDisplay(); _ = display
         display.SetCurrent(newDisplay)
@@ -178,14 +194,14 @@ func (this *AllBinaryMidlet) DestroyApp(unconditional bool) {
 
 // throws Exception
 func (this *AllBinaryMidlet) SetStartStateHashtable(hashtable *ABHashtable[any, any]) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(CommonLabels_GetInstance().START_LABEL).Append(StringUtil_GetInstance().ToString(hashtable))), this, "setStartStateHashtable")
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(CommonLabels_GetInstance().START_LABEL).Append(StringUtil_GetInstance().ToString(hashtable))), this, "setStartStateHashtable")
         this.Hashtable = hashtable
 }
 
 
 // throws Exception
 func (this *AllBinaryMidlet) GetStartStateHashtable() *ABHashtable[any, any] {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(CommonLabels_GetInstance().START_LABEL).Append(StringUtil_GetInstance().ToString(this.Hashtable))), this, "getStartStateHashtable")
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(CommonLabels_GetInstance().START_LABEL).Append(StringUtil_GetInstance().ToString(this.Hashtable))), this, "getStartStateHashtable")
         return this.Hashtable
 }
 
@@ -198,5 +214,19 @@ func (this *AllBinaryMidlet) GetCurrentStateHashtable() *ABHashtable[any, any] {
 
 
 func (this *AllBinaryMidlet) CommandAction(command ICommand, displayable IDisplayable) {
+command = JavaDesktopDynamic(command)
+
+displayable = JavaDesktopDynamic(displayable)
+
 }
 
+var AllBinaryMidlet_classInit JavaClassInit
+func AllBinaryMidlet_EnsureInitialized() {
+AllBinaryMidlet_classInit.Ensure(func() {
+AllBinaryMidlet_NULL_ALLBINARY_MIDLET = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func AllBinaryMidlet_NULL_ALLBINARY_MIDLET_Access() *any { AllBinaryMidlet_EnsureInitialized(); return &AllBinaryMidlet_NULL_ALLBINARY_MIDLET }
+
+func (this *AllBinaryMidlet) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *AllBinaryMidlet) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

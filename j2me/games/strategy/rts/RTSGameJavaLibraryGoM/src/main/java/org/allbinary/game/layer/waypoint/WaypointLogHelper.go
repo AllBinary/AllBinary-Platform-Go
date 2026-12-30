@@ -65,59 +65,121 @@ func (this *WaypointLogHelper) WaypointLogHelper_() *WaypointLogHelper {
     return this
 }
 
-var WaypointLogHelper_Instance IWaypointLogHelper = NewWaypointLogHelper()
+var WaypointLogHelper_Instance IWaypointLogHelper 
 
 func NewWaypointLogHelper() *WaypointLogHelper {
-    this := &WaypointLogHelper{}
+javaObject := new(WaypointLogHelper)
+ return JavaInit_NewWaypointLogHelper(javaObject, javaObject) }
+func JavaInit_NewWaypointLogHelper(this *WaypointLogHelper, javaSelf any) *WaypointLogHelper {
+WaypointLogHelper_EnsureInitialized()
+
+    
     return this
 }
 
 
 func WaypointLogHelper_GetInstance() IWaypointLogHelper {
-        return WaypointLogHelper_Instance
+WaypointLogHelper_EnsureInitialized()
+
+        return (*WaypointLogHelper_Instance_Access())
 }
 
 
 func (this *WaypointLogHelper) OnWaypointEvent(associatedAdvancedRTSGameLayer PathFindingLayerInterface, advancedRTSGameLayer PathFindingLayerInterface) {
+associatedAdvancedRTSGameLayer = JavaDesktopDynamic(associatedAdvancedRTSGameLayer)
+
+advancedRTSGameLayer = JavaDesktopDynamic(advancedRTSGameLayer)
+
 }
 
 
 func (this *WaypointLogHelper) AddWaypointFromBuilding(associatedAdvancedRTSGameLayer PathFindingLayerInterface, advancedRTSGameLayer PathFindingLayerInterface) {
+associatedAdvancedRTSGameLayer = JavaDesktopDynamic(associatedAdvancedRTSGameLayer)
+
+advancedRTSGameLayer = JavaDesktopDynamic(advancedRTSGameLayer)
+
 }
 
 
 func (this *WaypointLogHelper) AddWaypointFromBuildingList(associatedAdvancedRTSGameLayer PathFindingLayerInterface, advancedRTSGameLayer PathFindingLayerInterface, list IBasicArrayList) {
+associatedAdvancedRTSGameLayer = JavaDesktopDynamic(associatedAdvancedRTSGameLayer)
+
+advancedRTSGameLayer = JavaDesktopDynamic(advancedRTSGameLayer)
+
+list = JavaDesktopDynamic(list)
+
 }
 
 
 func (this *WaypointLogHelper) InsertWaypoint(associatedAdvancedRTSGameLayer PathFindingLayerInterface, index int, rtsLayer ICollidableDestroyableDamageableLayer, waypointName string) {
+associatedAdvancedRTSGameLayer = JavaDesktopDynamic(associatedAdvancedRTSGameLayer)
+
+rtsLayer = JavaDesktopDynamic(rtsLayer)
+
 }
 
 
 func (this *WaypointLogHelper) InsertWaypointList(associatedAdvancedRTSGameLayer PathFindingLayerInterface, index int, rtsLayer ICollidableDestroyableDamageableLayer, waypointName string, list IBasicArrayList) {
+associatedAdvancedRTSGameLayer = JavaDesktopDynamic(associatedAdvancedRTSGameLayer)
+
+rtsLayer = JavaDesktopDynamic(rtsLayer)
+
+list = JavaDesktopDynamic(list)
+
 }
 
 
 func (this *WaypointLogHelper) SetRandomGeographicMapCellHistoryList(associatedAdvancedRTSGameLayer PathFindingLayerInterface, pathsList IBasicArrayList) {
+associatedAdvancedRTSGameLayer = JavaDesktopDynamic(associatedAdvancedRTSGameLayer)
+
+pathsList = JavaDesktopDynamic(pathsList)
+
 }
 
 
 func (this *WaypointLogHelper) MoveAwayFromBuilding(associatedAdvancedRTSGameLayer PathFindingLayerInterface) {
+associatedAdvancedRTSGameLayer = JavaDesktopDynamic(associatedAdvancedRTSGameLayer)
+
 }
 
 
 func (this *WaypointLogHelper) NeedToMove(associatedAdvancedRTSGameLayer PathFindingLayerInterface, unitWaypointBehavior IWaypointBehaviorBase) {
+associatedAdvancedRTSGameLayer = JavaDesktopDynamic(associatedAdvancedRTSGameLayer)
+
+unitWaypointBehavior = JavaDesktopDynamic(unitWaypointBehavior)
+
 }
 
 
 func (this *WaypointLogHelper) SetRandomGeographicMapCellHistory(associatedAdvancedRTSGameLayer PathFindingLayerInterface) {
+associatedAdvancedRTSGameLayer = JavaDesktopDynamic(associatedAdvancedRTSGameLayer)
+
 }
 
 
 func (this *WaypointLogHelper) SetCurrentPathGeographicMapCellPosition(associatedAdvancedRTSGameLayer PathFindingLayerInterface, existingCurrentPathGeographicMapCellPosition IGeographicMapCellPosition, currentPathGeographicMapCellPosition IGeographicMapCellPosition) {
+associatedAdvancedRTSGameLayer = JavaDesktopDynamic(associatedAdvancedRTSGameLayer)
+
+existingCurrentPathGeographicMapCellPosition = JavaDesktopDynamic(existingCurrentPathGeographicMapCellPosition)
+
+currentPathGeographicMapCellPosition = JavaDesktopDynamic(currentPathGeographicMapCellPosition)
+
 }
 
 
 func (this *WaypointLogHelper) SetNextUnvisitedPathGeographicMapCellPosition(associatedAdvancedRTSGameLayer PathFindingLayerInterface, existingNextUnvisitedPathGeographicMapCellPosition IGeographicMapCellPosition, nextUnvisitedPathGeographicMapCellPosition IGeographicMapCellPosition) {
+associatedAdvancedRTSGameLayer = JavaDesktopDynamic(associatedAdvancedRTSGameLayer)
+
+existingNextUnvisitedPathGeographicMapCellPosition = JavaDesktopDynamic(existingNextUnvisitedPathGeographicMapCellPosition)
+
+nextUnvisitedPathGeographicMapCellPosition = JavaDesktopDynamic(nextUnvisitedPathGeographicMapCellPosition)
+
 }
 
+var WaypointLogHelper_classInit JavaClassInit
+func WaypointLogHelper_EnsureInitialized() {
+WaypointLogHelper_classInit.Ensure(func() {
+WaypointLogHelper_Instance = NewWaypointLogHelper()
+})
+}
+func WaypointLogHelper_Instance_Access() *IWaypointLogHelper { WaypointLogHelper_EnsureInitialized(); return &WaypointLogHelper_Instance }

@@ -54,8 +54,11 @@ func (this *SingleAnalogControllerVisitor) initFields() {
 
 
 func NewSingleAnalogControllerVisitor(playerInputId int) *SingleAnalogControllerVisitor {
-    this := &SingleAnalogControllerVisitor{}
-    this.AnalogControllerVisitor = *NewAnalogControllerVisitor()
+javaObject := new(SingleAnalogControllerVisitor)
+ return JavaInit_NewSingleAnalogControllerVisitor(javaObject, javaObject, playerInputId) }
+func JavaInit_NewSingleAnalogControllerVisitor(this *SingleAnalogControllerVisitor, javaSelf any, playerInputId int) *SingleAnalogControllerVisitor {
+    
+    JavaInit_NewAnalogControllerVisitor(&this.AnalogControllerVisitor, javaSelf)
     this.initFields()
         this.PlayerInputId = playerInputId
     return this
@@ -63,6 +66,10 @@ func NewSingleAnalogControllerVisitor(playerInputId int) *SingleAnalogController
 
 
 func (this *SingleAnalogControllerVisitor) Process(allbinaryLayerManager IAllBinaryLayerManager, analogLocationInputProcessor IAnalogLocationInputProcessor) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
+analogLocationInputProcessor = JavaDesktopDynamic(analogLocationInputProcessor)
+
         var analogLocationInput *AnalogLocationInput = AnalogLocationInputFactory_GetInstance().GetInstanceForPlayer(this.PlayerInputId); _ = analogLocationInput
         analogLocationInputProcessor.Process(allbinaryLayerManager, analogLocationInput)
 }

@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type AnalogLocationInputProcessor struct {
+javaDesktopSelf any
+
 }
 
 // The Java class AnalogLocationInputProcessor has subclasses so its variables are this interface
@@ -57,11 +59,21 @@ func (this *AnalogLocationInputProcessor) AnalogLocationInputProcessor_() *Analo
 
 
 func NewAnalogLocationInputProcessor() *AnalogLocationInputProcessor {
-    this := &AnalogLocationInputProcessor{}
+javaObject := new(AnalogLocationInputProcessor)
+ return JavaInit_NewAnalogLocationInputProcessor(javaObject, javaObject) }
+func JavaInit_NewAnalogLocationInputProcessor(this *AnalogLocationInputProcessor, javaSelf any) *AnalogLocationInputProcessor {
+this.javaDesktopSelf = javaSelf
+
+    
     return this
 }
 
 
 func (this *AnalogLocationInputProcessor) Process(allbinaryLayerManager IAllBinaryLayerManager, analogLocationInput *AnalogLocationInput) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
 }
 
+
+func (this *AnalogLocationInputProcessor) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *AnalogLocationInputProcessor) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

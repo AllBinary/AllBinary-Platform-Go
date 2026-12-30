@@ -50,7 +50,7 @@ type MainFeatureFactory struct {
     LOAD_ALL IFeature
 }
 
-var MainFeatureFactory_Instance *MainFeatureFactory = NewMainFeatureFactory()
+var MainFeatureFactory_Instance *MainFeatureFactory 
 
 func (this *MainFeatureFactory) initFields() {
     this.FULL_SCREEN = NewFeature("Full Screen")
@@ -61,13 +61,28 @@ func (this *MainFeatureFactory) initFields() {
 }
 
 func NewMainFeatureFactory() *MainFeatureFactory {
-    this := &MainFeatureFactory{}
+javaObject := new(MainFeatureFactory)
+ return JavaInit_NewMainFeatureFactory(javaObject, javaObject) }
+func JavaInit_NewMainFeatureFactory(this *MainFeatureFactory, javaSelf any) *MainFeatureFactory {
+MainFeatureFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func MainFeatureFactory_GetInstance() *MainFeatureFactory {
-        return MainFeatureFactory_Instance
+MainFeatureFactory_EnsureInitialized()
+
+        return (*MainFeatureFactory_Instance_Access())
 }
 
+
+var MainFeatureFactory_classInit JavaClassInit
+func MainFeatureFactory_EnsureInitialized() {
+MainFeatureFactory_classInit.Ensure(func() {
+MainFeatureFactory_Instance = NewMainFeatureFactory()
+})
+}
+func MainFeatureFactory_Instance_Access() **MainFeatureFactory { MainFeatureFactory_EnsureInitialized(); return &MainFeatureFactory_Instance }

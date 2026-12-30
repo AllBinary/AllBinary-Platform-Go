@@ -51,7 +51,7 @@ type InputProbability struct {
     TimeDelayHelper ITimeDelayHelper
 }
 
-var InputProbability_INPUT_PROBABILITY int = SmallIntegerSingletonFactory_GetInstance().GetAt(0)
+var InputProbability_INPUT_PROBABILITY int 
 
 func (this *InputProbability) initFields() {
     
@@ -62,7 +62,16 @@ func (this *InputProbability) initFields() {
 
 
 func NewInputProbability(likelyhoodIntegerArray [][]int, repeatLikelyhoodIntegerArray []int, max_ int, timeDelayHelper ITimeDelayHelper) *InputProbability {
-    this := &InputProbability{}
+timeDelayHelper = JavaDesktopDynamic(timeDelayHelper)
+
+javaObject := new(InputProbability)
+ return JavaInit_NewInputProbability(javaObject, javaObject, likelyhoodIntegerArray, repeatLikelyhoodIntegerArray, max_, timeDelayHelper) }
+func JavaInit_NewInputProbability(this *InputProbability, javaSelf any, likelyhoodIntegerArray [][]int, repeatLikelyhoodIntegerArray []int, max_ int, timeDelayHelper ITimeDelayHelper) *InputProbability {
+timeDelayHelper = JavaDesktopDynamic(timeDelayHelper)
+
+InputProbability_EnsureInitialized()
+
+    
     this.initFields()
         this.LikelyhoodIntegerArray = likelyhoodIntegerArray
         this.RepeatLikelyhoodIntegerArray = repeatLikelyhoodIntegerArray
@@ -94,7 +103,14 @@ func (this *InputProbability) GetTimeDelayHelper() ITimeDelayHelper {
 
 func (this *InputProbability) ToHashtable() *ABHashtable[any, any] {
         var hashtable *ABHashtable[any, any] = StdUtil_GetInstance().CreateHashtable(); _ = hashtable
-        hashtable.Put(InputProbability_INPUT_PROBABILITY, this)
+        hashtable.Put((*InputProbability_INPUT_PROBABILITY_Access()), this)
         return hashtable
 }
 
+var InputProbability_classInit JavaClassInit
+func InputProbability_EnsureInitialized() {
+InputProbability_classInit.Ensure(func() {
+InputProbability_INPUT_PROBABILITY = SmallIntegerSingletonFactory_GetInstance().GetAt(0)
+})
+}
+func InputProbability_INPUT_PROBABILITY_Access() *int { InputProbability_EnsureInitialized(); return &InputProbability_INPUT_PROBABILITY }

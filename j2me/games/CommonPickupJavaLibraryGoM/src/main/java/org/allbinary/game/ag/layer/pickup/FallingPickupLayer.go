@@ -54,18 +54,22 @@ var FallingPickupLayer_NAME string = "FallingPickupLayer"
 
 
 func NewFallingPickupLayer(remoteInfo *RemoteInfo) *FallingPickupLayer {
-    this := &FallingPickupLayer{}
-        this.PickupLayer = *NewPickupLayer(FallingPickupLayer_NAME, remoteInfo, 0, CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY, NullAnimationFactory_GetFactoryInstance().GetInstance(0), NewRectangle(PointFactory_GetInstance().ZERO_ZERO, 0, 0), ViewPosition_GetInstanceD())
+javaObject := new(FallingPickupLayer)
+ return JavaInit_NewFallingPickupLayer(javaObject, javaObject, remoteInfo) }
+func JavaInit_NewFallingPickupLayer(this *FallingPickupLayer, javaSelf any, remoteInfo *RemoteInfo) *FallingPickupLayer {
+    
+        JavaInit_NewPickupLayer(&this.PickupLayer, javaSelf, FallingPickupLayer_NAME, remoteInfo, 0, (*CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY_Access()), NullAnimationFactory_GetFactoryInstance().GetInstance(0), NewRectangle(PointFactory_GetInstance().ZERO_ZERO, 0, 0), ViewPosition_GetInstanceD())
     return this
 }
 
 
 func (this *FallingPickupLayer) ProcessTick(allBinaryLayerManager IAllBinaryLayerManager) {
-        this.SetPosition(this.X, this.Y + 1, this.Z)
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
+        JavaDesktopDynamic[IAllBinaryLayer](this).SetPosition(this.X, this.Y + 1, this.Z)
 }
 
 
 func (this *FallingPickupLayer) ImplmentsTickableInterface() bool {
         return true
 }
-

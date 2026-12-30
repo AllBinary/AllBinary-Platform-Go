@@ -29,6 +29,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type CompleteMotionGestureInputEventListener struct {
+javaDesktopSelf any
+
 }
 
 // Implements CompleteMotionGestureInputEventListenerInterface
@@ -46,15 +48,27 @@ func (this *CompleteMotionGestureInputEventListener) CompleteMotionGestureInputE
 
 
 func NewCompleteMotionGestureInputEventListener() *CompleteMotionGestureInputEventListener {
-    this := &CompleteMotionGestureInputEventListener{}
+javaObject := new(CompleteMotionGestureInputEventListener)
+ return JavaInit_NewCompleteMotionGestureInputEventListener(javaObject, javaObject) }
+func JavaInit_NewCompleteMotionGestureInputEventListener(this *CompleteMotionGestureInputEventListener, javaSelf any) *CompleteMotionGestureInputEventListener {
+this.javaDesktopSelf = javaSelf
+
+    
     return this
 }
 
 
 func (this *CompleteMotionGestureInputEventListener) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
 }
 
 
 func (this *CompleteMotionGestureInputEventListener) OnCompleteMotionGestureInputEvent(completeMotionGestureInputEvent ICompleteMotionGestureInputEvent) {
+completeMotionGestureInputEvent = JavaDesktopDynamic(completeMotionGestureInputEvent)
+
 }
 
+
+func (this *CompleteMotionGestureInputEventListener) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *CompleteMotionGestureInputEventListener) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

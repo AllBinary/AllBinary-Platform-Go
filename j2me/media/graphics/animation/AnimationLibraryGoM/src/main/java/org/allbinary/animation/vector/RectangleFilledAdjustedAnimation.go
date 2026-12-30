@@ -58,8 +58,11 @@ func (this *RectangleFilledAdjustedAnimation) initFields() {
 
 
 func NewRectangleFilledAdjustedAnimation(width int, height int, offsetX int, offsetY int, basicColor *BasicColor) *RectangleFilledAdjustedAnimation {
-    this := &RectangleFilledAdjustedAnimation{}
-        this.RectangleFilledAnimation = *NewRectangleFilledAnimation(width, height, basicColor)
+javaObject := new(RectangleFilledAdjustedAnimation)
+ return JavaInit_NewRectangleFilledAdjustedAnimation(javaObject, javaObject, width, height, offsetX, offsetY, basicColor) }
+func JavaInit_NewRectangleFilledAdjustedAnimation(this *RectangleFilledAdjustedAnimation, javaSelf any, width int, height int, offsetX int, offsetY int, basicColor *BasicColor) *RectangleFilledAdjustedAnimation {
+    
+        JavaInit_NewRectangleFilledAnimation(&this.RectangleFilledAnimation, javaSelf, width, height, basicColor)
         this.initFields()
         this.OffsetX = offsetX
         this.OffsetY = offsetY
@@ -73,6 +76,8 @@ func (this *RectangleFilledAdjustedAnimation) NextFrame() {
 
 
 func (this *RectangleFilledAdjustedAnimation) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.BasicSetColorUtil.SetBasicColorP3(graphics, this.GetBasicColorP(), this.GetColor())
         this.RectangleFilledAnimation.PaintXY(graphics, x + this.OffsetX, y + this.OffsetY)
 }

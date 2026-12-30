@@ -46,4 +46,3 @@ type PickupProcessorInterface interface {
     Process(sourceLayerInterface IAllBinaryLayer)
 }
 
-

@@ -49,7 +49,7 @@ type TouchScreenTypesFactory struct {
     UNDEFINED *TouchScreenType
 }
 
-var TouchScreenTypesFactory_Instance *TouchScreenTypesFactory = NewTouchScreenTypesFactory()
+var TouchScreenTypesFactory_Instance *TouchScreenTypesFactory 
 
 func (this *TouchScreenTypesFactory) initFields() {
     this.FINGER = NewTouchScreenType("Finger")
@@ -59,13 +59,28 @@ func (this *TouchScreenTypesFactory) initFields() {
 }
 
 func NewTouchScreenTypesFactory() *TouchScreenTypesFactory {
-    this := &TouchScreenTypesFactory{}
+javaObject := new(TouchScreenTypesFactory)
+ return JavaInit_NewTouchScreenTypesFactory(javaObject, javaObject) }
+func JavaInit_NewTouchScreenTypesFactory(this *TouchScreenTypesFactory, javaSelf any) *TouchScreenTypesFactory {
+TouchScreenTypesFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func TouchScreenTypesFactory_GetInstance() *TouchScreenTypesFactory {
-        return TouchScreenTypesFactory_Instance
+TouchScreenTypesFactory_EnsureInitialized()
+
+        return (*TouchScreenTypesFactory_Instance_Access())
 }
 
+
+var TouchScreenTypesFactory_classInit JavaClassInit
+func TouchScreenTypesFactory_EnsureInitialized() {
+TouchScreenTypesFactory_classInit.Ensure(func() {
+TouchScreenTypesFactory_Instance = NewTouchScreenTypesFactory()
+})
+}
+func TouchScreenTypesFactory_Instance_Access() **TouchScreenTypesFactory { TouchScreenTypesFactory_EnsureInitialized(); return &TouchScreenTypesFactory_Instance }

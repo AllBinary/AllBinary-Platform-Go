@@ -50,7 +50,7 @@ type InputToGameKeyMapping struct {
     NegativePlatformToGameKeyMapping []*GameKey
 }
 
-var InputToGameKeyMapping_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var InputToGameKeyMapping_Instance any 
 
 func (this *InputToGameKeyMapping) initFields() {
     this.GameKeyFactory = GameKeyFactory_GetInstance()
@@ -61,16 +61,23 @@ func (this *InputToGameKeyMapping) initFields() {
 
 
 func InputToGameKeyMapping_GetNullInstance() *InputToGameKeyMapping {
-        if InputToGameKeyMapping_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            InputToGameKeyMapping_Instance = NewInputToGameKeyMapping()
+InputToGameKeyMapping_EnsureInitialized()
+
+        if (*InputToGameKeyMapping_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*InputToGameKeyMapping_Instance_Access()) = NewInputToGameKeyMapping()
         }
-        return func() *InputToGameKeyMapping { value := any(InputToGameKeyMapping_Instance); if value == nil { var zero *InputToGameKeyMapping; return zero }; return value.(*InputToGameKeyMapping) }()
+        return func() *InputToGameKeyMapping { value := any((*InputToGameKeyMapping_Instance_Access())); if value == nil { var zero *InputToGameKeyMapping; return zero }; return value.(*InputToGameKeyMapping) }()
 }
 
 
 func NewInputToGameKeyMapping() *InputToGameKeyMapping {
-    this := &InputToGameKeyMapping{}
-    this.InputMapping = *NewInputMapping()
+javaObject := new(InputToGameKeyMapping)
+ return JavaInit_NewInputToGameKeyMapping(javaObject, javaObject) }
+func JavaInit_NewInputToGameKeyMapping(this *InputToGameKeyMapping, javaSelf any) *InputToGameKeyMapping {
+InputToGameKeyMapping_EnsureInitialized()
+
+    
+    JavaInit_NewInputMapping(&this.InputMapping, javaSelf)
     this.initFields()
         this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
         this.Clear()
@@ -102,6 +109,10 @@ func (this *InputToGameKeyMapping) AddMapping(inputToGameKeyMapping *InputToGame
 
 
 func (this *InputToGameKeyMapping) AddAll(input IInput, list IBasicArrayList) {
+input = JavaDesktopDynamic(input)
+
+list = JavaDesktopDynamic(list)
+
         for index := int(list.Size() - 1); index >= 0; index-- {
             var mappedToInput IInput = func() IInput { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IInput; return zero }; return value.(IInput) }(); _ = mappedToInput
             this.Add(input, mappedToInput)
@@ -110,19 +121,31 @@ func (this *InputToGameKeyMapping) AddAll(input IInput, list IBasicArrayList) {
 
 
 func (this *InputToGameKeyMapping) Add(input IInput, mappedToInput IInput) {
+input = JavaDesktopDynamic(input)
+
+mappedToInput = JavaDesktopDynamic(mappedToInput)
+
         this.InputMapping.Add(input, mappedToInput)
         this.Set(input, mappedToInput)
 }
 
 
 func (this *InputToGameKeyMapping) Remove(input IInput, mappedToInput IInput) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(CommonLabels_GetInstance().START_LABEL).Append(StringUtil_GetInstance().ToString(input)).Append(" == ").Append(StringUtil_GetInstance().ToString(mappedToInput))), this, "InputToGameKeyMapping::remove")
+input = JavaDesktopDynamic(input)
+
+mappedToInput = JavaDesktopDynamic(mappedToInput)
+
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(CommonLabels_GetInstance().START_LABEL).Append(StringUtil_GetInstance().ToString(input)).Append(" == ").Append(StringUtil_GetInstance().ToString(mappedToInput))), this, "InputToGameKeyMapping::remove")
         this.InputMapping.Remove(input, mappedToInput)
         this.Set(input, this.GameKeyFactory.NONE)
 }
 
 
 func (this *InputToGameKeyMapping) Set(input IInput, mappedToInput IInput) {
+input = JavaDesktopDynamic(input)
+
+mappedToInput = JavaDesktopDynamic(mappedToInput)
+
         var id int = mappedToInput.GetId(); _ = id
         if id >= 0 && id < len(this.PlatformToGameKeyMapping) {
             this.PlatformToGameKeyMapping[id] = func() *GameKey { value := any(input); if value == nil { var zero *GameKey; return zero }; return value.(*GameKey) }()
@@ -152,6 +175,8 @@ func (this *InputToGameKeyMapping) GetReverseInstance(id int) IBasicArrayList {
 
 // throws Exception
 func (this *InputToGameKeyMapping) InitGameKey(canvas ICanvas, gameKey *GameKey) {
+canvas = JavaDesktopDynamic(canvas)
+
         var key int = canvas.GetKeyCode(gameKey.GetId()); _ = key
         if key < 0 && -key < len(this.NegativePlatformToGameKeyMapping) {
             this.NegativePlatformToGameKeyMapping[-key] = gameKey
@@ -160,13 +185,15 @@ func (this *InputToGameKeyMapping) InitGameKey(canvas ICanvas, gameKey *GameKey)
                 this.PlatformToGameKeyMapping[key] = gameKey
             }
         } else {
-            PreLogUtil_PutOE(fmt.Sprint(NewStringMaker().Append(fmt.Sprint(gameKey)).Append(CommonSeps_GetInstance().COLON_SEP).Appendint(key)), this, this.CommonStrings.INIT, errors.New(fmt.Sprint()))
+            PreLogUtil_PutOE(JavaDesktopString(NewStringMaker().Append(JavaDesktopString(gameKey)).Append(CommonSeps_GetInstance().COLON_SEP).Appendint(key)), this, this.CommonStrings.INIT, errors.New(fmt.Sprint()))
         }
 }
 
 
 // throws Exception
 func (this *InputToGameKeyMapping) GetSmallestCanvasGameKeyCode(canvas ICanvas) int {
+canvas = JavaDesktopDynamic(canvas)
+
         var nextKey int = 0; _ = nextKey
         var smallestKey int = 0; _ = smallestKey
         for index := int(len(this.MappedGameKeys)); Java_PreDecrement(&index) >= 0;  {
@@ -180,6 +207,8 @@ func (this *InputToGameKeyMapping) GetSmallestCanvasGameKeyCode(canvas ICanvas) 
 
 
 func (this *InputToGameKeyMapping) Init(canvas ICanvas) {
+canvas = JavaDesktopDynamic(canvas)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -212,6 +241,8 @@ func (this *InputToGameKeyMapping) Init(canvas ICanvas) {
 
 
 func (this *InputToGameKeyMapping) GetInstanceForCanvas(canvas ICanvas, id int) *GameKey {
+canvas = JavaDesktopDynamic(canvas)
+
         if id >= 0 && id < len(this.PlatformToGameKeyMapping) {
             return this.PlatformToGameKeyMapping[id]
         } else if id < 0 && -id < len(this.NegativePlatformToGameKeyMapping) {
@@ -234,3 +265,11 @@ func (this *InputToGameKeyMapping) GetInstance(id int) *GameKey {
     panic("unreachable")
 }
 
+
+var InputToGameKeyMapping_classInit JavaClassInit
+func InputToGameKeyMapping_EnsureInitialized() {
+InputToGameKeyMapping_classInit.Ensure(func() {
+InputToGameKeyMapping_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func InputToGameKeyMapping_Instance_Access() *any { InputToGameKeyMapping_EnsureInitialized(); return &InputToGameKeyMapping_Instance }

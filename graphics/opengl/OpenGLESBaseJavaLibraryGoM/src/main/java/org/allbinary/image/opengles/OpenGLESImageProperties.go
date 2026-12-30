@@ -70,7 +70,10 @@ func (this *OpenGLESImageProperties) initFields() {
 }
 
 func NewOpenGLESImageProperties() *OpenGLESImageProperties {
-    this := &OpenGLESImageProperties{}
+javaObject := new(OpenGLESImageProperties)
+ return JavaInit_NewOpenGLESImageProperties(javaObject, javaObject) }
+func JavaInit_NewOpenGLESImageProperties(this *OpenGLESImageProperties, javaSelf any) *OpenGLESImageProperties {
+    
     this.initFields()
     return this
 }

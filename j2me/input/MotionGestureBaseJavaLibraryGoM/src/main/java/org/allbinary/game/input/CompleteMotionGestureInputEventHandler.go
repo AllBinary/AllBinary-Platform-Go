@@ -47,7 +47,7 @@ type CompleteMotionGestureInputEventHandler struct {
     List IBasicArrayList
 }
 
-var CompleteMotionGestureInputEventHandler_SINGLETON *CompleteMotionGestureInputEventHandler = NewCompleteMotionGestureInputEventHandler()
+var CompleteMotionGestureInputEventHandler_SINGLETON *CompleteMotionGestureInputEventHandler 
 
 func (this *CompleteMotionGestureInputEventHandler) initFields() {
     this.List = NewBasicArrayListD()
@@ -55,19 +55,28 @@ func (this *CompleteMotionGestureInputEventHandler) initFields() {
 
 
 func CompleteMotionGestureInputEventHandler_GetInstance() *CompleteMotionGestureInputEventHandler {
-        return CompleteMotionGestureInputEventHandler_SINGLETON
+CompleteMotionGestureInputEventHandler_EnsureInitialized()
+
+        return (*CompleteMotionGestureInputEventHandler_SINGLETON_Access())
 }
 
 
 func NewCompleteMotionGestureInputEventHandler() *CompleteMotionGestureInputEventHandler {
-    this := &CompleteMotionGestureInputEventHandler{}
-    this.BasicEventHandler = *NewBasicEventHandler()
+javaObject := new(CompleteMotionGestureInputEventHandler)
+ return JavaInit_NewCompleteMotionGestureInputEventHandler(javaObject, javaObject) }
+func JavaInit_NewCompleteMotionGestureInputEventHandler(this *CompleteMotionGestureInputEventHandler, javaSelf any) *CompleteMotionGestureInputEventHandler {
+CompleteMotionGestureInputEventHandler_EnsureInitialized()
+
+    
+    JavaInit_NewBasicEventHandler(&this.BasicEventHandler, javaSelf)
     this.initFields()
     return this
 }
 
 
 func (this *CompleteMotionGestureInputEventHandler) AddListener(completeMotionGestureInputEventListener ICompleteMotionGestureInputEventListener) {
+completeMotionGestureInputEventListener = JavaDesktopDynamic(completeMotionGestureInputEventListener)
+
         if !this.List.Contains(completeMotionGestureInputEventListener) {
             this.List.Add(completeMotionGestureInputEventListener)
         }
@@ -81,6 +90,8 @@ func (this *CompleteMotionGestureInputEventHandler) RemoveAllListeners() {
 
 
 func (this *CompleteMotionGestureInputEventHandler) RemoveListener(eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
         this.List.Remove(eventListenerInterface)
         this.BasicEventHandler.RemoveListener(eventListenerInterface)
 }
@@ -88,6 +99,8 @@ func (this *CompleteMotionGestureInputEventHandler) RemoveListener(eventListener
 
 // throws Exception
 func (this *CompleteMotionGestureInputEventHandler) FireEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         for index := int(this.List.Size()); Java_PreDecrement(&index) >= 0;  {
             if tryControl1 := func() (tryControl1 int) {
                 defer func() {
@@ -110,7 +123,19 @@ func (this *CompleteMotionGestureInputEventHandler) FireEvent(eventObject IAllBi
 
 // throws Exception
 func (this *CompleteMotionGestureInputEventHandler) Process(eventObject IAllBinaryEventObject, eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
+eventObject = JavaDesktopDynamic(eventObject)
+
         var completeMotionGestureInputEventListenerInterface CompleteMotionGestureInputEventListenerInterface = func() CompleteMotionGestureInputEventListenerInterface { value := any(eventListenerInterface); if value == nil { var zero CompleteMotionGestureInputEventListenerInterface; return zero }; return value.(CompleteMotionGestureInputEventListenerInterface) }(); _ = completeMotionGestureInputEventListenerInterface
         completeMotionGestureInputEventListenerInterface.OnCompleteMotionGestureInputEvent(func() ICompleteMotionGestureInputEvent { value := any(eventObject); if value == nil { var zero ICompleteMotionGestureInputEvent; return zero }; return value.(ICompleteMotionGestureInputEvent) }())
 }
 
+
+var CompleteMotionGestureInputEventHandler_classInit JavaClassInit
+func CompleteMotionGestureInputEventHandler_EnsureInitialized() {
+CompleteMotionGestureInputEventHandler_classInit.Ensure(func() {
+CompleteMotionGestureInputEventHandler_SINGLETON = NewCompleteMotionGestureInputEventHandler()
+})
+}
+func CompleteMotionGestureInputEventHandler_SINGLETON_Access() **CompleteMotionGestureInputEventHandler { CompleteMotionGestureInputEventHandler_EnsureInitialized(); return &CompleteMotionGestureInputEventHandler_SINGLETON }

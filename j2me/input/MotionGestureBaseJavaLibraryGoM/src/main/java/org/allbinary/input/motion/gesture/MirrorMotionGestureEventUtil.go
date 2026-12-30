@@ -46,7 +46,7 @@ type MirrorMotionGestureEventUtil struct {
     MotionEventCircularPool *MotionEventCircularPool
 }
 
-var MirrorMotionGestureEventUtil_Instance *MirrorMotionGestureEventUtil = NewMirrorMotionGestureEventUtil()
+var MirrorMotionGestureEventUtil_Instance *MirrorMotionGestureEventUtil 
 
 func (this *MirrorMotionGestureEventUtil) initFields() {
     
@@ -54,7 +54,12 @@ func (this *MirrorMotionGestureEventUtil) initFields() {
 
 
 func NewMirrorMotionGestureEventUtil() *MirrorMotionGestureEventUtil {
-    this := &MirrorMotionGestureEventUtil{}
+javaObject := new(MirrorMotionGestureEventUtil)
+ return JavaInit_NewMirrorMotionGestureEventUtil(javaObject, javaObject) }
+func JavaInit_NewMirrorMotionGestureEventUtil(this *MirrorMotionGestureEventUtil, javaSelf any) *MirrorMotionGestureEventUtil {
+MirrorMotionGestureEventUtil_EnsureInitialized()
+
+    
     this.initFields()
         this.MotionEventCircularPool = MotionEventCircularPool_CreatePool(Integer_MAX_VALUE)
     return this
@@ -87,6 +92,16 @@ func (this *MirrorMotionGestureEventUtil) GetNewX(x int, halfWidth int) int {
 
 
 func MirrorMotionGestureEventUtil_GetInstance() *MirrorMotionGestureEventUtil {
-        return MirrorMotionGestureEventUtil_Instance
+MirrorMotionGestureEventUtil_EnsureInitialized()
+
+        return (*MirrorMotionGestureEventUtil_Instance_Access())
 }
 
+
+var MirrorMotionGestureEventUtil_classInit JavaClassInit
+func MirrorMotionGestureEventUtil_EnsureInitialized() {
+MirrorMotionGestureEventUtil_classInit.Ensure(func() {
+MirrorMotionGestureEventUtil_Instance = NewMirrorMotionGestureEventUtil()
+})
+}
+func MirrorMotionGestureEventUtil_Instance_Access() **MirrorMotionGestureEventUtil { MirrorMotionGestureEventUtil_EnsureInitialized(); return &MirrorMotionGestureEventUtil_Instance }

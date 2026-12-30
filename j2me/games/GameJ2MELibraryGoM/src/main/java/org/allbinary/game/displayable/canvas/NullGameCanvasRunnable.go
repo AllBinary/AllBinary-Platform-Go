@@ -48,14 +48,19 @@ type NullGameCanvasRunnable struct {
 
 // Implements GameCanvasRunnableInterface
 
-var NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLE *NullGameCanvasRunnable = NewNullGameCanvasRunnable()
+var NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLE *NullGameCanvasRunnable 
 
 func (this *NullGameCanvasRunnable) initFields() {
     this.GameStateFactory = GameStateFactory_GetInstance()
 }
 
 func NewNullGameCanvasRunnable() *NullGameCanvasRunnable {
-    this := &NullGameCanvasRunnable{}
+javaObject := new(NullGameCanvasRunnable)
+ return JavaInit_NewNullGameCanvasRunnable(javaObject, javaObject) }
+func JavaInit_NewNullGameCanvasRunnable(this *NullGameCanvasRunnable, javaSelf any) *NullGameCanvasRunnable {
+NullGameCanvasRunnable_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -105,6 +110,8 @@ func (this *NullGameCanvasRunnable) IsGameOver() bool {
 
 
 func (this *NullGameCanvasRunnable) InitCommands(cmdListener CommandListener) {
+cmdListener = JavaDesktopDynamic(cmdListener)
+
 }
 
 
@@ -141,14 +148,20 @@ func (this *NullGameCanvasRunnable) GetGameState() *GameState {
 
 
 func (this *NullGameCanvasRunnable) ItemStateChanged(item ILcduiItem) {
+item = JavaDesktopDynamic(item)
+
 }
 
 
 func (this *NullGameCanvasRunnable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
 
 func (this *NullGameCanvasRunnable) PaintThreed(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
 
@@ -169,3 +182,10 @@ func (this *NullGameCanvasRunnable) SetThread(thread IThread) {
 func (this *NullGameCanvasRunnable) Run() {
 }
 
+var NullGameCanvasRunnable_classInit JavaClassInit
+func NullGameCanvasRunnable_EnsureInitialized() {
+NullGameCanvasRunnable_classInit.Ensure(func() {
+NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLE = NewNullGameCanvasRunnable()
+})
+}
+func NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLE_Access() **NullGameCanvasRunnable { NullGameCanvasRunnable_EnsureInitialized(); return &NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLE }

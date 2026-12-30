@@ -56,26 +56,45 @@ func (this *BasicColorSetUtil) BasicColorSetUtil_() *BasicColorSetUtil {
     return this
 }
 
-var BasicColorSetUtil_Instance IBasicColorSetUtil = NewBasicColorSetUtil()
+var BasicColorSetUtil_Instance IBasicColorSetUtil 
 
 
 func BasicColorSetUtil_GetInstance() IBasicColorSetUtil {
-        return BasicColorSetUtil_Instance
+BasicColorSetUtil_EnsureInitialized()
+
+        return (*BasicColorSetUtil_Instance_Access())
 }
 
 
 func NewBasicColorSetUtil() *BasicColorSetUtil {
-    this := &BasicColorSetUtil{}
+javaObject := new(BasicColorSetUtil)
+ return JavaInit_NewBasicColorSetUtil(javaObject, javaObject) }
+func JavaInit_NewBasicColorSetUtil(this *BasicColorSetUtil, javaSelf any) *BasicColorSetUtil {
+BasicColorSetUtil_EnsureInitialized()
+
+    
     return this
 }
 
 
 func (this *BasicColorSetUtil) SetBasicColorP(graphics IGraphics, basicColor *BasicColor) {
+graphics = JavaDesktopDynamic(graphics)
+
         graphics.SetColor(basicColor.IntValue())
 }
 
 
 func (this *BasicColorSetUtil) SetBasicColorP3(graphics IGraphics, basicColor *BasicColor, value int) {
+graphics = JavaDesktopDynamic(graphics)
+
         graphics.SetColor(value)
 }
 
+
+var BasicColorSetUtil_classInit JavaClassInit
+func BasicColorSetUtil_EnsureInitialized() {
+BasicColorSetUtil_classInit.Ensure(func() {
+BasicColorSetUtil_Instance = NewBasicColorSetUtil()
+})
+}
+func BasicColorSetUtil_Instance_Access() *IBasicColorSetUtil { BasicColorSetUtil_EnsureInitialized(); return &BasicColorSetUtil_Instance }

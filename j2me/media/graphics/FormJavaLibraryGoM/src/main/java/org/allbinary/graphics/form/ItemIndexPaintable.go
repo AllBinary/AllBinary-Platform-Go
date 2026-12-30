@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ItemIndexPaintable struct {
+javaDesktopSelf any
+
 }
 
 // The Java class ItemIndexPaintable has subclasses so its variables are this interface
@@ -55,21 +57,45 @@ func (this *ItemIndexPaintable) ItemIndexPaintable_() *ItemIndexPaintable {
     return this
 }
 
-var ItemIndexPaintable_Instance IItemIndexPaintable = NewItemIndexPaintable()
+var ItemIndexPaintable_Instance IItemIndexPaintable 
 
 func NewItemIndexPaintable() *ItemIndexPaintable {
-    this := &ItemIndexPaintable{}
+javaObject := new(ItemIndexPaintable)
+ return JavaInit_NewItemIndexPaintable(javaObject, javaObject) }
+func JavaInit_NewItemIndexPaintable(this *ItemIndexPaintable, javaSelf any) *ItemIndexPaintable {
+this.javaDesktopSelf = javaSelf
+
+ItemIndexPaintable_EnsureInitialized()
+
+    
     return this
 }
 
 
 func ItemIndexPaintable_GetInstance() IItemIndexPaintable {
-        return ItemIndexPaintable_Instance
+ItemIndexPaintable_EnsureInitialized()
+
+        return (*ItemIndexPaintable_Instance_Access())
 }
 
 
 // throws Exception
 func (this *ItemIndexPaintable) Paint(graphics IGraphics, index int, item IABCustomItem, dx int, dy int) int {
+graphics = JavaDesktopDynamic(graphics)
+
+item = JavaDesktopDynamic(item)
+
         return 0
 }
 
+
+var ItemIndexPaintable_classInit JavaClassInit
+func ItemIndexPaintable_EnsureInitialized() {
+ItemIndexPaintable_classInit.Ensure(func() {
+ItemIndexPaintable_Instance = NewItemIndexPaintable()
+})
+}
+func ItemIndexPaintable_Instance_Access() *IItemIndexPaintable { ItemIndexPaintable_EnsureInitialized(); return &ItemIndexPaintable_Instance }
+
+func (this *ItemIndexPaintable) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ItemIndexPaintable) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

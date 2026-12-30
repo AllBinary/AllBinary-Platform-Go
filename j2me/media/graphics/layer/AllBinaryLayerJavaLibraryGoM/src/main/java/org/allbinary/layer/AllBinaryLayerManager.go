@@ -43,7 +43,10 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type AllBinaryLayerManager struct {
+javaDesktopSelf any
+
     LayerManager
+    LockObject *SynchObject
     LayerManagerEventHandler *LayerManagerEventHandler
     CreateLayerManagerEvent *LayerManagerEvent
     DeleteLayerManagerEvent *LayerManagerEvent
@@ -71,6 +74,7 @@ func (this *AllBinaryLayerManager) AllBinaryLayerManager_() *AllBinaryLayerManag
 
 
 func (this *AllBinaryLayerManager) initFields() {
+    this.LockObject = NewSynchObject()
     this.LayerManagerEventHandler = LayerManagerEventHandler_GetInstance()
     this.CreateLayerManagerEvent = NewLayerManagerEvent(this, this.LayerManagerEventHandler.CREATE)
     this.DeleteLayerManagerEvent = NewLayerManagerEvent(this, this.LayerManagerEventHandler.DELETE)
@@ -79,8 +83,13 @@ func (this *AllBinaryLayerManager) initFields() {
 
 
 func NewAllBinaryLayerManager() *AllBinaryLayerManager {
-    this := &AllBinaryLayerManager{}
-        this.LayerManager = *NewLayerManager(LayerManagerNoDebug_GetInstance())
+javaObject := new(AllBinaryLayerManager)
+ return JavaInit_NewAllBinaryLayerManager(javaObject, javaObject) }
+func JavaInit_NewAllBinaryLayerManager(this *AllBinaryLayerManager, javaSelf any) *AllBinaryLayerManager {
+this.javaDesktopSelf = javaSelf
+
+    
+        JavaInit_NewLayerManager(&this.LayerManager, javaSelf, LayerManagerNoDebug_GetInstance())
         this.initFields()
     return this
 }
@@ -106,6 +115,8 @@ func (this *AllBinaryLayerManager) Log() {
 
 // throws Exception
 func (this *AllBinaryLayerManager) Append(layerInterface IAllBinaryLayer) {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         if !this.Contains(layerInterface) {
             this.AppendProcessors(layerInterface)
             this.LayerManager.Append(layerInterface)
@@ -115,6 +126,8 @@ func (this *AllBinaryLayerManager) Append(layerInterface IAllBinaryLayer) {
 
 // throws Exception
 func (this *AllBinaryLayerManager) AppendAt(layerInterface IAllBinaryLayer, index int) {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         if !this.Contains(layerInterface) {
             this.AppendProcessors(layerInterface)
             this.LayerManager.AppendAt(layerInterface, index)
@@ -124,6 +137,8 @@ func (this *AllBinaryLayerManager) AppendAt(layerInterface IAllBinaryLayer, inde
 
 // throws Exception
 func (this *AllBinaryLayerManager) AppendProcessors(layerInterface IAllBinaryLayer) {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         this.CreateLayerManagerEvent.SetLayerInterface(layerInterface)
         this.LayerManagerEventHandler.FireEvent(this.CreateLayerManagerEvent)
         var layerProcessorInterface ILayerProcessor; _ = layerProcessorInterface
@@ -137,16 +152,19 @@ func (this *AllBinaryLayerManager) AppendProcessors(layerInterface IAllBinaryLay
 
 
 // throws Exception
-// synchronized
 func (this *AllBinaryLayerManager) Remove(layerInterface IAllBinaryLayer) {
-        this.DeleteLayerManagerEvent.SetLayerInterface(layerInterface)
-        this.LayerManagerEventHandler.FireDeleteEvent(this.DeleteLayerManagerEvent)
-        var layerProcessorInterface ILayerProcessor; _ = layerProcessorInterface
-        for index := int(len(this.BasicLayerProcessorArray)); Java_PreDecrement(&index) >= 0;  {
-            layerProcessorInterface = this.BasicLayerProcessorArray[index]
-            layerProcessorInterface.GetLayerManager().Remove(layerInterface)
+layerInterface = JavaDesktopDynamic(layerInterface)
+
+        { // synchronized (this.LockObject)
+            this.DeleteLayerManagerEvent.SetLayerInterface(layerInterface)
+            this.LayerManagerEventHandler.FireDeleteEvent(this.DeleteLayerManagerEvent)
+            var layerProcessorInterface ILayerProcessor; _ = layerProcessorInterface
+            for index := int(len(this.BasicLayerProcessorArray)); Java_PreDecrement(&index) >= 0;  {
+                layerProcessorInterface = this.BasicLayerProcessorArray[index]
+                layerProcessorInterface.GetLayerManager().Remove(layerInterface)
+            }
+            this.LayerManager.Remove(layerInterface)
         }
-        this.LayerManager.Remove(layerInterface)
 }
 
 
@@ -172,3 +190,5 @@ func (this *AllBinaryLayerManager) Cleanup() {
         this.LayerManager.Cleanup()
 }
 
+func (this *AllBinaryLayerManager) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *AllBinaryLayerManager) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

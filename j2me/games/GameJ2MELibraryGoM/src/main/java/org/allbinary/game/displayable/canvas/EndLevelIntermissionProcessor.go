@@ -54,8 +54,15 @@ func (this *EndLevelIntermissionProcessor) initFields() {
 
 
 func NewEndLevelIntermissionProcessor(gameCanvas IAllBinaryGameCanvas) *EndLevelIntermissionProcessor {
-    this := &EndLevelIntermissionProcessor{}
-    this.Processor = *NewProcessor()
+gameCanvas = JavaDesktopDynamic(gameCanvas)
+
+javaObject := new(EndLevelIntermissionProcessor)
+ return JavaInit_NewEndLevelIntermissionProcessor(javaObject, javaObject, gameCanvas) }
+func JavaInit_NewEndLevelIntermissionProcessor(this *EndLevelIntermissionProcessor, javaSelf any, gameCanvas IAllBinaryGameCanvas) *EndLevelIntermissionProcessor {
+gameCanvas = JavaDesktopDynamic(gameCanvas)
+
+    
+    JavaInit_NewProcessor(&this.Processor, javaSelf)
     this.initFields()
         this.GameCanvas = gameCanvas
     return this
@@ -66,4 +73,3 @@ func NewEndLevelIntermissionProcessor(gameCanvas IAllBinaryGameCanvas) *EndLevel
 func (this *EndLevelIntermissionProcessor) Process() {
         this.GameCanvas.ProcessEndLevelIntermissionGameState()
 }
-

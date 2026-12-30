@@ -49,13 +49,22 @@ type UniformTextureOpenGLProcessor struct {
 
 
 func NewUniformTextureOpenGLProcessor(shaderComposite IShaderComposite, handleIndex int) *UniformTextureOpenGLProcessor {
-    this := &UniformTextureOpenGLProcessor{}
-    this.OpenGLObject3dProcessor = *NewOpenGLObject3dProcessor()
+shaderComposite = JavaDesktopDynamic(shaderComposite)
+
+javaObject := new(UniformTextureOpenGLProcessor)
+ return JavaInit_NewUniformTextureOpenGLProcessor(javaObject, javaObject, shaderComposite, handleIndex) }
+func JavaInit_NewUniformTextureOpenGLProcessor(this *UniformTextureOpenGLProcessor, javaSelf any, shaderComposite IShaderComposite, handleIndex int) *UniformTextureOpenGLProcessor {
+shaderComposite = JavaDesktopDynamic(shaderComposite)
+
+    
+    JavaInit_NewOpenGLObject3dProcessor(&this.OpenGLObject3dProcessor, javaSelf)
     return this
 }
 
 
 func (this *UniformTextureOpenGLProcessor) Process_1(gl GL10, unused any, index int) {
+gl = JavaDesktopDynamic(gl)
+
 }
 
 // Java overloads of UniformTextureOpenGLProcessor.process

@@ -46,21 +46,28 @@ type InitEmulatorFactory struct {
     InitEmulator bool
 }
 
-var InitEmulatorFactory_Instance *InitEmulatorFactory = NewInitEmulatorFactory()
+var InitEmulatorFactory_Instance *InitEmulatorFactory 
 
 func (this *InitEmulatorFactory) initFields() {
     this.InitEmulator = false
 }
 
 func NewInitEmulatorFactory() *InitEmulatorFactory {
-    this := &InitEmulatorFactory{}
+javaObject := new(InitEmulatorFactory)
+ return JavaInit_NewInitEmulatorFactory(javaObject, javaObject) }
+func JavaInit_NewInitEmulatorFactory(this *InitEmulatorFactory, javaSelf any) *InitEmulatorFactory {
+InitEmulatorFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func InitEmulatorFactory_GetInstance() *InitEmulatorFactory {
-        return InitEmulatorFactory_Instance
+InitEmulatorFactory_EnsureInitialized()
+
+        return (*InitEmulatorFactory_Instance_Access())
 }
 
 
@@ -73,3 +80,11 @@ func (this *InitEmulatorFactory) IsInitEmulator() bool {
         return this.InitEmulator
 }
 
+
+var InitEmulatorFactory_classInit JavaClassInit
+func InitEmulatorFactory_EnsureInitialized() {
+InitEmulatorFactory_classInit.Ensure(func() {
+InitEmulatorFactory_Instance = NewInitEmulatorFactory()
+})
+}
+func InitEmulatorFactory_Instance_Access() **InitEmulatorFactory { InitEmulatorFactory_EnsureInitialized(); return &InitEmulatorFactory_Instance }

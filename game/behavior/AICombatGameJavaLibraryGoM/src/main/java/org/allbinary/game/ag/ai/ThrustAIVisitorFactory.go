@@ -47,15 +47,29 @@ var _ = Java_Equals
 type ThrustAIVisitorFactory struct {
 }
 
-var ThrustAIVisitorFactory_Instance *ThrustAIVisitor = NewThrustAIVisitor()
+var ThrustAIVisitorFactory_Instance *ThrustAIVisitor 
 
 func NewThrustAIVisitorFactory() *ThrustAIVisitorFactory {
-    this := &ThrustAIVisitorFactory{}
+javaObject := new(ThrustAIVisitorFactory)
+ return JavaInit_NewThrustAIVisitorFactory(javaObject, javaObject) }
+func JavaInit_NewThrustAIVisitorFactory(this *ThrustAIVisitorFactory, javaSelf any) *ThrustAIVisitorFactory {
+ThrustAIVisitorFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func ThrustAIVisitorFactory_GetInstance() *ThrustAIVisitor {
-        return ThrustAIVisitorFactory_Instance
+ThrustAIVisitorFactory_EnsureInitialized()
+
+        return (*ThrustAIVisitorFactory_Instance_Access())
 }
 
+var ThrustAIVisitorFactory_classInit JavaClassInit
+func ThrustAIVisitorFactory_EnsureInitialized() {
+ThrustAIVisitorFactory_classInit.Ensure(func() {
+ThrustAIVisitorFactory_Instance = NewThrustAIVisitor()
+})
+}
+func ThrustAIVisitorFactory_Instance_Access() **ThrustAIVisitor { ThrustAIVisitorFactory_EnsureInitialized(); return &ThrustAIVisitorFactory_Instance }

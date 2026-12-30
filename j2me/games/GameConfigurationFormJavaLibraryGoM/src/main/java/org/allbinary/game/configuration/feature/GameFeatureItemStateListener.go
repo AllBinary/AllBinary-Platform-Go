@@ -49,7 +49,7 @@ type GameFeatureItemStateListener struct {
 
 // Implements ItemStateListener
 
-var GameFeatureItemStateListener_ToggleList IBasicArrayList = NewBasicArrayListD()
+var GameFeatureItemStateListener_ToggleList IBasicArrayList 
 
 func (this *GameFeatureItemStateListener) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -58,7 +58,12 @@ func (this *GameFeatureItemStateListener) initFields() {
 
 
 func NewGameFeatureItemStateListener(gameOptionsForm *GameOptionsForm) *GameFeatureItemStateListener {
-    this := &GameFeatureItemStateListener{}
+javaObject := new(GameFeatureItemStateListener)
+ return JavaInit_NewGameFeatureItemStateListener(javaObject, javaObject, gameOptionsForm) }
+func JavaInit_NewGameFeatureItemStateListener(this *GameFeatureItemStateListener, javaSelf any, gameOptionsForm *GameOptionsForm) *GameFeatureItemStateListener {
+GameFeatureItemStateListener_EnsureInitialized()
+
+    
     this.initFields()
         this.GameOptionsForm = gameOptionsForm
         var gameFeatureFactory *GameFeatureFactory = GameFeatureFactory_GetInstance(); _ = gameFeatureFactory
@@ -75,13 +80,19 @@ func NewGameFeatureItemStateListener(gameOptionsForm *GameOptionsForm) *GameFeat
 
 
 func GameFeatureItemStateListener_Add(gameFeature IGameFeature) {
-        if !GameFeatureItemStateListener_ToggleList.Contains(gameFeature) {
-            GameFeatureItemStateListener_ToggleList.Add(gameFeature)
+gameFeature = JavaDesktopDynamic(gameFeature)
+
+GameFeatureItemStateListener_EnsureInitialized()
+
+        if !(*GameFeatureItemStateListener_ToggleList_Access()).Contains(gameFeature) {
+            (*GameFeatureItemStateListener_ToggleList_Access()).Add(gameFeature)
         }
 }
 
 
 func (this *GameFeatureItemStateListener) ItemStateChanged(item ILcduiItem) {
+item = JavaDesktopDynamic(item)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -92,7 +103,7 @@ func (this *GameFeatureItemStateListener) ItemStateChanged(item ILcduiItem) {
                 }
             }()
             var itemLabel string = item.GetLabel(); _ = itemLabel
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(CommonLabels_GetInstance().ITEM_LABEL).Append(itemLabel)), this, "itemStateChanged")
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(CommonLabels_GetInstance().ITEM_LABEL).Append(itemLabel)), this, "itemStateChanged")
             if func() bool { _, ok := any(item).(*GameConfigurationGauge); return ok }() {
                 GameConfigurationUtil_GetInstance().Change(this.GameOptionsForm, func() *GameConfigurationGauge { value := any(item); if value == nil { var zero *GameConfigurationGauge; return zero }; return value.(*GameConfigurationGauge) }())
             } else if func() bool { _, ok := any(item).(IChoiceGroup); return ok }() {
@@ -109,3 +120,10 @@ func (this *GameFeatureItemStateListener) ItemStateChanged(item ILcduiItem) {
         }
 }
 
+var GameFeatureItemStateListener_classInit JavaClassInit
+func GameFeatureItemStateListener_EnsureInitialized() {
+GameFeatureItemStateListener_classInit.Ensure(func() {
+GameFeatureItemStateListener_ToggleList = NewBasicArrayListD()
+})
+}
+func GameFeatureItemStateListener_ToggleList_Access() *IBasicArrayList { GameFeatureItemStateListener_EnsureInitialized(); return &GameFeatureItemStateListener_ToggleList }

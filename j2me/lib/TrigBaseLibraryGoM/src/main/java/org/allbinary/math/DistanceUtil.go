@@ -46,21 +46,28 @@ type DistanceUtil struct {
     MathUtil *MathUtil
 }
 
-var DistanceUtil_Instance *DistanceUtil = NewDistanceUtil()
+var DistanceUtil_Instance *DistanceUtil 
 
 func (this *DistanceUtil) initFields() {
     this.MathUtil = MathUtil_GetInstance()
 }
 
 func NewDistanceUtil() *DistanceUtil {
-    this := &DistanceUtil{}
+javaObject := new(DistanceUtil)
+ return JavaInit_NewDistanceUtil(javaObject, javaObject) }
+func JavaInit_NewDistanceUtil(this *DistanceUtil, javaSelf any) *DistanceUtil {
+DistanceUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func DistanceUtil_GetInstance() *DistanceUtil {
-        return DistanceUtil_Instance
+DistanceUtil_EnsureInitialized()
+
+        return (*DistanceUtil_Instance_Access())
 }
 
 
@@ -70,3 +77,11 @@ func (this *DistanceUtil) GetDistance(x1 int, y1 int, x2 int, y2 int) int {
         return this.MathUtil.Sqrt((dx * dx) + (dy * dy))
 }
 
+
+var DistanceUtil_classInit JavaClassInit
+func DistanceUtil_EnsureInitialized() {
+DistanceUtil_classInit.Ensure(func() {
+DistanceUtil_Instance = NewDistanceUtil()
+})
+}
+func DistanceUtil_Instance_Access() **DistanceUtil { DistanceUtil_EnsureInitialized(); return &DistanceUtil_Instance }

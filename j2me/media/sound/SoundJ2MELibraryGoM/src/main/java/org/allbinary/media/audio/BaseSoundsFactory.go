@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BaseSoundsFactory struct {
+javaDesktopSelf any
+
     Initialized bool
 }
 
@@ -67,7 +69,12 @@ func (this *BaseSoundsFactory) initFields() {
 }
 
 func NewBaseSoundsFactory() *BaseSoundsFactory {
-    this := &BaseSoundsFactory{}
+javaObject := new(BaseSoundsFactory)
+ return JavaInit_NewBaseSoundsFactory(javaObject, javaObject) }
+func JavaInit_NewBaseSoundsFactory(this *BaseSoundsFactory, javaSelf any) *BaseSoundsFactory {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
     return this
 }
@@ -92,3 +99,5 @@ func (this *BaseSoundsFactory) IsInitialized() bool {
         return this.Initialized
 }
 
+func (this *BaseSoundsFactory) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BaseSoundsFactory) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

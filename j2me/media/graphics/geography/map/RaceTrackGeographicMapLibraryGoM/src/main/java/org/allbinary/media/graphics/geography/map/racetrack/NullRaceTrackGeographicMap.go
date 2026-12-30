@@ -47,10 +47,15 @@ type NullRaceTrackGeographicMap struct {
 
 // Implements RaceTrackGeographicMapInterface
 
-var NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAP *NullRaceTrackGeographicMap = NewNullRaceTrackGeographicMap()
+var NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAP *NullRaceTrackGeographicMap 
 
 func NewNullRaceTrackGeographicMap() *NullRaceTrackGeographicMap {
-    this := &NullRaceTrackGeographicMap{}
+javaObject := new(NullRaceTrackGeographicMap)
+ return JavaInit_NewNullRaceTrackGeographicMap(javaObject, javaObject) }
+func JavaInit_NewNullRaceTrackGeographicMap(this *NullRaceTrackGeographicMap, javaSelf any) *NullRaceTrackGeographicMap {
+NullRaceTrackGeographicMap_EnsureInitialized()
+
+    
     return this
 }
 
@@ -77,6 +82,8 @@ func (this *NullRaceTrackGeographicMap) GetAllBinaryTiledLayer() IAllBinaryTiled
 
 // throws Exception
 func (this *NullRaceTrackGeographicMap) GetCellPositionsAt(layer ILayer, currentCellPositionArray [][]IGeographicMapCellPosition, cellPositionArray [][]IGeographicMapCellPosition) bool {
+layer = JavaDesktopDynamic(layer)
+
         panic(errors.New(fmt.Sprint()))
 }
 
@@ -106,6 +113,8 @@ func (this *NullRaceTrackGeographicMap) GetCellTypeAtXY(x int, y int) IGeographi
 
 // throws Exception
 func (this *NullRaceTrackGeographicMap) GetCellTypeAt(geographicMapCellPosition IGeographicMapCellPosition) IGeographicMapCellType {
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
         panic(errors.New(fmt.Sprint()))
 }
 
@@ -140,12 +149,21 @@ func (this *NullRaceTrackGeographicMap) SetRaceTrackInfo(aRaceTrackInfo *RaceTra
 }
 
 
-func (this *NullRaceTrackGeographicMap) GetRaceTrackData() *RaceTrackData {
+func (this *NullRaceTrackGeographicMap) GetRaceTrackData() IRaceTrackData {
         panic(errors.New(fmt.Sprint()))
 }
 
 
-func (this *NullRaceTrackGeographicMap) SetRaceTrackData(raceTrackData *RaceTrackData) {
+func (this *NullRaceTrackGeographicMap) SetRaceTrackData(raceTrackData IRaceTrackData) {
+raceTrackData = JavaDesktopDynamic(raceTrackData)
+
         panic(errors.New(fmt.Sprint()))
 }
 
+var NullRaceTrackGeographicMap_classInit JavaClassInit
+func NullRaceTrackGeographicMap_EnsureInitialized() {
+NullRaceTrackGeographicMap_classInit.Ensure(func() {
+NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAP = NewNullRaceTrackGeographicMap()
+})
+}
+func NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAP_Access() **NullRaceTrackGeographicMap { NullRaceTrackGeographicMap_EnsureInitialized(); return &NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAP }

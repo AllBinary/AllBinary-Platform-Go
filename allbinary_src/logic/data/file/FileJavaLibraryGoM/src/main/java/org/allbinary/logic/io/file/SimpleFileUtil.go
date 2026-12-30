@@ -51,7 +51,7 @@ type SimpleFileUtil struct {
     StreamUtil *StreamUtil
 }
 
-var SimpleFileUtil_Instance *SimpleFileUtil = NewSimpleFileUtil()
+var SimpleFileUtil_Instance *SimpleFileUtil 
 
 func (this *SimpleFileUtil) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -63,29 +63,42 @@ func (this *SimpleFileUtil) initFields() {
 }
 
 func NewSimpleFileUtil() *SimpleFileUtil {
-    this := &SimpleFileUtil{}
+javaObject := new(SimpleFileUtil)
+ return JavaInit_NewSimpleFileUtil(javaObject, javaObject) }
+func JavaInit_NewSimpleFileUtil(this *SimpleFileUtil, javaSelf any) *SimpleFileUtil {
+SimpleFileUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func SimpleFileUtil_GetInstance() *SimpleFileUtil {
-        return SimpleFileUtil_Instance
+SimpleFileUtil_EnsureInitialized()
+
+        return (*SimpleFileUtil_Instance_Access())
 }
 
 
 func SimpleFileUtil_NullOutputStream() IOutputStream {
-        return NullOutputStream_NULL_OUTPUT_STREAM
+SimpleFileUtil_EnsureInitialized()
+
+        return (*NullOutputStream_NULL_OUTPUT_STREAM_Access())
 }
 
 
 func SimpleFileUtil_NullWriter() IWriter {
-        return NullWriter_NULL_WRITER
+SimpleFileUtil_EnsureInitialized()
+
+        return (*NullWriter_NULL_WRITER_Access())
 }
 
 
 func SimpleFileUtil_NullReader() IReader {
-        return NullReader_NULL_READER
+SimpleFileUtil_EnsureInitialized()
+
+        return (*NullReader_NULL_READER_Access())
 }
 
 
@@ -149,6 +162,14 @@ func (this *SimpleFileUtil) CreateStringFromArrayOfStrings(stringArray []string)
         for index := int(0); index < size; index++ {
             stringMaker.Append(stringArray[index])
         }
-        return fmt.Sprint(stringMaker)
+        return JavaDesktopString(stringMaker)
 }
 
+
+var SimpleFileUtil_classInit JavaClassInit
+func SimpleFileUtil_EnsureInitialized() {
+SimpleFileUtil_classInit.Ensure(func() {
+SimpleFileUtil_Instance = NewSimpleFileUtil()
+})
+}
+func SimpleFileUtil_Instance_Access() **SimpleFileUtil { SimpleFileUtil_EnsureInitialized(); return &SimpleFileUtil_Instance }

@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type SpecialDemoGameMidlet struct {
+javaDesktopSelf any
+
     DemoGameMidlet
 }
 
@@ -60,9 +62,18 @@ func (this *SpecialDemoGameMidlet) SpecialDemoGameMidlet_() *SpecialDemoGameMidl
 
 
 
-func NewSpecialDemoGameMidlet(clientInformationFactory *ClientInformationFactory, licenseLoadingType *LicenseLoadingType, demoSetupFactory *LicensedDemoSetupFactory, licenseCheckRunnableFactory *LicenseCheckRunnableFactory) *SpecialDemoGameMidlet {
-    this := &SpecialDemoGameMidlet{}
-        this.DemoGameMidlet = *NewDemoGameMidlet(clientInformationFactory)
+func NewSpecialDemoGameMidlet(clientInformationFactory IClientInformationFactory, licenseLoadingType *LicenseLoadingType, demoSetupFactory *LicensedDemoSetupFactory, licenseCheckRunnableFactory *LicenseCheckRunnableFactory) *SpecialDemoGameMidlet {
+clientInformationFactory = JavaDesktopDynamic(clientInformationFactory)
+
+javaObject := new(SpecialDemoGameMidlet)
+ return JavaInit_NewSpecialDemoGameMidlet(javaObject, javaObject, clientInformationFactory, licenseLoadingType, demoSetupFactory, licenseCheckRunnableFactory) }
+func JavaInit_NewSpecialDemoGameMidlet(this *SpecialDemoGameMidlet, javaSelf any, clientInformationFactory IClientInformationFactory, licenseLoadingType *LicenseLoadingType, demoSetupFactory *LicensedDemoSetupFactory, licenseCheckRunnableFactory *LicenseCheckRunnableFactory) *SpecialDemoGameMidlet {
+this.javaDesktopSelf = javaSelf
+
+clientInformationFactory = JavaDesktopDynamic(clientInformationFactory)
+
+    
+        JavaInit_NewDemoGameMidlet(&this.DemoGameMidlet, javaSelf, clientInformationFactory)
     return this
 }
 
@@ -75,3 +86,5 @@ func (this *SpecialDemoGameMidlet) PreInit() {
         NewLicenseServerInitFileUtil().Init()
 }
 
+func (this *SpecialDemoGameMidlet) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *SpecialDemoGameMidlet) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

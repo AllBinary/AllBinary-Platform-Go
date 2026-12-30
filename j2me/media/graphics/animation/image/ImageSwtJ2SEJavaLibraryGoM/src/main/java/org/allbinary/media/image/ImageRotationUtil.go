@@ -47,7 +47,7 @@ type ImageRotationUtil struct {
     Features *Features
 }
 
-var ImageRotationUtil_Instance *ImageRotationUtil = NewImageRotationUtil()
+var ImageRotationUtil_Instance *ImageRotationUtil 
 
 func (this *ImageRotationUtil) initFields() {
     this.ImageSwtRotationUtil = ImageSwtRotationUtil_GetInstance()
@@ -56,18 +56,29 @@ func (this *ImageRotationUtil) initFields() {
 
 
 func ImageRotationUtil_GetInstance() *ImageRotationUtil {
-        return ImageRotationUtil_Instance
+ImageRotationUtil_EnsureInitialized()
+
+        return (*ImageRotationUtil_Instance_Access())
 }
 
 
 func NewImageRotationUtil() *ImageRotationUtil {
-    this := &ImageRotationUtil{}
+javaObject := new(ImageRotationUtil)
+ return JavaInit_NewImageRotationUtil(javaObject, javaObject) }
+func JavaInit_NewImageRotationUtil(this *ImageRotationUtil, javaSelf any) *ImageRotationUtil {
+ImageRotationUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func (this *ImageRotationUtil) RotateImage(originalImage IImage, image IImage, totalAngle int) {
+originalImage = JavaDesktopDynamic(originalImage)
+
+image = JavaDesktopDynamic(image)
+
         var originalImage2 IImage = originalImage; _ = originalImage2
         if this.Features.IsFeature(OpenGLFeatureFactory_GetInstance().OPENGL) {
             if image.GetType() >= OpenGLESImage_TYPE {
@@ -75,7 +86,7 @@ func (this *ImageRotationUtil) RotateImage(originalImage IImage, image IImage, t
                 openGLESImage.OpenGLESImage_().OpenGLESImageProperties.Angle = totalAngle
                 return
             } else {
-                PreLogUtil_Put("OpenGL but image is: " + fmt.Sprint(image) + " type: " + fmt.Sprint(image.GetType()), this, "rotateImage")
+                PreLogUtil_Put("OpenGL but image is: " + JavaDesktopString(image) + " type: " + JavaDesktopString(image.GetType()), this, "rotateImage")
             }
         }
         var originalSwtImage *EclipseImage = (func() *EclipseImage { value := any(originalImage2.GetImage()); if value == nil { var zero *EclipseImage; return zero }; return value.(*EclipseImage) }()); _ = originalSwtImage
@@ -87,13 +98,22 @@ func (this *ImageRotationUtil) RotateImage(originalImage IImage, image IImage, t
             gc = swtImage.GetGc()
             this.ImageSwtRotationUtil.RotateImage(originalSwtImage, copySwtImage, gc, totalAngle)
         } else {
-            PreLogUtil_Put("No rotation for: " + fmt.Sprint(image), this, "rotateImage")
+            PreLogUtil_Put("No rotation for: " + JavaDesktopString(image), this, "rotateImage")
         }
 }
 
 
 // throws Exception
 func (this *ImageRotationUtil) CreateRotatedImage(originalImage IImage, rotationInDegrees int) IImage {
+originalImage = JavaDesktopDynamic(originalImage)
+
         return originalImage
 }
 
+var ImageRotationUtil_classInit JavaClassInit
+func ImageRotationUtil_EnsureInitialized() {
+ImageRotationUtil_classInit.Ensure(func() {
+ImageRotationUtil_Instance = NewImageRotationUtil()
+})
+}
+func ImageRotationUtil_Instance_Access() **ImageRotationUtil { ImageRotationUtil_EnsureInitialized(); return &ImageRotationUtil_Instance }

@@ -43,11 +43,13 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type LayerBounds struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
     Rectangle *Rectangle
 }
 
-// Implements BoundsChangeEventListener
+// Implements *BoundsChangeEventListener
 
 // The Java class LayerBounds has subclasses so its variables are this interface
 type ILayerBounds interface {
@@ -70,7 +72,12 @@ func (this *LayerBounds) initFields() {
 
 
 func NewLayerBounds(rectangle *Rectangle) *LayerBounds {
-    this := &LayerBounds{}
+javaObject := new(LayerBounds)
+ return JavaInit_NewLayerBounds(javaObject, javaObject, rectangle) }
+func JavaInit_NewLayerBounds(this *LayerBounds, javaSelf any, rectangle *Rectangle) *LayerBounds {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         this.Rectangle = rectangle
     return this
@@ -83,10 +90,14 @@ func (this *LayerBounds) GetRectangleP() *Rectangle {
 
 
 func (this *LayerBounds) Visit(boundsVisitorInterface BoundsVisitorInterface) {
+boundsVisitorInterface = JavaDesktopDynamic(boundsVisitorInterface)
+
 }
 
 
 func (this *LayerBounds) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         ForcedLogUtil_Log(EventStrings_GetInstance().PERFORMANCE_MESSAGE, this)
 }
 
@@ -95,3 +106,5 @@ func (this *LayerBounds) OnBoundsChangeEvent(boundsChangeEvent *BoundsChangeEven
         this.Rectangle = boundsChangeEvent.GetRectangle()
 }
 
+func (this *LayerBounds) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *LayerBounds) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

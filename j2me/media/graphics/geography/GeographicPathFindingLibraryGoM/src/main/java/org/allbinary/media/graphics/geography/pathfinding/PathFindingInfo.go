@@ -51,10 +51,10 @@ type PathFindingInfo struct {
 
 // Implements PathFindingInfoInterface
 
-var PathFindingInfo_NULL_PATH_FINDING_INFO *PathFindingInfo = NewPathFindingInfo(PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE, BasicArrayListUtil_GetInstance().GetImmutableInstance(), BasicArrayListUtil_GetInstance().GetImmutableInstance())
+var PathFindingInfo_NULL_PATH_FINDING_INFO *PathFindingInfo 
 
 func (this *PathFindingInfo) initFields() {
-    this.PathFinder = GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASE
+    this.PathFinder = (*GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASE_Access())
     
     
     
@@ -62,7 +62,24 @@ func (this *PathFindingInfo) initFields() {
 
 
 func NewPathFindingInfo(pathFindingNodeCostInfoFactoryInterface IPathFindingNodeCostInfoFactoryBase, startPathFindingNodeList IBasicArrayList, endPathFindingNodeList IBasicArrayList) *PathFindingInfo {
-    this := &PathFindingInfo{}
+pathFindingNodeCostInfoFactoryInterface = JavaDesktopDynamic(pathFindingNodeCostInfoFactoryInterface)
+
+startPathFindingNodeList = JavaDesktopDynamic(startPathFindingNodeList)
+
+endPathFindingNodeList = JavaDesktopDynamic(endPathFindingNodeList)
+
+javaObject := new(PathFindingInfo)
+ return JavaInit_NewPathFindingInfo(javaObject, javaObject, pathFindingNodeCostInfoFactoryInterface, startPathFindingNodeList, endPathFindingNodeList) }
+func JavaInit_NewPathFindingInfo(this *PathFindingInfo, javaSelf any, pathFindingNodeCostInfoFactoryInterface IPathFindingNodeCostInfoFactoryBase, startPathFindingNodeList IBasicArrayList, endPathFindingNodeList IBasicArrayList) *PathFindingInfo {
+pathFindingNodeCostInfoFactoryInterface = JavaDesktopDynamic(pathFindingNodeCostInfoFactoryInterface)
+
+startPathFindingNodeList = JavaDesktopDynamic(startPathFindingNodeList)
+
+endPathFindingNodeList = JavaDesktopDynamic(endPathFindingNodeList)
+
+PathFindingInfo_EnsureInitialized()
+
+    
     this.initFields()
         this.PathFindingNodeCostInfoFactoryInterface = pathFindingNodeCostInfoFactoryInterface
         this.StartPathFindingNodeList = startPathFindingNodeList
@@ -87,16 +104,22 @@ func (this *PathFindingInfo) GetPathFinder() IGeographicPathFinderBase {
 
 
 func (this *PathFindingInfo) AddStartPathFindingNode(startPathFindingNode IPathFindingNode) {
+startPathFindingNode = JavaDesktopDynamic(startPathFindingNode)
+
         this.StartPathFindingNodeList.Add(startPathFindingNode)
 }
 
 
 func (this *PathFindingInfo) AddEndPathFindingNode(endPathFindingNode IPathFindingNode) {
+endPathFindingNode = JavaDesktopDynamic(endPathFindingNode)
+
         this.EndPathFindingNodeList.Add(endPathFindingNode)
 }
 
 
 func (this *PathFindingInfo) SetPathFinder(pathFinder IGeographicPathFinderBase) {
+pathFinder = JavaDesktopDynamic(pathFinder)
+
         this.PathFinder = pathFinder
 }
 
@@ -105,3 +128,10 @@ func (this *PathFindingInfo) GetPathFindingNodeCostInfoFactoryInterface() IPathF
         return this.PathFindingNodeCostInfoFactoryInterface
 }
 
+var PathFindingInfo_classInit JavaClassInit
+func PathFindingInfo_EnsureInitialized() {
+PathFindingInfo_classInit.Ensure(func() {
+PathFindingInfo_NULL_PATH_FINDING_INFO = NewPathFindingInfo((*PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE_Access()), BasicArrayListUtil_GetInstance().GetImmutableInstance(), BasicArrayListUtil_GetInstance().GetImmutableInstance())
+})
+}
+func PathFindingInfo_NULL_PATH_FINDING_INFO_Access() **PathFindingInfo { PathFindingInfo_EnsureInitialized(); return &PathFindingInfo_NULL_PATH_FINDING_INFO }

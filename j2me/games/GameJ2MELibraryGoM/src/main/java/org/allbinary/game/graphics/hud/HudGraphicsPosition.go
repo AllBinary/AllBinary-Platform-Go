@@ -47,7 +47,7 @@ type HudGraphicsPosition struct {
     Point IGPoint
 }
 
-var HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITION *HudGraphicsPosition = NewHudGraphicsPosition(PointFactory_GetInstance().ZERO_ZERO, 9)
+var HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITION *HudGraphicsPosition 
 
 func (this *HudGraphicsPosition) initFields() {
     
@@ -56,7 +56,16 @@ func (this *HudGraphicsPosition) initFields() {
 
 
 func NewHudGraphicsPosition(point IGPoint, anchor int) *HudGraphicsPosition {
-    this := &HudGraphicsPosition{}
+point = JavaDesktopDynamic(point)
+
+javaObject := new(HudGraphicsPosition)
+ return JavaInit_NewHudGraphicsPosition(javaObject, javaObject, point, anchor) }
+func JavaInit_NewHudGraphicsPosition(this *HudGraphicsPosition, javaSelf any, point IGPoint, anchor int) *HudGraphicsPosition {
+point = JavaDesktopDynamic(point)
+
+HudGraphicsPosition_EnsureInitialized()
+
+    
     this.initFields()
         this.SetAnchor(anchor)
         this.SetPoint(point)
@@ -80,6 +89,15 @@ func (this *HudGraphicsPosition) GetPoint() IGPoint {
 
 
 func (this *HudGraphicsPosition) SetPoint(point IGPoint) {
+point = JavaDesktopDynamic(point)
+
         this.Point = point
 }
 
+var HudGraphicsPosition_classInit JavaClassInit
+func HudGraphicsPosition_EnsureInitialized() {
+HudGraphicsPosition_classInit.Ensure(func() {
+HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITION = NewHudGraphicsPosition(PointFactory_GetInstance().ZERO_ZERO, 9)
+})
+}
+func HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITION_Access() **HudGraphicsPosition { HudGraphicsPosition_EnsureInitialized(); return &HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITION }

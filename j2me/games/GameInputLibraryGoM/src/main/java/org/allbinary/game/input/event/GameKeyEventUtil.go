@@ -48,7 +48,10 @@ type GameKeyEventUtil struct {
 
 
 func NewGameKeyEventUtil() *GameKeyEventUtil {
-    this := &GameKeyEventUtil{}
+javaObject := new(GameKeyEventUtil)
+ return JavaInit_NewGameKeyEventUtil(javaObject, javaObject) }
+func JavaInit_NewGameKeyEventUtil(this *GameKeyEventUtil, javaSelf any) *GameKeyEventUtil {
+    
     return this
 }
 

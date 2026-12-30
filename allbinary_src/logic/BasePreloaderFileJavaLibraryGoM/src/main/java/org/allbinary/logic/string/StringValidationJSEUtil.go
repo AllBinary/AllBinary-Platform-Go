@@ -48,7 +48,10 @@ type StringValidationJSEUtil struct {
 
 
 func NewStringValidationJSEUtil() *StringValidationJSEUtil {
-    this := &StringValidationJSEUtil{}
+javaObject := new(StringValidationJSEUtil)
+ return JavaInit_NewStringValidationJSEUtil(javaObject, javaObject) }
+func JavaInit_NewStringValidationJSEUtil(this *StringValidationJSEUtil, javaSelf any) *StringValidationJSEUtil {
+    
     return this
 }
 

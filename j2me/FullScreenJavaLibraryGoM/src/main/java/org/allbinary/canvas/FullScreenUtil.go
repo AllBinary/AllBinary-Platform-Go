@@ -45,21 +45,32 @@ var _ = unicode.IsDigit
 type FullScreenUtil struct {
 }
 
-var FullScreenUtil_Instance *FullScreenUtil = NewFullScreenUtil()
+var FullScreenUtil_Instance *FullScreenUtil 
 
 func NewFullScreenUtil() *FullScreenUtil {
-    this := &FullScreenUtil{}
+javaObject := new(FullScreenUtil)
+ return JavaInit_NewFullScreenUtil(javaObject, javaObject) }
+func JavaInit_NewFullScreenUtil(this *FullScreenUtil, javaSelf any) *FullScreenUtil {
+FullScreenUtil_EnsureInitialized()
+
+    
     return this
 }
 
 
 func FullScreenUtil_GetInstance() *FullScreenUtil {
-        return FullScreenUtil_Instance
+FullScreenUtil_EnsureInitialized()
+
+        return (*FullScreenUtil_Instance_Access())
 }
 
 
 // throws Exception
 func (this *FullScreenUtil) InitOnRun(fullScreenInterface ICanvas, commandListener CommandListener) {
+commandListener = JavaDesktopDynamic(commandListener)
+
+fullScreenInterface = JavaDesktopDynamic(fullScreenInterface)
+
         (func() IRunnableCanvas { value := any(fullScreenInterface); if value == nil { var zero IRunnableCanvas; return zero }; return value.(IRunnableCanvas) }()).WaitOnNotify(0)
         if commandListener != nil {
             this.Init(fullScreenInterface)
@@ -68,6 +79,8 @@ func (this *FullScreenUtil) InitOnRun(fullScreenInterface ICanvas, commandListen
 
 
 func (this *FullScreenUtil) Init(fullScreenInterface ICanvas) {
+fullScreenInterface = JavaDesktopDynamic(fullScreenInterface)
+
         var mainFeatureFactory *MainFeatureFactory = MainFeatureFactory_GetInstance(); _ = mainFeatureFactory
         var features *Features = Features_GetInstance(); _ = features
         if features.IsFeature(mainFeatureFactory.FULL_SCREEN) {
@@ -89,6 +102,15 @@ func (this *FullScreenUtil) IsScreenChange(isFullScreen bool) bool {
 
 
 func (this *FullScreenUtil) IsScreenChangeCanvas(fullScreenInterface ICanvas) bool {
+fullScreenInterface = JavaDesktopDynamic(fullScreenInterface)
+
         return this.IsScreenChange(fullScreenInterface.IsFullScreenMode())
 }
 
+var FullScreenUtil_classInit JavaClassInit
+func FullScreenUtil_EnsureInitialized() {
+FullScreenUtil_classInit.Ensure(func() {
+FullScreenUtil_Instance = NewFullScreenUtil()
+})
+}
+func FullScreenUtil_Instance_Access() **FullScreenUtil { FullScreenUtil_EnsureInitialized(); return &FullScreenUtil_Instance }

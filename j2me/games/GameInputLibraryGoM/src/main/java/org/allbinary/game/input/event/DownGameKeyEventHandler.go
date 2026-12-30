@@ -47,8 +47,8 @@ type DownGameKeyEventHandler struct {
     PlayerInputIdFactory *LocalPlayerInputIdFactory
 }
 
-var DownGameKeyEventHandler_Instance *DownGameKeyEventHandler = NewDownGameKeyEventHandler()
-var DownGameKeyEventHandler_InstanceArray []IDownGameKeyEventHandlerBase = []IDownGameKeyEventHandlerBase{NewDownGameKeyEventHandlerBase(), NewDownGameKeyEventHandlerBase(), NewDownGameKeyEventHandlerBase(), NewDownGameKeyEventHandlerBase(), NewDownGameKeyEventHandlerBase(), NewDownGameKeyEventHandlerBase()}
+var DownGameKeyEventHandler_Instance *DownGameKeyEventHandler 
+var DownGameKeyEventHandler_InstanceArray []IDownGameKeyEventHandlerBase 
 
 func (this *DownGameKeyEventHandler) initFields() {
     this.PlayerInputIdFactory = LocalPlayerInputIdFactory_GetInstance()
@@ -56,24 +56,31 @@ func (this *DownGameKeyEventHandler) initFields() {
 
 
 func DownGameKeyEventHandler_GetInstance() *DownGameKeyEventHandler {
-        return DownGameKeyEventHandler_Instance
+DownGameKeyEventHandler_EnsureInitialized()
+
+        return (*DownGameKeyEventHandler_Instance_Access())
 }
 
 
 func (this *DownGameKeyEventHandler) GetInstanceForDevice(deviceId int) IDownGameKeyEventHandlerBase {
         var playerInputId int = this.PlayerInputIdFactory.GetPlayerForDevice(deviceId); _ = playerInputId
-        return DownGameKeyEventHandler_InstanceArray[playerInputId]
+        return (*DownGameKeyEventHandler_InstanceArray_Access())[playerInputId]
 }
 
 
 func (this *DownGameKeyEventHandler) GetInstanceForPlayer(playerInputId int) IDownGameKeyEventHandlerBase {
-        return DownGameKeyEventHandler_InstanceArray[playerInputId]
+        return (*DownGameKeyEventHandler_InstanceArray_Access())[playerInputId]
 }
 
 
 func NewDownGameKeyEventHandler() *DownGameKeyEventHandler {
-    this := &DownGameKeyEventHandler{}
-    this.DownGameKeyEventHandlerBase = *NewDownGameKeyEventHandlerBase()
+javaObject := new(DownGameKeyEventHandler)
+ return JavaInit_NewDownGameKeyEventHandler(javaObject, javaObject) }
+func JavaInit_NewDownGameKeyEventHandler(this *DownGameKeyEventHandler, javaSelf any) *DownGameKeyEventHandler {
+DownGameKeyEventHandler_EnsureInitialized()
+
+    
+    JavaInit_NewDownGameKeyEventHandlerBase(&this.DownGameKeyEventHandlerBase, javaSelf)
     this.initFields()
     return this
 }
@@ -81,25 +88,39 @@ func NewDownGameKeyEventHandler() *DownGameKeyEventHandler {
 
 func (this *DownGameKeyEventHandler) RemoveAllListeners() {
         this.DownGameKeyEventHandlerBase.RemoveAllListeners()
-        for index := int(len(DownGameKeyEventHandler_InstanceArray) - 1); index >= 0; index-- {
-            DownGameKeyEventHandler_InstanceArray[index].RemoveAllListeners()
+        for index := int(len((*DownGameKeyEventHandler_InstanceArray_Access())) - 1); index >= 0; index-- {
+            (*DownGameKeyEventHandler_InstanceArray_Access())[index].RemoveAllListeners()
         }
 }
 
 
 func (this *DownGameKeyEventHandler) RemoveListenerSingleThreaded(eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
         this.DownGameKeyEventHandlerBase.RemoveListenerSingleThreaded(eventListenerInterface)
-        for index := int(len(DownGameKeyEventHandler_InstanceArray) - 1); index >= 0; index-- {
-            DownGameKeyEventHandler_InstanceArray[index].RemoveListenerSingleThreaded(eventListenerInterface)
+        for index := int(len((*DownGameKeyEventHandler_InstanceArray_Access())) - 1); index >= 0; index-- {
+            (*DownGameKeyEventHandler_InstanceArray_Access())[index].RemoveListenerSingleThreaded(eventListenerInterface)
         }
 }
 
 
 // synchronized
 func (this *DownGameKeyEventHandler) RemoveListener(eventListenerInterface EventListenerInterface) {
+eventListenerInterface = JavaDesktopDynamic(eventListenerInterface)
+
         this.DownGameKeyEventHandlerBase.RemoveListener(eventListenerInterface)
-        for index := int(len(DownGameKeyEventHandler_InstanceArray) - 1); index >= 0; index-- {
-            DownGameKeyEventHandler_InstanceArray[index].RemoveListener(eventListenerInterface)
+        for index := int(len((*DownGameKeyEventHandler_InstanceArray_Access())) - 1); index >= 0; index-- {
+            (*DownGameKeyEventHandler_InstanceArray_Access())[index].RemoveListener(eventListenerInterface)
         }
 }
 
+
+var DownGameKeyEventHandler_classInit JavaClassInit
+func DownGameKeyEventHandler_EnsureInitialized() {
+DownGameKeyEventHandler_classInit.Ensure(func() {
+DownGameKeyEventHandler_Instance = NewDownGameKeyEventHandler()
+DownGameKeyEventHandler_InstanceArray = []IDownGameKeyEventHandlerBase{NewDownGameKeyEventHandlerBase(), NewDownGameKeyEventHandlerBase(), NewDownGameKeyEventHandlerBase(), NewDownGameKeyEventHandlerBase(), NewDownGameKeyEventHandlerBase(), NewDownGameKeyEventHandlerBase()}
+})
+}
+func DownGameKeyEventHandler_Instance_Access() **DownGameKeyEventHandler { DownGameKeyEventHandler_EnsureInitialized(); return &DownGameKeyEventHandler_Instance }
+func DownGameKeyEventHandler_InstanceArray_Access() *[]IDownGameKeyEventHandlerBase { DownGameKeyEventHandler_EnsureInitialized(); return &DownGameKeyEventHandler_InstanceArray }

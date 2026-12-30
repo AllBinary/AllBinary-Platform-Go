@@ -46,7 +46,7 @@ type CountedPickedUpLayerInterfaceFactoryPool struct {
     List IBasicArrayList
 }
 
-var CountedPickedUpLayerInterfaceFactoryPool_SINGLETON *CountedPickedUpLayerInterfaceFactoryPool = NewCountedPickedUpLayerInterfaceFactoryPool()
+var CountedPickedUpLayerInterfaceFactoryPool_SINGLETON *CountedPickedUpLayerInterfaceFactoryPool 
 
 func (this *CountedPickedUpLayerInterfaceFactoryPool) initFields() {
     
@@ -54,7 +54,12 @@ func (this *CountedPickedUpLayerInterfaceFactoryPool) initFields() {
 
 
 func NewCountedPickedUpLayerInterfaceFactoryPool() *CountedPickedUpLayerInterfaceFactoryPool {
-    this := &CountedPickedUpLayerInterfaceFactoryPool{}
+javaObject := new(CountedPickedUpLayerInterfaceFactoryPool)
+ return JavaInit_NewCountedPickedUpLayerInterfaceFactoryPool(javaObject, javaObject) }
+func JavaInit_NewCountedPickedUpLayerInterfaceFactoryPool(this *CountedPickedUpLayerInterfaceFactoryPool, javaSelf any) *CountedPickedUpLayerInterfaceFactoryPool {
+CountedPickedUpLayerInterfaceFactoryPool_EnsureInitialized()
+
+    
     this.initFields()
         this.List = NewBasicArrayListD()
     return this
@@ -67,11 +72,22 @@ func (this *CountedPickedUpLayerInterfaceFactoryPool) GetList() IBasicArrayList 
 
 
 func CountedPickedUpLayerInterfaceFactoryPool_GetInstance() *CountedPickedUpLayerInterfaceFactoryPool {
-        return CountedPickedUpLayerInterfaceFactoryPool_SINGLETON
+CountedPickedUpLayerInterfaceFactoryPool_EnsureInitialized()
+
+        return (*CountedPickedUpLayerInterfaceFactoryPool_SINGLETON_Access())
 }
 
 
 func CountedPickedUpLayerInterfaceFactoryPool_Init() {
-        CountedPickedUpLayerInterfaceFactoryPool_SINGLETON = NewCountedPickedUpLayerInterfaceFactoryPool()
+CountedPickedUpLayerInterfaceFactoryPool_EnsureInitialized()
+
+        (*CountedPickedUpLayerInterfaceFactoryPool_SINGLETON_Access()) = NewCountedPickedUpLayerInterfaceFactoryPool()
 }
 
+var CountedPickedUpLayerInterfaceFactoryPool_classInit JavaClassInit
+func CountedPickedUpLayerInterfaceFactoryPool_EnsureInitialized() {
+CountedPickedUpLayerInterfaceFactoryPool_classInit.Ensure(func() {
+CountedPickedUpLayerInterfaceFactoryPool_SINGLETON = NewCountedPickedUpLayerInterfaceFactoryPool()
+})
+}
+func CountedPickedUpLayerInterfaceFactoryPool_SINGLETON_Access() **CountedPickedUpLayerInterfaceFactoryPool { CountedPickedUpLayerInterfaceFactoryPool_EnsureInitialized(); return &CountedPickedUpLayerInterfaceFactoryPool_SINGLETON }

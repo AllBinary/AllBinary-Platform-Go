@@ -51,23 +51,30 @@ type GameKeyFromMotionGestureEventListener struct {
 
 func (this *GameKeyFromMotionGestureEventListener) initFields() {
     this.LogUtil = LogUtil_GetInstance()
-    this.PreviousGameKeyEvent = GameKeyEvent_NONE
+    this.PreviousGameKeyEvent = (*GameKeyEvent_NONE_Access())
 }
 
 func NewGameKeyFromMotionGestureEventListener() *GameKeyFromMotionGestureEventListener {
-    this := &GameKeyFromMotionGestureEventListener{}
-    this.CompleteMotionGestureInputEventListener = *NewCompleteMotionGestureInputEventListener()
+javaObject := new(GameKeyFromMotionGestureEventListener)
+ return JavaInit_NewGameKeyFromMotionGestureEventListener(javaObject, javaObject) }
+func JavaInit_NewGameKeyFromMotionGestureEventListener(this *GameKeyFromMotionGestureEventListener, javaSelf any) *GameKeyFromMotionGestureEventListener {
+    
+    JavaInit_NewCompleteMotionGestureInputEventListener(&this.CompleteMotionGestureInputEventListener, javaSelf)
     this.initFields()
     return this
 }
 
 
 func (this *GameKeyFromMotionGestureEventListener) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         ForcedLogUtil_Log(EventStrings_GetInstance().PERFORMANCE_MESSAGE, this)
 }
 
 
 func (this *GameKeyFromMotionGestureEventListener) OnCompleteMotionGestureInputEvent(completeMotionGestureInputEvent ICompleteMotionGestureInputEvent) {
+completeMotionGestureInputEvent = JavaDesktopDynamic(completeMotionGestureInputEvent)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -80,11 +87,11 @@ func (this *GameKeyFromMotionGestureEventListener) OnCompleteMotionGestureInputE
             var gameKeyCompleteMotionGestureInputEvent IGameKeyCompleteMotionGestureInputEvent = func() IGameKeyCompleteMotionGestureInputEvent { value := any(completeMotionGestureInputEvent); if value == nil { var zero IGameKeyCompleteMotionGestureInputEvent; return zero }; return value.(IGameKeyCompleteMotionGestureInputEvent) }(); _ = gameKeyCompleteMotionGestureInputEvent
             var gameKeyEvent *GameKeyEvent = gameKeyCompleteMotionGestureInputEvent.GetGameKeyEvent(); _ = gameKeyEvent
             if gameKeyEvent != this.PreviousGameKeyEvent {
-                if this.PreviousGameKeyEvent != GameKeyEvent_NONE {
+                if this.PreviousGameKeyEvent != (*GameKeyEvent_NONE_Access()) {
                     UpGameKeyEventHandler_GetInstance().FireEvent(this.PreviousGameKeyEvent)
                 }
                 this.PreviousGameKeyEvent = gameKeyEvent
-                if gameKeyEvent != nil && gameKeyEvent != GameKeyEvent_NONE {
+                if gameKeyEvent != nil && gameKeyEvent != (*GameKeyEvent_NONE_Access()) {
                     DownGameKeyEventHandler_GetInstance().FireEvent(gameKeyEvent)
                 }
             }

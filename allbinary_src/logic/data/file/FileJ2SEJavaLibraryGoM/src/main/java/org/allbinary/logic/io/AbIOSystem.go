@@ -46,21 +46,28 @@ type AbIOSystem struct {
     Type string
 }
 
-var AbIOSystem_Instance *AbIOSystem = NewAbIOSystem()
+var AbIOSystem_Instance *AbIOSystem 
 
 func (this *AbIOSystem) initFields() {
     this.Type = "java.io"
 }
 
 func NewAbIOSystem() *AbIOSystem {
-    this := &AbIOSystem{}
+javaObject := new(AbIOSystem)
+ return JavaInit_NewAbIOSystem(javaObject, javaObject) }
+func JavaInit_NewAbIOSystem(this *AbIOSystem, javaSelf any) *AbIOSystem {
+AbIOSystem_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func AbIOSystem_GetInstance() *AbIOSystem {
-        return AbIOSystem_Instance
+AbIOSystem_EnsureInitialized()
+
+        return (*AbIOSystem_Instance_Access())
 }
 
 
@@ -78,3 +85,11 @@ func (this *AbIOSystem) IsType(type_ string) bool {
     panic("unreachable")
 }
 
+
+var AbIOSystem_classInit JavaClassInit
+func AbIOSystem_EnsureInitialized() {
+AbIOSystem_classInit.Ensure(func() {
+AbIOSystem_Instance = NewAbIOSystem()
+})
+}
+func AbIOSystem_Instance_Access() **AbIOSystem { AbIOSystem_EnsureInitialized(); return &AbIOSystem_Instance }

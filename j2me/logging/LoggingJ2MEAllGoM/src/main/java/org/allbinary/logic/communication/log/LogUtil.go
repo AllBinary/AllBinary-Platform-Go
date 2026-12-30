@@ -48,7 +48,7 @@ type LogUtil struct {
     LOG_SUCCESS string
 }
 
-var LogUtil_Instance *LogUtil = NewLogUtil()
+var LogUtil_Instance *LogUtil 
 
 func (this *LogUtil) initFields() {
     this.LogFormatUtil = LogFormatUtil_GetInstance()
@@ -57,12 +57,19 @@ func (this *LogUtil) initFields() {
 
 
 func LogUtil_GetInstance() *LogUtil {
-        return LogUtil_Instance
+LogUtil_EnsureInitialized()
+
+        return (*LogUtil_Instance_Access())
 }
 
 
 func NewLogUtil() *LogUtil {
-    this := &LogUtil{}
+javaObject := new(LogUtil)
+ return JavaInit_NewLogUtil(javaObject, javaObject) }
+func JavaInit_NewLogUtil(this *LogUtil, javaSelf any) *LogUtil {
+LogUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -80,7 +87,7 @@ func (this *LogUtil) PutL(log *Log) {
 func (this *LogUtil) PutF(specialMessage string, anyType any, functionName string) {
         var className string = CommonStrings_GetInstance().EMPTY; _ = className
         if Java_ClassName(reflect.TypeOf(anyType)) != "" {
-            className = fmt.Sprint(NewStringMaker().Append(Java_ClassName(reflect.TypeOf(anyType))).Append(CommonSeps_GetInstance().COLON).Append(strconv.FormatInt(int64(TsUtil_GetInstance().HashCode(anyType)), 16)))
+            className = JavaDesktopString(NewStringMaker().Append(Java_ClassName(reflect.TypeOf(anyType))).Append(CommonSeps_GetInstance().COLON).Append(strconv.FormatInt(int64(TsUtil_GetInstance().HashCode(anyType)), 16)))
         }
         var message string = this.LogFormatUtil.GetS(className, functionName, specialMessage); _ = message
         fmt.Print(this.LOG_SUCCESS)
@@ -100,10 +107,18 @@ func (this *LogUtil) Put(specialMessage string, anyType any, functionName string
         if Java_ClassName(reflect.TypeOf(anyType)) != "" {
             var hashCodeValue int = TsUtil_GetInstance().HashCode(anyType); _ = hashCodeValue
             var hexString string = strconv.FormatInt(int64(hashCodeValue), 16); _ = hexString
-            className = fmt.Sprint(NewStringMaker().Append(Java_ClassName(reflect.TypeOf(anyType))).Append(CommonSeps_GetInstance().COLON).Append(hexString))
+            className = JavaDesktopString(NewStringMaker().Append(Java_ClassName(reflect.TypeOf(anyType))).Append(CommonSeps_GetInstance().COLON).Append(hexString))
         }
         var message string = this.LogFormatUtil.Get(className, functionName, specialMessage, exception); _ = message
         fmt.Print(this.LOG_SUCCESS)
         fmt.Println(message)
 }
 
+
+var LogUtil_classInit JavaClassInit
+func LogUtil_EnsureInitialized() {
+LogUtil_classInit.Ensure(func() {
+LogUtil_Instance = NewLogUtil()
+})
+}
+func LogUtil_Instance_Access() **LogUtil { LogUtil_EnsureInitialized(); return &LogUtil_Instance }

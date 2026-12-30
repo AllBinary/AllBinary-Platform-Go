@@ -45,16 +45,23 @@ var _ = unicode.IsDigit
 type RectangleCollisionUtil struct {
 }
 
-var RectangleCollisionUtil_Instance *RectangleCollisionUtil = NewRectangleCollisionUtil()
+var RectangleCollisionUtil_Instance *RectangleCollisionUtil 
 
 
 func RectangleCollisionUtil_GetInstance() *RectangleCollisionUtil {
-        return RectangleCollisionUtil_Instance
+RectangleCollisionUtil_EnsureInitialized()
+
+        return (*RectangleCollisionUtil_Instance_Access())
 }
 
 
 func NewRectangleCollisionUtil() *RectangleCollisionUtil {
-    this := &RectangleCollisionUtil{}
+javaObject := new(RectangleCollisionUtil)
+ return JavaInit_NewRectangleCollisionUtil(javaObject, javaObject) }
+func JavaInit_NewRectangleCollisionUtil(this *RectangleCollisionUtil, javaSelf any) *RectangleCollisionUtil {
+RectangleCollisionUtil_EnsureInitialized()
+
+    
     return this
 }
 
@@ -78,3 +85,11 @@ func (this *RectangleCollisionUtil) IsInside(rectX1 int, rectY1 int, rectX2 int,
     panic("unreachable")
 }
 
+
+var RectangleCollisionUtil_classInit JavaClassInit
+func RectangleCollisionUtil_EnsureInitialized() {
+RectangleCollisionUtil_classInit.Ensure(func() {
+RectangleCollisionUtil_Instance = NewRectangleCollisionUtil()
+})
+}
+func RectangleCollisionUtil_Instance_Access() **RectangleCollisionUtil { RectangleCollisionUtil_EnsureInitialized(); return &RectangleCollisionUtil_Instance }

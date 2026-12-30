@@ -97,7 +97,10 @@ func (this *BasicTouchButtonCellPositionFactory) initFields() {
 
 
 func NewBasicTouchButtonCellPositionFactory() *BasicTouchButtonCellPositionFactory {
-    this := &BasicTouchButtonCellPositionFactory{}
+javaObject := new(BasicTouchButtonCellPositionFactory)
+ return JavaInit_NewBasicTouchButtonCellPositionFactory(javaObject, javaObject) }
+func JavaInit_NewBasicTouchButtonCellPositionFactory(this *BasicTouchButtonCellPositionFactory, javaSelf any) *BasicTouchButtonCellPositionFactory {
+    
     this.initFields()
         this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
         var touchButtonLocationHelper *TouchButtonLocationHelper = NewTouchButtonLocationHelper(); _ = touchButtonLocationHelper

@@ -46,4 +46,3 @@ type GeographicMapCellPositionFactoryInterface interface {
     GetInstance(geographicMapInterface IBasicGeographicMap, i_column int, i_row int, columns int, rows int, width int, height int) IGeographicMapCellPosition
 }
 
-

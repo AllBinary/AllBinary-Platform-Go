@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type InputMappingHelpPaintable struct {
+javaDesktopSelf any
+
     HelpPaintable
     LogUtil *LogUtil
     CommonStrings *CommonStrings
@@ -95,8 +97,13 @@ func (this *InputMappingHelpPaintable) initFields() {
 
 
 func NewInputMappingHelpPaintable(gameInputMappingArray []*GameInputMapping, backgroundBasicColor *BasicColor, basicColor *BasicColor) *InputMappingHelpPaintable {
-    this := &InputMappingHelpPaintable{}
-        this.HelpPaintable = *NewHelpPaintable("Input Mapping", backgroundBasicColor, basicColor)
+javaObject := new(InputMappingHelpPaintable)
+ return JavaInit_NewInputMappingHelpPaintable(javaObject, javaObject, gameInputMappingArray, backgroundBasicColor, basicColor) }
+func JavaInit_NewInputMappingHelpPaintable(this *InputMappingHelpPaintable, javaSelf any, gameInputMappingArray []*GameInputMapping, backgroundBasicColor *BasicColor, basicColor *BasicColor) *InputMappingHelpPaintable {
+this.javaDesktopSelf = javaSelf
+
+    
+        JavaInit_NewHelpPaintable(&this.HelpPaintable, javaSelf, "Input Mapping", backgroundBasicColor, basicColor)
         this.initFields()
         this.GameInputMappingArray = gameInputMappingArray
         this.Update(this.NONE, this.NONE)
@@ -110,6 +117,8 @@ func NewInputMappingHelpPaintable(gameInputMappingArray []*GameInputMapping, bac
 
 
 func (this *InputMappingHelpPaintable) UpdateMeasurement(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var font IFont = graphics.GetFont(); _ = font
         var updateMyFontProperties *UpdateMyFontProperties = NewUpdateMyFontProperties(); _ = updateMyFontProperties
         updateMyFontProperties.CharHeight = font.GetHeight()
@@ -131,10 +140,10 @@ func (this *InputMappingHelpPaintable) UpdateMeasurement(graphics IGraphics) {
             list = this.KeyMappingArray[index]
             keyMappings = this.Get(list)
             stringMaker.Delete(0, stringMaker.Length())
-            actionString = fmt.Sprint(stringMaker.Append(inputInfo[index]).Append(this.CommonSeps.COLON).Append(this.CommonSeps.SPACE).Append(this.CommonSeps.SPACE))
+            actionString = JavaDesktopString(stringMaker.Append(inputInfo[index]).Append(this.CommonSeps.COLON).Append(this.CommonSeps.SPACE).Append(this.CommonSeps.SPACE))
             updateMyFontProperties.ActionStringArray[index] = actionString
             stringMaker.Delete(0, stringMaker.Length())
-            updateMyFontProperties.KeymappingBeginWidthArray[index] = (font.StringWidth(fmt.Sprint(stringMaker.Append(updateMyFontProperties.ActionStringArray[index]).Append(keyMappings))) >> 1)
+            updateMyFontProperties.KeymappingBeginWidthArray[index] = (font.StringWidth(JavaDesktopString(stringMaker.Append(updateMyFontProperties.ActionStringArray[index]).Append(keyMappings))) >> 1)
             updateMyFontProperties.ActionStringDeltaXArray[index] = font.StringWidth(actionString)
             size2 = list.Size()
             updateMyFontProperties.InputDeltaXArray[index] = make([]int, size2)
@@ -166,8 +175,10 @@ func (this *InputMappingHelpPaintable) UpdateMeasurement(graphics IGraphics) {
 
 
 func (this *InputMappingHelpPaintable) Update(selectedGameKey *GameKey, selectedInput IInput) {
+selectedInput = JavaDesktopDynamic(selectedInput)
+
         var stringMaker *StringMaker = NewStringMaker(); _ = stringMaker
-        this.LogUtil.PutF(fmt.Sprint(stringMaker.Append(CommonLabels_GetInstance().START_LABEL).Append("selected GameKey: ").Append(this.StringUtil.ToString(selectedGameKey)).Append(" Input: ").Append(this.StringUtil.ToString(selectedInput))), this, this.CommonStrings.UPDATE)
+        this.LogUtil.PutF(JavaDesktopString(stringMaker.Append(CommonLabels_GetInstance().START_LABEL).Append("selected GameKey: ").Append(this.StringUtil.ToString(selectedGameKey)).Append(" Input: ").Append(this.StringUtil.ToString(selectedInput))), this, this.CommonStrings.UPDATE)
         var gameKeyMapping IPersistentInputMapping = PlatformInputMappingFactory_GetInstance().GetPersistentInputMappingInstance(); _ = gameKeyMapping
         var size int = len(this.GameInputMappingArray); _ = size
         var keyInfo []string = make([]string, size); _ = keyInfo
@@ -188,12 +199,12 @@ func (this *InputMappingHelpPaintable) Update(selectedGameKey *GameKey, selected
             }
             if gameKey == selectedGameKey {
                 stringMaker.Delete(0, stringMaker.Length())
-                this.LogUtil.PutF(fmt.Sprint(stringMaker.Append("Found: selected GameKey: ").Append(this.StringUtil.ToString(selectedGameKey))), this, this.CommonStrings.UPDATE)
+                this.LogUtil.PutF(JavaDesktopString(stringMaker.Append("Found: selected GameKey: ").Append(this.StringUtil.ToString(selectedGameKey))), this, this.CommonStrings.UPDATE)
                 actionBasicColor[index] = this.SelectedBasicColor
                 var indexOfSelectedInput int = list.IndexOf(selectedInput); _ = indexOfSelectedInput
                 if indexOfSelectedInput >= 0 {
                     stringMaker.Delete(0, stringMaker.Length())
-                    this.LogUtil.PutF(fmt.Sprint(stringMaker.Append("Found: selected Input: ").Append(this.StringUtil.ToString(selectedInput))), this, this.CommonStrings.UPDATE)
+                    this.LogUtil.PutF(JavaDesktopString(stringMaker.Append("Found: selected Input: ").Append(this.StringUtil.ToString(selectedInput))), this, this.CommonStrings.UPDATE)
                     inputBasicColorArray[index][indexOfSelectedInput] = this.SelectedBasicColor
                 }
             } else {
@@ -211,6 +222,8 @@ func (this *InputMappingHelpPaintable) Update(selectedGameKey *GameKey, selected
 
 
 func (this *InputMappingHelpPaintable) Get(keyList IBasicArrayList) string {
+keyList = JavaDesktopDynamic(keyList)
+
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         var key IInput; _ = key
         var size int = keyList.Size(); _ = size
@@ -229,11 +242,13 @@ func (this *InputMappingHelpPaintable) Get(keyList IBasicArrayList) string {
                 }
             }
         }
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 
 func (this *InputMappingHelpPaintable) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.MyFontProcessor.Process(graphics)
         var halfWidth int = this.DisplayInfo.GetLastHalfWidth(); _ = halfWidth
         graphics.SetColor(this.BasicColor.IntValue())
@@ -271,3 +286,5 @@ func (this *InputMappingHelpPaintable) Paint(graphics IGraphics) {
         }
 }
 
+func (this *InputMappingHelpPaintable) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *InputMappingHelpPaintable) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

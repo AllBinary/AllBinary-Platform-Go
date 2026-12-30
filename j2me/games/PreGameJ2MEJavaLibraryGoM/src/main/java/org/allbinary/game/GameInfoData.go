@@ -51,7 +51,7 @@ type GameInfoData struct {
     SOFTWARE_INFORMATION string
 }
 
-var GameInfoData_Instance *GameInfoData = NewGameInfoData()
+var GameInfoData_Instance *GameInfoData 
 
 func (this *GameInfoData) initFields() {
     this.GAME_TYPE = "GAME_TYPE"
@@ -64,13 +64,28 @@ func (this *GameInfoData) initFields() {
 
 
 func GameInfoData_GetInstance() *GameInfoData {
-        return GameInfoData_Instance
+GameInfoData_EnsureInitialized()
+
+        return (*GameInfoData_Instance_Access())
 }
 
 
 func NewGameInfoData() *GameInfoData {
-    this := &GameInfoData{}
+javaObject := new(GameInfoData)
+ return JavaInit_NewGameInfoData(javaObject, javaObject) }
+func JavaInit_NewGameInfoData(this *GameInfoData, javaSelf any) *GameInfoData {
+GameInfoData_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
+
+var GameInfoData_classInit JavaClassInit
+func GameInfoData_EnsureInitialized() {
+GameInfoData_classInit.Ensure(func() {
+GameInfoData_Instance = NewGameInfoData()
+})
+}
+func GameInfoData_Instance_Access() **GameInfoData { GameInfoData_EnsureInitialized(); return &GameInfoData_Instance }

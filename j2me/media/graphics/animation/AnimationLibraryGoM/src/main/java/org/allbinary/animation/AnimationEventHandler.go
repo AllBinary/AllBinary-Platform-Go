@@ -46,18 +46,33 @@ type AnimationEventHandler struct {
     BasicEventHandler
 }
 
-var AnimationEventHandler_EventHandler *AnimationEventHandler = NewAnimationEventHandler()
+var AnimationEventHandler_EventHandler *AnimationEventHandler 
 
 
 func NewAnimationEventHandler() *AnimationEventHandler {
-    this := &AnimationEventHandler{}
-    this.BasicEventHandler = *NewBasicEventHandler()
+javaObject := new(AnimationEventHandler)
+ return JavaInit_NewAnimationEventHandler(javaObject, javaObject) }
+func JavaInit_NewAnimationEventHandler(this *AnimationEventHandler, javaSelf any) *AnimationEventHandler {
+AnimationEventHandler_EnsureInitialized()
+
+    
+    JavaInit_NewBasicEventHandler(&this.BasicEventHandler, javaSelf)
     return this
 }
 
 
 // synchronized
 func AnimationEventHandler_GetInstance() *AnimationEventHandler {
-        return AnimationEventHandler_EventHandler
+AnimationEventHandler_EnsureInitialized()
+
+        return (*AnimationEventHandler_EventHandler_Access())
 }
 
+
+var AnimationEventHandler_classInit JavaClassInit
+func AnimationEventHandler_EnsureInitialized() {
+AnimationEventHandler_classInit.Ensure(func() {
+AnimationEventHandler_EventHandler = NewAnimationEventHandler()
+})
+}
+func AnimationEventHandler_EventHandler_Access() **AnimationEventHandler { AnimationEventHandler_EnsureInitialized(); return &AnimationEventHandler_EventHandler }

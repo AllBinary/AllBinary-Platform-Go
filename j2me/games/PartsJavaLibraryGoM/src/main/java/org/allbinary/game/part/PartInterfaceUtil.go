@@ -45,15 +45,29 @@ var _ = unicode.IsDigit
 type PartInterfaceUtil struct {
 }
 
-var PartInterfaceUtil_SINGLETON []PartInterface = make([]PartInterface, 0)
+var PartInterfaceUtil_SINGLETON []PartInterface 
 
 func NewPartInterfaceUtil() *PartInterfaceUtil {
-    this := &PartInterfaceUtil{}
+javaObject := new(PartInterfaceUtil)
+ return JavaInit_NewPartInterfaceUtil(javaObject, javaObject) }
+func JavaInit_NewPartInterfaceUtil(this *PartInterfaceUtil, javaSelf any) *PartInterfaceUtil {
+PartInterfaceUtil_EnsureInitialized()
+
+    
     return this
 }
 
 
 func PartInterfaceUtil_GetZeroArray() []PartInterface {
-        return PartInterfaceUtil_SINGLETON
+PartInterfaceUtil_EnsureInitialized()
+
+        return (*PartInterfaceUtil_SINGLETON_Access())
 }
 
+var PartInterfaceUtil_classInit JavaClassInit
+func PartInterfaceUtil_EnsureInitialized() {
+PartInterfaceUtil_classInit.Ensure(func() {
+PartInterfaceUtil_SINGLETON = make([]PartInterface, 0)
+})
+}
+func PartInterfaceUtil_SINGLETON_Access() *[]PartInterface { PartInterfaceUtil_EnsureInitialized(); return &PartInterfaceUtil_SINGLETON }

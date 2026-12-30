@@ -45,17 +45,31 @@ type SelectBuildingSound struct {
     CompositeSound
 }
 
-var SelectBuildingSound_SoundInterface ISound = NewSelectBuildingSound()
+var SelectBuildingSound_SoundInterface ISound 
 
 
 func NewSelectBuildingSound() *SelectBuildingSound {
-    this := &SelectBuildingSound{}
-        this.CompositeSound = *NewCompositeSound("resource:/wav/select_building.wav")
+javaObject := new(SelectBuildingSound)
+ return JavaInit_NewSelectBuildingSound(javaObject, javaObject) }
+func JavaInit_NewSelectBuildingSound(this *SelectBuildingSound, javaSelf any) *SelectBuildingSound {
+SelectBuildingSound_EnsureInitialized()
+
+    
+        JavaInit_NewCompositeSound(&this.CompositeSound, javaSelf, "resource:/wav/select_building.wav")
     return this
 }
 
 
 func SelectBuildingSound_GetInstance() ISound {
-        return SelectBuildingSound_SoundInterface
+SelectBuildingSound_EnsureInitialized()
+
+        return (*SelectBuildingSound_SoundInterface_Access())
 }
 
+var SelectBuildingSound_classInit JavaClassInit
+func SelectBuildingSound_EnsureInitialized() {
+SelectBuildingSound_classInit.Ensure(func() {
+SelectBuildingSound_SoundInterface = NewSelectBuildingSound()
+})
+}
+func SelectBuildingSound_SoundInterface_Access() *ISound { SelectBuildingSound_EnsureInitialized(); return &SelectBuildingSound_SoundInterface }

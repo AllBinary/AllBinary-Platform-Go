@@ -45,12 +45,29 @@ var _ = unicode.IsDigit
 var _ = Java_Equals
 
 type ReverseVelocityBoundsVisitor struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
     VelocityInterface VelocityInterface
     LayerInterface LayerInterface
 }
 
 // Implements BoundsVisitorInterface
+
+// The Java class ReverseVelocityBoundsVisitor has subclasses so its variables are this interface
+type IReverseVelocityBoundsVisitor interface {
+    ReverseVelocityBoundsVisitor_() *ReverseVelocityBoundsVisitor
+    GetX() int
+    GetY() int
+    MinX()
+    MaxX()
+    MinY()
+    MaxY()
+}
+
+func (this *ReverseVelocityBoundsVisitor) ReverseVelocityBoundsVisitor_() *ReverseVelocityBoundsVisitor {
+    return this
+}
 
 
 func (this *ReverseVelocityBoundsVisitor) initFields() {
@@ -61,7 +78,16 @@ func (this *ReverseVelocityBoundsVisitor) initFields() {
 
 
 func NewReverseVelocityBoundsVisitor(layerInterface LayerInterface) *ReverseVelocityBoundsVisitor {
-    this := &ReverseVelocityBoundsVisitor{}
+layerInterface = JavaDesktopDynamic(layerInterface)
+
+javaObject := new(ReverseVelocityBoundsVisitor)
+ return JavaInit_NewReverseVelocityBoundsVisitor(javaObject, javaObject, layerInterface) }
+func JavaInit_NewReverseVelocityBoundsVisitor(this *ReverseVelocityBoundsVisitor, javaSelf any, layerInterface LayerInterface) *ReverseVelocityBoundsVisitor {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         this.LayerInterface = layerInterface
         var velocityInterfaceCompositeInterface VelocityInterfaceCompositeInterface = func() VelocityInterfaceCompositeInterface { value := any(layerInterface); if value == nil { var zero VelocityInterfaceCompositeInterface; return zero }; return value.(VelocityInterfaceCompositeInterface) }(); _ = velocityInterfaceCompositeInterface
@@ -107,3 +133,5 @@ func (this *ReverseVelocityBoundsVisitor) MaxY() {
         }
 }
 
+func (this *ReverseVelocityBoundsVisitor) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ReverseVelocityBoundsVisitor) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

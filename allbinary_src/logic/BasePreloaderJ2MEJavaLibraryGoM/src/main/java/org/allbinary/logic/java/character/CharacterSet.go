@@ -49,7 +49,10 @@ type CharacterSet struct {
 
 
 func NewCharacterSet() *CharacterSet {
-    this := &CharacterSet{}
+javaObject := new(CharacterSet)
+ return JavaInit_NewCharacterSet(javaObject, javaObject) }
+func JavaInit_NewCharacterSet(this *CharacterSet, javaSelf any) *CharacterSet {
+    
     return this
 }
 

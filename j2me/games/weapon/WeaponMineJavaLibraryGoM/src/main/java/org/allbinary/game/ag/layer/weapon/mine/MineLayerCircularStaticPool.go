@@ -47,22 +47,40 @@ var _ = Java_Equals
 type MineLayerCircularStaticPool struct {
 }
 
-var MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOL *WeaponLayerCircularPool = NewWeaponLayerCircularPool()
+var MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOL *WeaponLayerCircularPool 
 
 func NewMineLayerCircularStaticPool() *MineLayerCircularStaticPool {
-    this := &MineLayerCircularStaticPool{}
+javaObject := new(MineLayerCircularStaticPool)
+ return JavaInit_NewMineLayerCircularStaticPool(javaObject, javaObject) }
+func JavaInit_NewMineLayerCircularStaticPool(this *MineLayerCircularStaticPool, javaSelf any) *MineLayerCircularStaticPool {
+MineLayerCircularStaticPool_EnsureInitialized()
+
+    
     return this
 }
 
 
 // throws Exception
 func MineLayerCircularStaticPool_Init(viewPositionFactoryInterface ViewPositionFactoryInterface) {
+viewPositionFactoryInterface = JavaDesktopDynamic(viewPositionFactoryInterface)
+
+MineLayerCircularStaticPool_EnsureInitialized()
+
         MineCountedPickedUpLayerInterfaceFactory_Init()
-        MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOL.InitAllBinaryLayerCircularPool(NewMineLayerFactory(viewPositionFactoryInterface), 20)
+        (*MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOL_Access()).InitAllBinaryLayerCircularPool(NewMineLayerFactory(viewPositionFactoryInterface), 20)
 }
 
 
 func MineLayerCircularStaticPool_GetInstance() *WeaponLayerCircularPool {
-        return MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOL
+MineLayerCircularStaticPool_EnsureInitialized()
+
+        return (*MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOL_Access())
 }
 
+var MineLayerCircularStaticPool_classInit JavaClassInit
+func MineLayerCircularStaticPool_EnsureInitialized() {
+MineLayerCircularStaticPool_classInit.Ensure(func() {
+MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOL = NewWeaponLayerCircularPool()
+})
+}
+func MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOL_Access() **WeaponLayerCircularPool { MineLayerCircularStaticPool_EnsureInitialized(); return &MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOL }

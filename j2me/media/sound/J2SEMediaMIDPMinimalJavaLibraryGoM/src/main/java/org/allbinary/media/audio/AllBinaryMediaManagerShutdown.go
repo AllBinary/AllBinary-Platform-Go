@@ -45,19 +45,35 @@ var _ = unicode.IsDigit
 type AllBinaryMediaManagerShutdown struct {
 }
 
-var AllBinaryMediaManagerShutdown_Instance *AllBinaryMediaManagerShutdown = NewAllBinaryMediaManagerShutdown()
+var AllBinaryMediaManagerShutdown_Instance *AllBinaryMediaManagerShutdown 
 
 func NewAllBinaryMediaManagerShutdown() *AllBinaryMediaManagerShutdown {
-    this := &AllBinaryMediaManagerShutdown{}
+javaObject := new(AllBinaryMediaManagerShutdown)
+ return JavaInit_NewAllBinaryMediaManagerShutdown(javaObject, javaObject) }
+func JavaInit_NewAllBinaryMediaManagerShutdown(this *AllBinaryMediaManagerShutdown, javaSelf any) *AllBinaryMediaManagerShutdown {
+AllBinaryMediaManagerShutdown_EnsureInitialized()
+
+    
     return this
 }
 
 
 // throws Exception
 func AllBinaryMediaManagerShutdown_Shutdown(soundsFactoryInterface SoundsFactoryInterface) {
+soundsFactoryInterface = JavaDesktopDynamic(soundsFactoryInterface)
+
+AllBinaryMediaManagerShutdown_EnsureInitialized()
+
         var logUtil *LogUtil = LogUtil_GetInstance(); _ = logUtil
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-        logUtil.PutF(commonStrings.START, AllBinaryMediaManagerShutdown_Instance, "shutdown")
+        logUtil.PutF(commonStrings.START, (*AllBinaryMediaManagerShutdown_Instance_Access()), "shutdown")
         AllBinaryMediaManager_Shutdown(soundsFactoryInterface)
 }
 
+var AllBinaryMediaManagerShutdown_classInit JavaClassInit
+func AllBinaryMediaManagerShutdown_EnsureInitialized() {
+AllBinaryMediaManagerShutdown_classInit.Ensure(func() {
+AllBinaryMediaManagerShutdown_Instance = NewAllBinaryMediaManagerShutdown()
+})
+}
+func AllBinaryMediaManagerShutdown_Instance_Access() **AllBinaryMediaManagerShutdown { AllBinaryMediaManagerShutdown_EnsureInitialized(); return &AllBinaryMediaManagerShutdown_Instance }

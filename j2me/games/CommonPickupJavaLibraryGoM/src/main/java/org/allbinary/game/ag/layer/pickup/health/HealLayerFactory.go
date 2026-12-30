@@ -51,7 +51,10 @@ type HealLayerFactory struct {
 
 
 func NewHealLayerFactory() *HealLayerFactory {
-    this := &HealLayerFactory{}
+javaObject := new(HealLayerFactory)
+ return JavaInit_NewHealLayerFactory(javaObject, javaObject) }
+func JavaInit_NewHealLayerFactory(this *HealLayerFactory, javaSelf any) *HealLayerFactory {
+    
     return this
 }
 
@@ -60,4 +63,3 @@ func NewHealLayerFactory() *HealLayerFactory {
 func (this *HealLayerFactory) GetInstance() IAllBinaryLayer {
         return NewHealLayer()
 }
-

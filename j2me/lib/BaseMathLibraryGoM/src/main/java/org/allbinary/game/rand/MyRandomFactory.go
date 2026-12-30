@@ -48,7 +48,7 @@ type MyRandomFactory struct {
     Rand *Random
 }
 
-var MyRandomFactory_Instance *MyRandomFactory = NewMyRandomFactory()
+var MyRandomFactory_Instance *MyRandomFactory 
 
 func (this *MyRandomFactory) initFields() {
     this.MathUtil = MathUtil_GetInstance()
@@ -57,12 +57,19 @@ func (this *MyRandomFactory) initFields() {
 
 
 func MyRandomFactory_GetInstance() *MyRandomFactory {
-        return MyRandomFactory_Instance
+MyRandomFactory_EnsureInitialized()
+
+        return (*MyRandomFactory_Instance_Access())
 }
 
 
 func NewMyRandomFactory() *MyRandomFactory {
-    this := &MyRandomFactory{}
+javaObject := new(MyRandomFactory)
+ return JavaInit_NewMyRandomFactory(javaObject, javaObject) }
+func JavaInit_NewMyRandomFactory(this *MyRandomFactory, javaSelf any) *MyRandomFactory {
+MyRandomFactory_EnsureInitialized()
+
+    
     this.initFields()
         this.Rand = NewRandom(time.Now().UnixMilli())
     return this
@@ -140,6 +147,8 @@ func (this *MyRandomFactory) Shuffle2Total(intArray []int, intArray2 []int, shuf
 
 
 func MyRandomFactory_Main(args []string) {
+MyRandomFactory_EnsureInitialized()
+
         var randomFactory *MyRandomFactory = MyRandomFactory_GetInstance(); _ = randomFactory
         var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
         var commonSeps *CommonSeps = CommonSeps_GetInstance(); _ = commonSeps
@@ -147,7 +156,7 @@ func MyRandomFactory_Main(args []string) {
         for index := int(0); index < size2; index++ {
             stringBuilder.Appendint(randomFactory.GetAbsoluteNextInt(3)).Append(commonSeps.COMMA)
         }
-        fmt.Println(fmt.Sprint(stringBuilder))
+        fmt.Println(JavaDesktopString(stringBuilder))
         stringBuilder.Delete(0, stringBuilder.Length())
         var intArray []int = make([]int, 52); _ = intArray
         var intArray2 []int = make([]int, 52); _ = intArray2
@@ -160,12 +169,12 @@ func MyRandomFactory_Main(args []string) {
         for index := int(0); index < size; index++ {
             stringBuilder.Appendint(intArray[index]).Append(commonSeps.COMMA)
         }
-        fmt.Println(fmt.Sprint(stringBuilder))
+        fmt.Println(JavaDesktopString(stringBuilder))
         stringBuilder.Delete(0, stringBuilder.Length())
         for index := int(0); index < size; index++ {
             stringBuilder.Appendint(intArray2[index]).Append(commonSeps.COMMA)
         }
-        fmt.Println(fmt.Sprint(stringBuilder))
+        fmt.Println(JavaDesktopString(stringBuilder))
         var found bool; _ = found
         for index := int(0); index < size; index++ {
             found = false
@@ -180,3 +189,11 @@ func MyRandomFactory_Main(args []string) {
         }
 }
 
+
+var MyRandomFactory_classInit JavaClassInit
+func MyRandomFactory_EnsureInitialized() {
+MyRandomFactory_classInit.Ensure(func() {
+MyRandomFactory_Instance = NewMyRandomFactory()
+})
+}
+func MyRandomFactory_Instance_Access() **MyRandomFactory { MyRandomFactory_EnsureInitialized(); return &MyRandomFactory_Instance }

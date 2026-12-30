@@ -49,4 +49,3 @@ type MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface interface {
     GetTotalLevels() int
 }
 
-

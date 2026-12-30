@@ -45,16 +45,23 @@ var _ = unicode.IsDigit
 type ColorFillPaintableFactory struct {
 }
 
-var ColorFillPaintableFactory_Instance *ColorFillPaintableFactory = NewColorFillPaintableFactory()
+var ColorFillPaintableFactory_Instance *ColorFillPaintableFactory 
 
 func NewColorFillPaintableFactory() *ColorFillPaintableFactory {
-    this := &ColorFillPaintableFactory{}
+javaObject := new(ColorFillPaintableFactory)
+ return JavaInit_NewColorFillPaintableFactory(javaObject, javaObject) }
+func JavaInit_NewColorFillPaintableFactory(this *ColorFillPaintableFactory, javaSelf any) *ColorFillPaintableFactory {
+ColorFillPaintableFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func ColorFillPaintableFactory_GetInstance() *ColorFillPaintableFactory {
-        return ColorFillPaintableFactory_Instance
+ColorFillPaintableFactory_EnsureInitialized()
+
+        return (*ColorFillPaintableFactory_Instance_Access())
 }
 
 
@@ -68,3 +75,11 @@ func (this *ColorFillPaintableFactory) GetInstance(basicColor *BasicColor, forTh
     panic("unreachable")
 }
 
+
+var ColorFillPaintableFactory_classInit JavaClassInit
+func ColorFillPaintableFactory_EnsureInitialized() {
+ColorFillPaintableFactory_classInit.Ensure(func() {
+ColorFillPaintableFactory_Instance = NewColorFillPaintableFactory()
+})
+}
+func ColorFillPaintableFactory_Instance_Access() **ColorFillPaintableFactory { ColorFillPaintableFactory_EnsureInitialized(); return &ColorFillPaintableFactory_Instance }

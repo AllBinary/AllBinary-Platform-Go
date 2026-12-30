@@ -46,20 +46,27 @@ type ImageRotationUtil struct {
     Anchor int
 }
 
-var ImageRotationUtil_Instance *ImageRotationUtil = NewImageRotationUtil()
+var ImageRotationUtil_Instance *ImageRotationUtil 
 
 func (this *ImageRotationUtil) initFields() {
-    this.Anchor = Anchor_TOP_LEFT
+    this.Anchor = (*Anchor_TOP_LEFT_Access())
 }
 
 
 func ImageRotationUtil_GetInstance() *ImageRotationUtil {
-        return ImageRotationUtil_Instance
+ImageRotationUtil_EnsureInitialized()
+
+        return (*ImageRotationUtil_Instance_Access())
 }
 
 
 func NewImageRotationUtil() *ImageRotationUtil {
-    this := &ImageRotationUtil{}
+javaObject := new(ImageRotationUtil)
+ return JavaInit_NewImageRotationUtil(javaObject, javaObject) }
+func JavaInit_NewImageRotationUtil(this *ImageRotationUtil, javaSelf any) *ImageRotationUtil {
+ImageRotationUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -67,6 +74,16 @@ func NewImageRotationUtil() *ImageRotationUtil {
 
 // throws Exception
 func (this *ImageRotationUtil) CreateRotatedImage(originalImage IImage, rotationInDegrees int) IImage {
+originalImage = JavaDesktopDynamic(originalImage)
+
         return originalImage
 }
 
+
+var ImageRotationUtil_classInit JavaClassInit
+func ImageRotationUtil_EnsureInitialized() {
+ImageRotationUtil_classInit.Ensure(func() {
+ImageRotationUtil_Instance = NewImageRotationUtil()
+})
+}
+func ImageRotationUtil_Instance_Access() **ImageRotationUtil { ImageRotationUtil_EnsureInitialized(); return &ImageRotationUtil_Instance }

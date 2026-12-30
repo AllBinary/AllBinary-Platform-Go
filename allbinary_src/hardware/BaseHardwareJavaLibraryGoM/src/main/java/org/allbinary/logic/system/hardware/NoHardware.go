@@ -47,16 +47,23 @@ type NoHardware struct {
 
 // Implements HardwareInterface
 
-var NoHardware_Instance HardwareInterface = NewNoHardware()
+var NoHardware_Instance HardwareInterface 
 
 func NewNoHardware() *NoHardware {
-    this := &NoHardware{}
+javaObject := new(NoHardware)
+ return JavaInit_NewNoHardware(javaObject, javaObject) }
+func JavaInit_NewNoHardware(this *NoHardware, javaSelf any) *NoHardware {
+NoHardware_EnsureInitialized()
+
+    
     return this
 }
 
 
 func NoHardware_GetInstance() HardwareInterface {
-        return NoHardware_Instance
+NoHardware_EnsureInitialized()
+
+        return (*NoHardware_Instance_Access())
 }
 
 
@@ -75,11 +82,23 @@ func (this *NoHardware) String() string {
 
 
 func (this *NoHardware) CompareTo(hardwareInterface HardwareInterface) bool {
+hardwareInterface = JavaDesktopDynamic(hardwareInterface)
+
         return true
 }
 
 
 func (this *NoHardware) Difference(hardwareInterface HardwareInterface) *ABHashtable[any, any] {
+hardwareInterface = JavaDesktopDynamic(hardwareInterface)
+
         return StdUtil_GetInstance().NULL_TABLE
 }
 
+
+var NoHardware_classInit JavaClassInit
+func NoHardware_EnsureInitialized() {
+NoHardware_classInit.Ensure(func() {
+NoHardware_Instance = NewNoHardware()
+})
+}
+func NoHardware_Instance_Access() *HardwareInterface { NoHardware_EnsureInitialized(); return &NoHardware_Instance }

@@ -56,8 +56,15 @@ func (this *LoadGameForm) initFields() {
 
 
 func NewLoadGameForm(commandListener CommandListener, title string, backgrounBasicColor *BasicColor, foregroundBasicColor *BasicColor) *LoadGameForm {
-    this := &LoadGameForm{}
-        this.CommandForm = *NewCommandForm(commandListener, title, backgrounBasicColor, foregroundBasicColor)
+commandListener = JavaDesktopDynamic(commandListener)
+
+javaObject := new(LoadGameForm)
+ return JavaInit_NewLoadGameForm(javaObject, javaObject, commandListener, title, backgrounBasicColor, foregroundBasicColor) }
+func JavaInit_NewLoadGameForm(this *LoadGameForm, javaSelf any, commandListener CommandListener, title string, backgrounBasicColor *BasicColor, foregroundBasicColor *BasicColor) *LoadGameForm {
+commandListener = JavaDesktopDynamic(commandListener)
+
+    
+        JavaInit_NewCommandForm(&this.CommandForm, javaSelf, commandListener, title, backgrounBasicColor, foregroundBasicColor)
         this.initFields()
         this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
         this.Update()
@@ -67,12 +74,14 @@ func NewLoadGameForm(commandListener CommandListener, title string, backgrounBas
 
 
 func (this *LoadGameForm) InitCommands(cmdListener CommandListener) {
+cmdListener = JavaDesktopDynamic(cmdListener)
+
         var gameCommandsFactory *GameCommandsFactory = GameCommandsFactory_GetInstance(); _ = gameCommandsFactory
         this.RemoveAllCommands()
         this.AddCommand(gameCommandsFactory.LOAD_FILE)
         this.AddCommand(gameCommandsFactory.DELETE_FILE)
         this.AddCommand(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS)
-        this.SetCommandListener(cmdListener)
+        JavaDesktopDynamic[IDisplayable](this).SetCommandListener(cmdListener)
 }
 
 
@@ -92,6 +101,8 @@ func (this *LoadGameForm) Update() {
 
 
 func (this *LoadGameForm) Add(list IBasicArrayList, name string, option int) {
+list = JavaDesktopDynamic(list)
+
         var choiceGroup IChoiceGroup = this.GetChoiceGroup(list, name, option); _ = choiceGroup
         if list.Size() > 0 {
             choiceGroup.SetSelectedIndex(0, true)
@@ -101,14 +112,16 @@ func (this *LoadGameForm) Add(list IBasicArrayList, name string, option int) {
 
 
 func (this *LoadGameForm) GetChoiceGroup(list IBasicArrayList, name string, option int) IChoiceGroup {
+list = JavaDesktopDynamic(list)
+
         var METHOD_NAME string = "getChoiceGroup"; _ = METHOD_NAME
         var ADDING_CHOICE string = "Adding Choice: "; _ = ADDING_CHOICE
-        var choiceGroup IChoiceGroup = NewChoiceGroup(name, option, StringUtil_GetInstance().GetArrayInstance(), NullImage_NULL_IMAGE_ARRAY); _ = choiceGroup
+        var choiceGroup IChoiceGroup = NewChoiceGroup(name, option, StringUtil_GetInstance().GetArrayInstance(), (*NullImage_NULL_IMAGE_ARRAY_Access())); _ = choiceGroup
         var size int = list.Size(); _ = size
         for index := int(0); index < size; index++ {
             var anyType any = list.BasicArrayList_().ObjectArray[index]; _ = anyType
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(ADDING_CHOICE).Append(fmt.Sprint(anyType))), this, METHOD_NAME)
-            choiceGroup.Append(fmt.Sprint(anyType), NullImage_NULL_IMAGE)
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(ADDING_CHOICE).Append(JavaDesktopString(anyType))), this, METHOD_NAME)
+            choiceGroup.Append(JavaDesktopString(anyType), (*NullImage_NULL_IMAGE_Access()))
         }
         return choiceGroup
 }
@@ -135,4 +148,3 @@ func (this *LoadGameForm) GetSelectedText() int {
         }
     panic("unreachable")
 }
-

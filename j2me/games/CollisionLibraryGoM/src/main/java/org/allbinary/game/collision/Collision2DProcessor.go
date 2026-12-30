@@ -34,13 +34,20 @@ type Collision2DProcessor struct {
 
 
 func NewCollision2DProcessor() *Collision2DProcessor {
-    this := &Collision2DProcessor{}
-    this.CollisionProcessor = *NewCollisionProcessor()
+javaObject := new(Collision2DProcessor)
+ return JavaInit_NewCollision2DProcessor(javaObject, javaObject) }
+func JavaInit_NewCollision2DProcessor(this *Collision2DProcessor, javaSelf any) *Collision2DProcessor {
+    
+    JavaInit_NewCollisionProcessor(&this.CollisionProcessor, javaSelf)
     return this
 }
 
 
 func (this *Collision2DProcessor) IsCollision(myLayer IAllBinaryLayer, myLayer2 IAllBinaryLayer) bool {
+myLayer = JavaDesktopDynamic(myLayer)
+
+myLayer2 = JavaDesktopDynamic(myLayer2)
+
         if myLayer2.GetXP() >= myLayer.GetX2() || myLayer2.GetYP() >= myLayer.GetY2() || myLayer2.GetX2() <= myLayer.GetXP() || myLayer2.GetY2() <= myLayer.GetYP() {
             return false
         } else {
@@ -48,4 +55,3 @@ func (this *Collision2DProcessor) IsCollision(myLayer IAllBinaryLayer, myLayer2 
         }
     panic("unreachable")
 }
-

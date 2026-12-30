@@ -49,7 +49,10 @@ type VectorAnimationFactory struct {
 
 
 func NewVectorAnimationFactory() *VectorAnimationFactory {
-    this := &VectorAnimationFactory{}
+javaObject := new(VectorAnimationFactory)
+ return JavaInit_NewVectorAnimationFactory(javaObject, javaObject) }
+func JavaInit_NewVectorAnimationFactory(this *VectorAnimationFactory, javaSelf any) *VectorAnimationFactory {
+    
     return this
 }
 
@@ -57,4 +60,3 @@ func NewVectorAnimationFactory() *VectorAnimationFactory {
 func (this *VectorAnimationFactory) GetInstance(points [][][]int, basicColor *BasicColor) IVectorAnimation {
         return NewVectorAnimation(points, basicColor, AnimationBehavior_GetInstance())
 }
-

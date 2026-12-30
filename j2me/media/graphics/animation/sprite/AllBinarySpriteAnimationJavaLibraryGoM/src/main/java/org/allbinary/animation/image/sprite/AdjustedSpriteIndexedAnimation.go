@@ -56,8 +56,23 @@ func (this *AdjustedSpriteIndexedAnimation) initFields() {
 
 
 func NewAdjustedSpriteIndexedAnimation(sprite ISprite, image IImage, basicColorArray []*BasicColor, dx int, dy int, animationBehavior IAnimationBehavior) *AdjustedSpriteIndexedAnimation {
-    this := &AdjustedSpriteIndexedAnimation{}
-        this.SpriteIndexedAnimation = *NewSpriteIndexedAnimation(sprite, image, basicColorArray, animationBehavior)
+sprite = JavaDesktopDynamic(sprite)
+
+image = JavaDesktopDynamic(image)
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(AdjustedSpriteIndexedAnimation)
+ return JavaInit_NewAdjustedSpriteIndexedAnimation(javaObject, javaObject, sprite, image, basicColorArray, dx, dy, animationBehavior) }
+func JavaInit_NewAdjustedSpriteIndexedAnimation(this *AdjustedSpriteIndexedAnimation, javaSelf any, sprite ISprite, image IImage, basicColorArray []*BasicColor, dx int, dy int, animationBehavior IAnimationBehavior) *AdjustedSpriteIndexedAnimation {
+sprite = JavaDesktopDynamic(sprite)
+
+image = JavaDesktopDynamic(image)
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewSpriteIndexedAnimation(&this.SpriteIndexedAnimation, javaSelf, sprite, image, basicColorArray, animationBehavior)
         this.initFields()
         this.Dx = dx
         this.Dy = dy
@@ -66,20 +81,25 @@ func NewAdjustedSpriteIndexedAnimation(sprite ISprite, image IImage, basicColorA
 
 
 func (this *AdjustedSpriteIndexedAnimation) PaintFrame(graphics IGraphics, frame int, x int, y int) {
-        this.SetFrame(frame)
+graphics = JavaDesktopDynamic(graphics)
+
+        JavaDesktopDynamic[ISpriteIndexedAnimation](this).SetFrame(frame)
         this.Sprite.SetPosition(x + this.Dx, y + this.Dy)
         this.SpriteIndexedAnimation.Paint(graphics)
 }
 
 
 func (this *AdjustedSpriteIndexedAnimation) PaintXY(g IGraphics, x int, y int) {
+g = JavaDesktopDynamic(g)
+
         this.Sprite.SetPosition(x + this.Dx, y + this.Dy)
         this.SpriteIndexedAnimation.Paint(g)
 }
 
 
 func (this *AdjustedSpriteIndexedAnimation) Paint(g IGraphics) {
+g = JavaDesktopDynamic(g)
+
         this.Sprite.SetPosition(this.Dx, this.Dy)
         this.SpriteIndexedAnimation.Paint(g)
 }
-

@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type Movement struct {
+javaDesktopSelf any
+
 }
 
 // Implements MovementInterface
@@ -62,7 +64,12 @@ func (this *Movement) Movement_() *Movement {
 
 
 func NewMovement() *Movement {
-    this := &Movement{}
+javaObject := new(Movement)
+ return JavaInit_NewMovement(javaObject, javaObject) }
+func JavaInit_NewMovement(this *Movement, javaSelf any) *Movement {
+this.javaDesktopSelf = javaSelf
+
+    
     return this
 }
 
@@ -73,9 +80,13 @@ func (this *Movement) Init(speedBasicDecimal *BasicDecimal, angle int, otherAngl
 
 // throws Exception
 func (this *Movement) Process(layer IAllBinaryGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
 }
 
 
 func (this *Movement) Stop() {
 }
 
+func (this *Movement) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *Movement) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

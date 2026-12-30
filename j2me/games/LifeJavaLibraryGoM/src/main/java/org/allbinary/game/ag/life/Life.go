@@ -52,7 +52,7 @@ type Life struct {
 
 // Implements LifeInterface
 
-var Life_NO_LIFE *Life = Life_CreateLife()
+var Life_NO_LIFE *Life 
 
 func (this *Life) initFields() {
     
@@ -62,6 +62,8 @@ func (this *Life) initFields() {
 
 
 func Life_CreateLife() *Life {
+Life_EnsureInitialized()
+
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 *Life) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -81,11 +83,16 @@ func Life_CreateLife() *Life {
 
 
 func NewLife(lives int16, maxlives int16) *Life {
-    this := &Life{}
+javaObject := new(Life)
+ return JavaInit_NewLife(javaObject, javaObject, lives, maxlives) }
+func JavaInit_NewLife(this *Life, javaSelf any, lives int16, maxlives int16) *Life {
+Life_EnsureInitialized()
+
+    
     this.initFields()
         this.Maxlives = maxlives
         if int(lives) > int(this.Maxlives) {
-            panic(errors.New(fmt.Sprint("To Many Lives")))
+            panic(errors.New(JavaDesktopString("To Many Lives")))
         }
         this.Lives = lives
         this.StartLives = lives
@@ -164,3 +171,10 @@ func (this *Life) SetStartLives(startLives int16) {
         this.StartLives = startLives
 }
 
+var Life_classInit JavaClassInit
+func Life_EnsureInitialized() {
+Life_classInit.Ensure(func() {
+Life_NO_LIFE = Life_CreateLife()
+})
+}
+func Life_NO_LIFE_Access() **Life { Life_EnsureInitialized(); return &Life_NO_LIFE }

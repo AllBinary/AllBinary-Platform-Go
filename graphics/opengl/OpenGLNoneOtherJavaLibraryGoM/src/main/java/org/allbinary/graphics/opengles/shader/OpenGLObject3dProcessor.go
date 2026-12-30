@@ -29,6 +29,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type OpenGLObject3dProcessor struct {
+javaDesktopSelf any
+
     CommonStrings *CommonStrings
 }
 
@@ -48,13 +50,20 @@ func (this *OpenGLObject3dProcessor) initFields() {
 }
 
 func NewOpenGLObject3dProcessor() *OpenGLObject3dProcessor {
-    this := &OpenGLObject3dProcessor{}
+javaObject := new(OpenGLObject3dProcessor)
+ return JavaInit_NewOpenGLObject3dProcessor(javaObject, javaObject) }
+func JavaInit_NewOpenGLObject3dProcessor(this *OpenGLObject3dProcessor, javaSelf any) *OpenGLObject3dProcessor {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
     return this
 }
 
 
 func (this *OpenGLObject3dProcessor) Process_1(gl GL10, object3d any) {
+gl = JavaDesktopDynamic(gl)
+
 }
 
 // Java overloads of OpenGLObject3dProcessor.process
@@ -74,5 +83,10 @@ func (this *OpenGLObject3dProcessor) Process(args ...any) {
 
 
 func (this *OpenGLObject3dProcessor) Process_2(gl GL10, object3d any, index int) {
+gl = JavaDesktopDynamic(gl)
+
 }
 
+
+func (this *OpenGLObject3dProcessor) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *OpenGLObject3dProcessor) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

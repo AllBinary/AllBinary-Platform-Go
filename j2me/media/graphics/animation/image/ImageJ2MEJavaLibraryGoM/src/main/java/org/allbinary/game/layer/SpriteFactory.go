@@ -48,25 +48,42 @@ type SpriteFactory struct {
 
 // Implements SpriteFactoryInterface
 
-var SpriteFactory_Instance *SpriteFactory = NewSpriteFactory()
+var SpriteFactory_Instance *SpriteFactory 
 
 func (this *SpriteFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
 }
 
 func NewSpriteFactory() *SpriteFactory {
-    this := &SpriteFactory{}
+javaObject := new(SpriteFactory)
+ return JavaInit_NewSpriteFactory(javaObject, javaObject) }
+func JavaInit_NewSpriteFactory(this *SpriteFactory, javaSelf any) *SpriteFactory {
+SpriteFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func SpriteFactory_GetInstance() *SpriteFactory {
-        return SpriteFactory_Instance
+SpriteFactory_EnsureInitialized()
+
+        return (*SpriteFactory_Instance_Access())
 }
 
 
 func (this *SpriteFactory) CreateSprite(image IImage, frameWidth int, frameHeight int) ISprite {
+image = JavaDesktopDynamic(image)
+
         return NewSprite(image, frameWidth, frameHeight)
 }
 
+
+var SpriteFactory_classInit JavaClassInit
+func SpriteFactory_EnsureInitialized() {
+SpriteFactory_classInit.Ensure(func() {
+SpriteFactory_Instance = NewSpriteFactory()
+})
+}
+func SpriteFactory_Instance_Access() **SpriteFactory { SpriteFactory_EnsureInitialized(); return &SpriteFactory_Instance }

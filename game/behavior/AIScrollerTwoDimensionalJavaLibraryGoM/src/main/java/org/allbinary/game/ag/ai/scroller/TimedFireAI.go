@@ -50,7 +50,7 @@ type TimedFireAI struct {
     Delay int
 }
 
-var TimedFireAI_TIME int = SmallIntegerSingletonFactory_GetInstance().GetAt(1)
+var TimedFireAI_TIME int 
 
 func (this *TimedFireAI) initFields() {
     this.MaxFireDelayTimeHelper = NewTimeDelayHelper(0)
@@ -59,8 +59,21 @@ func (this *TimedFireAI) initFields() {
 
 
 func NewTimedFireAI(delay int, ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *TimedFireAI {
-    this := &TimedFireAI{}
-        this.BasicAI = *NewBasicAI(ownerLayerInterface, gameInput)
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+javaObject := new(TimedFireAI)
+ return JavaInit_NewTimedFireAI(javaObject, javaObject, delay, ownerLayerInterface, gameInput) }
+func JavaInit_NewTimedFireAI(this *TimedFireAI, javaSelf any, delay int, ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *TimedFireAI {
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+TimedFireAI_EnsureInitialized()
+
+    
+        JavaInit_NewBasicAI(&this.BasicAI, javaSelf, ownerLayerInterface, gameInput)
         this.initFields()
         this.Delay = delay
     return this
@@ -69,6 +82,8 @@ func NewTimedFireAI(delay int, ownerLayerInterface IAllBinaryLayer, gameInput IG
 
 // throws Exception
 func (this *TimedFireAI) ProcessAI(allBinaryLayerManager IAllBinaryLayerManager) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
         var timeFiredInterface TimeFiredInterface = func() TimeFiredInterface { value := any(this.GetOwnerLayerInterface()); if value == nil { var zero TimeFiredInterface; return zero }; return value.(TimeFiredInterface) }(); _ = timeFiredInterface
         if this.MaxFireDelayTimeHelper.IsTime(GameTickTimeDelayHelperFactory_GetInstance().StartTime) && timeFiredInterface.GetLastFireTime() + int64(this.MaxFireDelayTimeHelper.TimeDelayHelper_().Delay) < this.MaxFireDelayTimeHelper.GetStartTime() {
             this.BasicAI.ProcessKeyAI(Canvas_KEY_NUM1)
@@ -76,3 +91,10 @@ func (this *TimedFireAI) ProcessAI(allBinaryLayerManager IAllBinaryLayerManager)
         }
 }
 
+var TimedFireAI_classInit JavaClassInit
+func TimedFireAI_EnsureInitialized() {
+TimedFireAI_classInit.Ensure(func() {
+TimedFireAI_TIME = SmallIntegerSingletonFactory_GetInstance().GetAt(1)
+})
+}
+func TimedFireAI_TIME_Access() *int { TimedFireAI_EnsureInitialized(); return &TimedFireAI_TIME }

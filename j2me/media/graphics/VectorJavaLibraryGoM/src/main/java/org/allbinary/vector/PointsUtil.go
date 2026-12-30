@@ -45,16 +45,23 @@ var _ = unicode.IsDigit
 type PointsUtil struct {
 }
 
-var PointsUtil_Instance *PointsUtil = NewPointsUtil()
+var PointsUtil_Instance *PointsUtil 
 
 func NewPointsUtil() *PointsUtil {
-    this := &PointsUtil{}
+javaObject := new(PointsUtil)
+ return JavaInit_NewPointsUtil(javaObject, javaObject) }
+func JavaInit_NewPointsUtil(this *PointsUtil, javaSelf any) *PointsUtil {
+PointsUtil_EnsureInitialized()
+
+    
     return this
 }
 
 
 func PointsUtil_GetInstance() *PointsUtil {
-        return PointsUtil_Instance
+PointsUtil_EnsureInitialized()
+
+        return (*PointsUtil_Instance_Access())
 }
 
 
@@ -110,3 +117,10 @@ func (this *PointsUtil) Adjust_2(points [][]int, x int, y int) [][]int {
         return newPoints
 }
 
+var PointsUtil_classInit JavaClassInit
+func PointsUtil_EnsureInitialized() {
+PointsUtil_classInit.Ensure(func() {
+PointsUtil_Instance = NewPointsUtil()
+})
+}
+func PointsUtil_Instance_Access() **PointsUtil { PointsUtil_EnsureInitialized(); return &PointsUtil_Instance }

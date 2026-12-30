@@ -46,10 +46,15 @@ type NullOutputStream struct {
     OutputStream
 }
 
-var NullOutputStream_NULL_OUTPUT_STREAM *NullOutputStream = NewNullOutputStream()
+var NullOutputStream_NULL_OUTPUT_STREAM *NullOutputStream 
 
 func NewNullOutputStream() *NullOutputStream {
-    this := &NullOutputStream{}
+javaObject := new(NullOutputStream)
+ return JavaInit_NewNullOutputStream(javaObject, javaObject) }
+func JavaInit_NewNullOutputStream(this *NullOutputStream, javaSelf any) *NullOutputStream {
+NullOutputStream_EnsureInitialized()
+
+    
     this.OutputStream = *NewOutputStream()
     return this
 }
@@ -83,3 +88,11 @@ func (this *NullOutputStream) Write_2(b []int8, off int, len_ int) {
 func (this *NullOutputStream) Close() {
 }
 
+
+var NullOutputStream_classInit JavaClassInit
+func NullOutputStream_EnsureInitialized() {
+NullOutputStream_classInit.Ensure(func() {
+NullOutputStream_NULL_OUTPUT_STREAM = NewNullOutputStream()
+})
+}
+func NullOutputStream_NULL_OUTPUT_STREAM_Access() **NullOutputStream { NullOutputStream_EnsureInitialized(); return &NullOutputStream_NULL_OUTPUT_STREAM }

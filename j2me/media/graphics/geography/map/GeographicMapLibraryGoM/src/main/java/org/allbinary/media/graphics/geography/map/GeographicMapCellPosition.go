@@ -69,8 +69,11 @@ func (this *GeographicMapCellPosition) initFields() {
 
 
 func NewGeographicMapCellPosition(column int, row int, columns int, rows int, width int, height int) *GeographicMapCellPosition {
-    this := &GeographicMapCellPosition{}
-        this.CellPosition = *NewCellPosition(column, row, columns, rows)
+javaObject := new(GeographicMapCellPosition)
+ return JavaInit_NewGeographicMapCellPosition(javaObject, javaObject, column, row, columns, rows, width, height) }
+func JavaInit_NewGeographicMapCellPosition(this *GeographicMapCellPosition, javaSelf any, column int, row int, columns int, rows int, width int, height int) *GeographicMapCellPosition {
+    
+        JavaInit_NewCellPosition(&this.CellPosition, javaSelf, column, row, columns, rows)
         this.initFields()
         var x int = this.GetColumn() * width; _ = x
         var y int = this.GetRow() * height; _ = y
@@ -92,6 +95,7 @@ func (this *GeographicMapCellPosition) GetMidPoint() IGPoint {
 
 
 func (this *GeographicMapCellPosition) SetMidPoint(midPoint IGPoint) {
+midPoint = JavaDesktopDynamic(midPoint)
+
         this.MidPoint = midPoint
 }
-

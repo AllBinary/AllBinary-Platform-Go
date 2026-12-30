@@ -48,7 +48,7 @@ type VectorRotationGenerator struct {
     AngleFactory *AngleFactory
 }
 
-var VectorRotationGenerator_Instance *VectorRotationGenerator = NewVectorRotationGenerator()
+var VectorRotationGenerator_Instance *VectorRotationGenerator 
 
 func (this *VectorRotationGenerator) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -58,12 +58,19 @@ func (this *VectorRotationGenerator) initFields() {
 
 
 func VectorRotationGenerator_GetInstance() *VectorRotationGenerator {
-        return VectorRotationGenerator_Instance
+VectorRotationGenerator_EnsureInitialized()
+
+        return (*VectorRotationGenerator_Instance_Access())
 }
 
 
 func NewVectorRotationGenerator() *VectorRotationGenerator {
-    this := &VectorRotationGenerator{}
+javaObject := new(VectorRotationGenerator)
+ return JavaInit_NewVectorRotationGenerator(javaObject, javaObject) }
+func JavaInit_NewVectorRotationGenerator(this *VectorRotationGenerator, javaSelf any) *VectorRotationGenerator {
+VectorRotationGenerator_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -112,6 +119,10 @@ func (this *VectorRotationGenerator) GetInstanceFrames(width int, height int, po
 
 // throws Exception
 func (this *VectorRotationGenerator) GetListAtAngle(width int, height int, pointBasicArrayList IBasicArrayList, angle IAngle) IBasicArrayList {
+pointBasicArrayList = JavaDesktopDynamic(pointBasicArrayList)
+
+angle = JavaDesktopDynamic(angle)
+
         var graphicsPipe IBasicGraphicsPipeline = NewBasicGraphicsPipeline(pointBasicArrayList); _ = graphicsPipe
         graphicsPipe.CreateMatrix()
         graphicsPipe.Translate(-(width >> 1), -(height >> 1))
@@ -120,3 +131,10 @@ func (this *VectorRotationGenerator) GetListAtAngle(width int, height int, point
         return graphicsPipe.GetMatrix()
 }
 
+var VectorRotationGenerator_classInit JavaClassInit
+func VectorRotationGenerator_EnsureInitialized() {
+VectorRotationGenerator_classInit.Ensure(func() {
+VectorRotationGenerator_Instance = NewVectorRotationGenerator()
+})
+}
+func VectorRotationGenerator_Instance_Access() **VectorRotationGenerator { VectorRotationGenerator_EnsureInitialized(); return &VectorRotationGenerator_Instance }

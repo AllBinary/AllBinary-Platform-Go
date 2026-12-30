@@ -47,17 +47,32 @@ type GameYouLoseSound struct {
     CompositeSound
 }
 
-var GameYouLoseSound_SoundInterface ISound = NewGameYouLoseSound()
+var GameYouLoseSound_SoundInterface ISound 
 
 
 func NewGameYouLoseSound() *GameYouLoseSound {
-    this := &GameYouLoseSound{}
-        this.CompositeSound = *NewCompositeSound("resource:/wav/youlose.wav")
+javaObject := new(GameYouLoseSound)
+ return JavaInit_NewGameYouLoseSound(javaObject, javaObject) }
+func JavaInit_NewGameYouLoseSound(this *GameYouLoseSound, javaSelf any) *GameYouLoseSound {
+GameYouLoseSound_EnsureInitialized()
+
+    
+        JavaInit_NewCompositeSound(&this.CompositeSound, javaSelf, "resource:/wav/youlose.wav")
     return this
 }
 
 
 func GameYouLoseSound_GetInstance() ISound {
-        return GameYouLoseSound_SoundInterface
+GameYouLoseSound_EnsureInitialized()
+
+        return (*GameYouLoseSound_SoundInterface_Access())
 }
 
+
+var GameYouLoseSound_classInit JavaClassInit
+func GameYouLoseSound_EnsureInitialized() {
+GameYouLoseSound_classInit.Ensure(func() {
+GameYouLoseSound_SoundInterface = NewGameYouLoseSound()
+})
+}
+func GameYouLoseSound_SoundInterface_Access() *ISound { GameYouLoseSound_EnsureInitialized(); return &GameYouLoseSound_SoundInterface }

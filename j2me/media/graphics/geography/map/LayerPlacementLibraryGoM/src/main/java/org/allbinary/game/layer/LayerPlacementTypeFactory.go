@@ -50,7 +50,7 @@ type LayerPlacementTypeFactory struct {
     RIGHT *LayerPlacementType
 }
 
-var LayerPlacementTypeFactory_Instance *LayerPlacementTypeFactory = NewLayerPlacementTypeFactory()
+var LayerPlacementTypeFactory_Instance *LayerPlacementTypeFactory 
 
 func (this *LayerPlacementTypeFactory) initFields() {
     this.MAP = NewLayerPlacementType(Integer_MAX_VALUE)
@@ -61,13 +61,28 @@ func (this *LayerPlacementTypeFactory) initFields() {
 }
 
 func NewLayerPlacementTypeFactory() *LayerPlacementTypeFactory {
-    this := &LayerPlacementTypeFactory{}
+javaObject := new(LayerPlacementTypeFactory)
+ return JavaInit_NewLayerPlacementTypeFactory(javaObject, javaObject) }
+func JavaInit_NewLayerPlacementTypeFactory(this *LayerPlacementTypeFactory, javaSelf any) *LayerPlacementTypeFactory {
+LayerPlacementTypeFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func LayerPlacementTypeFactory_GetInstance() *LayerPlacementTypeFactory {
-        return LayerPlacementTypeFactory_Instance
+LayerPlacementTypeFactory_EnsureInitialized()
+
+        return (*LayerPlacementTypeFactory_Instance_Access())
 }
 
+
+var LayerPlacementTypeFactory_classInit JavaClassInit
+func LayerPlacementTypeFactory_EnsureInitialized() {
+LayerPlacementTypeFactory_classInit.Ensure(func() {
+LayerPlacementTypeFactory_Instance = NewLayerPlacementTypeFactory()
+})
+}
+func LayerPlacementTypeFactory_Instance_Access() **LayerPlacementTypeFactory { LayerPlacementTypeFactory_EnsureInitialized(); return &LayerPlacementTypeFactory_Instance }

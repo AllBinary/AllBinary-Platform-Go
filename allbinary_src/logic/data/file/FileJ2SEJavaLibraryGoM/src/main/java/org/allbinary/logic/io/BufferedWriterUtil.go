@@ -49,7 +49,7 @@ type BufferedWriterUtil struct {
     REMOVING_OLD string
 }
 
-var BufferedWriterUtil_Instance *BufferedWriterUtil = NewBufferedWriterUtil()
+var BufferedWriterUtil_Instance *BufferedWriterUtil 
 
 func (this *BufferedWriterUtil) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -59,14 +59,21 @@ func (this *BufferedWriterUtil) initFields() {
 }
 
 func NewBufferedWriterUtil() *BufferedWriterUtil {
-    this := &BufferedWriterUtil{}
+javaObject := new(BufferedWriterUtil)
+ return JavaInit_NewBufferedWriterUtil(javaObject, javaObject) }
+func JavaInit_NewBufferedWriterUtil(this *BufferedWriterUtil, javaSelf any) *BufferedWriterUtil {
+BufferedWriterUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func BufferedWriterUtil_GetInstance() *BufferedWriterUtil {
-        return BufferedWriterUtil_Instance
+BufferedWriterUtil_EnsureInitialized()
+
+        return (*BufferedWriterUtil_Instance_Access())
 }
 
 
@@ -82,10 +89,10 @@ func (this *BufferedWriterUtil) Overwrite_1(path string, data string) {
             if abFileDirectory.Exists() {
             } else {
                 var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-                this.LogUtil.PutF(fmt.Sprint(stringBuilder.Append(this.CommonStrings.CREATE).Append(this.CommonLabels.COLON_SEP).Append(name)), this, this.CommonStrings.CREATE)
+                this.LogUtil.PutF(JavaDesktopString(stringBuilder.Append(this.CommonStrings.CREATE).Append(this.CommonLabels.COLON_SEP).Append(name)), this, this.CommonStrings.CREATE)
                 var result bool = abFileDirectory.Mkdirs(); _ = result
                 stringBuilder.Delete(0, stringBuilder.Length())
-                this.LogUtil.PutF(fmt.Sprint(stringBuilder.Append(this.CommonLabels.RESULT_).Appendboolean(result)), this, this.CommonStrings.CREATE)
+                this.LogUtil.PutF(JavaDesktopString(stringBuilder.Append(this.CommonLabels.RESULT_).Appendboolean(result)), this, this.CommonStrings.CREATE)
             }
         }
         this.Write(abFile, data)
@@ -118,10 +125,10 @@ func (this *BufferedWriterUtil) Overwrite_2(abFile *AbFile, data string) {
             if abFileDirectory.Exists() {
             } else {
                 var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-                this.LogUtil.PutF(fmt.Sprint(stringBuilder.Append(this.CommonStrings.CREATE).Append(this.CommonLabels.COLON_SEP).Append(name)), this, this.CommonStrings.CREATE)
+                this.LogUtil.PutF(JavaDesktopString(stringBuilder.Append(this.CommonStrings.CREATE).Append(this.CommonLabels.COLON_SEP).Append(name)), this, this.CommonStrings.CREATE)
                 var result bool = abFileDirectory.Mkdirs(); _ = result
                 stringBuilder.Delete(0, stringBuilder.Length())
-                this.LogUtil.PutF(fmt.Sprint(stringBuilder.Append(this.CommonLabels.RESULT_).Appendboolean(result)), this, this.CommonStrings.CREATE)
+                this.LogUtil.PutF(JavaDesktopString(stringBuilder.Append(this.CommonLabels.RESULT_).Appendboolean(result)), this, this.CommonStrings.CREATE)
             }
         }
         this.Write(abFile, data)
@@ -136,3 +143,11 @@ func (this *BufferedWriterUtil) Write(abFile *AbFile, data string) {
         fileOut.Flush()
 }
 
+
+var BufferedWriterUtil_classInit JavaClassInit
+func BufferedWriterUtil_EnsureInitialized() {
+BufferedWriterUtil_classInit.Ensure(func() {
+BufferedWriterUtil_Instance = NewBufferedWriterUtil()
+})
+}
+func BufferedWriterUtil_Instance_Access() **BufferedWriterUtil { BufferedWriterUtil_EnsureInitialized(); return &BufferedWriterUtil_Instance }

@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type OpenGLESImageTranslate struct {
+javaDesktopSelf any
+
 }
 
 // The Java class OpenGLESImageTranslate has subclasses so its variables are this interface
@@ -56,24 +58,52 @@ func (this *OpenGLESImageTranslate) OpenGLESImageTranslate_() *OpenGLESImageTran
     return this
 }
 
-var OpenGLESImageTranslate_Instance IOpenGLESImageTranslate = NewOpenGLESImageTranslate()
+var OpenGLESImageTranslate_Instance IOpenGLESImageTranslate 
 
 func NewOpenGLESImageTranslate() *OpenGLESImageTranslate {
-    this := &OpenGLESImageTranslate{}
+javaObject := new(OpenGLESImageTranslate)
+ return JavaInit_NewOpenGLESImageTranslate(javaObject, javaObject) }
+func JavaInit_NewOpenGLESImageTranslate(this *OpenGLESImageTranslate, javaSelf any) *OpenGLESImageTranslate {
+this.javaDesktopSelf = javaSelf
+
+OpenGLESImageTranslate_EnsureInitialized()
+
+    
     return this
 }
 
 
 func OpenGLESImageTranslate_GetInstance() IOpenGLESImageTranslate {
-        return OpenGLESImageTranslate_Instance
+OpenGLESImageTranslate_EnsureInitialized()
+
+        return (*OpenGLESImageTranslate_Instance_Access())
 }
 
 
 func (this *OpenGLESImageTranslate) Translate(gl GL10, openGLESImage IOpenGLESImage, x float32, y float32) {
+gl = JavaDesktopDynamic(gl)
+
+openGLESImage = JavaDesktopDynamic(openGLESImage)
+
         openGLESImage.OpenGLESImage_().ImageProcessor.Translate(gl, x, y)
 }
 
 
 func (this *OpenGLESImageTranslate) Translate2(gl GL10, openGLESImage IOpenGLESImage) {
+gl = JavaDesktopDynamic(gl)
+
+openGLESImage = JavaDesktopDynamic(openGLESImage)
+
 }
 
+
+var OpenGLESImageTranslate_classInit JavaClassInit
+func OpenGLESImageTranslate_EnsureInitialized() {
+OpenGLESImageTranslate_classInit.Ensure(func() {
+OpenGLESImageTranslate_Instance = NewOpenGLESImageTranslate()
+})
+}
+func OpenGLESImageTranslate_Instance_Access() *IOpenGLESImageTranslate { OpenGLESImageTranslate_EnsureInitialized(); return &OpenGLESImageTranslate_Instance }
+
+func (this *OpenGLESImageTranslate) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *OpenGLESImageTranslate) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

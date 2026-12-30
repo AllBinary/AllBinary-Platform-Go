@@ -46,20 +46,35 @@ type SWTProcessorUtil struct {
     SwtProcessor ISWTProcessor
 }
 
-var SWTProcessorUtil_Instance *SWTProcessorUtil = NewSWTProcessorUtil()
+var SWTProcessorUtil_Instance *SWTProcessorUtil 
 
 func (this *SWTProcessorUtil) initFields() {
     this.SwtProcessor = SWTProcessor_GetInstance()
 }
 
 func NewSWTProcessorUtil() *SWTProcessorUtil {
-    this := &SWTProcessorUtil{}
+javaObject := new(SWTProcessorUtil)
+ return JavaInit_NewSWTProcessorUtil(javaObject, javaObject) }
+func JavaInit_NewSWTProcessorUtil(this *SWTProcessorUtil, javaSelf any) *SWTProcessorUtil {
+SWTProcessorUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func SWTProcessorUtil_GetInstance() *SWTProcessorUtil {
-        return SWTProcessorUtil_Instance
+SWTProcessorUtil_EnsureInitialized()
+
+        return (*SWTProcessorUtil_Instance_Access())
 }
 
+
+var SWTProcessorUtil_classInit JavaClassInit
+func SWTProcessorUtil_EnsureInitialized() {
+SWTProcessorUtil_classInit.Ensure(func() {
+SWTProcessorUtil_Instance = NewSWTProcessorUtil()
+})
+}
+func SWTProcessorUtil_Instance_Access() **SWTProcessorUtil { SWTProcessorUtil_EnsureInitialized(); return &SWTProcessorUtil_Instance }

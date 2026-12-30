@@ -14,7 +14,8 @@
  */
 // Generated Code Do Not Modify
 
-package allbinary
+package ag
+// GoLazyPackageConverter: moved to the ag Go package (uses ag classes)
 
 import (
     "errors"
@@ -28,6 +29,7 @@ import (
     "strings"
     "time"
     "unicode"
+    . "org/allbinary"
 )
 
 var _ = errors.New
@@ -41,8 +43,11 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
+var _ = Java_Equals
 
 type RTSPlayerGameInput struct {
+javaDesktopSelf any
+
     PlayerGameInput
     InputProcessorArray []IGameInputProcessor
     RemoveInputProcessorArray []IGameInputProcessor
@@ -106,8 +111,33 @@ func (this *RTSPlayerGameInput) initFields() {
 
 
 func NewRTSPlayerGameInput(gameCanvas IAllBinaryGameCanvas, inputList IBasicArrayList, playerInputId int, towerInfoPaintable *RTSLayerInfoPaintable, rtsPlayerLayerInterface RTSPlayerLayerInterface, layerPositionFinderInterface LayerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface SelectRTSLayerVisitorFactoryInterface) *RTSPlayerGameInput {
-    this := &RTSPlayerGameInput{}
-        this.PlayerGameInput = *NewPlayerGameInput(inputList, NewBasicArrayListD(), playerInputId)
+rtsPlayerLayerInterface = JavaDesktopDynamic(rtsPlayerLayerInterface)
+
+layerPositionFinderInterface = JavaDesktopDynamic(layerPositionFinderInterface)
+
+selectRTSLayerVisitorFactoryInterface = JavaDesktopDynamic(selectRTSLayerVisitorFactoryInterface)
+
+gameCanvas = JavaDesktopDynamic(gameCanvas)
+
+inputList = JavaDesktopDynamic(inputList)
+
+javaObject := new(RTSPlayerGameInput)
+ return JavaInit_NewRTSPlayerGameInput(javaObject, javaObject, gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface, layerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface) }
+func JavaInit_NewRTSPlayerGameInput(this *RTSPlayerGameInput, javaSelf any, gameCanvas IAllBinaryGameCanvas, inputList IBasicArrayList, playerInputId int, towerInfoPaintable *RTSLayerInfoPaintable, rtsPlayerLayerInterface RTSPlayerLayerInterface, layerPositionFinderInterface LayerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface SelectRTSLayerVisitorFactoryInterface) *RTSPlayerGameInput {
+rtsPlayerLayerInterface = JavaDesktopDynamic(rtsPlayerLayerInterface)
+
+layerPositionFinderInterface = JavaDesktopDynamic(layerPositionFinderInterface)
+
+selectRTSLayerVisitorFactoryInterface = JavaDesktopDynamic(selectRTSLayerVisitorFactoryInterface)
+
+this.javaDesktopSelf = javaSelf
+
+gameCanvas = JavaDesktopDynamic(gameCanvas)
+
+inputList = JavaDesktopDynamic(inputList)
+
+    
+        JavaInit_NewPlayerGameInput(&this.PlayerGameInput, javaSelf, inputList, NewBasicArrayListD(), playerInputId)
         this.initFields()
         this.InitInputProcessors()
         this.GameCanvas = gameCanvas
@@ -115,8 +145,8 @@ func NewRTSPlayerGameInput(gameCanvas IAllBinaryGameCanvas, inputList IBasicArra
         this.TowerInfoPaintable = towerInfoPaintable
         this.RtsPlayerLayerInterface = rtsPlayerLayerInterface
         this.SelectedRTSLayerPlayerGameInput = NewSelectedRTSLayersPlayerGameInput(this.GetRTSLayerInfoPaintable(), this.GetRtsPlayerLayerInterface(), this.InputList, playerInputId, selectRTSLayerVisitorFactoryInterface)
-        if this.RtsPlayerLayerInterface != NullRTSLayer_NULL_RTS_LAYER {
-            this.SetSelectedRtsFormInput(this.RtsPlayerLayerInterface.GetRTSFormInput())
+        if this.RtsPlayerLayerInterface != (*NullRTSLayer_NULL_RTS_LAYER_Access()) {
+            JavaDesktopDynamic[IRTSPlayerGameInput](this).SetSelectedRtsFormInput(this.RtsPlayerLayerInterface.GetRTSFormInput())
         }
         var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(this.GameCanvas.GetLayerManager()); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
         var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
@@ -128,6 +158,8 @@ func NewRTSPlayerGameInput(gameCanvas IAllBinaryGameCanvas, inputList IBasicArra
 
 // throws Exception
 func (this *RTSPlayerGameInput) SetAllBinaryGameLayerManager(allBinaryGameLayerManager IAllBinaryGameLayerManager) {
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
         this.SelectedRTSLayerPlayerGameInput.SetAllBinaryGameLayerManager(allBinaryGameLayerManager)
         if this.SelectedRtsFormInput != NullRTSFormInputFactory_GetInstance() {
             this.SelectedRtsFormInput.SetAllBinaryGameLayerManager(allBinaryGameLayerManager)
@@ -184,6 +216,8 @@ func (this *RTSPlayerGameInput) InitInputProcessors() {
 
 // throws Exception
 func (this *RTSPlayerGameInput) ProcessInput(layerManager IAllBinaryLayerManager) {
+layerManager = JavaDesktopDynamic(layerManager)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -192,7 +226,7 @@ func (this *RTSPlayerGameInput) ProcessInput(layerManager IAllBinaryLayerManager
             this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.GameInputStrings.PROCESS_INPUT, e)
                 }
             }()
-            this.ProcessMotionInput(layerManager)
+            JavaDesktopDynamic[IRTSPlayerGameInput](this).ProcessMotionInput(layerManager)
             var size int = this.InputList.Size(); _ = size
             var key int = 0; _ = key
             for index := int(0); index < size; index++ {
@@ -206,7 +240,7 @@ func (this *RTSPlayerGameInput) ProcessInput(layerManager IAllBinaryLayerManager
             if this.IsIsSingleKeyProcessing() {
                 this.Clear()
             } else {
-                this.Update()
+                JavaDesktopDynamic[IGameInput](this).Update()
             }
             return
         }(); tryControl1 == 1 {
@@ -217,6 +251,8 @@ func (this *RTSPlayerGameInput) ProcessInput(layerManager IAllBinaryLayerManager
 
 // throws Exception
 func (this *RTSPlayerGameInput) ProcessMotionInput(layerManager IAllBinaryLayerManager) {
+layerManager = JavaDesktopDynamic(layerManager)
+
 }
 
 
@@ -229,30 +265,36 @@ func (this *RTSPlayerGameInput) Select(motionGestureEvent *MotionGestureEvent) {
         var x int = point.GetX() + allBinaryTiledLayer.GetXP(); _ = x
         var y int = point.GetY() + allBinaryTiledLayer.GetYP(); _ = y
         var geographicMapCellPosition IGeographicMapCellPosition = geographicMapInterface.GetCellPositionAtXYNoThrow(x, y); _ = geographicMapCellPosition
-        if geographicMapCellPosition != SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION {
+        if geographicMapCellPosition != (*SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION_Access()) {
             SecondaryPlayerQueueFactory_GetInstance().Add(SelectSound_GetInstance())
             var layer IAllBinaryLayer = this.LayerPositionFinderInterface.GetLayerInterface(geographicMapCellPosition); _ = layer
-            if layer == AllBinaryLayer_NULL_ALLBINARY_LAYER {
+            if layer == (*AllBinaryLayer_NULL_ALLBINARY_LAYER_Access()) {
                 layer = CollidableDestroyableDamageableLayer_GetNullInstance()
             } else {
                 geographicMapCellPosition = geographicMapInterface.GetCellPositionAtXY(layer.GetXP(), layer.GetYP())
             }
             var foundRTSLayer ICollidableDestroyableDamageableLayer = func() ICollidableDestroyableDamageableLayer { value := any(layer); if value == nil { var zero ICollidableDestroyableDamageableLayer; return zero }; return value.(ICollidableDestroyableDamageableLayer) }(); _ = foundRTSLayer
-            this.SetSelectedRTSLayer(foundRTSLayer, geographicMapCellPosition)
+            JavaDesktopDynamic[IRTSPlayerGameInput](this).SetSelectedRTSLayer(foundRTSLayer, geographicMapCellPosition)
         } else {
             var commonLabels *CommonLabels = CommonLabels_GetInstance(); _ = commonLabels
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Off Of Map -").Append(commonLabels.WIDTH_LABEL).Appendint(allBinaryTiledLayer.GetWidth()).Append(commonLabels.HEIGHT_LABEL).Appendint(allBinaryTiledLayer.GetHeight())), this, "select")
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("Off Of Map -").Append(commonLabels.WIDTH_LABEL).Appendint(allBinaryTiledLayer.GetWidth()).Append(commonLabels.HEIGHT_LABEL).Appendint(allBinaryTiledLayer.GetHeight())), this, "select")
         }
 }
 
 
 // throws Exception
 func (this *RTSPlayerGameInput) SetSelectedRTSLayer(rtsLayer ICollidableDestroyableDamageableLayer, geographicMapCellPosition IGeographicMapCellPosition) {
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
+rtsLayer = JavaDesktopDynamic(rtsLayer)
+
         this.GetSelectedBuildingPlayerGameInput().SetSelectedRTSLayer(rtsLayer)
 }
 
 
 func (this *RTSPlayerGameInput) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var geographicMapCellPosition IGeographicMapCellPosition = this.GetSelectedRtsFormInput().GetSelectedGeographicCellPosition(); _ = geographicMapCellPosition
         var geographicMapCompositeInterface GeographicMapCompositeInterface = func() GeographicMapCompositeInterface { value := any(this.GameCanvas.GetLayerManager()); if value == nil { var zero GeographicMapCompositeInterface; return zero }; return value.(GeographicMapCompositeInterface) }(); _ = geographicMapCompositeInterface
         var geographicMapInterface IBasicGeographicMap = geographicMapCompositeInterface.GetGeographicMapInterface()[0]; _ = geographicMapInterface
@@ -268,7 +310,7 @@ func (this *RTSPlayerGameInput) Paint(graphics IGraphics) {
                 height = rtsLayer.GetHeight()
                 graphics.DrawRect(rtsLayer.GetXP() - allBinaryTiledLayer.GetXP(), rtsLayer.GetYP() - allBinaryTiledLayer.GetYP(), width, height)
             }
-        } else if geographicMapCellPosition != SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION {
+        } else if geographicMapCellPosition != (*SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION_Access()) {
             var point IGPoint = geographicMapCellPosition.GetPoint(); _ = point
             width = allBinaryTiledLayer.GetCellWidth()
             height = allBinaryTiledLayer.GetCellHeight()
@@ -292,7 +334,9 @@ func (this *RTSPlayerGameInput) GetSelectedRtsFormInput() IRTSFormInput {
 
 
 func (this *RTSPlayerGameInput) SetSelectedRtsFormInput(selectedRtsFormInput IRTSFormInput) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("RTSFormInput: ").Append(StringUtil_GetInstance().ToString(selectedRtsFormInput))), this, "setSelectedRtsFormInput")
+selectedRtsFormInput = JavaDesktopDynamic(selectedRtsFormInput)
+
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("RTSFormInput: ").Append(StringUtil_GetInstance().ToString(selectedRtsFormInput))), this, "setSelectedRtsFormInput")
         this.SelectedRtsFormInput = selectedRtsFormInput
 }
 
@@ -326,3 +370,5 @@ func (this *RTSPlayerGameInput) GetScrollPlayerGameInput() *ScrollMapPlayerGameI
         return this.ScrollPlayerGameInput
 }
 
+func (this *RTSPlayerGameInput) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *RTSPlayerGameInput) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

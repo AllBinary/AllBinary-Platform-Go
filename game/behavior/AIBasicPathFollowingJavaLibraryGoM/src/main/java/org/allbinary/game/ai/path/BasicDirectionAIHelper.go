@@ -55,7 +55,10 @@ func (this *BasicDirectionAIHelper) initFields() {
 
 
 func NewBasicDirectionAIHelper(name string, angleInfo *AngleInfo) *BasicDirectionAIHelper {
-    this := &BasicDirectionAIHelper{}
+javaObject := new(BasicDirectionAIHelper)
+ return JavaInit_NewBasicDirectionAIHelper(javaObject, javaObject, name, angleInfo) }
+func JavaInit_NewBasicDirectionAIHelper(this *BasicDirectionAIHelper, javaSelf any, name string, angleInfo *AngleInfo) *BasicDirectionAIHelper {
+    
     this.initFields()
         this.Name = name
         this.AngleInfo = angleInfo
@@ -121,4 +124,3 @@ func (this *BasicDirectionAIHelper) GetAngleInfoP() *AngleInfo {
 func (this *BasicDirectionAIHelper) GetName() string {
         return this.Name
 }
-

@@ -59,4 +59,3 @@ type VehicleLayerInterface interface {
     SetGeographicMapCellHistoryArray(geographicMapCellHistory []*GeographicMapCellHistory)
 }
 
-

@@ -48,7 +48,7 @@ type CircularIndexUtil struct {
     Size int
 }
 
-var CircularIndexUtil_NULL_CIRCULAR_INDEX_UTIL *CircularIndexUtil = NewCircularIndexUtil(0, 0)
+var CircularIndexUtil_NULL_CIRCULAR_INDEX_UTIL *CircularIndexUtil 
 
 func (this *CircularIndexUtil) initFields() {
     this.Index = 0
@@ -58,7 +58,12 @@ func (this *CircularIndexUtil) initFields() {
 
 
 func NewCircularIndexUtil(index int, size int) *CircularIndexUtil {
-    this := &CircularIndexUtil{}
+javaObject := new(CircularIndexUtil)
+ return JavaInit_NewCircularIndexUtil(javaObject, javaObject, index, size) }
+func JavaInit_NewCircularIndexUtil(this *CircularIndexUtil, javaSelf any, index int, size int) *CircularIndexUtil {
+CircularIndexUtil_EnsureInitialized()
+
+    
     this.initFields()
         this.SetSize(size)
         this.SetIndex(index)
@@ -100,11 +105,15 @@ func (this *CircularIndexUtil) GetIndex() int {
 
 
 func CircularIndexUtil_CreateInstance(max_ int) *CircularIndexUtil {
+CircularIndexUtil_EnsureInitialized()
+
         return NewCircularIndexUtil(0, max_)
 }
 
 
 func CircularIndexUtil_CreateInstanceAt(index int, max_ int) *CircularIndexUtil {
+CircularIndexUtil_EnsureInitialized()
+
         return NewCircularIndexUtil(index, max_)
 }
 
@@ -122,10 +131,18 @@ func (this *CircularIndexUtil) GetSize() int {
 
 
 func (this *CircularIndexUtil) ToString() string {
-        return fmt.Sprint(NewStringMaker().Append(CommonLabels_GetInstance().INDEX_LABEL).Appendint(this.Index).Append("lastIndex: ").Appendint(this.LastIndex).Append("size: ").Appendint(this.Size))
+        return JavaDesktopString(NewStringMaker().Append(CommonLabels_GetInstance().INDEX_LABEL).Appendint(this.Index).Append("lastIndex: ").Appendint(this.LastIndex).Append("size: ").Appendint(this.Size))
 }
 
 func (this *CircularIndexUtil) String() string {
     return this.ToString()
 }
 
+
+var CircularIndexUtil_classInit JavaClassInit
+func CircularIndexUtil_EnsureInitialized() {
+CircularIndexUtil_classInit.Ensure(func() {
+CircularIndexUtil_NULL_CIRCULAR_INDEX_UTIL = NewCircularIndexUtil(0, 0)
+})
+}
+func CircularIndexUtil_NULL_CIRCULAR_INDEX_UTIL_Access() **CircularIndexUtil { CircularIndexUtil_EnsureInitialized(); return &CircularIndexUtil_NULL_CIRCULAR_INDEX_UTIL }

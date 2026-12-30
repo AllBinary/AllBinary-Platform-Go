@@ -50,7 +50,10 @@ type InGameFeatures struct {
 
 
 func NewInGameFeatures() *InGameFeatures {
-    this := &InGameFeatures{}
+javaObject := new(InGameFeatures)
+ return JavaInit_NewInGameFeatures(javaObject, javaObject) }
+func JavaInit_NewInGameFeatures(this *InGameFeatures, javaSelf any) *InGameFeatures {
+    
     this.InGameFeatures_Init = *NewInit()
     return this
 }
@@ -105,4 +108,3 @@ func (this *InGameFeatures) IsAny() bool {
         }
         return false
 }
-

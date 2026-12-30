@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type MotionRecognizer struct {
+javaDesktopSelf any
+
 }
 
 // The Java class MotionRecognizer has subclasses so its variables are this interface
@@ -59,7 +61,12 @@ func (this *MotionRecognizer) MotionRecognizer_() *MotionRecognizer {
 
 
 func NewMotionRecognizer() *MotionRecognizer {
-    this := &MotionRecognizer{}
+javaObject := new(MotionRecognizer)
+ return JavaInit_NewMotionRecognizer(javaObject, javaObject) }
+func JavaInit_NewMotionRecognizer(this *MotionRecognizer, javaSelf any) *MotionRecognizer {
+this.javaDesktopSelf = javaSelf
+
+    
     return this
 }
 
@@ -78,3 +85,6 @@ func (this *MotionRecognizer) ProcessEndMotionEvent(x int, y int, deviceId int, 
 func (this *MotionRecognizer) ProcessDraggedMotionEvent(x int, y int, deviceId int, modifiers int) {
 }
 
+
+func (this *MotionRecognizer) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *MotionRecognizer) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

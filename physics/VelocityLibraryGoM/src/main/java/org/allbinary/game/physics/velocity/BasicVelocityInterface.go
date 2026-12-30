@@ -57,4 +57,3 @@ type BasicVelocityInterface interface {
     AddVelocityi(magnitude int64, angle int, otherAngle int)
 }
 
-

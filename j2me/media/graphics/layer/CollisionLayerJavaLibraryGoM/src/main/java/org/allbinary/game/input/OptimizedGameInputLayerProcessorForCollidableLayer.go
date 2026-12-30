@@ -49,20 +49,29 @@ type OptimizedGameInputLayerProcessorForCollidableLayer struct {
 
 
 func NewOptimizedGameInputLayerProcessorForCollidableLayer() *OptimizedGameInputLayerProcessorForCollidableLayer {
-    this := &OptimizedGameInputLayerProcessorForCollidableLayer{}
-        this.LayerProcessor = *NewLayerProcessor(NewOptimizedGameInputLayerManager())
+javaObject := new(OptimizedGameInputLayerProcessorForCollidableLayer)
+ return JavaInit_NewOptimizedGameInputLayerProcessorForCollidableLayer(javaObject, javaObject) }
+func JavaInit_NewOptimizedGameInputLayerProcessorForCollidableLayer(this *OptimizedGameInputLayerProcessorForCollidableLayer, javaSelf any) *OptimizedGameInputLayerProcessorForCollidableLayer {
+    
+        JavaInit_NewLayerProcessor(&this.LayerProcessor, javaSelf, NewOptimizedGameInputLayerManager())
     return this
 }
 
 
 // throws Exception
 func (this *OptimizedGameInputLayerProcessorForCollidableLayer) ProcessAt(allBinaryLayerManager IAllBinaryLayerManager, layerInterface IAllBinaryLayer, index int) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         var gameInputInterface IAllBinaryGameLayer = func() IAllBinaryGameLayer { value := any(layerInterface); if value == nil { var zero IAllBinaryGameLayer; return zero }; return value.(IAllBinaryGameLayer) }(); _ = gameInputInterface
         gameInputInterface.ProcessInput(allBinaryLayerManager)
 }
 
 
 func (this *OptimizedGameInputLayerProcessorForCollidableLayer) IsProcessorLayer(layerInterface IAllBinaryLayer) bool {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         if layerInterface.ImplmentsGameInputInterface() {
             return true
         } else {
@@ -70,4 +79,3 @@ func (this *OptimizedGameInputLayerProcessorForCollidableLayer) IsProcessorLayer
         }
     panic("unreachable")
 }
-

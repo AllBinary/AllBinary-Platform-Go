@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type SpecialAnimation struct {
+javaDesktopSelf any
+
     IndexedAnimation
 }
 
@@ -64,17 +66,30 @@ func (this *SpecialAnimation) SpecialAnimation_() *SpecialAnimation {
     return this
 }
 
-var SpecialAnimation_NULL_SPECIAL_ANIMATION ISpecialAnimation = NewSpecialAnimation(NewIndexedAnimationBehavior(1, 250))
+var SpecialAnimation_NULL_SPECIAL_ANIMATION ISpecialAnimation 
 
 
 func SpecialAnimation_GetInstance() ISpecialAnimation {
-        return SpecialAnimation_NULL_SPECIAL_ANIMATION
+SpecialAnimation_EnsureInitialized()
+
+        return (*SpecialAnimation_NULL_SPECIAL_ANIMATION_Access())
 }
 
 
 func NewSpecialAnimation(animationBehavior IAnimationBehavior) *SpecialAnimation {
-    this := &SpecialAnimation{}
-        this.IndexedAnimation = *NewIndexedAnimation(animationBehavior)
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(SpecialAnimation)
+ return JavaInit_NewSpecialAnimation(javaObject, javaObject, animationBehavior) }
+func JavaInit_NewSpecialAnimation(this *SpecialAnimation, javaSelf any, animationBehavior IAnimationBehavior) *SpecialAnimation {
+this.javaDesktopSelf = javaSelf
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+SpecialAnimation_EnsureInitialized()
+
+    
+        JavaInit_NewIndexedAnimation(&this.IndexedAnimation, javaSelf, animationBehavior)
     return this
 }
 
@@ -105,3 +120,13 @@ func (this *SpecialAnimation) Close() {
 func (this *SpecialAnimation) Process() {
 }
 
+var SpecialAnimation_classInit JavaClassInit
+func SpecialAnimation_EnsureInitialized() {
+SpecialAnimation_classInit.Ensure(func() {
+SpecialAnimation_NULL_SPECIAL_ANIMATION = NewSpecialAnimation(NewIndexedAnimationBehavior(1, 250))
+})
+}
+func SpecialAnimation_NULL_SPECIAL_ANIMATION_Access() *ISpecialAnimation { SpecialAnimation_EnsureInitialized(); return &SpecialAnimation_NULL_SPECIAL_ANIMATION }
+
+func (this *SpecialAnimation) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *SpecialAnimation) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

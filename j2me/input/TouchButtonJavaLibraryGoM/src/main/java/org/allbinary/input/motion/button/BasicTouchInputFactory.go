@@ -61,7 +61,7 @@ type BasicTouchInputFactory struct {
     List IBasicArrayList
 }
 
-var BasicTouchInputFactory_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var BasicTouchInputFactory_Instance any 
 
 func (this *BasicTouchInputFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -84,15 +84,22 @@ func (this *BasicTouchInputFactory) initFields() {
 
 
 func BasicTouchInputFactory_GetInstance() *BasicTouchInputFactory {
-        if BasicTouchInputFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            BasicTouchInputFactory_Instance = NewBasicTouchInputFactory()
+BasicTouchInputFactory_EnsureInitialized()
+
+        if (*BasicTouchInputFactory_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*BasicTouchInputFactory_Instance_Access()) = NewBasicTouchInputFactory()
         }
-        return func() *BasicTouchInputFactory { value := any(BasicTouchInputFactory_Instance); if value == nil { var zero *BasicTouchInputFactory; return zero }; return value.(*BasicTouchInputFactory) }()
+        return func() *BasicTouchInputFactory { value := any((*BasicTouchInputFactory_Instance_Access())); if value == nil { var zero *BasicTouchInputFactory; return zero }; return value.(*BasicTouchInputFactory) }()
 }
 
 
 func NewBasicTouchInputFactory() *BasicTouchInputFactory {
-    this := &BasicTouchInputFactory{}
+javaObject := new(BasicTouchInputFactory)
+ return JavaInit_NewBasicTouchInputFactory(javaObject, javaObject) }
+func JavaInit_NewBasicTouchInputFactory(this *BasicTouchInputFactory, javaSelf any) *BasicTouchInputFactory {
+BasicTouchInputFactory_EnsureInitialized()
+
+    
     this.initFields()
         var MAX int = InputFactory_GetInstance().MAX; _ = MAX
         this.SPECIAL_BUTTON_SEVEN_TESTING_ONLY = NewTouchButtonInput(MAX - 41, "Button 7 - Testing Only May Cross Over Key Values")
@@ -140,7 +147,9 @@ func (this *BasicTouchInputFactory) UpdateAll(inputToGameKeyMapping *InputToGame
 
 
 func (this *BasicTouchInputFactory) UpdateAllFromList(list IBasicArrayList, inputToGameKeyMapping *InputToGameKeyMapping) {
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(CommonLabels_GetInstance().START_LABEL).Appendint(list.Size())), this, "updateAll")
+list = JavaDesktopDynamic(list)
+
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(CommonLabels_GetInstance().START_LABEL).Appendint(list.Size())), this, "updateAll")
         var touchButtonInput *TouchButtonInput; _ = touchButtonInput
         for index := int(list.Size() - 1); index >= 0; index-- {
             touchButtonInput = func() *TouchButtonInput { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero *TouchButtonInput; return zero }; return value.(*TouchButtonInput) }()
@@ -153,3 +162,11 @@ func (this *BasicTouchInputFactory) GetList() IBasicArrayList {
         return this.List
 }
 
+
+var BasicTouchInputFactory_classInit JavaClassInit
+func BasicTouchInputFactory_EnsureInitialized() {
+BasicTouchInputFactory_classInit.Ensure(func() {
+BasicTouchInputFactory_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func BasicTouchInputFactory_Instance_Access() *any { BasicTouchInputFactory_EnsureInitialized(); return &BasicTouchInputFactory_Instance }

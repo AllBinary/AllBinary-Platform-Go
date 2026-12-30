@@ -14,7 +14,8 @@
  */
 // Generated Code Do Not Modify
 
-package allbinary
+package ag
+// GoLazyPackageConverter: moved to the ag Go package (uses ag classes)
 
 import (
     "errors"
@@ -28,6 +29,7 @@ import (
     "strings"
     "time"
     "unicode"
+    . "org/allbinary"
 )
 
 var _ = errors.New
@@ -41,6 +43,7 @@ var _ = strconv.Itoa
 var _ = strings.Contains
 var _ = time.Now
 var _ = unicode.IsDigit
+var _ = Java_Equals
 
 type RTSLayerUtil struct {
     LogUtil *LogUtil
@@ -48,7 +51,7 @@ type RTSLayerUtil struct {
     MAX_RELOAD_TIME int64
 }
 
-var RTSLayerUtil_Instance *RTSLayerUtil = NewRTSLayerUtil()
+var RTSLayerUtil_Instance *RTSLayerUtil 
 
 func (this *RTSLayerUtil) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -57,14 +60,21 @@ func (this *RTSLayerUtil) initFields() {
 }
 
 func NewRTSLayerUtil() *RTSLayerUtil {
-    this := &RTSLayerUtil{}
+javaObject := new(RTSLayerUtil)
+ return JavaInit_NewRTSLayerUtil(javaObject, javaObject) }
+func JavaInit_NewRTSLayerUtil(this *RTSLayerUtil, javaSelf any) *RTSLayerUtil {
+RTSLayerUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func RTSLayerUtil_GetInstance() *RTSLayerUtil {
-        return RTSLayerUtil_Instance
+RTSLayerUtil_EnsureInitialized()
+
+        return (*RTSLayerUtil_Instance_Access())
 }
 
 
@@ -81,6 +91,8 @@ func (this *RTSLayerUtil) CreateWeaponProperties(weaponProperties *WeaponPropert
 
 
 func (this *RTSLayerUtil) Downgrade(rtsLayer IRTSLayer) {
+rtsLayer = JavaDesktopDynamic(rtsLayer)
+
         rtsLayer.SetLevel(rtsLayer.GetLevel() - 1)
         var partInterfaceArray []PartInterface = rtsLayer.GetPartInterfaceArray(); _ = partInterfaceArray
         var size int = len(partInterfaceArray); _ = size
@@ -94,6 +106,8 @@ func (this *RTSLayerUtil) Downgrade(rtsLayer IRTSLayer) {
 
 
 func (this *RTSLayerUtil) Upgrade(rtsLayer IRTSLayer) {
+rtsLayer = JavaDesktopDynamic(rtsLayer)
+
         rtsLayer.SetLevel(rtsLayer.GetLevel() + 1)
         var partInterfaceArray []PartInterface = rtsLayer.GetPartInterfaceArray(); _ = partInterfaceArray
         var size int = len(partInterfaceArray); _ = size
@@ -119,6 +133,8 @@ func (this *RTSLayerUtil) GetWeaponPropertiesCost(weaponProperties *WeaponProper
 
 
 func (this *RTSLayerUtil) GetCost(rtsLayer IRTSLayer) int {
+rtsLayer = JavaDesktopDynamic(rtsLayer)
+
         var total int = 0; _ = total
         var partInterfaceArray []PartInterface = rtsLayer.GetPartInterfaceArray(); _ = partInterfaceArray
         var size int = len(partInterfaceArray); _ = size
@@ -134,6 +150,8 @@ func (this *RTSLayerUtil) GetCost(rtsLayer IRTSLayer) int {
 
 
 func (this *RTSLayerUtil) GetDowngradeCost(rtsLayer IRTSLayer) int {
+rtsLayer = JavaDesktopDynamic(rtsLayer)
+
         var partInterfaceArray []PartInterface = rtsLayer.GetPartInterfaceArray(); _ = partInterfaceArray
         var size int = len(partInterfaceArray); _ = size
         var downgradeCost int = 0; _ = downgradeCost
@@ -149,12 +167,14 @@ func (this *RTSLayerUtil) GetDowngradeCost(rtsLayer IRTSLayer) int {
             downgradeCost += (currentWeaponCost - downgradeWeaponCost)
         }
         downgradeCost = downgradeCost * 9 / 10
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Total Cost: ").Appendint(downgradeCost)), this, "getDowngradeCost")
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("Total Cost: ").Appendint(downgradeCost)), this, "getDowngradeCost")
         return downgradeCost
 }
 
 
 func (this *RTSLayerUtil) GetUpgradeCost(rtsLayer IRTSLayer) int {
+rtsLayer = JavaDesktopDynamic(rtsLayer)
+
         var upgradeCost int = 0; _ = upgradeCost
         var partInterfaceArray []PartInterface = rtsLayer.GetPartInterfaceArray(); _ = partInterfaceArray
         var size int = len(partInterfaceArray); _ = size
@@ -169,13 +189,15 @@ func (this *RTSLayerUtil) GetUpgradeCost(rtsLayer IRTSLayer) int {
             currentWeaponCost = this.GetWeaponPropertiesCost(weaponProperties)
             upgradeCost += (upgradedWeaponCost - currentWeaponCost)
         }
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Total Cost: ").Appendint(upgradeCost)), this, "getUpgradeCost")
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("Total Cost: ").Appendint(upgradeCost)), this, "getUpgradeCost")
         return upgradeCost
 }
 
 
 // throws Exception
 func (this *RTSLayerUtil) DestroyAndClear(list IBasicArrayList) {
+list = JavaDesktopDynamic(list)
+
         var rtsLayer IRTSLayer; _ = rtsLayer
         for index := int(list.Size() - 1); index >= 0; index-- {
             rtsLayer = func() IRTSLayer { value := any(list.Get(index)); if value == nil { var zero IRTSLayer; return zero }; return value.(IRTSLayer) }()
@@ -186,12 +208,21 @@ func (this *RTSLayerUtil) DestroyAndClear(list IBasicArrayList) {
 
 
 func (this *RTSLayerUtil) CreateFakeRTSLayerHashtable(baseRaceTrackGeographicMap IBaseRaceTrackGeographicMap) *ABHashtable[any, any] {
+baseRaceTrackGeographicMap = JavaDesktopDynamic(baseRaceTrackGeographicMap)
+
         var hashtable *ABHashtable[any, any] = StdUtil_GetInstance().CreateHashtable(); _ = hashtable
-        var layerManager *FakeLayerManager = NewFakeLayerManager(GameInfo_NONE); _ = layerManager
+        var layerManager *FakeLayerManager = NewFakeLayerManager((*GameInfo_NONE_Access())); _ = layerManager
         layerManager.SetGeographicMapInterface([]IBasicGeographicMap{baseRaceTrackGeographicMap})
-        hashtable.Put(AllBinaryGameLayerManager_ID, layerManager)
+        hashtable.Put((*AllBinaryGameLayerManager_ID_Access()), layerManager)
         hashtable.Put(DirectionFactory_GetInstance().NAME, DirectionFactory_GetInstance().LEFT)
         hashtable.Put(this.GroupCommonFactory.ID, BasicGroupFactory_GetInstance().NONE_ARRAY)
         return hashtable
 }
 
+var RTSLayerUtil_classInit JavaClassInit
+func RTSLayerUtil_EnsureInitialized() {
+RTSLayerUtil_classInit.Ensure(func() {
+RTSLayerUtil_Instance = NewRTSLayerUtil()
+})
+}
+func RTSLayerUtil_Instance_Access() **RTSLayerUtil { RTSLayerUtil_EnsureInitialized(); return &RTSLayerUtil_Instance }

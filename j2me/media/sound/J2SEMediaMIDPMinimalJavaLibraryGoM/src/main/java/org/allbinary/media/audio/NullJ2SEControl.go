@@ -48,9 +48,11 @@ type NullJ2SEControl struct {
 
 
 
-func NewNullJ2SEControl(type_ IType) *NullJ2SEControl {
-    this := &NullJ2SEControl{}
+func NewNullJ2SEControl(type_ *Type) *NullJ2SEControl {
+javaObject := new(NullJ2SEControl)
+ return JavaInit_NewNullJ2SEControl(javaObject, javaObject, type_) }
+func JavaInit_NewNullJ2SEControl(this *NullJ2SEControl, javaSelf any, type_ *Type) *NullJ2SEControl {
+    
         this.SampledControl = *NewSampledControl(type_)
     return this
 }
-

@@ -52,7 +52,7 @@ type InputFactory struct {
     NO_INPUT IInput
 }
 
-var InputFactory_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var InputFactory_Instance any 
 
 func (this *InputFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -66,15 +66,22 @@ func (this *InputFactory) initFields() {
 
 
 func InputFactory_GetInstance() *InputFactory {
-        if InputFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            InputFactory_Instance = NewInputFactory()
+InputFactory_EnsureInitialized()
+
+        if (*InputFactory_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*InputFactory_Instance_Access()) = NewInputFactory()
         }
-        return func() *InputFactory { value := any(InputFactory_Instance); if value == nil { var zero *InputFactory; return zero }; return value.(*InputFactory) }()
+        return func() *InputFactory { value := any((*InputFactory_Instance_Access())); if value == nil { var zero *InputFactory; return zero }; return value.(*InputFactory) }()
 }
 
 
 func NewInputFactory() *InputFactory {
-    this := &InputFactory{}
+javaObject := new(InputFactory)
+ return JavaInit_NewInputFactory(javaObject, javaObject) }
+func JavaInit_NewInputFactory(this *InputFactory, javaSelf any) *InputFactory {
+InputFactory_EnsureInitialized()
+
+    
     this.initFields()
         var size int = len(this.InputIntegerArray); _ = size
         for index := int(0); index < size; index++ {
@@ -85,6 +92,8 @@ func NewInputFactory() *InputFactory {
 
 
 func (this *InputFactory) Add(id int, input IInput) {
+input = JavaDesktopDynamic(input)
+
         this.InputIntegerArray[id] = input
 }
 
@@ -94,9 +103,17 @@ func (this *InputFactory) GetInstanceById(id int) IInput {
             id = -id
         }
         if id > len(this.InputIntegerArray) {
-            this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append("Warning id: ").Appendint(id)), this, this.CommonStrings.GET_INSTANCE)
+            this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append("Warning id: ").Appendint(id)), this, this.CommonStrings.GET_INSTANCE)
             return this.NO_INPUT
         }
         return this.InputIntegerArray[id]
 }
 
+
+var InputFactory_classInit JavaClassInit
+func InputFactory_EnsureInitialized() {
+InputFactory_classInit.Ensure(func() {
+InputFactory_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func InputFactory_Instance_Access() *any { InputFactory_EnsureInitialized(); return &InputFactory_Instance }

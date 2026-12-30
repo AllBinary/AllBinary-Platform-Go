@@ -55,7 +55,10 @@ func (this *GeographicMapCellPositionEventUtil) initFields() {
 
 
 func NewGeographicMapCellPositionEventUtil(anyType any) *GeographicMapCellPositionEventUtil {
-    this := &GeographicMapCellPositionEventUtil{}
+javaObject := new(GeographicMapCellPositionEventUtil)
+ return JavaInit_NewGeographicMapCellPositionEventUtil(javaObject, javaObject, anyType) }
+func JavaInit_NewGeographicMapCellPositionEventUtil(this *GeographicMapCellPositionEventUtil, javaSelf any, anyType any) *GeographicMapCellPositionEventUtil {
+    
     this.initFields()
         this.GeographicMapCellPositionEvent = NewGeographicMapCellPositionEvent(anyType, CellPositionFactory_GetInstance().NONE)
     return this
@@ -74,4 +77,3 @@ func (this *GeographicMapCellPositionEventUtil) Remove(geographicMapCellPosition
         this.GeographicMapCellPositionEvent.SetGeographicMapCellPosition(geographicMapCellPositionTracking.GetCurrentGeographicMapCellPosition())
         this.GeographicMapCellPositionEventHandler.FireRemoveEvent(this.GeographicMapCellPositionEvent)
 }
-

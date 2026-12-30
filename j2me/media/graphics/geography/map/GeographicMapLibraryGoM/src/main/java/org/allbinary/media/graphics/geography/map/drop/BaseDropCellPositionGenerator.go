@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BaseDropCellPositionGenerator struct {
+javaDesktopSelf any
+
 }
 
 // Implements DropCellPositionGeneratorInterface
@@ -62,7 +64,12 @@ func (this *BaseDropCellPositionGenerator) BaseDropCellPositionGenerator_() *Bas
 
 
 func NewBaseDropCellPositionGenerator() *BaseDropCellPositionGenerator {
-    this := &BaseDropCellPositionGenerator{}
+javaObject := new(BaseDropCellPositionGenerator)
+ return JavaInit_NewBaseDropCellPositionGenerator(javaObject, javaObject) }
+func JavaInit_NewBaseDropCellPositionGenerator(this *BaseDropCellPositionGenerator, javaSelf any) *BaseDropCellPositionGenerator {
+this.javaDesktopSelf = javaSelf
+
+    
     return this
 }
 
@@ -74,16 +81,26 @@ func (this *BaseDropCellPositionGenerator) GetName() string {
 
 // throws Exception
 func (this *BaseDropCellPositionGenerator) Update(allBinaryGameLayerManager IAllBinaryGameLayerManager, geographicMapInterface IBasicGeographicMap) {
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
+geographicMapInterface = JavaDesktopDynamic(geographicMapInterface)
+
 }
 
 
 // throws Exception
 func (this *BaseDropCellPositionGenerator) IsDropAllowedAt(geographicMapCellPosition IGeographicMapCellPosition) bool {
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
         return true
 }
 
 
 // throws Exception
 func (this *BaseDropCellPositionGenerator) ProcessTick(allBinaryLayerManager IAllBinaryLayerManager) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
 }
 
+func (this *BaseDropCellPositionGenerator) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BaseDropCellPositionGenerator) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -46,4 +46,3 @@ type HighScoresCanvasInputProcessorFactoryInterface interface {
     GetInstance(highScoresCanvas *HighScoresCanvas) IHighScoresCanvasInputProcessor
 }
 
-

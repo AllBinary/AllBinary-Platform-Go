@@ -49,7 +49,10 @@ type ScreenEmptyListener struct {
 
 
 func NewScreenEmptyListener() *ScreenEmptyListener {
-    this := &ScreenEmptyListener{}
+javaObject := new(ScreenEmptyListener)
+ return JavaInit_NewScreenEmptyListener(javaObject, javaObject) }
+func JavaInit_NewScreenEmptyListener(this *ScreenEmptyListener, javaSelf any) *ScreenEmptyListener {
+    
     return this
 }
 

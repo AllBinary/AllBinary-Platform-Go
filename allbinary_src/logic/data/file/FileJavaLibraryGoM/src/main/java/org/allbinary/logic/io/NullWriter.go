@@ -46,10 +46,15 @@ type NullWriter struct {
     Writer
 }
 
-var NullWriter_NULL_WRITER *NullWriter = NewNullWriter()
+var NullWriter_NULL_WRITER *NullWriter 
 
 func NewNullWriter() *NullWriter {
-    this := &NullWriter{}
+javaObject := new(NullWriter)
+ return JavaInit_NewNullWriter(javaObject, javaObject) }
+func JavaInit_NewNullWriter(this *NullWriter, javaSelf any) *NullWriter {
+NullWriter_EnsureInitialized()
+
+    
     this.Writer = *NewWriter()
     return this
 }
@@ -107,3 +112,11 @@ func (this *NullWriter) Flush() {
 func (this *NullWriter) Close() {
 }
 
+
+var NullWriter_classInit JavaClassInit
+func NullWriter_EnsureInitialized() {
+NullWriter_classInit.Ensure(func() {
+NullWriter_NULL_WRITER = NewNullWriter()
+})
+}
+func NullWriter_NULL_WRITER_Access() **NullWriter { NullWriter_EnsureInitialized(); return &NullWriter_NULL_WRITER }

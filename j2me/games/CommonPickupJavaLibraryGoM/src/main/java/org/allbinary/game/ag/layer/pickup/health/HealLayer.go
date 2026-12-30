@@ -53,21 +53,27 @@ type HealLayer struct {
 
 
 func NewHealLayer() *HealLayer {
-    this := &HealLayer{}
-        this.AllBinaryLayer = *NewAllBinaryLayer(StringUtil_GetInstance().EMPTY_STRING, NewRectangle(PointFactory_GetInstance().ZERO_ZERO, 0, 0), ViewPosition_GetInstanceD())
+javaObject := new(HealLayer)
+ return JavaInit_NewHealLayer(javaObject, javaObject) }
+func JavaInit_NewHealLayer(this *HealLayer, javaSelf any) *HealLayer {
+    
+        JavaInit_NewAllBinaryLayer(&this.AllBinaryLayer, javaSelf, StringUtil_GetInstance().EMPTY_STRING, NewRectangle(PointFactory_GetInstance().ZERO_ZERO, 0, 0), ViewPosition_GetInstanceD())
     return this
 }
 
 
 func (this *HealLayer) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
 
 func (this *HealLayer) Visit(healthInterface HealthInterface) {
+healthInterface = JavaDesktopDynamic(healthInterface)
+
         if healthInterface.IsAlive() {
             healthInterface.HealMax()
         } else {
             this.LogUtil.PutF("Heal attempt on dead: Does not currently occur", this, "visit")
         }
 }
-

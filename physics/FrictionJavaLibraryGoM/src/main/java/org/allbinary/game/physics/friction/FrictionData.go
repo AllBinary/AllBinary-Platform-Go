@@ -49,7 +49,10 @@ var FrictionData_FRICTION_DENOMINATOR int = 100
 
 
 func NewFrictionData() *FrictionData {
-    this := &FrictionData{}
+javaObject := new(FrictionData)
+ return JavaInit_NewFrictionData(javaObject, javaObject) }
+func JavaInit_NewFrictionData(this *FrictionData, javaSelf any) *FrictionData {
+    
     return this
 }
 
@@ -57,4 +60,3 @@ func NewFrictionData() *FrictionData {
 func FrictionData_GetFrictionDenominator() int {
         return FrictionData_FRICTION_DENOMINATOR
 }
-

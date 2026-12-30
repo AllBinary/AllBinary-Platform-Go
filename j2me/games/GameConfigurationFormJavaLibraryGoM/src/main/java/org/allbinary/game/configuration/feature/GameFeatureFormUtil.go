@@ -47,7 +47,7 @@ type GameFeatureFormUtil struct {
     MeUtil *MIDPUtil
 }
 
-var GameFeatureFormUtil_Instance *GameFeatureFormUtil = NewGameFeatureFormUtil()
+var GameFeatureFormUtil_Instance *GameFeatureFormUtil 
 
 func (this *GameFeatureFormUtil) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -55,20 +55,27 @@ func (this *GameFeatureFormUtil) initFields() {
 }
 
 func NewGameFeatureFormUtil() *GameFeatureFormUtil {
-    this := &GameFeatureFormUtil{}
+javaObject := new(GameFeatureFormUtil)
+ return JavaInit_NewGameFeatureFormUtil(javaObject, javaObject) }
+func JavaInit_NewGameFeatureFormUtil(this *GameFeatureFormUtil, javaSelf any) *GameFeatureFormUtil {
+GameFeatureFormUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GameFeatureFormUtil_GetInstance() *GameFeatureFormUtil {
-        return GameFeatureFormUtil_Instance
+GameFeatureFormUtil_EnsureInitialized()
+
+        return (*GameFeatureFormUtil_Instance_Access())
 }
 
 
 func (this *GameFeatureFormUtil) GetChoiceGroup(hashtable *ABHashtable[any, any], name string, option int) IChoiceGroup {
         var stringMaker *StringMaker = NewStringMaker(); _ = stringMaker
-        var choiceGroup IChoiceGroup = NewChoiceGroup(name, option, StringUtil_GetInstance().GetArrayInstance(), NullImage_NULL_IMAGE_ARRAY); _ = choiceGroup
+        var choiceGroup IChoiceGroup = NewChoiceGroup(name, option, StringUtil_GetInstance().GetArrayInstance(), (*NullImage_NULL_IMAGE_ARRAY_Access())); _ = choiceGroup
         var list IBasicArrayList = func() IBasicArrayList { value := any(hashtable.Get(func() any { value := any(name); if value == nil { var zero any; return zero }; return value.(any) }())); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(); _ = list
         var features *Features = Features_GetInstance(); _ = features
         var ADD_CHOICE string = ": Adding Choice: "; _ = ADD_CHOICE
@@ -77,8 +84,8 @@ func (this *GameFeatureFormUtil) GetChoiceGroup(hashtable *ABHashtable[any, any]
         for index := int(0); index < size; index++ {
             var gameFeature IFeature = func() IFeature { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero IFeature; return zero }; return value.(IFeature) }(); _ = gameFeature
             stringMaker.Delete(0, stringMaker.Length())
-            this.LogUtil.PutF(fmt.Sprint(stringMaker.Append(name).Append(ADD_CHOICE).Append(fmt.Sprint(gameFeature))), this, GET_CHOICE_GROUP)
-            choiceGroup.Append(fmt.Sprint(gameFeature), NullImage_NULL_IMAGE)
+            this.LogUtil.PutF(JavaDesktopString(stringMaker.Append(name).Append(ADD_CHOICE).Append(JavaDesktopString(gameFeature))), this, GET_CHOICE_GROUP)
+            choiceGroup.Append(JavaDesktopString(gameFeature), (*NullImage_NULL_IMAGE_Access()))
             if features.IsFeature(gameFeature) {
                 choiceGroup.SetSelectedIndex(index, true)
             }
@@ -88,6 +95,8 @@ func (this *GameFeatureFormUtil) GetChoiceGroup(hashtable *ABHashtable[any, any]
 
 
 func (this *GameFeatureFormUtil) AddChoiceGroup(form ICommandForm, hashtable *ABHashtable[any, any], option int) {
+form = JavaDesktopDynamic(form)
+
         var stringMaker *StringMaker = NewStringMaker(); _ = stringMaker
         var ADDING_CHOICE_GROUP string = "Adding Choice Group: "; _ = ADDING_CHOICE_GROUP
         var ADD_CHOICE_GROUP string = "addChoiceGroup"; _ = ADD_CHOICE_GROUP
@@ -97,7 +106,7 @@ func (this *GameFeatureFormUtil) AddChoiceGroup(form ICommandForm, hashtable *AB
         for index := int(0); index < size; index++ {
             name = func() string { value := any(objectArray[index]); if value == nil { var zero string; return zero }; return value.(string) }()
             stringMaker.Delete(0, stringMaker.Length())
-            this.LogUtil.PutF(fmt.Sprint(stringMaker.Append(ADDING_CHOICE_GROUP).Append(name)), this, ADD_CHOICE_GROUP)
+            this.LogUtil.PutF(JavaDesktopString(stringMaker.Append(ADDING_CHOICE_GROUP).Append(name)), this, ADD_CHOICE_GROUP)
             this.MeUtil.AppendItem(form, this.GetChoiceGroup(hashtable, name, option))
         }
 }
@@ -105,6 +114,8 @@ func (this *GameFeatureFormUtil) AddChoiceGroup(form ICommandForm, hashtable *AB
 
 // throws Exception
 func (this *GameFeatureFormUtil) SetDefault(form ICommandForm) {
+form = JavaDesktopDynamic(form)
+
         var size int = form.Size(); _ = size
         for index := int(0); index < size; index++ {
             var item ILcduiItem = form.Get(index); _ = item
@@ -116,3 +127,10 @@ func (this *GameFeatureFormUtil) SetDefault(form ICommandForm) {
         }
 }
 
+var GameFeatureFormUtil_classInit JavaClassInit
+func GameFeatureFormUtil_EnsureInitialized() {
+GameFeatureFormUtil_classInit.Ensure(func() {
+GameFeatureFormUtil_Instance = NewGameFeatureFormUtil()
+})
+}
+func GameFeatureFormUtil_Instance_Access() **GameFeatureFormUtil { GameFeatureFormUtil_EnsureInitialized(); return &GameFeatureFormUtil_Instance }

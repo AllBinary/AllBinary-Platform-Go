@@ -44,6 +44,8 @@ var _ = unicode.IsDigit
 
 //In general allow scrolling of the menu and selection the center item
 type CommandFormInputProcessor struct {
+javaDesktopSelf any
+
     BasicMenuInputProcessor
     MOTION_GESTURE_SOURCE_ID int
     CLICK_DELAY int
@@ -89,8 +91,25 @@ func (this *CommandFormInputProcessor) initFields() {
 
 
 func NewCommandFormInputProcessor(gameKeyEventList IBasicArrayList, playerInputId int, gameCanvas IMyCanvas, form IScrollSelectionForm) *CommandFormInputProcessor {
-    this := &CommandFormInputProcessor{}
-        this.BasicMenuInputProcessor = *NewBasicMenuInputProcessor(gameKeyEventList, playerInputId, gameCanvas)
+gameKeyEventList = JavaDesktopDynamic(gameKeyEventList)
+
+gameCanvas = JavaDesktopDynamic(gameCanvas)
+
+form = JavaDesktopDynamic(form)
+
+javaObject := new(CommandFormInputProcessor)
+ return JavaInit_NewCommandFormInputProcessor(javaObject, javaObject, gameKeyEventList, playerInputId, gameCanvas, form) }
+func JavaInit_NewCommandFormInputProcessor(this *CommandFormInputProcessor, javaSelf any, gameKeyEventList IBasicArrayList, playerInputId int, gameCanvas IMyCanvas, form IScrollSelectionForm) *CommandFormInputProcessor {
+this.javaDesktopSelf = javaSelf
+
+gameKeyEventList = JavaDesktopDynamic(gameKeyEventList)
+
+gameCanvas = JavaDesktopDynamic(gameCanvas)
+
+form = JavaDesktopDynamic(form)
+
+    
+        JavaInit_NewBasicMenuInputProcessor(&this.BasicMenuInputProcessor, javaSelf, gameKeyEventList, playerInputId, gameCanvas)
         this.initFields()
         this.Form = form
     return this
@@ -114,7 +133,7 @@ func (this *CommandFormInputProcessor) ProcessInput(key int) int {
 func (this *CommandFormInputProcessor) ProcessCommand() int {
         var commandCurrentSelectionForm *CommandCurrentSelectionForm = func() *CommandCurrentSelectionForm { value := any(this.Form); if value == nil { var zero *CommandCurrentSelectionForm; return zero }; return value.(*CommandCurrentSelectionForm) }(); _ = commandCurrentSelectionForm
         var command ICommand = commandCurrentSelectionForm.GetSelectedCommand(); _ = command
-        this.LogUtil.PutF(fmt.Sprint(command), this, this.PROCESS_COMMAND)
+        this.LogUtil.PutF(JavaDesktopString(command), this, this.PROCESS_COMMAND)
         var features *Features = Features_GetInstance(); _ = features
         var openGLFeatureFactory *OpenGLFeatureFactory = OpenGLFeatureFactory_GetInstance(); _ = openGLFeatureFactory
         if SWTUtil_IsSWT && features.IsFeature(openGLFeatureFactory.OPENGL) && command != GameCommandsFactory_GetInstance().EXIT_COMMAND {
@@ -151,7 +170,7 @@ func (this *CommandFormInputProcessor) ProcessInputList() int {
                 gameKeyEvent = func() *GameKeyEvent { value := any(list.BasicArrayList_().ObjectArray[index]); if value == nil { var zero *GameKeyEvent; return zero }; return value.(*GameKeyEvent) }()
                 key = gameKeyEvent.GetKey()
                 if gameKeyEvent.GetSourceId() != this.MOTION_GESTURE_SOURCE_ID {
-                    if this.ProcessInput(key) == 1 {
+                    if JavaDesktopDynamic[ICommandFormInputProcessor](this).ProcessInput(key) == 1 {
                         break
                     }
                 }
@@ -176,7 +195,7 @@ func (this *CommandFormInputProcessor) ProcessMotionInputs() int {
         var lastIndex int = this.MotionGestureEventList.Size() - 1; _ = lastIndex
         if lastIndex >= 0 {
             var motionGestureEvent *MotionGestureEvent = func() *MotionGestureEvent { value := any(this.MotionGestureEventList.BasicArrayList_().ObjectArray[lastIndex]); if value == nil { var zero *MotionGestureEvent; return zero }; return value.(*MotionGestureEvent) }(); _ = motionGestureEvent
-            this.ProcessMotionInput(motionGestureEvent)
+            JavaDesktopDynamic[ICommandFormInputProcessor](this).ProcessMotionInput(motionGestureEvent)
         }
         this.MotionGestureEventList.Clear()
         return lastIndex
@@ -220,10 +239,13 @@ func (this *CommandFormInputProcessor) ProcessMotionInput(motionGestureEvent *Mo
 
 
 func (this *CommandFormInputProcessor) ToString() string {
-        return fmt.Sprint(NewStringMaker().Append(Java_ObjectToString(this)).Append(this.NAME_LABEL).Append(fmt.Sprint(this.Form)))
+        return JavaDesktopString(NewStringMaker().Append(Java_ObjectToString(this)).Append(this.NAME_LABEL).Append(JavaDesktopString(this.Form)))
 }
 
 func (this *CommandFormInputProcessor) String() string {
     return this.ToString()
 }
 
+
+func (this *CommandFormInputProcessor) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *CommandFormInputProcessor) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

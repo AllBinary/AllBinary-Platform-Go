@@ -46,25 +46,34 @@ type ScreenListenerHandler struct {
     ScreenListenerInterface ScreenListenerInterface
 }
 
-var ScreenListenerHandler_Instance *ScreenListenerHandler = NewScreenListenerHandler()
+var ScreenListenerHandler_Instance *ScreenListenerHandler 
 
 func (this *ScreenListenerHandler) initFields() {
     this.ScreenListenerInterface = NewScreenEmptyListener()
 }
 
 func NewScreenListenerHandler() *ScreenListenerHandler {
-    this := &ScreenListenerHandler{}
+javaObject := new(ScreenListenerHandler)
+ return JavaInit_NewScreenListenerHandler(javaObject, javaObject) }
+func JavaInit_NewScreenListenerHandler(this *ScreenListenerHandler, javaSelf any) *ScreenListenerHandler {
+ScreenListenerHandler_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func ScreenListenerHandler_GetInstance() *ScreenListenerHandler {
-        return ScreenListenerHandler_Instance
+ScreenListenerHandler_EnsureInitialized()
+
+        return (*ScreenListenerHandler_Instance_Access())
 }
 
 
 func (this *ScreenListenerHandler) SetListener(screenListenerInterface ScreenListenerInterface) {
+screenListenerInterface = JavaDesktopDynamic(screenListenerInterface)
+
         this.ScreenListenerInterface = screenListenerInterface
 }
 
@@ -78,3 +87,11 @@ func (this *ScreenListenerHandler) Fire() {
         this.ScreenListenerInterface.OnFullScreenDisplay()
 }
 
+
+var ScreenListenerHandler_classInit JavaClassInit
+func ScreenListenerHandler_EnsureInitialized() {
+ScreenListenerHandler_classInit.Ensure(func() {
+ScreenListenerHandler_Instance = NewScreenListenerHandler()
+})
+}
+func ScreenListenerHandler_Instance_Access() **ScreenListenerHandler { ScreenListenerHandler_EnsureInitialized(); return &ScreenListenerHandler_Instance }

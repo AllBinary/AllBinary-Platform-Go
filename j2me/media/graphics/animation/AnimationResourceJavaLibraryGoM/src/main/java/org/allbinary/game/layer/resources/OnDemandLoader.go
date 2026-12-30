@@ -43,7 +43,7 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type OnDemandLoader struct {
-    OnDemandResourcesFactory *OnDemandResourcesFactory
+    OnDemandResourcesFactory IOnDemandResourcesFactory
     GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory
     ResourceAnimationInterfaceFactoryInterfaceFactory IBaseResourceAnimationInterfaceFactoryInterfaceFactory
 }
@@ -56,8 +56,23 @@ func (this *OnDemandLoader) initFields() {
 }
 
 
-func NewOnDemandLoader(onDemandResourcesFactory *OnDemandResourcesFactory, gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, resourceAnimationInterfaceFactoryInterfaceFactory IBaseResourceAnimationInterfaceFactoryInterfaceFactory) *OnDemandLoader {
-    this := &OnDemandLoader{}
+func NewOnDemandLoader(onDemandResourcesFactory IOnDemandResourcesFactory, gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, resourceAnimationInterfaceFactoryInterfaceFactory IBaseResourceAnimationInterfaceFactoryInterfaceFactory) *OnDemandLoader {
+gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory = JavaDesktopDynamic(gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory)
+
+onDemandResourcesFactory = JavaDesktopDynamic(onDemandResourcesFactory)
+
+resourceAnimationInterfaceFactoryInterfaceFactory = JavaDesktopDynamic(resourceAnimationInterfaceFactoryInterfaceFactory)
+
+javaObject := new(OnDemandLoader)
+ return JavaInit_NewOnDemandLoader(javaObject, javaObject, onDemandResourcesFactory, gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, resourceAnimationInterfaceFactoryInterfaceFactory) }
+func JavaInit_NewOnDemandLoader(this *OnDemandLoader, javaSelf any, onDemandResourcesFactory IOnDemandResourcesFactory, gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, resourceAnimationInterfaceFactoryInterfaceFactory IBaseResourceAnimationInterfaceFactoryInterfaceFactory) *OnDemandLoader {
+gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory = JavaDesktopDynamic(gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory)
+
+onDemandResourcesFactory = JavaDesktopDynamic(onDemandResourcesFactory)
+
+resourceAnimationInterfaceFactoryInterfaceFactory = JavaDesktopDynamic(resourceAnimationInterfaceFactoryInterfaceFactory)
+
+    
     this.initFields()
         this.OnDemandResourcesFactory = onDemandResourcesFactory
         this.GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory = gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory
@@ -68,6 +83,8 @@ func NewOnDemandLoader(onDemandResourcesFactory *OnDemandResourcesFactory, gameL
 
 // throws Exception
 func (this *OnDemandLoader) Init(imageCache IImageCache, level int, loadingString string) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         var resourceLoadingLevelFactory *ResourceLoadingLevelFactory = ResourceLoadingLevelFactory_GetInstance(); _ = resourceLoadingLevelFactory
         if Features_GetInstance().IsFeature(MainFeatureFactory_GetInstance().LOAD_ALL) {
             if this.ResourceAnimationInterfaceFactoryInterfaceFactory.IsInitialized() {
@@ -83,12 +100,14 @@ func (this *OnDemandLoader) Init(imageCache IImageCache, level int, loadingStrin
 
 // throws Exception
 func (this *OnDemandLoader) InitAll(imageCache IImageCache, loadingString string) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         var index int = 0; _ = index
         var portion int = 120; _ = portion
-        var onDemandResources *OnDemandResources; _ = onDemandResources
+        var onDemandResources IOnDemandResources; _ = onDemandResources
         for onDemandIndex := int(this.OnDemandResourcesFactory.Size()); Java_PreDecrement(&onDemandIndex) >= 0;  {
             onDemandResources = this.OnDemandResourcesFactory.Remove(onDemandIndex)
-            if onDemandResources != OnDemandResources_NULL_ON_DEMAND_RESOURCES {
+            if onDemandResources != (*OnDemandResources_NULL_ON_DEMAND_RESOURCES_Access()) {
                 index = onDemandResources.InitAt(imageCache, this.ResourceAnimationInterfaceFactoryInterfaceFactory, portion, loadingString, index)
             }
         }
@@ -97,17 +116,20 @@ func (this *OnDemandLoader) InitAll(imageCache IImageCache, loadingString string
 
 // throws Exception
 func (this *OnDemandLoader) InitLevel(layerPlacementInterfaceBasicArrayListFactoryInterface LayerPlacementInterfaceBasicArrayListFactoryInterface, imageCache IImageCache, level int, loadingString string) {
+layerPlacementInterfaceBasicArrayListFactoryInterface = JavaDesktopDynamic(layerPlacementInterfaceBasicArrayListFactoryInterface)
+
+imageCache = JavaDesktopDynamic(imageCache)
+
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
         var portion int = 120; _ = portion
         var index int = 0; _ = index
         var onDemandArray []int = layerPlacementInterfaceBasicArrayListFactoryInterface.GetOnDemandResources(); _ = onDemandArray
-        PreLogUtil_Put(fmt.Sprint(NewStringMaker().Append(commonStrings.START).Appendint(len(onDemandArray))), this, "initLevel")
-        var onDemandResources *OnDemandResources; _ = onDemandResources
+        PreLogUtil_Put(JavaDesktopString(NewStringMaker().Append(commonStrings.START).Appendint(len(onDemandArray))), this, "initLevel")
+        var onDemandResources IOnDemandResources; _ = onDemandResources
         for onDemandIndex := int(len(onDemandArray)); Java_PreDecrement(&onDemandIndex) >= 0;  {
             onDemandResources = this.OnDemandResourcesFactory.Remove(onDemandArray[onDemandIndex])
-            if onDemandResources != OnDemandResources_NULL_ON_DEMAND_RESOURCES {
+            if onDemandResources != (*OnDemandResources_NULL_ON_DEMAND_RESOURCES_Access()) {
                 index = onDemandResources.InitAt(imageCache, this.ResourceAnimationInterfaceFactoryInterfaceFactory, portion, loadingString, index)
             }
         }
 }
-

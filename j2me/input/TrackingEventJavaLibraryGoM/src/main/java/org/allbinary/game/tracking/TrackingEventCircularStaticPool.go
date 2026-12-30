@@ -43,24 +43,33 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type TrackingEventCircularStaticPool struct {
+    LockObject *SynchObject
     EVENT_POOL *AllBinaryEventCircularPool
 }
 
-var TrackingEventCircularStaticPool_Instance *TrackingEventCircularStaticPool = NewTrackingEventCircularStaticPool()
+var TrackingEventCircularStaticPool_Instance *TrackingEventCircularStaticPool 
 
 func (this *TrackingEventCircularStaticPool) initFields() {
+    this.LockObject = NewSynchObject()
     this.EVENT_POOL = NewAllBinaryEventCircularPool(20)
 }
 
 func NewTrackingEventCircularStaticPool() *TrackingEventCircularStaticPool {
-    this := &TrackingEventCircularStaticPool{}
+javaObject := new(TrackingEventCircularStaticPool)
+ return JavaInit_NewTrackingEventCircularStaticPool(javaObject, javaObject) }
+func JavaInit_NewTrackingEventCircularStaticPool(this *TrackingEventCircularStaticPool, javaSelf any) *TrackingEventCircularStaticPool {
+TrackingEventCircularStaticPool_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func TrackingEventCircularStaticPool_GetInstance() *TrackingEventCircularStaticPool {
-        return TrackingEventCircularStaticPool_Instance
+TrackingEventCircularStaticPool_EnsureInitialized()
+
+        return (*TrackingEventCircularStaticPool_Instance_Access())
 }
 
 
@@ -70,10 +79,21 @@ func (this *TrackingEventCircularStaticPool) Init() {
 
 
 // throws Exception
-// synchronized
 func (this *TrackingEventCircularStaticPool) GetNextInstance(layerInterface IAllBinaryLayer) *TrackingEvent {
-        var trackingEvent *TrackingEvent = func() *TrackingEvent { value := any(this.EVENT_POOL.GetNextInstance()); if value == nil { var zero *TrackingEvent; return zero }; return value.(*TrackingEvent) }(); _ = trackingEvent
-        trackingEvent.SetLayerInterfaceForCircularStaticPool(layerInterface)
-        return trackingEvent
+layerInterface = JavaDesktopDynamic(layerInterface)
+
+        { // synchronized (this.LockObject)
+            var trackingEvent *TrackingEvent = func() *TrackingEvent { value := any(this.EVENT_POOL.GetNextInstance()); if value == nil { var zero *TrackingEvent; return zero }; return value.(*TrackingEvent) }(); _ = trackingEvent
+            trackingEvent.SetLayerInterfaceForCircularStaticPool(layerInterface)
+            return trackingEvent
+        }
+    panic("unreachable")
 }
 
+var TrackingEventCircularStaticPool_classInit JavaClassInit
+func TrackingEventCircularStaticPool_EnsureInitialized() {
+TrackingEventCircularStaticPool_classInit.Ensure(func() {
+TrackingEventCircularStaticPool_Instance = NewTrackingEventCircularStaticPool()
+})
+}
+func TrackingEventCircularStaticPool_Instance_Access() **TrackingEventCircularStaticPool { TrackingEventCircularStaticPool_EnsureInitialized(); return &TrackingEventCircularStaticPool_Instance }

@@ -56,7 +56,7 @@ type PersistanceStrings struct {
     GAME_ACTION_INPUT string
 }
 
-var PersistanceStrings_Instance *PersistanceStrings = NewPersistanceStrings()
+var PersistanceStrings_Instance *PersistanceStrings 
 
 func (this *PersistanceStrings) initFields() {
     this.SAVING = "Saving: "
@@ -73,13 +73,28 @@ func (this *PersistanceStrings) initFields() {
 }
 
 func NewPersistanceStrings() *PersistanceStrings {
-    this := &PersistanceStrings{}
+javaObject := new(PersistanceStrings)
+ return JavaInit_NewPersistanceStrings(javaObject, javaObject) }
+func JavaInit_NewPersistanceStrings(this *PersistanceStrings, javaSelf any) *PersistanceStrings {
+PersistanceStrings_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func PersistanceStrings_GetInstance() *PersistanceStrings {
-        return PersistanceStrings_Instance
+PersistanceStrings_EnsureInitialized()
+
+        return (*PersistanceStrings_Instance_Access())
 }
 
+
+var PersistanceStrings_classInit JavaClassInit
+func PersistanceStrings_EnsureInitialized() {
+PersistanceStrings_classInit.Ensure(func() {
+PersistanceStrings_Instance = NewPersistanceStrings()
+})
+}
+func PersistanceStrings_Instance_Access() **PersistanceStrings { PersistanceStrings_EnsureInitialized(); return &PersistanceStrings_Instance }

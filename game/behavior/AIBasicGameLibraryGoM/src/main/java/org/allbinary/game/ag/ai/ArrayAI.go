@@ -45,6 +45,8 @@ var _ = unicode.IsDigit
 var _ = Java_Equals
 
 type ArrayAI struct {
+javaDesktopSelf any
+
     BasicAI
     ArtificialIntelligenceInterfaceArray []ArtificialIntelligenceInterface
 }
@@ -68,8 +70,21 @@ func (this *ArrayAI) initFields() {
 
 
 func NewArrayAI(artificialIntelligenceInterface []ArtificialIntelligenceInterface, ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *ArrayAI {
-    this := &ArrayAI{}
-        this.BasicAI = *NewBasicAI(ownerLayerInterface, gameInput)
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+javaObject := new(ArrayAI)
+ return JavaInit_NewArrayAI(javaObject, javaObject, artificialIntelligenceInterface, ownerLayerInterface, gameInput) }
+func JavaInit_NewArrayAI(this *ArrayAI, javaSelf any, artificialIntelligenceInterface []ArtificialIntelligenceInterface, ownerLayerInterface IAllBinaryLayer, gameInput IGameInput) *ArrayAI {
+this.javaDesktopSelf = javaSelf
+
+ownerLayerInterface = JavaDesktopDynamic(ownerLayerInterface)
+
+gameInput = JavaDesktopDynamic(gameInput)
+
+    
+        JavaInit_NewBasicAI(&this.BasicAI, javaSelf, ownerLayerInterface, gameInput)
         this.initFields()
         this.ArtificialIntelligenceInterfaceArray = artificialIntelligenceInterface
     return this
@@ -78,6 +93,8 @@ func NewArrayAI(artificialIntelligenceInterface []ArtificialIntelligenceInterfac
 
 // throws Exception
 func (this *ArrayAI) ProcessAI(allBinaryLayerManager IAllBinaryLayerManager) {
+allBinaryLayerManager = JavaDesktopDynamic(allBinaryLayerManager)
+
         var size int = len(this.ArtificialIntelligenceInterfaceArray); _ = size
         for index := int(0); index < size; index++ {
             this.ArtificialIntelligenceInterfaceArray[index].ProcessAI(allBinaryLayerManager)
@@ -89,3 +106,5 @@ func (this *ArrayAI) GetArtificialIntelligenceInterface() []ArtificialIntelligen
         return this.ArtificialIntelligenceInterfaceArray
 }
 
+func (this *ArrayAI) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ArrayAI) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

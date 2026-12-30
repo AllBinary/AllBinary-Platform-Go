@@ -49,8 +49,11 @@ type PasswordValidator struct {
 
 
 func NewPasswordValidator(textFieldItem *ABTextFieldItem, min_ int, max_ int, allowOnEmpty bool) *PasswordValidator {
-    this := &PasswordValidator{}
-        this.TextFieldItemValidator = *NewTextFieldItemValidator(textFieldItem, min_, max_, allowOnEmpty)
+javaObject := new(PasswordValidator)
+ return JavaInit_NewPasswordValidator(javaObject, javaObject, textFieldItem, min_, max_, allowOnEmpty) }
+func JavaInit_NewPasswordValidator(this *PasswordValidator, javaSelf any, textFieldItem *ABTextFieldItem, min_ int, max_ int, allowOnEmpty bool) *PasswordValidator {
+    
+        JavaInit_NewTextFieldItemValidator(&this.TextFieldItemValidator, javaSelf, textFieldItem, min_, max_, allowOnEmpty)
     return this
 }
 

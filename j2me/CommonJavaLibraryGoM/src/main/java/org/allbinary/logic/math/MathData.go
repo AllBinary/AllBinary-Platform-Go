@@ -51,7 +51,7 @@ type MathData struct {
     MULTIPLY string
 }
 
-var MathData_Instance *MathData = NewMathData()
+var MathData_Instance *MathData 
 
 func (this *MathData) initFields() {
     
@@ -64,12 +64,19 @@ func (this *MathData) initFields() {
 
 
 func MathData_GetInstance() *MathData {
-        return MathData_Instance
+MathData_EnsureInitialized()
+
+        return (*MathData_Instance_Access())
 }
 
 
 func NewMathData() *MathData {
-    this := &MathData{}
+javaObject := new(MathData)
+ return JavaInit_NewMathData(javaObject, javaObject) }
+func JavaInit_NewMathData(this *MathData, javaSelf any) *MathData {
+MathData_EnsureInitialized()
+
+    
     this.initFields()
         var commonSeps *CommonSeps = CommonSeps_GetInstance(); _ = commonSeps
         this.EQUALS = commonSeps.EQUALS
@@ -79,3 +86,11 @@ func NewMathData() *MathData {
     return this
 }
 
+
+var MathData_classInit JavaClassInit
+func MathData_EnsureInitialized() {
+MathData_classInit.Ensure(func() {
+MathData_Instance = NewMathData()
+})
+}
+func MathData_Instance_Access() **MathData { MathData_EnsureInitialized(); return &MathData_Instance }

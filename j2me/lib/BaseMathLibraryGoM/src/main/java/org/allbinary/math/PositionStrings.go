@@ -53,7 +53,7 @@ type PositionStrings struct {
     DZ_LABEL string
 }
 
-var PositionStrings_Instance *PositionStrings = NewPositionStrings()
+var PositionStrings_Instance *PositionStrings 
 
 func (this *PositionStrings) initFields() {
     this.X = "x"
@@ -67,13 +67,28 @@ func (this *PositionStrings) initFields() {
 }
 
 func NewPositionStrings() *PositionStrings {
-    this := &PositionStrings{}
+javaObject := new(PositionStrings)
+ return JavaInit_NewPositionStrings(javaObject, javaObject) }
+func JavaInit_NewPositionStrings(this *PositionStrings, javaSelf any) *PositionStrings {
+PositionStrings_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func PositionStrings_GetInstance() *PositionStrings {
-        return PositionStrings_Instance
+PositionStrings_EnsureInitialized()
+
+        return (*PositionStrings_Instance_Access())
 }
 
+
+var PositionStrings_classInit JavaClassInit
+func PositionStrings_EnsureInitialized() {
+PositionStrings_classInit.Ensure(func() {
+PositionStrings_Instance = NewPositionStrings()
+})
+}
+func PositionStrings_Instance_Access() **PositionStrings { PositionStrings_EnsureInitialized(); return &PositionStrings_Instance }

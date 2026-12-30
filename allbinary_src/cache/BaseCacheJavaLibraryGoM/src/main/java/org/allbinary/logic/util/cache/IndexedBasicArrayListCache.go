@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type IndexedBasicArrayListCache struct {
+javaDesktopSelf any
+
     BaseBasicArrayListCache
     CommonStrings *CommonStrings
     Size int
@@ -85,8 +87,13 @@ func IndexedBasicArrayListCache_CreateCache(size int) IIndexedBasicArrayListCach
 
 
 func NewIndexedBasicArrayListCache() *IndexedBasicArrayListCache {
-    this := &IndexedBasicArrayListCache{}
-    this.BaseBasicArrayListCache = *NewBaseBasicArrayListCache()
+javaObject := new(IndexedBasicArrayListCache)
+ return JavaInit_NewIndexedBasicArrayListCache(javaObject, javaObject) }
+func JavaInit_NewIndexedBasicArrayListCache(this *IndexedBasicArrayListCache, javaSelf any) *IndexedBasicArrayListCache {
+this.javaDesktopSelf = javaSelf
+
+    
+    JavaInit_NewBaseBasicArrayListCache(&this.BaseBasicArrayListCache, javaSelf)
     this.initFields()
     return this
 }
@@ -122,13 +129,15 @@ func (this *IndexedBasicArrayListCache) AddObject(anyType any) {
 
 // throws Exception
 func (this *IndexedBasicArrayListCache) Add(cacheableInterface CacheableInterface) {
+cacheableInterface = JavaDesktopDynamic(cacheableInterface)
+
         this.List.Add(cacheableInterface)
 }
 
 
 // throws Exception
 func (this *IndexedBasicArrayListCache) AddArray(cacheableInterfaces []CacheableInterface) {
-        panic(errors.New(fmt.Sprint("No Imple")))
+        panic(errors.New(JavaDesktopString("No Imple")))
 }
 
 
@@ -136,3 +145,6 @@ func (this *IndexedBasicArrayListCache) Clear() {
         this.Index = 0
 }
 
+
+func (this *IndexedBasicArrayListCache) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *IndexedBasicArrayListCache) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

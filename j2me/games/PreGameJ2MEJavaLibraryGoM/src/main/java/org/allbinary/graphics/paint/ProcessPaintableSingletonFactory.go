@@ -45,16 +45,31 @@ var _ = unicode.IsDigit
 type ProcessPaintableSingletonFactory struct {
 }
 
-var ProcessPaintableSingletonFactory_SINGLETON IProcessPaintable = NewProcessPaintable()
+var ProcessPaintableSingletonFactory_SINGLETON IProcessPaintable 
 
 
 func NewProcessPaintableSingletonFactory() *ProcessPaintableSingletonFactory {
-    this := &ProcessPaintableSingletonFactory{}
+javaObject := new(ProcessPaintableSingletonFactory)
+ return JavaInit_NewProcessPaintableSingletonFactory(javaObject, javaObject) }
+func JavaInit_NewProcessPaintableSingletonFactory(this *ProcessPaintableSingletonFactory, javaSelf any) *ProcessPaintableSingletonFactory {
+ProcessPaintableSingletonFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func ProcessPaintableSingletonFactory_GetInstance() IProcessPaintable {
-        return ProcessPaintableSingletonFactory_SINGLETON
+ProcessPaintableSingletonFactory_EnsureInitialized()
+
+        return (*ProcessPaintableSingletonFactory_SINGLETON_Access())
 }
 
+
+var ProcessPaintableSingletonFactory_classInit JavaClassInit
+func ProcessPaintableSingletonFactory_EnsureInitialized() {
+ProcessPaintableSingletonFactory_classInit.Ensure(func() {
+ProcessPaintableSingletonFactory_SINGLETON = NewProcessPaintable()
+})
+}
+func ProcessPaintableSingletonFactory_SINGLETON_Access() *IProcessPaintable { ProcessPaintableSingletonFactory_EnsureInitialized(); return &ProcessPaintableSingletonFactory_SINGLETON }

@@ -49,12 +49,17 @@ type NullRotationAnimation2 struct {
 
 
 func NewNullRotationAnimation2() *NullRotationAnimation2 {
-    this := &NullRotationAnimation2{}
-        this.NullRotationAnimation = *NewNullRotationAnimation(AngleInfo_GetInstance(AngleFactory_GetInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil_CreateInstance(4), NewIndexedAnimationBehavior(1, 250))
+javaObject := new(NullRotationAnimation2)
+ return JavaInit_NewNullRotationAnimation2(javaObject, javaObject) }
+func JavaInit_NewNullRotationAnimation2(this *NullRotationAnimation2, javaSelf any) *NullRotationAnimation2 {
+    
+        JavaInit_NewNullRotationAnimation(&this.NullRotationAnimation, javaSelf, AngleInfo_GetInstance(AngleFactory_GetInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil_CreateInstance(4), NewIndexedAnimationBehavior(1, 250))
     return this
 }
 
 
 func (this *NullRotationAnimation2) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 

@@ -48,7 +48,7 @@ type HealthResources struct {
     RESOURCE string
 }
 
-var HealthResources_SINGLETON *HealthResources = NewHealthResources()
+var HealthResources_SINGLETON *HealthResources 
 
 func (this *HealthResources) initFields() {
     this.RESOURCE = "health_drop_20_by_20.png"
@@ -56,13 +56,27 @@ func (this *HealthResources) initFields() {
 
 
 func NewHealthResources() *HealthResources {
-    this := &HealthResources{}
+javaObject := new(HealthResources)
+ return JavaInit_NewHealthResources(javaObject, javaObject) }
+func JavaInit_NewHealthResources(this *HealthResources, javaSelf any) *HealthResources {
+HealthResources_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func HealthResources_GetInstance() *HealthResources {
-        return HealthResources_SINGLETON
+HealthResources_EnsureInitialized()
+
+        return (*HealthResources_SINGLETON_Access())
 }
 
+var HealthResources_classInit JavaClassInit
+func HealthResources_EnsureInitialized() {
+HealthResources_classInit.Ensure(func() {
+HealthResources_SINGLETON = NewHealthResources()
+})
+}
+func HealthResources_SINGLETON_Access() **HealthResources { HealthResources_EnsureInitialized(); return &HealthResources_SINGLETON }

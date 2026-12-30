@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type SWTProcessor struct {
+javaDesktopSelf any
+
     Runnable Runnable
 }
 
@@ -56,7 +58,7 @@ func (this *SWTProcessor) SWTProcessor_() *SWTProcessor {
     return this
 }
 
-var SWTProcessor_Instance ISWTProcessor = NewSWTProcessor()
+var SWTProcessor_Instance ISWTProcessor 
 
 func (this *SWTProcessor) initFields() {
     this.Runnable = NullRunnable_GetInstance()
@@ -64,12 +66,21 @@ func (this *SWTProcessor) initFields() {
 
 
 func SWTProcessor_GetInstance() ISWTProcessor {
-        return SWTProcessor_Instance
+SWTProcessor_EnsureInitialized()
+
+        return (*SWTProcessor_Instance_Access())
 }
 
 
 func NewSWTProcessor() *SWTProcessor {
-    this := &SWTProcessor{}
+javaObject := new(SWTProcessor)
+ return JavaInit_NewSWTProcessor(javaObject, javaObject) }
+func JavaInit_NewSWTProcessor(this *SWTProcessor, javaSelf any) *SWTProcessor {
+this.javaDesktopSelf = javaSelf
+
+SWTProcessor_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -79,3 +90,14 @@ func (this *SWTProcessor) Process(display *EclipseDisplay) {
         display.Sleep()
 }
 
+
+var SWTProcessor_classInit JavaClassInit
+func SWTProcessor_EnsureInitialized() {
+SWTProcessor_classInit.Ensure(func() {
+SWTProcessor_Instance = NewSWTProcessor()
+})
+}
+func SWTProcessor_Instance_Access() *ISWTProcessor { SWTProcessor_EnsureInitialized(); return &SWTProcessor_Instance }
+
+func (this *SWTProcessor) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *SWTProcessor) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

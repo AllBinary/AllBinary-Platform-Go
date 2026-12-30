@@ -51,4 +51,3 @@ type BoundsVisitorInterface interface {
     MinY()
 }
 
-

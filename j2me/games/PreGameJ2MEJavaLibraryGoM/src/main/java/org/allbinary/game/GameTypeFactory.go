@@ -50,7 +50,7 @@ type GameTypeFactory struct {
     BOT *GameType
 }
 
-var GameTypeFactory_Instance *GameTypeFactory = NewGameTypeFactory()
+var GameTypeFactory_Instance *GameTypeFactory 
 
 func (this *GameTypeFactory) initFields() {
     this.NULL_GAME_TYPE_ARRAY = make([]*GameType, 0)
@@ -61,13 +61,28 @@ func (this *GameTypeFactory) initFields() {
 }
 
 func NewGameTypeFactory() *GameTypeFactory {
-    this := &GameTypeFactory{}
+javaObject := new(GameTypeFactory)
+ return JavaInit_NewGameTypeFactory(javaObject, javaObject) }
+func JavaInit_NewGameTypeFactory(this *GameTypeFactory, javaSelf any) *GameTypeFactory {
+GameTypeFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GameTypeFactory_GetInstance() *GameTypeFactory {
-        return GameTypeFactory_Instance
+GameTypeFactory_EnsureInitialized()
+
+        return (*GameTypeFactory_Instance_Access())
 }
 
+
+var GameTypeFactory_classInit JavaClassInit
+func GameTypeFactory_EnsureInitialized() {
+GameTypeFactory_classInit.Ensure(func() {
+GameTypeFactory_Instance = NewGameTypeFactory()
+})
+}
+func GameTypeFactory_Instance_Access() **GameTypeFactory { GameTypeFactory_EnsureInitialized(); return &GameTypeFactory_Instance }

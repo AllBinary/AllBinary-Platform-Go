@@ -35,7 +35,7 @@ type ScreenInfo struct {
     MEDIUM_HEIGHT int
 }
 
-var ScreenInfo_Instance *ScreenInfo = NewScreenInfo()
+var ScreenInfo_Instance *ScreenInfo 
 
 func (this *ScreenInfo) initFields() {
     this.SMALL_WIDTH = 320
@@ -45,13 +45,28 @@ func (this *ScreenInfo) initFields() {
 }
 
 func NewScreenInfo() *ScreenInfo {
-    this := &ScreenInfo{}
+javaObject := new(ScreenInfo)
+ return JavaInit_NewScreenInfo(javaObject, javaObject) }
+func JavaInit_NewScreenInfo(this *ScreenInfo, javaSelf any) *ScreenInfo {
+ScreenInfo_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func ScreenInfo_GetInstance() *ScreenInfo {
-        return ScreenInfo_Instance
+ScreenInfo_EnsureInitialized()
+
+        return (*ScreenInfo_Instance_Access())
 }
 
+
+var ScreenInfo_classInit JavaClassInit
+func ScreenInfo_EnsureInitialized() {
+ScreenInfo_classInit.Ensure(func() {
+ScreenInfo_Instance = NewScreenInfo()
+})
+}
+func ScreenInfo_Instance_Access() **ScreenInfo { ScreenInfo_EnsureInitialized(); return &ScreenInfo_Instance }

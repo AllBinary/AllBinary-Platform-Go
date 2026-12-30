@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type AllBinaryGameLayerManager struct {
+javaDesktopSelf any
+
     AllBinaryLayerManager
     BackgroundBasicColor *BasicColor
     ForegroundBasicColor *BasicColor
@@ -71,28 +73,37 @@ func (this *AllBinaryGameLayerManager) AllBinaryGameLayerManager_() *AllBinaryGa
     return this
 }
 
-var AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGER any = NullUtil_GetInstance().NULL_OBJECT
-var AllBinaryGameLayerManager_ID int = SmallIntegerSingletonFactory_GetInstance().GetAt(22)
+var AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGER any 
+var AllBinaryGameLayerManager_ID int 
 
 func (this *AllBinaryGameLayerManager) initFields() {
     
     
     
-    this.PlayerGameInputCompositeInterface = NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITE
+    this.PlayerGameInputCompositeInterface = (*NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITE_Access())
 }
 
 
 func AllBinaryGameLayerManager_GetNullInstance() IAllBinaryGameLayerManager {
-        if AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGER == NullUtil_GetInstance().NULL_OBJECT {
-            AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGER = NewAllBinaryGameLayerManager(BasicColorFactory_GetInstance().BLACK, BasicColorFactory_GetInstance().WHITE, GameInfo_NONE)
+AllBinaryGameLayerManager_EnsureInitialized()
+
+        if (*AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGER_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGER_Access()) = NewAllBinaryGameLayerManager(BasicColorFactory_GetInstance().BLACK, BasicColorFactory_GetInstance().WHITE, (*GameInfo_NONE_Access()))
         }
-        return func() IAllBinaryGameLayerManager { value := any(AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGER); if value == nil { var zero IAllBinaryGameLayerManager; return zero }; return value.(IAllBinaryGameLayerManager) }()
+        return func() IAllBinaryGameLayerManager { value := any((*AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGER_Access())); if value == nil { var zero IAllBinaryGameLayerManager; return zero }; return value.(IAllBinaryGameLayerManager) }()
 }
 
 
 func NewAllBinaryGameLayerManager(backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor, gameInfo *GameInfo) *AllBinaryGameLayerManager {
-    this := &AllBinaryGameLayerManager{}
-    this.AllBinaryLayerManager = *NewAllBinaryLayerManager()
+javaObject := new(AllBinaryGameLayerManager)
+ return JavaInit_NewAllBinaryGameLayerManager(javaObject, javaObject, backgroundBasicColor, foregroundBasicColor, gameInfo) }
+func JavaInit_NewAllBinaryGameLayerManager(this *AllBinaryGameLayerManager, javaSelf any, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor, gameInfo *GameInfo) *AllBinaryGameLayerManager {
+this.javaDesktopSelf = javaSelf
+
+AllBinaryGameLayerManager_EnsureInitialized()
+
+    
+    JavaInit_NewAllBinaryLayerManager(&this.AllBinaryLayerManager, javaSelf)
     this.initFields()
         this.BackgroundBasicColor = backgroundBasicColor
         this.ForegroundBasicColor = foregroundBasicColor
@@ -146,6 +157,8 @@ func (this *AllBinaryGameLayerManager) SetGameInfo(gameInfo *GameInfo) {
 
 
 func (this *AllBinaryGameLayerManager) SetLayerProcessorList(list IBasicArrayList) {
+list = JavaDesktopDynamic(list)
+
         var layerProcessorInterfaceArray []ILayerProcessor = make([]ILayerProcessor, list.Size()); _ = layerProcessorInterfaceArray
         var size int = len(layerProcessorInterfaceArray); _ = size
         for index := int(0); index < size; index++ {
@@ -156,6 +169,8 @@ func (this *AllBinaryGameLayerManager) SetLayerProcessorList(list IBasicArrayLis
 
 
 func (this *AllBinaryGameLayerManager) SetPlayerGameInputCompositeInterface(playerGameInputCompositeInterface PlayerGameInputCompositeInterface) {
+playerGameInputCompositeInterface = JavaDesktopDynamic(playerGameInputCompositeInterface)
+
         this.PlayerGameInputCompositeInterface = playerGameInputCompositeInterface
 }
 
@@ -164,3 +179,15 @@ func (this *AllBinaryGameLayerManager) GetPlayerGameInputCompositeInterface() Pl
         return this.PlayerGameInputCompositeInterface
 }
 
+var AllBinaryGameLayerManager_classInit JavaClassInit
+func AllBinaryGameLayerManager_EnsureInitialized() {
+AllBinaryGameLayerManager_classInit.Ensure(func() {
+AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGER = NullUtil_GetInstance().NULL_OBJECT
+AllBinaryGameLayerManager_ID = SmallIntegerSingletonFactory_GetInstance().GetAt(22)
+})
+}
+func AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGER_Access() *any { AllBinaryGameLayerManager_EnsureInitialized(); return &AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGER }
+func AllBinaryGameLayerManager_ID_Access() *int { AllBinaryGameLayerManager_EnsureInitialized(); return &AllBinaryGameLayerManager_ID }
+
+func (this *AllBinaryGameLayerManager) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *AllBinaryGameLayerManager) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }
